@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-11-29",
+      "papers": {
+        "path": "./data/2026-11-29/papers.json",
+        "count": 8,
+        "total_scanned": 98,
+        "lead": "Real2SimLab：面向真实到仿真迁移的统一平台"
+      },
+      "news": {
+        "path": "./data/2026-11-29/news.json",
+        "count": 1,
+        "total_scanned": 171,
+        "lead": "Hugging Face 上带隐藏恶意软件的 GGUF 大模型已感染 2400 人"
+      },
+      "infographic": "./data/2026-11-29/infographic.png",
+      "infographic_en": "./data/2026-11-29/infographic.en.png"
+    },
+    {
       "date": "2026-11-28",
       "papers": {
         "path": "./data/2026-11-28/papers.json",

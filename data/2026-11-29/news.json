@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-29",
+  "total_scanned": 3094,
+  "total_unique": 14,
+  "window_count": 171,
+  "window_hours": 48,
+  "cutoff": "2026-11-26T23:02:37.792455+00:00",
+  "window_end": "2026-11-28T23:02:37.792455+00:00",
+  "scored_count": 14,
+  "qualified_count": 1,
+  "event_duplicate_count": 0,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Hugging Face 上带隐藏恶意软件的 GGUF 大模型已感染 2400 人",
+      "summary": "研究人员发现，Hugging Face 平台上一些 GGUF 格式的大语言模型文件暗藏恶意软件，已有约 2400 名下载者受影响。",
+      "lede": "Hugging Face 上一些 GGUF 大模型文件暗藏恶意软件，约 2400 人受影响。",
+      "tags": [
+        "Hugging Face",
+        "恶意软件",
+        "大语言模型"
+      ],
+      "analysis": [
+        "安全研究人员披露，Hugging Face 上部分 GGUF 格式大语言模型文件被植入隐藏恶意软件。",
+        "这类文件已波及约 2400 名下载者。",
+        "GGUF 是本地运行大模型常用的文件格式，此次事件说明从模型社区下载文件也需警惕安全风险。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Hugging Face 上带隐藏恶意软件的 GGUF 大模型已感染 2400 人",
+          "summary": "研究人员发现，Hugging Face 平台上一些 GGUF 格式的大语言模型文件暗藏恶意软件，已有约 2400 名下载者受影响。",
+          "lede": "Hugging Face 上一些 GGUF 大模型文件暗藏恶意软件，约 2400 人受影响。",
+          "tags": [
+            "Hugging Face",
+            "恶意软件",
+            "大语言模型"
+          ],
+          "analysis": [
+            "安全研究人员披露，Hugging Face 上部分 GGUF 格式大语言模型文件被植入隐藏恶意软件。",
+            "这类文件已波及约 2400 名下载者。",
+            "GGUF 是本地运行大模型常用的文件格式，此次事件说明从模型社区下载文件也需警惕安全风险。"
+          ]
+        },
+        "en": {
+          "title": "Hidden Malware in GGUF LLM Models on Hugging Face Has Hit 2,400 Victims",
+          "summary": "Researchers found malware hidden in some GGUF-format large language model files on Hugging Face, affecting about 2,400 people who downloaded them.",
+          "lede": "Malware hidden in GGUF LLM files on Hugging Face has affected about 2,400 people.",
+          "tags": [
+            "Hugging Face",
+            "malware",
+            "large language models"
+          ],
+          "analysis": [
+            "Security researchers disclosed that some GGUF-format large language model files on Hugging Face were found to carry hidden malware.",
+            "The files have reached about 2,400 downloaders.",
+            "GGUF is a common file format for running large models locally, and the incident shows that downloading files from model communities also carries security risks."
+          ]
+        }
+      },
+      "id": "699839fb3828135a7babe8e1",
+      "original_title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
+      "original_summary": "",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face",
+      "source": "Hacker News",
+      "published": "2026-11-28T11:57:04+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 240,
+        "comments": 73
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50676752",
+      "image": {
+        "path": "./data/2026-11-29/news_images/699839fb3828135a7babe8e1.webp",
+        "width": 1200,
+        "height": 630,
+        "source_url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+        "image_url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/cover.png",
+        "alt": ""
+      }
+    }
+  ]
+}
