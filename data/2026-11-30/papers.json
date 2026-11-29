@@ -1,0 +1,631 @@
+{
+  "date": "2026-11-30",
+  "total_scanned": 98,
+  "total_new": 98,
+  "total_unique": 82,
+  "paper_target_date": "2026-11-27",
+  "paper_source_date": "2026-11-25",
+  "paper_category": "cs.RO",
+  "previously_published": 16,
+  "scored_count": 82,
+  "qualified_count": 82,
+  "mode": "api",
+  "items": [
+    {
+      "title": "HoloBrain-0.5 技术报告",
+      "summary": "HoloBrain-0.5 是一组面向多机器人本体操作的视觉-语言-动作（VLA）模型。策略在共享动作空间中，结合机器人状态、运动学结构与标定相机观测进行规划；研究将 URDF 中的关节轴、坐标系和工具中心点标准化，并把运动学图编码为共享三维表示。连续版用扩散生成动作块，离散版用残差有限标量量化（FSQ）与延迟自回归。两者在超过 10,000 小时的真实机器人、仿真和人类操作数据上预训练，覆盖 15 类本体。六个闭环仿真设定中，离散策略收敛更快且平均成功率更高（56.77% 对 49.71%）；七个真机任务上，无需任务特定后训练即达 87.76% 平均进度分。后训练后，连续策略在七任务基准上超过 π0.5（94.52% 对 86.25%），在 11 任务双臂基准上为 79.07% 对 69.41%。以离散策略初始化的连续策略从 Piper 到 Piper-X 零样本迁移五项任务，平均 63.28%；加入目标机器人示范后，在 Franka Panda 上为 89.2%，在移动双臂平台上为 92.94%。预训练未含 Unitree G1 数据，但用有限 G1 示范后训练后，三项人形任务平均进度分为 70.24%，π0.5 为 11.00%。",
+      "lede": "HoloBrain-0.5 用共享动作空间和统一运动学表示，把多类机器人的操作策略放进同一 VLA 框架，并在仿真与多平台真机上报告了跨本体迁移结果。",
+      "tags": [
+        "视觉-语言-动作模型",
+        "多本体机器人操作",
+        "机器人预训练"
+      ],
+      "sections": {
+        "background": "多本体机器人操作需要策略理解不同机器人的关节、坐标系与相机标定，否则同一动作语义难以跨平台复用。现有 VLA 模型常绑定特定本体或依赖大量目标任务数据，跨本体迁移与少样本适配仍是痛点。",
+        "conclusion": "在六个闭环仿真设定中，离散策略比连续策略收敛更快、平均成功率更高（56.77% 对 49.71%）。七个真机任务上，离散策略无需任务特定后训练达到 87.76% 平均进度分；后训练后连续策略在七任务基准超过 π0.5（94.52% 对 86.25%），在 11 任务双臂基准为 79.07% 对 69.41%。离散初始化的连续策略从 Piper 到 Piper-X 零样本迁移五项任务平均 63.28%；有目标机器人示范时，Franka Panda 为 89.2%，移动双臂平台为 92.94%。预训练不含 Unitree G1 数据，有限示范后训练后三项人形任务平均 70.24%，π0.5 为 11.00%。",
+        "method": "输入包括机器人状态、URDF 描述的运动学结构以及标定相机观测；模型先把关节轴、坐标系和工具中心点统一，再将运动学图编码为共享三维表示，使不同本体在同一动作空间中规划。连续版用扩散模型生成动作块，离散版用残差 FSQ 加延迟自回归输出动作 token。两版均在超过 10,000 小时的真实机器人、仿真和人类操作数据上预训练，覆盖 15 类本体。已验证的改进来自共享动作空间与大规模多本体预训练：离散版在仿真中收敛更快、成功率更高，连续版在后训练后于七任务和 11 任务双臂基准上超过 π0.5。",
+        "takeaways": "若要在多型号机械臂产线或移动双臂平台上部署，可先用共享动作空间预训练，再以少量目标机器人示范后训练；材料显示 Franka Panda 达 89.2%、移动双臂平台达 92.94%。跨本体零样本迁移已有条件性证据：离散初始化的连续策略从 Piper 到 Piper-X 五项任务平均 63.28%，但需目标本体示范才能进一步提升。人形场景中，Unitree G1 未参与预训练，仅有限示范后训练即达 70.24% 平均进度分，说明共享表示有迁移潜力，但真机长期稳定性、安全性和更多任务泛化仍需验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "HoloBrain-0.5 技术报告",
+          "summary": "HoloBrain-0.5 是一组面向多机器人本体操作的视觉-语言-动作（VLA）模型。策略在共享动作空间中，结合机器人状态、运动学结构与标定相机观测进行规划；研究将 URDF 中的关节轴、坐标系和工具中心点标准化，并把运动学图编码为共享三维表示。连续版用扩散生成动作块，离散版用残差有限标量量化（FSQ）与延迟自回归。两者在超过 10,000 小时的真实机器人、仿真和人类操作数据上预训练，覆盖 15 类本体。六个闭环仿真设定中，离散策略收敛更快且平均成功率更高（56.77% 对 49.71%）；七个真机任务上，无需任务特定后训练即达 87.76% 平均进度分。后训练后，连续策略在七任务基准上超过 π0.5（94.52% 对 86.25%），在 11 任务双臂基准上为 79.07% 对 69.41%。以离散策略初始化的连续策略从 Piper 到 Piper-X 零样本迁移五项任务，平均 63.28%；加入目标机器人示范后，在 Franka Panda 上为 89.2%，在移动双臂平台上为 92.94%。预训练未含 Unitree G1 数据，但用有限 G1 示范后训练后，三项人形任务平均进度分为 70.24%，π0.5 为 11.00%。",
+          "lede": "HoloBrain-0.5 用共享动作空间和统一运动学表示，把多类机器人的操作策略放进同一 VLA 框架，并在仿真与多平台真机上报告了跨本体迁移结果。",
+          "tags": [
+            "视觉-语言-动作模型",
+            "多本体机器人操作",
+            "机器人预训练"
+          ],
+          "sections": {
+            "background": "多本体机器人操作需要策略理解不同机器人的关节、坐标系与相机标定，否则同一动作语义难以跨平台复用。现有 VLA 模型常绑定特定本体或依赖大量目标任务数据，跨本体迁移与少样本适配仍是痛点。",
+            "conclusion": "在六个闭环仿真设定中，离散策略比连续策略收敛更快、平均成功率更高（56.77% 对 49.71%）。七个真机任务上，离散策略无需任务特定后训练达到 87.76% 平均进度分；后训练后连续策略在七任务基准超过 π0.5（94.52% 对 86.25%），在 11 任务双臂基准为 79.07% 对 69.41%。离散初始化的连续策略从 Piper 到 Piper-X 零样本迁移五项任务平均 63.28%；有目标机器人示范时，Franka Panda 为 89.2%，移动双臂平台为 92.94%。预训练不含 Unitree G1 数据，有限示范后训练后三项人形任务平均 70.24%，π0.5 为 11.00%。",
+            "method": "输入包括机器人状态、URDF 描述的运动学结构以及标定相机观测；模型先把关节轴、坐标系和工具中心点统一，再将运动学图编码为共享三维表示，使不同本体在同一动作空间中规划。连续版用扩散模型生成动作块，离散版用残差 FSQ 加延迟自回归输出动作 token。两版均在超过 10,000 小时的真实机器人、仿真和人类操作数据上预训练，覆盖 15 类本体。已验证的改进来自共享动作空间与大规模多本体预训练：离散版在仿真中收敛更快、成功率更高，连续版在后训练后于七任务和 11 任务双臂基准上超过 π0.5。",
+            "takeaways": "若要在多型号机械臂产线或移动双臂平台上部署，可先用共享动作空间预训练，再以少量目标机器人示范后训练；材料显示 Franka Panda 达 89.2%、移动双臂平台达 92.94%。跨本体零样本迁移已有条件性证据：离散初始化的连续策略从 Piper 到 Piper-X 五项任务平均 63.28%，但需目标本体示范才能进一步提升。人形场景中，Unitree G1 未参与预训练，仅有限示范后训练即达 70.24% 平均进度分，说明共享表示有迁移潜力，但真机长期稳定性、安全性和更多任务泛化仍需验证。"
+          }
+        },
+        "en": {
+          "title": "HoloBrain-0.5 Technical Report",
+          "summary": "HoloBrain-0.5 is a family of vision-language-action (VLA) models for manipulation across robot embodiments. The policies plan in a shared action space using robot state, kinematic structure, and calibrated camera observations. The work standardizes joint axes, coordinate frames, and tool-center points in URDF robot descriptions and encodes their kinematic graphs in a shared 3D representation. The continuous variant generates action chunks by diffusion, while the discrete variant uses residual finite scalar quantization (FSQ) and delayed autoregression. Both policies are pretrained on over 10,000 hours of real-robot, simulation, and human-manipulation data spanning 15 embodiment categories. Across six closed-loop simulation settings, the discrete policy converges faster and reaches a higher mean success rate than the continuous policy (56.77% vs. 49.71%). On seven real-robot tasks, it achieves a mean progress score of 87.76% without task-specific post-training. After post-training, the continuous policy outperforms π0.5 on the seven-task benchmark (94.52% vs. 86.25%) and an 11-task dual-arm benchmark (79.07% vs. 69.41%). The discrete-initialized continuous policy transfers five tasks zero-shot from Piper to Piper-X, scoring 63.28% on average. With target-robot demonstrations, the continuous policy scores 89.2% on Franka Panda and 92.94% on a mobile dual-arm platform. Although pretraining includes no Unitree G1 data, post-training with limited G1 demonstrations yields a mean progress score of 70.24% across three humanoid tasks, compared with 11.00% for π0.5.",
+          "lede": "HoloBrain-0.5 places manipulation policies for multiple robot types in one VLA framework via a shared action space and unified kinematic representation, reporting cross-embodiment transfer results in simulation and on several real platforms.",
+          "tags": [
+            "vision-language-action models",
+            "multi-embodiment robot manipulation",
+            "robot pretraining"
+          ],
+          "sections": {
+            "background": "Multi-embodiment robot manipulation requires policies to understand different robots' joints, coordinate frames, and camera calibration; otherwise the same action semantics are hard to reuse across platforms. Existing VLA models are often tied to a specific embodiment or depend on large task-specific datasets, leaving cross-embodiment transfer and few-shot adaptation as open pain points.",
+            "conclusion": "Across six closed-loop simulation settings, the discrete policy converges faster and reaches a higher mean success rate than the continuous policy (56.77% vs. 49.71%). On seven real-robot tasks, the discrete policy reaches a mean progress score of 87.76% without task-specific post-training; after post-training, the continuous policy outperforms π0.5 on the seven-task benchmark (94.52% vs. 86.25%) and on an 11-task dual-arm benchmark (79.07% vs. 69.41%). The discrete-initialized continuous policy transfers five tasks zero-shot from Piper to Piper-X at 63.28% on average; with target-robot demonstrations, it scores 89.2% on Franka Panda and 92.94% on a mobile dual-arm platform. Pretraining excludes Unitree G1 data, yet post-training with limited demonstrations yields 70.24% mean progress across three humanoid tasks, versus 11.00% for π0.5.",
+            "method": "Inputs are robot state, kinematic structure from URDF descriptions, and calibrated camera observations; the model first unifies joint axes, coordinate frames, and tool-center points, then encodes the kinematic graph into a shared 3D representation so different embodiments plan in one action space. The continuous variant generates action chunks with diffusion, while the discrete variant emits action tokens via residual FSQ and delayed autoregression. Both are pretrained on over 10,000 hours of real-robot, simulation, and human-manipulation data covering 15 embodiment categories. The validated gains come from the shared action space and large multi-embodiment pretraining: the discrete variant converges faster and succeeds more often in simulation, and the continuous variant beats π0.5 on the seven-task and 11-task dual-arm benchmarks after post-training.",
+            "takeaways": "For deployment on multi-model arm production lines or mobile dual-arm platforms, one can pretrain with the shared action space and then post-train with a small set of target-robot demonstrations; the material reports 89.2% on Franka Panda and 92.94% on a mobile dual-arm platform. Zero-shot cross-embodiment transfer has conditional evidence: the discrete-initialized continuous policy averages 63.28% on five Piper-to-Piper-X tasks, but target-embodiment demonstrations are needed for further gains. In humanoid settings, Unitree G1 is absent from pretraining yet reaches 70.24% mean progress after limited-demonstration post-training, suggesting transfer potential of the shared representation; long-term real-robot stability, safety, and broader task generalization still require validation."
+          }
+        }
+      },
+      "id": "2611.34449",
+      "original_title": "HoloBrain-0.5 Technical Report",
+      "original_summary": "We present HoloBrain-0.5, a family of vision-language-action (VLA) models for manipulation across robot embodiments. The policies plan in a shared action space using robot state, kinematic structure, and calibrated camera observations. We standardize joint axes, coordinate frames, and tool-center points in robot descriptions (URDFs) and encode their kinematic graphs in a shared 3D representation. HoloBrain-0.5-Continuous generates action chunks by diffusion, while HoloBrain-0.5-Discrete uses residual finite scalar quantization (FSQ) and delayed autoregression. We pretrain both policies on over 10,000 hours of real-robot, simulation, and human-manipulation data spanning 15 embodiment categories. Across six closed-loop simulation settings, the discrete policy converges faster and reaches a higher mean success rate than the continuous policy (56.77% vs. 49.71%). On seven real-robot tasks, it achieves a mean progress score of 87.76% without task-specific post-training. After post-training, the continuous policy outperforms $π_{0.5}$ on the seven-task benchmark (94.52% vs. 86.25%) and an 11-task dual-arm benchmark (79.07% vs. 69.41%). The discrete-initialized continuous policy transfers five tasks zero-shot from Piper to Piper-X, scoring 63.28% on average. With target-robot demonstrations, the continuous policy scores 89.2% on Franka Panda and 92.94% on a mobile dual-arm platform. Although pretraining includes no Unitree G1 data, post-training with limited G1 demonstrations yields a mean progress score of 70.24% across three humanoid tasks, compared with 11.00% for $π_{0.5}$.",
+      "url": "https://arxiv.org/abs/2611.34449v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-25T14:28:05+00:00",
+      "authors": [
+        "Xuewu Lin",
+        "Jiahao Wang",
+        "Jiawei Li",
+        "Mengdi Li",
+        "Zhengmao Sun",
+        "Yiwei Jin",
+        "Hongyu Xie",
+        "Zhengyang Feng",
+        "Kun Wu",
+        "Zihao Chen",
+        "Lianzhou Zhang",
+        "Lichao Huang",
+        "Zhizhong Su"
+      ],
+      "score": 4,
+      "versioned_id": "2611.34449v1",
+      "figure": {
+        "path": "./data/2026-11-30/figures/2611.34449.webp",
+        "caption": "Figure 1: Overview of HoloBrain-0.5. Shared multimodal features and standardized robot state condition either the continuous diffusion policy or the discrete delayed-autoregressive policy with residual-FSQ tokenizer decoding. Both produce action trajectories. Standardized robot state includes embodiment geometry. The illustrated joint frames use +x along the child link and outward +z as the rotation axis; circled dots denote axes pointing out of the page. Pretraining combines real-robot, simulation, and human-manipulation data, illustrated at right. Robot geometry, noise, trajectories, and the code grid are schematic."
+      },
+      "code_url": "https://github.com/HorizonRobotics/HoloBrain",
+      "project_url": "https://horizonrobotics.github.io/robot_lab/holobrain_0_5",
+      "pdf_url": "https://arxiv.org/pdf/2611.34449"
+    },
+    {
+      "title": "SOLVE：稀疏有序关键位姿让LLM智能体成为通用高效的机器人操作器",
+      "summary": "SOLVE是一种免训练的多模态大语言模型智能体策略：每次调用时，它写出稀疏、有序的6自由度末端执行器关键位姿序列，观察执行结果后再写下一段，由运动规划器在关键位姿之间插值。智能体自行决定关键位姿的数量与间距，兼顾长距离快速运动与精细操作。该方法在RoboDojo上达到74.5%、在RoboLab上达到84.5%，平均每回合仅1.7美元，比此前密集控制智能体策略便宜12倍；在真机上，同一智能体在16个高难度零样本任务上取得88%成功率（85次中成功75次）。",
+      "lede": "免训练的LLM智能体用稀疏有序关键位姿替代密集逐步控制，在仿真与真机上兼顾效率与成功率。",
+      "tags": [
+        "机器人操作",
+        "LLM智能体",
+        "关键位姿"
+      ],
+      "sections": {
+        "background": "基于大语言模型（LLM）的智能体在机器人操作上已有明显进展，但存在推理开销大、逐步密集控制、工具链瓶颈等问题。遥操作演示本身往往是稀疏的——DROID数据集中多数演示可压缩为少量关键位姿而非密集动作，这提示密集控制并非必要。",
+        "conclusion": "SOLVE在RoboDojo上达到74.5%、在RoboLab上达到84.5%的最先进水平，平均每回合成本1.7美元，比此前密集控制智能体策略低12倍。真机上同一智能体在16个高难度零样本任务上成功率为88%（85次中75次）。这些结果限于材料报告的仿真基准与真机设定。",
+        "method": "输入是多模态观测与任务指令，智能体每次调用输出一段稀疏、有序的6自由度末端执行器关键位姿，运动规划器在关键位姿之间插值执行。智能体自行决定关键位姿的数量与间距，从而同时覆盖长距离快速运动与精细操作。关键位姿通过稀疏深度查询进行三维定位，深度来源可以是多视角三角化、双目或单目深度等含噪渠道，智能体自身负责应对这些噪声。它还能从执行反馈中改进：反思自己的 rollout，并为每个任务蒸馏出少量规则。该方法免训练，改进来自稀疏关键位姿的粒度设计与执行反馈蒸馏，而非与旧方法的直接对照。",
+        "takeaways": "若要在真实产线或家庭场景部署，需要具备6自由度末端执行器、可用的运动规划器，以及多视角、双目或单目深度等深度来源，并接受深度噪声。免训练特性使其适合快速迁移到新任务，但每个任务仍需通过 rollout 反思蒸馏规则。距离真机大规模部署，还缺在更多任务分布与更长时程下的验证，以及深度噪声鲁棒性的系统评估；现有88%成功率仅对应材料报告的16个零样本任务。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "SOLVE：稀疏有序关键位姿让LLM智能体成为通用高效的机器人操作器",
+          "summary": "SOLVE是一种免训练的多模态大语言模型智能体策略：每次调用时，它写出稀疏、有序的6自由度末端执行器关键位姿序列，观察执行结果后再写下一段，由运动规划器在关键位姿之间插值。智能体自行决定关键位姿的数量与间距，兼顾长距离快速运动与精细操作。该方法在RoboDojo上达到74.5%、在RoboLab上达到84.5%，平均每回合仅1.7美元，比此前密集控制智能体策略便宜12倍；在真机上，同一智能体在16个高难度零样本任务上取得88%成功率（85次中成功75次）。",
+          "lede": "免训练的LLM智能体用稀疏有序关键位姿替代密集逐步控制，在仿真与真机上兼顾效率与成功率。",
+          "tags": [
+            "机器人操作",
+            "LLM智能体",
+            "关键位姿"
+          ],
+          "sections": {
+            "background": "基于大语言模型（LLM）的智能体在机器人操作上已有明显进展，但存在推理开销大、逐步密集控制、工具链瓶颈等问题。遥操作演示本身往往是稀疏的——DROID数据集中多数演示可压缩为少量关键位姿而非密集动作，这提示密集控制并非必要。",
+            "conclusion": "SOLVE在RoboDojo上达到74.5%、在RoboLab上达到84.5%的最先进水平，平均每回合成本1.7美元，比此前密集控制智能体策略低12倍。真机上同一智能体在16个高难度零样本任务上成功率为88%（85次中75次）。这些结果限于材料报告的仿真基准与真机设定。",
+            "method": "输入是多模态观测与任务指令，智能体每次调用输出一段稀疏、有序的6自由度末端执行器关键位姿，运动规划器在关键位姿之间插值执行。智能体自行决定关键位姿的数量与间距，从而同时覆盖长距离快速运动与精细操作。关键位姿通过稀疏深度查询进行三维定位，深度来源可以是多视角三角化、双目或单目深度等含噪渠道，智能体自身负责应对这些噪声。它还能从执行反馈中改进：反思自己的 rollout，并为每个任务蒸馏出少量规则。该方法免训练，改进来自稀疏关键位姿的粒度设计与执行反馈蒸馏，而非与旧方法的直接对照。",
+            "takeaways": "若要在真实产线或家庭场景部署，需要具备6自由度末端执行器、可用的运动规划器，以及多视角、双目或单目深度等深度来源，并接受深度噪声。免训练特性使其适合快速迁移到新任务，但每个任务仍需通过 rollout 反思蒸馏规则。距离真机大规模部署，还缺在更多任务分布与更长时程下的验证，以及深度噪声鲁棒性的系统评估；现有88%成功率仅对应材料报告的16个零样本任务。"
+          }
+        },
+        "en": {
+          "title": "SOLVE: Sparse, Ordered Keyposes Make LLM Agents Versatile and Efficient Robot Manipulator",
+          "summary": "SOLVE is a training-free multimodal LLM agent policy: per call it writes a sparse, ordered sequence of 6-DoF end-effector keyposes, observes the result, then writes the next, while a motion planner interpolates between them. The agent decides the number and spacing of keyposes for both fast long-range motion and fine manipulation. It reaches 74.5% on RoboDojo and 84.5% on RoboLab at only $1.7 per episode on average, 12x less than previous dense-control agent policies. On a real robot, the same agent achieves an 88% success rate (75 of 85 episodes) over 16 challenging zero-shot tasks.",
+          "lede": "A training-free LLM agent replaces dense step-by-step control with sparse ordered keyposes, balancing efficiency and success in simulation and on a real robot.",
+          "tags": [
+            "robot manipulation",
+            "LLM agents",
+            "keyposes"
+          ],
+          "sections": {
+            "background": "LLM agents have made progress in robot manipulation but suffer from expensive inference, dense step-by-step control, and tool bottlenecks. Teleoperated demonstrations are themselves sparse: most demonstrations in DROID can be compressed into a few keyposes instead of dense actions, suggesting dense control is unnecessary.",
+            "conclusion": "SOLVE reaches state-of-the-art performance of 74.5% on RoboDojo and 84.5% on RoboLab, at $1.7 per episode on average, 12x less than previous dense-control agent policies. On a real robot, the same agent achieves an 88% success rate (75 of 85 episodes) over 16 challenging zero-shot tasks. These results are limited to the simulated benchmarks and real-robot setting reported in the material.",
+            "method": "The input is multimodal observation plus task instruction; each call the agent outputs a sparse, ordered sequence of 6-DoF end-effector keyposes, and a motion planner interpolates between them. The agent decides the number and spacing of keyposes, covering both fast long-range motion and fine manipulation. Keyposes are grounded via sparse depth queries whose sources may be noisy, such as multi-view triangulation, stereo, or monocular depth, and the agent copes with that noise itself. It also improves from execution feedback by reflecting on its own rollouts and distilling a few rules per task. The method is training-free; its gains come from the sparse keypose granularity and feedback distillation rather than a direct comparison against prior methods.",
+            "takeaways": "Deployment in a real production line or home setting would require a 6-DoF end-effector, an available motion planner, and a depth source such as multi-view, stereo, or monocular depth, with tolerance for depth noise. Being training-free makes it suitable for fast transfer to new tasks, though each task still needs rollout reflection to distill rules. Before large-scale real-robot deployment, validation across more task distributions and longer horizons is missing, as is systematic evaluation of depth-noise robustness; the reported 88% success rate covers only the 16 zero-shot tasks in the material."
+          }
+        }
+      },
+      "id": "2611.34750",
+      "original_title": "SOLVE: Sparse, Ordered Keyposes Make LLM Agents Versatile and Efficient Robot Manipulator",
+      "original_summary": "LLM agents have made remarkable progress in robot manipulation, yet they suffer from expensive inference, dense step-by-step control, and tool bottlenecks. We introduce SOLVE, a training-free, versatile and efficient agent policy: a multimodal LLM agent writes a sparse, ordered sequence of 6-DoF end-effector keyposes per call, observes the result, and writes the next, while a motion planner interpolates between them. The agent decides the number and spacing of keyposes for both fast long-range motion and fine-grained manipulation. This granularity matches the sparsity of teleoperated manipulation: most demonstrations in DROID can be compressed into a few keyposes instead of dense actions. SOLVE grounds keyposes with sparse depth queries answered by noisy sources, such as multi-view triangulation, stereo, or monocular depth, and copes with that noise itself. It also improves from execution feedback, reflecting on its own rollouts and distilling a few rules per task. SOLVE reaches state-of-the-art performance of 74.5% on RoboDojo and 84.5% on RoboLab, with only $1.7 per episode on average, 12x less than previous dense-control agent policies. On a real robot, the same agent achieves an 88% success rate (75 of 85 episodes) over 16 challenging zero-shot tasks. Our project page is at https://serenos.github.io/solve-website.",
+      "url": "https://arxiv.org/abs/2611.34750v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-25T17:25:17+00:00",
+      "authors": [
+        "Xiang Li",
+        "Hongyu Zhou",
+        "Ya-Li Li",
+        "Tao Li",
+        "Rui Zhang",
+        "Junjie Lai",
+        "Weihua Zhang",
+        "Shengjin Wang"
+      ],
+      "score": 4,
+      "versioned_id": "2611.34750v1",
+      "figure": {
+        "path": "./data/2026-11-30/figures/2611.34750.webp",
+        "caption": "Figure 4: Three settings, three robots, one agent. RoboDojo-Sim tests precision, long horizons and memory with two ARX-X5 arms, RoboLab tests unseen objects and instructions on a single Franka without demonstrations, and the real UR12e robot tests transfer to hardware on 16 unseen tasks. The same agent, tools and executor run in all three, with only the robot’s constants changed."
+      },
+      "attention": {
+        "hf_upvotes": 2,
+        "hf_comments": 2
+      },
+      "code_url": null,
+      "project_url": "https://serenos.github.io/solve-website",
+      "pdf_url": "https://arxiv.org/pdf/2611.34750"
+    },
+    {
+      "title": "WISER-RL：面向单次演示机器人强化学习的醒睡学习机制",
+      "summary": "WISER-RL 是一个复合强化学习框架，把有人辅助的练习转化为自主控制。它让机器人只从一次人类演示出发，在“清醒”阶段由 GPTDAgger 监测扩散策略采样动作之间的分歧，分歧超过阈值时由冻结的 GPT 控制器借助检索到的经验接管当前回合；在“睡眠”阶段，冲突感知经验重加权（CAER）对比视觉上匹配的成功轨迹，对冲突动作窗口降权，再通过离线优势引导强化学习同时利用成功与失败样本。最终在线 PPO 精调后，自主策略在六个 LIBERO 任务上各取得 100% 评估成功率，在两个真机任务上各取得 100% 试验成功率。",
+      "lede": "只给机器人看一次人类演示，它能否自己练成？WISER-RL 用“清醒时辅助接管、睡眠时重加权经验”的循环，把有限示范转化为自主策略，并在六个 LIBERO 任务和两个真机任务上报告了 100% 成功率。",
+      "tags": [
+        "单次演示学习",
+        "机器人强化学习",
+        "扩散策略"
+      ],
+      "sections": {
+        "background": "机器人仅凭一次人类演示学习时，自主执行往往难以成功，强化学习因此几乎得不到有效的奖励反馈，训练容易停滞。现有做法要么依赖大量演示，要么需要频繁人工干预，如何在少量示范下获得可用的自主策略是核心痛点。",
+        "conclusion": "材料报告的结果是：经过最终在线 PPO 精调后，自主策略在六个 LIBERO 任务上每次评估均达到 100% 成功率，在两个真机任务上每次试验均达到 100% 成功率。这些数字限定在文中给出的任务设定与评估条件下，不能外推到未测试的任务或环境。",
+        "method": "输入是一次人类演示以及扩散策略在回合中采样的动作。清醒阶段，GPTDAgger 监测这些采样动作之间的分歧，当分歧超过阈值时，由冻结的 GPT 控制器利用检索到的经验接管并继续该回合，从而避免回合过早失败。睡眠阶段，CAER 将视觉上匹配的成功轨迹进行对比，对与成功相冲突、且距离成功剩余步数更多的动作窗口降权。随后策略模仿重加权后的成功样本，并通过离线优势引导强化学习同时从成功和失败中学习，再进入下一轮采集，最后用在线 PPO 精调。已验证的改进来自这套“辅助接管 + 冲突感知重加权 + 离线优势学习”的组合流程，材料未提供与旧方法的对照数据。",
+        "takeaways": "若具备一次人类演示、可运行扩散策略与 GPT 控制器的计算条件，以及能记录成功与失败回合的真机或仿真环境，这套流程可用于桌面操作等需要少量示范快速起步的场景。真机部署前还需验证：在材料未覆盖的任务、物体与初始状态下成功率是否保持，以及 GPT 接管与人工监督的成本能否接受。当前 100% 的结果仅适用于文中六个 LIBERO 任务和两个真机任务的设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "WISER-RL：面向单次演示机器人强化学习的醒睡学习机制",
+          "summary": "WISER-RL 是一个复合强化学习框架，把有人辅助的练习转化为自主控制。它让机器人只从一次人类演示出发，在“清醒”阶段由 GPTDAgger 监测扩散策略采样动作之间的分歧，分歧超过阈值时由冻结的 GPT 控制器借助检索到的经验接管当前回合；在“睡眠”阶段，冲突感知经验重加权（CAER）对比视觉上匹配的成功轨迹，对冲突动作窗口降权，再通过离线优势引导强化学习同时利用成功与失败样本。最终在线 PPO 精调后，自主策略在六个 LIBERO 任务上各取得 100% 评估成功率，在两个真机任务上各取得 100% 试验成功率。",
+          "lede": "只给机器人看一次人类演示，它能否自己练成？WISER-RL 用“清醒时辅助接管、睡眠时重加权经验”的循环，把有限示范转化为自主策略，并在六个 LIBERO 任务和两个真机任务上报告了 100% 成功率。",
+          "tags": [
+            "单次演示学习",
+            "机器人强化学习",
+            "扩散策略"
+          ],
+          "sections": {
+            "background": "机器人仅凭一次人类演示学习时，自主执行往往难以成功，强化学习因此几乎得不到有效的奖励反馈，训练容易停滞。现有做法要么依赖大量演示，要么需要频繁人工干预，如何在少量示范下获得可用的自主策略是核心痛点。",
+            "conclusion": "材料报告的结果是：经过最终在线 PPO 精调后，自主策略在六个 LIBERO 任务上每次评估均达到 100% 成功率，在两个真机任务上每次试验均达到 100% 成功率。这些数字限定在文中给出的任务设定与评估条件下，不能外推到未测试的任务或环境。",
+            "method": "输入是一次人类演示以及扩散策略在回合中采样的动作。清醒阶段，GPTDAgger 监测这些采样动作之间的分歧，当分歧超过阈值时，由冻结的 GPT 控制器利用检索到的经验接管并继续该回合，从而避免回合过早失败。睡眠阶段，CAER 将视觉上匹配的成功轨迹进行对比，对与成功相冲突、且距离成功剩余步数更多的动作窗口降权。随后策略模仿重加权后的成功样本，并通过离线优势引导强化学习同时从成功和失败中学习，再进入下一轮采集，最后用在线 PPO 精调。已验证的改进来自这套“辅助接管 + 冲突感知重加权 + 离线优势学习”的组合流程，材料未提供与旧方法的对照数据。",
+            "takeaways": "若具备一次人类演示、可运行扩散策略与 GPT 控制器的计算条件，以及能记录成功与失败回合的真机或仿真环境，这套流程可用于桌面操作等需要少量示范快速起步的场景。真机部署前还需验证：在材料未覆盖的任务、物体与初始状态下成功率是否保持，以及 GPT 接管与人工监督的成本能否接受。当前 100% 的结果仅适用于文中六个 LIBERO 任务和两个真机任务的设定。"
+          }
+        },
+        "en": {
+          "title": "WISER-RL: A Wake-Sleep Learning Mechanism for Robot Reinforcement Learning from One Demonstration",
+          "summary": "WISER-RL is a composite reinforcement learning framework that turns assisted practice into autonomous control. Starting from a single human demonstration, during wake GPTDAgger monitors disagreement among actions sampled by a diffusion policy; when disagreement crosses a threshold, a frozen GPT controller uses retrieved experience to continue the episode. During sleep, Conflict-Aware Experience Reweighting (CAER) compares visually matched successful trajectories and downweights conflicting action windows, after which the policy imitates reweighted successes and learns from both successes and failures through offline advantage-guided RL. After final online PPO refinement, the autonomous policy succeeded in 100% of evaluations on each of six LIBERO tasks and 100% of trials on each of two real-robot tasks.",
+          "lede": "Can a robot learn from watching a human just once? WISER-RL alternates assisted takeover during wake with experience reweighting during sleep to turn limited demonstrations into an autonomous policy, reporting 100% success on six LIBERO tasks and two real-robot tasks.",
+          "tags": [
+            "one-demonstration learning",
+            "robot reinforcement learning",
+            "diffusion policy"
+          ],
+          "sections": {
+            "background": "When a robot learns from only one human demonstration, its own executions rarely succeed, so reinforcement learning receives little useful reward feedback and training stalls. Existing approaches tend to rely on many demonstrations or frequent human intervention; obtaining a usable autonomous policy from very few demonstrations is the central pain point.",
+            "conclusion": "The reported results are that after final online PPO refinement, the autonomous policy reached 100% success in every evaluation on each of six LIBERO tasks and 100% success in every trial on each of two real-robot tasks. These numbers are limited to the task settings and evaluation conditions described in the material and should not be extrapolated to untested tasks or environments.",
+            "method": "The input is one human demonstration plus the actions sampled by a diffusion policy during an episode. During wake, GPTDAgger monitors disagreement among these sampled actions; when disagreement exceeds a threshold, a frozen GPT controller uses retrieved experience to take over and continue the episode, preventing premature failure. During sleep, CAER compares visually matched successful trajectories and downweights conflicting action windows that have more steps remaining to success. The policy then imitates the reweighted successes and learns from both successes and failures via offline advantage-guided RL before the next collection round, followed by final online PPO refinement. The validated improvement comes from this combination of assisted takeover, conflict-aware reweighting, and offline advantage learning; the material provides no comparison against prior methods.",
+            "takeaways": "Given one human demonstration, compute able to run a diffusion policy and a GPT controller, and an environment that records successful and failed episodes, this pipeline could support scenarios such as tabletop manipulation that need a quick start from very few demonstrations. Before real-robot deployment, it remains to verify whether success rates hold on tasks, objects, and initial states not covered by the material, and whether the cost of GPT takeover and human supervision is acceptable. The reported 100% results apply only to the six LIBERO tasks and two real-robot tasks in the described settings."
+          }
+        }
+      },
+      "id": "2611.34043",
+      "original_title": "WISER-RL: A Wake-Sleep Learning Mechanism for Robot Reinforcement Learning from One Demonstration",
+      "original_summary": "A robot learning from one human demonstration may rarely succeed on its own, leaving reinforcement learning (RL) with little reward feedback. We introduce WISER-RL ({W}ake--sleep policy improvement loop, {I}mitation, and {S}elective {E}xperience {R}eplay), a composite reinforcement learning framework that turns assisted practice into autonomous control. During wake, GPTDAgger monitors disagreement among actions sampled by a diffusion policy. When disagreement crosses a threshold, a frozen GPT controller uses retrieved experience to continue the episode. During sleep, Conflict-Aware Experience Reweighting (CAER) compares visually matched successful trajectories and downweights conflicting action windows with more steps remaining to success. The policy imitates the reweighted successes and learns from both successes and failures through offline advantage-guided RL before collecting the next round. After final online PPO refinement, the autonomous policy succeeded in 100% evaluations on each of six LIBERO tasks and 100% trials on each of two real-robot tasks.",
+      "url": "https://arxiv.org/abs/2611.34043v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-25T09:22:42+00:00",
+      "authors": [
+        "Kwunhang Wong",
+        "Yang Bai",
+        "Qingyang Bao",
+        "Liudi Yang",
+        "Chenzhi Liu",
+        "Jiehong Lin",
+        "Wei Huang",
+        "Lin Li",
+        "Ziyuan Liu",
+        "Yujie Yang",
+        "Gitta Kutyniok",
+        "Zhongrui Wang",
+        "Xiaojuan Qi"
+      ],
+      "score": 4,
+      "versioned_id": "2611.34043v1",
+      "figure": {
+        "path": "./data/2026-11-30/figures/2611.34043.webp",
+        "caption": "Figure 7: Real-robot results. Task keyframes, autonomous offline success (a,b), and GPT token usage (c). Dotted black lines denote GPT-assisted collection success; round 0 is bootstrap."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2611.34043"
+    },
+    {
+      "title": "FreshVLA：面向视觉-语言-动作模型的频率正则化时间尺度分层潜在动作",
+      "summary": "FreshVLA 提出一种频率引导、对动态敏感的学习范式，从无动作视频中获取时间分层的连续潜在动作，用于视觉-语言-动作（VLA）策略。它用高通先验把视觉变化编码引导到动态区域，并通过跨时间尺度采样与频域正则化，把潜在动作分为粗粒度任务进度和细粒度执行动态。策略训练时冻结预训练潜在动作编码器，用潜在动作与机器人动作的联合流匹配迁移到控制。LIBERO 平均成功率 98.2%，LIBERO-Long 98.0%（比 GR00T-N1.6 高 3.6%），CALVIN 平均序列长度 4.52，零样本 LIBERO-PLUS 总体成功率 80.4%；35 步动作回归的相对误差降幅比分层离散对照高 51.3 个百分点；真机平均成功率比 π_{0.5} 高 7.5%。",
+      "lede": "FreshVLA 用频率引导和跨时间尺度分层，把无动作视频中的潜在动作变成更适合长时程机器人控制的表示。",
+      "tags": [
+        "视觉-语言-动作模型",
+        "潜在动作学习",
+        "分层表示"
+      ],
+      "sections": {
+        "background": "从无动作视频学习可复用潜在动作，是提升 VLA 策略的常见思路，但以重建为目标的潜在动作未必有利于策略学习：它可能把与任务无关的静态外观和场景身份一起编码进来，也可能在有限的离散码中把缓慢变化的任务进度与细粒度执行动态纠缠在一起。这会让策略难以区分“做到哪一步”和“当前怎么动”，尤其影响长时程行为。",
+        "conclusion": "在材料报告的设定内，FreshVLA 在 LIBERO 上平均成功率 98.2%，LIBERO-Long 上 98.0%，后者比 GR00T-N1.6 高 3.6%；CALVIN 平均序列长度 4.52；零样本 LIBERO-PLUS 总体成功率 80.4%。35 步动作回归中，其相对误差降幅比分层离散对照高 51.3 个百分点；真机平均成功率比 π_{0.5} 高 7.5%。结果还显示它对视觉扰动更稳健，两个分支在低、高频运动建模上的分工更清晰。",
+        "method": "输入是无动作视频和机器人动作数据。FreshVLA 先用高通先验引导视觉变化编码，让表示更关注动态区域而非静态外观；再通过跨时间尺度采样和频域正则化，把连续潜在动作组织成粗粒度任务进度与细粒度执行动态两层。策略训练时冻结预训练潜在动作编码器，用潜在动作与机器人动作的联合流匹配把表示迁移到机器人控制。已验证的改进来自这种频率引导与分层组织：35 步回归中相对误差降幅比分层离散对照高 51.3 个百分点，说明连续分层表示在长动作序列回归上更有优势。",
+        "takeaways": "若要在真实机器人上使用，需要无动作视频用于预训练潜在动作编码器，并具备可采集机器人动作的遥操作或示范数据，以及能运行流匹配策略的推理硬件。它适合长时程操作、需要区分任务进度与执行细节的场景，例如多阶段桌面操作；但真机结论目前仅限材料报告的平台和任务，换平台前需重新验证。距离更广泛部署，还缺跨机器人本体、不同相机视角和更强视觉扰动下的系统验证，以及长时程任务中分层潜在动作是否稳定保持分工的对照实验。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "FreshVLA：面向视觉-语言-动作模型的频率正则化时间尺度分层潜在动作",
+          "summary": "FreshVLA 提出一种频率引导、对动态敏感的学习范式，从无动作视频中获取时间分层的连续潜在动作，用于视觉-语言-动作（VLA）策略。它用高通先验把视觉变化编码引导到动态区域，并通过跨时间尺度采样与频域正则化，把潜在动作分为粗粒度任务进度和细粒度执行动态。策略训练时冻结预训练潜在动作编码器，用潜在动作与机器人动作的联合流匹配迁移到控制。LIBERO 平均成功率 98.2%，LIBERO-Long 98.0%（比 GR00T-N1.6 高 3.6%），CALVIN 平均序列长度 4.52，零样本 LIBERO-PLUS 总体成功率 80.4%；35 步动作回归的相对误差降幅比分层离散对照高 51.3 个百分点；真机平均成功率比 π_{0.5} 高 7.5%。",
+          "lede": "FreshVLA 用频率引导和跨时间尺度分层，把无动作视频中的潜在动作变成更适合长时程机器人控制的表示。",
+          "tags": [
+            "视觉-语言-动作模型",
+            "潜在动作学习",
+            "分层表示"
+          ],
+          "sections": {
+            "background": "从无动作视频学习可复用潜在动作，是提升 VLA 策略的常见思路，但以重建为目标的潜在动作未必有利于策略学习：它可能把与任务无关的静态外观和场景身份一起编码进来，也可能在有限的离散码中把缓慢变化的任务进度与细粒度执行动态纠缠在一起。这会让策略难以区分“做到哪一步”和“当前怎么动”，尤其影响长时程行为。",
+            "conclusion": "在材料报告的设定内，FreshVLA 在 LIBERO 上平均成功率 98.2%，LIBERO-Long 上 98.0%，后者比 GR00T-N1.6 高 3.6%；CALVIN 平均序列长度 4.52；零样本 LIBERO-PLUS 总体成功率 80.4%。35 步动作回归中，其相对误差降幅比分层离散对照高 51.3 个百分点；真机平均成功率比 π_{0.5} 高 7.5%。结果还显示它对视觉扰动更稳健，两个分支在低、高频运动建模上的分工更清晰。",
+            "method": "输入是无动作视频和机器人动作数据。FreshVLA 先用高通先验引导视觉变化编码，让表示更关注动态区域而非静态外观；再通过跨时间尺度采样和频域正则化，把连续潜在动作组织成粗粒度任务进度与细粒度执行动态两层。策略训练时冻结预训练潜在动作编码器，用潜在动作与机器人动作的联合流匹配把表示迁移到机器人控制。已验证的改进来自这种频率引导与分层组织：35 步回归中相对误差降幅比分层离散对照高 51.3 个百分点，说明连续分层表示在长动作序列回归上更有优势。",
+            "takeaways": "若要在真实机器人上使用，需要无动作视频用于预训练潜在动作编码器，并具备可采集机器人动作的遥操作或示范数据，以及能运行流匹配策略的推理硬件。它适合长时程操作、需要区分任务进度与执行细节的场景，例如多阶段桌面操作；但真机结论目前仅限材料报告的平台和任务，换平台前需重新验证。距离更广泛部署，还缺跨机器人本体、不同相机视角和更强视觉扰动下的系统验证，以及长时程任务中分层潜在动作是否稳定保持分工的对照实验。"
+          }
+        },
+        "en": {
+          "title": "FreshVLA: Frequency-Regularized Time Scale Hierarchical Latent Actions for Vision-Language-Action Models",
+          "summary": "FreshVLA introduces a frequency-guided, dynamics-sensitive learning paradigm that acquires temporally hierarchical continuous latent actions from action-free videos for Vision-Language-Action (VLA) policies. A high-pass prior steers visual transition encoding toward dynamical regions, while cross-timescale sampling and frequency-domain regularization organize latent actions into coarse-grained task progress and fine-grained execution dynamics. During policy training, the pretrained latent action encoder is frozen and its representations are transferred to robot control through joint flow-matching of latent and robot actions. FreshVLA reaches 98.2% average success on LIBERO, 98.0% on LIBERO-Long (3.6% above GR00T-N1.6), an average sequence length of 4.52 on CALVIN, and 80.4% overall success in zero-shot LIBERO-PLUS. In 35-step action regression, its relative error reduction is 51.3 percentage points higher than a hierarchical discrete counterpart, and real-world experiments improve average success over π_{0.5} by 7.5%.",
+          "lede": "FreshVLA uses frequency guidance and cross-timescale hierarchy to turn latent actions from action-free videos into representations better suited to long-horizon robot control.",
+          "tags": [
+            "Vision-Language-Action models",
+            "latent action learning",
+            "hierarchical representations"
+          ],
+          "sections": {
+            "background": "Learning reusable latent actions from action-free videos is a common route to improving VLA policies, but reconstruction-oriented latent actions do not necessarily benefit policy learning: they may encode task-irrelevant static appearance and scene identity, or entangle slowly varying task progress with fine-grained execution dynamics in a limited discrete code. This makes it hard for a policy to separate where the task is from how to move now, especially over long horizons.",
+            "conclusion": "Within the settings reported in the material, FreshVLA achieves 98.2% average success on LIBERO and 98.0% on LIBERO-Long, the latter 3.6% above GR00T-N1.6. It reaches an average sequence length of 4.52 on CALVIN and 80.4% overall success in zero-shot LIBERO-PLUS. In 35-step action regression, its relative error reduction is 51.3 percentage points higher than a hierarchical discrete counterpart, and real-world average success is 7.5% above π_{0.5}. Results also indicate greater robustness to visual perturbations and a clearer division of roles between the two branches for low- and high-frequency motion.",
+            "method": "The inputs are action-free videos and robot action data. FreshVLA first uses a high-pass prior to guide visual transition encoding toward dynamical regions rather than static appearance, then organizes continuous latent actions into coarse-grained task progress and fine-grained execution dynamics through cross-timescale sampling and frequency-domain regularization. During policy training, the pretrained latent action encoder is frozen, and joint flow-matching of latent and robot actions transfers its representations to robot control. The verified gain comes from this frequency-guided hierarchical organization: in 35-step regression, the relative error reduction is 51.3 percentage points higher than a hierarchical discrete counterpart, indicating an advantage for continuous hierarchical representations on long action-sequence regression.",
+            "takeaways": "Deploying on a real robot would require action-free videos for pretraining the latent action encoder, robot action data from teleoperation or demonstrations, and inference hardware able to run a flow-matching policy. It is suited to long-horizon manipulation where task progress and execution detail must be separated, such as multi-stage tabletop tasks; however, real-world conclusions are limited to the platform and tasks reported in the material and need revalidation before transfer. Broader deployment still lacks systematic validation across robot embodiments, camera viewpoints, and stronger visual perturbations, as well as controlled experiments on whether the hierarchical latent actions keep their division of roles over long-horizon tasks."
+          }
+        }
+      },
+      "id": "2611.33635",
+      "original_title": "FreshVLA: Frequency-Regularized Time Scale Hierarchical Latent Actions for Vision-Language-Action Models",
+      "original_summary": "Learning reusable latent actions from action-free videos offers an effective route to improving Vision-Language-Action (VLA) policies. However, reconstruction-oriented latent actions do not necessarily benefit policy learning: as they may encode task-irrelevant static appearance with scene identity, or entangle slowly varying task progress with fine-grained execution dynamics in limited discrete code. We propose FreshVLA, a VLA framework built on a frequency-guided, dynamics-sensitive learning paradigm for acquiring temporally hierarchical continuous latent actions. FreshVLA uses a high-pass prior to guide visual transition encoding toward dynamical regions, thereby reducing reliance on static appearance cues. It further organizes latent actions into coarse-grained task progress and fine-grained execution dynamics through cross-timescale sampling and frequency-domain regularization, enhancing their capacity to represent long-horizon behaviors. During policy training, we freeze the pretrained latent action encoder and transfer its representations to robot control through joint flow-matching of latent and robot actions. FreshVLA achieves 98.2% average success on LIBERO and 98.0% on LIBERO-Long, exceeding GR00T-N1.6 on the latter by 3.6%. It also reaches an average sequence length of 4.52 on CALVIN and strong overall success rate of 80.4% in the zero-shot LIBERO-PLUS evaluation. Furthermore, FreshVLA exhibits greater robustness to visual perturbations and a more distinct division of roles between two branches in modeling low- and high-frequency motion, respectively. In 35-step action regression, it achieves a 51.3-percentage-point higher relative error reduction than its hierarchical discrete counterpart. Real-world experiments demonstrate that FreshVLA improves the average success rate over $π_{0.5}$ by 7.5%. The FreshVLA project page is available at https://freshvla.github.io/.",
+      "url": "https://arxiv.org/abs/2611.33635v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-25T02:03:41+00:00",
+      "authors": [
+        "Jiaming Liang",
+        "Yifeng Zhan",
+        "Rongyi He",
+        "Mu Li",
+        "Jiaqi Fan",
+        "Zhiyuan Zhang",
+        "Qiwei Liang",
+        "Zhengjie Zhang",
+        "Boyang Cai",
+        "Ningyuan Zhang",
+        "Xingjian Jing",
+        "Qiang Nie"
+      ],
+      "score": 4,
+      "versioned_id": "2611.33635v1",
+      "figure": {
+        "path": "./data/2026-11-30/figures/2611.33635.webp",
+        "caption": "Figure 1: FreshVLA uses a high-pass prior to extract dynamics-sensitive features and organizes them into hierarchical latent actions that capture long-horizon task progress. For policy learning, a frozen latent action encoder guides the joint denoising of latent and robot actions. Evaluations in simulation, representation analyses, and real-world manipulation demonstrate its effectiveness."
+      },
+      "attention": {
+        "github_stars": 1,
+        "github_url": "https://github.com/freshvla/freshvla"
+      },
+      "code_url": null,
+      "project_url": "https://freshvla.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2611.33635"
+    },
+    {
+      "title": "MERLoc：基于位姿检索三维高斯泼溅参考的动态环境鲁棒机器人定位",
+      "summary": "MERLoc 把一次度量三维高斯泼溅（3D Gaussian Splatting，一种用高斯点云表示场景并渲染新视角的方法）扫描转成稠密的“功能参考记忆”：按机器人形态与传感器在可通行空间内以目标密度采样参考视角并离线渲染，预先编码后推理时不再需要参考编码器；再用位姿检索按空间邻近与视线方向而非外观挑选参考，从而在有先验时绕开视觉歧义。在一个经典与四个学习型定位后端、仿真与真实动态场景中，位姿检索多数情况持平或优于外观检索，即使后者同样受先验约束；真实数据上十个后端/划分组合中有九个位置 RMSE 降低 15–60%，渲染记忆优于由运动恢复结构（SfM）位姿化的真实图像缓存。系统在 Jetson Orin NX 上以 5 Hz 板载运行，使导航策略成功穿过有人走动、物体被挪动的走廊。",
+      "lede": "MERLoc 用一次三维高斯泼溅扫描生成稠密参考记忆，并按位姿而非外观检索参考，在动态场景中把位置 RMSE 降低 15–60%，并以 5 Hz 在 Jetson Orin NX 上支撑走廊导航。",
+      "tags": [
+        "机器人定位",
+        "三维高斯泼溅",
+        "动态环境"
+      ],
+      "sections": {
+        "background": "机器人在已建图空间中工作时，需要面对走动的人和被挪动的物体仍保持准确定位。多数定位流程先用外观从少量采集的参考图像中检索候选，再与查询图像匹配；这种做法在场景变化和重复结构下很脆弱，容易匹配到外观相似但位置错误的地方。",
+        "conclusion": "作者在一个经典定位器和四个学习型定位器上，于仿真和真实动态场景中比较位姿检索与外观检索。多数情况下位姿检索持平或更好，即使外观检索也受同一先验约束；真实数据上十个后端/划分组合中有九个位置 RMSE 降低 15–60%。渲染出的参考记忆也优于用运动恢复结构（SfM）估计位姿的真实图像缓存。系统在 Jetson Orin NX 上以 5 Hz 运行，支撑导航策略穿过有人走动和物体被重新摆放的走廊。",
+        "method": "输入是一次度量三维高斯泼溅扫描，以及机器人的形态与传感器配置。系统按目标密度在可通行空间内采样参考视角并离线渲染，形成稠密的“功能参考记忆”，再预先编码，使推理时无需运行参考编码器。定位时，位姿检索依据空间邻近和视线方向选择参考，而不是比较外观；只要存在位姿先验，就能避开重复结构带来的视觉歧义。已验证的改进来自这两点：渲染记忆替代真实图像缓存，以及位姿检索替代外观检索；材料未给出与旧方法在相同条件下的全面优越性对照。",
+        "takeaways": "在已建图、人员走动且物体被挪动的室内场景（如走廊、办公区）中，若机器人已有三维高斯泼溅扫描和可用的位姿先验，MERLoc 可作为定位前端，配合导航策略使用。它需要能离线渲染并预编码参考视角的计算资源，以及 Jetson Orin NX 级别的板载算力来维持 5 Hz。距离更广泛的真机部署，还需验证在更大场景、不同传感器和长期场景变化下的表现，并确认位姿先验缺失或退化时的回退策略。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "MERLoc：基于位姿检索三维高斯泼溅参考的动态环境鲁棒机器人定位",
+          "summary": "MERLoc 把一次度量三维高斯泼溅（3D Gaussian Splatting，一种用高斯点云表示场景并渲染新视角的方法）扫描转成稠密的“功能参考记忆”：按机器人形态与传感器在可通行空间内以目标密度采样参考视角并离线渲染，预先编码后推理时不再需要参考编码器；再用位姿检索按空间邻近与视线方向而非外观挑选参考，从而在有先验时绕开视觉歧义。在一个经典与四个学习型定位后端、仿真与真实动态场景中，位姿检索多数情况持平或优于外观检索，即使后者同样受先验约束；真实数据上十个后端/划分组合中有九个位置 RMSE 降低 15–60%，渲染记忆优于由运动恢复结构（SfM）位姿化的真实图像缓存。系统在 Jetson Orin NX 上以 5 Hz 板载运行，使导航策略成功穿过有人走动、物体被挪动的走廊。",
+          "lede": "MERLoc 用一次三维高斯泼溅扫描生成稠密参考记忆，并按位姿而非外观检索参考，在动态场景中把位置 RMSE 降低 15–60%，并以 5 Hz 在 Jetson Orin NX 上支撑走廊导航。",
+          "tags": [
+            "机器人定位",
+            "三维高斯泼溅",
+            "动态环境"
+          ],
+          "sections": {
+            "background": "机器人在已建图空间中工作时，需要面对走动的人和被挪动的物体仍保持准确定位。多数定位流程先用外观从少量采集的参考图像中检索候选，再与查询图像匹配；这种做法在场景变化和重复结构下很脆弱，容易匹配到外观相似但位置错误的地方。",
+            "conclusion": "作者在一个经典定位器和四个学习型定位器上，于仿真和真实动态场景中比较位姿检索与外观检索。多数情况下位姿检索持平或更好，即使外观检索也受同一先验约束；真实数据上十个后端/划分组合中有九个位置 RMSE 降低 15–60%。渲染出的参考记忆也优于用运动恢复结构（SfM）估计位姿的真实图像缓存。系统在 Jetson Orin NX 上以 5 Hz 运行，支撑导航策略穿过有人走动和物体被重新摆放的走廊。",
+            "method": "输入是一次度量三维高斯泼溅扫描，以及机器人的形态与传感器配置。系统按目标密度在可通行空间内采样参考视角并离线渲染，形成稠密的“功能参考记忆”，再预先编码，使推理时无需运行参考编码器。定位时，位姿检索依据空间邻近和视线方向选择参考，而不是比较外观；只要存在位姿先验，就能避开重复结构带来的视觉歧义。已验证的改进来自这两点：渲染记忆替代真实图像缓存，以及位姿检索替代外观检索；材料未给出与旧方法在相同条件下的全面优越性对照。",
+            "takeaways": "在已建图、人员走动且物体被挪动的室内场景（如走廊、办公区）中，若机器人已有三维高斯泼溅扫描和可用的位姿先验，MERLoc 可作为定位前端，配合导航策略使用。它需要能离线渲染并预编码参考视角的计算资源，以及 Jetson Orin NX 级别的板载算力来维持 5 Hz。距离更广泛的真机部署，还需验证在更大场景、不同传感器和长期场景变化下的表现，并确认位姿先验缺失或退化时的回退策略。"
+          }
+        },
+        "en": {
+          "title": "MERLoc: Robust Robot Localization in Dynamic Environments with Pose-Based Retrieval over 3D Gaussian Splatting References",
+          "summary": "MERLoc turns a single metric 3D Gaussian Splatting scan into a dense Functional Reference Memory: reference views are sampled over the navigable space for the robot's morphology and sensors at a target density and rendered offline, then pre-encoded so the reference encoder is removed from inference. A pose-based retrieval strategy selects references by spatial proximity and viewing direction rather than appearance, sidestepping visual ambiguities whenever a prior exists. Across one classical and four learned localizers in simulated and real dynamic scenes, pose-based retrieval matches or outperforms appearance retrieval in most cases, even when the latter is gated by the same prior. On real data it lowers position RMSE by 15-60% in nine of ten backend/split combinations, and the rendered memory outperforms real-image caches posed by Structure-from-Motion. The system runs onboard a Jetson Orin NX at 5 Hz, enabling a navigation policy to traverse a hallway with people roaming and objects being rearranged.",
+          "lede": "MERLoc builds a dense reference memory from one 3D Gaussian Splatting scan and retrieves references by pose rather than appearance, cutting position RMSE by 15-60% in dynamic scenes and running at 5 Hz on a Jetson Orin NX to support hallway navigation.",
+          "tags": [
+            "robot localization",
+            "3D Gaussian Splatting",
+            "dynamic environments"
+          ],
+          "sections": {
+            "background": "Robots operating in previously mapped spaces must localize accurately despite moving people and rearranged objects. Most localization pipelines retrieve a sparse set of captured reference images by appearance and then match the query against them; this is brittle under scene change and repeating structures, since visually similar references may correspond to the wrong place.",
+            "conclusion": "The authors compare pose-based and appearance retrieval across one classical and four learned localizers in simulated and real dynamic scenes. Pose-based retrieval matches or outperforms appearance retrieval in most cases, even when appearance retrieval is gated by the same prior; on real data it lowers position RMSE by 15-60% in nine of ten backend/split combinations. The rendered reference memory also outperforms real-image caches posed by Structure-from-Motion (SfM). The system runs onboard a Jetson Orin NX at 5 Hz and supports a navigation policy traversing a hallway with people roaming and objects being rearranged.",
+            "method": "The input is a single metric 3D Gaussian Splatting scan plus the robot's morphology and sensor configuration. Reference views are sampled over the navigable space at a target density and rendered offline into a dense Functional Reference Memory, then pre-encoded so no reference encoder runs at inference. At localization time, pose-based retrieval selects references by spatial proximity and viewing direction instead of comparing appearance, which avoids visual ambiguity from repeating structures whenever a pose prior exists. The validated gains come from these two substitutions, rendered memory for real-image caches and pose-based for appearance-based retrieval; the material does not claim comprehensive superiority over prior methods under identical conditions.",
+            "takeaways": "In previously mapped indoor scenes with moving people and rearranged objects, such as hallways and office areas, MERLoc can serve as a localization front end for a navigation policy if a 3D Gaussian Splatting scan and a usable pose prior are available. It requires compute for offline rendering and pre-encoding of reference views, plus onboard hardware at the level of a Jetson Orin NX to sustain 5 Hz. Broader real-robot deployment still needs validation in larger scenes, with different sensors, and under long-term scene change, along with a fallback strategy when the pose prior is missing or degraded."
+          }
+        }
+      },
+      "id": "2611.34932",
+      "original_title": "MERLoc: Robust Robot Localization in Dynamic Environments with Pose-Based Retrieval over 3D Gaussian Splatting References",
+      "original_summary": "Robots operating in previously mapped spaces must localize accurately despite moving people and rearranged objects. Most localization pipelines match the query against a sparse set of captured reference images retrieved by appearance, which is brittle under scene change and repeating structures. We present MERLoc, which turns a single metric 3D Gaussian Splatting scan into a dense Functional Reference Memory. Reference views are sampled over the navigable space for the robot's morphology and sensors at a target density and rendered offline. Pre-encoding them for the chosen off-the-shelf localizer removes the reference encoder from inference. A pose-based retrieval strategy then selects references by spatial proximity and viewing direction rather than appearance, sidestepping visual ambiguities whenever a prior exists. Across one classical and four learned localizers in simulated and real dynamic scenes, pose-based retrieval matches or outperforms appearance retrieval in most cases, even when the latter is gated by the same prior. On real data, it lowers position RMSE by 15-60 % in nine of ten backend/split combinations, and the rendered memory outperforms real-image caches posed by Structure-from-Motion. The system runs onboard a Jetson Orin NX at 5 Hz, enabling a navigation policy to successfully traverse a hallway with people roaming and rearranging objects.",
+      "url": "https://arxiv.org/abs/2611.34932v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-25T18:59:23+00:00",
+      "authors": [
+        "Michael Baumgartner",
+        "Dario Mylonopoulos",
+        "Sammy Christen",
+        "Markus Gross",
+        "Moritz Bacher"
+      ],
+      "score": 4,
+      "versioned_id": "2611.34932v1",
+      "figure": {
+        "path": "./data/2026-11-30/figures/2611.34932.webp",
+        "caption": "Fig. 2: MERLoc consists of three stages: an offline scene pre-processing stage that turns the 3D Gaussian Splatting scan into the Functional Reference Memory (Sec. III-A), an online pose-based context retrieval stage (Sec. III-B), and an interchangeable backend characterized by a relative localizer (Sec. III-C). An appearance-based relocalizer handles initialization and failure recovery."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2611.34932"
+    },
+    {
+      "title": "记忆并非真实依据：在不可靠的视觉语言模型证据下修正导航权限以实现持久语义导航",
+      "summary": "在持久语义导航中，视觉语言模型（VLM）的检测漏报可能被误读为物体不存在，导致记忆被错误地用作导航目标。本文在波士顿动力Spot机器人上使用四个固定相机和持久时空视觉记忆，测量了负验证行为，发现假阴性率随物体变化、邻近重访常重现相同检测结果，且目标存在与移除实验可能产生相同漏检历史。为此，作者提出一种依赖感知、可逆的记忆更新机制，避免重复计算相关漏检，并在证据不足时停止将记忆作为直接导航目标，但不断言物体缺失；后续正面证据可恢复记忆的导航用途。在三个匹配的真实机器人决策场景中，基线方法均选择过时记忆作为导航目标，而本方法均选择语义前沿。",
+      "lede": "当VLM漏检时，机器人该相信记忆还是怀疑物体已消失？本文在Spot上揭示漏检证据的模糊性，并提出可逆的记忆权限修正方法。",
+      "tags": [
+        "持久语义导航",
+        "视觉语言模型",
+        "机器人记忆"
+      ],
+      "sections": {
+        "background": "持久记忆能帮助野外机器人减少重复搜索，但基于VLM的感知中，重复漏检可能意味着记忆过时，也可能只是检测器漏报。实验显示，假阴性率因物体而异，邻近重访常得到相同检测结果，甚至目标存在与移除时漏检历史相同，导致是否应继续用记忆导航变得模糊。",
+        "conclusion": "在波士顿动力Spot机器人上的实验表明，VLM检测漏报不能可靠推断物体缺失。所提出的依赖感知可逆记忆更新机制在三个匹配的真实机器人决策场景中均避免了将过时记忆作为导航目标，而基线方法每次都选择了过时记忆。后续正面证据可恢复记忆的导航用途。",
+        "method": "系统输入为四个固定相机的图像流、语言查询和持久时空视觉记忆。核心模块包括一个共享的机载VLM，用于记忆验证、语义前沿推理和运动感知。记忆更新机制考虑检测证据间的相关性，避免重复计算相关漏检，并在证据不支持时将记忆从直接导航目标降级，但保留可逆性。已验证的改进来自对相关漏检的依赖感知处理，以及用语义前沿替代不可靠记忆作为导航目标。",
+        "takeaways": "对于使用持久记忆的野外机器人，若VLM检测存在漏报，应修正记忆的可导航性而非断言物体缺失。部署需要机载VLM、多相机和持久记忆系统。距离真机部署还需验证在更复杂环境、不同VLM和长期运行下的稳定性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "记忆并非真实依据：在不可靠的视觉语言模型证据下修正导航权限以实现持久语义导航",
+          "summary": "在持久语义导航中，视觉语言模型（VLM）的检测漏报可能被误读为物体不存在，导致记忆被错误地用作导航目标。本文在波士顿动力Spot机器人上使用四个固定相机和持久时空视觉记忆，测量了负验证行为，发现假阴性率随物体变化、邻近重访常重现相同检测结果，且目标存在与移除实验可能产生相同漏检历史。为此，作者提出一种依赖感知、可逆的记忆更新机制，避免重复计算相关漏检，并在证据不足时停止将记忆作为直接导航目标，但不断言物体缺失；后续正面证据可恢复记忆的导航用途。在三个匹配的真实机器人决策场景中，基线方法均选择过时记忆作为导航目标，而本方法均选择语义前沿。",
+          "lede": "当VLM漏检时，机器人该相信记忆还是怀疑物体已消失？本文在Spot上揭示漏检证据的模糊性，并提出可逆的记忆权限修正方法。",
+          "tags": [
+            "持久语义导航",
+            "视觉语言模型",
+            "机器人记忆"
+          ],
+          "sections": {
+            "background": "持久记忆能帮助野外机器人减少重复搜索，但基于VLM的感知中，重复漏检可能意味着记忆过时，也可能只是检测器漏报。实验显示，假阴性率因物体而异，邻近重访常得到相同检测结果，甚至目标存在与移除时漏检历史相同，导致是否应继续用记忆导航变得模糊。",
+            "conclusion": "在波士顿动力Spot机器人上的实验表明，VLM检测漏报不能可靠推断物体缺失。所提出的依赖感知可逆记忆更新机制在三个匹配的真实机器人决策场景中均避免了将过时记忆作为导航目标，而基线方法每次都选择了过时记忆。后续正面证据可恢复记忆的导航用途。",
+            "method": "系统输入为四个固定相机的图像流、语言查询和持久时空视觉记忆。核心模块包括一个共享的机载VLM，用于记忆验证、语义前沿推理和运动感知。记忆更新机制考虑检测证据间的相关性，避免重复计算相关漏检，并在证据不支持时将记忆从直接导航目标降级，但保留可逆性。已验证的改进来自对相关漏检的依赖感知处理，以及用语义前沿替代不可靠记忆作为导航目标。",
+            "takeaways": "对于使用持久记忆的野外机器人，若VLM检测存在漏报，应修正记忆的可导航性而非断言物体缺失。部署需要机载VLM、多相机和持久记忆系统。距离真机部署还需验证在更复杂环境、不同VLM和长期运行下的稳定性。"
+          }
+        },
+        "en": {
+          "title": "Memory Is Not Ground Truth: Revising Navigation Authority under Unreliable VLM Evidence for Persistent Semantic Navigation",
+          "summary": "In persistent semantic navigation, false negatives from vision-language model (VLM) detection can be misinterpreted as object absence, causing memory to be wrongly used as a navigation goal. Using a Boston Dynamics Spot with four fixed cameras and a persistent spatio-temporal visual memory, this work measures negative-verification behavior and finds that false-negative rates vary across objects, nearby revisits often reproduce the same detector outcome, and target-present and target-removed experiments can yield identical miss histories. The authors introduce a dependence-aware, reversible memory-update mechanism that avoids double-counting correlated misses and stops using unsupported memories as direct navigation goals without claiming object absence; later positive evidence can restore a memory's use for navigation. In three matched real-robot decision contexts, a baseline selected a stale memory as its navigation objective in every case, whereas the proposed method selected semantic frontiers in all three.",
+          "lede": "When a VLM misses an object, should the robot trust its memory or suspect the object is gone? This work reveals the ambiguity of miss evidence on Spot and proposes a reversible memory-authority revision method.",
+          "tags": [
+            "persistent semantic navigation",
+            "vision-language model",
+            "robot memory"
+          ],
+          "sections": {
+            "background": "Persistent memory can reduce redundant search for field robots, but under VLM-based perception, repeated misses may indicate a stale memory or merely detector false negatives. Experiments show that false-negative rates vary by object, nearby revisits often reproduce the same detector outcome, and even target-present and target-removed trials can produce identical miss histories, making it ambiguous whether memory should continue to guide navigation.",
+            "conclusion": "Experiments on a Boston Dynamics Spot show that VLM detection misses cannot reliably infer object absence. The proposed dependence-aware reversible memory-update mechanism avoided selecting stale memories as navigation goals in all three matched real-robot decision contexts, whereas the baseline selected a stale memory in every case. Later positive evidence can restore a memory's use for navigation.",
+            "method": "The system takes image streams from four fixed cameras, language queries, and a persistent spatio-temporal visual memory as input. Core modules include a shared onboard VLM used for memory verification, semantic frontier reasoning, and in-motion perception. The memory-update mechanism accounts for correlation among detection evidence, avoids double-counting correlated misses, and demotes a memory from direct navigation goal when evidence is unsupported while remaining reversible. The validated improvement comes from dependence-aware handling of correlated misses and using semantic frontiers instead of unreliable memories as navigation goals.",
+            "takeaways": "For field robots using persistent memory, when VLM detection has false negatives, one should revise memory actionability rather than assert object absence. Deployment requires an onboard VLM, multiple cameras, and a persistent memory system. Before real-world deployment, validation is still needed under more complex environments, different VLMs, and long-term operation."
+          }
+        }
+      },
+      "id": "2611.34915",
+      "original_title": "Memory Is Not Ground Truth: Revising Navigation Authority under Unreliable VLM Evidence for Persistent Semantic Navigation",
+      "original_summary": "Vision-language models (VLMs) enable robots to reason about semantic and spatio-temporal context, verify task-relevant objects, and guide sensing and navigation. Persistent memory can reduce redundant search for field robots, but when should a memory continue to guide behavior? Repeated misses may suggest that a memory is stale. Our experiments show why this evidence can remain ambiguous under VLM-based perception. Using a Boston Dynamics Spot with four fixed cameras and a persistent spatio-temporal visual memory, we measure negative-verification behavior across targets, viewpoints, language queries, and repeated revisits. False-negative rates vary substantially across objects, nearby revisits often reproduce the same detector outcome, and some matched target-present and target-removed experiments yield identical miss histories. This ambiguity persists under changed observation geometry, identity-preserving query reformulation, and conditioning on a previously verified target image. These findings raise two questions: is the object still there, and is this memory still useful for navigation? We introduce a dependence-aware, reversible memory-update mechanism that avoids double-counting correlated misses and stops using unsupported memories as direct navigation goals without claiming that the object is absent. Later positive evidence can restore a memory's use for navigation. One resident onboard VLM is shared across memory verification, semantic frontier reasoning, and in-motion perception. In three matched real-robot decision contexts, an episode-local baseline selected a stale memory as its navigation objective in every case, whereas our method selected semantic frontiers in all three. A complementary trial re-verified the target during motion and promoted fresh memory. These results support revising memory actionability rather than interpreting failed detection as object absence.",
+      "url": "https://arxiv.org/abs/2611.34915v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-25T18:57:52+00:00",
+      "authors": [
+        "Sumukh Shrote",
+        "Shenbagaraj Kannapiran",
+        "Eric Eaton",
+        "Camillo Jose Taylor"
+      ],
+      "score": 4,
+      "versioned_id": "2611.34915v1",
+      "figure": {
+        "path": "./data/2026-11-30/figures/2611.34915.webp",
+        "caption": "Fig. 2: Persistent semantic-navigation system architecture. The robot combines four fixed cameras, persistent CLIP/FAISS visual memory, semantic frontier exploration, and a shared resident VLM. Historical observations are retrieved and strictly reverified before they can influence navigation. Negative evidence updates memory actionability from VERIFIED_ACTIVE to SUSPECT and eventually DORMANT_UNTRUSTED, while later strict positive evidence can restore navigation authority. When no trusted memory remains, the system selects a semantic frontier instead. A single resident Qwen3-VL-8B-Instruct instance is shared across target verification, memory verification, frontier reasoning, and asynchronous perception during motion."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2611.34915"
+    },
+    {
+      "title": "ELMO：通过动态分层动作分块在模仿学习中涌现的表征",
+      "summary": "机器人轨迹天然可分解为长度可变、语义意图各异的阶段，例如接近、抓取和抬起。然而，以最小化均方误差（MSE）为目标训练策略会把所有动作一视同仁，从而掩盖其语义结构。潜动作模型试图通过把动作分块压缩为潜表征来构造结构化的预测目标，但现有方法依赖两阶段训练且解码器不感知上下文，因此学到的表征是与上下文无关的运动编码（如“向下移动”），无法捕捉行为意图（如“拿起积木”）。为此，作者提出 Emergent Latent-action MOdel（ELMO），一个端到端框架，把机器人轨迹编码为有环境依据的语义编码，即把任务级行为意图锚定在当前环境中的表征。ELMO 在动态分块后的轨迹上联合训练一个视觉-语言-动作（VLA）规划器和一个以观测为条件的解码器，无需单独预训练即可学到语义有据的动作空间。在标准基准上，ELMO 在 LIBERO-Plus 上比同类先前方法高 9.6 个百分点，在 CALVIN 上平均任务长度高 0.75。此外，在 Blocks（作者构建的无捷径仿真与真实世界泛化基准）上，ELMO 达到 38.6% 的成功率，而所有基线均低于 5%，表明其能够捕捉演示中的语义结构。",
+      "lede": "ELMO 用动态分层动作分块把轨迹切成语义阶段，并端到端联合训练 VLA 规划器与观测条件解码器，让潜动作编码带上行为意图；在 LIBERO-Plus 上高 9.6 个百分点，在 Blocks 基准上成功率达 38.6%。",
+      "tags": [
+        "模仿学习",
+        "潜动作表征",
+        "机器人操作"
+      ],
+      "sections": {
+        "background": "机器人演示轨迹由语义意图不同的阶段组成，但常用的均方误差训练目标把所有动作视为同等重要，使策略难以利用这种阶段结构。已有的潜动作模型虽尝试用压缩后的动作分块作为结构化预测目标，却依赖两阶段训练，且解码器看不到上下文，学到的往往只是“向下移动”这类与意图无关的运动编码，而非“拿起积木”这类行为意图。",
+        "conclusion": "ELMO 在多个基准上取得明确提升：在 LIBERO-Plus 上比同类先前方法高 9.6 个百分点，在 CALVIN 上平均任务长度高 0.75；在作者提出的 Blocks 仿真与真实世界泛化基准上成功率为 38.6%，而所有基线均低于 5%。这些结果说明，端到端学到的、有环境依据的语义动作编码能更好反映演示中的行为结构；结论限于材料报告的这些基准与设定。",
+        "method": "输入是机器人轨迹及其对应的观测与任务信息；ELMO 先把轨迹动态切分为长度可变的动作分块，使每个分块对应一个语义阶段。框架端到端联合训练两部分：一个视觉-语言-动作（VLA）规划器负责根据任务与观测产生行为意图，一个以观测为条件的解码器把该意图落实为具体动作分块。由于解码器能看到当前观测，学到的潜编码不再是脱离上下文的运动编码，而是与当前场景绑定的语义编码。动态分块与联合训练使这一动作空间无需单独预训练即可形成，材料将改进归因于这种端到端、上下文感知的设计。",
+        "takeaways": "若要在真实机器人上使用 ELMO，需要具备带观测的演示轨迹数据，并能在训练中同时更新 VLA 规划器与观测条件解码器；其价值主要体现在需要区分“接近、抓取、抬起”等阶段的抓取与操作任务。材料只在 LIBERO-Plus、CALVIN 和 Blocks 上报告了结果，其中 Blocks 包含真实世界泛化测试，但成功率 38.6% 仍表明距离稳定部署尚有差距。要走向产业场景，还需在更多真实硬件与任务分布上验证动态分块策略和语义编码的泛化性，这些验证材料尚未提供。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "ELMO：通过动态分层动作分块在模仿学习中涌现的表征",
+          "summary": "机器人轨迹天然可分解为长度可变、语义意图各异的阶段，例如接近、抓取和抬起。然而，以最小化均方误差（MSE）为目标训练策略会把所有动作一视同仁，从而掩盖其语义结构。潜动作模型试图通过把动作分块压缩为潜表征来构造结构化的预测目标，但现有方法依赖两阶段训练且解码器不感知上下文，因此学到的表征是与上下文无关的运动编码（如“向下移动”），无法捕捉行为意图（如“拿起积木”）。为此，作者提出 Emergent Latent-action MOdel（ELMO），一个端到端框架，把机器人轨迹编码为有环境依据的语义编码，即把任务级行为意图锚定在当前环境中的表征。ELMO 在动态分块后的轨迹上联合训练一个视觉-语言-动作（VLA）规划器和一个以观测为条件的解码器，无需单独预训练即可学到语义有据的动作空间。在标准基准上，ELMO 在 LIBERO-Plus 上比同类先前方法高 9.6 个百分点，在 CALVIN 上平均任务长度高 0.75。此外，在 Blocks（作者构建的无捷径仿真与真实世界泛化基准）上，ELMO 达到 38.6% 的成功率，而所有基线均低于 5%，表明其能够捕捉演示中的语义结构。",
+          "lede": "ELMO 用动态分层动作分块把轨迹切成语义阶段，并端到端联合训练 VLA 规划器与观测条件解码器，让潜动作编码带上行为意图；在 LIBERO-Plus 上高 9.6 个百分点，在 Blocks 基准上成功率达 38.6%。",
+          "tags": [
+            "模仿学习",
+            "潜动作表征",
+            "机器人操作"
+          ],
+          "sections": {
+            "background": "机器人演示轨迹由语义意图不同的阶段组成，但常用的均方误差训练目标把所有动作视为同等重要，使策略难以利用这种阶段结构。已有的潜动作模型虽尝试用压缩后的动作分块作为结构化预测目标，却依赖两阶段训练，且解码器看不到上下文，学到的往往只是“向下移动”这类与意图无关的运动编码，而非“拿起积木”这类行为意图。",
+            "conclusion": "ELMO 在多个基准上取得明确提升：在 LIBERO-Plus 上比同类先前方法高 9.6 个百分点，在 CALVIN 上平均任务长度高 0.75；在作者提出的 Blocks 仿真与真实世界泛化基准上成功率为 38.6%，而所有基线均低于 5%。这些结果说明，端到端学到的、有环境依据的语义动作编码能更好反映演示中的行为结构；结论限于材料报告的这些基准与设定。",
+            "method": "输入是机器人轨迹及其对应的观测与任务信息；ELMO 先把轨迹动态切分为长度可变的动作分块，使每个分块对应一个语义阶段。框架端到端联合训练两部分：一个视觉-语言-动作（VLA）规划器负责根据任务与观测产生行为意图，一个以观测为条件的解码器把该意图落实为具体动作分块。由于解码器能看到当前观测，学到的潜编码不再是脱离上下文的运动编码，而是与当前场景绑定的语义编码。动态分块与联合训练使这一动作空间无需单独预训练即可形成，材料将改进归因于这种端到端、上下文感知的设计。",
+            "takeaways": "若要在真实机器人上使用 ELMO，需要具备带观测的演示轨迹数据，并能在训练中同时更新 VLA 规划器与观测条件解码器；其价值主要体现在需要区分“接近、抓取、抬起”等阶段的抓取与操作任务。材料只在 LIBERO-Plus、CALVIN 和 Blocks 上报告了结果，其中 Blocks 包含真实世界泛化测试，但成功率 38.6% 仍表明距离稳定部署尚有差距。要走向产业场景，还需在更多真实硬件与任务分布上验证动态分块策略和语义编码的泛化性，这些验证材料尚未提供。"
+          }
+        },
+        "en": {
+          "title": "ELMO: Emergent Representations in Imitation Learning via Dynamic Hierarchical Action Chunking",
+          "summary": "Robot trajectories naturally decompose into variable-length phases with distinct semantic intents, such as reaching, grasping, and lifting. However, training policies to minimize mean squared error (MSE) treats all actions as equal and obscures this semantic structure. Latent action models try to build structured prediction targets by compressing action chunks into latent representations, but existing approaches rely on two-stage training and context-blind decoders; their representations are therefore context-agnostic motion codes (e.g., \"move down\") rather than behavioral intent (e.g., \"pick up the block\"). The authors introduce the Emergent Latent-action MOdel (ELMO), an end-to-end framework that encodes robot trajectories as grounded semantic codes, i.e., representations that ground task-level behavioral intent in the current environment. ELMO jointly trains a vision-language-action (VLA) planner and an observation-conditioned decoder over dynamically chunked trajectories, learning a semantically grounded action space without separate pretraining. On standard benchmarks, ELMO outperforms comparable prior methods by 9.6 percentage points on LIBERO-Plus and by 0.75 in average task length on CALVIN. On Blocks, the authors' shortcut-free simulation and real-world generalization benchmark, ELMO reaches a 38.6% success rate while all baselines remain below 5%, indicating that it captures the semantic structure of demonstrations.",
+          "lede": "ELMO uses dynamic hierarchical action chunking to split trajectories into semantic phases and jointly trains a VLA planner with an observation-conditioned decoder, giving latent action codes behavioral intent; it gains 9.6 percentage points on LIBERO-Plus and reaches 38.6% success on the Blocks benchmark.",
+          "tags": [
+            "imitation learning",
+            "latent action representations",
+            "robot manipulation"
+          ],
+          "sections": {
+            "background": "Robot demonstrations consist of phases with different semantic intents, yet the common mean squared error training objective treats all actions equally and makes this phase structure hard to exploit. Existing latent action models compress action chunks into structured prediction targets, but they rely on two-stage training and context-blind decoders, so they tend to learn motion codes such as \"move down\" that are detached from intent rather than behavioral intent such as \"pick up the block.\"",
+            "conclusion": "ELMO reports clear gains: 9.6 percentage points over comparable prior methods on LIBERO-Plus and 0.75 higher average task length on CALVIN. On Blocks, the authors' simulation and real-world generalization benchmark, it reaches a 38.6% success rate while all baselines stay below 5%. These results indicate that end-to-end, environment-grounded semantic action codes better reflect the behavioral structure of demonstrations; the conclusions are limited to the benchmarks and settings reported in the material.",
+            "method": "The input is robot trajectories together with their observations and task information; ELMO dynamically splits trajectories into variable-length action chunks so that each chunk corresponds to a semantic phase. The framework jointly trains two parts end to end: a vision-language-action (VLA) planner that produces behavioral intent from the task and observation, and an observation-conditioned decoder that turns that intent into concrete action chunks. Because the decoder sees the current observation, the learned latent codes are tied to the scene rather than being context-free motion codes. Dynamic chunking and joint training let this action space form without separate pretraining, and the material attributes the gains to this end-to-end, context-aware design.",
+            "takeaways": "Using ELMO on a real robot would require demonstration trajectories with observations and the ability to update both the VLA planner and the observation-conditioned decoder during training; its value is most apparent in grasping and manipulation tasks that require distinguishing phases such as reaching, grasping, and lifting. The material reports results only on LIBERO-Plus, CALVIN, and Blocks, where Blocks includes real-world generalization tests, and the 38.6% success rate still indicates a gap to stable deployment. Moving toward industrial settings would require validating the dynamic chunking strategy and semantic codes on more real hardware and task distributions, which the material does not yet provide."
+          }
+        }
+      },
+      "id": "2611.34741",
+      "original_title": "ELMO: Emergent Representations In Imitation Learning Via Dynamic Hierarchical Action Chunking",
+      "original_summary": "Robot trajectories naturally decompose into variable-length phases with distinct semantic intents, such as reaching, grasping, and lifting. However, training policies to minimize MSE treats all actions as equal, obscuring their semantic structure. While latent action models attempt to create a structured prediction target by compressing action chunks into latent representations, existing approaches rely on two-stage training and context-blind decoders. Consequently, their representations are context-agnostic motion codes (e.g., \"move down\") which fail to capture behavioural intent (e.g., \"pick up the block\"). To overcome these bottlenecks, we introduce the Emergent Latent-action MOdel (ELMO), an end-to-end framework that encodes robot trajectories as grounded semantic codes -- representations that ground task-level behavioural intent in the current environment. ELMO jointly trains a VLA planner and an observation-conditioned decoder over dynamically chunked trajectories, learning a semantically grounded action space without separate pretraining. Across standard benchmarks, ELMO outperforms comparable prior methods by 9.6 percentage points on LIBERO-Plus and by 0.75 in average task length on CALVIN. Furthermore, on Blocks -- our shortcut-free simulation and real-world generalization benchmark -- ELMO reaches a 38.6% success rate while all baselines remain below 5%, demonstrating its ability to capture the semantic structure of demonstrations. Website: https://uoft-isl.github.io/elmo.github.io/",
+      "url": "https://arxiv.org/abs/2611.34741v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-25T17:19:06+00:00",
+      "authors": [
+        "Jasper Gerigk",
+        "Yang Xu",
+        "Nicholas Rhinehart",
+        "Igor Gilitschenski"
+      ],
+      "score": 4,
+      "versioned_id": "2611.34741v1",
+      "figure": {
+        "path": "./data/2026-11-30/figures/2611.34741.webp",
+        "caption": "Figure 3: Linear probe performance across kinematic and semantic attributes. ELMO encodes more semantic and context information and less motion than all baselines."
+      },
+      "attention": {
+        "github_stars": 0,
+        "github_url": "https://github.com/uoft-isl/elmo"
+      },
+      "code_url": null,
+      "project_url": "https://uoft-isl.github.io/elmo.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2611.34741"
+    },
+    {
+      "title": "M²AdaptVLA：融合多模态记忆与预测式测试时自适应的视觉-语言-动作模型",
+      "summary": "针对机器人操作中视觉与力/力矩（wrench）历史信息割裂、部署时接触动力学变化导致固定策略失效的问题，作者提出 M²AdaptVLA。该模型用测试时训练（TTT）的快速权重编码视觉历史，用上下文门控让动作专家按需读取力/力矩历史，并利用辅助的力/力矩预测损失在部署时在线更新低秩策略适配器。在需要视觉与力/力矩记忆的八项任务上，平均成功率为 82.71%，比最强基线绝对提升 31.46 个百分点。",
+      "lede": "M²AdaptVLA 把视觉记忆、力/力矩记忆与部署时在线自适应整合进一个视觉-语言-动作模型，在八项真机任务上平均成功率达 82.71%。",
+      "tags": [
+        "视觉-语言-动作模型",
+        "多模态记忆",
+        "测试时自适应"
+      ],
+      "sections": {
+        "background": "有效机器人操作既需要多模态记忆，也需要对接触动力学变化快速适应。现有策略通常只保留视觉历史或只保留力/力矩历史，容易漏掉另一模态的关键线索；即使有力/力矩记忆，固定策略在部署时接触条件改变后仍可能失效。",
+        "conclusion": "真机实验显示：TTT 记忆库在进度跟踪、场景回忆和示范跟随上优于视觉记忆基线；在接触敏感任务上，上下文门控的成功率高于直接注入或门控交叉注意力；预测式测试时自适应提升了对接触动力学变化的鲁棒性。在八项需要视觉与力/力矩记忆的任务上，M²AdaptVLA 平均成功率为 82.71%，较最强基线绝对提升 31.46 个百分点。",
+        "method": "输入是观测历史（图像帧）与力/力矩信号，输出为未来动作及力/力矩。视觉侧用测试时训练把观测历史写入快速权重，记忆库每个条目由对应帧特征与快速权重读出组合而成，从而保留比最旧保留帧更早的线索。力/力矩侧用上下文门控控制动作专家在联合去噪未来动作与力/力矩时对力/力矩历史的依赖程度。部署时，辅助的力/力矩预测损失以实测力/力矩为目标提供在线自监督，仅通过最后一步去噪反向传播来更新低秩策略适配器。",
+        "takeaways": "若机器人具备力/力矩传感与视觉输入，该方案可用于插拔、装配、擦拭等接触敏感操作，但需先验证在自身传感器噪声与任务分布下的记忆库容量和门控行为。部署时在线更新只反传最后一步去噪，计算开销可控，但仍需确认长期运行下的稳定性与安全性。目前结论限于作者报告的真机任务设定，跨本体、跨场景泛化以及更大规模任务上的表现尚待验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "M²AdaptVLA：融合多模态记忆与预测式测试时自适应的视觉-语言-动作模型",
+          "summary": "针对机器人操作中视觉与力/力矩（wrench）历史信息割裂、部署时接触动力学变化导致固定策略失效的问题，作者提出 M²AdaptVLA。该模型用测试时训练（TTT）的快速权重编码视觉历史，用上下文门控让动作专家按需读取力/力矩历史，并利用辅助的力/力矩预测损失在部署时在线更新低秩策略适配器。在需要视觉与力/力矩记忆的八项任务上，平均成功率为 82.71%，比最强基线绝对提升 31.46 个百分点。",
+          "lede": "M²AdaptVLA 把视觉记忆、力/力矩记忆与部署时在线自适应整合进一个视觉-语言-动作模型，在八项真机任务上平均成功率达 82.71%。",
+          "tags": [
+            "视觉-语言-动作模型",
+            "多模态记忆",
+            "测试时自适应"
+          ],
+          "sections": {
+            "background": "有效机器人操作既需要多模态记忆，也需要对接触动力学变化快速适应。现有策略通常只保留视觉历史或只保留力/力矩历史，容易漏掉另一模态的关键线索；即使有力/力矩记忆，固定策略在部署时接触条件改变后仍可能失效。",
+            "conclusion": "真机实验显示：TTT 记忆库在进度跟踪、场景回忆和示范跟随上优于视觉记忆基线；在接触敏感任务上，上下文门控的成功率高于直接注入或门控交叉注意力；预测式测试时自适应提升了对接触动力学变化的鲁棒性。在八项需要视觉与力/力矩记忆的任务上，M²AdaptVLA 平均成功率为 82.71%，较最强基线绝对提升 31.46 个百分点。",
+            "method": "输入是观测历史（图像帧）与力/力矩信号，输出为未来动作及力/力矩。视觉侧用测试时训练把观测历史写入快速权重，记忆库每个条目由对应帧特征与快速权重读出组合而成，从而保留比最旧保留帧更早的线索。力/力矩侧用上下文门控控制动作专家在联合去噪未来动作与力/力矩时对力/力矩历史的依赖程度。部署时，辅助的力/力矩预测损失以实测力/力矩为目标提供在线自监督，仅通过最后一步去噪反向传播来更新低秩策略适配器。",
+            "takeaways": "若机器人具备力/力矩传感与视觉输入，该方案可用于插拔、装配、擦拭等接触敏感操作，但需先验证在自身传感器噪声与任务分布下的记忆库容量和门控行为。部署时在线更新只反传最后一步去噪，计算开销可控，但仍需确认长期运行下的稳定性与安全性。目前结论限于作者报告的真机任务设定，跨本体、跨场景泛化以及更大规模任务上的表现尚待验证。"
+          }
+        },
+        "en": {
+          "title": "M²AdaptVLA: Multimodal Memory-Augmented Vision-Language-Action Model with Predictive Test-Time Adaptation",
+          "summary": "Robotic manipulation needs multimodal memory and rapid adaptation to shifts in contact dynamics, yet existing policies often retain only visual or only wrench history and remain fixed at deployment. M²AdaptVLA addresses this by encoding visual history in fast weights via test-time training (TTT), gating how much the action expert draws on wrench history, and using an auxiliary wrench prediction loss as online self-supervision to update low-rank policy adapters. On eight tasks requiring visual and wrench memory, it reaches a mean success rate of 82.71%, a 31.46 percentage-point absolute gain over the strongest baseline.",
+          "lede": "M²AdaptVLA combines visual memory, wrench memory, and deployment-time online adaptation in a vision-language-action model, reaching a mean success rate of 82.71% across eight real-world tasks.",
+          "tags": [
+            "vision-language-action model",
+            "multimodal memory",
+            "test-time adaptation"
+          ],
+          "sections": {
+            "background": "Effective robotic manipulation requires both multimodal memory and rapid adaptation to changes in contact dynamics. Many existing policies retain either visual or wrench history, so they may miss key cues from the other modality; even with wrench memory, fixed policies can struggle when contact conditions shift at deployment.",
+            "conclusion": "Real-world experiments show that the TTT bank outperforms visual memory baselines on progress tracking, scene recall, and demonstration following; on contact-sensitive tasks, the context gate yields higher success rates than direct injection or gated cross-attention; and predictive test-time adaptation improves robustness to shifts in contact dynamics. On eight tasks requiring visual and wrench memory, M²AdaptVLA achieves a mean success rate of 82.71%, a 31.46 percentage-point absolute gain over the strongest baseline.",
+            "method": "The model takes observation history (image frames) and wrench signals as input and outputs future actions and wrenches. On the visual side, test-time training writes observation history into fast weights, and each entry in the bounded TTT bank combines the corresponding frame's features with a readout from these weights, preserving cues older than the oldest retained frame. On the wrench side, a context gate controls how much the action expert draws on wrench history while jointly denoising future actions and wrenches. At deployment, the auxiliary wrench prediction loss provides online self-supervision against measured wrenches, updating low-rank policy adapters by backpropagating only through the final denoising step.",
+            "takeaways": "For robots with wrench sensing and visual input, this approach is applicable to contact-sensitive operations such as insertion, assembly, and wiping, but the memory bank capacity and gating behavior should first be validated under the robot's own sensor noise and task distribution. Online updates backpropagate only through the final denoising step, keeping compute manageable, yet long-run stability and safety still need confirmation. The reported conclusions are limited to the authors' real-world task settings; cross-embodiment, cross-scene generalization, and performance on larger task suites remain to be verified."
+          }
+        }
+      },
+      "id": "2611.34560",
+      "original_title": "M$^{2}$AdaptVLA: Multimodal Memory-Augmented Vision-Language-Action Model with Predictive Test-Time Adaptation",
+      "original_summary": "Effective robotic manipulation calls for multimodal memory and rapid adaptation to shifts in contact dynamics. However, many existing policies, which retain either visual or wrench history, may miss key cues from the other modality. Moreover, even with wrench memory, fixed policies can struggle when contact conditions shift at deployment. To this end, we introduce M$^{2}$AdaptVLA, a vision-language-action model that integrates visual and wrench memories with predictive test-time adaptation. For visual memory, the model uses test-time training (TTT) to encode observation history in fast weights. Each entry in the bounded TTT bank combines the corresponding frame's features with a readout from these weights, preserving cues that predate the oldest retained frame. For wrench memory, a context gate controls how much the action expert draws on wrench history as it jointly denoises future actions and wrenches. For predictive test-time adaptation, the auxiliary wrench prediction loss also provides online self-supervision. Using measured wrenches as targets, we update low-rank policy adapters by backpropagating only through the final denoising step. Real-world experiments show that the TTT bank outperforms visual memory baselines on progress tracking, scene recall, and demonstration following. On contact-sensitive tasks, the context gate yields higher success rates than direct injection or gated cross-attention. Predictive test-time adaptation improves robustness to shifts in contact dynamics. On eight tasks requiring visual and wrench memory, M$^{2}$AdaptVLA achieves a mean success rate of 82.71%, a 31.46% absolute gain over the strongest baseline. The project page is available at https://tlf-tlf.github.io/M2AdaptVLAPage/.",
+      "url": "https://arxiv.org/abs/2611.34560v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-25T15:32:21+00:00",
+      "authors": [
+        "Liufan Tan",
+        "Tong Wang",
+        "Yuehao Yin",
+        "Jian Chen",
+        "Yihang Yin",
+        "Ying Qu",
+        "Wenyu Li",
+        "Ruyi Gan",
+        "Hao Wang"
+      ],
+      "score": 4,
+      "versioned_id": "2611.34560v1",
+      "figure": {
+        "path": "./data/2026-11-30/figures/2611.34560.webp",
+        "caption": "Figure 3: Robot platforms. The TeleTwin Desktop (left) and Tianji (right) each have one front camera and two wrist cameras."
+      },
+      "code_url": null,
+      "project_url": "https://tlf-tlf.github.io/M2AdaptVLAPage/",
+      "pdf_url": "https://arxiv.org/pdf/2611.34560"
+    }
+  ]
+}

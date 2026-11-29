@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-30",
+  "total_scanned": 3106,
+  "total_unique": 18,
+  "window_count": 179,
+  "window_hours": 48,
+  "cutoff": "2026-11-27T23:02:41.642736+00:00",
+  "window_end": "2026-11-29T23:02:41.642736+00:00",
+  "scored_count": 18,
+  "qualified_count": 1,
+  "event_duplicate_count": 0,
+  "mode": "api",
+  "items": [
+    {
+      "title": "重型无人机向在建工地运送55吨太阳能板",
+      "summary": "重型无人机已在正在施工的现场完成55吨太阳能板的运送。",
+      "lede": "重型无人机在在建工地完成55吨太阳能板运送。",
+      "tags": [
+        "重型无人机",
+        "太阳能",
+        "建筑工地"
+      ],
+      "analysis": [
+        "发布方用重型无人机向一处仍在施工的现场运送了太阳能板。",
+        "运送总量为55吨。",
+        "这说明无人机已能承担工地上的重物运输任务。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "重型无人机向在建工地运送55吨太阳能板",
+          "summary": "重型无人机已在正在施工的现场完成55吨太阳能板的运送。",
+          "lede": "重型无人机在在建工地完成55吨太阳能板运送。",
+          "tags": [
+            "重型无人机",
+            "太阳能",
+            "建筑工地"
+          ],
+          "analysis": [
+            "发布方用重型无人机向一处仍在施工的现场运送了太阳能板。",
+            "运送总量为55吨。",
+            "这说明无人机已能承担工地上的重物运输任务。"
+          ]
+        },
+        "en": {
+          "title": "Heavy-lift drones deliver 55 tonnes of solar panels to live construction site",
+          "summary": "Heavy-lift drones have delivered 55 tonnes of solar panels to a site that is still under construction.",
+          "lede": "Heavy-lift drones delivered 55 tonnes of solar panels to a live construction site.",
+          "tags": [
+            "heavy-lift drones",
+            "solar panels",
+            "construction site"
+          ],
+          "analysis": [
+            "The operator used heavy-lift drones to carry solar panels to a site that is still under construction.",
+            "The total delivered was 55 tonnes.",
+            "This shows drones can now handle heavy material transport on construction sites."
+          ]
+        }
+      },
+      "id": "a8d66af6a381e29fd22ead45",
+      "original_title": "Heavy-lift drones deliver 55 tonnes of solar panels to live site",
+      "original_summary": "",
+      "url": "https://www.constructionenquirer.com/2026/11/23/heavy-lift-drones-deliver-55-tonnes-of-solar-panels-to-live-site",
+      "source": "Hacker News",
+      "published": "2026-11-29T13:58:22+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "engagement": {
+        "points": 42,
+        "comments": 14
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50687944",
+      "image": {
+        "path": "./data/2026-11-30/news_images/a8d66af6a381e29fd22ead45.webp",
+        "width": 1159,
+        "height": 800,
+        "source_url": "https://www.constructionenquirer.com/2026/11/23/heavy-lift-drones-deliver-55-tonnes-of-solar-panels-to-live-site/",
+        "image_url": "https://www.constructionenquirer.com/wp-content/uploads/Copy-of-12-Installing-Solar-Panels-1200x828.jpg",
+        "alt": ""
+      }
+    }
+  ]
+}
