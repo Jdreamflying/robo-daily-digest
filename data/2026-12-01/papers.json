@@ -1,0 +1,642 @@
+{
+  "date": "2026-12-01",
+  "total_scanned": 84,
+  "total_new": 84,
+  "total_unique": 84,
+  "paper_target_date": "2026-11-28",
+  "paper_source_date": "2026-11-27",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 84,
+  "qualified_count": 84,
+  "mode": "api",
+  "items": [
+    {
+      "title": "预测人形机器人移动操作中的身体部位参与度",
+      "summary": "人形机器人在移动操作任务中需要躯干、手臂、手腕、手和基座协同运动，各部位角色不同、时序各异。现有视觉-语言-动作模型（VLA）和世界动作模型（WAM）直接从中间表示生成高维全身动作，把“何时、以多强程度调动哪个部位”留给动作头隐式推断，可能限制学习效果。作者提出 IMPEL，在生成全身动作前显式预测动作时域内的身体部位参与度，即各部位的目标导向参与程度与手部接触状态。训练时无需标注或外部模型，通过将部位目标锚定到后续事件，从遥操作演示中恢复该信号。参与度预测器从视觉-语言特征和本体感知预测参与度，其隐表示作为先验条件输入动作头。在八个仿真移动操作任务上对比 GR00T N1.7、Ψ0、π0.5 和 DreamZero，并在 Unitree G1 真机上完成八个移动操作与站立操作任务：仿真平均成功率 74.3%，比最强基线 Ψ0 高 5.0 个百分点；真机成功率 69.4%，比所评估基线中最佳者高 14.4 个百分点。",
+      "lede": "IMPEL 让人形机器人先预测躯干、手臂、手等部位“何时参与、参与多强”，再生成全身动作；仿真成功率 74.3%，Unitree G1 真机 69.4%。",
+      "tags": [
+        "人形机器人",
+        "移动操作",
+        "视觉-语言-动作模型"
+      ],
+      "sections": {
+        "background": "人形机器人做移动操作时，躯干、手臂、手腕、手和基座要按各自节奏配合，每个部位承担不同角色。主流做法是用视觉-语言-动作模型（VLA，把视觉和语言指令直接映射为动作）或世界动作模型（WAM）从中间表示直接输出高维全身动作，但“哪个部位何时该参与、参与多强”只能由动作头隐式推断，这可能削弱模型学习移动操作的效果。",
+        "conclusion": "作者在八个仿真移动操作任务和八个 Unitree G1 真机任务（含移动操作与站立操作）上验证 IMPEL。仿真平均成功率 74.3%，比最强基线 Ψ0 高 5.0 个百分点；真机成功率 69.4%，比所评估基线中最佳者高 14.4 个百分点。这些数字限定在论文报告的仿真任务集与 G1 真机设定内。",
+        "method": "输入是视觉-语言特征和机器人本体感知。训练阶段先从遥操作演示中恢复身体部位参与度标签：把各部位的目标锚定到后续发生的事件上，因此不需要人工标注或外部模型。参与度预测器据此学习预测动作时域内每个部位的参与程度和手部接触状态。预测器的隐表示作为先验条件送入动作头，再由动作头生成全身动作。已验证的改进来自显式预测参与度这一设计，但材料未提供消融对照，因此不能断言其单独优于旧方法。",
+        "takeaways": "若要在真实人形机器人上使用，需要具备遥操作演示数据、本体感知和视觉-语言特征输入，并针对具体平台训练参与度预测器。该方法适合需要躯干、手臂与手部按时序配合的移动操作场景，例如边走边抓取或推拉；对只需站立操作的任务，收益是否同样明显尚需验证。距离真机部署还缺跨平台泛化、不同物体与接触条件下的鲁棒性，以及长期运行稳定性的验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "预测人形机器人移动操作中的身体部位参与度",
+          "summary": "人形机器人在移动操作任务中需要躯干、手臂、手腕、手和基座协同运动，各部位角色不同、时序各异。现有视觉-语言-动作模型（VLA）和世界动作模型（WAM）直接从中间表示生成高维全身动作，把“何时、以多强程度调动哪个部位”留给动作头隐式推断，可能限制学习效果。作者提出 IMPEL，在生成全身动作前显式预测动作时域内的身体部位参与度，即各部位的目标导向参与程度与手部接触状态。训练时无需标注或外部模型，通过将部位目标锚定到后续事件，从遥操作演示中恢复该信号。参与度预测器从视觉-语言特征和本体感知预测参与度，其隐表示作为先验条件输入动作头。在八个仿真移动操作任务上对比 GR00T N1.7、Ψ0、π0.5 和 DreamZero，并在 Unitree G1 真机上完成八个移动操作与站立操作任务：仿真平均成功率 74.3%，比最强基线 Ψ0 高 5.0 个百分点；真机成功率 69.4%，比所评估基线中最佳者高 14.4 个百分点。",
+          "lede": "IMPEL 让人形机器人先预测躯干、手臂、手等部位“何时参与、参与多强”，再生成全身动作；仿真成功率 74.3%，Unitree G1 真机 69.4%。",
+          "tags": [
+            "人形机器人",
+            "移动操作",
+            "视觉-语言-动作模型"
+          ],
+          "sections": {
+            "background": "人形机器人做移动操作时，躯干、手臂、手腕、手和基座要按各自节奏配合，每个部位承担不同角色。主流做法是用视觉-语言-动作模型（VLA，把视觉和语言指令直接映射为动作）或世界动作模型（WAM）从中间表示直接输出高维全身动作，但“哪个部位何时该参与、参与多强”只能由动作头隐式推断，这可能削弱模型学习移动操作的效果。",
+            "conclusion": "作者在八个仿真移动操作任务和八个 Unitree G1 真机任务（含移动操作与站立操作）上验证 IMPEL。仿真平均成功率 74.3%，比最强基线 Ψ0 高 5.0 个百分点；真机成功率 69.4%，比所评估基线中最佳者高 14.4 个百分点。这些数字限定在论文报告的仿真任务集与 G1 真机设定内。",
+            "method": "输入是视觉-语言特征和机器人本体感知。训练阶段先从遥操作演示中恢复身体部位参与度标签：把各部位的目标锚定到后续发生的事件上，因此不需要人工标注或外部模型。参与度预测器据此学习预测动作时域内每个部位的参与程度和手部接触状态。预测器的隐表示作为先验条件送入动作头，再由动作头生成全身动作。已验证的改进来自显式预测参与度这一设计，但材料未提供消融对照，因此不能断言其单独优于旧方法。",
+            "takeaways": "若要在真实人形机器人上使用，需要具备遥操作演示数据、本体感知和视觉-语言特征输入，并针对具体平台训练参与度预测器。该方法适合需要躯干、手臂与手部按时序配合的移动操作场景，例如边走边抓取或推拉；对只需站立操作的任务，收益是否同样明显尚需验证。距离真机部署还缺跨平台泛化、不同物体与接触条件下的鲁棒性，以及长期运行稳定性的验证。"
+          }
+        },
+        "en": {
+          "title": "Predicting Body-Part Engagement for Humanoid Loco-Manipulation",
+          "summary": "Humanoid loco-manipulation requires the torso, arms, wrists, hands, and base to coordinate throughout a task, with each part playing a distinct role on its own timing. Prevailing approaches use vision-language-action models (VLAs) or world action models (WAMs) to generate high-dimensional whole-body actions directly from intermediate representations, leaving the action head to implicitly infer when and how strongly each body part should engage, which can limit learning. The authors propose IMPEL, which explicitly predicts body-part engagement over the action horizon before generating whole-body actions. Body-part engagement describes each part's target-directed participation and the hands' contact state. For training, it is recovered from teleoperation demonstrations without annotation or external models by anchoring part targets to later events. An engagement forecaster predicts it from vision-language features and proprioception, and its latent representation conditions the action head as a prior. IMPEL is validated on eight simulated loco-manipulation tasks against GR00T N1.7, Ψ0, π0.5, and DreamZero, and on eight real-world Unitree G1 tasks spanning loco-manipulation and standing manipulation. It reaches 74.3% average success in simulation, 5.0 points above the strongest baseline Ψ0, and 69.4% on the real robot, 14.4 points above the best of the evaluated baselines.",
+          "lede": "IMPEL has a humanoid robot predict when and how strongly each body part should engage before generating whole-body actions, reaching 74.3% success in simulation and 69.4% on a real Unitree G1.",
+          "tags": [
+            "humanoid robots",
+            "loco-manipulation",
+            "vision-language-action models"
+          ],
+          "sections": {
+            "background": "Humanoid loco-manipulation requires the torso, arms, wrists, hands, and base to coordinate on their own timings, with each part serving a distinct role. Mainstream approaches use vision-language-action models (VLAs, which map visual and language input directly to actions) or world action models (WAMs) to output high-dimensional whole-body actions directly from intermediate representations. This leaves the action head to implicitly infer when and how strongly each body part should engage, which may limit how well such models learn loco-manipulation.",
+            "conclusion": "IMPEL is evaluated on eight simulated loco-manipulation tasks and eight real-world Unitree G1 tasks covering loco-manipulation and standing manipulation. It reaches 74.3% average success in simulation, 5.0 points above the strongest baseline Ψ0, and 69.4% on the real robot, 14.4 points above the best of the evaluated baselines. These numbers are limited to the simulated task set and G1 real-robot setting reported in the paper.",
+            "method": "The inputs are vision-language features and robot proprioception. During training, body-part engagement labels are recovered from teleoperation demonstrations by anchoring each part's target to later events, so no manual annotation or external models are needed. An engagement forecaster learns to predict each part's participation and the hands' contact state over the action horizon. Its latent representation is passed to the action head as a prior, and the action head then generates whole-body actions. The reported improvement comes from explicitly predicting engagement, but the material provides no ablation, so it cannot be claimed that this design alone outperforms prior methods.",
+            "takeaways": "Deploying on a real humanoid requires teleoperation demonstrations, proprioception, and vision-language features, plus training the engagement forecaster for the specific platform. The method suits loco-manipulation scenarios that need timed coordination of torso, arms, and hands, such as grasping or pushing while walking; whether standing-only tasks benefit as much remains to be verified. Before real-world deployment, cross-platform generalization, robustness across objects and contact conditions, and long-run stability still need validation."
+          }
+        }
+      },
+      "id": "2611.37025",
+      "original_title": "Predicting Body-Part Engagement for Humanoid Loco-Manipulation",
+      "original_summary": "Humanoid loco-manipulation requires the torso, arms, wrists, hands and base to coordinate their motions throughout a task, with each part serving a distinct role and following its own timing. The prevailing approaches use vision-language-action models (VLAs) or world action models (WAMs) to generate high-dimensional whole-body actions directly from their intermediate representations. However, this paradigm leaves the action head to implicitly infer when and how strongly each body part should engage, which can limit how well VLAs and WAMs learn loco-manipulation. We propose IMPEL to explicitly predict body-part engagement over the action horizon before generating whole-body actions. Body-part engagement describes each part's target-directed participation and the hands' contact state. For training, we recover it from teleoperation demonstrations without annotation or external models by anchoring part targets to later events. An engagement forecaster predicts it from vision-language features and proprioception, and its latent representation conditions the action head as a prior. We validate IMPEL across eight simulated loco-manipulation tasks against GR00T N1.7, $Ψ_0$, $π_{0.5}$ and DreamZero, and eight real-world Unitree G1 tasks spanning loco-manipulation and standing manipulation. IMPEL reaches 74.3% average success in simulation, 5.0 points above the strongest baseline $Ψ_0$, and 69.4% on the real robot, 14.4 points above the best of the evaluated baselines. Our project page is available at https://impel-humanoid.github.io/.",
+      "url": "https://arxiv.org/abs/2611.37025v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-27T07:35:22+00:00",
+      "authors": [
+        "Xinzhe Chen",
+        "Liangming Zhao",
+        "Xinyi Jiang",
+        "Shaozheng Zheng",
+        "Xue Ren",
+        "Qiongjie Cui",
+        "Zeyang Liu",
+        "Xingyu Chen",
+        "Xuguang Lan"
+      ],
+      "score": 5,
+      "versioned_id": "2611.37025v1",
+      "figure": {
+        "path": "./data/2026-12-01/figures/2611.37025.webp",
+        "caption": "Figure 7: Real-world tasks on a Unitree G1, five loco-manipulation tasks L1 to L5 and three standing manipulation tasks S1 to S3 that need whole-body coordination without locomotion. Each task shows four keyframes of one autonomous run of IMPEL, from left to right."
+      },
+      "code_url": null,
+      "project_url": "https://impel-humanoid.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2611.37025"
+    },
+    {
+      "title": "超越解耦控制：重新思考人形机器人的全身导航",
+      "summary": "人形机器人有望成为通用具身智能载体，但其导航系统大多沿用轮式与四足平台的解耦范式。模块化设计虽便于规模化优化，却未充分利用人形机器人感知、运动与物理交互紧密耦合的优势。本文重新审视全身人形导航，提出 HumiAct 统一框架，将高层推理规划器与共享的视觉-语言-动作策略及全身控制器耦合，实现规划、运动与操作的协同。作者构建了跨异构数据集与物理仿真的训练评估生态，并采用配对路线协议。同路线配对实验揭示视觉依赖困境：相机反馈有助于保持航向，但仅改变图像外观就会因依赖场景特定线索而降低性能。为此引入潜在动作引导，将跨具身导航与操作轨迹中的动作条件运动先验蒸馏进共享策略，在不增加推理开销的情况下降低外观敏感性。基于 GR00T，HumiAct 的单一共享策略在直接导航、规划器引导导航、操作以及导航与物理交互组合任务上优于微调基线和分别训练的专家策略，并在真实人形机器人上完成导航与交互任务验证。",
+      "lede": "HumiAct 用共享视觉-语言-动作策略耦合规划、运动与操作，并在仿真与真机上验证人形机器人全身导航。",
+      "tags": [
+        "人形机器人全身导航",
+        "视觉-语言-动作策略",
+        "潜在动作引导"
+      ],
+      "sections": {
+        "background": "人形机器人被寄望于通用具身智能，但导航系统多继承轮式与四足平台的解耦设计，将导航与操作分离。这种模块化便于优化，却未利用人形机器人感知、运动与物理交互紧密耦合的潜力，因此需要重新思考全身导航的架构。",
+        "conclusion": "在同路线配对实验中，相机反馈帮助人形机器人保持航向，但仅改变图像外观就会因依赖场景特定线索而降低性能。引入潜在动作引导后，基于 GR00T 的单一共享策略在直接导航、规划器引导导航、操作及导航与物理交互组合任务上优于微调基线和分别训练的专家策略，并在真实人形机器人上完成导航与交互任务验证。",
+        "method": "输入包括视觉观测、语言指令与规划器输出，由高层推理规划器生成任务级引导。共享的视觉-语言-动作策略与全身控制器耦合，统一输出规划、运动与操作动作。为降低外观敏感性，潜在动作引导从跨具身导航与操作轨迹中蒸馏动作条件运动先验，且不增加推理开销。已验证的改进来自共享策略与潜在动作引导的结合，实验对照为微调基线与分别训练的专家策略。",
+        "takeaways": "若人形机器人需在室内完成导航并顺手操作物体，可考虑共享策略加全身控制器的统一架构，但需具备多源导航与操作轨迹数据及物理仿真环境。硬件上需要可运行 GR00T 类策略的计算平台与全身控制接口。距离真机部署仍缺跨场景外观变化下的鲁棒性验证与更多真实任务的长时评测，现有结论限于本文报告的配对路线与真机设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "超越解耦控制：重新思考人形机器人的全身导航",
+          "summary": "人形机器人有望成为通用具身智能载体，但其导航系统大多沿用轮式与四足平台的解耦范式。模块化设计虽便于规模化优化，却未充分利用人形机器人感知、运动与物理交互紧密耦合的优势。本文重新审视全身人形导航，提出 HumiAct 统一框架，将高层推理规划器与共享的视觉-语言-动作策略及全身控制器耦合，实现规划、运动与操作的协同。作者构建了跨异构数据集与物理仿真的训练评估生态，并采用配对路线协议。同路线配对实验揭示视觉依赖困境：相机反馈有助于保持航向，但仅改变图像外观就会因依赖场景特定线索而降低性能。为此引入潜在动作引导，将跨具身导航与操作轨迹中的动作条件运动先验蒸馏进共享策略，在不增加推理开销的情况下降低外观敏感性。基于 GR00T，HumiAct 的单一共享策略在直接导航、规划器引导导航、操作以及导航与物理交互组合任务上优于微调基线和分别训练的专家策略，并在真实人形机器人上完成导航与交互任务验证。",
+          "lede": "HumiAct 用共享视觉-语言-动作策略耦合规划、运动与操作，并在仿真与真机上验证人形机器人全身导航。",
+          "tags": [
+            "人形机器人全身导航",
+            "视觉-语言-动作策略",
+            "潜在动作引导"
+          ],
+          "sections": {
+            "background": "人形机器人被寄望于通用具身智能，但导航系统多继承轮式与四足平台的解耦设计，将导航与操作分离。这种模块化便于优化，却未利用人形机器人感知、运动与物理交互紧密耦合的潜力，因此需要重新思考全身导航的架构。",
+            "conclusion": "在同路线配对实验中，相机反馈帮助人形机器人保持航向，但仅改变图像外观就会因依赖场景特定线索而降低性能。引入潜在动作引导后，基于 GR00T 的单一共享策略在直接导航、规划器引导导航、操作及导航与物理交互组合任务上优于微调基线和分别训练的专家策略，并在真实人形机器人上完成导航与交互任务验证。",
+            "method": "输入包括视觉观测、语言指令与规划器输出，由高层推理规划器生成任务级引导。共享的视觉-语言-动作策略与全身控制器耦合，统一输出规划、运动与操作动作。为降低外观敏感性，潜在动作引导从跨具身导航与操作轨迹中蒸馏动作条件运动先验，且不增加推理开销。已验证的改进来自共享策略与潜在动作引导的结合，实验对照为微调基线与分别训练的专家策略。",
+            "takeaways": "若人形机器人需在室内完成导航并顺手操作物体，可考虑共享策略加全身控制器的统一架构，但需具备多源导航与操作轨迹数据及物理仿真环境。硬件上需要可运行 GR00T 类策略的计算平台与全身控制接口。距离真机部署仍缺跨场景外观变化下的鲁棒性验证与更多真实任务的长时评测，现有结论限于本文报告的配对路线与真机设定。"
+          }
+        },
+        "en": {
+          "title": "Beyond Decoupled Control: Rethinking Whole-Body Navigation for Humanoid Robots",
+          "summary": "Humanoid robots promise general-purpose embodied intelligence, yet their navigation systems largely inherit decoupled paradigms from wheeled and quadrupedal platforms. Modular designs enable scalable optimization but underexploit the tight coupling of perception, locomotion, and physical interaction that humanoids offer. This work revisits whole-body humanoid navigation and presents HumiAct, a unified framework coupling a high-level reasoning planner with a shared vision-language-action policy and whole-body controller for coordinated planning, locomotion, and manipulation. The authors build a training and evaluation ecosystem spanning heterogeneous datasets and physics-based simulation with paired-route protocols. Paired runs on the same routes reveal a vision dependence dilemma: camera feedback helps the humanoid stay on course, yet changing image appearance alone degrades performance due to reliance on scene-specific cues. Latent action guidance distills action-conditioned motion priors from cross-embodiment navigation and manipulation trajectories into the shared policy, reducing appearance sensitivity without inference overhead. Built on GR00T, HumiAct's single shared policy outperforms fine-tuned baselines and separately trained specialists on direct navigation, planner-guided navigation, manipulation, and tasks combining navigation with physical interaction, and is validated on a real humanoid across navigation and interaction tasks.",
+          "lede": "HumiAct couples planning, locomotion, and manipulation through a shared vision-language-action policy, validated in simulation and on a real humanoid.",
+          "tags": [
+            "humanoid whole-body navigation",
+            "vision-language-action policy",
+            "latent action guidance"
+          ],
+          "sections": {
+            "background": "Humanoid robots are expected to serve as general-purpose embodied agents, but their navigation systems mostly inherit decoupled designs from wheeled and quadrupedal platforms, separating navigation from manipulation. Such modularity aids optimization yet leaves unexploited the tight coupling of perception, locomotion, and physical interaction that humanoids offer, motivating a rethink of whole-body navigation architecture.",
+            "conclusion": "In paired runs on the same routes, camera feedback helps the humanoid stay on course, but changing image appearance alone degrades performance due to reliance on scene-specific cues. With latent action guidance, a single shared policy built on GR00T outperforms fine-tuned baselines and separately trained specialists on direct navigation, planner-guided navigation, manipulation, and tasks combining navigation with physical interaction, and is validated on a real humanoid across navigation and interaction tasks.",
+            "method": "Inputs include visual observations, language instructions, and planner outputs, with a high-level reasoning planner producing task-level guidance. A shared vision-language-action policy is coupled with a whole-body controller to jointly output planning, locomotion, and manipulation actions. To reduce appearance sensitivity, latent action guidance distills action-conditioned motion priors from cross-embodiment navigation and manipulation trajectories without adding inference overhead. The validated improvement comes from combining the shared policy with latent action guidance, compared against fine-tuned baselines and separately trained specialists.",
+            "takeaways": "If a humanoid must navigate indoors while also manipulating objects along the way, a unified architecture of a shared policy plus a whole-body controller is worth considering, provided multi-source navigation and manipulation trajectory data and a physics-based simulation are available. Hardware requires a compute platform able to run a GR00T-class policy and a whole-body control interface. Before real-world deployment, robustness under cross-scene appearance changes and longer evaluations on more real tasks remain to be verified; current conclusions are limited to the paired-route and real-robot settings reported here."
+          }
+        }
+      },
+      "id": "2611.37799",
+      "original_title": "Beyond Decoupled Control: Rethinking Whole-Body Navigation for Humanoid Robots",
+      "original_summary": "Humanoid robots hold promise for general-purpose embodied intelligence, yet their navigation systems largely inherit decoupled paradigms from wheeled and quadrupedal platforms. While such modular designs enable scalable optimization, they underexploit a key advantage of humanoids: the tight coupling of perception, locomotion, and physical interaction. Realizing this potential requires rethinking the conventional separation between navigation and manipulation. In this work, we revisit whole-body humanoid navigation and present HumiAct, a unified framework that couples a high-level reasoning planner with a shared vision-language-action policy and whole-body controller for coordinated planning, locomotion, and manipulation. We establish a training and evaluation ecosystem spanning heterogeneous datasets and physics-based simulation with paired-route protocols. Paired runs on the same routes reveal a vision dependence dilemma. Camera feedback helps the humanoid stay on course, yet changing image appearance alone degrades performance due to reliance on scene-specific cues. We introduce latent action guidance to distill action-conditioned motion priors from cross-embodiment navigation and manipulation trajectories into the shared policy, reducing appearance sensitivity without inference overhead. Built on GR00T, HumiAct's single shared policy outperforms fine-tuned baselines and separately trained specialists on direct navigation, planner-guided navigation, manipulation, and tasks that combine navigation with physical interaction. We further validate the system on a real humanoid across navigation and interaction tasks. Together, HumiAct and its data-to-robot ecosystem advance humanoid navigation toward unified whole-body intelligence.",
+      "url": "https://arxiv.org/abs/2611.37799v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-27T17:32:59+00:00",
+      "authors": [
+        "Haihong Hao",
+        "Hui Zhu",
+        "Tingda Zhuang",
+        "Wenwen Luo",
+        "Chen Liang",
+        "Lei Chen",
+        "Mingfei Han",
+        "Xiaojun Chang",
+        "Zhihui Li"
+      ],
+      "score": 4,
+      "versioned_id": "2611.37799v1",
+      "figure": {
+        "path": "./data/2026-12-01/figures/2611.37799.webp",
+        "caption": "Figure 2: Overview of HumiAct. (a) A task planner updates the active language subtask using visual progress. (b) On hardware, the shared VLA predicts 30-step whole-body action chunks at 10 Hz. (c) Buffered and blended references are streamed at 50 Hz for whole-body tracking and synchronized head and hand execution. (d) Predictive prior learning, LAG transfer, and humanoid fine-tuning provide the policy weights; the teacher and alignment modules are used only during training."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2611.37799"
+    },
+    {
+      "title": "LaGarNet：用于准静态抓放衣物展平的潜在世界模型",
+      "summary": "本文提出 LaGarNet，一种面向抓放式衣物操作的目标条件循环状态空间模型（GC-RSSM），用于学习衣物在准静态抓放过程中的潜在动力学。与通常研究潜在世界模型的速度或位置控制场景不同，抓放操作是准静态的：相邻观测在时间上不连续，每次转移对应一次大幅形变。作者首先验证潜在世界模型在该设定下仍能学到有用的动力学；在衣物展平任务上，LaGarNet 达到基于网格的连续规划方法的当前最优水平，同时参数量少五倍、推理速度快一个数量级以上。借助其覆盖对齐奖励和可泛化的数据采集流程，单一策略在仿真和真实世界中展平了四种衣物。",
+      "lede": "潜在世界模型通常用于连续时序控制，本文把它搬到准静态的抓放衣物展平任务上：LaGarNet 以少五倍的参数量和快一个数量级以上的推理，达到网格规划方法的同等性能，并用单一策略在仿真与真实世界展平四种衣物。",
+      "tags": [
+        "衣物操作",
+        "潜在世界模型",
+        "机器人抓放"
+      ],
+      "sections": {
+        "background": "衣物具有大量自由度，状态-动作空间极其庞大，使基于学习的控制难以训练，衣物展平因此是机器人操作中的重大挑战。已有的基于网格的连续规划方法效果较好，但通常依赖更重的模型与更慢的推理；而潜在世界模型此前多在速度或位置控制的连续时序设定下研究，能否适用于准静态、观测不连续的抓放操作尚不清楚。",
+        "conclusion": "实验表明，潜在世界模型在准静态抓放设定下仍能学到有用的动力学。在困难的衣物展平任务上，LaGarNet 与基于网格的连续规划方法达到同等的最优性能，同时参数量少五倍、推理速度快一个数量级以上。配合覆盖对齐奖励和可泛化的数据采集流程，单一策略在仿真和真实世界中均展平了四种衣物。上述结论限于材料报告的衣物展平任务与相应设定。",
+        "method": "输入是抓放操作前后的观测序列与目标条件，模型需要预测每次抓放造成的大幅形变后的潜在状态。核心是目标条件循环状态空间模型（GC-RSSM）：它把观测编码到潜在空间，用循环结构在潜在空间中建模相邻抓放之间的状态转移，并以目标条件引导策略选择动作。由于抓放是准静态的、相邻观测在时间上不连续，模型不依赖连续时序假设，而是把每次转移视为一次大幅形变来学习。已验证的改进来自覆盖对齐奖励与可泛化的数据采集流程：前者提供更有效的训练信号，后者使数据能支撑单一策略泛化到多种衣物；与网格方法的对比显示其在更小参数量和更快推理下达到同等性能。",
+        "takeaways": "在衣物展平、布料整理等家庭或服装产业场景中，若机器人具备抓放能力并能采集抓放前后的观测数据，该方法有望以较轻的模型实现多类衣物的展平。所需条件包括可重复的抓放平台、覆盖多种衣物类型的数据采集流程，以及能提供目标条件的感知输入。距离真机部署仍需验证：在更多衣物材质与初始构型下的泛化性、真实世界中的成功率与鲁棒性，以及数据采集成本能否随衣物种类扩展。材料报告的实测结论仅限于其设定的仿真与真实世界衣物展平任务。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "LaGarNet：用于准静态抓放衣物展平的潜在世界模型",
+          "summary": "本文提出 LaGarNet，一种面向抓放式衣物操作的目标条件循环状态空间模型（GC-RSSM），用于学习衣物在准静态抓放过程中的潜在动力学。与通常研究潜在世界模型的速度或位置控制场景不同，抓放操作是准静态的：相邻观测在时间上不连续，每次转移对应一次大幅形变。作者首先验证潜在世界模型在该设定下仍能学到有用的动力学；在衣物展平任务上，LaGarNet 达到基于网格的连续规划方法的当前最优水平，同时参数量少五倍、推理速度快一个数量级以上。借助其覆盖对齐奖励和可泛化的数据采集流程，单一策略在仿真和真实世界中展平了四种衣物。",
+          "lede": "潜在世界模型通常用于连续时序控制，本文把它搬到准静态的抓放衣物展平任务上：LaGarNet 以少五倍的参数量和快一个数量级以上的推理，达到网格规划方法的同等性能，并用单一策略在仿真与真实世界展平四种衣物。",
+          "tags": [
+            "衣物操作",
+            "潜在世界模型",
+            "机器人抓放"
+          ],
+          "sections": {
+            "background": "衣物具有大量自由度，状态-动作空间极其庞大，使基于学习的控制难以训练，衣物展平因此是机器人操作中的重大挑战。已有的基于网格的连续规划方法效果较好，但通常依赖更重的模型与更慢的推理；而潜在世界模型此前多在速度或位置控制的连续时序设定下研究，能否适用于准静态、观测不连续的抓放操作尚不清楚。",
+            "conclusion": "实验表明，潜在世界模型在准静态抓放设定下仍能学到有用的动力学。在困难的衣物展平任务上，LaGarNet 与基于网格的连续规划方法达到同等的最优性能，同时参数量少五倍、推理速度快一个数量级以上。配合覆盖对齐奖励和可泛化的数据采集流程，单一策略在仿真和真实世界中均展平了四种衣物。上述结论限于材料报告的衣物展平任务与相应设定。",
+            "method": "输入是抓放操作前后的观测序列与目标条件，模型需要预测每次抓放造成的大幅形变后的潜在状态。核心是目标条件循环状态空间模型（GC-RSSM）：它把观测编码到潜在空间，用循环结构在潜在空间中建模相邻抓放之间的状态转移，并以目标条件引导策略选择动作。由于抓放是准静态的、相邻观测在时间上不连续，模型不依赖连续时序假设，而是把每次转移视为一次大幅形变来学习。已验证的改进来自覆盖对齐奖励与可泛化的数据采集流程：前者提供更有效的训练信号，后者使数据能支撑单一策略泛化到多种衣物；与网格方法的对比显示其在更小参数量和更快推理下达到同等性能。",
+            "takeaways": "在衣物展平、布料整理等家庭或服装产业场景中，若机器人具备抓放能力并能采集抓放前后的观测数据，该方法有望以较轻的模型实现多类衣物的展平。所需条件包括可重复的抓放平台、覆盖多种衣物类型的数据采集流程，以及能提供目标条件的感知输入。距离真机部署仍需验证：在更多衣物材质与初始构型下的泛化性、真实世界中的成功率与鲁棒性，以及数据采集成本能否随衣物种类扩展。材料报告的实测结论仅限于其设定的仿真与真实世界衣物展平任务。"
+          }
+        },
+        "en": {
+          "title": "LaGarNet: Latent World Models for Quasi-Static Pick-and-Place Garment Flattening",
+          "summary": "This paper presents LaGarNet, a goal-conditioned recurrent state-space model (GC-RSSM) that learns the latent dynamics of pick-and-place garment manipulation. Unlike the velocity- and position-controlled settings in which latent world models are usually studied, pick-and-place is quasi-static: consecutive observations are not temporally continuous, and each transition is a single large deformation. The authors first show that a latent world model nonetheless learns useful dynamics in this regime; on the difficult task of garment flattening, LaGarNet matches the state-of-the-art performance of mesh-based continuous planning methods while using five times fewer parameters and inferring over an order of magnitude faster. Trained with its coverage-alignment reward and a generalisable data collection procedure, a single policy flattens four garment types in both simulation and the real world.",
+          "lede": "Latent world models are usually studied in continuous-time control; this work brings them to quasi-static pick-and-place garment flattening, where LaGarNet matches mesh-based planning with five times fewer parameters and over an order of magnitude faster inference, and a single policy flattens four garment types in simulation and the real world.",
+          "tags": [
+            "garment manipulation",
+            "latent world models",
+            "robotic pick-and-place"
+          ],
+          "sections": {
+            "background": "Cloth has many degrees of freedom, yielding an enormous state-action space that makes learning-based control extremely difficult to train, so garment flattening is a grand challenge in robotic manipulation. Mesh-based continuous planning methods perform well but typically rely on heavier models and slower inference; latent world models have mostly been studied in velocity- or position-controlled continuous-time settings, leaving open whether they apply to quasi-static pick-and-place with discontinuous observations.",
+            "conclusion": "Experiments show that a latent world model still learns useful dynamics in the quasi-static pick-and-place regime. On the difficult garment flattening task, LaGarNet matches the state-of-the-art performance of mesh-based continuous planning methods while using five times fewer parameters and inferring over an order of magnitude faster. With its coverage-alignment reward and generalisable data collection procedure, a single policy flattens four garment types in both simulation and the real world. These conclusions are limited to the garment flattening task and settings reported in the material.",
+            "method": "The input is a sequence of observations before and after pick-and-place actions together with a goal condition, and the model must predict the latent state after each large deformation. The core is a goal-conditioned recurrent state-space model (GC-RSSM): it encodes observations into a latent space, models transitions between consecutive pick-and-place steps in that latent space with a recurrent structure, and uses the goal condition to guide action selection. Because pick-and-place is quasi-static and consecutive observations are not temporally continuous, the model does not assume continuous time but treats each transition as a single large deformation. The validated improvements come from the coverage-alignment reward, which provides a more effective training signal, and the generalisable data collection procedure, which lets a single policy cover multiple garment types; comparisons with mesh-based methods show equal performance with fewer parameters and faster inference.",
+            "takeaways": "In household or apparel scenarios such as garment flattening and cloth tidying, the method could help a robot with pick-and-place capability flatten multiple garment types with a lighter model, provided it can collect observations before and after each pick-and-place. Required conditions include a repeatable pick-and-place platform, a data collection procedure covering multiple garment types, and perceptual input that supplies the goal condition. Before real-world deployment, validation is still needed on generalisation to more garment materials and initial configurations, success rate and robustness in the real world, and whether data collection cost scales with garment variety. The reported empirical conclusions are limited to the simulation and real-world garment flattening tasks in the material."
+          }
+        }
+      },
+      "id": "2611.37632",
+      "original_title": "LaGarNet: Latent World Models for Quasi-Static Pick-and-Place Garment Flattening",
+      "original_summary": "Manipulating cloth is a grand challenge in robotics: its many degrees of freedom yield an enormous state-action space that makes learning-based control extremely difficult to train. We present a goal-conditioned recurrent state-space model (GC-RSSM) that learns the latent dynamics of pick-and-place garment manipulation. Unlike the velocity- and position-controlled settings in which latent world models are usually studied, high-level pick-and-place is quasi-static: consecutive observations are not temporally continuous, and each transition is a single large deformation. We first show that a latent world model nonetheless learns useful dynamics in this regime; our method LaGarNet matches the state-of-the-art performance of mesh-based continuous planning methods on the difficult task of garment flattening whilst using five times fewer parameters and inferring over an order of magnitude faster. Also trained on our coverage-alignment reward and on our generalisable data collection procedure, LaGarNet produces a single policy that flattens four garment types in both simulation and the real world",
+      "url": "https://arxiv.org/abs/2611.37632v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-27T15:44:40+00:00",
+      "authors": [
+        "Halid A. Kadi",
+        "John Oyekan",
+        "Kasim Terzic"
+      ],
+      "score": 4,
+      "versioned_id": "2611.37632v1",
+      "figure": {
+        "path": "./data/2026-12-01/figures/2611.37632.webp",
+        "caption": "Figure 9: Visual failure cases of LaGarNet in the real world. Text colour indicates the source of the failure: white for mechanical limitations, blue for oversights in our assumptions, and red for the learning process."
+      },
+      "code_url": null,
+      "project_url": "https://st-cortex-lab.github.io/projects/lagarnet/",
+      "pdf_url": "https://arxiv.org/pdf/2611.37632"
+    },
+    {
+      "title": "CogACT2：预训练简单视觉-语言-动作模型，实现强且可泛化的机器人操作",
+      "summary": "CogACT2 是一个刻意保持简单的通用机器人操作视觉-语言-动作（VLA）模型，总参数量仅 2.4B，由视觉语言模型与动作变换器组成。作者整理异构机器人演示数据，并通过稳健标定将动作统一到相机空间；同时提出 ImageAct，利用场景几何把静态图像转换为机器人运动目标以扩展监督。尽管结构简单、规模紧凑，该模型在多个仿真基准上优于多种先进模型，并在三台真实机器人上完成双臂操作与灵巧手任务的强表现。分析进一步验证了 ImageAct 的有效性，并识别出影响 VLA 性能的关键训练与推理选择。",
+      "lede": "一个只有 2.4B 参数的简单 VLA 模型，靠统一动作空间和图像转运动目标的监督，在仿真与三台真机上取得强操作表现。",
+      "tags": [
+        "视觉-语言-动作模型",
+        "机器人操作",
+        "预训练与监督"
+      ],
+      "sections": {
+        "background": "VLA 模型出现后，通用机器人操作研究越来越倾向于更复杂的模型，引入多样先验和更庞大的建模框架。这些方法结果越来越强，但代价是结构复杂、难以判断性能提升究竟来自架构还是监督与预训练。本文反过来追问：一个简单、通用的 VLA 架构，在有效监督和预训练下能走多远。",
+        "conclusion": "CogACT2 仅 2.4B 参数，却在多个仿真基准上超过多种先进模型，并在三台真实机器人上完成双臂操作和灵巧手任务。消融与分析表明 ImageAct 确实带来增益，并识别出若干关键训练与推理选择。结论说明简单 VLA 架构配合可扩展监督与有效预训练，即可获得较强的通用操作能力；但结果限于材料报告的仿真基准与三台真机设定。",
+        "method": "输入是视觉观测与语言指令，模型用视觉语言模型理解场景和任务，再由动作变换器输出机器人动作。训练数据为整理的异构机器人演示，作者通过稳健标定把不同来源的动作统一到相机空间，使混合数据可直接共同训练。为扩展监督，ImageAct 利用场景几何把静态图像转成机器人运动目标，相当于从无动作标注的图像中构造训练信号。已验证的改进主要来自 ImageAct 与上述训练、推理选择，材料未给出与旧方法逐项对照的归因。",
+        "takeaways": "在双臂操作和灵巧手场景中，若已有可标定的多来源机器人演示数据，这类紧凑 VLA 可作为通用操作策略的候选方案。部署需要相机标定、与训练一致的观测和动作空间，以及足够的异构演示或可转换的图像监督。距离真机广泛部署仍缺跨场景、跨本体的系统验证，以及材料未覆盖的安全性与长期稳定性评估；现有实测结论仅适用于文中三台真机与所报仿真基准。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "CogACT2：预训练简单视觉-语言-动作模型，实现强且可泛化的机器人操作",
+          "summary": "CogACT2 是一个刻意保持简单的通用机器人操作视觉-语言-动作（VLA）模型，总参数量仅 2.4B，由视觉语言模型与动作变换器组成。作者整理异构机器人演示数据，并通过稳健标定将动作统一到相机空间；同时提出 ImageAct，利用场景几何把静态图像转换为机器人运动目标以扩展监督。尽管结构简单、规模紧凑，该模型在多个仿真基准上优于多种先进模型，并在三台真实机器人上完成双臂操作与灵巧手任务的强表现。分析进一步验证了 ImageAct 的有效性，并识别出影响 VLA 性能的关键训练与推理选择。",
+          "lede": "一个只有 2.4B 参数的简单 VLA 模型，靠统一动作空间和图像转运动目标的监督，在仿真与三台真机上取得强操作表现。",
+          "tags": [
+            "视觉-语言-动作模型",
+            "机器人操作",
+            "预训练与监督"
+          ],
+          "sections": {
+            "background": "VLA 模型出现后，通用机器人操作研究越来越倾向于更复杂的模型，引入多样先验和更庞大的建模框架。这些方法结果越来越强，但代价是结构复杂、难以判断性能提升究竟来自架构还是监督与预训练。本文反过来追问：一个简单、通用的 VLA 架构，在有效监督和预训练下能走多远。",
+            "conclusion": "CogACT2 仅 2.4B 参数，却在多个仿真基准上超过多种先进模型，并在三台真实机器人上完成双臂操作和灵巧手任务。消融与分析表明 ImageAct 确实带来增益，并识别出若干关键训练与推理选择。结论说明简单 VLA 架构配合可扩展监督与有效预训练，即可获得较强的通用操作能力；但结果限于材料报告的仿真基准与三台真机设定。",
+            "method": "输入是视觉观测与语言指令，模型用视觉语言模型理解场景和任务，再由动作变换器输出机器人动作。训练数据为整理的异构机器人演示，作者通过稳健标定把不同来源的动作统一到相机空间，使混合数据可直接共同训练。为扩展监督，ImageAct 利用场景几何把静态图像转成机器人运动目标，相当于从无动作标注的图像中构造训练信号。已验证的改进主要来自 ImageAct 与上述训练、推理选择，材料未给出与旧方法逐项对照的归因。",
+            "takeaways": "在双臂操作和灵巧手场景中，若已有可标定的多来源机器人演示数据，这类紧凑 VLA 可作为通用操作策略的候选方案。部署需要相机标定、与训练一致的观测和动作空间，以及足够的异构演示或可转换的图像监督。距离真机广泛部署仍缺跨场景、跨本体的系统验证，以及材料未覆盖的安全性与长期稳定性评估；现有实测结论仅适用于文中三台真机与所报仿真基准。"
+          }
+        },
+        "en": {
+          "title": "CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation",
+          "summary": "CogACT2 is a deliberately simple vision-language-action (VLA) model for generalist robot manipulation with only 2.4B total parameters, combining a vision-language model with an action transformer. The authors curate heterogeneous robot demonstrations and unify their actions in camera space through robust calibration, and introduce ImageAct, which uses scene geometry to convert still images into robot motion targets for extended supervision. Despite its simplicity and compact size, the model outperforms a broad range of state-of-the-art models on diverse simulation benchmarks and achieves strong performance on three real robots for bimanual manipulation and dexterous hand tasks. Analysis confirms the effectiveness of ImageAct and identifies key training and inference choices for strong VLA performance.",
+          "lede": "A simple 2.4B-parameter VLA model achieves strong manipulation results in simulation and on three real robots by unifying action spaces and turning images into motion targets for supervision.",
+          "tags": [
+            "vision-language-action models",
+            "robot manipulation",
+            "pretraining and supervision"
+          ],
+          "sections": {
+            "background": "Since VLA models emerged, generalist robot manipulation research has increasingly favored more complex models with diverse priors and broader modeling frameworks. These approaches deliver increasingly strong results, but their complexity makes it hard to tell whether gains come from architecture or from supervision and pretraining. This work asks the reverse question: how far a simple, general-purpose VLA architecture can go with effective supervision and pretraining.",
+            "conclusion": "With only 2.4B parameters, CogACT2 outperforms a broad range of state-of-the-art models on diverse simulation benchmarks and achieves strong performance on three real robots for bimanual manipulation and dexterous hand tasks. Ablations and analysis show that ImageAct contributes gains and identify several key training and inference choices. The results indicate that simple VLA architectures can attain strong generalist manipulation through scalable supervision and effective pretraining, though findings are limited to the reported simulation benchmarks and three real-robot settings.",
+            "method": "Inputs are visual observations and language instructions; a vision-language model interprets the scene and task, and an action transformer outputs robot actions. Training uses curated heterogeneous robot demonstrations whose actions are unified in camera space through robust calibration, so mixed data can be trained jointly. To extend supervision, ImageAct uses scene geometry to convert still images into robot motion targets, effectively constructing training signals from images without action labels. The verified improvements come mainly from ImageAct and the reported training and inference choices; the material does not attribute gains to item-by-item comparisons against prior methods.",
+            "takeaways": "For bimanual manipulation and dexterous hand scenarios, a compact VLA like this is a candidate generalist policy when calibratable multi-source robot demonstrations are available. Deployment requires camera calibration, observation and action spaces consistent with training, and sufficient heterogeneous demonstrations or convertible image supervision. Broad real-world deployment still lacks systematic cross-scene and cross-embodiment validation, plus safety and long-term stability evaluation not covered here; reported results apply only to the three real robots and simulation benchmarks in the material."
+          }
+        }
+      },
+      "id": "2611.37948",
+      "original_title": "CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation",
+      "original_summary": "Since the emergence of vision-language-action (VLA) models, research in generalist robot manipulation has increasingly focused on more complex models, incorporating diverse priors and broader modeling frameworks. While they have delivered increasingly strong results, we investigate how far a simple, general-purpose VLA architecture can go through effective supervision and pretraining. We present CogACT2, a deliberately simple VLA model for generalist robot manipulation. Our model combines a vision-language model with an action transformer and contains only 2.4B total parameters. We curate heterogeneous robot demonstrations and unify their actions in camera space through robust calibration. To extend supervision, we introduce ImageAct, which uses scene geometry to convert still images into robot motion targets. Despite its simplicity and compact size, our model outperforms a broad range of state-of-the-art models on diverse simulation benchmarks and achieves strong performance across three real robots on bimanual manipulation and dexterous hand tasks. Comprehensive analysis demonstrates the effectiveness of ImageAct and identifies key training and inference choices that contribute to strong VLA performance. These results demonstrate that simple VLA architectures can achieve strong generalist manipulation capabilities through scalable supervision and effective pretraining.",
+      "url": "https://arxiv.org/abs/2611.37948v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-27T18:59:03+00:00",
+      "authors": [
+        "Yaobo Liang",
+        "Lin Luo",
+        "Chengtang Yao",
+        "Zhenhua Liu",
+        "Xi Chen",
+        "Sicheng Xu",
+        "Xingyuming Liu",
+        "Qingwen Yang",
+        "Huizhi Liang",
+        "Lingyu Kong",
+        "Zili Lin",
+        "Huanshuo Dong",
+        "Zhiyan Zhang",
+        "Qixiu Li",
+        "ZhiYuan Feng",
+        "Yuchen Lin",
+        "Yizhong Zhang",
+        "Hao Chen",
+        "Lijun Sun",
+        "Chenren Xu",
+        "Ziqing GU",
+        "Xin Jin",
+        "Baining Guo",
+        "Jiaolong Yang"
+      ],
+      "score": 4,
+      "versioned_id": "2611.37948v1",
+      "figure": {
+        "path": "./data/2026-12-01/figures/2611.37948.webp",
+        "caption": "Figure 1: Our simple and compact VLA model achieves strong performance on diverse manipulation benchmarks and real-world tasks across different robot embodiments. It is pretrained on data from public sources (none tailored to any target benchmark or real-world evaluation task)."
+      },
+      "code_url": "https://github.com/microsoft/cogact2",
+      "project_url": "https://huggingface.co/collections/microsoft/cogact2",
+      "pdf_url": "https://arxiv.org/pdf/2611.37948"
+    },
+    {
+      "title": "通过元网络动态适配实现长程组合式操作",
+      "summary": "SPELL 是一个面向长程学习的技能级参数编码框架，它把针对单个技能训练好的 LoRA 专家适配器，通过元网络在权重空间中组合成新任务所需的适配器。给定语言指令和视觉演示，元网络生成组成新任务的各技能适配器，执行时随任务进展动态激活相应适配器，无需目标任务的行动标签或测试时梯度更新。在 CALVIN、LIBERO-10 的留出任务组合、Isaac Sim 的状态依赖组合以及真实 Franka Emika Panda 平台上，SPELL 相比单体策略和非组合式适配器生成改善了长程执行表现。",
+      "lede": "SPELL 用元网络在权重空间按技能组合适配器，让 VLA 策略无需目标任务行动标签即可应对新的长程任务序列。",
+      "tags": [
+        "长程操作",
+        "技能组合",
+        "视觉-语言-行动策略"
+      ],
+      "sections": {
+        "background": "视觉-语言-行动（VLA）策略借助大规模模仿数据学会了多种机器人操作行为，但把它们迁移到新的长程任务仍然困难：单一策略必须在新任务组合中自行识别、排序并执行多个技能。现有做法难以在缺少目标任务行动标签的情况下复用已学技能，因此需要一种能在权重层面按技能组合适配的方法。",
+        "conclusion": "论文在 CALVIN 和 LIBERO-10 的留出任务组合、Isaac Sim 的状态依赖组合以及真实 Franka Emika Panda 平台上评估 SPELL。结果显示，SPELL 在长程执行上优于单体策略和非组合式适配器生成，说明技能级权重空间组合能有效复用已学专长于新的任务序列。材料未报告具体数值或百分点提升。",
+        "method": "输入是语言指令和视觉演示，以及预先在单个技能上训练好的 LoRA 专家。SPELL 学习一个元网络，根据指令与演示生成组成新任务所需的各技能适配器，即在权重空间中完成组合。执行时，框架随任务进展动态激活对应的技能适配器，从而适配未见过的任务组合。整个过程不需要目标任务的行动标签，也不做测试时的梯度更新；其有效性来自技能级适配器的组合式生成与动态切换。",
+        "takeaways": "在需要按序完成多步操作的长程机器人场景中，若已有按技能划分的 LoRA 专家和相应演示数据，SPELL 提供了一种无需目标任务行动标签即可组合技能的思路。真机验证限于 Franka Emika Panda 平台，部署前还需在更多机器人本体和更复杂的真实任务组合上验证泛化性与鲁棒性。材料未给出具体成功率或提升幅度，实际应用效果需以目标设定下的实测为准。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "通过元网络动态适配实现长程组合式操作",
+          "summary": "SPELL 是一个面向长程学习的技能级参数编码框架，它把针对单个技能训练好的 LoRA 专家适配器，通过元网络在权重空间中组合成新任务所需的适配器。给定语言指令和视觉演示，元网络生成组成新任务的各技能适配器，执行时随任务进展动态激活相应适配器，无需目标任务的行动标签或测试时梯度更新。在 CALVIN、LIBERO-10 的留出任务组合、Isaac Sim 的状态依赖组合以及真实 Franka Emika Panda 平台上，SPELL 相比单体策略和非组合式适配器生成改善了长程执行表现。",
+          "lede": "SPELL 用元网络在权重空间按技能组合适配器，让 VLA 策略无需目标任务行动标签即可应对新的长程任务序列。",
+          "tags": [
+            "长程操作",
+            "技能组合",
+            "视觉-语言-行动策略"
+          ],
+          "sections": {
+            "background": "视觉-语言-行动（VLA）策略借助大规模模仿数据学会了多种机器人操作行为，但把它们迁移到新的长程任务仍然困难：单一策略必须在新任务组合中自行识别、排序并执行多个技能。现有做法难以在缺少目标任务行动标签的情况下复用已学技能，因此需要一种能在权重层面按技能组合适配的方法。",
+            "conclusion": "论文在 CALVIN 和 LIBERO-10 的留出任务组合、Isaac Sim 的状态依赖组合以及真实 Franka Emika Panda 平台上评估 SPELL。结果显示，SPELL 在长程执行上优于单体策略和非组合式适配器生成，说明技能级权重空间组合能有效复用已学专长于新的任务序列。材料未报告具体数值或百分点提升。",
+            "method": "输入是语言指令和视觉演示，以及预先在单个技能上训练好的 LoRA 专家。SPELL 学习一个元网络，根据指令与演示生成组成新任务所需的各技能适配器，即在权重空间中完成组合。执行时，框架随任务进展动态激活对应的技能适配器，从而适配未见过的任务组合。整个过程不需要目标任务的行动标签，也不做测试时的梯度更新；其有效性来自技能级适配器的组合式生成与动态切换。",
+            "takeaways": "在需要按序完成多步操作的长程机器人场景中，若已有按技能划分的 LoRA 专家和相应演示数据，SPELL 提供了一种无需目标任务行动标签即可组合技能的思路。真机验证限于 Franka Emika Panda 平台，部署前还需在更多机器人本体和更复杂的真实任务组合上验证泛化性与鲁棒性。材料未给出具体成功率或提升幅度，实际应用效果需以目标设定下的实测为准。"
+          }
+        },
+        "en": {
+          "title": "Long-horizon Compositional Manipulation via Meta-Network Dynamic Adaptation",
+          "summary": "SPELL is a skill-level parameter encoding framework for long-horizon learning that composes task-specific adaptations directly in weight space. Starting from LoRA experts trained on individual skills, it learns a meta-network that, given a language instruction and visual demonstration, generates the adapters for the skills composing a new task. During execution, SPELL dynamically activates the appropriate skill adapter as the task progresses, enabling adaptation to unseen compositions without target-task action labels or test-time gradient updates. On held-out task compositions in CALVIN and LIBERO-10, on state-dependent compositions in Isaac Sim, and on a real-world Franka Emika Panda setup, SPELL improves long-horizon execution over monolithic policies and non-compositional adapter generation.",
+          "lede": "SPELL composes skill adapters in weight space via a meta-network, letting VLA policies handle new long-horizon task sequences without target-task action labels.",
+          "tags": [
+            "long-horizon manipulation",
+            "skill composition",
+            "vision-language-action policies"
+          ],
+          "sections": {
+            "background": "Vision-language-action (VLA) policies have greatly expanded the range of robotic manipulation behaviors learned from large-scale imitation data, but adapting them to new long-horizon tasks remains challenging: a single policy must identify, sequence, and execute multiple skills within a novel task composition. Existing approaches struggle to reuse learned skills when target-task action labels are unavailable, motivating a method that composes adaptations at the skill level in weight space.",
+            "conclusion": "SPELL is evaluated on held-out task compositions in CALVIN and LIBERO-10, on state-dependent compositions in Isaac Sim, and on a real-world Franka Emika Panda setup. Across these settings, it improves long-horizon execution over monolithic policies and non-compositional adapter generation, showing that skill-level weight-space composition effectively reuses learned expertise in novel task sequences. The material reports no specific numerical or percentage-point gains.",
+            "method": "The inputs are a language instruction, a visual demonstration, and LoRA experts pre-trained on individual skills. SPELL learns a meta-network that generates, from the instruction and demonstration, the adapters required for the skills composing a new task, performing the composition in weight space. During execution, the framework dynamically activates the appropriate skill adapter as the task progresses, adapting to unseen compositions. No target-task action labels or test-time gradient updates are needed; the benefit comes from compositional generation and dynamic switching of skill-level adapters.",
+            "takeaways": "For long-horizon robot scenarios that require executing multiple manipulation steps in sequence, SPELL offers a way to compose skills without target-task action labels, provided skill-specific LoRA experts and demonstration data are available. Real-world validation is limited to the Franka Emika Panda platform, and deployment would still require verifying generalization and robustness on more robot embodiments and more complex real task compositions. The material gives no specific success rates or improvement margins, so practical effectiveness should be measured under the target setting."
+          }
+        }
+      },
+      "id": "2611.37211",
+      "original_title": "Long-horizon Compositional Manipulation via Meta-Network Dynamic Adaptation",
+      "original_summary": "Vision-language-action (VLA) policies have greatly expanded the range of robotic manipulation behaviors learned from large-scale imitation data. However, adapting them to new long-horizon tasks remains challenging, as a single policy must identify, sequence, and execute multiple skills within a novel task composition. We introduce SPELL, a Skill-level Parameter Encoding framework for Long-horizon Learning that addresses this problem by composing task-specific adaptations directly in weight space. SPELL starts from LoRA experts trained on individual skills and learns a meta-network that, given a language instruction and visual demonstration, generates the adapters required for the skills composing a new task. During execution, SPELL dynamically activates the appropriate skill adapter as the task progresses, enabling adaptation to unseen compositions without target-task action labels or test-time gradient updates. We evaluate SPELL on held-out task compositions in CALVIN and LIBERO-10, on state-dependent compositions in Isaac Sim, and on a real-world Franka Emika Panda setup. Across these settings, SPELL improves long-horizon execution over monolithic policies and non-compositional adapter generation, showing that skill-level weight-space composition provides an effective mechanism for reusing learned expertise in novel task sequences.",
+      "url": "https://arxiv.org/abs/2611.37211v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-27T10:30:28+00:00",
+      "authors": [
+        "Christian Bianchi",
+        "Mehdi Amlal",
+        "Alessio Palma",
+        "Matteo Gioia",
+        "Edoardo Ensoli",
+        "Alessio Sampieri",
+        "Andrea Roberti",
+        "Fabio Galasso",
+        "Luca Franco"
+      ],
+      "score": 4,
+      "versioned_id": "2611.37211v1",
+      "figure": {
+        "path": "./data/2026-12-01/figures/2611.37211.webp",
+        "caption": "Fig. 1: SPELL overview. For subtask n, task evidence (pn,vn) is encoded into zn, from which the meta-network fϕ generates the skill-level adapter Δ​W~n and task-specific termination head gn. During execution, gn produces completion score βn​(t); when βn​(t)>δ, the controller activates the adapter for the next subtask."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2611.37211"
+    },
+    {
+      "title": "Argus：从光栅化相机自博弈到真实相机驾驶",
+      "summary": "Argus 是一种相机驾驶策略，其驾驶能力全部继承自通过自博弈强化学习训练的光栅化策略 Argus-Raster，仅将预训练图像编码器对齐到光栅特征，从而用极少相机数据在闭环评测中超过多种相机规划器。",
+      "lede": "Argus 把仿真自博弈学到的光栅驾驶能力迁移到真实相机，仅对齐图像编码器，用 2.2 小时相机视图即超过用 1800 小时数据训练的相机规划器。",
+      "tags": [
+        "自动驾驶",
+        "自博弈强化学习",
+        "相机策略"
+      ],
+      "sections": {
+        "background": "在仿真中做自博弈强化学习（RL，让智能体反复试错以最大化回报）可让驾驶能力随算力扩展，而不依赖大量人工记录数据；但从零学习需数十亿步，因此观测必须渲染得足够便宜。光栅化相机视图能以远低于真实图像的代价呈现道路、车道、交通参与者和红绿灯等驾驶主要依赖的信息，且经 DINOv3 等预训练图像编码器后，真实相机图像与其光栅图在特征上相近。",
+        "conclusion": "Argus 在仅用 2.2 小时重建相机视图对齐时，就在 AlpaSim PAI 上超过用 1800 小时驾驶数据训练的最佳相机规划器；用 25 小时此类视图对齐后，在 AlpaSim 和 HUGSIM 闭环中比所有对比的模仿学习或自博弈迁移相机策略分别高 5.8 分（PAI）和 4.9 分（nuPlan）；更大图像主干的 Argus+ 在 AlpaSim、HUGSIM、NavSafe-∞ 和 Odyssey 上领先所有对比规划器，PAI 达 87.3。",
+        "method": "输入是真实相机图像，经预训练图像编码器提取特征。核心做法是让该编码器在场景的光栅孪生图上匹配 Argus-Raster 的特征，而 Argus-Raster 由仿真自博弈 RL 训练，并在训练末期穿插记录场景中的单智能体 PPO（近端策略优化）。对齐所用光栅图来自驾驶数据集提供感知标签重建的相机视图。已验证的改进来自编码器特征对齐加继承自 5M 小时仿真 RL 的驾驶能力，因此只需很少相机数据。",
+        "takeaways": "该方法适合以相机为主、已有感知标签和仿真环境可做自博弈的自动驾驶研发场景，需要预训练图像编码器、光栅渲染管线和记录场景数据。若要在真车部署，还需验证真实相机分布与重建视图的差距、闭环安全性和实时算力。材料报告的领先幅度限于 AlpaSim、HUGSIM、NavSafe-∞ 和 Odyssey 等设定，不能直接外推到未测道路条件。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Argus：从光栅化相机自博弈到真实相机驾驶",
+          "summary": "Argus 是一种相机驾驶策略，其驾驶能力全部继承自通过自博弈强化学习训练的光栅化策略 Argus-Raster，仅将预训练图像编码器对齐到光栅特征，从而用极少相机数据在闭环评测中超过多种相机规划器。",
+          "lede": "Argus 把仿真自博弈学到的光栅驾驶能力迁移到真实相机，仅对齐图像编码器，用 2.2 小时相机视图即超过用 1800 小时数据训练的相机规划器。",
+          "tags": [
+            "自动驾驶",
+            "自博弈强化学习",
+            "相机策略"
+          ],
+          "sections": {
+            "background": "在仿真中做自博弈强化学习（RL，让智能体反复试错以最大化回报）可让驾驶能力随算力扩展，而不依赖大量人工记录数据；但从零学习需数十亿步，因此观测必须渲染得足够便宜。光栅化相机视图能以远低于真实图像的代价呈现道路、车道、交通参与者和红绿灯等驾驶主要依赖的信息，且经 DINOv3 等预训练图像编码器后，真实相机图像与其光栅图在特征上相近。",
+            "conclusion": "Argus 在仅用 2.2 小时重建相机视图对齐时，就在 AlpaSim PAI 上超过用 1800 小时驾驶数据训练的最佳相机规划器；用 25 小时此类视图对齐后，在 AlpaSim 和 HUGSIM 闭环中比所有对比的模仿学习或自博弈迁移相机策略分别高 5.8 分（PAI）和 4.9 分（nuPlan）；更大图像主干的 Argus+ 在 AlpaSim、HUGSIM、NavSafe-∞ 和 Odyssey 上领先所有对比规划器，PAI 达 87.3。",
+            "method": "输入是真实相机图像，经预训练图像编码器提取特征。核心做法是让该编码器在场景的光栅孪生图上匹配 Argus-Raster 的特征，而 Argus-Raster 由仿真自博弈 RL 训练，并在训练末期穿插记录场景中的单智能体 PPO（近端策略优化）。对齐所用光栅图来自驾驶数据集提供感知标签重建的相机视图。已验证的改进来自编码器特征对齐加继承自 5M 小时仿真 RL 的驾驶能力，因此只需很少相机数据。",
+            "takeaways": "该方法适合以相机为主、已有感知标签和仿真环境可做自博弈的自动驾驶研发场景，需要预训练图像编码器、光栅渲染管线和记录场景数据。若要在真车部署，还需验证真实相机分布与重建视图的差距、闭环安全性和实时算力。材料报告的领先幅度限于 AlpaSim、HUGSIM、NavSafe-∞ 和 Odyssey 等设定，不能直接外推到未测道路条件。"
+          }
+        },
+        "en": {
+          "title": "Argus: From Rasterized-Camera Self-Play to Real-Camera Driving",
+          "summary": "Argus is a camera driving policy that inherits all of its driving skills from Argus-Raster, a raster policy trained by self-play reinforcement learning, and aligns only its pretrained image encoder to raster features, surpassing several camera planners in closed-loop evaluation with little camera data.",
+          "lede": "Argus transfers raster driving skills learned by simulation self-play to a real camera by aligning only the image encoder, beating a camera planner trained on 1,800 hours with just 2.2 hours of camera views.",
+          "tags": [
+            "autonomous driving",
+            "self-play reinforcement learning",
+            "camera policy"
+          ],
+          "sections": {
+            "background": "Self-play reinforcement learning (RL, where an agent learns by trial and error to maximize reward) in simulation lets driving scale with compute rather than logged human data, but learning from scratch takes billions of steps, so observations must be cheap to render. Rasterized camera views show what driving mostly depends on, the road, lanes, road users, and traffic lights, at a fraction of the cost of realistic images, and through a pretrained image encoder such as DINOv3, a real camera image resembles its raster.",
+            "conclusion": "Aligned on only 2.2 hours of reconstructed camera views, Argus already beats the best camera planner on AlpaSim PAI, a model trained on 1,800 hours of driving. Aligned on 25 hours of such views, it outperforms every compared camera policy, learned by imitation or transferred from self-play, in closed loop on AlpaSim and HUGSIM by 5.8 points on PAI and 4.9 on nuPlan, and Argus+, with a larger image backbone, is ahead of every planner it is compared with on AlpaSim, HUGSIM, NavSafe-∞, and Odyssey, with 87.3 on PAI.",
+            "method": "The input is a real camera image, from which a pretrained image encoder extracts features. The core step is to make that encoder match Argus-Raster's features on a raster twin of the scene, where Argus-Raster is trained by self-play RL in simulation, interleaved toward the end with single-agent PPO (proximal policy optimization) in logged scenes. The raster twin is drawn from reconstructed camera views using the perception labels that driving datasets provide. The verified improvement comes from encoder feature alignment plus driving skills inherited from 5M hours of simulation RL, so little camera data is needed.",
+            "takeaways": "The approach suits camera-centric autonomous-driving development with existing perception labels and a simulation environment for self-play, requiring a pretrained image encoder, a raster rendering pipeline, and logged scene data. For real-vehicle deployment, it still needs validation of the gap between real camera distributions and reconstructed views, closed-loop safety, and real-time compute. The reported margins are limited to settings such as AlpaSim, HUGSIM, NavSafe-∞, and Odyssey and do not directly extend to untested road conditions."
+          }
+        }
+      },
+      "id": "2611.37876",
+      "original_title": "Argus: From Rasterized-Camera Self-Play to Real-Camera Driving",
+      "original_summary": "Self-play reinforcement learning (RL) in simulation lets driving scale with compute rather than with logged human data, but learning from scratch takes billions of steps, so observations must be cheap to render. Rasterized camera views show what driving mostly depends on, the road, lanes, road users, and traffic lights, at a fraction of the cost of realistic images, and through a pretrained image encoder such as DINOv3, a real camera image resembles its raster. We present Argus, a camera policy that inherits all of its driving skills from Argus-Raster, a raster policy trained by self-play, interleaved toward the end of its training with single-agent PPO in logged scenes. Only its pretrained image encoder is aligned: it learns to match Argus-Raster's features on a raster twin of the scene, drawn from the perception labels that driving datasets provide. Its driving comes from 5M hours of RL in simulation, so Argus needs little camera data. Aligned on only 2.2 hours of reconstructed camera views of driving scenes, it already beats the best camera planner on AlpaSim PAI, a model trained on 1,800 hours of driving. Aligned on 25 hours of such views, Argus outperforms in closed loop on AlpaSim and HUGSIM every camera policy we compare with, learned by imitation or transferred from self-play, by 5.8 points on PAI and 4.9 on nuPlan, and Argus+, with a larger image backbone, is ahead of every planner it is compared with on AlpaSim, HUGSIM, NavSafe-$\\infty$, and Odyssey, with 87.3 on PAI. Project page: https://valeoai.github.io/Argus",
+      "url": "https://arxiv.org/abs/2611.37876v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-27T18:28:46+00:00",
+      "authors": [
+        "Yuan Yin",
+        "Elias Ramzi",
+        "Tuan-Hung Vu",
+        "Marc Lafon",
+        "Yihong Xu",
+        "Éloi Zablocki",
+        "Alexandre Boulch",
+        "Andrei Bursuc",
+        "Matthieu Cord"
+      ],
+      "score": 4,
+      "versioned_id": "2611.37876v1",
+      "figure": {
+        "path": "./data/2026-12-01/figures/2611.37876.webp",
+        "caption": "Figure 2: Self-play teaches driving; alignment teaches seeing. 1 Argus-Raster learns to drive by self-play RL on rasterized camera views, one policy driving every agent of the scene; an extension of self-play to logged traffic and a trajectory head then complete it. 2 To drive from real cameras, only its encoder is replaced. For each camera view, the frozen Argus-Raster reads a raster twin of the same scene. A new encoder E′ of an image backbone B and an adapter A learns from the camera view to match the scene latents of Argus-Raster (ℒlat), and the distribution over actions (ℒKL) and value (ℒV) that the frozen head H gives from it. Dashed lines are used only during alignment; at deployment, Argus reads only real camera frames. The trajectory head is trained only in simulation, used zero-shot."
+      },
+      "attention": {
+        "github_stars": 5,
+        "github_url": "https://github.com/valeoai/argus"
+      },
+      "code_url": null,
+      "project_url": "https://valeoai.github.io/Argus",
+      "pdf_url": "https://arxiv.org/pdf/2611.37876"
+    },
+    {
+      "title": "Metric-VLA：打通三维物体位姿与动作之间的闭环",
+      "summary": "现有视觉-语言-动作（VLA）策略虽能从大规模任务数据中学会多种操作技能，却难以执行“把瓶子向右移动 10 厘米”这类带度量（具体数值）的指令，因为它们通常不显式跟踪物体运动，也不计算离目标还差多少。Metric-VLA 让三维物体位姿与动作直接形成闭环：目标推理器把指令转成三维目标位姿，两个连续位姿令牌把当前位姿与剩余偏差交给动作专家，每个动作块后用无 CAD 模型跟踪器更新位姿。在 LIBERO-Pose 上总体成功率从最强基线 17.4% 提升到 71.3%，在真实机器人基准 ROP 上相对 π_{0.5} 从 24.0% 提升到 72.7%。",
+      "lede": "Metric-VLA 把“物体现在在哪、还差多少”变成动作策略的显式输入，并用无 CAD 跟踪器在每个动作块后更新，从而让 VLA 能执行带厘米级数值的指令。",
+      "tags": [
+        "视觉-语言-动作模型",
+        "三维物体位姿跟踪",
+        "机器人操作基准"
+      ],
+      "sections": {
+        "background": "VLA 策略从大规模、面向任务的数据中学习多样化操作技能，但面对“把瓶子向右移动 10 厘米”这类带具体数值的度量指令时往往失败。执行这类指令需要持续跟踪物体运动，并判断距离目标还差多少，而现有 VLA 通常把这些量留作隐式表示，缺少显式的位姿反馈，动作与目标之间没有闭环。",
+        "conclusion": "作者用最终达到的物体位姿来评估度量指令、空间关系及其组合，并为此提出 LIBERO-Pose（仿真）与 ROP（真实机器人）两个基准。在 LIBERO-Pose 上，Metric-VLA 超过七个学习基线中最强的一个，总体成功率由 17.4% 提升到 71.3%；在 ROP 上相对 π_{0.5} 由 24.0% 提升到 72.7%。这些数字说明显式位姿闭环在报告设定下有效，但结论范围限于这两个基准所覆盖的指令与场景。",
+        "method": "输入是语言指令与视觉观测，目标推理器把视觉定位与几何组合结合起来，将指令翻译成被操作物体的三维目标位姿。两个连续位姿令牌把该物体当前位姿以及到目标的剩余偏差送入动作专家，作为规划条件。每执行完一个动作块，一个无需 CAD 模型的跟踪器融合视觉跟踪与夹爪运动学，更新物体位姿和目标残差，使“动作造成的后果”成为下一步规划的输入。已验证的改进来自这条从位姿到动作再回到位姿的闭环，而非额外的任务数据。",
+        "takeaways": "在需要精确位移或空间关系的桌面操作中，例如按指定厘米数移动瓶子或按相对位置摆放物体，该方法有直接应用价值。落地需要能提供物体视觉跟踪与夹爪运动学（如末端位姿）的机械臂平台，以及可被视觉定位的物体。距离更广泛真机部署，还需验证在遮挡、物体外观变化和不同夹爪下的跟踪稳定性，以及长序列任务中位姿误差是否会累积；现有实测结论仅限 LIBERO-Pose 与 ROP 的设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Metric-VLA：打通三维物体位姿与动作之间的闭环",
+          "summary": "现有视觉-语言-动作（VLA）策略虽能从大规模任务数据中学会多种操作技能，却难以执行“把瓶子向右移动 10 厘米”这类带度量（具体数值）的指令，因为它们通常不显式跟踪物体运动，也不计算离目标还差多少。Metric-VLA 让三维物体位姿与动作直接形成闭环：目标推理器把指令转成三维目标位姿，两个连续位姿令牌把当前位姿与剩余偏差交给动作专家，每个动作块后用无 CAD 模型跟踪器更新位姿。在 LIBERO-Pose 上总体成功率从最强基线 17.4% 提升到 71.3%，在真实机器人基准 ROP 上相对 π_{0.5} 从 24.0% 提升到 72.7%。",
+          "lede": "Metric-VLA 把“物体现在在哪、还差多少”变成动作策略的显式输入，并用无 CAD 跟踪器在每个动作块后更新，从而让 VLA 能执行带厘米级数值的指令。",
+          "tags": [
+            "视觉-语言-动作模型",
+            "三维物体位姿跟踪",
+            "机器人操作基准"
+          ],
+          "sections": {
+            "background": "VLA 策略从大规模、面向任务的数据中学习多样化操作技能，但面对“把瓶子向右移动 10 厘米”这类带具体数值的度量指令时往往失败。执行这类指令需要持续跟踪物体运动，并判断距离目标还差多少，而现有 VLA 通常把这些量留作隐式表示，缺少显式的位姿反馈，动作与目标之间没有闭环。",
+            "conclusion": "作者用最终达到的物体位姿来评估度量指令、空间关系及其组合，并为此提出 LIBERO-Pose（仿真）与 ROP（真实机器人）两个基准。在 LIBERO-Pose 上，Metric-VLA 超过七个学习基线中最强的一个，总体成功率由 17.4% 提升到 71.3%；在 ROP 上相对 π_{0.5} 由 24.0% 提升到 72.7%。这些数字说明显式位姿闭环在报告设定下有效，但结论范围限于这两个基准所覆盖的指令与场景。",
+            "method": "输入是语言指令与视觉观测，目标推理器把视觉定位与几何组合结合起来，将指令翻译成被操作物体的三维目标位姿。两个连续位姿令牌把该物体当前位姿以及到目标的剩余偏差送入动作专家，作为规划条件。每执行完一个动作块，一个无需 CAD 模型的跟踪器融合视觉跟踪与夹爪运动学，更新物体位姿和目标残差，使“动作造成的后果”成为下一步规划的输入。已验证的改进来自这条从位姿到动作再回到位姿的闭环，而非额外的任务数据。",
+            "takeaways": "在需要精确位移或空间关系的桌面操作中，例如按指定厘米数移动瓶子或按相对位置摆放物体，该方法有直接应用价值。落地需要能提供物体视觉跟踪与夹爪运动学（如末端位姿）的机械臂平台，以及可被视觉定位的物体。距离更广泛真机部署，还需验证在遮挡、物体外观变化和不同夹爪下的跟踪稳定性，以及长序列任务中位姿误差是否会累积；现有实测结论仅限 LIBERO-Pose 与 ROP 的设定。"
+          }
+        },
+        "en": {
+          "title": "Metric-VLA: Closing the Loop Between 3D Object Pose and Action",
+          "summary": "Vision-language-action (VLA) policies learn diverse manipulation skills from large-scale, task-oriented datasets, yet often struggle with metric instructions such as \"move the bottle 10 cm to the right\", because they typically leave the object's motion and the remaining distance to the goal implicit. Metric-VLA closes the loop directly between 3D object pose and action: a goal reasoner turns the instruction into a 3D object goal pose, two continuous pose tokens give the action expert the current pose and the remaining residual, and a CAD-free tracker updates both after each action chunk. On LIBERO-Pose, overall success rises from 17.4% (strongest of seven learned baselines) to 71.3%; on the real-robot ROP benchmark, it improves over π_{0.5} from 24.0% to 72.7%.",
+          "lede": "Metric-VLA makes \"where the object is and how far it still has to go\" an explicit input to the action policy, updating it after every action chunk with a CAD-free tracker so VLAs can follow centimeter-level instructions.",
+          "tags": [
+            "vision-language-action models",
+            "3D object pose tracking",
+            "robot manipulation benchmarks"
+          ],
+          "sections": {
+            "background": "VLA policies learn diverse manipulation skills from large-scale, task-oriented data, but often fail on metric instructions such as \"move the bottle 10 cm to the right\". Following such commands requires tracking the object's motion and determining how much remains to reach the target; current VLAs typically leave these quantities implicit, so there is no explicit pose feedback closing the loop between action and goal.",
+            "conclusion": "The authors evaluate metric instructions, spatial relations and their compositions using the achieved object pose, introducing LIBERO-Pose for simulation and ROP for real robot actions. On LIBERO-Pose, Metric-VLA outperforms the strongest of seven learned baselines, raising overall success from 17.4% to 71.3%; on ROP, it improves over π_{0.5} from 24.0% to 72.7%. These numbers support explicit pose closed-loop control within the reported settings, but the conclusions are limited to the instructions and scenes covered by these two benchmarks.",
+            "method": "The input is a language instruction plus visual observations; a goal reasoner combines visual grounding with geometric composition to translate the instruction into a 3D goal pose for the commanded object. Two continuous pose tokens feed the action expert the object's current pose and its remaining residual to the goal as planning conditions. After each action chunk, a CAD-free tracker fuses visual tracks with gripper kinematics to update the object pose and goal residual, so the consequence of acting becomes the next planning input. The verified gains come from this pose-to-action-to-pose loop rather than from additional task data.",
+            "takeaways": "The approach is directly relevant to tabletop manipulation that requires precise displacement or spatial relations, such as moving a bottle by a specified number of centimeters or placing objects at relative positions. Deployment requires a robot arm that provides object visual tracking and gripper kinematics (e.g., end-effector pose), plus objects that can be visually grounded. Before broader real-world use, tracking robustness under occlusion, appearance change and different grippers must be validated, as must whether pose error accumulates over long task sequences; the reported results are confined to LIBERO-Pose and ROP settings."
+          }
+        }
+      },
+      "id": "2611.37830",
+      "original_title": "Metric-VLA: Closing the Loop Between 3D Object Pose and Action",
+      "original_summary": "Vision-language-action (VLA) policies learn diverse manipulation skills from large-scale, task-oriented datasets, yet often struggle with metric instructions such as \"move the bottle 10 cm to the right\". Following these commands requires tracking the object's motion and determining how much remains to reach the target, quantities that current VLAs typically leave implicit. We present Metric-VLA, which closes the loop directly between 3D object pose and action. A goal reasoner combines visual grounding with geometric composition to translate the instruction into a 3D object goal pose. Two continuous pose tokens provide the action expert with the current pose of the commanded object and its remaining residual to the goal. After each action chunk, a CAD-free tracker fuses visual tracks with gripper kinematics to update the object pose and goal residual. The consequence of acting becomes the next condition for planning. We evaluate metric instructions, spatial relations, and their compositions using the achieved object pose. For this, we introduce LIBERO-Pose and ROP to benchmark simulated and real robot actions. On LIBERO-Pose, Metric-VLA outperforms the strongest of seven learned baselines, raising overall success from 17.4% to 71.3%; on ROP, it improves over $π_{0.5}$ from 24.0% to 72.7%. Project page: https://colin-de.github.io/Metric-VLA/",
+      "url": "https://arxiv.org/abs/2611.37830v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-27T17:53:15+00:00",
+      "authors": [
+        "Weihang Li",
+        "Junwen Huang",
+        "Muayad Chalabi",
+        "Yuan Feng",
+        "Yuming Li",
+        "Junsheng Ding",
+        "Yuan Tian",
+        "Can Lin",
+        "Slobodan Ilic",
+        "Benjamin Busam"
+      ],
+      "score": 4,
+      "versioned_id": "2611.37830v1",
+      "figure": {
+        "path": "./data/2026-12-01/figures/2611.37830.webp",
+        "caption": "Figure 2: Metric-VLA. (a) At command time, the goal reasoner grounds the instruction ℓ in the external RGB-D image, the pose estimator [38] returns the start pose 𝐓^0 from the subject mask, and the reasoner composes the goal pose 𝐆^ (the goal image is a composite for illustration). (b) The pose tokenizer maps the current pose 𝐪t and the residual 𝐠t to two tokens 𝐜q,𝐜g and a modulation vector 𝐮t. (c) The action expert attends to the context tokens of the vision-language model and to 𝐜q,𝐜g, and 𝐮t shifts the flow-time embedding 𝐞⁡(τ) that conditions the normalization of every layer. After the first K actions, the relative pose tracker updates the pose, and the loop repeats."
+      },
+      "attention": {
+        "github_stars": 1,
+        "github_url": "https://github.com/colin-de/metric-vla"
+      },
+      "code_url": null,
+      "project_url": "https://colin-de.github.io/Metric-VLA/",
+      "pdf_url": "https://arxiv.org/pdf/2611.37830"
+    },
+    {
+      "title": "学习分解可见性以实现杂乱场景的高效主动探索",
+      "summary": "针对杂乱环境中被遮挡三维场景的重建问题，DiVE 提出一种学习模型，把可见性分解为“可看穿”和“可推开”两张图，让机器人先决定该看还是该推，再选择具体动作。仿真中，它在极端遮挡货架场景把占据 IoU 提高 11.3%，每步运行速度比最强基线快 13.2 倍（规划快 19.8 倍）；零样本部署到真机后，找回了 79.2% 的初始被遮挡物体。",
+      "lede": "DiVE 把“看得见”和“推得开”分开预测，让机器人在杂乱场景里先判断该看还是该推，再决定具体动作。",
+      "tags": [
+        "主动探索",
+        "遮挡场景重建",
+        "机器人操作"
+      ],
+      "sections": {
+        "background": "在杂乱的货架、柜子等场景里，很多物体被前面的东西挡住，只靠移动相机看不全，必须动手推开遮挡物才能看到后面。已有方法通常只预测“哪里还没看清”的信念图，却不区分某块区域是换个视角就能看清，还是必须推开才能看清；要估计看和推各自能带来多少信息，往往依赖昂贵的多步前瞻搜索或手工调参的启发式规则，既慢又难泛化。",
+        "conclusion": "仿真实验显示，在极端遮挡的货架场景中，DiVE 将占据 IoU 提升 11.3%，每步运行速度比一个先进基线快 13.2 倍，规划阶段快 19.8 倍。零样本部署到真机后，它找回了 79.2% 的初始被遮挡物体。这些结果说明，把可见性按动作模式分解，能同时改善重建质量和决策效率；但结论限于材料报告的仿真设定与真机零样本测试，尚未给出与其他方法在真机上的对照。",
+        "method": "输入是机器人当前对场景的观测与已重建的三维占据信息，输出是两张分解后的可见性图：一张表示换个视角就能看清的区域，另一张表示需要推开遮挡物才能看清的区域。DiVE 用学习模型直接预测这两张图，再把它们换算到统一的“可见性增益”尺度上，使看和推两种动作的收益可以比较。决策分两层：先根据增益选择观察还是交互，再由对应模式的策略挑选具体视角或推挤动作。这样设计的好处是避免对每种动作做昂贵的多步前瞻，把“该用哪种方式解决”显式建模；材料中的加速与 IoU 提升即来自这一分解与分层决策结构。",
+        "takeaways": "在货架、储物柜、冰箱等堆叠遮挡明显的场景，若机器人配有可移动相机和推挤末端，DiVE 有望减少无效观看、优先推开关键遮挡物。部署前提是能获得较稳定的三维占据重建，并在仿真或类似场景中训练好可见性预测模型；真机零样本结果提示跨域可用，但仍需在更多真实杂乱环境中验证。距离实际部署还缺真机上的对照实验，例如与前瞻搜索或启发式基线比较成功率、耗时和安全性，以及验证推挤动作在易碎或未知物体上的风险控制。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "学习分解可见性以实现杂乱场景的高效主动探索",
+          "summary": "针对杂乱环境中被遮挡三维场景的重建问题，DiVE 提出一种学习模型，把可见性分解为“可看穿”和“可推开”两张图，让机器人先决定该看还是该推，再选择具体动作。仿真中，它在极端遮挡货架场景把占据 IoU 提高 11.3%，每步运行速度比最强基线快 13.2 倍（规划快 19.8 倍）；零样本部署到真机后，找回了 79.2% 的初始被遮挡物体。",
+          "lede": "DiVE 把“看得见”和“推得开”分开预测，让机器人在杂乱场景里先判断该看还是该推，再决定具体动作。",
+          "tags": [
+            "主动探索",
+            "遮挡场景重建",
+            "机器人操作"
+          ],
+          "sections": {
+            "background": "在杂乱的货架、柜子等场景里，很多物体被前面的东西挡住，只靠移动相机看不全，必须动手推开遮挡物才能看到后面。已有方法通常只预测“哪里还没看清”的信念图，却不区分某块区域是换个视角就能看清，还是必须推开才能看清；要估计看和推各自能带来多少信息，往往依赖昂贵的多步前瞻搜索或手工调参的启发式规则，既慢又难泛化。",
+            "conclusion": "仿真实验显示，在极端遮挡的货架场景中，DiVE 将占据 IoU 提升 11.3%，每步运行速度比一个先进基线快 13.2 倍，规划阶段快 19.8 倍。零样本部署到真机后，它找回了 79.2% 的初始被遮挡物体。这些结果说明，把可见性按动作模式分解，能同时改善重建质量和决策效率；但结论限于材料报告的仿真设定与真机零样本测试，尚未给出与其他方法在真机上的对照。",
+            "method": "输入是机器人当前对场景的观测与已重建的三维占据信息，输出是两张分解后的可见性图：一张表示换个视角就能看清的区域，另一张表示需要推开遮挡物才能看清的区域。DiVE 用学习模型直接预测这两张图，再把它们换算到统一的“可见性增益”尺度上，使看和推两种动作的收益可以比较。决策分两层：先根据增益选择观察还是交互，再由对应模式的策略挑选具体视角或推挤动作。这样设计的好处是避免对每种动作做昂贵的多步前瞻，把“该用哪种方式解决”显式建模；材料中的加速与 IoU 提升即来自这一分解与分层决策结构。",
+            "takeaways": "在货架、储物柜、冰箱等堆叠遮挡明显的场景，若机器人配有可移动相机和推挤末端，DiVE 有望减少无效观看、优先推开关键遮挡物。部署前提是能获得较稳定的三维占据重建，并在仿真或类似场景中训练好可见性预测模型；真机零样本结果提示跨域可用，但仍需在更多真实杂乱环境中验证。距离实际部署还缺真机上的对照实验，例如与前瞻搜索或启发式基线比较成功率、耗时和安全性，以及验证推挤动作在易碎或未知物体上的风险控制。"
+          }
+        },
+        "en": {
+          "title": "Learning Decomposed Visibility for Efficient Active Exploration of Cluttered Scenes",
+          "summary": "For reconstructing occluded 3D scenes in cluttered environments, DiVE learns two decomposed visibility maps—one for what viewing can resolve and one for what pushing can resolve—so a robot first chooses between observation and interaction, then picks a specific action. In simulation it improves occupancy IoU by 11.3% on extreme-occlusion shelf scenes and runs 13.2 times faster per step (19.8 times faster in planning) than a state-of-the-art baseline; deployed zero-shot on a real robot, it recovers 79.2% of initially occluded objects.",
+          "lede": "DiVE predicts separately what can be seen and what can be pushed open, letting a robot in cluttered scenes decide first whether to look or push, then which action to take.",
+          "tags": [
+            "active exploration",
+            "occluded scene reconstruction",
+            "robotic manipulation"
+          ],
+          "sections": {
+            "background": "In cluttered shelves and cabinets, many objects are hidden behind others: moving the camera alone cannot reveal them, and the robot must physically push occluders aside. Existing methods typically predict belief maps showing where the scene is unresolved, but not how each region can be resolved—whether a different viewpoint suffices or a push is required. Estimating the information gain of viewing versus pushing then relies on costly lookahead search or hand-tuned heuristics, which are slow and hard to generalize.",
+            "conclusion": "In simulation, DiVE improves occupancy IoU by 11.3% on extreme-occlusion shelf scenes and runs 13.2 times faster per step (19.8 times faster in planning) than a state-of-the-art baseline. Deployed zero-shot on a real robot, it recovers 79.2% of initially occluded objects. These results indicate that decomposing visibility by action mode can improve both reconstruction quality and decision efficiency; the conclusions are limited to the reported simulation setting and the zero-shot real-robot test, with no real-robot comparison against other methods.",
+            "method": "The input is the robot's current observation and partial 3D occupancy reconstruction of the scene; the output is two decomposed visibility maps, one for regions resolvable by a different viewpoint and one for regions resolvable only by pushing occluders. A learned model predicts these two maps directly, and they are converted to a common visibility-gain scale so the gains of viewing and pushing can be compared. Decisions are hierarchical: the robot first chooses observation or interaction based on the gains, then a mode-specific policy selects the concrete viewpoint or push action. This design avoids expensive multi-step lookahead for each action mode by explicitly modeling which mode can resolve a region; the reported speedups and IoU gain stem from this decomposition and hierarchical decision structure.",
+            "takeaways": "In shelves, storage cabinets, refrigerators, and other scenes with heavy stacking and occlusion, a robot equipped with a movable camera and a pushing end-effector could use DiVE to avoid uninformative viewing and prioritize pushing key occluders. Deployment requires reasonably stable 3D occupancy reconstruction and a visibility model trained in simulation or similar scenes; the zero-shot real-robot result suggests cross-domain usability but still needs validation in more real cluttered environments. Before practical deployment, real-robot comparisons are needed—for example against lookahead search or heuristic baselines on success rate, time, and safety—along with risk control for pushing fragile or unknown objects."
+          }
+        }
+      },
+      "id": "2611.36923",
+      "original_title": "Learning Decomposed Visibility for Efficient Active Exploration of Cluttered Scenes",
+      "original_summary": "Active exploration in cluttered environments is essential for reconstructing occluded 3D scenes, requiring both observation and physical interaction. Existing methods rely on belief maps that indicate where the scene is unresolved but not how each region can be resolved, estimating the gains of viewing and pushing only through costly lookahead or hand-tuned heuristics. We propose DiVE (Decomposed Visibility Estimator), a learned model that predicts two decomposed visibility maps: a view-resolvable map and a push-resolvable map, making explicit what each action mode can reveal. By converting these modality-specific predictions into a common visibility-gain scale, DiVE supports a hierarchical decision structure: the robot first chooses between observation and interaction, then selects the specific action through a mode-specific policy. In simulation, DiVE improves occupancy IoU by 11.3% on extreme-occlusion shelf scenes and runs 13.2 times faster per step (19.8 times faster in planning) than a state-of-the-art baseline. Deployed zero-shot on a real robot, it recovers 79.2% of initially occluded objects. Project page: https://lee-su-yun.github.io/DiVE/",
+      "url": "https://arxiv.org/abs/2611.36923v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-27T05:35:00+00:00",
+      "authors": [
+        "Suyun Lee",
+        "Minsoo Choi",
+        "Jihwan Gong",
+        "Unghui Nam",
+        "Minji Bae",
+        "Byonghyo Shim"
+      ],
+      "score": 4,
+      "versioned_id": "2611.36923v1",
+      "figure": {
+        "path": "./data/2026-12-01/figures/2611.36923.webp",
+        "caption": "(a) Real-world robot and shelf setup."
+      },
+      "attention": {
+        "github_stars": 1,
+        "github_url": "https://github.com/lee-su-yun/dive"
+      },
+      "code_url": null,
+      "project_url": "https://lee-su-yun.github.io/DiVE/",
+      "pdf_url": "https://arxiv.org/pdf/2611.36923"
+    }
+  ]
+}

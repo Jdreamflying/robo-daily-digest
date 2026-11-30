@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-01",
+      "papers": {
+        "path": "./data/2026-12-01/papers.json",
+        "count": 8,
+        "total_scanned": 84,
+        "lead": "预测人形机器人移动操作中的身体部位参与度"
+      },
+      "news": {
+        "path": "./data/2026-12-01/news.json",
+        "count": 7,
+        "total_scanned": 231,
+        "lead": "中国新出口规则可能限制美国获取机器人硬件"
+      },
+      "infographic": "./data/2026-12-01/infographic.png",
+      "infographic_en": "./data/2026-12-01/infographic.en.png"
+    },
+    {
       "date": "2026-11-30",
       "papers": {
         "path": "./data/2026-11-30/papers.json",
