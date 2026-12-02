@@ -11,7 +11,7 @@
       "news": {
         "path": "./data/2026-12-03/news.json",
         "count": 10,
-        "total_scanned": 265,
+        "total_scanned": 263,
         "lead": "MuJoCo 4.1.0 发布：CPU 步进平均提速约 1.4 倍，新增鱼眼镜头与线缆物理修正"
       },
       "infographic": "./data/2026-12-03/infographic.png",

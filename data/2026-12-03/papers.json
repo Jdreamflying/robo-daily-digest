@@ -247,7 +247,7 @@
         "caption": "Fig. 3: Qualitative comparison: our SimScale AssetEngine generates assets that are both diverse and physically plausible. (a) Our category-level procedural generator approximates real-world object variations with interpretable parameters for each key feature, grounded by internet images. This representation provides a mechanism to balance geometric diversity and plausibility. (b) Other methods lack this mechanism, so they sacrifice either plausibility or diversity. Physically implausible geometry appears in the body shapes of GPT-6-Astra (bottom three) and in the rim (third) and handle (last) of SimFoundry cousins, while the handles of Articraft are highly similar."
       },
       "attention": {
-        "github_stars": 38,
+        "github_stars": 50,
         "github_url": "https://github.com/arise-initiative/simscale"
       },
       "code_url": null,
@@ -419,6 +419,78 @@
       "pdf_url": "https://arxiv.org/pdf/2611.41846"
     },
     {
+      "title": "RIFT：智能体重建交互世界的保真度有多高？",
+      "summary": "RIFT 用 100 个单图任务检验多模态编程智能体能否从一张随手拍的照片重建可物理交互的 3D 场景。任务来自 88 个真实激光扫描房间、覆盖十类室内环境，在 MuJoCo、Isaac Sim 和 SAPIEN 的隔离容器中评测六个前沿编程智能体与四种单图 3D 方法，考察外观、结构、交互、可复现性以及 Franka 机械臂的仿真操作。最强编程智能体得分 50.72–56.62（满分 100），约为最强单次基线方法的五倍；消融实验把这一优势归因于 3D 感知与错误修正，而非脚手架。但视觉逼真、静态稳定的场景在机器人接触下仍常因单视图 3D 定位误差、动态锁定和把手接触缺陷而失败。在双臂 Franka 平台上，用重建场景微调的策略把零样本接触操作平均成功率从 0.0% 提升到 16.7%，经多维校准后达到 30.0%。",
+      "lede": "一张照片能否变成机器人可接触操作的仿真世界？RIFT 用 100 个真实房间任务给出量化答案。",
+      "tags": [
+        "单图3D重建",
+        "编程智能体",
+        "机器人操作仿真"
+      ],
+      "sections": {
+        "background": "从单张随手照片重建可物理交互的 3D 环境，是降低机器人学习数据成本的一条路径，但难点在于要从静态外表面推断被遮挡的空腔和部件运动学。现有基准多考察静态视觉、孤立物体或能暴露运动的视频，没有检验真实机器人能否使用这些场景；多模态编程智能体虽能编写仿真代码并闭环修正场景，其重建交互世界的保真度仍不清楚。",
+        "conclusion": "最强编程智能体在 RIFT 上得分 50.72–56.62（满分 100），约为最强单次基线方法的五倍；消融实验表明优势来自 3D 感知与错误修正，而非脚手架。视觉逼真且静态稳定的场景在机器人接触下仍常失败，原因包括单视图 3D 定位误差、动态锁定和把手接触缺陷。在双臂 Franka 平台上，用重建场景微调的策略把零样本接触操作平均成功率从 0.0% 提升到 16.7%，多维校准后达到 30.0%。",
+        "method": "输入是一张随手拍摄的室内照片，智能体需要据此编写仿真场景代码。核心做法是让多模态编程智能体在闭环中反复生成、运行并修正场景，而不是一次前向输出；评测在 MuJoCo、Isaac Sim 和 SAPIEN 的隔离容器中进行，覆盖外观、结构、交互、可复现性和 Franka 仿真操作。消融实验显示，已验证的改进来自 3D 感知与错误修正两个环节，而非外围脚手架。",
+        "takeaways": "若要让单图重建服务于机器人学习，需要能运行 MuJoCo、Isaac Sim 或 SAPIEN 的计算环境，以及可编写并迭代仿真代码的多模态智能体。在双臂 Franka 这类平台上，可先用重建场景微调策略，再以多维校准提升零样本接触操作成功率；材料只报告了仿真中的 0.0%→16.7%→30.0%，真机部署仍需验证。当前主要瓶颈是单视图 3D 定位误差、动态锁定和把手接触缺陷，视觉逼真与静态稳定并不等于可接触操作。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "RIFT：智能体重建交互世界的保真度有多高？",
+          "summary": "RIFT 用 100 个单图任务检验多模态编程智能体能否从一张随手拍的照片重建可物理交互的 3D 场景。任务来自 88 个真实激光扫描房间、覆盖十类室内环境，在 MuJoCo、Isaac Sim 和 SAPIEN 的隔离容器中评测六个前沿编程智能体与四种单图 3D 方法，考察外观、结构、交互、可复现性以及 Franka 机械臂的仿真操作。最强编程智能体得分 50.72–56.62（满分 100），约为最强单次基线方法的五倍；消融实验把这一优势归因于 3D 感知与错误修正，而非脚手架。但视觉逼真、静态稳定的场景在机器人接触下仍常因单视图 3D 定位误差、动态锁定和把手接触缺陷而失败。在双臂 Franka 平台上，用重建场景微调的策略把零样本接触操作平均成功率从 0.0% 提升到 16.7%，经多维校准后达到 30.0%。",
+          "lede": "一张照片能否变成机器人可接触操作的仿真世界？RIFT 用 100 个真实房间任务给出量化答案。",
+          "tags": [
+            "单图3D重建",
+            "编程智能体",
+            "机器人操作仿真"
+          ],
+          "sections": {
+            "background": "从单张随手照片重建可物理交互的 3D 环境，是降低机器人学习数据成本的一条路径，但难点在于要从静态外表面推断被遮挡的空腔和部件运动学。现有基准多考察静态视觉、孤立物体或能暴露运动的视频，没有检验真实机器人能否使用这些场景；多模态编程智能体虽能编写仿真代码并闭环修正场景，其重建交互世界的保真度仍不清楚。",
+            "conclusion": "最强编程智能体在 RIFT 上得分 50.72–56.62（满分 100），约为最强单次基线方法的五倍；消融实验表明优势来自 3D 感知与错误修正，而非脚手架。视觉逼真且静态稳定的场景在机器人接触下仍常失败，原因包括单视图 3D 定位误差、动态锁定和把手接触缺陷。在双臂 Franka 平台上，用重建场景微调的策略把零样本接触操作平均成功率从 0.0% 提升到 16.7%，多维校准后达到 30.0%。",
+            "method": "输入是一张随手拍摄的室内照片，智能体需要据此编写仿真场景代码。核心做法是让多模态编程智能体在闭环中反复生成、运行并修正场景，而不是一次前向输出；评测在 MuJoCo、Isaac Sim 和 SAPIEN 的隔离容器中进行，覆盖外观、结构、交互、可复现性和 Franka 仿真操作。消融实验显示，已验证的改进来自 3D 感知与错误修正两个环节，而非外围脚手架。",
+            "takeaways": "若要让单图重建服务于机器人学习，需要能运行 MuJoCo、Isaac Sim 或 SAPIEN 的计算环境，以及可编写并迭代仿真代码的多模态智能体。在双臂 Franka 这类平台上，可先用重建场景微调策略，再以多维校准提升零样本接触操作成功率；材料只报告了仿真中的 0.0%→16.7%→30.0%，真机部署仍需验证。当前主要瓶颈是单视图 3D 定位误差、动态锁定和把手接触缺陷，视觉逼真与静态稳定并不等于可接触操作。"
+          }
+        },
+        "en": {
+          "title": "RIFT: How Faithfully Can Agents Reconstruct Interactive Worlds?",
+          "summary": "RIFT tests whether multimodal coding agents can reconstruct physically interactive 3D scenes from a single casual photograph, using 100 single-image tasks drawn from 88 real laser-scanned rooms across ten indoor categories. Six frontier coding agents and four single-image 3D methods are evaluated in isolated containers across MuJoCo, Isaac Sim, and SAPIEN on appearance, structure, interaction, reproducibility, and simulated Franka manipulation. The strongest coding agent scores 50.72 to 56.62 out of 100, about five times the strongest single-pass baseline, and controlled ablations attribute this edge to 3D perception and error correction rather than scaffolding. Yet visually convincing and statically stable scenes still often fail under robot contact due to single-view 3D localization errors, dynamic locking, and handle-contact defects. On a bimanual Franka platform, policies fine-tuned in reconstructed scenes raise zero-shot contact manipulation mean success from 0.0% to 16.7%, and to 30.0% after multi-dimensional calibration.",
+          "lede": "Can one photograph become a simulation world a robot can touch and manipulate? RIFT gives a quantitative answer across 100 real-room tasks.",
+          "tags": [
+            "single-image 3D reconstruction",
+            "coding agents",
+            "robot manipulation simulation"
+          ],
+          "sections": {
+            "background": "Reconstructing physically interactive 3D environments from a single casual photograph is a low-cost route to scalable robot learning, but it requires inferring occluded cavities and part kinematics from static outer surfaces. Existing benchmarks focus on static visuals, isolated objects, or motion-revealing videos and do not test real-robot usability; multimodal coding agents can now author simulation code and refine scenes in closed loop, yet how faithfully they reconstruct interactive worlds remains unclear.",
+            "conclusion": "The strongest coding agent scores 50.72 to 56.62 out of 100 on RIFT, about five times the strongest single-pass baseline, and ablations attribute the edge to 3D perception and error correction rather than scaffolding. Visually convincing and statically stable scenes still often fail under robot contact because of single-view 3D localization errors, dynamic locking, and handle-contact defects. On a bimanual Franka platform, policies fine-tuned in reconstructed scenes raise zero-shot contact manipulation mean success from 0.0% to 16.7%, and to 30.0% after multi-dimensional calibration.",
+            "method": "The input is a single casual indoor photograph, from which the agent must author simulation scene code. The core approach has a multimodal coding agent iteratively generate, run, and correct the scene in a closed loop rather than producing a single forward output; evaluation runs in isolated containers across MuJoCo, Isaac Sim, and SAPIEN and covers appearance, structure, interaction, reproducibility, and simulated Franka manipulation. Ablations show that the verified gains come from 3D perception and error correction rather than peripheral scaffolding.",
+            "takeaways": "Using single-image reconstruction for robot learning requires compute that can run MuJoCo, Isaac Sim, or SAPIEN and a multimodal agent able to write and iterate on simulation code. On a platform such as a bimanual Franka, policies can first be fine-tuned in reconstructed scenes and then improved with multi-dimensional calibration for zero-shot contact manipulation; the material reports only simulated gains of 0.0% to 16.7% to 30.0%, so real-robot deployment still needs validation. The main bottlenecks are single-view 3D localization errors, dynamic locking, and handle-contact defects: visual realism and static stability do not guarantee contact-ready manipulation."
+          }
+        }
+      },
+      "id": "2611.41314",
+      "original_title": "RIFT: How Faithfully Can Agents Reconstruct Interactive Worlds?",
+      "original_summary": "Reconstructing physically interactive 3D environments from a single casual photograph offers a low-cost path to scalable robot learning, yet requires inferring occluded cavities and part kinematics from static outer surfaces. Unlike open-loop specialized 3D methods, multimodal coding agents can now author simulation code and refine scenes in closed loop. Yet how faithfully these agents reconstruct interactive worlds remains unclear, as existing benchmarks focus on static visuals, isolated objects, or motion-revealing videos without testing real-robot usability. We introduce RIFT, 100 single-image tasks across ten indoor categories from 88 real laser-scanned rooms, evaluating six frontier coding agents and four single-image 3D methods in isolated containers across MuJoCo, Isaac Sim, and SAPIEN on appearance, structure, interaction, reproducibility, and simulated Franka manipulation. The strongest coding agent scores 50.72 to 56.62 out of 100, about five times the strongest single-pass baseline, and controlled ablations attribute this edge to 3D perception and error correction rather than scaffolding. Yet visually convincing and statically stable scenes still often fail under robot contact due to single-view 3D localization errors, dynamic locking, and handle-contact defects. On a bimanual Franka platform, policies fine-tuned in reconstructed scenes raise zero-shot contact manipulation mean success from 0.0% to 16.7%, and to 30.0% after multi-dimensional calibration.",
+      "url": "https://arxiv.org/abs/2611.41314v2",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-30T14:45:25+00:00",
+      "authors": [
+        "Junhao Wu",
+        "Haoyun Yang",
+        "Yixiao Huo",
+        "Alex Zhou",
+        "Yongchao Chen"
+      ],
+      "score": 4,
+      "versioned_id": "2611.41314v2",
+      "figure": {
+        "path": "./data/2026-12-03/figures/2611.41314.webp",
+        "caption": "Figure 7: Real-to-sim-to-real validation on a physical bimanual Franka platform. Panel a: External reference photographs alongside raw Agent-reconstructed MuJoCo scenes built by GPT-6 Astra with Codex, Human-refined counterparts, and the end-to-end deployment pipeline. Third-person views are shown solely for visual comparison. Panel b: Zero-shot real-robot rollouts across three contact tasks: opening the wooden cabinet’s upper drawer and lower hinged door, and closing the organizer’s lower drawer."
+      },
+      "code_url": "https://github.com/JunhaoWu7/RIFT",
+      "project_url": "https://rift-team.github.io",
+      "pdf_url": "https://arxiv.org/pdf/2611.41314"
+    },
+    {
       "title": "SkilledVLA：将经典技能集成到视觉-语言-动作模型中",
       "summary": "SkilledVLA 在视觉-语言-动作模型（VLA）的动作空间中直接加入经典技能调用能力：每条机械臂新增一个分类头用于选择调用哪个技能（或不调用），以及一个目标头用于为经典技能提供参数。在真实 Unitree G1 上，双臂抛掷任务端到端成功率从 5% 提升到 60%，长程烤面包任务从 20% 提升到 50%；在覆盖两种本体的六个 DexMimicGen 仿真任务上，该架构优于普通微调 VLA、分层 VLA 和 VLM 编排器，且容差最紧的任务上优势最明显。",
       "lede": "把经典技能直接嵌入 VLA 的动作空间，在真实 Unitree G1 上把双臂抛掷成功率从 5% 提到 60%。",
@@ -573,83 +645,6 @@
       "code_url": "https://github.com/Symbiosis-Robotics/HUMANO",
       "project_url": "https://symbiosis-robotics.github.io/HUMANO/",
       "pdf_url": "https://arxiv.org/pdf/2611.41337"
-    },
-    {
-      "title": "Dexify：用可微世界模型让灵巧手-物体重定向变得简单",
-      "summary": "灵巧机器人手的数据稀缺，而从第一视角视频采集人手-物体交互相对容易。Dexify 提出一个策略，把记录的人手-物体交互转换为仿真中物理可行的机器人手轨迹，从而让这类数据更实用。该策略通过可微世界模型反向传播训练，约 15 个 GPU 小时即可将 69.4% 的训练片段和 51.0% 的零样本片段（含未见物体）转换为机器人轨迹，并以不到对比方法一半的训练算力（15 对 34 GPU 小时）超过近期开源最先进跟踪器。",
-      "lede": "Dexify 用一个可微世界模型训练策略，把第一视角视频中的人手-物体交互高效转换为仿真中物理可行的灵巧手轨迹。",
-      "tags": [
-        "灵巧手重定向",
-        "可微世界模型",
-        "人手-物体交互数据"
-      ],
-      "sections": {
-        "background": "灵巧机器人手的数据稀缺，而第一视角视频中的人手-物体交互易于大规模采集，是很有前景的数据来源。但现有转换方法要么忽略物理，要么效率低下，需要逐片段优化或昂贵的无模型强化学习，难以规模化。",
-        "conclusion": "Dexify 在 37 小时参考数据（3,406 个物体，其中 84% 由第一视角视频重建）上训练，约 15 个 GPU 小时即可把 69.4% 的训练片段和 51.0% 的零样本片段（含未见物体）转换为机器人轨迹。它以不到对比方法一半的训练算力（15 对 34 GPU 小时）超过近期开源最先进跟踪器。",
-        "method": "输入是记录的人手-物体交互片段，输出是仿真中物理可行的机器人手轨迹。策略通过可微世界模型反向传播训练，世界模型和策略都从物体相对手部的几何信息中观察物体：世界模型看手-物体接触几何，策略看相对每只手的物体输入。一个镜像模块同时服务左右手，使单手片段训练的权重也能用于双手片段。已验证的改进来自可微世界模型带来的高效训练，而非依赖逐片段优化或无模型强化学习。",
-        "takeaways": "若需从第一视角视频大规模生成灵巧手数据，Dexify 提供了一条低算力路径，适合仿真中的单手或双手操作数据生产。它需要可微仿真世界模型和物体几何重建作为条件，训练数据以人手-物体交互片段为主。距离真机部署仍缺真机验证：材料只报告了仿真轨迹转换成功率，未证明这些轨迹在真实机器人上的可执行性与策略迁移效果。"
-      },
-      "i18n": {
-        "zh": {
-          "title": "Dexify：用可微世界模型让灵巧手-物体重定向变得简单",
-          "summary": "灵巧机器人手的数据稀缺，而从第一视角视频采集人手-物体交互相对容易。Dexify 提出一个策略，把记录的人手-物体交互转换为仿真中物理可行的机器人手轨迹，从而让这类数据更实用。该策略通过可微世界模型反向传播训练，约 15 个 GPU 小时即可将 69.4% 的训练片段和 51.0% 的零样本片段（含未见物体）转换为机器人轨迹，并以不到对比方法一半的训练算力（15 对 34 GPU 小时）超过近期开源最先进跟踪器。",
-          "lede": "Dexify 用一个可微世界模型训练策略，把第一视角视频中的人手-物体交互高效转换为仿真中物理可行的灵巧手轨迹。",
-          "tags": [
-            "灵巧手重定向",
-            "可微世界模型",
-            "人手-物体交互数据"
-          ],
-          "sections": {
-            "background": "灵巧机器人手的数据稀缺，而第一视角视频中的人手-物体交互易于大规模采集，是很有前景的数据来源。但现有转换方法要么忽略物理，要么效率低下，需要逐片段优化或昂贵的无模型强化学习，难以规模化。",
-            "conclusion": "Dexify 在 37 小时参考数据（3,406 个物体，其中 84% 由第一视角视频重建）上训练，约 15 个 GPU 小时即可把 69.4% 的训练片段和 51.0% 的零样本片段（含未见物体）转换为机器人轨迹。它以不到对比方法一半的训练算力（15 对 34 GPU 小时）超过近期开源最先进跟踪器。",
-            "method": "输入是记录的人手-物体交互片段，输出是仿真中物理可行的机器人手轨迹。策略通过可微世界模型反向传播训练，世界模型和策略都从物体相对手部的几何信息中观察物体：世界模型看手-物体接触几何，策略看相对每只手的物体输入。一个镜像模块同时服务左右手，使单手片段训练的权重也能用于双手片段。已验证的改进来自可微世界模型带来的高效训练，而非依赖逐片段优化或无模型强化学习。",
-            "takeaways": "若需从第一视角视频大规模生成灵巧手数据，Dexify 提供了一条低算力路径，适合仿真中的单手或双手操作数据生产。它需要可微仿真世界模型和物体几何重建作为条件，训练数据以人手-物体交互片段为主。距离真机部署仍缺真机验证：材料只报告了仿真轨迹转换成功率，未证明这些轨迹在真实机器人上的可执行性与策略迁移效果。"
-          }
-        },
-        "en": {
-          "title": "Dexify: Dexterous Hand-Object Retargeting Made Easy with a Differentiable World Model",
-          "summary": "Data for dexterous robot hands is scarce, while human hand-object interactions are relatively easy to collect from egocentric video. Dexify presents one policy that turns recorded human hand-object interactions into physically feasible robot-hand trajectories in simulation, making this data source more practical. Trained by backpropagating through a differentiable world model, it converts 69.4% of training clips and 51.0% of zero-shot clips with unseen objects in about 15 GPU-hours, outperforming a recent open-source state-of-the-art tracker with less than half its training compute (15 vs. 34 GPU-hours).",
-          "lede": "Dexify trains a policy through a differentiable world model to efficiently convert human hand-object interactions from egocentric video into physically feasible dexterous-hand trajectories in simulation.",
-          "tags": [
-            "dexterous hand retargeting",
-            "differentiable world model",
-            "human hand-object interaction data"
-          ],
-          "sections": {
-            "background": "Data for dexterous robot hands is scarce, and human hand-object interactions in egocentric video are easy to collect at scale, making them a promising data source. Existing conversion methods either ignore physics or are inefficient, requiring per-clip optimization or costly model-free reinforcement learning, which limits scalability.",
-            "conclusion": "Trained on 37 hours of references with 3,406 objects, 84% of them reconstructed from egocentric video, Dexify converts 69.4% of its training clips and 51.0% of zero-shot clips with unseen objects into robot trajectories in about 15 GPU-hours. It outperforms a recent open-source state-of-the-art tracker with less than half its training compute (15 vs. 34 GPU-hours).",
-            "method": "The input is recorded human hand-object interaction clips, and the output is physically feasible robot-hand trajectories in simulation. The policy is trained by backpropagating through a differentiable world model; both networks see the object through its geometry relative to the hand, with the world model using hand-object contact geometry and the policy using object inputs relative to each hand. One mirrored module serves both hands, so single-hand clips train the same weights used by bimanual clips. The verified improvement comes from efficient training through the differentiable world model rather than per-clip optimization or model-free reinforcement learning.",
-            "takeaways": "When large-scale dexterous-hand data must be generated from egocentric video, Dexify offers a low-compute path suited to simulated single-hand or bimanual manipulation data production. It requires a differentiable simulation world model and object geometry reconstruction, with training data drawn mainly from human hand-object interaction clips. Real-robot deployment still lacks validation: the material reports only simulated trajectory conversion rates and does not demonstrate executability on real robots or policy transfer."
-          }
-        }
-      },
-      "id": "2611.41056",
-      "original_title": "Dexify: Dexterous Hand-Object Retargeting Made Easy with a Differentiable World Model",
-      "original_summary": "Data for dexterous robot hands is scarce. Human hand-object interactions are a promising source: they are easy to collect at scale from egocentric video. But existing methods for converting them into robot data either ignore physics or are inefficient, requiring per-clip optimization or costly model-free reinforcement learning. We present Dexify, one policy that turns recorded human hand-object interactions into physically feasible robot-hand trajectories in simulation, making them a more practical source of dexterous-hand data. The policy is trained by backpropagating through a differentiable world model. Both networks see the object through its geometry relative to the hand (the world model through the hand-object contact geometry, the policy through object inputs relative to each hand). One mirrored module serves both hands, letting single-hand clips train the same weights that bimanual clips use. We train it on 37 h of references with 3,406 objects, 84% of them reconstructed from egocentric video. In about 15 hours on one GPU, it converts 69.4% of its training clips and 51.0% of zero-shot clips with unseen objects into robot trajectories. It outperforms a recent open-source state-of-the-art tracker with less than half of its training compute (15 vs. 34 GPU-hours), making dexterous-hand data generation easier to scale.",
-      "url": "https://arxiv.org/abs/2611.41056v1",
-      "source": "arXiv cs.RO",
-      "published": "2026-11-30T12:35:06+00:00",
-      "authors": [
-        "Tenghui Wang",
-        "Kaiwen Song",
-        "Kerui Ren",
-        "Xijie Yang",
-        "Xinzhe Wang",
-        "Xingyu Miao",
-        "Yuanbo Xiangli",
-        "Tao Lu",
-        "Mulin Yu",
-        "Feng Gao"
-      ],
-      "score": 4,
-      "versioned_id": "2611.41056v1",
-      "figure": {
-        "path": "./data/2026-12-03/figures/2611.41056.webp",
-        "caption": "Figure 2: Overview. The policy πθ is trained through a learned world model fω (the loop of SuperMimic [24], drawn unrolled): (1) collect transitions into a replay buffer ℬ; (2) fit fω on k-step windows of ℬ; (3) improve πθ by BPTT over H steps imagined with the frozen fω, with a critic Vν beyond H. Right: our world model, which sees contact and scene geometry ϕ,ψ (Fig. 3) and an object code zo, and our policy, one module shared by both hands, the left mirrored."
-      },
-      "code_url": null,
-      "project_url": "https://sanbens.github.io/dexify/",
-      "pdf_url": "https://arxiv.org/pdf/2611.41056"
     }
   ]
 }
