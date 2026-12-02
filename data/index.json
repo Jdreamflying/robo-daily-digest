@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-03",
+      "papers": {
+        "path": "./data/2026-12-03/papers.json",
+        "count": 8,
+        "total_scanned": 140,
+        "lead": "AIRoA MoMa：面向移动操作数据采集、转换与VLA预训练的机队级平台"
+      },
+      "news": {
+        "path": "./data/2026-12-03/news.json",
+        "count": 10,
+        "total_scanned": 265,
+        "lead": "MuJoCo 4.1.0 发布：CPU 步进平均提速约 1.4 倍，新增鱼眼镜头与线缆物理修正"
+      },
+      "infographic": "./data/2026-12-03/infographic.png",
+      "infographic_en": "./data/2026-12-03/infographic.en.png"
+    },
+    {
       "date": "2026-12-01",
       "papers": {
         "path": "./data/2026-12-01/papers.json",

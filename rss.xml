@@ -6,6 +6,20 @@
     <description>机器人行业资讯与 arXiv 论文精选</description>
     <language>zh-CN</language>
     <item>
+      <title>2026-12-03 机器人资讯 | MuJoCo 4.1.0 发布：CPU 步进平均提速约 1.4 倍，新增鱼眼镜头与线缆物理修正</title>
+      <link>https://jdreamflying.github.io/robo-daily-digest/news.html?date=2026-12-03</link>
+      <guid isPermaLink="false">robo-daily-digest:2026-12-03:news</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从 265 条来源中精选 10 条。</description>
+    </item>
+    <item>
+      <title>2026-12-03 机器人论文 | AIRoA MoMa：面向移动操作数据采集、转换与VLA预训练的机队级平台</title>
+      <link>https://jdreamflying.github.io/robo-daily-digest/index.html?date=2026-12-03</link>
+      <guid isPermaLink="false">robo-daily-digest:2026-12-03:papers</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从 140 条来源中精选 8 条。</description>
+    </item>
+    <item>
       <title>2026-12-01 机器人资讯 | 中国新出口规则可能限制美国获取机器人硬件</title>
       <link>https://jdreamflying.github.io/robo-daily-digest/news.html?date=2026-12-01</link>
       <guid isPermaLink="false">robo-daily-digest:2026-12-01:news</guid>

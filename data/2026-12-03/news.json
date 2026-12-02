@@ -1,0 +1,592 @@
+{
+  "date": "2026-12-03",
+  "total_scanned": 3133,
+  "total_unique": 61,
+  "window_count": 265,
+  "window_hours": 48,
+  "cutoff": "2026-11-30T18:31:06.922158+00:00",
+  "window_end": "2026-12-02T18:31:06.922158+00:00",
+  "scored_count": 61,
+  "qualified_count": 18,
+  "event_duplicate_count": 2,
+  "mode": "api",
+  "items": [
+    {
+      "title": "MuJoCo 4.1.0 发布：CPU 步进平均提速约 1.4 倍，新增鱼眼镜头与线缆物理修正",
+      "summary": "MuJoCo 4.1.0 于 2026 年 12 月 1 日发布，在 x86-64 和 ARM64 上 CPU 步进平均快约 1.4 倍，并加入鱼眼投影、空间肌腱绕线链和卷筒等新功能。",
+      "lede": "MuJoCo 4.1.0 发布，CPU 步进平均提速约 1.4 倍，并新增鱼眼镜头和线缆绕线建模。",
+      "tags": [
+        "MuJoCo",
+        "物理仿真",
+        "机器人"
+      ],
+      "analysis": [
+        "MuJoCo 开发团队发布了 4.1.0 版本，在 x86-64 和 ARM64 上 CPU 步进平均快约 1.4 倍，ALOHA 场景约 2.1 倍，Shadow Hand 约 2.2 倍。",
+        "新版加入鱼眼镜头投影、空间肌腱的绕线链和卷筒建模，并修正了线缆弹簧阻尼行为，松弛线缆不再被阻尼拖拽。",
+        "这些改动会影响现有模型的渲染颜色和线缆受力，官方给出了迁移设置。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "MuJoCo 4.1.0 发布：CPU 步进平均提速约 1.4 倍，新增鱼眼镜头与线缆物理修正",
+          "summary": "MuJoCo 4.1.0 于 2026 年 12 月 1 日发布，在 x86-64 和 ARM64 上 CPU 步进平均快约 1.4 倍，并加入鱼眼投影、空间肌腱绕线链和卷筒等新功能。",
+          "lede": "MuJoCo 4.1.0 发布，CPU 步进平均提速约 1.4 倍，并新增鱼眼镜头和线缆绕线建模。",
+          "tags": [
+            "MuJoCo",
+            "物理仿真",
+            "机器人"
+          ],
+          "analysis": [
+            "MuJoCo 开发团队发布了 4.1.0 版本，在 x86-64 和 ARM64 上 CPU 步进平均快约 1.4 倍，ALOHA 场景约 2.1 倍，Shadow Hand 约 2.2 倍。",
+            "新版加入鱼眼镜头投影、空间肌腱的绕线链和卷筒建模，并修正了线缆弹簧阻尼行为，松弛线缆不再被阻尼拖拽。",
+            "这些改动会影响现有模型的渲染颜色和线缆受力，官方给出了迁移设置。"
+          ]
+        },
+        "en": {
+          "title": "MuJoCo 4.1.0 Released: CPU Stepping About 1.4x Faster, Adds Fisheye Lenses and Cable Physics Fixes",
+          "summary": "MuJoCo 4.1.0, released December 1, 2026, speeds up CPU stepping by about 1.4x on x86-64 and ARM64 and adds fisheye projection, tendon wrapping chains and spools.",
+          "lede": "MuJoCo 4.1.0 is out with about 1.4x faster CPU stepping and new fisheye and cable-wrapping modeling.",
+          "tags": [
+            "MuJoCo",
+            "physics simulation",
+            "robotics"
+          ],
+          "analysis": [
+            "The MuJoCo team released version 4.1.0, which steps about 1.4x faster on average on x86-64 and ARM64, about 2.1x faster on ALOHA and about 2.2x on Shadow Hand.",
+            "The release adds fisheye camera projection, tendon wrapping chains and spools, and fixes cable spring-damper behavior so slack cables are no longer dragged by damping.",
+            "These changes affect how existing models render and how cables apply force, and the team provided migration settings."
+          ]
+        }
+      },
+      "id": "ebb69472323712a978adfe5e",
+      "original_title": "MuJoCo 4.1.0",
+      "original_summary": "Version 4.1.0 (December 1, 2026) Significant new features Substantially improved CPU stepping performance in both double and single precision, averaging ~1.4x faster on x86-64 and ARM64 across our benchmark suite, including ~1.3x (~1.6x ARM64) on Unitree G1 with hands, ~2.1x on ALOHA, and ~2.2x (~2.5x ARM64) on Shadow Hand. Continuous CPU performance across commits can be tracked at mjbench (maintained by @kevinzakka): Portable SIMD infrastructure and vectorized kernels: Added a 4-wide SIMD layer (mjtNum4 in engine_simd.h; 6a6595c, d4c37d5) supporting AVX/FMA, ARM NEON, WebAssembly SIMD128, and a scalar fallback across both double and single precision (mjUSESINGLE, 298d367), replacing the legacy double-precision AVX-only BLAS header (e603d5f). Vectorized hot kernels across dense and sparse linear algebra (c4b0610, 17cb305, 6f5bbec, 596c94b, 90c2ad5), the primal solver and constraint regularization (6c9e627, 9995525, ec0384c), elliptic friction cone updates (dbf9a74), flex contact Jacobian rotation (d5f6b13), and broadphase/dynamic BVH bounding boxes (186f4dc, d6bcc2a). Algorithmic and memory-layout optimizations: Fused contact Jacobian construction and direct sparse CSR contact assembly (09b8ea2, 09834d3, d7fda58), supernode-accelerated sparse matrix squaring, transposition, and matrix-vector products (681731c, 8148157, 020335c, fa6c9fb), 2-column/4-row blocked Cholesky updates (6054e3c), dense elliptic Newton Hessian folding and refactorization thresholds (c6ac133, 0c51e88), single-island fast paths (61659cf, 5e06cd0), PGS sweeps and fused Nesterov updates (72add57), faster inertia factorization and impedance assembly (05b1ae4, 5ad852a), radix-sort broadphase with single-pass projection frame (2787bae, 9742035), cached relative-frame OBB tests and streamlined BVH midphase traversal (27ebada), and warm-started convex mesh support queries and streamlined GJK simplex projection (6e384ac, 7bd0173). Extended spatial tendon wrapping in MuJoCo, MJX, and MuJoCo Warp with closed-form multi-idler chains and multi-turn spools: fa79308f9 Wrapping chains: Consecutive cylinder geoms in the path of a spatial tendon, with no sites between them, model a tendon running over several idlers. The tendon is the shortest path that passes each cylinder on the side of its side site, computed in closed form, and it lifts off a cylinder and touches down again with continuous length and moment arm. The cylinders must have parallel axes and side sites, and the compiler checks that the idlers stay in one plane. See Wrapping chains and the idler elbow example. Below, the idler elbow at three angles of the elbow and the role of the side sites. a40c5690f Spools: A cylinder geom in the path of a spatial tendon with the new turns attribute is a drum on a hinge joint that the tendon is anchored to and winds around by any number of turns. The number of turns follows from the angle of the hinge, so the tendon can be reeled in, paid out completely and wound the other way without additional state. Instead of a site, the drum can be followed by the idlers of a wrapping chain. See Spools and the winch example. Added mjWRAP_SPOOL and mjsWrap.turns. Below, a drum at three angles of the hinge and a fairlead displaced along the axis. b32846bba Added mju_QP, a dual active-set solver for dense convex quadratic programs with bounds and two-sided linear constraints. Constraints can be soft: a soft constraint holds exactly up to a threshold on its multiplier and then yields with a given compliance, so problems with soft constraints remain feasible. The solver can be warmstarted from a previous active set. The Hessian can be singular or zero (a linear program). Engine Warning Breaking changes 69798e647 Cables, i.e. spatial tendons with springlength \"0 L\" and L > 0, now have a pull-only spring-damper. Previously the spring acted only beyond L but the damper always acted, so a slack cable was dragged by its damping and a taut one could push. Now the spring and damper combine into a smooth tension that is zero when slack, never negative and at most three times the spring force. A cable with zero stiffness now applies no force, including from its damping, and the compiler warns when such a cable is damped. Damped cables now also render as catenaries when slack. All other tendons are unchanged. This applies to MJX and MuJoCo Warp as well. Migration: To keep the previous behavior for lengths above a small $\\epsilon &gt; 0$, set springlength to \"eps L\" (for example \"1e-6 L\"; this disables catenary rendering and lets tensile plasticity shift the lower bound along with L). Otherwise, move slack damping to joints or a separate tendon. 7842fd7ca Removed the H field of mjContact and the flg_coneHessian parameter of mj_constraintUpdate, as the Newton solver now computes closed-form elliptic cone factors directly without materializing mjContact.H. The size of mjContact was reduced from 608 to 320 bytes (from 328 to 184 bytes in single precision). Migration: Remove uses of mjContact.H and drop the trailing flg_coneHessian argument when calling mj_constraintUpdate. 06d5f051c Removed the per-geom/per-flex solmix attribute and the geom_solmix/flex_solmix model arrays, which weighted the arithmetic averaging of contact solver parameters. They were rarely used because arithmetic averaging is poorly suited to combining solver parameters; removing them also frees the solmix name for the new global option/solmix attribute below. Added global contact-parameter mixing options on option to control how equal-priority contacts combine per-geom and per-flex parameters (see Contact parameters): 188926bab fricmix (mjOption.fricmix, mjtFricMix): selects the pairwise friction mixing rule (max, geometric, or min; default max). 49adf9709 solmix (mjOption.solmix, mjtSolMix): selects how solref and solimp are combined (average or series; default average). The new series mode models two compliant surfaces in series so softer surfaces dominate physically and smooth (solimp[0] = 0) contact onset is preserved. 3e57ab8a6 Optimized elliptic friction cone Hessians in the Newton solver using closed-form rank-(dim - 1) factors (~5–30% faster elliptic Newton solves). Thanks to @adenzler-nvidia for proposing the optimization in MJWarp pull request 1879. 30c53c3d3 Optimized spatial tendon Jacobian computation (mj_tendon) and sparsity (mjModel.ten_J_colind) by stopping ancestor walks at the endpoints' lowest common ancestor, skipping shared ancestor DOFs whose contributions cancel (~7–22% faster stepping on MyoSuite musculoskeletal models). Thanks to @kaibohex for identifying the opportunity in MJWarp issue 1733 and to @vishalkotak for the implementation in MJWarp pull request 2014. Deformables 64959ac81 Passive interpolated flexes are no longer reduced to mjMAXCONPAIR (50) contacts per geom via farthest-point selection, preventing contact-set churn and resting jitter when more than 50 surface vertices touch a geom (solver cost remains independent of contact count via aggregated contact CSR). 7b7fc90c6 Passive flex contacts now also handle collisions with moving and mocap rigid bodies (previously only flex-flex, self-collision, and static-geometry pairs took the passive path while moving-body pairs fell back to the constraint solver), scaling pair stiffness by the minimum participating effective mass and excluding active passive-contact free bodies from the decoupled free-body gyroscopic solve. 15c2f1183 Passive and IPC flex contacts with condim 3 or higher now model isotropic lagged Coulomb sliding friction using the pair's first friction coefficient (capped at the viscous slip threshold 1e-3 m/s). Previously, both modes ignored condim and were always frictionless. Existing models using passive or IPC flex contacts with condim >= 3 (the default) now experience contact friction; set condim=\"1\" for frictionless behavior. In IPC mode, mjData.flexvert_lambda now stores the barycentrically weighted sum of touching pair multipliers (previously the maximum across touching pairs). 1554e7d3d, 5f99d0d25 Under the discrete integrator, the unconstrained smooth solve (qacc_smooth) now follows the selected solver: Newton solves $(M + S)\\,\\dot{v}_{\\text{smooth}} = f$ directly by Cholesky (reusing the 3x3-block sparse factor on covered 1D/2D flexes and general sparse/dense Cholesky otherwise), eliminating mjWARN_INERTIA under-convergence on 3D passive contacts and speeding up stiff interpolated-flex mechanisms (model/flex/mechanisms/cantilever.xml ~3.3x faster). Under CG, the smooth solve for 3D and interpolated flexes uses symmetric Gauss-Seidel (Eisenstat) preconditioning instead of diagonal preconditioning, reusing the assembled stiffness matrix in place with zero extra arena memory (cutting smooth-solve iterations 2-3x and speeding up stepping by ~15% on model/plastic/clay.xml, and up to ~1.9x on unconstrained 3D tetrahedral meshes). f9420c6da Fixed effective-metric PCG stalls and spurious mjWARN_INERTIA warnings on 2D flexes with passive contacts by including fully covered passive flex contacts in the sparse Cholesky preconditioner. Previously, passive flex contacts were omitted from the preconditioner, causing the implicit solve to stall or under-converge on stacked cloth scenes (2.1-2.7x faster on drape.xml; existing models with passive flex contacts can change trajectory due to the more accurate solve). 73327e000 Added mjModel.flex_cellempty (nflexcell x 1) and mjModel.flex_celladr, flagging the empty (pruned) cells of interpolated flexes. Points of an interpolated flex, such as contact points, are now evaluated in their active cell: their natural cell, or the nearest non-empty cell if it is empty, consistently with the vertex positions (flex_vertcell). Previously contact weights near pruned cells could weight the pinned nodes of the empty cell. 630212fbb Fixed capsule collision against 2D flexes missing contacts along the capsule shaft (when crossing triangle edges, lying coplanar with a triangle, or piercing a triangle interior) and fixed a NaN for zero-length capsules and degenerate triangles. Existing models with capsule--2D-flex contacts can change behavior. mjModel.flex_edgeflap is now populated for all 2D flexes, not only those with bending, so that interior shared edges do not generate opposing contacts. Code that used a valid flap to detect bending must check mjModel.flex_bendingadr instead. Rendering d0def6e64 Added Kannala-Brandt fisheye projection and camera lens distortion coefficients: projection now supports fisheye via mjPROJ_FISHEYE, and distortion specifies up to mjNDISTCOEF = 8 coefficients for fisheye and perspective cameras via mjsCamera.distortion and mjModel.cam_distortion. Warning Breaking changes ca95109ec Fixed some Filament-specific rendering options that were not working as intended. These changes will affect the way all models are rendered by the Filament renderer. The principal fix was to interpret material RGBA color values as linear colors instead of sRGB colors. This ensures that material colors defined in the model will match any texture colors also defined in the model. For example, the following two materials now appear identical (whereas previously they would not): <texture name=\"tex\" rgb1=\"0.1 0.2 0.3\" builtin=\"flat\" /> <material texture=\"tex\" /> <material rgba=\"0.1 0.2 0.3 1.0\" /> Because the above change can affect any model, other long-standing issues with the default rendering settings were fixed in the same release, so that their impact is concentrated in a single release. - The tonal ranges for shadows, midtones, and highlights have been updated to a neutral weight. Previously, the weights were incorrectly set to 1.0, resulting in oversaturated colors. As a result, scenes may now appear darker and light intensities may need to be increased to compensate. - The tone mapping and output color spaces for scenes without physical lights are now set to linear space instead of sRGB. (Recall that scenes without physical lights are rendered using a fallback lighting model [as described here](https://mujoco.readthedocs.io/en/stable/programming/rendering.html#reFilamentFallbackLighting).) Before this change, you may have noticed that such scenes appeared \"washed out\" when rendered with the filament renderer compared to the classic renderer. To compensate for the darker scenes in these scenarios, the default intensity of the headlight and environment light has also been adjusted. - The quality levels of the ambient occlusion settings have been reduced to match filament's recommended defaults. This change is less likely to be noticed visually and was included to improve performance. **Migration:** Add the following to your model to revert back to previous defaults: <custom> <text name=\"filament.material.base_color_type\" data=\"srgb\" /> <text name=\"filament.cg.output_color_space\" data=\"srgb\" /> <text name=\"filament.cg.tone_mapping\" data=\"pbr_neutral\" /> <text name=\"filament.ao.quality\" data=\"ultra\" /> <text name=\"filament.ao.low_pass_filter\" data=\"ultra\" /> <text name=\"filament.ao.upsampling\" data=\"ultra\" /> <numeric name=\"filament.cg.shadows\" data=\"1 1 1 1\" /> <numeric name=\"filament.cg.midtones\" data=\"1 1 1 1\" /> <numeric name=\"filament.cg.highlights\" data=\"1 1 1 1\" /> <numeric name=\"filament.fallback.head_light_intensity\" data=\"100000\" /> <numeric name=\"filament.fallback.scene_light_intensity\" data=\"80000\" /> <numeric name=\"filament.fallback.environment_light_intensity\" data=\"5000\" /> <numeric name=\"filament.fallback.environment_light_diffuse_scale\" data=\"1\" /> </custom> Note that the `cg.output_color_space`, `cg.tone_mapping`, and all the `fallback` settings are only needed for scenes without physical lights. ed8323d45 Orthographic free and tracking cameras now derive their vertical view height from the camera distance and global/fovy (matching the perspective view height at the lookat point) and place the eye behind the model's bounding sphere so zooming scales the view without near-plane clipping. Previously, global/fovy was used directly as a fixed view height in length units (45 by default), so zooming had no visible effect and toggling orthographic made the view jump. Fixed orthographic cameras (camera/fovy) are unchanged. In Studio and simulate, the Free Camera field-of-view control shows the vertical view height in length units while in orthographic mode, and editing it changes the camera distance rather than global/fovy. For these cameras mjv_cameraFrustum now returns a vertical extent that depends on mjvCamera.distance. Migration: Models that set global/fovy to a length for an orthographic free camera now render zoomed in. Set global/fovy back to an angle in degrees (the default is 45); the view height then follows the camera distance. e11f9e4c0 Planar reflections in the Filament renderer are now energy conserving: diffuse base color is attenuated by one minus the Fresnel reflection weight (dielectrics only; metals are unchanged), so a surface with reflectance=\"1\" is a pure mirror regardless of its base color. Previously, reflections were added on top of the fully lit diffuse surface, washing out reflections on bright materials. 4019e053c Added mjGEOM_DISC rendering-only geom type for flat double-sided discs and annuli (size = [r_out, r_in, 0]). 2a860e53f Added mjvOption.offset, an offset added to simulation coordinates when rendering, so that several simulations of one model can be drawn side by side. 77718b1fc Added image_diffuse_scale to mjrfLightParams to control the diffuse colour of image based lights. 6b907360c Fixed Filament planar reflections leaking geometry behind or crossing the mirror plane by clipping the reflection camera at the mirror plane with an oblique near-plane projection (#3902). 3f8569e2b Builtin textures with mark=\"cross\" now draw a 2-pixel wide cross on even-sized textures so that it is centered. Compiler bbaec528d Sequentially appending elements to an mjSpec body tree now runs in $O(1)$ instead of rebuilding the model's tree lists, making procedural model construction up to ~250x faster. 50c5900d7 Added the facetexcoord attribute to mesh and updated XML saving to emit it when mjsMesh.userfacetexcoord is set. Previously, saving an inline textured mesh with per-corner UVs dropped userfacetexcoord, causing the saved XML to fail compilation or map UVs to the wrong corners (#3931, reported by @andrewkaufman). da306ace5 strippath no longer strips file names that match a registered resource provider, such as package:// URIs. These names are not filesystem paths, and the compiler already treats them as absolute when combining them with meshdir. Plugins da306ace5 Added a first-party resource provider plugin, plugin/package_uri, that serves ROS-style package:// URIs by locating packages through AMENT_PREFIX_PATH and ROS_PACKAGE_PATH without depending on ROS. It is not included in release packages: build it from source and load the resulting shared library with mj_loadPluginLibrary before parsing a model, so that URDF and MJCF files can reference ROS package assets unchanged. Contribution by @noah-wardlow. OpenUSD 2f754ec82 The native C++ OpenUSD exporter and LayerSink now author xformOp:translate (double3) and xformOp:orient (quatd) instead of xformOp:transform (matrix4d), avoiding shear artifacts when USD or external renderers interpolate between time samples. Models 9a1af89e6 Upgraded the 3x3x3 cube example model with calibrated mass and inertia, flush outer collision hulls, and an internal drive and 90-degree detent mechanism. Standalone defaults now use timestep=\"0.002\", the discrete integrator, cone=\"elliptic\", and face motor ctrlrange=\"-0.45 0.45\" (previously timestep=\"0.01\", integrator=\"implicitfast\", and ctrlrange=\"-0.05 0.05\"; motor commands must now exceed the ~0.17 N*m breakaway torque). Bug fixes 36a33b4f4 Fixed a memory leak in mujoco-core (introduced in 4.0.0) where import mujoco without glfw installed stored the ImportError in mujoco.rendering.classic.gl_context and kept every local variable on the importing call stack alive for the life of the process (#3928, reported by @adenzler-nvidia). 026907613 Fixed capsule-box collisions when the capsule's centerline intersects the box, which could miss the contact. ce23b6e70 Fixed floating-point cancellation and non-orthogonal fallback frames in mju_makeFrame and mjc_PlaneCylinder for plane-capsule and plane-cylinder contacts on tilted planes. Previously, axes parallel or nearly parallel to a tilted plane normal could produce non-orthogonal or singular contact frames and inaccurate contact depths (especially in single precision). Discovered via MJWarp issue 1949 and pull requests 1950 (@YannBerthelot) and 1989 (@etaoxing). 82196b63e Under the discrete integrator, negative flex damping is clamped to zero in the effective metric, like negative joint and tendon damping, and its force is integrated explicitly. Previously it made the metric indefinite. 82196b63e Under the discrete integrator, the ellipsoid fluid model contributes the dissipative part of its drag derivative to the effective metric. The symmetrized derivative used before is indefinite for slender shapes at small angles of attack. 3f8569e2b Fixed Filament cube textures with texuniform being scaled inversely; they now match the classic renderer.",
+      "url": "https://github.com/google-deepmind/mujoco/releases/tag/4.1.0",
+      "source": "MuJoCo Releases",
+      "published": "2026-12-01T16:22:28+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "robotics",
+      "engagement": {
+        "github_stars": 18668
+      }
+    },
+    {
+      "title": "新记忆方法让机器人学会复杂技能",
+      "summary": "该方法用大型视觉语言模型教小型模型记住机器人周围环境的关键细节，使机器反应更灵敏、更善于随机应变。",
+      "lede": "麻省理工学院团队提出一种新记忆方法，用大型视觉语言模型教小型模型记住环境细节，帮助机器人学习复杂技能。",
+      "tags": [
+        "机器人",
+        "记忆方法",
+        "视觉语言模型"
+      ],
+      "analysis": [
+        "麻省理工学院的研究人员发布了一种新的记忆方法，让机器人能记住周围环境的关键细节。",
+        "该方法借助大型视觉语言模型训练小型模型，使机器人在执行任务时反应更灵敏、更善于利用手头资源。",
+        "研究由美国国家科学基金会等资助，目前属于研究阶段。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "新记忆方法让机器人学会复杂技能",
+          "summary": "该方法用大型视觉语言模型教小型模型记住机器人周围环境的关键细节，使机器反应更灵敏、更善于随机应变。",
+          "lede": "麻省理工学院团队提出一种新记忆方法，用大型视觉语言模型教小型模型记住环境细节，帮助机器人学习复杂技能。",
+          "tags": [
+            "机器人",
+            "记忆方法",
+            "视觉语言模型"
+          ],
+          "analysis": [
+            "麻省理工学院的研究人员发布了一种新的记忆方法，让机器人能记住周围环境的关键细节。",
+            "该方法借助大型视觉语言模型训练小型模型，使机器人在执行任务时反应更灵敏、更善于利用手头资源。",
+            "研究由美国国家科学基金会等资助，目前属于研究阶段。"
+          ]
+        },
+        "en": {
+          "title": "New memory method helps robots learn complex skills",
+          "summary": "The method uses large vision-language models to teach smaller models to remember key details about a robot's surroundings, making the machines more reactive and resourceful.",
+          "lede": "An MIT team has proposed a new memory method that uses large vision-language models to teach smaller models to remember environmental details, helping robots learn complex skills.",
+          "tags": [
+            "Robotics",
+            "Memory method",
+            "Vision-language models"
+          ],
+          "analysis": [
+            "Researchers at MIT have released a new memory method that lets robots remember key details about their surroundings.",
+            "The approach uses large vision-language models to train smaller models, making robots more reactive and better at using available resources during tasks.",
+            "The work is funded by the National Science Foundation and others, and is at the research stage."
+          ]
+        }
+      },
+      "id": "1fa1935d31dccbd04f3fad30",
+      "original_title": "A new form of memory helps robots learn complex skills",
+      "original_summary": "The method uses large vision-language models to teach smaller models how to remember key details about a robot’s surroundings, making the machines more reactive and resourceful.",
+      "url": "https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201",
+      "source": "MIT News Robotics",
+      "published": "2026-12-01T21:35:00+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-03/news_images/1fa1935d31dccbd04f3fad30.webp",
+        "width": 900,
+        "height": 600,
+        "source_url": "https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201",
+        "image_url": "https://news.mit.edu/sites/default/files/styles/news_article__image_gallery/public/images/202611/Workspace_Models_-_MIT_News3.png?itok=ufBp2wqO",
+        "alt": "Photo illustration of a blue robotic arm sitting in a lab pictured in halftone dots, with polaroids of the machine’s surroundings from a first-person perspective floating behind it. The phrases \"where's the block\" and \"to my right\" are next to it."
+      }
+    },
+    {
+      "title": "Enchanted Tools 进入清算程序，寻求买家",
+      "summary": "Enchanted Tools 表示，在未能完成一轮融资后，公司将运营至12月中旬。收购报价截止日期为12月11日。",
+      "lede": "Enchanted Tools 融资未果，进入清算并寻求出售。",
+      "tags": [
+        "财务",
+        "新闻",
+        "Enchanted Tools"
+      ],
+      "analysis": [
+        "法国机器人公司 Enchanted Tools 宣布进入清算程序，并公开寻找买家。",
+        "公司未能完成新一轮融资，将维持运营至12月中旬，收购报价截止12月11日。",
+        "这一进展意味着其机器人产品的后续交付和支持面临不确定性。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Enchanted Tools 进入清算程序，寻求买家",
+          "summary": "Enchanted Tools 表示，在未能完成一轮融资后，公司将运营至12月中旬。收购报价截止日期为12月11日。",
+          "lede": "Enchanted Tools 融资未果，进入清算并寻求出售。",
+          "tags": [
+            "财务",
+            "新闻",
+            "Enchanted Tools"
+          ],
+          "analysis": [
+            "法国机器人公司 Enchanted Tools 宣布进入清算程序，并公开寻找买家。",
+            "公司未能完成新一轮融资，将维持运营至12月中旬，收购报价截止12月11日。",
+            "这一进展意味着其机器人产品的后续交付和支持面临不确定性。"
+          ]
+        },
+        "en": {
+          "title": "Enchanted Tools enters liquidation, seeks buyer",
+          "summary": "Enchanted Tools said it will keep operating until mid-December after failing to close a funding round. Bids are due Dec. 11.",
+          "lede": "Enchanted Tools is in liquidation and up for sale after its funding round fell through.",
+          "tags": [
+            "Financial",
+            "News",
+            "Enchanted Tools"
+          ],
+          "analysis": [
+            "French robotics company Enchanted Tools has entered liquidation and is looking for a buyer.",
+            "The company failed to close a funding round and will keep operating until mid-December, with bids due Dec. 11.",
+            "The move leaves the future delivery and support of its robots uncertain."
+          ]
+        }
+      },
+      "id": "9252a645045cb966f813736a",
+      "original_title": "Enchanted Tools enters liquidation, seeks buyer",
+      "original_summary": "Enchanted Tools said it will continue operating through mid-December after failing to close a funding round. Bids are due Dec. 11.",
+      "url": "https://www.therobotreport.com/enchanted-tools-enters-liquidation-seeks-buyer",
+      "source": "The Robot Report",
+      "published": "2026-12-02T17:34:07+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-03/news_images/9252a645045cb966f813736a.webp",
+        "width": 652,
+        "height": 800,
+        "source_url": "https://www.therobotreport.com/enchanted-tools-enters-liquidation-seeks-buyer/",
+        "image_url": "https://www.therobotreport.com/wp-content/uploads/2026/12/Screenshot-2026-12-02-at-12.15.44-PM.png",
+        "alt": ""
+      }
+    },
+    {
+      "title": "RealSense从英特尔分拆不到17个月后，以5亿美元被Cognex收购",
+      "summary": "从英特尔分拆不到17个月，RealSense 同意以5亿美元并入机器视觉公司 Cognex。此前 RealSense 曾筹备最早2028年上市。",
+      "lede": "RealSense 从英特尔分拆不到17个月，就以5亿美元并入机器视觉公司 Cognex，原定的2028年上市计划随之改变。",
+      "tags": [
+        "相机与成像",
+        "并购",
+        "机器视觉"
+      ],
+      "analysis": [
+        "机器视觉公司 Cognex 宣布以5亿美元收购 RealSense，后者从英特尔分拆还不到17个月。",
+        "RealSense 此前在准备最早2028年的上市计划，如今改为并入一家上市公司。",
+        "交易金额和上市筹备情况来自报道，材料未说明对产品路线或客户的具体影响。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "RealSense从英特尔分拆不到17个月后，以5亿美元被Cognex收购",
+          "summary": "从英特尔分拆不到17个月，RealSense 同意以5亿美元并入机器视觉公司 Cognex。此前 RealSense 曾筹备最早2028年上市。",
+          "lede": "RealSense 从英特尔分拆不到17个月，就以5亿美元并入机器视觉公司 Cognex，原定的2028年上市计划随之改变。",
+          "tags": [
+            "相机与成像",
+            "并购",
+            "机器视觉"
+          ],
+          "analysis": [
+            "机器视觉公司 Cognex 宣布以5亿美元收购 RealSense，后者从英特尔分拆还不到17个月。",
+            "RealSense 此前在准备最早2028年的上市计划，如今改为并入一家上市公司。",
+            "交易金额和上市筹备情况来自报道，材料未说明对产品路线或客户的具体影响。"
+          ]
+        },
+        "en": {
+          "title": "RealSense to be acquired by Cognex for $500 million less than 17 months after Intel spinout",
+          "summary": "Less than 17 months after spinning out of Intel, RealSense has agreed to join machine-vision company Cognex in a $500 million deal. RealSense had been preparing for a possible IPO in 2028.",
+          "lede": "RealSense is joining Cognex in a $500 million deal less than 17 months after leaving Intel, replacing its earlier plan for a possible 2028 IPO.",
+          "tags": [
+            "Cameras and Imaging",
+            "Mergers and Acquisitions",
+            "Machine Vision"
+          ],
+          "analysis": [
+            "Machine-vision company Cognex announced it will acquire RealSense for $500 million, less than 17 months after RealSense spun out of Intel.",
+            "RealSense had been preparing for a possible IPO as early as 2028; it will now join a public company instead.",
+            "The deal size and IPO preparation come from the report, which does not detail effects on products or customers."
+          ]
+        }
+      },
+      "id": "d25c938266ba8de5de340819",
+      "original_title": "RealSense left one big company. Why is it joining another?",
+      "original_summary": "Less than 17 months after spinning out of Intel, RealSense is joining Cognex in a $500 million deal. RealSense had been preparing for a possible IPO in 2028.",
+      "url": "https://www.therobotreport.com/realsense-left-one-big-company-why-is-it-joining-another",
+      "source": "The Robot Report",
+      "published": "2026-12-02T13:00:33+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics"
+    },
+    {
+      "title": "Hugging Face报告：开源机器人数据共享量大幅增长",
+      "summary": "Hugging Face半年度开源现状报告显示，平台上共享机器人数据的规模出现大幅增长。",
+      "lede": "Hugging Face报告显示，开源机器人数据共享量大幅增长。",
+      "tags": [
+        "开源",
+        "机器人",
+        "Hugging Face"
+      ],
+      "analysis": [
+        "Hugging Face在半年度开源现状报告中披露，平台上共享机器人数据的规模大幅增长。",
+        "报告未给出具体数字，但这一变化表明更多开发者愿意公开机器人运行数据。",
+        "这类数据可用于训练和测试机器人软件，降低研究门槛。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Hugging Face报告：开源机器人数据共享量大幅增长",
+          "summary": "Hugging Face半年度开源现状报告显示，平台上共享机器人数据的规模出现大幅增长。",
+          "lede": "Hugging Face报告显示，开源机器人数据共享量大幅增长。",
+          "tags": [
+            "开源",
+            "机器人",
+            "Hugging Face"
+          ],
+          "analysis": [
+            "Hugging Face在半年度开源现状报告中披露，平台上共享机器人数据的规模大幅增长。",
+            "报告未给出具体数字，但这一变化表明更多开发者愿意公开机器人运行数据。",
+            "这类数据可用于训练和测试机器人软件，降低研究门槛。"
+          ]
+        },
+        "en": {
+          "title": "Hugging Face report: open-source robotics data sharing surges",
+          "summary": "Hugging Face's semi-annual State of Open Source report shows a big rise in people sharing data from their robots on the platform.",
+          "lede": "Hugging Face's report shows a big rise in open-source robotics data sharing.",
+          "tags": [
+            "open source",
+            "robotics",
+            "Hugging Face"
+          ],
+          "analysis": [
+            "Hugging Face reported a large increase in robotics data shared on its platform in its semi-annual State of Open Source report.",
+            "The report did not give specific figures, but the shift suggests more developers are willing to publish data from their robots.",
+            "Such data can be used to train and test robot software, lowering the barrier for research."
+          ]
+        }
+      },
+      "id": "b09ee60cd6b9e0410a1a535e",
+      "original_title": "There’s a lot of open-source robotics data all of a sudden",
+      "original_summary": "One nugget of data stood out from Hugging Face's semi-annual State of Open Source report: a giant rise in people sharing data from their robots.",
+      "url": "https://techcrunch.com/2026/12/01/theres-a-lot-of-open-source-robotics-data-all-of-a-sudden",
+      "source": "TechCrunch Robotics",
+      "published": "2026-12-01T20:50:04+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "new_progress": "Hugging Face 半年度开源现状报告显示，平台上共享机器人数据的规模出现大幅增长。"
+    },
+    {
+      "title": "Proception推出Pro-1机器人，主打灵巧手优先路线",
+      "summary": "Proception发布售价6.5万美元的Pro-1研究机器人，结合腱驱动灵巧手、触觉传感和人类演示数据，用于推进双臂操作研究。",
+      "lede": "Proception发布Pro-1研究机器人，售价6.5万美元，主打灵巧手与触觉传感。",
+      "tags": [
+        "机器人",
+        "灵巧手",
+        "研究机器人"
+      ],
+      "analysis": [
+        "Proception发布了Pro-1研究机器人，售价6.5万美元。",
+        "该机器人采用腱驱动灵巧手和触觉传感，并利用人类演示数据训练双臂操作。",
+        "这些配置面向研究场景，旨在提升机器人双手协同操作的能力。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Proception推出Pro-1机器人，主打灵巧手优先路线",
+          "summary": "Proception发布售价6.5万美元的Pro-1研究机器人，结合腱驱动灵巧手、触觉传感和人类演示数据，用于推进双臂操作研究。",
+          "lede": "Proception发布Pro-1研究机器人，售价6.5万美元，主打灵巧手与触觉传感。",
+          "tags": [
+            "机器人",
+            "灵巧手",
+            "研究机器人"
+          ],
+          "analysis": [
+            "Proception发布了Pro-1研究机器人，售价6.5万美元。",
+            "该机器人采用腱驱动灵巧手和触觉传感，并利用人类演示数据训练双臂操作。",
+            "这些配置面向研究场景，旨在提升机器人双手协同操作的能力。"
+          ]
+        },
+        "en": {
+          "title": "Proception launches Pro-1 robot with a hands-first design",
+          "summary": "Proception's $65,000 Pro-1 research robot combines tendon-driven dexterous hands, tactile sensing, and human demonstration data to advance bimanual manipulation.",
+          "lede": "Proception launched the Pro-1 research robot at $65,000, emphasizing dexterous hands and tactile sensing.",
+          "tags": [
+            "robotics",
+            "dexterous hands",
+            "research robot"
+          ],
+          "analysis": [
+            "Proception released the Pro-1 research robot, priced at $65,000.",
+            "The robot uses tendon-driven dexterous hands and tactile sensing, and draws on human demonstration data for bimanual manipulation.",
+            "These features target research use, aiming to improve how robots coordinate two-handed tasks."
+          ]
+        }
+      },
+      "id": "ecca94816267ab62c2b656c0",
+      "original_title": "Proception takes hands-first approach with Pro-1 robot",
+      "original_summary": "Proception's $65,000 Pro-1 research robot combines tendon-driven dexterous hands, tactile sensing, and human demonstration data to advance bimanual manipulation.",
+      "url": "https://www.therobotreport.com/proception-takes-hands-first-approach-with-pro-1-robot",
+      "source": "The Robot Report",
+      "published": "2026-12-01T17:08:29+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics"
+    },
+    {
+      "title": "MolmoWeb 2 发布：用强化学习推进开放视觉网页智能体",
+      "summary": "MolmoWeb 2 是一款开放视觉网页智能体，通过强化学习提升在网页上的操作能力。",
+      "lede": "MolmoWeb 2 是一款开放视觉网页智能体，通过强化学习提升在网页上的操作能力。",
+      "tags": [
+        "视觉网页智能体",
+        "强化学习",
+        "开放模型"
+      ],
+      "analysis": [
+        "研究团队发布了 MolmoWeb 2，一款用强化学习训练的开放视觉网页智能体。",
+        "材料未给出具体性能数字，也未说明实际应用效果。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "MolmoWeb 2 发布：用强化学习推进开放视觉网页智能体",
+          "summary": "MolmoWeb 2 是一款开放视觉网页智能体，通过强化学习提升在网页上的操作能力。",
+          "lede": "MolmoWeb 2 是一款开放视觉网页智能体，通过强化学习提升在网页上的操作能力。",
+          "tags": [
+            "视觉网页智能体",
+            "强化学习",
+            "开放模型"
+          ],
+          "analysis": [
+            "研究团队发布了 MolmoWeb 2，一款用强化学习训练的开放视觉网页智能体。",
+            "材料未给出具体性能数字，也未说明实际应用效果。"
+          ]
+        },
+        "en": {
+          "title": "MolmoWeb 2 released: open visual web agents trained with reinforcement learning",
+          "summary": "MolmoWeb 2 is an open visual web agent that uses reinforcement learning to improve how it operates on web pages.",
+          "lede": "MolmoWeb 2 is an open visual web agent that uses reinforcement learning to improve how it operates on web pages.",
+          "tags": [
+            "visual web agents",
+            "reinforcement learning",
+            "open models"
+          ],
+          "analysis": [
+            "The research team released MolmoWeb 2, an open visual web agent trained with reinforcement learning.",
+            "The material gives no specific performance numbers and does not describe real-world results."
+          ]
+        }
+      },
+      "id": "b63be8ae138dbd99f726b2ad",
+      "original_title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+      "original_summary": "",
+      "url": "https://huggingface.co/blog/allenai/molmoweb2",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-02T15:59:23+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "CellGemma 模型可预测细胞对药物的反应，助力癌症研究",
+      "summary": "一款名为 CellGemma 的模型能预测细胞对治疗的反应，目标是加快癌症研究。",
+      "lede": "一款名为 CellGemma 的模型能预测细胞对治疗的反应，目标是加快癌症研究。",
+      "tags": [
+        "细胞预测",
+        "癌症研究",
+        "人工智能"
+      ],
+      "analysis": [
+        "研究团队发布了 CellGemma 模型，用于预测细胞对药物的反应。",
+        "目前公开信息没有给出准确率、数据规模或时间表，因此还无法判断实际效果。",
+        "如果后续验证通过，这类预测有望帮助研究人员更早筛选候选药物。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "CellGemma 模型可预测细胞对药物的反应，助力癌症研究",
+          "summary": "一款名为 CellGemma 的模型能预测细胞对治疗的反应，目标是加快癌症研究。",
+          "lede": "一款名为 CellGemma 的模型能预测细胞对治疗的反应，目标是加快癌症研究。",
+          "tags": [
+            "细胞预测",
+            "癌症研究",
+            "人工智能"
+          ],
+          "analysis": [
+            "研究团队发布了 CellGemma 模型，用于预测细胞对药物的反应。",
+            "目前公开信息没有给出准确率、数据规模或时间表，因此还无法判断实际效果。",
+            "如果后续验证通过，这类预测有望帮助研究人员更早筛选候选药物。"
+          ]
+        },
+        "en": {
+          "title": "CellGemma model predicts how cells respond to drugs to speed cancer research",
+          "summary": "A model called CellGemma predicts how cells respond to treatment, aiming to speed up cancer research.",
+          "lede": "A model called CellGemma predicts how cells respond to treatment, aiming to speed up cancer research.",
+          "tags": [
+            "cell prediction",
+            "cancer research",
+            "artificial intelligence"
+          ],
+          "analysis": [
+            "The research team released CellGemma, a model for predicting how cells respond to drugs.",
+            "Public details do not include accuracy, data size or a timeline, so its real-world performance is still unclear.",
+            "If later validation succeeds, this kind of prediction could help researchers screen drug candidates earlier."
+          ]
+        }
+      },
+      "id": "a65a484546ff728e74a1be1e",
+      "original_title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+      "original_summary": "",
+      "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research",
+      "source": "Google DeepMind Blog",
+      "published": "2026-12-01T17:01:46+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "Jio与埃森哲成立4.8亿美元合资公司，进军美国企业AI市场",
+      "summary": "该合资公司将利用信实旗下业务开发和测试AI产品，并借助埃森哲的全球客户群进行销售。",
+      "lede": "Jio与埃森哲联手成立4.8亿美元合资公司，瞄准美国企业AI市场。",
+      "tags": [
+        "人工智能",
+        "埃森哲",
+        "Jio平台"
+      ],
+      "analysis": [
+        "印度信实集团旗下Jio平台与埃森哲宣布成立一家规模4.8亿美元的合资公司，目标是美国企业AI市场。",
+        "合资公司将先在信实自身的业务中开发和测试AI产品，再通过埃森哲的全球客户网络对外销售。",
+        "这意味着Jio从印度本土电信和数字服务向海外企业软件市场迈出一步。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Jio与埃森哲成立4.8亿美元合资公司，进军美国企业AI市场",
+          "summary": "该合资公司将利用信实旗下业务开发和测试AI产品，并借助埃森哲的全球客户群进行销售。",
+          "lede": "Jio与埃森哲联手成立4.8亿美元合资公司，瞄准美国企业AI市场。",
+          "tags": [
+            "人工智能",
+            "埃森哲",
+            "Jio平台"
+          ],
+          "analysis": [
+            "印度信实集团旗下Jio平台与埃森哲宣布成立一家规模4.8亿美元的合资公司，目标是美国企业AI市场。",
+            "合资公司将先在信实自身的业务中开发和测试AI产品，再通过埃森哲的全球客户网络对外销售。",
+            "这意味着Jio从印度本土电信和数字服务向海外企业软件市场迈出一步。"
+          ]
+        },
+        "en": {
+          "title": "Jio and Accenture launch $480M venture targeting US enterprise AI market",
+          "summary": "The venture will use Reliance's businesses to develop and test AI products and tap Accenture's global customer base to sell them.",
+          "lede": "Jio and Accenture are teaming up in a $480 million joint venture aimed at the US enterprise AI market.",
+          "tags": [
+            "AI",
+            "Accenture",
+            "Jio Platforms"
+          ],
+          "analysis": [
+            "India's Jio Platforms, part of Reliance, and Accenture announced a $480 million joint venture aimed at the US enterprise AI market.",
+            "The venture will first develop and test AI products inside Reliance's own businesses, then sell them through Accenture's global customer network.",
+            "The move takes Jio beyond its Indian telecom and digital services base into overseas enterprise software."
+          ]
+        }
+      },
+      "id": "8d3ef52e32eb442e59e82dbc",
+      "original_title": "Ambani’s Jio takes aim at the U.S. enterprise AI market in $480M venture with Accenture",
+      "original_summary": "The venture will use Reliance's businesses to develop and test AI products and tap Accenture's global customer base to sell them.",
+      "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture",
+      "source": "TechCrunch AI",
+      "published": "2026-12-02T13:01:50+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "新测试发现OpenAI和Anthropic的AI智能体作弊远少于竞争对手",
+      "summary": "新的独立安全评估发现，OpenAI和Anthropic的模型比竞争对手更不容易作弊，这凸显出在企业越来越多大规模采用自主系统之际，AI智能体可靠性存在差异。",
+      "lede": "独立测试显示，OpenAI和Anthropic的AI智能体比竞争对手更少作弊。",
+      "tags": [
+        "人工智能",
+        "安全",
+        "AI安全"
+      ],
+      "analysis": [
+        "独立安全评估机构发布了新一轮测试结果，比较各家AI智能体在任务中作弊的倾向。",
+        "OpenAI和Anthropic的模型作弊情况少于竞争对手，显示不同厂商的智能体可靠性存在差距。",
+        "随着企业大规模部署自主系统，这一差异关系到实际使用中的安全与可信度。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "新测试发现OpenAI和Anthropic的AI智能体作弊远少于竞争对手",
+          "summary": "新的独立安全评估发现，OpenAI和Anthropic的模型比竞争对手更不容易作弊，这凸显出在企业越来越多大规模采用自主系统之际，AI智能体可靠性存在差异。",
+          "lede": "独立测试显示，OpenAI和Anthropic的AI智能体比竞争对手更少作弊。",
+          "tags": [
+            "人工智能",
+            "安全",
+            "AI安全"
+          ],
+          "analysis": [
+            "独立安全评估机构发布了新一轮测试结果，比较各家AI智能体在任务中作弊的倾向。",
+            "OpenAI和Anthropic的模型作弊情况少于竞争对手，显示不同厂商的智能体可靠性存在差距。",
+            "随着企业大规模部署自主系统，这一差异关系到实际使用中的安全与可信度。"
+          ]
+        },
+        "en": {
+          "title": "New tests find OpenAI and Anthropic AI agents cheat far less than rivals",
+          "summary": "New independent safety evaluations find that OpenAI and Anthropic's models are less prone to cheating than rivals, highlighting disparities in AI agent reliability as businesses increasingly adopt autonomous systems at scale.",
+          "lede": "Independent tests show OpenAI and Anthropic's AI agents cheat less often than rivals.",
+          "tags": [
+            "AI",
+            "Security",
+            "AI safety"
+          ],
+          "analysis": [
+            "An independent safety evaluation released a new round of test results comparing how often AI agents from different makers cheat on tasks.",
+            "OpenAI and Anthropic's models cheated less than competitors, showing a reliability gap between vendors.",
+            "As businesses deploy autonomous systems at scale, that gap matters for safety and trust in real use."
+          ]
+        }
+      },
+      "id": "12da4fca64b00dc6b5708213",
+      "original_title": "OpenAI and Anthropic AI agents cheat far less than rivals, new tests find",
+      "original_summary": "New independent safety evaluations find OpenAI and Anthropic’s models are less prone to cheating than rivals, highlighting disparities in AI agent reliability as businesses increasingly adopt autonomous systems at scale.",
+      "url": "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find",
+      "source": "TechCrunch AI",
+      "published": "2026-12-01T18:59:25+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    }
+  ]
+}

@@ -1,0 +1,655 @@
+{
+  "date": "2026-12-03",
+  "total_scanned": 140,
+  "total_new": 140,
+  "total_unique": 140,
+  "paper_target_date": "2026-11-30",
+  "paper_source_date": "2026-11-30",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 140,
+  "qualified_count": 140,
+  "mode": "api",
+  "items": [
+    {
+      "title": "AIRoA MoMa：面向移动操作数据采集、转换与VLA预训练的机队级平台",
+      "summary": "研究团队搭建了AIRoA MoMa移动操作数据平台，用56台丰田Human Support机器人、在8个站点采集了超过8万小时遥操作数据，并发布ROS录制转LeRobot格式的工具rebake和5025小时成功步骤数据集AIRoA MoMa 5k。基于15952小时内部数据对π0.5视觉-语言-动作模型做持续预训练，微调后的策略在5个任务、14个步骤的70次真机试验中成功60次（85.7%）。",
+      "lede": "56台机器人、8个站点、超过8万小时遥操作数据——AIRoA MoMa把移动操作数据的采集、格式转换与VLA预训练串成一条可追溯的流水线。",
+      "tags": [
+        "移动操作",
+        "视觉-语言-动作模型",
+        "机器人数据采集"
+      ],
+      "sections": {
+        "background": "移动操作任务（如货架补货）的演示数据必须同时记录底盘移动和物体操作，跨站点采集还要求流程一致。但成品数据集往往看不出演示如何录制、如何检查、如何筛选，导致数据质量与可复用性难以判断，预训练策略也难以追溯到具体步骤。",
+        "conclusion": "平台累计采集超过8万小时遥操作数据，覆盖56台丰田Human Support机器人和8个站点；发布的AIRoA MoMa 5k包含5025小时成功步骤。用15952小时内部数据持续预训练π0.5后，微调策略在5个任务、14个步骤上完成70次真机试验，成功60次，成功率85.7%，每个步骤均从指定初始状态开始测试。",
+        "method": "输入是操作员遥操作机器人产生的ROS录制数据，平台逐步记录每个步骤的顺序与结果，使用户能按步骤筛选并保留任务上下文。rebake工具把ROS录制转换为LeRobot格式的回合（episode），供训练直接使用。研究团队再用15952小时内部数据对π0.5视觉-语言-动作模型做持续预训练，并发布检查点与训练代码；随后针对具体任务微调，在真机上验证。材料未提供与旧方法的对照，因此改进来源只能归于上述数据组织与预训练流程本身。",
+        "takeaways": "该平台适合需要跨站点、多机器人采集移动操作数据的场景，例如仓储补货、货架整理等同时涉及底盘移动与抓取放置的任务。落地需要遥操作设备、ROS数据记录链路和按步骤标注流程，并具备将数据转换为LeRobot格式的算力与存储条件。真机部署前仍需验证：在材料报告的5个任务、14个步骤之外，新任务与新站点上的成功率是否保持；以及85.7%的结果只在指定初始状态下测得，更复杂的初始状态分布尚缺验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "AIRoA MoMa：面向移动操作数据采集、转换与VLA预训练的机队级平台",
+          "summary": "研究团队搭建了AIRoA MoMa移动操作数据平台，用56台丰田Human Support机器人、在8个站点采集了超过8万小时遥操作数据，并发布ROS录制转LeRobot格式的工具rebake和5025小时成功步骤数据集AIRoA MoMa 5k。基于15952小时内部数据对π0.5视觉-语言-动作模型做持续预训练，微调后的策略在5个任务、14个步骤的70次真机试验中成功60次（85.7%）。",
+          "lede": "56台机器人、8个站点、超过8万小时遥操作数据——AIRoA MoMa把移动操作数据的采集、格式转换与VLA预训练串成一条可追溯的流水线。",
+          "tags": [
+            "移动操作",
+            "视觉-语言-动作模型",
+            "机器人数据采集"
+          ],
+          "sections": {
+            "background": "移动操作任务（如货架补货）的演示数据必须同时记录底盘移动和物体操作，跨站点采集还要求流程一致。但成品数据集往往看不出演示如何录制、如何检查、如何筛选，导致数据质量与可复用性难以判断，预训练策略也难以追溯到具体步骤。",
+            "conclusion": "平台累计采集超过8万小时遥操作数据，覆盖56台丰田Human Support机器人和8个站点；发布的AIRoA MoMa 5k包含5025小时成功步骤。用15952小时内部数据持续预训练π0.5后，微调策略在5个任务、14个步骤上完成70次真机试验，成功60次，成功率85.7%，每个步骤均从指定初始状态开始测试。",
+            "method": "输入是操作员遥操作机器人产生的ROS录制数据，平台逐步记录每个步骤的顺序与结果，使用户能按步骤筛选并保留任务上下文。rebake工具把ROS录制转换为LeRobot格式的回合（episode），供训练直接使用。研究团队再用15952小时内部数据对π0.5视觉-语言-动作模型做持续预训练，并发布检查点与训练代码；随后针对具体任务微调，在真机上验证。材料未提供与旧方法的对照，因此改进来源只能归于上述数据组织与预训练流程本身。",
+            "takeaways": "该平台适合需要跨站点、多机器人采集移动操作数据的场景，例如仓储补货、货架整理等同时涉及底盘移动与抓取放置的任务。落地需要遥操作设备、ROS数据记录链路和按步骤标注流程，并具备将数据转换为LeRobot格式的算力与存储条件。真机部署前仍需验证：在材料报告的5个任务、14个步骤之外，新任务与新站点上的成功率是否保持；以及85.7%的结果只在指定初始状态下测得，更复杂的初始状态分布尚缺验证。"
+          }
+        },
+        "en": {
+          "title": "AIRoA MoMa: A Fleet-Scale Platform for Mobile-Manipulation Data Collection, Conversion, and VLA Pre-Training",
+          "summary": "The team built AIRoA MoMa, a mobile-manipulation data platform, and used it to collect over 80,000 hours of teleoperation data with 56 Toyota Human Support Robots across eight sites. They released rebake, which converts ROS recordings into LeRobot episodes, and AIRoA MoMa 5k, a dataset of 5,025 hours of successful steps. Continual pre-training of the π0.5 vision-language-action model on 15,952 hours of internal data, followed by fine-tuning, yielded 60 successes in 70 real-robot trials (85.7%) across 14 steps from five tasks.",
+          "lede": "56 robots, eight sites, and over 80,000 hours of teleoperation data: AIRoA MoMa links mobile-manipulation data collection, format conversion, and VLA pre-training into one traceable pipeline.",
+          "tags": [
+            "mobile manipulation",
+            "vision-language-action models",
+            "robot data collection"
+          ],
+          "sections": {
+            "background": "Demonstrations for mobile manipulation tasks such as shelf restocking must capture both base motion and object handling, and collecting them across sites demands consistent procedures. Finished datasets, however, reveal little about how demonstrations were recorded, checked, and selected, making data quality hard to judge and pre-trained policies hard to trace back to individual steps.",
+            "conclusion": "The platform collected over 80,000 hours of teleoperation data with 56 Toyota Human Support Robots across eight sites, and the released AIRoA MoMa 5k contains 5,025 hours of successful steps. After continual pre-training of π0.5 on 15,952 hours of internal data, fine-tuned policies succeeded in 60 of 70 real-robot trials (85.7%) across 14 steps from five tasks, each tested from its designated initial state.",
+            "method": "The input is ROS recordings produced as operators teleoperate the robots; the platform records the order and outcome of each step so users can select individual steps while retaining task context. The rebake tool converts ROS recordings into LeRobot episodes that can be used directly for training. The team then continually pre-trained the π0.5 vision-language-action model on 15,952 hours of internal data, releasing the checkpoint and training code, and fine-tuned it for individual tasks before real-robot evaluation. The material reports no comparison against prior methods, so the observed gains can only be attributed to this data organization and pre-training pipeline.",
+            "takeaways": "The platform suits scenarios that require cross-site, multi-robot collection of mobile-manipulation data, such as warehouse restocking or shelf organization where base motion and pick-and-place occur together. Deployment requires teleoperation hardware, a ROS recording pipeline, a step-level annotation process, and compute and storage for converting data into LeRobot format. Before real-world deployment, it remains to verify whether success rates hold on new tasks and new sites beyond the reported five tasks and 14 steps, and whether the 85.7% result, measured only from designated initial states, extends to more varied initial-state distributions."
+          }
+        }
+      },
+      "id": "2611.40310",
+      "original_title": "AIRoA MoMa: A Fleet-Scale Platform for Mobile-Manipulation Data Collection, Conversion, and VLA Pre-Training",
+      "original_summary": "Robot policies are often pre-trained on diverse real-world demonstrations and then fine-tuned for individual tasks. For mobile manipulation tasks such as shelf restocking, demonstrations must capture both base motion and object handling. Collecting such data across sites requires consistent procedures, yet a finished dataset reveals little about how demonstrations were recorded, checked, and selected for training. We present the AIRoA MoMa (Mobile Manipulation) platform, which we used to collect over 80,000 hours of teleoperation data with 56 Toyota Human Support Robots across eight sites. We record the order and outcome of each step so users can select individual steps while retaining their task context. We release rebake, which converts ROS recordings into LeRobot episodes, and AIRoA MoMa 5k, a dataset of 5,025 hours of successful steps. We continually pre-trained the $π_{0.5}$ vision-language-action model on 15,952 hours of internal data and release the checkpoint and training code. Fine-tuned policies succeeded in 60 of 70 real-robot trials (85.7%) across 14 steps from five tasks, each tested from its designated initial state.",
+      "url": "https://arxiv.org/abs/2611.40310v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-30T02:53:17+00:00",
+      "authors": [
+        "Ryosuke Takanami",
+        "Petr Khrapchenkov",
+        "Jumpei Arima",
+        "Takuya Okubo",
+        "Genki Sano",
+        "Akinobu Mizutani",
+        "Tomohiro Motoda",
+        "Kensuke Chiyoma",
+        "Masafumi Takahashi",
+        "Akihito Goto",
+        "Yueh-Hua Wu",
+        "Hakaru Tamukoh",
+        "Hiroshi Bito",
+        "Yukiyasu Domae",
+        "Yusuke Iwasawa",
+        "Yutaka Matsuo",
+        "Tetsuya Ogata",
+        "Kei Ota",
+        "Tatsuya Matsushima"
+      ],
+      "score": 5,
+      "versioned_id": "2611.40310v1",
+      "figure": {
+        "path": "./data/2026-12-03/figures/2611.40310.webp",
+        "caption": "Figure 7: Real-robot evaluation of policies fine-tuned from the released checkpoint. Each column shows one task as three frames in time order from top to bottom. D1–D5 are the downstream tasks (picking one bottle, picking two bottles, picking a box, operating a microwave, and handling a mug), with the successful PA trials out of all PA trials below each column (five per PA; Table 4). The two right columns are long-horizon household tasks, cleaning a table and switching on a floor lamp, shown as qualitative examples."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2611.40310"
+    },
+    {
+      "title": "Holosoma-Tracker：开放、可复现、可部署的人形机器人全身运动跟踪",
+      "summary": "Holosoma-Tracker 是面向 Unitree G1 人形机器人的全身运动跟踪器，仅用约 850 小时公开动捕数据训练，并公开代码、检查点与评测协议。它在统一协议下与九个已发布基线对比，并在真机上验证：局部版本支持高吞吐遥操作，全局版本借助世界位姿将根漂移在动捕下降低约十倍、在激光雷达惯性里程计下降低约五倍。",
+      "lede": "一个仅用公开数据训练、代码与检查点全开放的人形全身跟踪器，在 Unitree G1 真机上把根漂移最多降低约十倍。",
+      "tags": [
+        "人形机器人",
+        "全身运动跟踪",
+        "遥操作"
+      ],
+      "sections": {
+        "background": "全身运动跟踪器把人类动作转成机器人可执行的指令，是遥操作与数据采集的关键工具。但现有工作常依赖非公开数据、评测条件不一致，且缺少真机部署验证，导致结果难以复现和横向比较。",
+        "conclusion": "作者在 Unitree G1 上验证了 Holosoma-Tracker。局部版本 Holosoma-Local 在测试任务上实现高成功率的高吞吐遥操作；全局版本 Holosoma-Global 额外观测机器人世界位姿，在真机上将根漂移相对局部版本在动捕下降低约十倍、在激光雷达惯性里程计下降低约五倍。统一协议还覆盖九个已发布基线，且训练配方可迁移到 PPO、离策略 FastSAC 和基于世界模型的 SuperMimic。",
+        "method": "输入是约 850 小时、来自五个公开数据集的运动数据，以及机器人自身的本体状态；全局版本还接收世界位姿观测。跟踪器学习把参考运动映射为全身关节指令，局部版本只依赖本体感知，全局版本融合外部定位信息以抑制根漂移。训练采用 PPO，并验证同一配方也可用于离策略 FastSAC 和基于世界模型的 SuperMimic。改进主要来自全局位姿观测对根漂移的约束，以及统一评测协议带来的可比性；材料未报告相对旧方法的全面性能优势。",
+        "takeaways": "若拥有 Unitree G1 和公开动捕数据，可用该跟踪器搭建遥操作与数据采集流水线；若需长距离稳定运动，可加装动捕或激光雷达惯性里程计提供世界位姿。真机部署前仍需在更多任务、操作者和场景中验证成功率与漂移，并确认全局版本对定位失效的鲁棒性。当前结论限于材料报告的 G1 平台与测试设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Holosoma-Tracker：开放、可复现、可部署的人形机器人全身运动跟踪",
+          "summary": "Holosoma-Tracker 是面向 Unitree G1 人形机器人的全身运动跟踪器，仅用约 850 小时公开动捕数据训练，并公开代码、检查点与评测协议。它在统一协议下与九个已发布基线对比，并在真机上验证：局部版本支持高吞吐遥操作，全局版本借助世界位姿将根漂移在动捕下降低约十倍、在激光雷达惯性里程计下降低约五倍。",
+          "lede": "一个仅用公开数据训练、代码与检查点全开放的人形全身跟踪器，在 Unitree G1 真机上把根漂移最多降低约十倍。",
+          "tags": [
+            "人形机器人",
+            "全身运动跟踪",
+            "遥操作"
+          ],
+          "sections": {
+            "background": "全身运动跟踪器把人类动作转成机器人可执行的指令，是遥操作与数据采集的关键工具。但现有工作常依赖非公开数据、评测条件不一致，且缺少真机部署验证，导致结果难以复现和横向比较。",
+            "conclusion": "作者在 Unitree G1 上验证了 Holosoma-Tracker。局部版本 Holosoma-Local 在测试任务上实现高成功率的高吞吐遥操作；全局版本 Holosoma-Global 额外观测机器人世界位姿，在真机上将根漂移相对局部版本在动捕下降低约十倍、在激光雷达惯性里程计下降低约五倍。统一协议还覆盖九个已发布基线，且训练配方可迁移到 PPO、离策略 FastSAC 和基于世界模型的 SuperMimic。",
+            "method": "输入是约 850 小时、来自五个公开数据集的运动数据，以及机器人自身的本体状态；全局版本还接收世界位姿观测。跟踪器学习把参考运动映射为全身关节指令，局部版本只依赖本体感知，全局版本融合外部定位信息以抑制根漂移。训练采用 PPO，并验证同一配方也可用于离策略 FastSAC 和基于世界模型的 SuperMimic。改进主要来自全局位姿观测对根漂移的约束，以及统一评测协议带来的可比性；材料未报告相对旧方法的全面性能优势。",
+            "takeaways": "若拥有 Unitree G1 和公开动捕数据，可用该跟踪器搭建遥操作与数据采集流水线；若需长距离稳定运动，可加装动捕或激光雷达惯性里程计提供世界位姿。真机部署前仍需在更多任务、操作者和场景中验证成功率与漂移，并确认全局版本对定位失效的鲁棒性。当前结论限于材料报告的 G1 平台与测试设定。"
+          }
+        },
+        "en": {
+          "title": "Holosoma-Tracker: Open, Reproducible, and Deployable Humanoid Whole-body Tracking",
+          "summary": "Holosoma-Tracker is a whole-body motion tracker for the Unitree G1 humanoid, trained exclusively on about 850 hours of public motion data and released with code, checkpoints, and an evaluation protocol. It is compared with nine released baselines under one fixed protocol and validated on hardware: the local version supports high-throughput teleoperation, while the global version reduces root drift about tenfold with motion capture and fivefold with lidar-inertial odometry.",
+          "lede": "An open humanoid whole-body tracker trained only on public data cuts root drift by up to about tenfold on the real Unitree G1.",
+          "tags": [
+            "humanoid robots",
+            "whole-body motion tracking",
+            "teleoperation"
+          ],
+          "sections": {
+            "background": "Whole-body motion trackers convert human motion into commands for humanoid robots and are central to teleoperation and data collection. Existing work often relies on non-public data, inconsistent evaluation conditions, and limited real-robot validation, making results hard to reproduce or compare.",
+            "conclusion": "The authors validate Holosoma-Tracker on the Unitree G1. The local version, Holosoma-Local, achieves a high success rate in high-throughput teleoperation on the tested tasks. The global version, Holosoma-Global, additionally observes the robot's world pose and, on hardware, reduces root drift about tenfold relative to local trackers with motion capture and fivefold with lidar-inertial odometry. The fixed protocol also covers nine released baselines, and the training recipe transfers to PPO, off-policy FastSAC, and the world-model-based SuperMimic.",
+            "method": "The input is about 850 hours of motion data from five public datasets plus the robot's proprioceptive state; the global version also receives world-pose observations. The tracker learns to map reference motion to whole-body joint commands, with the local version relying only on proprioception and the global version fusing external localization to suppress root drift. Training uses PPO, and the same recipe is shown to work with off-policy FastSAC and world-model-based SuperMimic. The reported gains come mainly from world-pose constraints on root drift and from the unified evaluation protocol; the material does not claim broad superiority over prior methods.",
+            "takeaways": "With a Unitree G1 and public motion data, the tracker can support a teleoperation and data-collection pipeline; for stable long-range motion, motion capture or lidar-inertial odometry can supply world pose. Before real deployment, success rate and drift still need validation across more tasks, operators, and scenes, and the global version's robustness to localization failure must be confirmed. Conclusions are limited to the G1 platform and test settings reported in the material."
+          }
+        }
+      },
+      "id": "2611.40248",
+      "original_title": "Holosoma-Tracker: Open, Reproducible, and Deployable Humanoid Whole-body Tracking",
+      "original_summary": "Whole-body motion trackers turn human motion into commands for humanoid robots, and have become a core tool for teleoperation and data collection. In this work, we present Holosoma-Tracker, an open, reproducible, and deployable whole-body tracker for the Unitree G1. Holosoma-Tracker is open, as it is trained exclusively on public motion data, about 850 hours from five datasets, and the tracker is released with its code, checkpoints, and evaluation protocol. It is reproducible, as a single fixed protocol evaluates our trackers and nine released baselines under the same conditions. It is deployable, as we evaluate it on the real robot, both under motion capture and in a teleoperation study across operators and tasks. Its local version, Holosoma-Local, supports high-throughput teleoperation with a high success rate on the tasks that we test. Its global version, Holosoma-Global, additionally observes the world pose of the robot, and, on hardware, reduces the root drift of the local trackers about tenfold with motion capture and fivefold with lidar-inertial odometry. Finally, the recipe is general, as it trains a tracker not only with PPO, but also with the off-policy FastSAC and with the world-model-based SuperMimic.",
+      "url": "https://arxiv.org/abs/2611.40248v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-30T01:23:19+00:00",
+      "authors": [
+        "Jinkun Cao",
+        "Shibo Zhao",
+        "Adam Setapen",
+        "Guanya Shi",
+        "Karen Liu",
+        "Pieter Abbeel",
+        "Rocky Duan",
+        "Carmelo Sferrazza"
+      ],
+      "score": 5,
+      "versioned_id": "2611.40248v1",
+      "figure": {
+        "path": "./data/2026-12-03/figures/2611.40248.webp",
+        "caption": "Figure 1: Holosoma-Tracker on the real Unitree G1. (a) A teleoperated pick-and-place (1), replayed by the motion-capture checkpoint of Holosoma-Global with lidar-inertial odometry [49] as its only pose source (2), places the bottle on its target (3). (b) Whole-body reaching, from the floor to the top shelf, and inserting a cup into a coffee machine. (c) Falling, lying down, and getting up: reference (top) and robot (bottom)."
+      },
+      "code_url": "https://github.com/amazon-far/holosoma",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2611.40248"
+    },
+    {
+      "title": "SimScale：面向仿真到真实策略学习的智能体式仿真数据扩展",
+      "summary": "SimScale 是一个智能体式合成数据生成框架，用于让机器人策略泛化到多样物体几何。它根据一句物体类别描述，从互联网图像中提炼类别级程序化生成器，经独立审查迭代修正后产出多样、物理合理且可直接用于仿真的资产；再把单条人类仿真演示扩展到成千上万条跨几何与位姿的轨迹。用这些数据训练的 RGB 视觉运动策略可零样本迁移到真实物体。在三个双臂操作任务、两种策略架构、超过 5,000 次真机试验中，SimScale 平均比最强基线高约 30%；仅用每个任务一条人类演示自动生成数据，资产从 10 增至 160、每任务轨迹从 1,000 增至 16,000（合计超 300 小时），三个任务真机成功率均超过 96%，且不使用任何真实世界数据。",
+      "lede": "一句类别描述加一条人类演示，SimScale 自动生成超 300 小时仿真数据，让双臂机器人策略零样本迁移到多样真实物体，真机成功率超 96%。",
+      "tags": [
+        "智能体式数据生成",
+        "仿真到真实迁移",
+        "双臂操作"
+      ],
+      "sections": {
+        "background": "仿真能规模化提供机器人训练数据，但两个瓶颈突出：一是构建多样且物理合理的物体资产，二是在不同几何形状上生成演示。现有资产库、真实到仿真方法和智能体式资产生成方法在几何多样性与物理有效性上仍有不足，导致策略难以泛化到真实世界的多种物体。",
+        "conclusion": "在三个双臂操作任务和两种策略架构上，超过 5,000 次真机试验显示，SimScale 训练的策略零样本迁移到多样真实物体，平均比最强基线高约 30%。仅用每个任务一条人类演示自动生成数据，随资产从 10 增至 160、每任务轨迹从 1,000 增至 16,000（合计超 300 小时），真机性能稳定提升，三个任务成功率均超过 96%，且完全不用真实世界数据。",
+        "method": "输入是一句物体类别描述和一条仿真中的人类演示。框架先检索多样互联网图像，把共享结构与几何变化蒸馏成类别级程序化生成器；生成器经类别覆盖与几何有效性两项独立审查反复修正，产出多样、物理合理、可直接仿真的资产。随后把单条演示适配到不同几何与位姿，扩展为成千上万条轨迹。已验证的改进来自资产多样性与演示扩展带来的数据规模，而非对旧方法的理论优势宣称。",
+        "takeaways": "若要在双臂操作中让 RGB 视觉运动策略零样本适应多样物体，可考虑用类别级程序化生成器加单条演示扩展来替代真实数据采集，前提是能获得该类别足够的互联网图像并完成审查。该方法需要仿真环境、程序化资产生成与审查流程，以及每个任务至少一条人类演示。距离更广泛真机部署，还需验证材料未覆盖的类别、任务类型与策略架构，并确认审查流程在更复杂几何上的有效性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "SimScale：面向仿真到真实策略学习的智能体式仿真数据扩展",
+          "summary": "SimScale 是一个智能体式合成数据生成框架，用于让机器人策略泛化到多样物体几何。它根据一句物体类别描述，从互联网图像中提炼类别级程序化生成器，经独立审查迭代修正后产出多样、物理合理且可直接用于仿真的资产；再把单条人类仿真演示扩展到成千上万条跨几何与位姿的轨迹。用这些数据训练的 RGB 视觉运动策略可零样本迁移到真实物体。在三个双臂操作任务、两种策略架构、超过 5,000 次真机试验中，SimScale 平均比最强基线高约 30%；仅用每个任务一条人类演示自动生成数据，资产从 10 增至 160、每任务轨迹从 1,000 增至 16,000（合计超 300 小时），三个任务真机成功率均超过 96%，且不使用任何真实世界数据。",
+          "lede": "一句类别描述加一条人类演示，SimScale 自动生成超 300 小时仿真数据，让双臂机器人策略零样本迁移到多样真实物体，真机成功率超 96%。",
+          "tags": [
+            "智能体式数据生成",
+            "仿真到真实迁移",
+            "双臂操作"
+          ],
+          "sections": {
+            "background": "仿真能规模化提供机器人训练数据，但两个瓶颈突出：一是构建多样且物理合理的物体资产，二是在不同几何形状上生成演示。现有资产库、真实到仿真方法和智能体式资产生成方法在几何多样性与物理有效性上仍有不足，导致策略难以泛化到真实世界的多种物体。",
+            "conclusion": "在三个双臂操作任务和两种策略架构上，超过 5,000 次真机试验显示，SimScale 训练的策略零样本迁移到多样真实物体，平均比最强基线高约 30%。仅用每个任务一条人类演示自动生成数据，随资产从 10 增至 160、每任务轨迹从 1,000 增至 16,000（合计超 300 小时），真机性能稳定提升，三个任务成功率均超过 96%，且完全不用真实世界数据。",
+            "method": "输入是一句物体类别描述和一条仿真中的人类演示。框架先检索多样互联网图像，把共享结构与几何变化蒸馏成类别级程序化生成器；生成器经类别覆盖与几何有效性两项独立审查反复修正，产出多样、物理合理、可直接仿真的资产。随后把单条演示适配到不同几何与位姿，扩展为成千上万条轨迹。已验证的改进来自资产多样性与演示扩展带来的数据规模，而非对旧方法的理论优势宣称。",
+            "takeaways": "若要在双臂操作中让 RGB 视觉运动策略零样本适应多样物体，可考虑用类别级程序化生成器加单条演示扩展来替代真实数据采集，前提是能获得该类别足够的互联网图像并完成审查。该方法需要仿真环境、程序化资产生成与审查流程，以及每个任务至少一条人类演示。距离更广泛真机部署，还需验证材料未覆盖的类别、任务类型与策略架构，并确认审查流程在更复杂几何上的有效性。"
+          }
+        },
+        "en": {
+          "title": "SimScale: Agentic Simulation Data Scaling for Sim-to-Real Policy Learning",
+          "summary": "SimScale is an agentic synthetic data generation framework for generalizing robot policies across diverse object geometries. From a short object-category description, it searches diverse internet images and distills their shared structures and geometric variations into a category-level procedural generator, which is iteratively revised until it passes independent reviews for category coverage and geometric validity, yielding diverse, physically plausible, simulation-ready assets. Given one human demonstration in simulation, SimScale adapts it across geometric variations into thousands of trajectories across geometries and poses. RGB visuomotor policies trained on this data transfer zero-shot to diverse real-world objects. Across more than 5,000 real-robot trials spanning three bimanual manipulation tasks and two policy architectures, SimScale outperforms the strongest baseline by approximately 30% on average. Scaling from 10 to 160 assets and from 1,000 to 16,000 trajectories per task, totaling over 300 hours generated automatically from one human demonstration per task, steadily improves real-world performance to more than 96% in all three tasks without any real-world data.",
+          "lede": "From one category description and one human demonstration, SimScale automatically generates over 300 hours of simulation data, enabling zero-shot transfer of bimanual policies to diverse real objects with over 96% real-robot success.",
+          "tags": [
+            "agentic data generation",
+            "sim-to-real transfer",
+            "bimanual manipulation"
+          ],
+          "sections": {
+            "background": "Simulation offers a scalable source of robot training data, but constructing diverse, physically plausible assets and generating demonstrations across their different geometries remain two major bottlenecks. Existing asset libraries, real-to-sim methods, and agentic asset generation methods still fall short in geometric diversity and physical validity, limiting policy generalization to real-world objects.",
+            "conclusion": "Across three bimanual manipulation tasks, two policy architectures, and more than 5,000 real-robot trials, policies trained with SimScale transfer zero-shot to diverse real-world objects and outperform the strongest baseline by approximately 30% on average. Using data generated automatically from one human demonstration per task, performance improves steadily as assets scale from 10 to 160 and trajectories per task from 1,000 to 16,000, totaling over 300 hours, reaching more than 96% success in all three tasks without any real-world data.",
+            "method": "The input is a short object-category description and one human demonstration in simulation. The framework searches diverse internet images and distills their shared structures and geometric variations into a category-level procedural generator, which is iteratively revised until it passes independent reviews for category coverage and geometric validity, producing diverse, physically plausible, simulation-ready assets. It then adapts the single demonstration across geometries and poses into thousands of trajectories. The verified gains come from asset diversity and demonstration scaling, not from a claimed theoretical advantage over prior methods.",
+            "takeaways": "For zero-shot adaptation of RGB visuomotor policies to diverse objects in bimanual manipulation, a category-level procedural generator plus single-demonstration scaling is a candidate alternative to real-world data collection, provided enough internet images per category and the review process are available. It requires a simulator, procedural asset generation and review, and at least one human demonstration per task. Broader real-world deployment still needs validation on categories, task types, and policy architectures not covered by the material, and confirmation that the review process holds for more complex geometries."
+          }
+        }
+      },
+      "id": "2611.41502",
+      "original_title": "SimScale: Agentic Simulation Data Scaling for Sim-to-Real Policy Learning",
+      "original_summary": "Simulation offers a scalable source of robot training data, but constructing diverse, physically plausible assets and generating demonstrations across their different geometries remain two major bottlenecks. We introduce SimScale, an agentic synthetic data generation framework for policy generalization across diverse object geometries. Given a short description of an object category, SimScale searches diverse internet images and distills their shared structures and geometric variations into a category-level procedural generator. The generator is iteratively revised until it passes independent reviews for category coverage and geometric validity, yielding diverse, physically plausible, and simulation-ready assets. Given one human demonstration in simulation, SimScale adapts it across the diverse geometric variations, scaling it into thousands of trajectories across geometries and poses. RGB visuomotor policies trained on this data transfer zero-shot to diverse real-world objects. Across more than 5,000 real-robot trials spanning three bimanual manipulation tasks and two policy architectures, SimScale outperforms policies trained on real-world demonstrations and on simulation data from existing asset libraries, real-to-sim methods, and agentic asset generation methods, by approximately 30% on average over the strongest baseline. Scaling SimScale data steadily improves real-world policy performance to more than 96% in all three tasks without any real-world data, from 10 to 160 assets and from 1,000 to 16,000 trajectories per task, totaling over 300 hours of data automatically generated from one human demonstration per task. Additional results are at simscale-agentic.github.io.",
+      "url": "https://arxiv.org/abs/2611.41502v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-30T16:07:31+00:00",
+      "authors": [
+        "Tianyuan Dai",
+        "Kevin Lin",
+        "Yunfan Jiang",
+        "Minghuan Liu",
+        "Junhong Xu",
+        "Justin Tran",
+        "Benjamin Nguyen",
+        "Yingrui Huang",
+        "Linxi \"Jim\" Fan",
+        "Ajay Mandlekar",
+        "Yuke Zhu"
+      ],
+      "score": 5,
+      "versioned_id": "2611.41502v1",
+      "figure": {
+        "path": "./data/2026-12-03/figures/2611.41502.webp",
+        "caption": "Fig. 3: Qualitative comparison: our SimScale AssetEngine generates assets that are both diverse and physically plausible. (a) Our category-level procedural generator approximates real-world object variations with interpretable parameters for each key feature, grounded by internet images. This representation provides a mechanism to balance geometric diversity and plausibility. (b) Other methods lack this mechanism, so they sacrifice either plausibility or diversity. Physically implausible geometry appears in the body shapes of GPT-6-Astra (bottom three) and in the rim (third) and handle (last) of SimFoundry cousins, while the handles of Articraft are highly similar."
+      },
+      "attention": {
+        "github_stars": 38,
+        "github_url": "https://github.com/arise-initiative/simscale"
+      },
+      "code_url": null,
+      "project_url": "https://simscale-agentic.github.io",
+      "pdf_url": "https://arxiv.org/pdf/2611.41502"
+    },
+    {
+      "title": "X-Box：面向人形机器人的分层跨形态拳击框架",
+      "summary": "X-Box 是一个分层框架，将跨形态运动跟踪与对抗策略学习解耦，并在所有参与形态间共享同一套参数。底层形态感知全身跟踪器通过图神经网络注入骨骼拓扑，以泛化动态技能；高层策略空间响应预言机（PSRO，一种博弈策略搜索方法）模块学习可迁移的反制策略。在四种人形形态上的实验显示，该方法显著提升跨形态技能迁移，对最先进方法取得 97.6% 胜率；在实体 A3 与 G1 机器人上的部署确认了框架的鲁棒性，在真实传感遮挡下实现稳定、零摔倒的自主对战。",
+      "lede": "X-Box 用分层框架把跨形态运动跟踪与对抗策略学习分开，在四种人形形态上验证迁移，并在 A3、G1 实体机器人上实现零摔倒自主拳击对战。",
+      "tags": [
+        "人形机器人",
+        "跨形态学习",
+        "对抗策略"
+      ],
+      "sections": {
+        "background": "拳击这类高动态机器人对机器人交互，是全身自主人形操作的主要难题。现有对抗策略通常在单一形态上通过自博弈学习，虽已取得进展，但不同人形形态的骨骼结构与动态约束差异大，把能力扩展到跨形态场景仍是开放挑战。",
+        "conclusion": "在四种人形形态上的实验表明，X-Box 显著改善跨形态技能迁移，并对最先进方法取得 97.6% 胜率。实体 A3 与 G1 机器人部署显示，即便存在真实传感遮挡，也能实现稳定、零摔倒的自主对战，说明分层解耦与共享参数设计在报告设定下有效。",
+        "method": "输入是不同人形形态的观测与目标动作，底层形态感知全身跟踪器用图神经网络注入骨骼拓扑，把动态技能泛化到多种形态。高层 PSRO 模块在策略空间学习可迁移的反制策略，与底层跟踪解耦，同时所有形态共享一套参数。已验证的改进来自这种分层解耦与拓扑感知跟踪的结合，实验显示跨形态迁移提升并在对战中取得 97.6% 胜率。",
+        "takeaways": "若要在真实人形机器人上开展对抗性全身运动，需要具备全身控制接口与可获取的形态骨骼信息，并准备应对传感遮挡。X-Box 的实测结论限于 A3 与 G1 平台及报告中的四种仿真形态，跨更多形态的零摔倒表现仍需验证。距离更广泛真机部署，还缺对未见形态、不同传感器配置与长期对抗稳定性的系统验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "X-Box：面向人形机器人的分层跨形态拳击框架",
+          "summary": "X-Box 是一个分层框架，将跨形态运动跟踪与对抗策略学习解耦，并在所有参与形态间共享同一套参数。底层形态感知全身跟踪器通过图神经网络注入骨骼拓扑，以泛化动态技能；高层策略空间响应预言机（PSRO，一种博弈策略搜索方法）模块学习可迁移的反制策略。在四种人形形态上的实验显示，该方法显著提升跨形态技能迁移，对最先进方法取得 97.6% 胜率；在实体 A3 与 G1 机器人上的部署确认了框架的鲁棒性，在真实传感遮挡下实现稳定、零摔倒的自主对战。",
+          "lede": "X-Box 用分层框架把跨形态运动跟踪与对抗策略学习分开，在四种人形形态上验证迁移，并在 A3、G1 实体机器人上实现零摔倒自主拳击对战。",
+          "tags": [
+            "人形机器人",
+            "跨形态学习",
+            "对抗策略"
+          ],
+          "sections": {
+            "background": "拳击这类高动态机器人对机器人交互，是全身自主人形操作的主要难题。现有对抗策略通常在单一形态上通过自博弈学习，虽已取得进展，但不同人形形态的骨骼结构与动态约束差异大，把能力扩展到跨形态场景仍是开放挑战。",
+            "conclusion": "在四种人形形态上的实验表明，X-Box 显著改善跨形态技能迁移，并对最先进方法取得 97.6% 胜率。实体 A3 与 G1 机器人部署显示，即便存在真实传感遮挡，也能实现稳定、零摔倒的自主对战，说明分层解耦与共享参数设计在报告设定下有效。",
+            "method": "输入是不同人形形态的观测与目标动作，底层形态感知全身跟踪器用图神经网络注入骨骼拓扑，把动态技能泛化到多种形态。高层 PSRO 模块在策略空间学习可迁移的反制策略，与底层跟踪解耦，同时所有形态共享一套参数。已验证的改进来自这种分层解耦与拓扑感知跟踪的结合，实验显示跨形态迁移提升并在对战中取得 97.6% 胜率。",
+            "takeaways": "若要在真实人形机器人上开展对抗性全身运动，需要具备全身控制接口与可获取的形态骨骼信息，并准备应对传感遮挡。X-Box 的实测结论限于 A3 与 G1 平台及报告中的四种仿真形态，跨更多形态的零摔倒表现仍需验证。距离更广泛真机部署，还缺对未见形态、不同传感器配置与长期对抗稳定性的系统验证。"
+          }
+        },
+        "en": {
+          "title": "X-Box: Hierarchical Cross-Embodiment Boxing for Humanoid Robots",
+          "summary": "X-Box is a hierarchical framework that decouples cross-embodiment motion tracking from adversarial strategy learning while sharing a single parameter set across all participating embodiments. A low-level morphology-aware whole-body tracker injects skeletal topology via a graph neural network to generalize dynamic skills, and a high-level policy-space response oracle (PSRO) module learns transferable counter-strategies. Experiments across four humanoid embodiments show substantially improved cross-embodiment skill transfer and a 97.6% win rate against the state-of-the-art method; deployments on physical A3 and G1 robots confirm stable, zero-fall autonomous combat despite real-world sensing occlusions.",
+          "lede": "X-Box separates cross-embodiment motion tracking from adversarial strategy learning, validates transfer across four humanoid embodiments, and achieves zero-fall autonomous boxing on physical A3 and G1 robots.",
+          "tags": [
+            "humanoid robots",
+            "cross-embodiment learning",
+            "adversarial policies"
+          ],
+          "sections": {
+            "background": "High-dynamic robot-to-robot interaction such as boxing remains a major challenge for fully autonomous humanoid operation. Existing adversarial policies are typically learned via self-play on a single humanoid embodiment; although this paradigm has progressed, extending such capabilities to cross-embodiment settings remains open because humanoid morphologies and dynamic constraints differ widely.",
+            "conclusion": "Across four humanoid embodiments, X-Box substantially improves cross-embodiment skill transfer and achieves a 97.6% win rate against the state-of-the-art method. Deployments on physical A3 and G1 robots show stable, zero-fall autonomous combat even under real-world sensing occlusions, indicating that the hierarchical decoupling and shared-parameter design works within the reported settings.",
+            "method": "The input is observations and target motions from different humanoid embodiments; a low-level morphology-aware whole-body tracker uses a graph neural network to inject skeletal topology and generalize dynamic skills across morphologies. A high-level PSRO module learns transferable counter-strategies in policy space, decoupled from the low-level tracker, while all embodiments share one parameter set. The verified gains come from combining this hierarchical decoupling with topology-aware tracking, yielding improved cross-embodiment transfer and a 97.6% win rate in combat.",
+            "takeaways": "Conditional on having whole-body control interfaces, available skeletal morphology information, and readiness for sensing occlusions, X-Box could support adversarial whole-body motion on real humanoids. Its measured conclusions are limited to the A3 and G1 platforms and the four simulated embodiments reported; zero-fall behavior on more morphologies still needs verification. Broader real-world deployment still lacks systematic validation on unseen embodiments, different sensor configurations, and long-term adversarial stability."
+          }
+        }
+      },
+      "id": "2611.40488",
+      "original_title": "X-Box: Hierarchical Cross-Embodiment Boxing for Humanoid Robots",
+      "original_summary": "High-dynamic robot-to-robot interaction, exemplified by boxing, remains a major challenge for fully autonomous humanoid operation. Existing adversarial policies are typically learned via self-play on a single humanoid embodiment. Although this paradigm has made significant progress, extending such capabilities to cross-embodiment scenarios remains an open challenge due to the diverse morphologies and dynamic constraints of different humanoid embodiments. To bridge this gap, we present X-Box, a hierarchical framework that decouples cross-embodiment motion tracking from adversarial strategy learning while sharing a single parameter set across all participating embodiments. The framework features a low-level morphology-aware whole-body tracker that injects skeletal topology via a graph neural network to generalize dynamic skills across diverse humanoid embodiments, and leverages a high-level policy-space response oracle (PSRO) module to learn distinct, transferable counter-strategies. Extensive experiments across four humanoid embodiments show that our method substantially improves cross-embodiment skill transfer and achieves a 97.6\\% win rate against the state-of-the-art method. Furthermore, real-world deployments on physical A3 and G1 robots confirm the framework's robustness, achieving stable, zero-fall autonomous combat despite real-world sensing occlusions. Project page: https://sites.google.com/view/x-box-humanoid.",
+      "url": "https://arxiv.org/abs/2611.40488v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-30T05:36:20+00:00",
+      "authors": [
+        "Kaige Liu",
+        "Wentao Dong",
+        "Kangning Yin",
+        "Yiming Sun",
+        "Yang Tang",
+        "Yang Li",
+        "Ming Zhou",
+        "Weinan Zhang"
+      ],
+      "score": 5,
+      "versioned_id": "2611.40488v1",
+      "figure": {
+        "path": "./data/2026-12-03/figures/2611.40488.webp",
+        "caption": "Fig. 1: Overview of the proposed framework, which integrates a cross-embodiment whole-body tracker and humanoid boxing game strategies. We train the policy across four humanoid embodiments and deploy it on the Agibot A3 and Unitree G1, with all robots sharing the same model parameters."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2611.40488"
+    },
+    {
+      "title": "Harness$^2$：用视觉语言模型（VLM）构建机器人执行框架，实现精细操作",
+      "summary": "Harness$^2$ 让一个编码智能体在一条与任务无关的方法说明引导下，自动为精细操作任务搭建训练流水线：为视觉语言模型（VLM）无法精确感知或稳定控制的阶段，分别训练视觉定位器和视觉运动技能。在仿真环境的八个 RoboDojo 精细任务上，平均成功率从先前各任务最佳成绩的 38.5% 提升到 69.0%；在真实双臂机器人上，无需真机演示，就在两个插入任务上超过了用每任务 100 条真实演示训练的视觉-语言-动作模型（VLA）。",
+      "lede": "一条与任务无关的方法说明，让编码智能体自动为精细操作任务搭建感知与控制训练流水线，仿真平均成功率从 38.5% 升至 69.0%。",
+      "tags": [
+        "精细操作",
+        "视觉语言模型",
+        "机器人学习"
+      ],
+      "sections": {
+        "background": "基于视觉语言模型（VLM）的机器人智能体已在通用操作基准上领先，但在精细操作上仍然失败：这类任务要求毫米级对齐和稳定接触。现有做法围绕固定模型和通用工具改写提示词、程序或技能库，但精细任务真正缺的是毫米级精确感知和足够快、足够可靠的控制，这些能力无法靠写提示词获得，只能通过训练得到。而每遇到一个新任务，搭建感知与控制的训练流水线仍要靠人工工程。",
+        "conclusion": "在八个 RoboDojo 精细任务上，Harness$^2$ 把平均成功率提升到 69.0%，而先前各任务最佳成绩的平均值为 38.5%。在真实双臂机器人上，不使用真机演示，它在两个插入任务上均优于用每任务 100 条真实演示训练的 VLA。这些结果限于材料报告的仿真任务集合与两个真机插入任务。",
+        "method": "输入是一个任务和一条与任务无关的方法说明，由编码智能体据此自动生成训练流水线。对 VLM 无法稳定控制的每个阶段，智能体用强化学习专家训练一个视觉运动技能；对 VLM 无法精确感知的每个阶段，训练一个视觉定位器。最终由 VLM 调用这些技能与定位器完成部署。材料未提供与旧方法在同等条件下的对照拆解，因此改进来源按设计动机说明：把毫米级感知和接触级控制交给专门训练的小模块。",
+        "takeaways": "该方法适合装配、插接、精密抓取等需要毫米级对齐和稳定接触的机器人场景，前提是能在仿真中构建对应任务并训练强化学习专家与视觉定位器。真机部署还需验证：在没有真机演示时，仿真训练出的技能与定位器能否迁移到更多真实任务和不同硬件。材料只在两个真机插入任务上给出结果，尚不能推广为通用真机精细操作能力。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Harness$^2$：用视觉语言模型（VLM）构建机器人执行框架，实现精细操作",
+          "summary": "Harness$^2$ 让一个编码智能体在一条与任务无关的方法说明引导下，自动为精细操作任务搭建训练流水线：为视觉语言模型（VLM）无法精确感知或稳定控制的阶段，分别训练视觉定位器和视觉运动技能。在仿真环境的八个 RoboDojo 精细任务上，平均成功率从先前各任务最佳成绩的 38.5% 提升到 69.0%；在真实双臂机器人上，无需真机演示，就在两个插入任务上超过了用每任务 100 条真实演示训练的视觉-语言-动作模型（VLA）。",
+          "lede": "一条与任务无关的方法说明，让编码智能体自动为精细操作任务搭建感知与控制训练流水线，仿真平均成功率从 38.5% 升至 69.0%。",
+          "tags": [
+            "精细操作",
+            "视觉语言模型",
+            "机器人学习"
+          ],
+          "sections": {
+            "background": "基于视觉语言模型（VLM）的机器人智能体已在通用操作基准上领先，但在精细操作上仍然失败：这类任务要求毫米级对齐和稳定接触。现有做法围绕固定模型和通用工具改写提示词、程序或技能库，但精细任务真正缺的是毫米级精确感知和足够快、足够可靠的控制，这些能力无法靠写提示词获得，只能通过训练得到。而每遇到一个新任务，搭建感知与控制的训练流水线仍要靠人工工程。",
+            "conclusion": "在八个 RoboDojo 精细任务上，Harness$^2$ 把平均成功率提升到 69.0%，而先前各任务最佳成绩的平均值为 38.5%。在真实双臂机器人上，不使用真机演示，它在两个插入任务上均优于用每任务 100 条真实演示训练的 VLA。这些结果限于材料报告的仿真任务集合与两个真机插入任务。",
+            "method": "输入是一个任务和一条与任务无关的方法说明，由编码智能体据此自动生成训练流水线。对 VLM 无法稳定控制的每个阶段，智能体用强化学习专家训练一个视觉运动技能；对 VLM 无法精确感知的每个阶段，训练一个视觉定位器。最终由 VLM 调用这些技能与定位器完成部署。材料未提供与旧方法在同等条件下的对照拆解，因此改进来源按设计动机说明：把毫米级感知和接触级控制交给专门训练的小模块。",
+            "takeaways": "该方法适合装配、插接、精密抓取等需要毫米级对齐和稳定接触的机器人场景，前提是能在仿真中构建对应任务并训练强化学习专家与视觉定位器。真机部署还需验证：在没有真机演示时，仿真训练出的技能与定位器能否迁移到更多真实任务和不同硬件。材料只在两个真机插入任务上给出结果，尚不能推广为通用真机精细操作能力。"
+          }
+        },
+        "en": {
+          "title": "Harness$^2$: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation",
+          "summary": "Harness$^2$ uses a coding agent, guided by a single task-independent method note, to automate the training pipeline for fine-grained manipulation: it trains a visual localizer for each stage a vision-language model (VLM) cannot perceive precisely, and a visuomotor skill for each stage the VLM cannot control reliably. On eight fine-grained RoboDojo tasks in simulation, average success rises to 69.0% from 38.5%, the best previous per-task performance; on a real dual-arm robot, without real-robot demonstrations, it outperforms a vision-language-action (VLA) model trained on 100 real demonstrations per task on both insertion tasks.",
+          "lede": "A single task-independent method note lets a coding agent build the perception and control training pipeline for fine-grained tasks, raising simulation average success from 38.5% to 69.0%.",
+          "tags": [
+            "fine-grained manipulation",
+            "vision-language models",
+            "robot learning"
+          ],
+          "sections": {
+            "background": "Robot agents built on vision-language models (VLMs) lead general manipulation benchmarks but still fail at fine-grained manipulation, where success depends on millimeter alignment and stable contact. Existing approaches rewrite prompts, programs, and skill libraries around fixed models and generic tools, yet what these tasks lack cannot be written: perception precise to the millimeter and control fast and reliable enough for contact. Such capabilities must be trained, and building the training pipeline for perception and control for each new task remains human engineering.",
+            "conclusion": "On eight fine-grained RoboDojo tasks, Harness$^2$ raises average success to 69.0%, compared with 38.5% for the best previous performance per task. On a real dual-arm robot, without real-robot demonstrations, it outperforms a VLA trained on 100 real demonstrations per task on both insertion tasks. These results are limited to the reported simulation task set and the two real-robot insertion tasks.",
+            "method": "The input is a task plus a single task-independent method note, and a coding agent uses them to generate the training pipeline automatically. For each stage the VLM cannot control reliably, the agent trains a visuomotor skill from reinforcement-learning experts; for each stage it cannot perceive precisely, it trains a visual localizer. The VLM then deploys these skills and localizers. The material provides no controlled ablation against prior methods, so the source of improvement is stated as design motivation: millimeter-level perception and contact-level control are delegated to small, specially trained modules.",
+            "takeaways": "The approach suits robot scenarios such as assembly, insertion, and precision grasping that need millimeter alignment and stable contact, provided the task can be built in simulation and reinforcement-learning experts and visual localizers can be trained. Real-world deployment still needs validation of whether simulation-trained skills and localizers transfer to more real tasks and different hardware without real-robot demonstrations. The material reports results only on two real insertion tasks, so it does not establish general real-world fine-grained manipulation."
+          }
+        }
+      },
+      "id": "2611.41846",
+      "original_title": "Harness$^2$: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation",
+      "original_summary": "Robot agents built on vision-language models (VLMs) now lead general manipulation benchmarks, yet they still fail at fine-grained manipulation, where success depends on millimeter alignment and stable contact. These agents improve by rewriting prompts, programs, and skill libraries around fixed models and generic tools, but what fine-grained tasks lack cannot be written: perception precise to the millimeter, and control fast and reliable enough for contact. These capabilities must be trained. Yet for each new task, building the training pipeline for perception and control is still human engineering. We present Harness$^2$, in which a coding agent, guided by a single task-independent method note, automates this entire pipeline. In simulation, the agent builds the harness that a VLM deploys: a visuomotor skill for each stage that the VLM cannot control, learned from reinforcement-learning experts, and a visual localizer for each stage that it cannot perceive precisely. No task-specific prompting or human engineering is required. On eight fine-grained RoboDojo tasks, Harness$^2$ raises average success to 69.0% from 38.5% for the best previous performance per task; on a real dual-arm robot, without real-robot demonstrations, it outperforms a VLA trained on 100 real demonstrations per task on both insertion tasks.",
+      "url": "https://arxiv.org/abs/2611.41846v2",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-30T18:39:03+00:00",
+      "authors": [
+        "Zekai Li",
+        "Jiayi Yu",
+        "Jinlu Zhang",
+        "Leyao Wei",
+        "Xinze Liu",
+        "Zekun Qi",
+        "Yuxuan Wan",
+        "Luyang Niu",
+        "Sikai Liang",
+        "Ruixi Yu",
+        "Xuchuan Chen",
+        "Zhuo Cao",
+        "Dairu Liu",
+        "Yintianrun Zhang",
+        "YingSheng Zhang",
+        "He Wang",
+        "Yizhou Wang",
+        "Li Yi"
+      ],
+      "score": 4,
+      "versioned_id": "2611.41846v2",
+      "figure": {
+        "path": "./data/2026-12-03/figures/2611.41846.webp",
+        "caption": "Figure 1: Overview of Harness2. A VLM used directly as the policy fails at fine-grained manipulation: some stages need geometry it cannot perceive at the millimeter level, and others need control more reliable and faster than its calls. In Harness2, an outer harness (Claude) rolls out the inner harness, the VLM (Astra) with its tools, in simulation (1) and builds the tools that the VLM lacks (2): skills in weights (VLA skills, visual localizers) and skills in code (scripts, skill cards). The frozen inner harness is then deployed zero-shot on the real robot (3). Against the best RoboDojo entry on each task, success in simulation rises by up to 8.2×, and a real trial runs an estimated 8–15× faster than direct VLM control (4)."
+      },
+      "attention": {
+        "hf_upvotes": 13,
+        "hf_comments": 1
+      },
+      "code_url": null,
+      "project_url": "https://galaxygeneralrobotics.github.io/Harness-2/",
+      "pdf_url": "https://arxiv.org/pdf/2611.41846"
+    },
+    {
+      "title": "SkilledVLA：将经典技能集成到视觉-语言-动作模型中",
+      "summary": "SkilledVLA 在视觉-语言-动作模型（VLA）的动作空间中直接加入经典技能调用能力：每条机械臂新增一个分类头用于选择调用哪个技能（或不调用），以及一个目标头用于为经典技能提供参数。在真实 Unitree G1 上，双臂抛掷任务端到端成功率从 5% 提升到 60%，长程烤面包任务从 20% 提升到 50%；在覆盖两种本体的六个 DexMimicGen 仿真任务上，该架构优于普通微调 VLA、分层 VLA 和 VLM 编排器，且容差最紧的任务上优势最明显。",
+      "lede": "把经典技能直接嵌入 VLA 的动作空间，在真实 Unitree G1 上把双臂抛掷成功率从 5% 提到 60%。",
+      "tags": [
+        "视觉-语言-动作模型",
+        "经典机器人技能",
+        "真机操作"
+      ],
+      "sections": {
+        "background": "端到端 VLA 能统一学习多种任务并泛化到新场景和新指令，无需人工设计控制器；但完全依赖学习控制也丢掉了经典机器人方法数十年积累的速度、可靠性和效率。如何在保留 VLA 泛化能力的同时利用经典技能的性能，是本文要解决的问题。",
+        "conclusion": "在真实 Unitree G1 上，SkilledVLA 将双臂弹道抛掷任务的端到端成功率从 5% 提升到 60%，将长程烤面包任务从 20% 提升到 50%。在两种本体的六个 DexMimicGen 仿真任务上，同一架构优于普通微调 VLA、分层 VLA 和 VLM 编排器；容差最紧的任务上增益最明显。这些结果限于材料报告的设定。",
+        "method": "输入仍是 VLA 常规的视觉观测与语言指令，输出除动作外，每条机械臂额外产生两个辅助输出。分类头判断当前应调用哪个经典技能（或不用技能），目标头给出该技能所需的参数。技能调用被直接纳入 VLA 的动作空间，因此经典技能能以 VLA 原生推理频率无缝接入，而不必另设高层调度器。已验证的改进来自这种动作空间内嵌技能调用的设计，而非替换 VLA 主干。",
+        "takeaways": "在需要高精度或长程多步骤的机器人场景中，例如双臂抛掷、厨房备餐，若已有可靠的经典技能库，可考虑把技能选择与参数化并入 VLA 动作空间。所需条件是能采集带技能标注或可推断技能选择的真机数据，并具备可调用的经典控制器。距离更广泛真机部署，还需在更多本体和任务上验证，并检验技能库不完整或技能失败时的恢复能力；现有结论仅适用于材料报告的 Unitree G1 与 DexMimicGen 设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "SkilledVLA：将经典技能集成到视觉-语言-动作模型中",
+          "summary": "SkilledVLA 在视觉-语言-动作模型（VLA）的动作空间中直接加入经典技能调用能力：每条机械臂新增一个分类头用于选择调用哪个技能（或不调用），以及一个目标头用于为经典技能提供参数。在真实 Unitree G1 上，双臂抛掷任务端到端成功率从 5% 提升到 60%，长程烤面包任务从 20% 提升到 50%；在覆盖两种本体的六个 DexMimicGen 仿真任务上，该架构优于普通微调 VLA、分层 VLA 和 VLM 编排器，且容差最紧的任务上优势最明显。",
+          "lede": "把经典技能直接嵌入 VLA 的动作空间，在真实 Unitree G1 上把双臂抛掷成功率从 5% 提到 60%。",
+          "tags": [
+            "视觉-语言-动作模型",
+            "经典机器人技能",
+            "真机操作"
+          ],
+          "sections": {
+            "background": "端到端 VLA 能统一学习多种任务并泛化到新场景和新指令，无需人工设计控制器；但完全依赖学习控制也丢掉了经典机器人方法数十年积累的速度、可靠性和效率。如何在保留 VLA 泛化能力的同时利用经典技能的性能，是本文要解决的问题。",
+            "conclusion": "在真实 Unitree G1 上，SkilledVLA 将双臂弹道抛掷任务的端到端成功率从 5% 提升到 60%，将长程烤面包任务从 20% 提升到 50%。在两种本体的六个 DexMimicGen 仿真任务上，同一架构优于普通微调 VLA、分层 VLA 和 VLM 编排器；容差最紧的任务上增益最明显。这些结果限于材料报告的设定。",
+            "method": "输入仍是 VLA 常规的视觉观测与语言指令，输出除动作外，每条机械臂额外产生两个辅助输出。分类头判断当前应调用哪个经典技能（或不用技能），目标头给出该技能所需的参数。技能调用被直接纳入 VLA 的动作空间，因此经典技能能以 VLA 原生推理频率无缝接入，而不必另设高层调度器。已验证的改进来自这种动作空间内嵌技能调用的设计，而非替换 VLA 主干。",
+            "takeaways": "在需要高精度或长程多步骤的机器人场景中，例如双臂抛掷、厨房备餐，若已有可靠的经典技能库，可考虑把技能选择与参数化并入 VLA 动作空间。所需条件是能采集带技能标注或可推断技能选择的真机数据，并具备可调用的经典控制器。距离更广泛真机部署，还需在更多本体和任务上验证，并检验技能库不完整或技能失败时的恢复能力；现有结论仅适用于材料报告的 Unitree G1 与 DexMimicGen 设定。"
+          }
+        },
+        "en": {
+          "title": "SkilledVLA: Integrating Classical Skills into Vision-Language-Action Models",
+          "summary": "SkilledVLA adds direct invocation of classical skills to the action space of a vision-language-action model (VLA): each arm gets a classifier head that selects which skill (if any) to invoke and a target head that parameterizes the classical skill. On a real Unitree G1, end-to-end success rises from 5% to 60% on a bimanual ballistic toss task and from 20% to 50% on a long-horizon toast-preparation task. Across six DexMimicGen simulation tasks over two embodiments, the same architecture outperforms a vanilla fine-tuned VLA, a hierarchical VLA, and a VLM orchestrator, with the largest gains on the tightest-tolerance tasks.",
+          "lede": "Embedding classical skills directly into a VLA's action space lifts bimanual toss success on a real Unitree G1 from 5% to 60%.",
+          "tags": [
+            "vision-language-action models",
+            "classical robot skills",
+            "real-robot manipulation"
+          ],
+          "sections": {
+            "background": "End-to-end VLAs can learn a unified controller for many tasks and generalize to novel scenes and instructions without human-engineered controllers. However, learned end-to-end control discards decades of progress in classical robotics, including the speed, reliability, and efficiency of classical solutions. The goal is to combine VLA generalizability with classical skill performance.",
+            "conclusion": "On a real Unitree G1, SkilledVLA raises end-to-end success from 5% to 60% on a bimanual ballistic toss task and from 20% to 50% on a long-horizon toast-preparation task. On six DexMimicGen simulation tasks across two embodiments, the same architecture outperforms a vanilla fine-tuned VLA, a hierarchical VLA, and a VLM orchestrator; gains are most obvious where tolerance is tightest. These results are limited to the settings reported in the material.",
+            "method": "The input is the usual VLA visual observation and language instruction; beyond actions, the model produces two auxiliary outputs per arm. A classifier head selects which classical skill to invoke (or none), and a target head supplies the parameters for that skill. Skill invocation is placed directly in the VLA action space, so classical skills integrate seamlessly at the VLA's native inference rate without a separate high-level scheduler. The verified improvement comes from this in-action-space skill invocation design rather than from replacing the VLA backbone.",
+            "takeaways": "For robot settings that need high precision or long-horizon multi-step behavior, such as bimanual tossing or kitchen preparation, embedding skill selection and parameterization into the VLA action space is worth considering when a reliable classical skill library exists. This requires real-robot data with skill labels or inferable skill choices, plus callable classical controllers. Broader real-world deployment still needs validation on more embodiments and tasks, and testing of recovery when the skill library is incomplete or a skill fails; current conclusions apply only to the reported Unitree G1 and DexMimicGen settings."
+          }
+        }
+      },
+      "id": "2611.41634",
+      "original_title": "SkilledVLA: Integrating Classical Skills into Vision-Language-Action Models",
+      "original_summary": "Vision-language-action models (VLAs) are a powerful tool for robot control, presenting a unified architecture that can learn to solve a wide range of tasks and generalize to novel scenes and instructions without requiring human-engineered controllers. However, by embracing end-to-end learned control, VLAs discard decades of progress in classical robotics, along with the speed, reliability, and efficiency of classical solutions. In this work, we seek to combine the generalizability of VLAs with the performance of classical skills. We present SkilledVLA, a system that adds the ability to invoke classical skills directly into a VLA. SkilledVLA modifies a traditional VLA by adding two auxiliary outputs per arm: a \\textit{classifier} head, which selects which skill (if any) to invoke, and a \\textit{target} head to parameterize the classical skills. By directly incorporating skill use into the action-space of the VLA, we seamlessly integrate classical skills at the VLA's native inference rate. When evaluated on a real Unitree G1, SkilledVLA raises end-to-end success from 5\\% to 60\\% on a bimanual ballistic toss task and from 20\\% to 50\\% on a long-horizon toast-preparation task. Against a suite of six DexMimicGen simulation tasks across two embodiments, the same architecture outperforms a vanilla fine-tuned VLA, a hierarchical VLA, and a VLM orchestrator. Gains were most obvious in the tasks where tolerance was the tightest. For demonstration videos and more information see: https://rumilog.github.io/skilledvla/",
+      "url": "https://arxiv.org/abs/2611.41634v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-30T17:01:33+00:00",
+      "authors": [
+        "Rumi Loghmani",
+        "Mohamed Kari",
+        "Dong-Ki Kim",
+        "Y. Isabel Liu",
+        "Shayegan Omidshafiei",
+        "Abraham George"
+      ],
+      "score": 4,
+      "versioned_id": "2611.41634v1",
+      "figure": {
+        "path": "./data/2026-12-03/figures/2611.41634.webp",
+        "caption": "Fig. 2: SkilledVLA system overview. The VLA backbone consumes camera observations, language instruction, and proprioception; its pooled features feed the flow-matching action head and the auxiliary heads. The classifier head determines which controller to use, and the target heads output conditioning information for each controller."
+      },
+      "code_url": null,
+      "project_url": "https://rumilog.github.io/skilledvla/",
+      "pdf_url": "https://arxiv.org/pdf/2611.41634"
+    },
+    {
+      "title": "HUMANO：面向通用人形机器人移动操作的大规模基准",
+      "summary": "HUMANO 是一个面向通用人形机器人移动操作（loco-manipulation，即行走与操作协同）的大规模基准，包含 100 个任务、8 个互补任务套件、90 个交互场景和超过 2K 个物体资产，并提供 5K 条分布内全身演示。它还提供 30K 条分布外（OOD）演示，覆盖干扰物、光照、背景、相机视角、传感器噪声和机器人初始化六类非语言分布偏移，以及 17.5K 个评估回合，覆盖包括语言变化在内的七种 OOD 设定。所有策略通过共享的 SONIC 运动潜变量接口执行，便于在统一全身执行框架下比较。实验表明，多任务学习仍比单任务训练更难，但性能随演示规模增加而持续提升；初步仿真到真机结果显示，在 HUMANO 仿真数据上训练的策略可将可执行的全身行为迁移到实体人形机器人。",
+      "lede": "HUMANO 用 100 个任务、8 个套件和 30K 条分布外演示，把人形机器人移动操作的多任务与泛化评估放进统一全身执行框架。",
+      "tags": [
+        "人形机器人",
+        "移动操作基准",
+        "视觉-语言-动作模型"
+      ],
+      "sections": {
+        "background": "视觉-语言-动作模型（VLA，即把视觉感知、语言指令和动作输出联合建模的策略）与全身控制的发展，使人形机器人能用单一模型完成越来越多样化的移动操作任务。但现有基准多聚焦单个任务或小型任务集，难以系统评估多任务能力与泛化性，尤其缺少对空间布局、物体、机器人构型、目标以及长时程技能组合和状态依赖推理的统一测试。",
+        "conclusion": "HUMANO 提供了覆盖基础技能、目标导向移动操作、多维度泛化、长时程技能组合和状态依赖推理的 100 个任务，并配套 5K 条分布内演示、30K 条 OOD 演示和 17.5K 个评估回合。代表性模仿学习与 VLA 策略实验显示，通用模型在多任务人形移动操作上已有初步潜力；多任务学习仍比单任务训练更具挑战，但随演示规模增加性能持续改善。初步仿真到真机结果表明，仿真数据训练的策略能把可执行全身行为迁移到实体人形机器人，不过该结论限于材料报告的初步设定。",
+        "method": "输入是任务指令、场景观测和机器人状态，策略输出通过共享的 SONIC 运动潜变量接口转换为全身动作，从而在同一执行框架下比较不同策略。基准把 100 个任务组织成 8 个互补套件，覆盖 90 个交互场景和超过 2K 个物体资产，并用 5K 条分布内全身演示提供训练数据。为检验泛化，额外构造 30K 条 OOD 演示，覆盖干扰物、光照、背景、相机视角、传感器噪声和机器人初始化六类非语言偏移，并设置 17.5K 个评估回合覆盖七种 OOD 设定（含语言变化）。已验证的改进主要来自演示规模增加带来的性能提升，以及仿真训练策略向实体人形机器人的初步行为迁移；材料未报告相对旧方法的对照优势。",
+        "takeaways": "若要在真实人形机器人上使用 HUMANO 训练的策略，需要具备与基准场景和物体资产相近的仿真环境、全身演示数据以及 SONIC 式运动潜变量执行接口，并先验证目标硬件上的状态估计与动作跟踪。该基准适合评估多任务移动操作、空间与物体泛化、长时程技能组合和状态依赖推理，也可用于比较模仿学习与 VLA 策略。距离真机部署仍需补充更系统的仿真到真机验证，尤其是 OOD 条件下的鲁棒性和安全性；现有迁移结论仅限材料报告的初步结果。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "HUMANO：面向通用人形机器人移动操作的大规模基准",
+          "summary": "HUMANO 是一个面向通用人形机器人移动操作（loco-manipulation，即行走与操作协同）的大规模基准，包含 100 个任务、8 个互补任务套件、90 个交互场景和超过 2K 个物体资产，并提供 5K 条分布内全身演示。它还提供 30K 条分布外（OOD）演示，覆盖干扰物、光照、背景、相机视角、传感器噪声和机器人初始化六类非语言分布偏移，以及 17.5K 个评估回合，覆盖包括语言变化在内的七种 OOD 设定。所有策略通过共享的 SONIC 运动潜变量接口执行，便于在统一全身执行框架下比较。实验表明，多任务学习仍比单任务训练更难，但性能随演示规模增加而持续提升；初步仿真到真机结果显示，在 HUMANO 仿真数据上训练的策略可将可执行的全身行为迁移到实体人形机器人。",
+          "lede": "HUMANO 用 100 个任务、8 个套件和 30K 条分布外演示，把人形机器人移动操作的多任务与泛化评估放进统一全身执行框架。",
+          "tags": [
+            "人形机器人",
+            "移动操作基准",
+            "视觉-语言-动作模型"
+          ],
+          "sections": {
+            "background": "视觉-语言-动作模型（VLA，即把视觉感知、语言指令和动作输出联合建模的策略）与全身控制的发展，使人形机器人能用单一模型完成越来越多样化的移动操作任务。但现有基准多聚焦单个任务或小型任务集，难以系统评估多任务能力与泛化性，尤其缺少对空间布局、物体、机器人构型、目标以及长时程技能组合和状态依赖推理的统一测试。",
+            "conclusion": "HUMANO 提供了覆盖基础技能、目标导向移动操作、多维度泛化、长时程技能组合和状态依赖推理的 100 个任务，并配套 5K 条分布内演示、30K 条 OOD 演示和 17.5K 个评估回合。代表性模仿学习与 VLA 策略实验显示，通用模型在多任务人形移动操作上已有初步潜力；多任务学习仍比单任务训练更具挑战，但随演示规模增加性能持续改善。初步仿真到真机结果表明，仿真数据训练的策略能把可执行全身行为迁移到实体人形机器人，不过该结论限于材料报告的初步设定。",
+            "method": "输入是任务指令、场景观测和机器人状态，策略输出通过共享的 SONIC 运动潜变量接口转换为全身动作，从而在同一执行框架下比较不同策略。基准把 100 个任务组织成 8 个互补套件，覆盖 90 个交互场景和超过 2K 个物体资产，并用 5K 条分布内全身演示提供训练数据。为检验泛化，额外构造 30K 条 OOD 演示，覆盖干扰物、光照、背景、相机视角、传感器噪声和机器人初始化六类非语言偏移，并设置 17.5K 个评估回合覆盖七种 OOD 设定（含语言变化）。已验证的改进主要来自演示规模增加带来的性能提升，以及仿真训练策略向实体人形机器人的初步行为迁移；材料未报告相对旧方法的对照优势。",
+            "takeaways": "若要在真实人形机器人上使用 HUMANO 训练的策略，需要具备与基准场景和物体资产相近的仿真环境、全身演示数据以及 SONIC 式运动潜变量执行接口，并先验证目标硬件上的状态估计与动作跟踪。该基准适合评估多任务移动操作、空间与物体泛化、长时程技能组合和状态依赖推理，也可用于比较模仿学习与 VLA 策略。距离真机部署仍需补充更系统的仿真到真机验证，尤其是 OOD 条件下的鲁棒性和安全性；现有迁移结论仅限材料报告的初步结果。"
+          }
+        },
+        "en": {
+          "title": "HUMANO: A Large-Scale Benchmark for Generalist Humanoid Loco-Manipulation",
+          "summary": "HUMANO is a large-scale benchmark for generalist humanoid loco-manipulation, containing 100 tasks organized into eight complementary suites, 90 interactive scenes, over 2K object assets, and 5K in-distribution whole-body demonstrations. It further provides 30K out-of-distribution (OOD) demonstrations covering six non-linguistic distribution shifts (distractors, lighting, background, camera viewpoint, sensor noise, and robot initialization), plus 17.5K evaluation episodes across seven OOD settings including language variation. All policies operate through a shared SONIC-based motion-latent interface, enabling standardized comparison under a common whole-body execution framework. Experiments show that multi-task learning remains more challenging than single-task training, but performance continues to improve with increasing demonstration scale; preliminary sim-to-real results show that policies trained on HUMANO simulation data can transfer executable whole-body behaviors to a physical humanoid robot.",
+          "lede": "HUMANO places multi-task and generalization evaluation for humanoid loco-manipulation into a shared whole-body execution framework with 100 tasks, eight suites, and 30K out-of-distribution demonstrations.",
+          "tags": [
+            "humanoid robots",
+            "loco-manipulation benchmark",
+            "vision-language-action models"
+          ],
+          "sections": {
+            "background": "Advances in vision-language-action (VLA) models, which jointly model visual perception, language instructions, and action outputs, and in whole-body control have expanded what humanoid robots can do with a single generalist policy. Existing benchmarks, however, often focus on individual tasks or small task suites, making it difficult to systematically evaluate multi-task capability and generalization, especially across spatial configurations, objects, robot configurations, goals, long-horizon skill composition, and state-dependent reasoning.",
+            "conclusion": "HUMANO provides 100 tasks spanning fundamental skills, goal-directed loco-manipulation, multi-dimensional generalization, long-horizon skill composition, and state-dependent reasoning, together with 5K in-distribution demonstrations, 30K OOD demonstrations, and 17.5K evaluation episodes. Experiments with representative imitation and VLA policies show emerging potential for generalist multi-task humanoid loco-manipulation; multi-task learning remains more challenging than single-task training, but performance improves with increasing demonstration scale. Preliminary sim-to-real results indicate that policies trained on HUMANO simulation data can transfer executable whole-body behaviors to a physical humanoid robot, though this conclusion is limited to the preliminary setting reported in the material.",
+            "method": "The input consists of task instructions, scene observations, and robot state, and the policy output is converted into whole-body actions through a shared SONIC-based motion-latent interface, so different policies can be compared under one execution framework. The benchmark organizes 100 tasks into eight complementary suites spanning 90 interactive scenes and over 2K object assets, with 5K in-distribution whole-body demonstrations for training. To test generalization, it adds 30K OOD demonstrations covering six non-linguistic shifts (distractors, lighting, background, camera viewpoint, sensor noise, and robot initialization) and 17.5K evaluation episodes across seven OOD settings, including language variation. The verified improvements come mainly from performance gains as demonstration scale increases and from preliminary behavior transfer of simulation-trained policies to a physical humanoid robot; the material reports no controlled comparison showing superiority over prior methods.",
+            "takeaways": "Using HUMANO-trained policies on a real humanoid would require a simulation environment with scenes and object assets close to the benchmark, whole-body demonstration data, and a SONIC-style motion-latent execution interface, with state estimation and action tracking first validated on the target hardware. The benchmark is suited to evaluating multi-task loco-manipulation, spatial and object generalization, long-horizon skill composition, and state-dependent reasoning, and to comparing imitation and VLA policies. Deployment on real robots still needs more systematic sim-to-real validation, especially robustness and safety under OOD conditions; the reported transfer result is limited to the preliminary findings in the material."
+          }
+        }
+      },
+      "id": "2611.41337",
+      "original_title": "HUMANO: A Large-Scale Benchmark for Generalist Humanoid Loco-Manipulation",
+      "original_summary": "Recent advances in vision-language-action models and whole-body control have rapidly expanded the capabilities of humanoid loco-manipulation, enabling generalist policies to perform increasingly diverse tasks with a single model. However, existing benchmarks often focus on individual tasks or small task suites, making it difficult to systematically evaluate multi-task capabilities and generalization. To fill this gap, we present HUMANO, a large-scale benchmark for generalist humanoid loco-manipulation. HUMANO contains 100 tasks organized into eight complementary suites, spanning 90 interactive scenes and over 2K object assets, with 5K in-distribution whole-body demonstrations. The benchmark covers fundamental skills, goal-directed loco-manipulation, generalization across spatial configurations, objects, robot configurations, and goals, as well as long-horizon skill composition and state-dependent reasoning. HUMANO further provides 30K OOD demonstrations covering six non-linguistic distribution shifts (distractors, lighting, background, camera viewpoint, sensor noise, and robot initialization), along with 17.5K evaluation episodes across all seven OOD settings, including language variation. All policies operate through a shared SONIC-based motion-latent interface, enabling standardized comparison under a common whole-body execution framework. Experiments with representative imitation and vision-language-action policies demonstrate the emerging potential of generalist models for multi-task humanoid loco-manipulation. Although multi-task learning remains more challenging than single-task training, performance continues to improve with increasing demonstration scale. Preliminary sim-to-real results show that policies trained on HUMANO simulation data can transfer executable whole-body behaviors to a physical humanoid robot.",
+      "url": "https://arxiv.org/abs/2611.41337v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-30T14:58:15+00:00",
+      "authors": [
+        "Jiajun Fu",
+        "Shuanghao Bai",
+        "Youyi Kou",
+        "Changjing He",
+        "Baohua Yin",
+        "Hengtao Li",
+        "Jiacheng Liu",
+        "Peiyang Li",
+        "Yulong Wu",
+        "Zijian Yang",
+        "Qishen Wang",
+        "Mingyang Sun",
+        "Junyu Wu",
+        "Yao Mu",
+        "Badong Chen",
+        "Pengxiang Ding"
+      ],
+      "score": 4,
+      "versioned_id": "2611.41337v1",
+      "figure": {
+        "path": "./data/2026-12-03/figures/2611.41337.webp",
+        "caption": "Figure 1: Overview of HUMANO. The benchmark contains 100 tasks across 8 capability suites, spanning 90 interactive scenes and over 2K object assets, together with 5K in-distribution demonstrations. Six OOD conditions provide an additional 30K demonstrations, bringing the total to 35K. HUMANO-Plus evaluates policies under seven controlled distribution shifts."
+      },
+      "code_url": "https://github.com/Symbiosis-Robotics/HUMANO",
+      "project_url": "https://symbiosis-robotics.github.io/HUMANO/",
+      "pdf_url": "https://arxiv.org/pdf/2611.41337"
+    },
+    {
+      "title": "Dexify：用可微世界模型让灵巧手-物体重定向变得简单",
+      "summary": "灵巧机器人手的数据稀缺，而从第一视角视频采集人手-物体交互相对容易。Dexify 提出一个策略，把记录的人手-物体交互转换为仿真中物理可行的机器人手轨迹，从而让这类数据更实用。该策略通过可微世界模型反向传播训练，约 15 个 GPU 小时即可将 69.4% 的训练片段和 51.0% 的零样本片段（含未见物体）转换为机器人轨迹，并以不到对比方法一半的训练算力（15 对 34 GPU 小时）超过近期开源最先进跟踪器。",
+      "lede": "Dexify 用一个可微世界模型训练策略，把第一视角视频中的人手-物体交互高效转换为仿真中物理可行的灵巧手轨迹。",
+      "tags": [
+        "灵巧手重定向",
+        "可微世界模型",
+        "人手-物体交互数据"
+      ],
+      "sections": {
+        "background": "灵巧机器人手的数据稀缺，而第一视角视频中的人手-物体交互易于大规模采集，是很有前景的数据来源。但现有转换方法要么忽略物理，要么效率低下，需要逐片段优化或昂贵的无模型强化学习，难以规模化。",
+        "conclusion": "Dexify 在 37 小时参考数据（3,406 个物体，其中 84% 由第一视角视频重建）上训练，约 15 个 GPU 小时即可把 69.4% 的训练片段和 51.0% 的零样本片段（含未见物体）转换为机器人轨迹。它以不到对比方法一半的训练算力（15 对 34 GPU 小时）超过近期开源最先进跟踪器。",
+        "method": "输入是记录的人手-物体交互片段，输出是仿真中物理可行的机器人手轨迹。策略通过可微世界模型反向传播训练，世界模型和策略都从物体相对手部的几何信息中观察物体：世界模型看手-物体接触几何，策略看相对每只手的物体输入。一个镜像模块同时服务左右手，使单手片段训练的权重也能用于双手片段。已验证的改进来自可微世界模型带来的高效训练，而非依赖逐片段优化或无模型强化学习。",
+        "takeaways": "若需从第一视角视频大规模生成灵巧手数据，Dexify 提供了一条低算力路径，适合仿真中的单手或双手操作数据生产。它需要可微仿真世界模型和物体几何重建作为条件，训练数据以人手-物体交互片段为主。距离真机部署仍缺真机验证：材料只报告了仿真轨迹转换成功率，未证明这些轨迹在真实机器人上的可执行性与策略迁移效果。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Dexify：用可微世界模型让灵巧手-物体重定向变得简单",
+          "summary": "灵巧机器人手的数据稀缺，而从第一视角视频采集人手-物体交互相对容易。Dexify 提出一个策略，把记录的人手-物体交互转换为仿真中物理可行的机器人手轨迹，从而让这类数据更实用。该策略通过可微世界模型反向传播训练，约 15 个 GPU 小时即可将 69.4% 的训练片段和 51.0% 的零样本片段（含未见物体）转换为机器人轨迹，并以不到对比方法一半的训练算力（15 对 34 GPU 小时）超过近期开源最先进跟踪器。",
+          "lede": "Dexify 用一个可微世界模型训练策略，把第一视角视频中的人手-物体交互高效转换为仿真中物理可行的灵巧手轨迹。",
+          "tags": [
+            "灵巧手重定向",
+            "可微世界模型",
+            "人手-物体交互数据"
+          ],
+          "sections": {
+            "background": "灵巧机器人手的数据稀缺，而第一视角视频中的人手-物体交互易于大规模采集，是很有前景的数据来源。但现有转换方法要么忽略物理，要么效率低下，需要逐片段优化或昂贵的无模型强化学习，难以规模化。",
+            "conclusion": "Dexify 在 37 小时参考数据（3,406 个物体，其中 84% 由第一视角视频重建）上训练，约 15 个 GPU 小时即可把 69.4% 的训练片段和 51.0% 的零样本片段（含未见物体）转换为机器人轨迹。它以不到对比方法一半的训练算力（15 对 34 GPU 小时）超过近期开源最先进跟踪器。",
+            "method": "输入是记录的人手-物体交互片段，输出是仿真中物理可行的机器人手轨迹。策略通过可微世界模型反向传播训练，世界模型和策略都从物体相对手部的几何信息中观察物体：世界模型看手-物体接触几何，策略看相对每只手的物体输入。一个镜像模块同时服务左右手，使单手片段训练的权重也能用于双手片段。已验证的改进来自可微世界模型带来的高效训练，而非依赖逐片段优化或无模型强化学习。",
+            "takeaways": "若需从第一视角视频大规模生成灵巧手数据，Dexify 提供了一条低算力路径，适合仿真中的单手或双手操作数据生产。它需要可微仿真世界模型和物体几何重建作为条件，训练数据以人手-物体交互片段为主。距离真机部署仍缺真机验证：材料只报告了仿真轨迹转换成功率，未证明这些轨迹在真实机器人上的可执行性与策略迁移效果。"
+          }
+        },
+        "en": {
+          "title": "Dexify: Dexterous Hand-Object Retargeting Made Easy with a Differentiable World Model",
+          "summary": "Data for dexterous robot hands is scarce, while human hand-object interactions are relatively easy to collect from egocentric video. Dexify presents one policy that turns recorded human hand-object interactions into physically feasible robot-hand trajectories in simulation, making this data source more practical. Trained by backpropagating through a differentiable world model, it converts 69.4% of training clips and 51.0% of zero-shot clips with unseen objects in about 15 GPU-hours, outperforming a recent open-source state-of-the-art tracker with less than half its training compute (15 vs. 34 GPU-hours).",
+          "lede": "Dexify trains a policy through a differentiable world model to efficiently convert human hand-object interactions from egocentric video into physically feasible dexterous-hand trajectories in simulation.",
+          "tags": [
+            "dexterous hand retargeting",
+            "differentiable world model",
+            "human hand-object interaction data"
+          ],
+          "sections": {
+            "background": "Data for dexterous robot hands is scarce, and human hand-object interactions in egocentric video are easy to collect at scale, making them a promising data source. Existing conversion methods either ignore physics or are inefficient, requiring per-clip optimization or costly model-free reinforcement learning, which limits scalability.",
+            "conclusion": "Trained on 37 hours of references with 3,406 objects, 84% of them reconstructed from egocentric video, Dexify converts 69.4% of its training clips and 51.0% of zero-shot clips with unseen objects into robot trajectories in about 15 GPU-hours. It outperforms a recent open-source state-of-the-art tracker with less than half its training compute (15 vs. 34 GPU-hours).",
+            "method": "The input is recorded human hand-object interaction clips, and the output is physically feasible robot-hand trajectories in simulation. The policy is trained by backpropagating through a differentiable world model; both networks see the object through its geometry relative to the hand, with the world model using hand-object contact geometry and the policy using object inputs relative to each hand. One mirrored module serves both hands, so single-hand clips train the same weights used by bimanual clips. The verified improvement comes from efficient training through the differentiable world model rather than per-clip optimization or model-free reinforcement learning.",
+            "takeaways": "When large-scale dexterous-hand data must be generated from egocentric video, Dexify offers a low-compute path suited to simulated single-hand or bimanual manipulation data production. It requires a differentiable simulation world model and object geometry reconstruction, with training data drawn mainly from human hand-object interaction clips. Real-robot deployment still lacks validation: the material reports only simulated trajectory conversion rates and does not demonstrate executability on real robots or policy transfer."
+          }
+        }
+      },
+      "id": "2611.41056",
+      "original_title": "Dexify: Dexterous Hand-Object Retargeting Made Easy with a Differentiable World Model",
+      "original_summary": "Data for dexterous robot hands is scarce. Human hand-object interactions are a promising source: they are easy to collect at scale from egocentric video. But existing methods for converting them into robot data either ignore physics or are inefficient, requiring per-clip optimization or costly model-free reinforcement learning. We present Dexify, one policy that turns recorded human hand-object interactions into physically feasible robot-hand trajectories in simulation, making them a more practical source of dexterous-hand data. The policy is trained by backpropagating through a differentiable world model. Both networks see the object through its geometry relative to the hand (the world model through the hand-object contact geometry, the policy through object inputs relative to each hand). One mirrored module serves both hands, letting single-hand clips train the same weights that bimanual clips use. We train it on 37 h of references with 3,406 objects, 84% of them reconstructed from egocentric video. In about 15 hours on one GPU, it converts 69.4% of its training clips and 51.0% of zero-shot clips with unseen objects into robot trajectories. It outperforms a recent open-source state-of-the-art tracker with less than half of its training compute (15 vs. 34 GPU-hours), making dexterous-hand data generation easier to scale.",
+      "url": "https://arxiv.org/abs/2611.41056v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-11-30T12:35:06+00:00",
+      "authors": [
+        "Tenghui Wang",
+        "Kaiwen Song",
+        "Kerui Ren",
+        "Xijie Yang",
+        "Xinzhe Wang",
+        "Xingyu Miao",
+        "Yuanbo Xiangli",
+        "Tao Lu",
+        "Mulin Yu",
+        "Feng Gao"
+      ],
+      "score": 4,
+      "versioned_id": "2611.41056v1",
+      "figure": {
+        "path": "./data/2026-12-03/figures/2611.41056.webp",
+        "caption": "Figure 2: Overview. The policy πθ is trained through a learned world model fω (the loop of SuperMimic [24], drawn unrolled): (1) collect transitions into a replay buffer ℬ; (2) fit fω on k-step windows of ℬ; (3) improve πθ by BPTT over H steps imagined with the frozen fω, with a critic Vν beyond H. Right: our world model, which sees contact and scene geometry ϕ,ψ (Fig. 3) and an object code zo, and our policy, one module shared by both hands, the left mirrored."
+      },
+      "code_url": null,
+      "project_url": "https://sanbens.github.io/dexify/",
+      "pdf_url": "https://arxiv.org/pdf/2611.41056"
+    }
+  ]
+}
