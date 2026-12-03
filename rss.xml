@@ -6,6 +6,20 @@
     <description>机器人行业资讯与 arXiv 论文精选</description>
     <language>zh-CN</language>
     <item>
+      <title>2026-12-04 机器人资讯 | 英伟达发布 Alpamayo，让机器人靠推理模型导航</title>
+      <link>https://jdreamflying.github.io/robo-daily-digest/news.html?date=2026-12-04</link>
+      <guid isPermaLink="false">robo-daily-digest:2026-12-04:news</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从 260 条来源中精选 8 条。</description>
+    </item>
+    <item>
+      <title>2026-12-04 机器人论文 | LocoMan：面向全身人形移动操作的大规模数据集与基准</title>
+      <link>https://jdreamflying.github.io/robo-daily-digest/index.html?date=2026-12-04</link>
+      <guid isPermaLink="false">robo-daily-digest:2026-12-04:papers</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从 144 条来源中精选 8 条。</description>
+    </item>
+    <item>
       <title>2026-12-03 机器人资讯 | MuJoCo 4.1.0 发布：CPU 步进平均提速约 1.4 倍，新增鱼眼镜头与线缆物理修正</title>
       <link>https://jdreamflying.github.io/robo-daily-digest/news.html?date=2026-12-03</link>
       <guid isPermaLink="false">robo-daily-digest:2026-12-03:news</guid>

@@ -1,0 +1,470 @@
+{
+  "date": "2026-12-04",
+  "total_scanned": 3139,
+  "total_unique": 58,
+  "window_count": 260,
+  "window_hours": 48,
+  "cutoff": "2026-12-01T23:03:39.215367+00:00",
+  "window_end": "2026-12-03T23:03:39.215367+00:00",
+  "scored_count": 58,
+  "qualified_count": 19,
+  "event_duplicate_count": 1,
+  "mode": "api",
+  "items": [
+    {
+      "title": "英伟达发布 Alpamayo，让机器人靠推理模型导航",
+      "summary": "英伟达推出 Alpamayo，用推理模型根据任务意图引导机器人在复杂环境中移动。",
+      "lede": "英伟达发布 Alpamayo，尝试用推理模型帮机器人在复杂环境里按任务意图导航。",
+      "tags": [
+        "机器人",
+        "英伟达",
+        "推理模型"
+      ],
+      "analysis": [
+        "英伟达发布了 Alpamayo，一套面向机器人导航的推理模型方案。",
+        "该方案让机器人结合任务意图判断怎么走，而不只依赖固定路线。",
+        "英伟达称，随着机器人在复杂环境中承担更多样的任务，这类推理能力越来越重要。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "英伟达发布 Alpamayo，让机器人靠推理模型导航",
+          "summary": "英伟达推出 Alpamayo，用推理模型根据任务意图引导机器人在复杂环境中移动。",
+          "lede": "英伟达发布 Alpamayo，尝试用推理模型帮机器人在复杂环境里按任务意图导航。",
+          "tags": [
+            "机器人",
+            "英伟达",
+            "推理模型"
+          ],
+          "analysis": [
+            "英伟达发布了 Alpamayo，一套面向机器人导航的推理模型方案。",
+            "该方案让机器人结合任务意图判断怎么走，而不只依赖固定路线。",
+            "英伟达称，随着机器人在复杂环境中承担更多样的任务，这类推理能力越来越重要。"
+          ]
+        },
+        "en": {
+          "title": "NVIDIA Releases Alpamayo to Give Robots Reasoning-Based Navigation",
+          "summary": "NVIDIA has introduced Alpamayo, a reasoning-model approach that guides how robots move through complex environments based on task intent.",
+          "lede": "NVIDIA has released Alpamayo, an effort to use reasoning models to help robots navigate complex environments according to task intent.",
+          "tags": [
+            "Robotics",
+            "NVIDIA",
+            "Reasoning Models"
+          ],
+          "analysis": [
+            "NVIDIA released Alpamayo, a reasoning-model approach for robot navigation.",
+            "The approach lets robots decide how to move using task intent, rather than relying only on fixed routes.",
+            "NVIDIA says this kind of reasoning matters more as robots take on varied tasks in complex environments."
+          ]
+        }
+      },
+      "id": "6b895a8431436e588ac25d3e",
+      "original_title": "Enable Reasoning-Based Robotic Navigation with NVIDIA Alpamayo",
+      "original_summary": "As robots take on more varied tasks in complex environments, reasoning models become increasingly important for guiding their mobility using task intent and...",
+      "url": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-03T15:00:00+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-04/news_images/6b895a8431436e588ac25d3e.webp",
+        "width": 600,
+        "height": 338,
+        "source_url": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo",
+        "image_url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/Alpamayo_short_600x338.gif",
+        "alt": ""
+      }
+    },
+    {
+      "title": "Newton 发布 1.9.0rc1 候选版本",
+      "summary": "Newton 项目发布 1.9.0rc1，这是 1.9.0 正式版前的候选版本。",
+      "lede": "Newton 项目发布 1.9.0rc1 候选版本，为 1.9.0 正式版做准备。",
+      "tags": [
+        "Newton",
+        "候选版本",
+        "软件发布"
+      ],
+      "analysis": [
+        "Newton 项目发布了 1.9.0rc1 候选版本。",
+        "该版本用于在正式发布前测试和收集反馈。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Newton 发布 1.9.0rc1 候选版本",
+          "summary": "Newton 项目发布 1.9.0rc1，这是 1.9.0 正式版前的候选版本。",
+          "lede": "Newton 项目发布 1.9.0rc1 候选版本，为 1.9.0 正式版做准备。",
+          "tags": [
+            "Newton",
+            "候选版本",
+            "软件发布"
+          ],
+          "analysis": [
+            "Newton 项目发布了 1.9.0rc1 候选版本。",
+            "该版本用于在正式发布前测试和收集反馈。"
+          ]
+        },
+        "en": {
+          "title": "Newton releases 1.9.0rc1 release candidate",
+          "summary": "The Newton project released 1.9.0rc1, a release candidate ahead of the final 1.9.0 version.",
+          "lede": "The Newton project released the 1.9.0rc1 release candidate ahead of the final 1.9.0 version.",
+          "tags": [
+            "Newton",
+            "release candidate",
+            "software release"
+          ],
+          "analysis": [
+            "The Newton project released version 1.9.0rc1 as a release candidate.",
+            "The build is meant for testing and feedback before the final release."
+          ]
+        }
+      },
+      "id": "defcfff2de35fb81e360766f",
+      "original_title": "Newton v1.9.0rc1",
+      "original_summary": "Prepare Newton 1.9.0rc1 (#5793)",
+      "url": "https://github.com/newton-physics/newton/releases/tag/v1.9.0rc1",
+      "source": "Newton Releases",
+      "published": "2026-12-03T02:42:53+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "engagement": {
+        "github_stars": 6041
+      }
+    },
+    {
+      "title": "SafeWorld 与英伟达合作，推进机器人安全测试",
+      "summary": "SafeWorld 希望借助其安全测试流程和基准，为新一代智能机器人制定更好的安全策略。",
+      "lede": "SafeWorld 与英伟达合作，推进机器人安全测试。",
+      "tags": [
+        "人工智能",
+        "英伟达",
+        "机器人安全"
+      ],
+      "analysis": [
+        "SafeWorld 宣布与英伟达合作，推进机器人安全测试。",
+        "双方将结合 SafeWorld 的安全测试流程和基准，用于新一代智能机器人。",
+        "目标是帮助制定更好的安全策略。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "SafeWorld 与英伟达合作，推进机器人安全测试",
+          "summary": "SafeWorld 希望借助其安全测试流程和基准，为新一代智能机器人制定更好的安全策略。",
+          "lede": "SafeWorld 与英伟达合作，推进机器人安全测试。",
+          "tags": [
+            "人工智能",
+            "英伟达",
+            "机器人安全"
+          ],
+          "analysis": [
+            "SafeWorld 宣布与英伟达合作，推进机器人安全测试。",
+            "双方将结合 SafeWorld 的安全测试流程和基准，用于新一代智能机器人。",
+            "目标是帮助制定更好的安全策略。"
+          ]
+        },
+        "en": {
+          "title": "SafeWorld partners with NVIDIA to advance robot safety testing",
+          "summary": "SafeWorld hopes its safety testing workflow and benchmarks will help create better safety policies for the new wave of agentic robots.",
+          "lede": "SafeWorld is teaming up with NVIDIA to advance robot safety testing.",
+          "tags": [
+            "Artificial Intelligence",
+            "NVIDIA",
+            "Robot Safety"
+          ],
+          "analysis": [
+            "SafeWorld announced a collaboration with NVIDIA to advance safety testing for robots.",
+            "The effort combines SafeWorld's safety testing workflow and benchmarks for a new wave of agentic robots.",
+            "The goal is to help create better safety policies."
+          ]
+        }
+      },
+      "id": "81b4d118cfda0bf6b53b5ef6",
+      "original_title": "SafeWorld collaborates with NVIDIA to further safety testing for robotics",
+      "original_summary": "With its safety testing workflow and benchmarks, SafeWorld hopes to create better safety policies for the new wave of agentic robots.",
+      "url": "https://www.therobotreport.com/safeworld-collaborates-with-nvidia-to-further-safety-testing-for-robotics",
+      "source": "The Robot Report",
+      "published": "2026-12-02T22:37:42+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-04/news_images/81b4d118cfda0bf6b53b5ef6.webp",
+        "width": 1200,
+        "height": 779,
+        "source_url": "https://www.therobotreport.com/safeworld-collaborates-with-nvidia-to-further-safety-testing-for-robotics/",
+        "image_url": "https://www.therobotreport.com/wp-content/uploads/2026/10/anyware-safeworld-featured.jpg",
+        "alt": "A robot arm picking a box from a conveyor belt."
+      }
+    },
+    {
+      "title": "Molmo 3 发布：开源视觉语言模型首次具备三维理解与定位能力",
+      "summary": "Molmo 3 是一款开源视觉语言模型，新增三维空间理解和物体定位功能，让模型不仅能识别图像内容，还能判断物体在空间中的位置和关系。",
+      "lede": "Molmo 3 把三维空间理解带进开源视觉语言模型，让机器看图时也能判断物体在哪、彼此什么关系。",
+      "tags": [
+        "开源模型",
+        "视觉语言模型",
+        "三维理解"
+      ],
+      "analysis": [
+        "研究团队发布了 Molmo 3 开源视觉语言模型，在原有图像识别能力上加入三维理解和定位功能。",
+        "该模型能判断物体在空间中的位置与相互关系，而不仅是识别画面里有什么。",
+        "作为开源模型，其代码和权重可供外部开发者使用，具体性能数据尚未公布。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Molmo 3 发布：开源视觉语言模型首次具备三维理解与定位能力",
+          "summary": "Molmo 3 是一款开源视觉语言模型，新增三维空间理解和物体定位功能，让模型不仅能识别图像内容，还能判断物体在空间中的位置和关系。",
+          "lede": "Molmo 3 把三维空间理解带进开源视觉语言模型，让机器看图时也能判断物体在哪、彼此什么关系。",
+          "tags": [
+            "开源模型",
+            "视觉语言模型",
+            "三维理解"
+          ],
+          "analysis": [
+            "研究团队发布了 Molmo 3 开源视觉语言模型，在原有图像识别能力上加入三维理解和定位功能。",
+            "该模型能判断物体在空间中的位置与相互关系，而不仅是识别画面里有什么。",
+            "作为开源模型，其代码和权重可供外部开发者使用，具体性能数据尚未公布。"
+          ]
+        },
+        "en": {
+          "title": "Molmo 3 brings 3D understanding and grounding to an open vision-language model",
+          "summary": "Molmo 3 is an open vision-language model that adds 3D spatial understanding and object grounding, letting it judge where objects are and how they relate in space, not just what appears in an image.",
+          "lede": "Molmo 3 brings 3D spatial understanding to an open vision-language model, so machines can tell not just what is in an image but where things are and how they relate.",
+          "tags": [
+            "open model",
+            "vision-language model",
+            "3D understanding"
+          ],
+          "analysis": [
+            "The research team released Molmo 3, an open vision-language model that adds 3D understanding and grounding to its image recognition abilities.",
+            "The model can judge where objects sit in space and how they relate to each other, beyond simply identifying what is in a picture.",
+            "As an open model, its code and weights are available to outside developers; specific performance figures have not been disclosed."
+          ]
+        }
+      },
+      "id": "c86dc9c84cf7f4909bc18a79",
+      "original_title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "original_summary": "",
+      "url": "https://huggingface.co/blog/allenai/molmo3",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-03T15:55:32+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "VisionPsy2 把端侧视觉语言模型压到 10 亿参数以下",
+      "summary": "VisionPsy2 是一款面向手机等设备本地运行的视觉语言模型，参数量不到 10 亿。",
+      "lede": "VisionPsy2 是一款参数量不到 10 亿的视觉语言模型，目标是在设备本地运行。",
+      "tags": [
+        "视觉语言模型",
+        "端侧AI",
+        "小模型"
+      ],
+      "analysis": [
+        "研究团队发布了 VisionPsy2，一款参数量低于 10 亿的端侧视觉语言模型。",
+        "模型规模压到 10 亿参数以下，意味着它有望在手机等设备上本地运行，不必把图片和数据传到云端。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "VisionPsy2 把端侧视觉语言模型压到 10 亿参数以下",
+          "summary": "VisionPsy2 是一款面向手机等设备本地运行的视觉语言模型，参数量不到 10 亿。",
+          "lede": "VisionPsy2 是一款参数量不到 10 亿的视觉语言模型，目标是在设备本地运行。",
+          "tags": [
+            "视觉语言模型",
+            "端侧AI",
+            "小模型"
+          ],
+          "analysis": [
+            "研究团队发布了 VisionPsy2，一款参数量低于 10 亿的端侧视觉语言模型。",
+            "模型规模压到 10 亿参数以下，意味着它有望在手机等设备上本地运行，不必把图片和数据传到云端。"
+          ]
+        },
+        "en": {
+          "title": "VisionPsy2 Pushes On-Device Vision-Language Models Below 1B Parameters",
+          "summary": "VisionPsy2 is a vision-language model with fewer than 1 billion parameters, built to run locally on devices such as phones.",
+          "lede": "VisionPsy2 is a vision-language model with fewer than 1 billion parameters, aimed at running locally on devices.",
+          "tags": [
+            "vision-language model",
+            "on-device AI",
+            "small models"
+          ],
+          "analysis": [
+            "The research team released VisionPsy2, an on-device vision-language model with under 1 billion parameters.",
+            "Keeping the model below 1 billion parameters could let it run locally on phones and similar devices, so images and data need not be sent to the cloud."
+          ]
+        }
+      },
+      "id": "cbe7fe7c43bf2c4248c737e9",
+      "original_title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+      "original_summary": "",
+      "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-03T05:01:31+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "EVA-Bench 新增多语言版本，英文成绩无法反映其他语言表现",
+      "summary": "EVA-Bench 测试基准推出多语言版本，此前只有英文成绩，无法说明模型在其他语言上的表现。",
+      "lede": "EVA-Bench 测试基准推出多语言版本，英文成绩不再能代表模型在其他语言上的表现。",
+      "tags": [
+        "EVA-Bench",
+        "多语言评测",
+        "AI基准"
+      ],
+      "analysis": [
+        "EVA-Bench 发布了多语言版本，此前该基准只提供英文测试。",
+        "材料没有给出新增语言数量或各语言得分，因此无法判断差距大小。",
+        "这意味着只看英文成绩会漏掉模型在其他语言上的表现差异。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "EVA-Bench 新增多语言版本，英文成绩无法反映其他语言表现",
+          "summary": "EVA-Bench 测试基准推出多语言版本，此前只有英文成绩，无法说明模型在其他语言上的表现。",
+          "lede": "EVA-Bench 测试基准推出多语言版本，英文成绩不再能代表模型在其他语言上的表现。",
+          "tags": [
+            "EVA-Bench",
+            "多语言评测",
+            "AI基准"
+          ],
+          "analysis": [
+            "EVA-Bench 发布了多语言版本，此前该基准只提供英文测试。",
+            "材料没有给出新增语言数量或各语言得分，因此无法判断差距大小。",
+            "这意味着只看英文成绩会漏掉模型在其他语言上的表现差异。"
+          ]
+        },
+        "en": {
+          "title": "EVA-Bench Adds Multilingual Versions, Showing English Scores Miss Other Languages",
+          "summary": "The EVA-Bench test suite now has multilingual versions; its English-only scores could not show how models perform in other languages.",
+          "lede": "The EVA-Bench test suite now has multilingual versions, so English scores alone no longer show how models perform in other languages.",
+          "tags": [
+            "EVA-Bench",
+            "multilingual evaluation",
+            "AI benchmarks"
+          ],
+          "analysis": [
+            "EVA-Bench released multilingual versions of its benchmark, which until now offered only English tests.",
+            "The material gives no number of added languages or per-language scores, so the size of any gap is unknown.",
+            "That means English-only results can hide differences in how models handle other languages."
+          ]
+        }
+      },
+      "id": "8d911eb36001a8ea18e116ea",
+      "original_title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+      "original_summary": "",
+      "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-02T15:06:47+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "OpenAI与Salesforce扩大合作，将Salesforce工作流接入ChatGPT和dots",
+      "summary": "OpenAI与Salesforce扩大合作，通过更新后的插件把销售、营销和收入运营工作流接入ChatGPT和dots。",
+      "lede": "OpenAI与Salesforce扩大合作，把Salesforce的销售、营销和收入运营工作流接入ChatGPT和dots。",
+      "tags": [
+        "公司",
+        "合作",
+        "工作流"
+      ],
+      "analysis": [
+        "OpenAI与Salesforce宣布扩大合作，将Salesforce的销售、营销和收入运营工作流接入ChatGPT和dots。",
+        "这些工作流通过更新后的插件提供，具体上线时间和可用范围尚未公布。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "OpenAI与Salesforce扩大合作，将Salesforce工作流接入ChatGPT和dots",
+          "summary": "OpenAI与Salesforce扩大合作，通过更新后的插件把销售、营销和收入运营工作流接入ChatGPT和dots。",
+          "lede": "OpenAI与Salesforce扩大合作，把Salesforce的销售、营销和收入运营工作流接入ChatGPT和dots。",
+          "tags": [
+            "公司",
+            "合作",
+            "工作流"
+          ],
+          "analysis": [
+            "OpenAI与Salesforce宣布扩大合作，将Salesforce的销售、营销和收入运营工作流接入ChatGPT和dots。",
+            "这些工作流通过更新后的插件提供，具体上线时间和可用范围尚未公布。"
+          ]
+        },
+        "en": {
+          "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+          "summary": "OpenAI and Salesforce are expanding their partnership to bring sales, marketing, and revenue operations workflows to ChatGPT and dots through an updated plugin.",
+          "lede": "OpenAI and Salesforce are expanding their partnership to bring Salesforce's sales, marketing, and revenue operations workflows to ChatGPT and dots.",
+          "tags": [
+            "Company",
+            "Partnership",
+            "Workflows"
+          ],
+          "analysis": [
+            "OpenAI and Salesforce announced an expanded partnership to bring Salesforce's sales, marketing, and revenue operations workflows into ChatGPT and dots.",
+            "The workflows are delivered through an updated plugin; launch timing and availability were not disclosed."
+          ]
+        }
+      },
+      "id": "1e64b36b869d8d72f4a236f7",
+      "original_title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+      "original_summary": "OpenAI and Salesforce expand their partnership to bring sales, marketing, and revenue operations workflows to ChatGPT and dots through the updated plugin.",
+      "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+      "source": "OpenAI News",
+      "published": "2026-12-02T01:05:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "黄仁勋：英伟达因设备检查受阻于2025年6月停止向Megaspeed供货",
+      "summary": "英伟达CEO黄仁勋向议员表示，因担心芯片走私至中国，公司于2025年6月停止向马来西亚数据中心运营商Megaspeed供应AI芯片，原因是该公司拒绝配合设备检查。",
+      "lede": "英伟达CEO黄仁勋向议员解释，公司因设备检查受阻于2025年6月停止向马来西亚数据中心运营商Megaspeed供应AI芯片。",
+      "tags": [
+        "人工智能",
+        "政府与政策",
+        "AI芯片"
+      ],
+      "analysis": [
+        "黄仁勋向议员说明，英伟达于2025年6月停止向马来西亚数据中心运营商Megaspeed供应AI芯片。",
+        "停止供货的原因是Megaspeed拒绝配合设备检查，英伟达当时担心芯片可能被走私至中国。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "黄仁勋：英伟达因设备检查受阻于2025年6月停止向Megaspeed供货",
+          "summary": "英伟达CEO黄仁勋向议员表示，因担心芯片走私至中国，公司于2025年6月停止向马来西亚数据中心运营商Megaspeed供应AI芯片，原因是该公司拒绝配合设备检查。",
+          "lede": "英伟达CEO黄仁勋向议员解释，公司因设备检查受阻于2025年6月停止向马来西亚数据中心运营商Megaspeed供应AI芯片。",
+          "tags": [
+            "人工智能",
+            "政府与政策",
+            "AI芯片"
+          ],
+          "analysis": [
+            "黄仁勋向议员说明，英伟达于2025年6月停止向马来西亚数据中心运营商Megaspeed供应AI芯片。",
+            "停止供货的原因是Megaspeed拒绝配合设备检查，英伟达当时担心芯片可能被走私至中国。"
+          ]
+        },
+        "en": {
+          "title": "Huang: Nvidia cut off Megaspeed in June 2025 over blocked equipment checks",
+          "summary": "Nvidia CEO Jensen Huang told lawmakers that the company stopped supplying AI chips to Malaysian data center operator Megaspeed in June 2025 after the firm resisted equipment inspections amid concerns about chip smuggling to China.",
+          "lede": "Nvidia CEO Jensen Huang told lawmakers the company stopped supplying AI chips to Malaysian data center operator Megaspeed in June 2025 after the firm resisted equipment inspections.",
+          "tags": [
+            "AI",
+            "Government & Policy",
+            "AI chips"
+          ],
+          "analysis": [
+            "Jensen Huang told lawmakers that Nvidia stopped supplying AI chips to Malaysian data center operator Megaspeed in June 2025.",
+            "The cutoff came after Megaspeed resisted equipment inspections, amid Nvidia's concerns that chips could be smuggled to China."
+          ]
+        }
+      },
+      "id": "47c21b4c33ee9ca78e1e8a94",
+      "original_title": "Huang explains why Nvidia banned Megaspeed in June 2025",
+      "original_summary": "Nvidia stopped supplying Malaysian data center operator Megaspeed with AI chips in June 2025 after the company resisted efforts to inspect its equipment amid concerns about chip smuggling to China, Nvidia CEO Jensen Huang told lawmakers.",
+      "url": "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025",
+      "source": "TechCrunch AI",
+      "published": "2026-12-03T16:40:08+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    }
+  ]
+}

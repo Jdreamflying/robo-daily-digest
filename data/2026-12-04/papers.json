@@ -1,0 +1,665 @@
+{
+  "date": "2026-12-04",
+  "total_scanned": 144,
+  "total_new": 144,
+  "total_unique": 144,
+  "paper_target_date": "2026-12-01",
+  "paper_source_date": "2026-12-01",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 144,
+  "qualified_count": 144,
+  "mode": "api",
+  "items": [
+    {
+      "title": "LocoMan：面向全身人形移动操作的大规模数据集与基准",
+      "summary": "LocoMan 是一个面向全身人形移动操作的大规模数据集与基准，包含六大能力类别下的 121 个任务，强调下肢主动参与、协调操作与长时程执行。作者通过沉浸式全身遥操作采集了 14,510 条人类演示轨迹，涉及 301 个物体，总时长 42.37 小时，并借助 384 个 3D Gaussian Splatting 场景的混合渲染与域随机化扩充视觉观测。基准系统设计了四类下游评测：人形策略能力评估、高低层策略集成、仿真到真机迁移以及未见任务泛化。对代表性策略的评测显示，全身协调、长时程执行和策略与控制器兼容性仍是持续挑战；在对应的仿真与物理任务上实现了零样本仿真到真机迁移，评估策略在涉及新物体和新目标组合的未见任务上也取得了一定成功率。",
+      "lede": "LocoMan 用 121 个任务、14,510 条全身遥操作轨迹和 42.37 小时数据，系统评测人形机器人的全身移动操作能力。",
+      "tags": [
+        "人形机器人",
+        "移动操作",
+        "数据集与基准"
+      ],
+      "sections": {
+        "background": "全身人形移动操作要求把行走、灵巧操作和姿态自适应控制结合起来，是通用具身智能的重要且困难的方向。现有数据集与基准对这些协同行为覆盖有限，任务套件也偏窄，难以系统评估人形机器人的能力，尤其缺少对下肢主动参与和长时程执行的考察。",
+        "conclusion": "LocoMan 构建了覆盖六大能力类别、121 个任务的数据集与基准，含 14,510 条演示轨迹、301 个物体、42.37 小时运动数据。对代表性策略的评测表明，全身协调、长时程执行以及策略与控制器兼容性仍是持续挑战；在对应的仿真与物理任务上展示了零样本仿真到真机迁移，评估策略在涉及新物体和新目标组合的未见任务上取得了一定成功率，但材料未给出具体数值。",
+        "method": "输入是沉浸式全身遥操作采集的人类演示轨迹，覆盖 121 个任务和 301 个物体，共 42.37 小时。视觉观测通过 384 个 3D Gaussian Splatting 场景的混合渲染与域随机化扩充，以增加外观与场景多样性。基准围绕四类下游评测组织：人形策略能力评估、高低层策略集成、仿真到真机迁移和未见任务泛化。已验证的改进来自这套统一的数据与评测流程：它让不同策略在同一任务体系下比较，并暴露出全身协调与控制器兼容性问题；材料未报告相对旧方法的定量提升。",
+        "takeaways": "若要在真实人形机器人上做全身移动操作，需要全身遥操作设备采集演示、覆盖多类物体的任务数据，以及能与底层控制器对接的策略接口。该基准适合在仿真中先筛选策略，再在对应物理任务上验证零样本迁移；但材料只报告了迁移成功与未见任务上的有限成功率，未给出具体数值和硬件细节。距离稳定真机部署，仍需补充长时程任务的成功率、不同控制器下的兼容性以及新物体泛化的定量验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "LocoMan：面向全身人形移动操作的大规模数据集与基准",
+          "summary": "LocoMan 是一个面向全身人形移动操作的大规模数据集与基准，包含六大能力类别下的 121 个任务，强调下肢主动参与、协调操作与长时程执行。作者通过沉浸式全身遥操作采集了 14,510 条人类演示轨迹，涉及 301 个物体，总时长 42.37 小时，并借助 384 个 3D Gaussian Splatting 场景的混合渲染与域随机化扩充视觉观测。基准系统设计了四类下游评测：人形策略能力评估、高低层策略集成、仿真到真机迁移以及未见任务泛化。对代表性策略的评测显示，全身协调、长时程执行和策略与控制器兼容性仍是持续挑战；在对应的仿真与物理任务上实现了零样本仿真到真机迁移，评估策略在涉及新物体和新目标组合的未见任务上也取得了一定成功率。",
+          "lede": "LocoMan 用 121 个任务、14,510 条全身遥操作轨迹和 42.37 小时数据，系统评测人形机器人的全身移动操作能力。",
+          "tags": [
+            "人形机器人",
+            "移动操作",
+            "数据集与基准"
+          ],
+          "sections": {
+            "background": "全身人形移动操作要求把行走、灵巧操作和姿态自适应控制结合起来，是通用具身智能的重要且困难的方向。现有数据集与基准对这些协同行为覆盖有限，任务套件也偏窄，难以系统评估人形机器人的能力，尤其缺少对下肢主动参与和长时程执行的考察。",
+            "conclusion": "LocoMan 构建了覆盖六大能力类别、121 个任务的数据集与基准，含 14,510 条演示轨迹、301 个物体、42.37 小时运动数据。对代表性策略的评测表明，全身协调、长时程执行以及策略与控制器兼容性仍是持续挑战；在对应的仿真与物理任务上展示了零样本仿真到真机迁移，评估策略在涉及新物体和新目标组合的未见任务上取得了一定成功率，但材料未给出具体数值。",
+            "method": "输入是沉浸式全身遥操作采集的人类演示轨迹，覆盖 121 个任务和 301 个物体，共 42.37 小时。视觉观测通过 384 个 3D Gaussian Splatting 场景的混合渲染与域随机化扩充，以增加外观与场景多样性。基准围绕四类下游评测组织：人形策略能力评估、高低层策略集成、仿真到真机迁移和未见任务泛化。已验证的改进来自这套统一的数据与评测流程：它让不同策略在同一任务体系下比较，并暴露出全身协调与控制器兼容性问题；材料未报告相对旧方法的定量提升。",
+            "takeaways": "若要在真实人形机器人上做全身移动操作，需要全身遥操作设备采集演示、覆盖多类物体的任务数据，以及能与底层控制器对接的策略接口。该基准适合在仿真中先筛选策略，再在对应物理任务上验证零样本迁移；但材料只报告了迁移成功与未见任务上的有限成功率，未给出具体数值和硬件细节。距离稳定真机部署，仍需补充长时程任务的成功率、不同控制器下的兼容性以及新物体泛化的定量验证。"
+          }
+        },
+        "en": {
+          "title": "LocoMan: A Large-Scale Dataset and Benchmark for Whole-Body Humanoid Loco-Manipulation",
+          "summary": "LocoMan is a large-scale dataset and benchmark for whole-body humanoid loco-manipulation, covering 121 tasks across six capability categories with an emphasis on active lower-body engagement, coordinated manipulation, and long-horizon execution. Using immersive whole-body teleoperation, the authors collect 14,510 human demonstration trajectories involving 301 objects and totaling 42.37 hours of motion, and enrich visual observations through hybrid rendering across 384 3D Gaussian Splatting scenes with domain randomization. The benchmark defines four downstream evaluations: humanoid policy capability assessment, high- and low-level policy integration, sim-to-real transfer, and unseen-task generalization. Evaluation of representative policies shows persistent challenges in whole-body coordination, long-horizon execution, and policy-controller compatibility; zero-shot sim-to-real transfer is demonstrated on corresponding simulated and physical tasks, and evaluated policies achieve modest success on unseen tasks with novel objects and goal combinations.",
+          "lede": "LocoMan uses 121 tasks, 14,510 whole-body teleoperation trajectories, and 42.37 hours of data to systematically evaluate humanoid whole-body loco-manipulation.",
+          "tags": [
+            "humanoid robots",
+            "loco-manipulation",
+            "dataset and benchmark"
+          ],
+          "sections": {
+            "background": "Whole-body humanoid loco-manipulation requires combining locomotion, dexterous manipulation, and adaptive posture control, making it important and difficult for general-purpose embodied intelligence. Existing datasets and benchmarks offer limited coverage of these coordinated behaviors and narrow task suites, which hinders systematic assessment of humanoid capabilities, especially active lower-body engagement and long-horizon execution.",
+            "conclusion": "LocoMan provides a dataset and benchmark with 121 tasks across six capability categories, 14,510 demonstration trajectories, 301 objects, and 42.37 hours of motion data. Evaluation of representative policies shows persistent challenges in whole-body coordination, long-horizon execution, and policy-controller compatibility. Zero-shot sim-to-real transfer is demonstrated on corresponding simulated and physical tasks, and evaluated policies achieve modest success on unseen tasks involving novel objects and goal combinations, though the material reports no specific numbers.",
+            "method": "The input consists of human demonstration trajectories collected via immersive whole-body teleoperation, covering 121 tasks and 301 objects over 42.37 hours. Visual observations are augmented through hybrid rendering across 384 3D Gaussian Splatting scenes with domain randomization to increase appearance and scene diversity. The benchmark is organized around four downstream evaluations: humanoid policy capability assessment, high- and low-level policy integration, sim-to-real transfer, and unseen-task generalization. The validated improvement comes from this unified data and evaluation pipeline, which allows different policies to be compared under the same task suite and exposes issues in whole-body coordination and controller compatibility; the material reports no quantitative gains over prior methods.",
+            "takeaways": "Real-world humanoid loco-manipulation would require whole-body teleoperation equipment for demonstration collection, task data covering diverse objects, and policy interfaces compatible with low-level controllers. The benchmark is suited to screening policies in simulation before validating zero-shot transfer on corresponding physical tasks, but the material reports only transfer success and modest unseen-task success without specific numbers or hardware details. Before stable real-world deployment, quantitative validation is still needed for long-horizon task success, compatibility across controllers, and generalization to novel objects."
+          }
+        }
+      },
+      "id": "2612.01678",
+      "original_title": "LocoMan: A Large-Scale Dataset and Benchmark for Whole-Body Humanoid Loco-Manipulation",
+      "original_summary": "Whole-body humanoid loco-manipulation is crucial and challenging for general-purpose embodied intelligence, requiring the integration of locomotion, dexterous manipulation, and adaptive posture control. However, existing datasets and benchmarks offer limited coverage of these coordinated behaviors or narrow task suites, hindering systematic assessment of humanoid capabilities. We introduce LocoMan, a large-scale dataset and benchmark comprising 121 tasks across six capability categories, emphasizing active lower-body engagement, coordinated manipulation, and long-horizon execution. With immersive whole-body teleoperation, we collect 14,510 human demonstration trajectories involving 301 objects and totaling 42.37 hours of motion. LocoMan is further enriched with diverse visual observations through hybrid rendering across 384 3D Gaussian Splatting scenes and domain randomization. We systematically design and benchmark four downstream evaluation tasks: humanoid policy capability assessment, high- and low-level policy integration, sim-to-real transfer, and unseen-task generalization. Extensive evaluation on representative policies reveals persistent challenges for whole-body coordination, long-horizon execution, and policy-controller compatibility. Real-world evaluation on established corresponding simulated and physical tasks demonstrates zero-shot sim-to-real transfer. The evaluated policies also achieve modest success on unseen tasks involving novel objects and goal combinations. Our benchmark and dataset provide a unified resource for learning whole-body skills and systematically assessing humanoid capabilities and generalization.",
+      "url": "https://arxiv.org/abs/2612.01678v2",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-01T12:27:04+00:00",
+      "authors": [
+        "Tengjie Zhu",
+        "Guanzhu Ren",
+        "Tianshuo Yang",
+        "Fulong Liu",
+        "Yuyao Zhu",
+        "Jiancong Ma",
+        "Jiacheng Yang",
+        "Guanyu Cai",
+        "Quanbao Lin",
+        "Zhongshan Liu",
+        "Ru Ying",
+        "Ping Luo",
+        "Xiaokang Yang",
+        "Liang Xu",
+        "Yichao Yan",
+        "Yao Mu"
+      ],
+      "score": 5,
+      "versioned_id": "2612.01678v2",
+      "figure": {
+        "path": "./data/2026-12-04/figures/2612.01678.webp",
+        "caption": "Figure 6: Zero-shot sim-to-real transfer of three policies. For each task, the top and bottom rows show simulated and real-world executions, respectively. The illustrated executions show strong consistency between simulated and real-world motion trajectories."
+      },
+      "code_url": null,
+      "project_url": "https://zhutengjie.github.io/LocoMan_page/",
+      "pdf_url": "https://arxiv.org/pdf/2612.01678"
+    },
+    {
+      "title": "LeanWAM：面向高效世界动作模型训练的轻量想象",
+      "summary": "世界动作模型（WAM）通常借助预训练视频生成骨干，把机器人动作预测与未来视觉动态建模耦合起来，使策略能够预判环境如何演变。现有 WAM 大多沿用视频生成器的全深度未来 token 处理方式，训练开销很大。LeanWAM 提出边界锚定的稀疏深度路由，在共享骨干内实现非对称计算，在保留原始视频预测目标与监督的同时显著降低训练成本。在 LIBERO、RoboTwin 2.0 和真实机器人操作任务上，跨三种动作—未来耦合方案（联合预测、逆动力学建模、仅表征设计）的实验显示，训练计算成本最多降低 2.04 倍，同时任务成功率提升。",
+      "lede": "LeanWAM 让未来 token 不必在视频骨干每一层都更新，在 LIBERO、RoboTwin 2.0 与真实操作任务上把训练计算成本最多降低 2.04 倍，同时提升任务成功率。",
+      "tags": [
+        "世界动作模型",
+        "视频生成骨干",
+        "机器人操作"
+      ],
+      "sections": {
+        "background": "世界动作模型把动作预测与未来视觉动态建模结合，让策略在行动前预判场景演变。其常见训练目标是预测未来画面，这需要未来 token 在视频骨干的每一层都被处理。但场景演变是从当前观测推断出来的，而观测流本身已在骨干中逐层更新以支持动作预测，因此未来 token 可以通过注意力利用这些逐步精炼的表征，无需每层都更新。现有 WAM 大多直接继承预训练视频生成器的全深度处理，造成可观的训练成本，这一冗余正是 LeanWAM 要解决的问题。",
+        "conclusion": "论文在 LIBERO、RoboTwin 2.0 和真实机器人操作任务上验证了 LeanWAM，覆盖联合预测、逆动力学建模和仅表征三种动作—未来耦合方案。结果显示，训练计算成本最多降低 2.04 倍，同时任务成功率提升。需要说明的是，这些结论限于论文报告的设定与任务，材料未给出各任务的具体成功率数值，也未报告推理阶段的开销变化。",
+        "method": "输入是当前观测及由视频骨干编码的观测流，输出仍包括动作预测和未来视觉预测。核心做法是边界锚定的稀疏深度路由：只在若干边界层更新未来 token，其余层让未来 token 通过注意力读取观测流已逐层精炼的表征，从而在共享骨干内形成非对称计算。这样保留了原始视频预测目标与监督信号，减少的是未来 token 的逐层处理量。已验证的改进来自与全深度未来 token 处理的对照：训练计算成本最多降低 2.04 倍，且任务成功率提升。",
+        "takeaways": "若要在真实机器人上采用 LeanWAM，需要具备预训练视频生成骨干、当前观测流以及动作与未来视觉的联合训练数据；在 LIBERO、RoboTwin 2.0 和真实操作任务这类设定下，它有望在保持甚至提升成功率的同时把训练计算成本最多降低 2.04 倍。产业场景中，这可降低基于视频骨干的机器人策略训练门槛，但前提是任务与论文中的操作任务相近。距离真机部署仍缺推理延迟、不同硬件平台和更多真实场景的验证，材料也未报告这些内容。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "LeanWAM：面向高效世界动作模型训练的轻量想象",
+          "summary": "世界动作模型（WAM）通常借助预训练视频生成骨干，把机器人动作预测与未来视觉动态建模耦合起来，使策略能够预判环境如何演变。现有 WAM 大多沿用视频生成器的全深度未来 token 处理方式，训练开销很大。LeanWAM 提出边界锚定的稀疏深度路由，在共享骨干内实现非对称计算，在保留原始视频预测目标与监督的同时显著降低训练成本。在 LIBERO、RoboTwin 2.0 和真实机器人操作任务上，跨三种动作—未来耦合方案（联合预测、逆动力学建模、仅表征设计）的实验显示，训练计算成本最多降低 2.04 倍，同时任务成功率提升。",
+          "lede": "LeanWAM 让未来 token 不必在视频骨干每一层都更新，在 LIBERO、RoboTwin 2.0 与真实操作任务上把训练计算成本最多降低 2.04 倍，同时提升任务成功率。",
+          "tags": [
+            "世界动作模型",
+            "视频生成骨干",
+            "机器人操作"
+          ],
+          "sections": {
+            "background": "世界动作模型把动作预测与未来视觉动态建模结合，让策略在行动前预判场景演变。其常见训练目标是预测未来画面，这需要未来 token 在视频骨干的每一层都被处理。但场景演变是从当前观测推断出来的，而观测流本身已在骨干中逐层更新以支持动作预测，因此未来 token 可以通过注意力利用这些逐步精炼的表征，无需每层都更新。现有 WAM 大多直接继承预训练视频生成器的全深度处理，造成可观的训练成本，这一冗余正是 LeanWAM 要解决的问题。",
+            "conclusion": "论文在 LIBERO、RoboTwin 2.0 和真实机器人操作任务上验证了 LeanWAM，覆盖联合预测、逆动力学建模和仅表征三种动作—未来耦合方案。结果显示，训练计算成本最多降低 2.04 倍，同时任务成功率提升。需要说明的是，这些结论限于论文报告的设定与任务，材料未给出各任务的具体成功率数值，也未报告推理阶段的开销变化。",
+            "method": "输入是当前观测及由视频骨干编码的观测流，输出仍包括动作预测和未来视觉预测。核心做法是边界锚定的稀疏深度路由：只在若干边界层更新未来 token，其余层让未来 token 通过注意力读取观测流已逐层精炼的表征，从而在共享骨干内形成非对称计算。这样保留了原始视频预测目标与监督信号，减少的是未来 token 的逐层处理量。已验证的改进来自与全深度未来 token 处理的对照：训练计算成本最多降低 2.04 倍，且任务成功率提升。",
+            "takeaways": "若要在真实机器人上采用 LeanWAM，需要具备预训练视频生成骨干、当前观测流以及动作与未来视觉的联合训练数据；在 LIBERO、RoboTwin 2.0 和真实操作任务这类设定下，它有望在保持甚至提升成功率的同时把训练计算成本最多降低 2.04 倍。产业场景中，这可降低基于视频骨干的机器人策略训练门槛，但前提是任务与论文中的操作任务相近。距离真机部署仍缺推理延迟、不同硬件平台和更多真实场景的验证，材料也未报告这些内容。"
+          }
+        },
+        "en": {
+          "title": "LeanWAM: Lean Imagination for Efficient World Action Model Training",
+          "summary": "World action models (WAMs) typically leverage pretrained video generation backbones to couple robot action prediction with future visual dynamics modeling, enabling policies to anticipate how the environment may evolve. Existing WAMs largely inherit full-depth future-token processing from pretrained video generators, incurring substantial training cost. LeanWAM introduces boundary-anchored sparse depth routing to enable asymmetric computation within a shared backbone while preserving the original video prediction objective and supervision. Experiments across three action-future coupling schemes (joint prediction, inverse-dynamics modeling, and representation-only designs) on LIBERO, RoboTwin 2.0, and real-world robotic manipulation tasks show that LeanWAM reduces training computational cost by up to 2.04x while improving task success.",
+          "lede": "LeanWAM lets future tokens skip per-layer updates in the video backbone, reducing training computational cost by up to 2.04x while improving task success on LIBERO, RoboTwin 2.0, and real-world manipulation tasks.",
+          "tags": [
+            "world action models",
+            "video generation backbones",
+            "robotic manipulation"
+          ],
+          "sections": {
+            "background": "World action models combine action prediction with future visual dynamics modeling so policies can anticipate scene evolution before acting. A common training objective is predicting future frames, which requires future tokens to be processed at every layer of the video backbone. However, scene evolution is inferred from the current observation, and the observation stream is already updated layer by layer to support action prediction, so future tokens can attend to these progressively refined representations without being updated at every layer. Existing WAMs largely inherit full-depth processing from pretrained video generators, causing substantial training cost, which is the redundancy LeanWAM targets.",
+            "conclusion": "The paper evaluates LeanWAM on LIBERO, RoboTwin 2.0, and real-world robotic manipulation tasks, covering joint prediction, inverse-dynamics modeling, and representation-only action-future coupling schemes. Results show training computational cost reduced by up to 2.04x while task success improves. These conclusions are limited to the settings and tasks reported in the paper; the material does not provide per-task success rates or report changes in inference cost.",
+            "method": "The input is the current observation and the observation stream encoded by the video backbone, and the output still includes action prediction and future visual prediction. The core mechanism is boundary-anchored sparse depth routing: future tokens are updated only at selected boundary layers, while at other layers they read the observation stream's progressively refined representations through attention, creating asymmetric computation within a shared backbone. This preserves the original video prediction objective and supervision while reducing per-layer processing of future tokens. The validated improvement comes from comparison with full-depth future-token processing: training computational cost reduced by up to 2.04x with improved task success.",
+            "takeaways": "Adopting LeanWAM on a real robot requires a pretrained video generation backbone, a current observation stream, and joint training data for actions and future vision; in settings like LIBERO, RoboTwin 2.0, and real-world manipulation tasks, it can reduce training computational cost by up to 2.04x while maintaining or improving success. In industrial settings this could lower the barrier to training video-backbone-based robot policies, provided the tasks resemble the manipulation tasks in the paper. Before real-robot deployment, validation is still missing on inference latency, different hardware platforms, and broader real-world scenarios, none of which the material reports."
+          }
+        }
+      },
+      "id": "2612.02077",
+      "original_title": "LeanWAM: Lean Imagination for Efficient World Action Model Training",
+      "original_summary": "World action models (WAMs) typically leverage pretrained video generation backbones to couple robot action prediction with future visual dynamics modeling, enabling policies to anticipate how the environment may evolve. Although WAMs differ in how predicted futures are used at inference, future visual prediction remains a common training objective that encourages the model to learn how the scene may evolve from the current observation. We argue that, since scene evolution is inferred from the current observation and the observation stream is already updated throughout the video backbone to support action prediction, future tokens can leverage its progressively refined representations through attention to predict future frames without being updated at every layer. However, existing WAMs largely inherit full-depth future-token processing from pretrained video generators, incurring substantial training cost. Building on this insight, we introduce LeanWAM, an efficient imagination framework that employs boundary-anchored sparse depth routing to enable asymmetric computation within a shared backbone. LeanWAM preserves the original video prediction objective and supervision while substantially reducing training cost. Experiments across three action-future coupling schemes, including joint prediction, inverse-dynamics modeling, and representation-only designs, on LIBERO, RoboTwin 2.0, and real-world robotic manipulation tasks show that LeanWAM can reduce the computational cost of training by up to 2.04$\\times$ while improving task success.",
+      "url": "https://arxiv.org/abs/2612.02077v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-01T15:45:13+00:00",
+      "authors": [
+        "Ruonan Yu",
+        "Junyi Hu",
+        "Zigeng Chen",
+        "Zhenxiong Tan",
+        "Heshuai Li",
+        "Weihao Yu",
+        "Songhua Liu",
+        "Xinchao Wang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.02077v1",
+      "figure": {
+        "path": "./data/2026-12-04/figures/2612.02077.webp",
+        "caption": "Figure 3: Visualization of real-world manipulation on the Franka Research 3. Key frames from LeanWAM rollouts for tasks Produce in Basket, Block Stack, and Bracket Flip."
+      },
+      "attention": {
+        "hf_upvotes": 31,
+        "hf_comments": 3,
+        "github_stars": 25,
+        "github_url": "https://github.com/lexie-yu/leanwam"
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.02077"
+    },
+    {
+      "title": "PoolBot：用于完成整局台球比赛的人形机器人",
+      "summary": "人形机器人在行走和全身控制方面进展迅速，但仍难以完成需要在场景中移动并精确使用工具的任务。台球正是这类任务：母球发射方向的微小误差就会让目标球偏出袋口，而且每次击球前机器人必须走到一个既能击球、又不会让球杆碰到桌面或其他球的位置。为此，我们提出 PoolBot，一个分层框架，将考虑执行可行性的击球规划器与用于行走和击球的强化学习（RL）策略相结合。规划器确定下一杆的母球发射方向与速度，以及机器人击球时的基座位姿；它只保留通过运动学可行性检查的击球方案，并用蒙特卡洛仿真在大于击球策略实际误差的发射扰动下对方案排序。一个以目标为条件的行走策略将机器人移动到规划好的基座位姿，一个击球策略以脚本化击球动作为基础、通过 RL 学习残差，用安装在前臂上的球杆执行指令发射。在仿真 Unitree G1 上，击球策略达到方向中位误差 0.10 度、速度中位误差 5 mm/s，完整系统在 512 个留出的随机布局中有 79.1% 清完全部八颗目标球。据我们所知，这是首个能在击球之间行走、完成完整台球比赛的人形机器人系统。",
+      "lede": "PoolBot 用分层规划加强化学习，让仿真中的人形机器人走到击球位并完成整局台球，在 512 个随机布局中 79.1% 清完八球。",
+      "tags": [
+        "人形机器人",
+        "台球任务",
+        "分层规划与强化学习"
+      ],
+      "sections": {
+        "background": "人形机器人在行走和全身控制上已取得明显进步，但把“在场景中移动”和“精确使用工具”结合起来的任务仍然困难。台球对精度要求很高：母球发射方向稍有偏差，目标球就会错过袋口；同时，机器人每次击球前都要走到合适位置，使球杆既不碰桌面也不碰其他球。现有方法很少同时处理这两类约束。",
+        "conclusion": "在仿真 Unitree G1 上，击球策略的方向中位误差为 0.10 度，速度中位误差为 5 mm/s；完整系统在 512 个留出的随机布局中，有 79.1% 清完全部八颗目标球。据作者所知，这是首个能在击球之间行走并完成完整台球比赛的人形机器人系统。上述结果均来自仿真设定，尚未报告真机验证。",
+        "method": "输入是台球桌布局和当前球的位置，系统需要决定下一杆的母球发射方向、速度以及机器人击球时的基座位姿。规划器先筛选通过运动学可行性检查的击球方案，再用蒙特卡洛仿真在大于击球策略实际误差的发射扰动下评估并排序，从而优先选择更稳健的击球。执行阶段，一个以目标为条件的行走策略把机器人移动到规划位姿，一个击球策略在脚本化击球动作上学习 RL 残差，用前臂安装的球杆完成发射。已验证的改进来自规划器对发射误差的显式建模，以及行走与击球策略的分层配合；材料未提供与旧方法的对照结果。",
+        "takeaways": "若要在真实台球场景部署，需要人形机器人具备稳定行走、前臂安装球杆的击球机构，以及可靠的球位感知；当前证据仅限仿真 Unitree G1，真机上的感知噪声、桌面摩擦和球杆碰撞都还需验证。该分层思路可迁移到其他“移动后精确操作工具”的任务，例如在桌面或工作台上定位后使用工具，但前提是规划器能获得足够准确的环境模型。距离实际应用还缺真机实验、对不同球桌和球杆的泛化测试，以及对规划器仿真误差假设的现场校准。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "PoolBot：用于完成整局台球比赛的人形机器人",
+          "summary": "人形机器人在行走和全身控制方面进展迅速，但仍难以完成需要在场景中移动并精确使用工具的任务。台球正是这类任务：母球发射方向的微小误差就会让目标球偏出袋口，而且每次击球前机器人必须走到一个既能击球、又不会让球杆碰到桌面或其他球的位置。为此，我们提出 PoolBot，一个分层框架，将考虑执行可行性的击球规划器与用于行走和击球的强化学习（RL）策略相结合。规划器确定下一杆的母球发射方向与速度，以及机器人击球时的基座位姿；它只保留通过运动学可行性检查的击球方案，并用蒙特卡洛仿真在大于击球策略实际误差的发射扰动下对方案排序。一个以目标为条件的行走策略将机器人移动到规划好的基座位姿，一个击球策略以脚本化击球动作为基础、通过 RL 学习残差，用安装在前臂上的球杆执行指令发射。在仿真 Unitree G1 上，击球策略达到方向中位误差 0.10 度、速度中位误差 5 mm/s，完整系统在 512 个留出的随机布局中有 79.1% 清完全部八颗目标球。据我们所知，这是首个能在击球之间行走、完成完整台球比赛的人形机器人系统。",
+          "lede": "PoolBot 用分层规划加强化学习，让仿真中的人形机器人走到击球位并完成整局台球，在 512 个随机布局中 79.1% 清完八球。",
+          "tags": [
+            "人形机器人",
+            "台球任务",
+            "分层规划与强化学习"
+          ],
+          "sections": {
+            "background": "人形机器人在行走和全身控制上已取得明显进步，但把“在场景中移动”和“精确使用工具”结合起来的任务仍然困难。台球对精度要求很高：母球发射方向稍有偏差，目标球就会错过袋口；同时，机器人每次击球前都要走到合适位置，使球杆既不碰桌面也不碰其他球。现有方法很少同时处理这两类约束。",
+            "conclusion": "在仿真 Unitree G1 上，击球策略的方向中位误差为 0.10 度，速度中位误差为 5 mm/s；完整系统在 512 个留出的随机布局中，有 79.1% 清完全部八颗目标球。据作者所知，这是首个能在击球之间行走并完成完整台球比赛的人形机器人系统。上述结果均来自仿真设定，尚未报告真机验证。",
+            "method": "输入是台球桌布局和当前球的位置，系统需要决定下一杆的母球发射方向、速度以及机器人击球时的基座位姿。规划器先筛选通过运动学可行性检查的击球方案，再用蒙特卡洛仿真在大于击球策略实际误差的发射扰动下评估并排序，从而优先选择更稳健的击球。执行阶段，一个以目标为条件的行走策略把机器人移动到规划位姿，一个击球策略在脚本化击球动作上学习 RL 残差，用前臂安装的球杆完成发射。已验证的改进来自规划器对发射误差的显式建模，以及行走与击球策略的分层配合；材料未提供与旧方法的对照结果。",
+            "takeaways": "若要在真实台球场景部署，需要人形机器人具备稳定行走、前臂安装球杆的击球机构，以及可靠的球位感知；当前证据仅限仿真 Unitree G1，真机上的感知噪声、桌面摩擦和球杆碰撞都还需验证。该分层思路可迁移到其他“移动后精确操作工具”的任务，例如在桌面或工作台上定位后使用工具，但前提是规划器能获得足够准确的环境模型。距离实际应用还缺真机实验、对不同球桌和球杆的泛化测试，以及对规划器仿真误差假设的现场校准。"
+          }
+        },
+        "en": {
+          "title": "PoolBot: A Humanoid Robot for Playing Complete Racks of Pool",
+          "summary": "Humanoid robots have made rapid progress in locomotion and whole-body control, but they still struggle with tasks that combine moving around a scene with precise tool use. Pool is one such task: a small error in the cue ball's launch direction makes the object ball miss the pocket, and before each shot the robot must walk to a spot from which it can strike without the cue touching the table or other balls. To address these challenges, we present PoolBot, a hierarchical framework that integrates an execution-aware shot planner with reinforcement learning (RL) policies for walking and striking. The planner determines the next shot, specified by the launch direction and speed of the cue ball, together with the base pose from which the robot plays it. It keeps only shots that pass a kinematic feasibility check and ranks them by Monte Carlo simulation under launch errors larger than those of the striking policy. A goal-conditioned walking policy moves the robot to the planned base pose, and a striking policy, trained as an RL residual on a scripted stroke, executes the commanded launch with a forearm-mounted cue. On a simulated Unitree G1, the striking policy achieves median launch errors of 0.10 degrees in direction and 5 mm/s in speed, and the full system clears all eight object balls in 79.1% of 512 held-out random layouts. To our knowledge, this is the first system in which a humanoid robot plays complete games of pool, walking between shots.",
+          "lede": "PoolBot combines hierarchical planning with reinforcement learning so a simulated humanoid walks to each shot and completes full racks of pool, clearing all eight balls in 79.1% of 512 random layouts.",
+          "tags": [
+            "humanoid robots",
+            "pool playing",
+            "hierarchical planning and reinforcement learning"
+          ],
+          "sections": {
+            "background": "Humanoid robots have advanced quickly in locomotion and whole-body control, yet tasks that require moving through a scene while precisely using a tool remain difficult. Pool is a clear example: a tiny error in the cue ball's launch direction sends the object ball past the pocket, and before every shot the robot must walk to a stance where the cue clears the table and the other balls. Few existing systems address both constraints together.",
+            "conclusion": "On a simulated Unitree G1, the striking policy reaches median launch errors of 0.10 degrees in direction and 5 mm/s in speed, and the full system clears all eight object balls in 79.1% of 512 held-out random layouts. To the authors' knowledge, this is the first system in which a humanoid robot plays complete games of pool while walking between shots. All reported results come from simulation; no real-robot validation is reported.",
+            "method": "The input is the pool table layout and current ball positions; the system must choose the cue ball's launch direction and speed as well as the base pose from which the robot strikes. The planner first filters shots through a kinematic feasibility check, then ranks them by Monte Carlo simulation under launch perturbations larger than the striking policy's actual errors, favoring more robust shots. At execution, a goal-conditioned walking policy moves the robot to the planned base pose, and a striking policy learns an RL residual on a scripted stroke to launch the cue ball with a forearm-mounted cue. The validated gains come from explicitly modeling launch error in the planner and from the hierarchical split between walking and striking; the material provides no comparison against prior methods.",
+            "takeaways": "Deploying this in a real pool setting would require a humanoid with stable walking, a forearm-mounted cue mechanism, and reliable ball perception; current evidence is limited to a simulated Unitree G1, so real-world perception noise, table friction, and cue collisions still need validation. The hierarchical idea could transfer to other tasks that combine locomotion with precise tool use, such as positioning at a workbench before operating a tool, provided the planner has a sufficiently accurate environment model. Before practical use, real-robot experiments, generalization across tables and cues, and on-site calibration of the planner's simulated error assumptions are still missing."
+          }
+        }
+      },
+      "id": "2612.01696",
+      "original_title": "PoolBot: A Humanoid Robot for Playing Complete Racks of Pool",
+      "original_summary": "Humanoid robots have made rapid progress in locomotion and whole-body control, but still struggle with tasks that combine moving around a scene with precise tool use. Pool is one such task: a small error in the cue ball's launch direction makes the object ball miss the pocket, and before each shot the robot must walk to a spot from which it can strike without the cue touching the table or other balls. To address these challenges, we present PoolBot, a hierarchical framework that integrates an execution-aware shot planner with reinforcement learning (RL) policies for walking and striking. The planner determines the next shot, specified by the launch direction and speed of the cue ball, together with the base pose from which the robot plays it. It keeps only shots that pass a kinematic feasibility check and ranks them by Monte Carlo simulation under launch errors larger than those of the striking policy. A goal-conditioned walking policy moves the robot to the planned base pose, and a striking policy, trained as an RL residual on a scripted stroke, executes the commanded launch with a forearm-mounted cue. On a simulated Unitree G1, the striking policy achieves median launch errors of 0.10 degrees in direction and 5 mm/s in speed, and the full system clears all eight object balls in 79.1% of 512 held-out random layouts. To our knowledge, this is the first system in which a humanoid robot plays complete games of pool, walking between shots. Code: https://github.com/Alice-in-oven/PoolBot",
+      "url": "https://arxiv.org/abs/2612.01696v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-01T12:43:30+00:00",
+      "authors": [
+        "Haotian Meng",
+        "Ting Huang",
+        "Mingju Gao",
+        "Hao Tang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.01696v1",
+      "figure": {
+        "path": "./data/2026-12-04/figures/2612.01696.webp",
+        "caption": "Figure 2: System overview. (a) The execution-aware planner lists pots and safety shots, keeps those the robot can play from a reachable stance, and picks the best under simulated launch errors; the top view, to scale, shows a planned pot. Planner outputs are orange and simulator states green. (b) The walking policy brings the robot to the base target. (c) The striking policy adds an RL residual to a scripted stroke, while the legs follow a frozen walking policy with a small residual. (d) The simulated scene, with a side view of the cue path at contact."
+      },
+      "attention": {
+        "hf_upvotes": 9,
+        "hf_comments": 1,
+        "github_stars": 5,
+        "github_url": "https://github.com/alice-in-oven/poolbot"
+      },
+      "code_url": "https://github.com/Alice-in-oven/PoolBot",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.01696"
+    },
+    {
+      "title": "GigaEvo-Robotics：从失败执行到可复用技能，面向仿真与真实机器人的长程任务",
+      "summary": "GigaEvo-Robotics 是一个智能体式进化框架，用于自动开发、改进和复用机器人控制器。它把编码智能体、基于执行轨迹的程序改进和质量多样性搜索结合起来，进化出可执行的闭环控制器，输入为 RGB 或 RGB-D 观测与本体感知。每个子代与其父代在同一任务配置上配对执行，从而识别改进与退化并指导选择；搜索中积累的经验被蒸馏为可执行技能、文本洞见和完整规划器的持久库。在 14 个 BEHAVIOR-1K 长程移动操作任务上，进化出的规划器平均任务级 Q-score 为 0.689；在未见过的 RoboCasa365 厨房中无需额外适配即可执行操作任务；在 MIKASA-Robo-VLA 的 90 个任务上成功率为 98.36%，在 RoboMME Original 上为 99.63%。",
+      "lede": "把失败执行变成可复用技能：GigaEvo-Robotics 用编码智能体加质量多样性搜索进化闭环控制器，在 BEHAVIOR-1K 上取得 0.689 的平均 Q-score，并在多个仿真基准上报告高成功率。",
+      "tags": [
+        "机器人长程操作",
+        "进化式程序搜索",
+        "技能复用"
+      ],
+      "sections": {
+        "background": "长程操作要求机器人控制器在长时间跨度内保持可靠，而开发这类控制器通常依赖反复调试、针对具体任务的适配，以及复用此前已获得的能力。现有流程中，失败执行往往被丢弃，经验难以沉淀为可复用资产，导致每个新任务都要从头再来。GigaEvo-Robotics 针对的正是这一痛点：如何把失败执行转化为可复用技能，并让后续搜索站在已有解决方案之上。",
+        "conclusion": "在 14 个已报告的 BEHAVIOR-1K 长程移动操作任务上，进化出的规划器取得平均任务级 Q-score 0.689。控制器在未见过的 RoboCasa365 厨房中无需进一步适配即可执行操作任务。在记忆密集型桌面任务上，MIKASA-Robo-VLA 的 90 个任务成功率为 98.36%，RoboMME Original 上为 99.63%。框架还评估了跨不同机器人本体的 real-to-sim-to-real 迁移。上述结论限于材料报告的仿真基准与设定。",
+        "method": "输入是 RGB 或 RGB-D 观测与机器人本体感知，输出是可执行的闭环控制器程序。框架由编码智能体生成和修改控制器代码，通过实际执行轨迹驱动程序改进，并用质量多样性搜索维持行为多样的候选解。每个子代与其父代在完全相同的任务配置上配对执行，配对结果直接暴露改进与退化，作为进化选择的依据。搜索过程中积累的经验被蒸馏进持久库，包含可执行技能、文本洞见和完整规划器，使后续搜索能复用已有成果。已验证的改进来自这种配对执行与经验复用机制，而非与旧方法的直接对照。",
+        "takeaways": "若要在真实产线或家庭场景部署，需要具备 RGB-D 感知与本体感知的机器人平台，并准备与目标任务一致的长程操作配置用于配对评估。持久技能库和规划器复用适合多任务、长周期的场景，例如厨房整理或桌面记忆密集型操作，但前提是仿真与真机观测分布足够接近。目前材料报告的是仿真基准结果与 real-to-sim-to-real 迁移评估，距离真机长期自主部署仍缺真实环境中的持续运行验证与安全性验证。跨本体迁移虽有评估，但尚未给出在全新硬件上无需人工介入即可稳定运行的证据。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "GigaEvo-Robotics：从失败执行到可复用技能，面向仿真与真实机器人的长程任务",
+          "summary": "GigaEvo-Robotics 是一个智能体式进化框架，用于自动开发、改进和复用机器人控制器。它把编码智能体、基于执行轨迹的程序改进和质量多样性搜索结合起来，进化出可执行的闭环控制器，输入为 RGB 或 RGB-D 观测与本体感知。每个子代与其父代在同一任务配置上配对执行，从而识别改进与退化并指导选择；搜索中积累的经验被蒸馏为可执行技能、文本洞见和完整规划器的持久库。在 14 个 BEHAVIOR-1K 长程移动操作任务上，进化出的规划器平均任务级 Q-score 为 0.689；在未见过的 RoboCasa365 厨房中无需额外适配即可执行操作任务；在 MIKASA-Robo-VLA 的 90 个任务上成功率为 98.36%，在 RoboMME Original 上为 99.63%。",
+          "lede": "把失败执行变成可复用技能：GigaEvo-Robotics 用编码智能体加质量多样性搜索进化闭环控制器，在 BEHAVIOR-1K 上取得 0.689 的平均 Q-score，并在多个仿真基准上报告高成功率。",
+          "tags": [
+            "机器人长程操作",
+            "进化式程序搜索",
+            "技能复用"
+          ],
+          "sections": {
+            "background": "长程操作要求机器人控制器在长时间跨度内保持可靠，而开发这类控制器通常依赖反复调试、针对具体任务的适配，以及复用此前已获得的能力。现有流程中，失败执行往往被丢弃，经验难以沉淀为可复用资产，导致每个新任务都要从头再来。GigaEvo-Robotics 针对的正是这一痛点：如何把失败执行转化为可复用技能，并让后续搜索站在已有解决方案之上。",
+            "conclusion": "在 14 个已报告的 BEHAVIOR-1K 长程移动操作任务上，进化出的规划器取得平均任务级 Q-score 0.689。控制器在未见过的 RoboCasa365 厨房中无需进一步适配即可执行操作任务。在记忆密集型桌面任务上，MIKASA-Robo-VLA 的 90 个任务成功率为 98.36%，RoboMME Original 上为 99.63%。框架还评估了跨不同机器人本体的 real-to-sim-to-real 迁移。上述结论限于材料报告的仿真基准与设定。",
+            "method": "输入是 RGB 或 RGB-D 观测与机器人本体感知，输出是可执行的闭环控制器程序。框架由编码智能体生成和修改控制器代码，通过实际执行轨迹驱动程序改进，并用质量多样性搜索维持行为多样的候选解。每个子代与其父代在完全相同的任务配置上配对执行，配对结果直接暴露改进与退化，作为进化选择的依据。搜索过程中积累的经验被蒸馏进持久库，包含可执行技能、文本洞见和完整规划器，使后续搜索能复用已有成果。已验证的改进来自这种配对执行与经验复用机制，而非与旧方法的直接对照。",
+            "takeaways": "若要在真实产线或家庭场景部署，需要具备 RGB-D 感知与本体感知的机器人平台，并准备与目标任务一致的长程操作配置用于配对评估。持久技能库和规划器复用适合多任务、长周期的场景，例如厨房整理或桌面记忆密集型操作，但前提是仿真与真机观测分布足够接近。目前材料报告的是仿真基准结果与 real-to-sim-to-real 迁移评估，距离真机长期自主部署仍缺真实环境中的持续运行验证与安全性验证。跨本体迁移虽有评估，但尚未给出在全新硬件上无需人工介入即可稳定运行的证据。"
+          }
+        },
+        "en": {
+          "title": "GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots",
+          "summary": "GigaEvo-Robotics is an agentic evolutionary framework for the automated development, refinement, and reuse of robot controllers. It combines coding agents, rollout-driven program refinement, and quality-diversity search to evolve executable closed-loop controllers that operate on RGB or RGB-D observations and proprioception. Each offspring and its parent are evaluated on identical task configurations, producing paired rollouts that reveal improvements and regressions and guide evolutionary selection. Experience accumulated during search is distilled into a persistent library of executable skills, textual insights, and complete planners, so later searches build on previously developed solutions. On 14 reported BEHAVIOR-1K long-horizon mobile manipulation tasks, evolved planners reach a mean task-level Q-score of 0.689; controllers perform manipulation tasks in previously unseen RoboCasa365 kitchens without further adaptation; success is 98.36% across 90 MIKASA-Robo-VLA tasks and 99.63% on RoboMME Original.",
+          "lede": "Turning failed rollouts into reusable skills: GigaEvo-Robotics evolves closed-loop controllers with coding agents and quality-diversity search, reaching a mean Q-score of 0.689 on BEHAVIOR-1K and reporting high success on several simulation benchmarks.",
+          "tags": [
+            "long-horizon robot manipulation",
+            "evolutionary program search",
+            "skill reuse"
+          ],
+          "sections": {
+            "background": "Long-horizon manipulation demands reliable robot controllers, yet developing them typically requires iterative debugging, task-specific adaptation, and reuse of previously acquired capabilities. In common workflows, failed rollouts are discarded and experience is rarely consolidated into reusable assets, so each new task starts from scratch. GigaEvo-Robotics targets this gap: turning failed rollouts into reusable skills and letting later searches build on existing solutions.",
+            "conclusion": "Across the 14 reported BEHAVIOR-1K long-horizon mobile manipulation tasks, evolved planners achieve a mean task-level Q-score of 0.689. Controllers perform manipulation tasks in previously unseen RoboCasa365 kitchens without further adaptation. On memory-intensive tabletop tasks, success is 98.36% across 90 MIKASA-Robo-VLA tasks and 99.63% on RoboMME Original. The framework also evaluates real-to-sim-to-real transfer across different robot embodiments. These conclusions are limited to the simulation benchmarks and settings reported in the material.",
+            "method": "The input is RGB or RGB-D observations plus robot proprioception, and the output is an executable closed-loop controller program. Coding agents generate and modify controller code, rollout-driven refinement improves programs based on actual execution, and quality-diversity search maintains a diverse set of candidate solutions. Each offspring and its parent are run on identical task configurations, so paired rollouts expose improvements and regressions and directly inform evolutionary selection. Experience from search is distilled into a persistent library of executable skills, textual insights, and complete planners, enabling later searches to reuse prior results. The verified gains come from this paired-rollout and experience-reuse mechanism rather than from a direct comparison against prior methods.",
+            "takeaways": "Deployment in a real production line or home setting would require a robot platform with RGB-D perception and proprioception, plus long-horizon task configurations matching the target for paired evaluation. Reusing the persistent skill library and planners suits multi-task, long-duration settings such as kitchen organization or memory-intensive tabletop manipulation, provided simulation and real observations are close enough in distribution. The material reports simulation benchmark results and real-to-sim-to-real transfer evaluation; sustained real-world autonomous operation and safety validation remain to be shown. Cross-embodiment transfer is evaluated, but evidence that a new hardware platform runs stably without human intervention is not yet provided."
+          }
+        }
+      },
+      "id": "2612.02290",
+      "original_title": "GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots",
+      "original_summary": "Developing reliable robot controllers for long-horizon manipulation requires iterative debugging, task-specific adaptation, and the reuse of previously acquired capabilities. We introduce GigaEvo-Robotics, an agentic evolutionary framework for the automated development, refinement, and reuse of robot controllers. The framework combines coding agents, rollout-driven program refinement, and quality-diversity search to evolve executable closed-loop controllers operating on RGB or RGB-D observations and proprioception. Evaluating each offspring and its parent on identical task configurations yields paired rollouts that reveal improvements and regressions and guide evolutionary selection. Experience accumulated during search is distilled into a persistent library of executable skills, textual insights, and complete planners, allowing subsequent searches to build upon previously developed solutions. We conduct an extensive evaluation of GigaEvo-Robotics on long-horizon mobile manipulation, with evolved planners achieving a mean task-level Q-score of 0.689 across the 14 reported BEHAVIOR-1K tasks and perform manipulation tasks in previously unseen RoboCasa365 kitchens without further adaptation. We also evaluate real-to-sim-to-real transfer across different robot embodiments and test the controllers on memory-intensive tabletop tasks, where they achieve 98.36% success across 90 MIKASA-Robo-VLA tasks and 99.63% on RoboMME Original. Project website: https://gigaevo-robotics.github.io",
+      "url": "https://arxiv.org/abs/2612.02290v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-01T17:38:20+00:00",
+      "authors": [
+        "Egor Cherepanov",
+        "Nikita Kachaev",
+        "Aleksandr Ermakov",
+        "Aleksei Staroverov",
+        "Anatoly Onishchenko",
+        "Damir Shodiev",
+        "Artem Pshenitsyn",
+        "Andrei Spiridonov",
+        "Konstantin Soshin",
+        "Alexander Krapukhin",
+        "Viktoriia Zinkovich",
+        "Victoria Smirnova",
+        "Vlad Shakhuro",
+        "Dmitry Yudin",
+        "Aleksandr I. Panov",
+        "Alexey K. Kovalev",
+        "Tatiana Zemskova"
+      ],
+      "score": 4,
+      "versioned_id": "2612.02290v1",
+      "figure": {
+        "path": "./data/2026-12-04/figures/2612.02290.webp",
+        "caption": "Figure 1: Overview of GigaEvo-Robotics. Coding agents evolve executable robot controllers through rollout-driven program refinement and quality-diversity search, while accumulating reusable skills, textual insights, and complete planners to inform subsequent searches. GigaEvo-Robotics achieves state-of-the-art performance on memory-intensive manipulation benchmarks, reaching 98.36% success on MIKASA-Robo-VLA and 99.63% on RoboMME. We further demonstrate successful real-to-sim-to-real transfer of evolved robotic strategies for tabletop and long-horizon mobile manipulation across three physical robotic platforms."
+      },
+      "code_url": null,
+      "project_url": "https://gigaevo-robotics.github.io",
+      "pdf_url": "https://arxiv.org/pdf/2612.02290"
+    },
+    {
+      "title": "DexLaWAM：面向灵巧操作的几何锚定潜在世界动作模型",
+      "summary": "DexLaWAM 是一个面向语言条件双臂灵巧操作的几何监督潜在世界-动作框架。它基于预训练的潜在动作模型，从当前观测和指令预测未来视觉特征，并通过联合交互编码器将预测特征压缩为紧凑 token，再送入动作专家。训练时利用未来物体位姿及其与末端执行器的关系作为监督，使 token 生成带有几何知识；推理时无需显式物体位姿输入。在 DexJoCo 双臂任务上，DexLaWAM 总体任务性能达到 42.7%，显著超过 π0.5、GR00T-N1.5 和 LaWAM。",
+      "lede": "DexLaWAM 用几何监督把物体位姿知识注入潜在世界-动作模型，在 DexJoCo 双臂灵巧操作任务上取得 42.7% 总体性能，超过 π0.5、GR00T-N1.5 和 LaWAM。",
+      "tags": [
+        "灵巧操作",
+        "世界模型",
+        "视觉-语言-动作策略"
+      ],
+      "sections": {
+        "background": "潜在世界模型借助大规模自我中心数据预训练获得的世界动态先验，在多种夹爪操作任务中提升了策略性能。但灵巧操作需要精细建模手与物体的交互细节，而潜在特征的粗粒度特性难以充分刻画这些细节，因此把这类方法的成功扩展到灵巧操作仍具挑战。",
+        "conclusion": "在 DexJoCo 的双臂任务上，DexLaWAM 的总体任务性能为 42.7%，显著超过 π0.5、GR00T-N1.5 和 LaWAM。该结果说明，在潜在世界-动作框架中引入几何监督有助于提升语言条件双臂灵巧操作表现；结论范围限于材料报告的 DexJoCo 设定。",
+        "method": "输入是当前观测和语言指令，策略在预训练潜在动作模型基础上预测未来视觉特征。联合交互编码器通过可学习查询把预测的未来特征聚合成紧凑 token，再交给动作专家。训练时以未来物体位姿及其与末端执行器的关系作为监督，让 token 生成锚定几何知识。推理时动作专家结合生成的视觉 token、预测世界状态和视觉语言模型（VLM）提供的语义，在无显式物体位姿输入的情况下生成动作块。已验证的改进来自 DexJoCo 上与 π0.5、GR00T-N1.5 和 LaWAM 的对比。",
+        "takeaways": "在双臂灵巧操作场景中，例如需要语言指令引导的双手协同抓取与操作，该方法提供了不依赖推理时显式物体位姿的动作生成路径。落地需要预训练潜在动作模型、视觉语言模型以及带物体位姿和末端执行器关系标注的训练数据。距离真机部署仍缺真机平台验证，现有结论仅限 DexJoCo 仿真设定；若要在真实机器人上使用，还需补充真实传感器数据下的泛化与安全性验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "DexLaWAM：面向灵巧操作的几何锚定潜在世界动作模型",
+          "summary": "DexLaWAM 是一个面向语言条件双臂灵巧操作的几何监督潜在世界-动作框架。它基于预训练的潜在动作模型，从当前观测和指令预测未来视觉特征，并通过联合交互编码器将预测特征压缩为紧凑 token，再送入动作专家。训练时利用未来物体位姿及其与末端执行器的关系作为监督，使 token 生成带有几何知识；推理时无需显式物体位姿输入。在 DexJoCo 双臂任务上，DexLaWAM 总体任务性能达到 42.7%，显著超过 π0.5、GR00T-N1.5 和 LaWAM。",
+          "lede": "DexLaWAM 用几何监督把物体位姿知识注入潜在世界-动作模型，在 DexJoCo 双臂灵巧操作任务上取得 42.7% 总体性能，超过 π0.5、GR00T-N1.5 和 LaWAM。",
+          "tags": [
+            "灵巧操作",
+            "世界模型",
+            "视觉-语言-动作策略"
+          ],
+          "sections": {
+            "background": "潜在世界模型借助大规模自我中心数据预训练获得的世界动态先验，在多种夹爪操作任务中提升了策略性能。但灵巧操作需要精细建模手与物体的交互细节，而潜在特征的粗粒度特性难以充分刻画这些细节，因此把这类方法的成功扩展到灵巧操作仍具挑战。",
+            "conclusion": "在 DexJoCo 的双臂任务上，DexLaWAM 的总体任务性能为 42.7%，显著超过 π0.5、GR00T-N1.5 和 LaWAM。该结果说明，在潜在世界-动作框架中引入几何监督有助于提升语言条件双臂灵巧操作表现；结论范围限于材料报告的 DexJoCo 设定。",
+            "method": "输入是当前观测和语言指令，策略在预训练潜在动作模型基础上预测未来视觉特征。联合交互编码器通过可学习查询把预测的未来特征聚合成紧凑 token，再交给动作专家。训练时以未来物体位姿及其与末端执行器的关系作为监督，让 token 生成锚定几何知识。推理时动作专家结合生成的视觉 token、预测世界状态和视觉语言模型（VLM）提供的语义，在无显式物体位姿输入的情况下生成动作块。已验证的改进来自 DexJoCo 上与 π0.5、GR00T-N1.5 和 LaWAM 的对比。",
+            "takeaways": "在双臂灵巧操作场景中，例如需要语言指令引导的双手协同抓取与操作，该方法提供了不依赖推理时显式物体位姿的动作生成路径。落地需要预训练潜在动作模型、视觉语言模型以及带物体位姿和末端执行器关系标注的训练数据。距离真机部署仍缺真机平台验证，现有结论仅限 DexJoCo 仿真设定；若要在真实机器人上使用，还需补充真实传感器数据下的泛化与安全性验证。"
+          }
+        },
+        "en": {
+          "title": "DexLaWAM: Geometry-Grounded Latent World Action Model for Dexterous Manipulation",
+          "summary": "DexLaWAM is a geometry-supervised latent world-action framework for language-conditioned bimanual dexterous manipulation. Built on a pretrained latent action model, the policy predicts future visual features from the current observation and instruction. A joint interaction encoder aggregates the predicted features into compact tokens via learnable queries and passes them to an action expert. During training, future object poses and their relations with end-effectors supervise token generation with geometric knowledge; at inference, no explicit object pose input is required. On DexJoCo bimanual tasks, DexLaWAM reaches 42.7% overall task performance, significantly surpassing π0.5, GR00T-N1.5, and LaWAM.",
+          "lede": "DexLaWAM injects object-pose knowledge into a latent world-action model through geometric supervision, reaching 42.7% overall performance on DexJoCo bimanual dexterous tasks and surpassing π0.5, GR00T-N1.5, and LaWAM.",
+          "tags": [
+            "dexterous manipulation",
+            "world models",
+            "vision-language-action policies"
+          ],
+          "sections": {
+            "background": "Latent world models have improved policy performance on various gripper-based manipulation tasks by leveraging world-dynamics priors from pretraining on large egocentric data. Extending this success to dexterous manipulation remains difficult because coarse-grained latent features struggle to fully model fine interaction details between dexterous hands and objects.",
+            "conclusion": "On DexJoCo bimanual tasks, DexLaWAM achieves 42.7% overall task performance, significantly surpassing π0.5, GR00T-N1.5, and LaWAM. This indicates that geometric supervision within a latent world-action framework can improve language-conditioned bimanual dexterous manipulation; the conclusion is limited to the reported DexJoCo setting.",
+            "method": "The input is the current observation and a language instruction, and the policy predicts future visual features on top of a pretrained latent action model. A joint interaction encoder aggregates the predicted future features into compact tokens through learnable queries and feeds them to an action expert. During policy training, future object poses and their relations with end-effectors supervise token generation so that the tokens are grounded with geometric knowledge. At inference, the action expert combines generated visual tokens, predicted world states, and semantics from a vision-language model (VLM) to generate action chunks without explicit object pose inputs. The verified improvement comes from comparisons with π0.5, GR00T-N1.5, and LaWAM on DexJoCo.",
+            "takeaways": "For bimanual dexterous scenarios such as language-guided two-hand coordinated grasping and manipulation, the method offers an action-generation path that avoids explicit object pose inputs at inference. Deployment requires a pretrained latent action model, a vision-language model, and training data annotated with object poses and end-effector relations. Real-robot validation is still missing, and current conclusions are limited to the DexJoCo simulation setting; using it on real robots would require further verification of generalization and safety with real sensor data."
+          }
+        }
+      },
+      "id": "2612.00916",
+      "original_title": "DexLaWAM: Geometry-Grounded Latent World Action Model for Dexterous Manipulation",
+      "original_summary": "Latent world models have manifested great potential in enhancing policies' performance on various kinds of gripper-based manipulation tasks with world dynamic priors gained through pretraining over colossal egocentric data, but extending their success to dexterous manipulation tasks remains challenging because the coarse-grained nature of latent feature representations makes it difficult to fully model the fine details of interactions between dexterous hands and objects. To better incorporate object-awareness into action generation, we introduce DexLaWAM, a geometry-supervised latent world-action framework for language-conditioned bimanual dexterous manipulation. Building on a pretrained latent action model, the policy predicts future visual features from the current observation and instruction. A joint interaction encoder aggregates the predicted future features into compact tokens via learnable queries, which are then applied to the action expert. During policy training, future object poses and their relation with end-effectors are used as supervision for grounding the generation of tokens with geometric knowledge. Conditioned on the combination of generated visual tokens, predicted world states, and semantics from VLM, an object-aware action expert would be able to generate action chunks without explicit object pose inputs at inference time. On the bimanual tasks of DexJoCo, DexLaWAM reaches 42.7$\\%$ in terms of overall task performance, significantly surpassing $π_{0.5}$, GR00T-N1.5, and LaWAM.",
+      "url": "https://arxiv.org/abs/2612.00916v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-01T04:21:58+00:00",
+      "authors": [
+        "Yuheng Zhao",
+        "Jianshu Hu",
+        "Zhiyuan Guan",
+        "Shujia Li",
+        "Yutong Ban"
+      ],
+      "score": 4,
+      "versioned_id": "2612.00916v1",
+      "figure": {
+        "path": "./data/2026-12-04/figures/2612.00916.webp",
+        "caption": "Figure 2: Overview of DexLaWAM. (a) Current egocentric observation It is converted into latent world state zt with frozen DINO encoders. The latent world model predicts the future world state z^t+Δ conditioning on a latent action c^t generated by VLM. zt and z^t+Δ are then processed through separate projections and embeddings, and stacked together. Learnable tokens are conditioned by projected vision-language context and robot state, and then aggregate the stacked patches through a Q-Former, producing a set of compact visual tokens. Future object pose and hand-object relations (shown as dashed lines in It+Δ) are used to supervise the generation of these compact visual tokens via geometry readout heads, as shown in (c). (b) These geometry-aware visual tokens are then directly injected through cross-attention and update action hidden states through a residual connection, while retaining the original semantic conditioning from VLM and dense visual conditioning from the world model."
+      },
+      "code_url": "https://github.com/jiduster/DexLaWAM",
+      "project_url": "https://DexLaWAM.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.00916"
+    },
+    {
+      "title": "PersonaRobotBench：用户偏好推断与个性化机器人执行的基准测试",
+      "summary": "PersonaRobotBench 是一个评估个性化机器人执行的基准，它将 1000 个共享用户画像（包含 20 个 MatrAIx 背景与习惯属性及多会话人机交互历史）与 100 个日常任务和 217 个固定场景反事实人设配对，在 NVIDIA Isaac Sim 中的 Unitree G1 人形机器人上，从五个结果与过程标准进行评测。基准分为两个阶段：阶段一推断用户偏好，阶段二使用 oracle 人设执行并联合验证结果与过程，同时进行跨人设轨迹评分，以区分“误解用户”和“理解偏好但执行失败”。对五个前沿模型家族的评测得出三点结论：(1) 通用任务完成度可能高估真实用户满足度；通过人机交互 grounding 偏好后，正确匹配的贡献从 7.4-15.4% 提升至 14.4-31.2%；(2) 当用户证据可识别时，偏好推断可靠（98.3-100%），但在缺失或冲突线索下会退化为不均匀的习惯默认值；(3) 即使提供真实偏好，所有规划器在不同人设间仍表现出严重的任务内执行不对称（严格成功率 14.9-32.9%，任务内人设差距 11.4-20.9 个百分点）。",
+      "lede": "PersonaRobotBench 是一个评估个性化机器人执行的基准，它通过两阶段设计区分偏好推断与执行失败，并在 Unitree G1 人形机器人上对五个前沿模型进行了测试。",
+      "tags": [
+        "个性化机器人",
+        "用户偏好推断",
+        "基准测试"
+      ],
+      "sections": {
+        "background": "在相同场景和相同指令下，服务不同用户往往需要不同的物理行为，不仅最终结果不同，执行过程也不同。然而，现有的具身基准大多假设用户不变，只对单一规范目标的通用完成情况进行评分，忽略了用户偏好带来的个性化需求。这种假设导致无法评估机器人是否真正理解并满足特定用户的需求，因此需要一个新的基准来测试个性化机器人执行。",
+        "conclusion": "对五个前沿模型家族的评测表明：通用任务完成度会高估真实用户满足度，通过人机交互 grounding 偏好可将正确匹配的贡献从 7.4-15.4% 提升至 14.4-31.2%；当用户证据可识别时，偏好推断可靠（98.3-100%），但在缺失或冲突线索下会退化为不均匀的习惯默认值；即使提供真实偏好，所有规划器在不同人设间仍存在严重的任务内执行不对称（严格成功率 14.9-32.9%，任务内人设差距 11.4-20.9 个百分点）。这些结果确立了 PersonaRobotBench 作为标准化测试平台的价值。",
+        "method": "PersonaRobotBench 的输入是共享用户画像（包含 20 个 MatrAIx 背景与习惯属性及多会话人机交互历史）、100 个日常任务和 217 个固定场景反事实人设，在 NVIDIA Isaac Sim 中的 Unitree G1 人形机器人上运行。核心分为两个阶段：阶段一进行偏好推断，从用户历史中推断出偏好；阶段二使用 oracle 人设执行任务，并联合验证结果与过程，同时进行跨人设轨迹评分。这种设计将“误解用户”与“理解偏好但执行失败”区分开来，从而诊断模型在个性化执行中的具体缺陷。已验证的改进来自 grounding 偏好：通过人机交互 grounding 偏好后，正确匹配的贡献从 7.4-15.4% 提升至 14.4-31.2%。",
+        "takeaways": "该基准适用于需要个性化服务的机器人场景，如家庭助理、医疗护理等，要求机器人能根据用户背景和习惯调整行为。所需硬件条件包括 Unitree G1 人形机器人和 NVIDIA Isaac Sim 仿真环境，数据条件为多会话人机交互历史和用户画像属性。距离真机部署还需验证仿真到现实的迁移效果，以及在实际交互中偏好推断的鲁棒性。未来工作可测试更丰富的历史或澄清交互对推断的影响，并为新任务定义可验证的结果和过程。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "PersonaRobotBench：用户偏好推断与个性化机器人执行的基准测试",
+          "summary": "PersonaRobotBench 是一个评估个性化机器人执行的基准，它将 1000 个共享用户画像（包含 20 个 MatrAIx 背景与习惯属性及多会话人机交互历史）与 100 个日常任务和 217 个固定场景反事实人设配对，在 NVIDIA Isaac Sim 中的 Unitree G1 人形机器人上，从五个结果与过程标准进行评测。基准分为两个阶段：阶段一推断用户偏好，阶段二使用 oracle 人设执行并联合验证结果与过程，同时进行跨人设轨迹评分，以区分“误解用户”和“理解偏好但执行失败”。对五个前沿模型家族的评测得出三点结论：(1) 通用任务完成度可能高估真实用户满足度；通过人机交互 grounding 偏好后，正确匹配的贡献从 7.4-15.4% 提升至 14.4-31.2%；(2) 当用户证据可识别时，偏好推断可靠（98.3-100%），但在缺失或冲突线索下会退化为不均匀的习惯默认值；(3) 即使提供真实偏好，所有规划器在不同人设间仍表现出严重的任务内执行不对称（严格成功率 14.9-32.9%，任务内人设差距 11.4-20.9 个百分点）。",
+          "lede": "PersonaRobotBench 是一个评估个性化机器人执行的基准，它通过两阶段设计区分偏好推断与执行失败，并在 Unitree G1 人形机器人上对五个前沿模型进行了测试。",
+          "tags": [
+            "个性化机器人",
+            "用户偏好推断",
+            "基准测试"
+          ],
+          "sections": {
+            "background": "在相同场景和相同指令下，服务不同用户往往需要不同的物理行为，不仅最终结果不同，执行过程也不同。然而，现有的具身基准大多假设用户不变，只对单一规范目标的通用完成情况进行评分，忽略了用户偏好带来的个性化需求。这种假设导致无法评估机器人是否真正理解并满足特定用户的需求，因此需要一个新的基准来测试个性化机器人执行。",
+            "conclusion": "对五个前沿模型家族的评测表明：通用任务完成度会高估真实用户满足度，通过人机交互 grounding 偏好可将正确匹配的贡献从 7.4-15.4% 提升至 14.4-31.2%；当用户证据可识别时，偏好推断可靠（98.3-100%），但在缺失或冲突线索下会退化为不均匀的习惯默认值；即使提供真实偏好，所有规划器在不同人设间仍存在严重的任务内执行不对称（严格成功率 14.9-32.9%，任务内人设差距 11.4-20.9 个百分点）。这些结果确立了 PersonaRobotBench 作为标准化测试平台的价值。",
+            "method": "PersonaRobotBench 的输入是共享用户画像（包含 20 个 MatrAIx 背景与习惯属性及多会话人机交互历史）、100 个日常任务和 217 个固定场景反事实人设，在 NVIDIA Isaac Sim 中的 Unitree G1 人形机器人上运行。核心分为两个阶段：阶段一进行偏好推断，从用户历史中推断出偏好；阶段二使用 oracle 人设执行任务，并联合验证结果与过程，同时进行跨人设轨迹评分。这种设计将“误解用户”与“理解偏好但执行失败”区分开来，从而诊断模型在个性化执行中的具体缺陷。已验证的改进来自 grounding 偏好：通过人机交互 grounding 偏好后，正确匹配的贡献从 7.4-15.4% 提升至 14.4-31.2%。",
+            "takeaways": "该基准适用于需要个性化服务的机器人场景，如家庭助理、医疗护理等，要求机器人能根据用户背景和习惯调整行为。所需硬件条件包括 Unitree G1 人形机器人和 NVIDIA Isaac Sim 仿真环境，数据条件为多会话人机交互历史和用户画像属性。距离真机部署还需验证仿真到现实的迁移效果，以及在实际交互中偏好推断的鲁棒性。未来工作可测试更丰富的历史或澄清交互对推断的影响，并为新任务定义可验证的结果和过程。"
+          }
+        },
+        "en": {
+          "title": "PersonaRobotBench: A Benchmark for User-Preference Inference and Personalized Robot Execution",
+          "summary": "PersonaRobotBench is a benchmark for personalized robot execution that pairs 1,000 shared user profiles (with 20 MatrAIx background-and-habit attributes and multi-session HRI histories) with 100 daily tasks and 217 fixed-scene counterfactual personas on a Unitree G1 humanoid in NVIDIA Isaac Sim across five outcome-and-process criteria. The benchmark has two stages: Stage 1 infers user preferences, and Stage 2 executes with an oracle persona and jointly verifies outcome and process, along with cross-persona trajectory scoring, to separate misunderstanding the user from understanding the preference but failing to execute it. Benchmarking five frontier model families yields three conclusions: (1) Generic task completion can overstate true-user fulfillment; grounding preferences via HRI raises the correctly matched contribution to true-user fulfillment from 7.4-15.4% to 14.4-31.2%. (2) Preference inference is reliable when user evidence is identifiable (98.3-100%), but collapses to uneven habit defaults under missing or conflicting cues. (3) Even with the ground-truth preference supplied, every planner exhibits severe within-task execution asymmetry across personas (14.9-32.9% strict success and 11.4-20.9 pp within-task persona gaps).",
+          "lede": "PersonaRobotBench is a benchmark for personalized robot execution that separates preference inference from execution failure through a two-stage design, tested on a Unitree G1 humanoid with five frontier models.",
+          "tags": [
+            "Personalized Robotics",
+            "User Preference Inference",
+            "Benchmark"
+          ],
+          "sections": {
+            "background": "In the same scene and under the same command, serving different users often requires different physical behaviors in both final outcomes and execution processes. However, existing embodied benchmarks largely assume user invariance and only score generic completion of a single canonical goal, ignoring personalized needs arising from user preferences. This assumption prevents evaluating whether a robot truly understands and satisfies a specific user's requirements, necessitating a new benchmark for personalized robot execution.",
+            "conclusion": "Benchmarking five frontier model families reveals: generic task completion can overstate true-user fulfillment; grounding preferences via HRI raises the correctly matched contribution from 7.4-15.4% to 14.4-31.2%; preference inference is reliable when user evidence is identifiable (98.3-100%), but collapses to uneven habit defaults under missing or conflicting cues; even with the ground-truth preference supplied, every planner exhibits severe within-task execution asymmetry across personas (14.9-32.9% strict success and 11.4-20.9 pp within-task persona gaps). These diagnostics establish PersonaRobotBench as a standardized testbed for building robot policies that understand whom they serve and reliably execute how each user requires a task to be done.",
+            "method": "PersonaRobotBench takes as input shared user profiles (with 20 MatrAIx background-and-habit attributes and multi-session HRI histories), 100 daily tasks, and 217 fixed-scene counterfactual personas, running on a Unitree G1 humanoid in NVIDIA Isaac Sim. The core is two-stage: Stage 1 performs preference inference from user histories; Stage 2 executes with an oracle persona and jointly verifies outcome and process, along with cross-persona trajectory scoring. This design separates misunderstanding the user from understanding the preference but failing to execute it, thereby diagnosing specific deficiencies in personalized execution. The verified improvement comes from grounding preferences: grounding preferences via HRI raises the correctly matched contribution from 7.4-15.4% to 14.4-31.2%.",
+            "takeaways": "This benchmark is applicable to robot scenarios requiring personalized service, such as home assistance and healthcare, where robots must adjust behavior based on user backgrounds and habits. Required hardware includes a Unitree G1 humanoid and the NVIDIA Isaac Sim simulation environment, with data conditions of multi-session HRI histories and user profile attributes. Before real-world deployment, validation of sim-to-real transfer and robustness of preference inference in actual interactions is needed. Future work can test how richer histories or clarification affect inference and define verifiable outcomes and processes for new tasks."
+          }
+        }
+      },
+      "id": "2612.01475",
+      "original_title": "PersonaRobotBench: A Benchmark for User-Preference Inference and Personalized Robot Execution",
+      "original_summary": "In the same scene and under the same command, serving different users often requires different physical behaviors in both final outcomes and execution processes, yet embodied benchmarks largely assume user invariance and only score generic completion of a single canonical goal. We introduce PersonaRobotBench, a benchmark for personalized robot execution that pairs 1,000 shared user profiles (20 MatrAIx background-and-habit attributes and multi-session HRI histories) with 100 daily tasks and 217 fixed-scene counterfactual personas on a Unitree G1 humanoid in NVIDIA Isaac Sim across five outcome-and-process criteria. To separate misunderstanding the user from understanding the preference but failing to execute it, PersonaRobotBench couples Stage 1 preference inference, Stage 2 oracle-persona execution with joint outcome-and-process verification, and cross-persona trajectory scoring. Future work can use this design to test how richer histories or clarification affect inference and to define verifiable outcomes and processes for new tasks. Benchmarking five frontier model families reveals three conclusions. (1) Generic task completion can overstate true-user fulfillment. Grounding preferences via HRI raises the correctly matched contribution to true-user fulfillment from 7.4-15.4% to 14.4-31.2%. (2) Across all five models, preference inference is reliable when user evidence is identifiable (98.3-100%), but collapses to uneven habit defaults under missing or conflicting cues. (3) Even with the ground-truth preference supplied, every planner exhibits severe within-task execution asymmetry across personas (14.9-32.9% strict success and 11.4-20.9 pp within-task persona gaps). Together, these diagnostics establish PersonaRobotBench as a standardized testbed for building robot policies that both understand whom they serve and reliably execute how each user requires a task to be done.",
+      "url": "https://arxiv.org/abs/2612.01475v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-01T10:20:15+00:00",
+      "authors": [
+        "Haodi Hu",
+        "Haichao Zhang",
+        "Cong Wang",
+        "Zongtan Li",
+        "Qisen Cheng",
+        "Zhiwen Qiu",
+        "Yi Ge",
+        "Lixin Tu",
+        "Xihang Yu",
+        "Mengzhao Jia",
+        "Pengsong Zhang",
+        "Yixuan Wang",
+        "Xiang Shi",
+        "Zheyuan Deng",
+        "Jingwen Zhang",
+        "Taoran Li",
+        "Chang Shi",
+        "Pengyi Liao",
+        "Yu Wang",
+        "Haixin Wang",
+        "Yuan Zhuang",
+        "Dihong Huang",
+        "Zhibin Li",
+        "Robert Joseph George",
+        "Yueying Li",
+        "Yun Fu",
+        "Yijun Wang",
+        "Xiaomin Li",
+        "Yuexing Hao"
+      ],
+      "score": 4,
+      "versioned_id": "2612.01475v1",
+      "figure": {
+        "path": "./data/2026-12-04/figures/2612.01475.webp",
+        "caption": "Figure 4: Observed user variation and corresponding robot references. Two AUTSL users perform tree with different raised-arm configurations. Human frames and recorded motion retargets share source timestamps; columns align relative phases across users."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.01475"
+    },
+    {
+      "title": "3D 操作草图让机器人数据生成变得可控",
+      "summary": "Sketch 是一个机器人演示合成框架，用轻量、可编辑的 3D 操作草图来引导视频生成并恢复可执行的机器人动作。每张草图由少量平面构成的粗略物体代理和一个表示预期手部运动的移动球体组成。在每方法 384 次请求中，Sketch 的运动控制准确率为 70.31%，纯文本条件为 9.11%；在 72 例仿真基准上，轨迹回放成功率为 40.3%，最强基线为 18.1%；在五个真机任务上，把合成演示从 216 条扩展到 648 条并扩大布局覆盖后，π0.5 策略成功率从 23% 提升到 41%。",
+      "lede": "用可编辑的 3D 草图约束视频生成，再把生成结果还原为机器人可执行的动作，Sketch 试图让合成演示既可控又能用于策略学习。",
+      "tags": [
+        "机器人演示合成",
+        "3D 操作草图",
+        "视频生成与动作恢复"
+      ],
+      "sections": {
+        "background": "机器人学习依赖演示数据，而遥操作采集成本高，灵巧操作又难以直接合成。生成式人类视频提供了替代来源，但如何控制交互过程、并把视频中的手部运动还原成可执行的机器人动作仍很困难。现有方法缺少对物体几何和运动轨迹的显式约束，导致生成结果难以用于策略训练。",
+        "conclusion": "实验表明，引入 3D 草图约束能显著提升生成的可控性和可用性：运动控制准确率从纯文本条件的 9.11% 提升到 70.31%；仿真轨迹回放成功率从最强基线的 18.1% 提升到 40.3%；在五个真机任务上，合成演示从 216 条增至 648 条并扩大布局覆盖后，π0.5 策略成功率从 23% 升至 41%，且训练更新预算相同。这些结果限于材料报告的设定，尚未证明可泛化到任意任务或真实开放环境。",
+        "method": "输入是用户编辑的 3D 操作草图：由少量平面构成的粗略物体代理，加上一个表示预期手部运动的移动球体。草图渲染作为视频生成的条件，同时保留的物体几何与轨迹提供度量参考。时间对齐和接触细化把视频中提取的手部运动与预设的物体轨迹和表面连接起来。随后进行机器人抓取与运动合成并做合成，输出同步的视觉观测、状态和动作目标，供策略学习使用。已验证的改进来自草图提供的显式几何与轨迹约束，而非单纯依赖文本提示。",
+        "takeaways": "在需要灵巧操作的真机场景中，若已有物体粗略几何模型和可编辑的 3D 轨迹，可用该方法批量生成带动作标签的演示，缓解遥操作数据不足。部署前提是能获得物体代理和手部运动草图，并完成视频生成、动作恢复与合成流程。距离真机部署仍需验证：在更多物体类别、遮挡和接触复杂场景下的轨迹回放成功率，以及合成数据与真实数据混合训练时的稳定性。实测结论仅适用于材料报告的仿真基准和五个真机任务设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "3D 操作草图让机器人数据生成变得可控",
+          "summary": "Sketch 是一个机器人演示合成框架，用轻量、可编辑的 3D 操作草图来引导视频生成并恢复可执行的机器人动作。每张草图由少量平面构成的粗略物体代理和一个表示预期手部运动的移动球体组成。在每方法 384 次请求中，Sketch 的运动控制准确率为 70.31%，纯文本条件为 9.11%；在 72 例仿真基准上，轨迹回放成功率为 40.3%，最强基线为 18.1%；在五个真机任务上，把合成演示从 216 条扩展到 648 条并扩大布局覆盖后，π0.5 策略成功率从 23% 提升到 41%。",
+          "lede": "用可编辑的 3D 草图约束视频生成，再把生成结果还原为机器人可执行的动作，Sketch 试图让合成演示既可控又能用于策略学习。",
+          "tags": [
+            "机器人演示合成",
+            "3D 操作草图",
+            "视频生成与动作恢复"
+          ],
+          "sections": {
+            "background": "机器人学习依赖演示数据，而遥操作采集成本高，灵巧操作又难以直接合成。生成式人类视频提供了替代来源，但如何控制交互过程、并把视频中的手部运动还原成可执行的机器人动作仍很困难。现有方法缺少对物体几何和运动轨迹的显式约束，导致生成结果难以用于策略训练。",
+            "conclusion": "实验表明，引入 3D 草图约束能显著提升生成的可控性和可用性：运动控制准确率从纯文本条件的 9.11% 提升到 70.31%；仿真轨迹回放成功率从最强基线的 18.1% 提升到 40.3%；在五个真机任务上，合成演示从 216 条增至 648 条并扩大布局覆盖后，π0.5 策略成功率从 23% 升至 41%，且训练更新预算相同。这些结果限于材料报告的设定，尚未证明可泛化到任意任务或真实开放环境。",
+            "method": "输入是用户编辑的 3D 操作草图：由少量平面构成的粗略物体代理，加上一个表示预期手部运动的移动球体。草图渲染作为视频生成的条件，同时保留的物体几何与轨迹提供度量参考。时间对齐和接触细化把视频中提取的手部运动与预设的物体轨迹和表面连接起来。随后进行机器人抓取与运动合成并做合成，输出同步的视觉观测、状态和动作目标，供策略学习使用。已验证的改进来自草图提供的显式几何与轨迹约束，而非单纯依赖文本提示。",
+            "takeaways": "在需要灵巧操作的真机场景中，若已有物体粗略几何模型和可编辑的 3D 轨迹，可用该方法批量生成带动作标签的演示，缓解遥操作数据不足。部署前提是能获得物体代理和手部运动草图，并完成视频生成、动作恢复与合成流程。距离真机部署仍需验证：在更多物体类别、遮挡和接触复杂场景下的轨迹回放成功率，以及合成数据与真实数据混合训练时的稳定性。实测结论仅适用于材料报告的仿真基准和五个真机任务设定。"
+          }
+        },
+        "en": {
+          "title": "3D Manipulation Sketches Make Robot Data Generation Controllable",
+          "summary": "Sketch is a robot demonstration synthesis framework that uses lightweight, editable 3D manipulation sketches to guide video generation and recover executable robot actions. Each sketch combines coarse object proxies made of a few planar faces with a moving sphere representing intended hand motion. Across 384 requests per method, Sketch achieves 70.31% motion-control accuracy versus 9.11% under text-only conditioning; on a 72-case simulation benchmark, trajectory replay success reaches 40.3% versus 18.1% for the strongest baseline; on five physical-robot tasks, expanding synthetic demonstrations from 216 to 648 with broader layout coverage raises π0.5 policy success from 23% to 41%.",
+          "lede": "By constraining video generation with editable 3D sketches and recovering executable robot actions from the results, Sketch aims to make synthetic demonstrations both controllable and usable for policy learning.",
+          "tags": [
+            "robot demonstration synthesis",
+            "3D manipulation sketches",
+            "video generation and action recovery"
+          ],
+          "sections": {
+            "background": "Robot learning relies on demonstrations that are costly to collect via teleoperation and difficult to synthesize for dexterous manipulation. Generated human videos offer an alternative source, but controlling interactions and recovering executable robot actions remain challenging. Existing approaches lack explicit constraints on object geometry and motion trajectories, making generated results hard to use for policy training.",
+            "conclusion": "Experiments show that 3D sketch constraints substantially improve controllability and usability: motion-control accuracy rises from 9.11% under text-only conditioning to 70.31%; simulation trajectory replay success rises from 18.1% for the strongest baseline to 40.3%; on five physical-robot tasks, expanding synthetic demonstrations from 216 to 648 with broader layout coverage raises π0.5 policy success from 23% to 41% under the same training update budget. These results are limited to the reported settings and do not yet establish generalization to arbitrary tasks or open real-world environments.",
+            "method": "The input is a user-edited 3D manipulation sketch: coarse object proxies made of a few planar faces plus a moving sphere representing intended hand motion. The sketch rendering conditions video generation, while the retained object geometry and trajectories provide metric references. Temporal alignment and contact refinement connect hand motion extracted from video to the prescribed object trajectories and surfaces. Robot grasp and motion synthesis followed by compositing produce synchronized visual observations, states, and action targets for policy learning. The verified gains come from the explicit geometry and trajectory constraints supplied by sketches, rather than text prompts alone.",
+            "takeaways": "In dexterous real-robot scenarios where coarse object geometry and editable 3D trajectories are available, this method could batch-generate action-labeled demonstrations to alleviate teleoperation data scarcity. Deployment requires obtaining object proxies and hand-motion sketches and running the video generation, action recovery, and compositing pipeline. Before real-robot deployment, validation is still needed on trajectory replay success across more object categories, occlusion, and complex contact, as well as stability when mixing synthetic and real data for training. The measured conclusions apply only to the reported simulation benchmark and five physical-robot tasks."
+          }
+        }
+      },
+      "id": "2612.01057",
+      "original_title": "3D Manipulation Sketches Make Robot Data Generation Controllable",
+      "original_summary": "Robot learning relies on demonstrations that are costly to collect through teleoperation and difficult to synthesize for dexterous manipulation. Generated human videos offer an alternative, but controlling interactions and recovering executable robot actions remain challenging. We introduce Sketch, a robot demonstration synthesis framework built around lightweight, editable 3D manipulation sketches. Each sketch combines coarse object proxies made of a few planar faces with a moving sphere representing intended hand motion. Its rendering guides video generation, while the retained object geometry and trajectories provide metric references for action recovery. Temporal alignment and contact refinement connect video-derived hand motion to these prescribed object trajectories and surfaces. Robot grasp and motion synthesis, followed by compositing, produce synchronized visual observations, states, and action targets for policy learning. Across 384 requests per method, Sketch achieves 70.31% motion-control accuracy, compared with 9.11% under text-only conditioning. On a 72-case simulation benchmark, trajectory replay success reaches 40.3%, compared with 18.1% for the strongest evaluated baseline. On five physical-robot tasks, expanding synthetic demonstrations from 216 to 648 with broader layout coverage raises $π_{0.5}$ policy success from 23% to 41% under the same training update budget.",
+      "url": "https://arxiv.org/abs/2612.01057v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-01T06:08:48+00:00",
+      "authors": [
+        "Yangtao Chen",
+        "Chuan Mao",
+        "Zijun Pan",
+        "Hongyu Duan",
+        "Ziheng Xi",
+        "Sipeng Zheng",
+        "Haiweng Xu",
+        "Chaoyi Xu",
+        "Yanwei Fu",
+        "Yong-Lu Li",
+        "Zongqing Lu"
+      ],
+      "score": 4,
+      "versioned_id": "2612.01057v1",
+      "figure": {
+        "path": "./data/2026-12-04/figures/2612.01057.webp",
+        "caption": "Figure 1: Sketch turns editable 3D interaction plans into robot demonstrations. (a) Given a scene and a task, an editable sketch uses coarse object proxies and a moving hand proxy to specify the desired interaction and guide human video generation. (b) The same sketch supplies geometric and motion references for temporal alignment and hand-object interaction refinement, before the recovered motion is transferred to the robot. By sharing this lightweight representation across generation and motion recovery, Sketch links control over the intended interaction to robot data synthesis without detailed object reconstruction or articulated hand animation. (c–d) The resulting robot motions support execution in simulation and on a physical robot."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.01057"
+    },
+    {
+      "title": "ReDexT：训练多样性提升残差策略在灵巧重定向中的泛化能力",
+      "summary": "灵巧重定向要求机器手在自身形态与接触几何不同于人手的情况下复现人类操作动作。运动学映射能给出机器人指令，但要让被演示的物体运动保持一致，往往还需针对每条轨迹单独优化。ReDexT 提出一个共享残差策略，利用执行状态与参考运动对这类指令进行修正。其训练结合控制增广与更广的动作覆盖，以提升对新轨迹的泛化。方法先扰动已成功优化过的控制序列并保留其运动目标，再把训练扩展到用逆运动学指令生成的额外轨迹。在单手机器人仿真的 256 个基准案例上，ReDexT 零样本成功率为 56.12%，ManipTrans 为 51.72%，SPIDER 为 49.87%。在评测目标上对单个策略做适配，经过 1 万次更新后成功率升至 81.38%。单轨迹适配把未见物体成功率从 28.25% 提升到 60.45%，平均每条轨迹耗时 7.3 分钟。消融实验表明，控制增广与动作覆盖是零样本性能的主要贡献因素。分别训练的策略将该流程扩展到另外四种机器手。",
+      "lede": "ReDexT 用一个共享残差策略修正运动学重定向指令，并通过控制增广与更广的动作覆盖提升泛化，在单手仿真基准上取得 56.12% 的零样本成功率。",
+      "tags": [
+        "灵巧重定向",
+        "残差策略",
+        "机器人操作"
+      ],
+      "sections": {
+        "background": "人手与机器手在形态和接触几何上存在差异，直接把人类操作动作映射为机器手指令时，被演示的物体运动常常难以保持。运动学重定向虽能快速给出指令，但为每条轨迹单独优化代价高，且难以泛化到新轨迹或新物体，因此需要一种能复用、可泛化的修正策略。",
+        "conclusion": "在单手机器人仿真的 256 个基准案例中，ReDexT 零样本成功率为 56.12%，高于 ManipTrans 的 51.72% 和 SPIDER 的 49.87%。在评测目标上适配一个策略，经过 1 万次更新后成功率可达 81.38%；单轨迹适配把未见物体成功率从 28.25% 提升到 60.45%，平均每条轨迹耗时 7.3 分钟。消融实验显示控制增广与动作覆盖是零样本性能的主要来源，分别训练的策略还可扩展到另外四种机器手。上述结论限于材料报告的单手仿真设定。",
+        "method": "输入是运动学映射给出的机器人控制指令，以及执行状态和参考运动信息。共享残差策略在这些指令上叠加修正量，使机器手在执行中更贴近参考的物体运动。训练时先对已成功优化过的控制序列施加扰动，同时保留其运动目标，让策略学会在偏离最优指令时仍能纠正回来。随后把训练扩展到用逆运动学指令生成的更多轨迹，以增加动作覆盖。消融实验表明，控制增广与动作覆盖是零样本性能提升的主要来源。",
+        "takeaways": "若要在真实灵巧手上部署，可设想把该残差策略接在现有运动学重定向管线之后，用执行状态实时修正指令，但前提是具备可用的状态估计与参考运动输入。材料只在单手机器人仿真中验证，真机还需检验接触建模误差、传感噪声与延迟下的稳定性。单轨迹适配平均 7.3 分钟即可把未见物体成功率从 28.25% 提升到 60.45%，说明面向新物体做轻量在线适配是可行方向，但该数值仍限于所报告的仿真设定。扩展到另外四种机器手依赖分别训练的策略，跨形态的通用性尚未得到验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "ReDexT：训练多样性提升残差策略在灵巧重定向中的泛化能力",
+          "summary": "灵巧重定向要求机器手在自身形态与接触几何不同于人手的情况下复现人类操作动作。运动学映射能给出机器人指令，但要让被演示的物体运动保持一致，往往还需针对每条轨迹单独优化。ReDexT 提出一个共享残差策略，利用执行状态与参考运动对这类指令进行修正。其训练结合控制增广与更广的动作覆盖，以提升对新轨迹的泛化。方法先扰动已成功优化过的控制序列并保留其运动目标，再把训练扩展到用逆运动学指令生成的额外轨迹。在单手机器人仿真的 256 个基准案例上，ReDexT 零样本成功率为 56.12%，ManipTrans 为 51.72%，SPIDER 为 49.87%。在评测目标上对单个策略做适配，经过 1 万次更新后成功率升至 81.38%。单轨迹适配把未见物体成功率从 28.25% 提升到 60.45%，平均每条轨迹耗时 7.3 分钟。消融实验表明，控制增广与动作覆盖是零样本性能的主要贡献因素。分别训练的策略将该流程扩展到另外四种机器手。",
+          "lede": "ReDexT 用一个共享残差策略修正运动学重定向指令，并通过控制增广与更广的动作覆盖提升泛化，在单手仿真基准上取得 56.12% 的零样本成功率。",
+          "tags": [
+            "灵巧重定向",
+            "残差策略",
+            "机器人操作"
+          ],
+          "sections": {
+            "background": "人手与机器手在形态和接触几何上存在差异，直接把人类操作动作映射为机器手指令时，被演示的物体运动常常难以保持。运动学重定向虽能快速给出指令，但为每条轨迹单独优化代价高，且难以泛化到新轨迹或新物体，因此需要一种能复用、可泛化的修正策略。",
+            "conclusion": "在单手机器人仿真的 256 个基准案例中，ReDexT 零样本成功率为 56.12%，高于 ManipTrans 的 51.72% 和 SPIDER 的 49.87%。在评测目标上适配一个策略，经过 1 万次更新后成功率可达 81.38%；单轨迹适配把未见物体成功率从 28.25% 提升到 60.45%，平均每条轨迹耗时 7.3 分钟。消融实验显示控制增广与动作覆盖是零样本性能的主要来源，分别训练的策略还可扩展到另外四种机器手。上述结论限于材料报告的单手仿真设定。",
+            "method": "输入是运动学映射给出的机器人控制指令，以及执行状态和参考运动信息。共享残差策略在这些指令上叠加修正量，使机器手在执行中更贴近参考的物体运动。训练时先对已成功优化过的控制序列施加扰动，同时保留其运动目标，让策略学会在偏离最优指令时仍能纠正回来。随后把训练扩展到用逆运动学指令生成的更多轨迹，以增加动作覆盖。消融实验表明，控制增广与动作覆盖是零样本性能提升的主要来源。",
+            "takeaways": "若要在真实灵巧手上部署，可设想把该残差策略接在现有运动学重定向管线之后，用执行状态实时修正指令，但前提是具备可用的状态估计与参考运动输入。材料只在单手机器人仿真中验证，真机还需检验接触建模误差、传感噪声与延迟下的稳定性。单轨迹适配平均 7.3 分钟即可把未见物体成功率从 28.25% 提升到 60.45%，说明面向新物体做轻量在线适配是可行方向，但该数值仍限于所报告的仿真设定。扩展到另外四种机器手依赖分别训练的策略，跨形态的通用性尚未得到验证。"
+          }
+        },
+        "en": {
+          "title": "ReDexT: Training Diversity Improves Residual Policy Generalization for Dexterous Retargeting",
+          "summary": "Dexterous retargeting requires robot hands to reproduce human manipulation despite differences in hand morphology and contact geometry. Kinematic mappings provide robot commands, but preserving the demonstrated object motion often requires further optimization for each trajectory. ReDexT presents a shared residual policy that adjusts these commands using the execution state and reference motion. Its training combines control augmentation with broader motion coverage to improve generalization to new trajectories. The method first perturbs successful optimized control sequences while retaining their motion targets, then expands training to additional trajectories using inverse-kinematics commands. On 256 benchmark cases in single-hand simulation, ReDexT achieves 56.12% zero-shot success, compared with 51.72% for ManipTrans and 49.87% for SPIDER. Adapting one policy on the evaluated targets raises success to 81.38% after 10k updates. Single-trajectory adaptation raises unseen-object success from 28.25% to 60.45% in 7.3 minutes per trajectory on average. Ablations identify control augmentation and motion coverage as the main contributors to zero-shot performance. Separately trained policies extend the procedure to four additional robot hands.",
+          "lede": "ReDexT uses a shared residual policy to correct kinematic retargeting commands and improves generalization through control augmentation and broader motion coverage, reaching 56.12% zero-shot success on a single-hand simulation benchmark.",
+          "tags": [
+            "dexterous retargeting",
+            "residual policy",
+            "robotic manipulation"
+          ],
+          "sections": {
+            "background": "Human and robot hands differ in morphology and contact geometry, so directly mapping human manipulation to robot commands often fails to preserve the demonstrated object motion. Kinematic retargeting can produce commands quickly, but optimizing each trajectory separately is costly and generalizes poorly to new trajectories or objects, motivating a reusable and generalizable correction policy.",
+            "conclusion": "On 256 benchmark cases in single-hand simulation, ReDexT reaches 56.12% zero-shot success, above ManipTrans at 51.72% and SPIDER at 49.87%. Adapting one policy on the evaluated targets reaches 81.38% success after 10k updates; single-trajectory adaptation raises unseen-object success from 28.25% to 60.45% in 7.3 minutes per trajectory on average. Ablations show control augmentation and motion coverage are the main contributors to zero-shot performance, and separately trained policies extend the procedure to four additional robot hands. These conclusions are limited to the reported single-hand simulation setting.",
+            "method": "The input is the robot command produced by a kinematic mapping, together with the execution state and reference motion. A shared residual policy adds a correction to these commands so that the robot hand better follows the reference object motion during execution. During training, successful optimized control sequences are perturbed while their motion targets are retained, teaching the policy to recover when commands deviate from the optimum. Training is then expanded to additional trajectories generated with inverse-kinematics commands to increase motion coverage. Ablations identify control augmentation and motion coverage as the main sources of the zero-shot improvement.",
+            "takeaways": "For deployment on a real dexterous hand, one could imagine attaching this residual policy after an existing kinematic retargeting pipeline and correcting commands online from the execution state, provided state estimation and reference motion inputs are available. The material validates only single-hand simulation, so real-world use still needs testing under contact-model error, sensor noise, and latency. Single-trajectory adaptation reaching 60.45% from 28.25% on unseen objects in 7.3 minutes on average suggests lightweight online adaptation to new objects is feasible, but the numbers remain limited to the reported simulation setting. Extending to four additional robot hands relies on separately trained policies, so cross-morphology generality is not yet verified."
+          }
+        }
+      },
+      "id": "2612.02194",
+      "original_title": "ReDexT: Training Diversity Improves Residual Policy Generalization for Dexterous Retargeting",
+      "original_summary": "Dexterous retargeting requires robot hands to reproduce human manipulation despite differences in hand morphology and contact geometry. Kinematic mappings provide robot commands, but preserving the demonstrated object motion often requires further optimization for each trajectory. We present ReDexT, a shared residual policy that adjusts these commands using the execution state and reference motion. Our training combines control augmentation with broader motion coverage to improve generalization to new trajectories. We first perturb successful optimized control sequences while retaining their motion targets, then expand training to additional trajectories using inverse-kinematics commands. On 256 benchmark cases in single-hand simulation, ReDexT achieves 56.12% zero-shot success, compared with 51.72% for ManipTrans and 49.87% for SPIDER. Adapting one policy on the evaluated targets raises success to 81.38% after 10k updates. Single-trajectory adaptation raises unseen-object success from 28.25% to 60.45% in 7.3 minutes per trajectory on average. Ablations identify control augmentation and motion coverage as the main contributors to zero-shot performance. Separately trained policies extend the procedure to four additional robot hands. Project page: https://aim-uofa.github.io/ReDexT/.",
+      "url": "https://arxiv.org/abs/2612.02194v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-01T16:46:28+00:00",
+      "authors": [
+        "Jin-Chuan Shi",
+        "Yangjinhui Xu",
+        "Liyang Li",
+        "Muzhi Zhu",
+        "Jiadong Hong",
+        "Yue Hu",
+        "Hao Chen",
+        "Chunhua Shen"
+      ],
+      "score": 4,
+      "versioned_id": "2612.02194v1",
+      "figure": {
+        "path": "./data/2026-12-04/figures/2612.02194.webp",
+        "caption": "Figure 3: The training procedure supports retargeting with Sharpa, Allegro, Inspire, XHand, and Shadow. Independently trained policies execute four motions without target-specific updates. For each motion, human reference poses appear beside overlaid hand and object poses from the robot rollout."
+      },
+      "attention": {
+        "github_stars": 2,
+        "github_url": "https://github.com/aim-uofa/redext"
+      },
+      "code_url": null,
+      "project_url": "https://aim-uofa.github.io/ReDexT/",
+      "pdf_url": "https://arxiv.org/pdf/2612.02194"
+    }
+  ]
+}

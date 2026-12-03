@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-04",
+      "papers": {
+        "path": "./data/2026-12-04/papers.json",
+        "count": 8,
+        "total_scanned": 144,
+        "lead": "LocoMan：面向全身人形移动操作的大规模数据集与基准"
+      },
+      "news": {
+        "path": "./data/2026-12-04/news.json",
+        "count": 8,
+        "total_scanned": 260,
+        "lead": "英伟达发布 Alpamayo，让机器人靠推理模型导航"
+      },
+      "infographic": "./data/2026-12-04/infographic.png",
+      "infographic_en": "./data/2026-12-04/infographic.en.png"
+    },
+    {
       "date": "2026-12-03",
       "papers": {
         "path": "./data/2026-12-03/papers.json",
