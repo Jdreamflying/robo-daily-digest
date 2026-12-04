@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-05",
+      "papers": {
+        "path": "./data/2026-12-05/papers.json",
+        "count": 8,
+        "total_scanned": 103,
+        "lead": "Praxis-1：从视频预训练到机器人控制"
+      },
+      "news": {
+        "path": "./data/2026-12-05/news.json",
+        "count": 8,
+        "total_scanned": 236,
+        "lead": "Genesis AI 推出面向边缘设备的物理 AI 模型 Ash"
+      },
+      "infographic": "./data/2026-12-05/infographic.png",
+      "infographic_en": "./data/2026-12-05/infographic.en.png"
+    },
+    {
       "date": "2026-12-04",
       "papers": {
         "path": "./data/2026-12-04/papers.json",

@@ -1,0 +1,480 @@
+{
+  "date": "2026-12-05",
+  "total_scanned": 3111,
+  "total_unique": 49,
+  "window_count": 236,
+  "window_hours": 48,
+  "cutoff": "2026-12-02T23:02:47.408319+00:00",
+  "window_end": "2026-12-04T23:02:47.408319+00:00",
+  "scored_count": 49,
+  "qualified_count": 8,
+  "event_duplicate_count": 1,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Genesis AI 推出面向边缘设备的物理 AI 模型 Ash",
+      "summary": "Genesis AI 发布名为 Ash 的物理 AI 模型，主打在边缘设备上运行。",
+      "lede": "Genesis AI 发布物理 AI 模型 Ash，主打在边缘设备上运行。",
+      "tags": [
+        "物理 AI",
+        "边缘计算",
+        "Genesis AI"
+      ],
+      "analysis": [
+        "Genesis AI 发布了物理 AI 模型 Ash，定位为面向边缘设备的前沿模型。",
+        "材料未给出参数量、速度或功耗等具体数字。",
+        "摘要未说明该模型是已上线、测试中还是计划中，也未提供实际应用效果的依据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Genesis AI 推出面向边缘设备的物理 AI 模型 Ash",
+          "summary": "Genesis AI 发布名为 Ash 的物理 AI 模型，主打在边缘设备上运行。",
+          "lede": "Genesis AI 发布物理 AI 模型 Ash，主打在边缘设备上运行。",
+          "tags": [
+            "物理 AI",
+            "边缘计算",
+            "Genesis AI"
+          ],
+          "analysis": [
+            "Genesis AI 发布了物理 AI 模型 Ash，定位为面向边缘设备的前沿模型。",
+            "材料未给出参数量、速度或功耗等具体数字。",
+            "摘要未说明该模型是已上线、测试中还是计划中，也未提供实际应用效果的依据。"
+          ]
+        },
+        "en": {
+          "title": "Genesis AI launches Ash, a physical AI model built for edge devices",
+          "summary": "Genesis AI has released Ash, a physical AI model designed to run on edge devices.",
+          "lede": "Genesis AI has released Ash, a physical AI model built to run on edge devices.",
+          "tags": [
+            "physical AI",
+            "edge computing",
+            "Genesis AI"
+          ],
+          "analysis": [
+            "Genesis AI released Ash, a physical AI model positioned as a leading model built for edge devices.",
+            "The material gives no specific figures such as parameter count, speed or power use.",
+            "The summary does not say whether the model is live, in testing or planned, and offers no evidence of real-world impact."
+          ]
+        }
+      },
+      "id": "4d233fcb8e8623e42c81533a",
+      "original_title": "Ash: a leading Physical AI model built for the edge",
+      "original_summary": "",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-04T15:30:06+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-05/news_images/4d233fcb8e8623e42c81533a.webp",
+        "width": 1200,
+        "height": 648,
+        "source_url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+        "image_url": "https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/qlHcLMa3T031GlcmUkMbY.png",
+        "alt": ""
+      }
+    },
+    {
+      "title": "Inbolt 3D视觉系统可在优傲机器人Gen 7控制器上运行",
+      "summary": "优傲机器人的客户可将Inbolt技术用于拧螺丝、上下料、货架装载和拆垛等任务。",
+      "lede": "Inbolt的3D视觉系统现已支持优傲机器人Gen 7控制器，客户可将其用于多种工业任务。",
+      "tags": [
+        "人工智能",
+        "协作机器人",
+        "3D视觉"
+      ],
+      "analysis": [
+        "Inbolt宣布其3D视觉系统已能在优傲机器人的Gen 7控制器上运行。",
+        "优傲客户因此可在拧螺丝、机床上下料、货架装载和拆垛等任务中使用这套视觉技术。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Inbolt 3D视觉系统可在优傲机器人Gen 7控制器上运行",
+          "summary": "优傲机器人的客户可将Inbolt技术用于拧螺丝、上下料、货架装载和拆垛等任务。",
+          "lede": "Inbolt的3D视觉系统现已支持优傲机器人Gen 7控制器，客户可将其用于多种工业任务。",
+          "tags": [
+            "人工智能",
+            "协作机器人",
+            "3D视觉"
+          ],
+          "analysis": [
+            "Inbolt宣布其3D视觉系统已能在优傲机器人的Gen 7控制器上运行。",
+            "优傲客户因此可在拧螺丝、机床上下料、货架装载和拆垛等任务中使用这套视觉技术。"
+          ]
+        },
+        "en": {
+          "title": "Inbolt 3D vision runs on Universal Robots' Gen 7 controller",
+          "summary": "UR customers can use Inbolt's technology for tasks ranging from screwdriving and machine tending to rack loading and depalletizing.",
+          "lede": "Inbolt's 3D vision system now supports Universal Robots' Gen 7 controller, letting customers use it for a range of industrial tasks.",
+          "tags": [
+            "Artificial Intelligence",
+            "Collaborative Robots",
+            "3D Vision"
+          ],
+          "analysis": [
+            "Inbolt said its 3D vision system can now run on Universal Robots' Gen 7 controller.",
+            "UR customers can use the vision technology for tasks including screwdriving, machine tending, rack loading and depalletizing."
+          ]
+        }
+      },
+      "id": "ba96fd3afb7bf3e1c81eeda6",
+      "original_title": "Inbolt 3D vision runs on Universal Robots’ Gen 7 controller",
+      "original_summary": "UR customers can use Inbolt's technology for tasks ranging from screwdriving and machine tending to rack loading and depalletizing.",
+      "url": "https://www.therobotreport.com/inbolt-3d-vision-runs-on-universal-robots-gen-7-controller",
+      "source": "The Robot Report",
+      "published": "2026-12-04T19:25:21+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-05/news_images/ba96fd3afb7bf3e1c81eeda6.webp",
+        "width": 1000,
+        "height": 649,
+        "source_url": "https://www.therobotreport.com/inbolt-3d-vision-runs-on-universal-robots-gen-7-controller/",
+        "image_url": "https://www.therobotreport.com/wp-content/uploads/2026/11/Inbolt_Bolt_tightening_engine_station_vision_guidance-featured.jpg",
+        "alt": "Inbolt's 3D vision guidance installed on a UR robot as it does bolt tightening tasks. "
+      }
+    },
+    {
+      "title": "美国空军将测试Agility的Digit人形机器人做飞机检查",
+      "summary": "Agility的Digit人形机器人将承担细致的动手工作，配合Asylon Robotics现有平台。",
+      "lede": "美国空军准备测试Agility的Digit人形机器人，让它参与飞机检查中的细致动手工作。",
+      "tags": [
+        "国防安全",
+        "人形机器人",
+        "Agility Robotics"
+      ],
+      "analysis": [
+        "美国空军将测试Agility Robotics的Digit人形机器人，用于飞机检查中的动手操作。",
+        "Digit将配合Asylon Robotics现有平台工作，承担需要细致操作的任务。",
+        "目前处于测试阶段，尚未说明具体时间、数量或部署规模。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "美国空军将测试Agility的Digit人形机器人做飞机检查",
+          "summary": "Agility的Digit人形机器人将承担细致的动手工作，配合Asylon Robotics现有平台。",
+          "lede": "美国空军准备测试Agility的Digit人形机器人，让它参与飞机检查中的细致动手工作。",
+          "tags": [
+            "国防安全",
+            "人形机器人",
+            "Agility Robotics"
+          ],
+          "analysis": [
+            "美国空军将测试Agility Robotics的Digit人形机器人，用于飞机检查中的动手操作。",
+            "Digit将配合Asylon Robotics现有平台工作，承担需要细致操作的任务。",
+            "目前处于测试阶段，尚未说明具体时间、数量或部署规模。"
+          ]
+        },
+        "en": {
+          "title": "U.S. Air Force to test Agility's Digit humanoid for aircraft inspections",
+          "summary": "Agility's Digit humanoid will take on detailed hands-on work alongside Asylon Robotics' existing platforms.",
+          "lede": "The U.S. Air Force is preparing to test Agility's Digit humanoid on detailed hands-on work in aircraft inspections.",
+          "tags": [
+            "Defense / Security",
+            "Humanoids",
+            "Agility Robotics"
+          ],
+          "analysis": [
+            "The U.S. Air Force will test Agility Robotics' Digit humanoid for hands-on work in aircraft inspections.",
+            "Digit will work alongside Asylon Robotics' existing platforms on tasks that require careful handling.",
+            "The effort is at the testing stage; no timeline, unit count or deployment scale was given."
+          ]
+        }
+      },
+      "id": "f90931b014ffa7777527bd63",
+      "original_title": "U.S. Air Force to test Agility’s Digit humanoid in aircraft inspections",
+      "original_summary": "Agility's Digit humanoid will be handling detailed, hands-on work to complement Asylon Robotics’ existing platforms.",
+      "url": "https://www.therobotreport.com/u-s-air-force-to-test-agilitys-digit-humanoid-in-aircraft-inspections",
+      "source": "The Robot Report",
+      "published": "2026-12-03T22:58:50+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-05/news_images/f90931b014ffa7777527bd63.webp",
+        "width": 1200,
+        "height": 779,
+        "source_url": "https://www.therobotreport.com/u-s-air-force-to-test-agilitys-digit-humanoid-in-aircraft-inspections/",
+        "image_url": "https://www.therobotreport.com/wp-content/uploads/2026/12/agilityrobotics-asylon-featured.jpg",
+        "alt": ""
+      }
+    },
+    {
+      "title": "未经修改的748B参数DeepSeek-v4.1-Flash在单张RTX 4090上运行",
+      "summary": "有报告称，748B参数的DeepSeek-v4.1-Flash模型未经修改即可在单张RTX 4090显卡上运行。",
+      "lede": "748B参数的大模型未经修改就能在单张消费级显卡上跑，这一说法引发关注，但细节和实测仍待补充。",
+      "tags": [
+        "大模型",
+        "本地运行",
+        "RTX 4090"
+      ],
+      "analysis": [
+        "有发布者称，未经修改的748B参数DeepSeek-v4.1-Flash模型能在单张RTX 4090上运行。",
+        "RTX 4090的显存为24GB，远小于748B参数模型按常规精度存储所需的容量，因此这一说法依赖量化或把部分数据放到内存、硬盘等非常规手段。",
+        "目前缺少速度、精度损失和可复现步骤等细节，实际可用性仍待验证。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "未经修改的748B参数DeepSeek-v4.1-Flash在单张RTX 4090上运行",
+          "summary": "有报告称，748B参数的DeepSeek-v4.1-Flash模型未经修改即可在单张RTX 4090显卡上运行。",
+          "lede": "748B参数的大模型未经修改就能在单张消费级显卡上跑，这一说法引发关注，但细节和实测仍待补充。",
+          "tags": [
+            "大模型",
+            "本地运行",
+            "RTX 4090"
+          ],
+          "analysis": [
+            "有发布者称，未经修改的748B参数DeepSeek-v4.1-Flash模型能在单张RTX 4090上运行。",
+            "RTX 4090的显存为24GB，远小于748B参数模型按常规精度存储所需的容量，因此这一说法依赖量化或把部分数据放到内存、硬盘等非常规手段。",
+            "目前缺少速度、精度损失和可复现步骤等细节，实际可用性仍待验证。"
+          ]
+        },
+        "en": {
+          "title": "Unmodified 748B DeepSeek-v4.1-Flash reportedly runs on a single RTX 4090",
+          "summary": "A report claims the 748B-parameter DeepSeek-v4.1-Flash model can run unmodified on a single RTX 4090 graphics card.",
+          "lede": "A claim that a 748B-parameter model runs unmodified on a single consumer GPU is drawing attention, but details and independent tests are still lacking.",
+          "tags": [
+            "large language models",
+            "local inference",
+            "RTX 4090"
+          ],
+          "analysis": [
+            "A poster claims the unmodified 748B-parameter DeepSeek-v4.1-Flash can run on one RTX 4090.",
+            "The RTX 4090 has 24GB of memory, far less than a 748B model needs at normal precision, so the claim depends on quantization or offloading data to system memory or disk.",
+            "Details on speed, accuracy loss and reproducible steps are missing, so real-world usability remains unverified."
+          ]
+        }
+      },
+      "id": "23975f90e8151bd7184b6985",
+      "original_title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+      "original_summary": "",
+      "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+      "source": "Hacker News",
+      "published": "2026-12-03T20:30:54+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 396,
+        "comments": 101
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50751970"
+    },
+    {
+      "title": "Qwen 4 发布：可在设备本地运行的前沿智能",
+      "summary": "阿里发布 Qwen 4，主打在手机等设备上直接运行的前沿智能。",
+      "lede": "阿里发布 Qwen 4，主打设备本地运行。",
+      "tags": [
+        "Qwen 4",
+        "端侧AI",
+        "大模型"
+      ],
+      "analysis": [
+        "阿里发布了 Qwen 4，定位为可在设备本地运行的前沿智能模型。",
+        "目前没有公布模型规模、性能数字或具体支持的设备，实际效果尚待验证。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Qwen 4 发布：可在设备本地运行的前沿智能",
+          "summary": "阿里发布 Qwen 4，主打在手机等设备上直接运行的前沿智能。",
+          "lede": "阿里发布 Qwen 4，主打设备本地运行。",
+          "tags": [
+            "Qwen 4",
+            "端侧AI",
+            "大模型"
+          ],
+          "analysis": [
+            "阿里发布了 Qwen 4，定位为可在设备本地运行的前沿智能模型。",
+            "目前没有公布模型规模、性能数字或具体支持的设备，实际效果尚待验证。"
+          ]
+        },
+        "en": {
+          "title": "Qwen 4 launches with cutting-edge intelligence on-device",
+          "summary": "Alibaba released Qwen 4, pitched as cutting-edge intelligence that runs directly on devices.",
+          "lede": "Alibaba released Qwen 4, built to run on devices.",
+          "tags": [
+            "Qwen 4",
+            "on-device AI",
+            "large models"
+          ],
+          "analysis": [
+            "Alibaba released Qwen 4, positioned as a frontier-intelligence model that runs locally on devices.",
+            "No model size, performance figures or supported devices were disclosed, so real-world results remain unverified."
+          ]
+        }
+      },
+      "id": "5eca8860eaebf67e99754b5d",
+      "original_title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "original_summary": "",
+      "url": "https://huggingface.co/blog/qwen4",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-04T00:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "台积电将对亚利桑那州芯片厂追加1000亿美元投资",
+      "summary": "台积电宣布向其亚利桑那州新芯片工厂再投入1000亿美元。",
+      "lede": "台积电宣布向亚利桑那州芯片工厂追加1000亿美元投资。",
+      "tags": [
+        "人工智能",
+        "企业",
+        "硬件"
+      ],
+      "analysis": [
+        "台积电宣布在亚利桑那州新芯片工厂追加1000亿美元投资。",
+        "这笔资金将扩大该厂的芯片产能，以应对持续增长的芯片需求。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "台积电将对亚利桑那州芯片厂追加1000亿美元投资",
+          "summary": "台积电宣布向其亚利桑那州新芯片工厂再投入1000亿美元。",
+          "lede": "台积电宣布向亚利桑那州芯片工厂追加1000亿美元投资。",
+          "tags": [
+            "人工智能",
+            "企业",
+            "硬件"
+          ],
+          "analysis": [
+            "台积电宣布在亚利桑那州新芯片工厂追加1000亿美元投资。",
+            "这笔资金将扩大该厂的芯片产能，以应对持续增长的芯片需求。"
+          ]
+        },
+        "en": {
+          "title": "TSMC adds $100 billion to Arizona chip factory investment",
+          "summary": "TSMC is putting another $100 billion into its new chip factory in Arizona.",
+          "lede": "TSMC is adding $100 billion to its Arizona chip factory investment.",
+          "tags": [
+            "AI",
+            "Enterprise",
+            "Hardware"
+          ],
+          "analysis": [
+            "TSMC announced an additional $100 billion investment in its new Arizona chip factory.",
+            "The money will expand the plant's chip production capacity to meet growing demand for chips."
+          ]
+        }
+      },
+      "id": "8f8f6c91d5e9bb951bc560a2",
+      "original_title": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+      "original_summary": "You want chips? TSMC is going to pour another $100 billion into its new Arizona chip factory.",
+      "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips",
+      "source": "TechCrunch AI",
+      "published": "2026-12-04T22:07:35+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "谷歌推出AI共创游戏工具Pillowfort",
+      "summary": "谷歌发布实验性AI游戏制作工具Pillowfort，基于Gemini 4模型系列，支持用户构建、迭代并发布2D和3D游戏。",
+      "lede": "谷歌推出实验性AI游戏制作工具Pillowfort，基于Gemini 4模型系列，支持2D和3D游戏的构建、迭代与发布。",
+      "tags": [
+        "AI",
+        "游戏",
+        "谷歌"
+      ],
+      "analysis": [
+        "谷歌发布了名为Pillowfort的实验性AI游戏制作工具，主打与AI“共创”。",
+        "该工具由Gemini 4模型系列驱动，可让用户构建、反复修改并发布2D和3D游戏。",
+        "谷歌称Ustwo等工作室已参与使用，但未披露具体效果数据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "谷歌推出AI共创游戏工具Pillowfort",
+          "summary": "谷歌发布实验性AI游戏制作工具Pillowfort，基于Gemini 4模型系列，支持用户构建、迭代并发布2D和3D游戏。",
+          "lede": "谷歌推出实验性AI游戏制作工具Pillowfort，基于Gemini 4模型系列，支持2D和3D游戏的构建、迭代与发布。",
+          "tags": [
+            "AI",
+            "游戏",
+            "谷歌"
+          ],
+          "analysis": [
+            "谷歌发布了名为Pillowfort的实验性AI游戏制作工具，主打与AI“共创”。",
+            "该工具由Gemini 4模型系列驱动，可让用户构建、反复修改并发布2D和3D游戏。",
+            "谷歌称Ustwo等工作室已参与使用，但未披露具体效果数据。"
+          ]
+        },
+        "en": {
+          "title": "Google launches Pillowfort, an AI co-creation game-making tool",
+          "summary": "Google announced Pillowfort, an experimental AI game-making tool powered by the Gemini 4 model family that lets people build, iterate on, and publish 2D and 3D games.",
+          "lede": "Google has unveiled Pillowfort, an experimental AI game-making tool built on the Gemini 4 model family that supports building, iterating on, and publishing 2D and 3D games.",
+          "tags": [
+            "AI",
+            "Gaming",
+            "Google"
+          ],
+          "analysis": [
+            "Google announced Pillowfort, an experimental AI game-making tool designed for \"co-creation with AI.\"",
+            "Powered by the Gemini 4 model family, the tool lets people build, iterate on, and publish 2D and 3D games.",
+            "Google said studios including Ustwo are involved, but did not disclose specific results or metrics."
+          ]
+        }
+      },
+      "id": "e80007847ac4e2bdf452d533",
+      "original_title": "Google has a new game-making tool for ‘co-creation’ with AI",
+      "original_summary": "Google is announcing a new experimental AI game-making tool called Pillowfort that's designed for \"co-creation with AI,\" according to a blog post. Pillowfort powered by the Gemini 4 model family, and lets people build, iterate on, and publish 2D and 3D games. Google says that studios including Ustwo (which is separate from Monument Valley developer […]",
+      "url": "https://www.theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming",
+      "source": "The Verge AI",
+      "published": "2026-12-03T18:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "Aikido估值翻两番至40亿美元，成为欧洲最有价值的网络安全初创公司",
+      "summary": "Aikido的收入在10个月内增长400%，达到约1亿美元。",
+      "lede": "Aikido估值翻两番至40亿美元，收入10个月增长400%至约1亿美元。",
+      "tags": [
+        "人工智能",
+        "安全",
+        "初创公司"
+      ],
+      "analysis": [
+        "Aikido宣布其估值翻两番至40亿美元，成为欧洲估值最高的网络安全初创公司。",
+        "公司收入在10个月内增长400%，达到约1亿美元。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Aikido估值翻两番至40亿美元，成为欧洲最有价值的网络安全初创公司",
+          "summary": "Aikido的收入在10个月内增长400%，达到约1亿美元。",
+          "lede": "Aikido估值翻两番至40亿美元，收入10个月增长400%至约1亿美元。",
+          "tags": [
+            "人工智能",
+            "安全",
+            "初创公司"
+          ],
+          "analysis": [
+            "Aikido宣布其估值翻两番至40亿美元，成为欧洲估值最高的网络安全初创公司。",
+            "公司收入在10个月内增长400%，达到约1亿美元。"
+          ]
+        },
+        "en": {
+          "title": "Aikido quadruples valuation to $4B, becoming Europe's most valuable cybersecurity startup",
+          "summary": "Aikido's revenue grew 400% in 10 months to about $100 million.",
+          "lede": "Aikido's valuation quadrupled to $4 billion as revenue grew 400% in 10 months to about $100 million.",
+          "tags": [
+            "AI",
+            "Security",
+            "Startups"
+          ],
+          "analysis": [
+            "Aikido said its valuation quadrupled to $4 billion, making it Europe's most valuable cybersecurity startup.",
+            "The company's revenue grew 400% in 10 months to about $100 million."
+          ]
+        }
+      },
+      "id": "c16eeda0ca66cec8a294ceaf",
+      "original_title": "Aikido quadruples its valuation to $4B, becoming Europe’s most valuable cybersecurity startup",
+      "original_summary": "Aikido's revenue has grown 400% in 10 months to about $100 million.",
+      "url": "https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup",
+      "source": "TechCrunch AI",
+      "published": "2026-12-03T16:27:49+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    }
+  ]
+}

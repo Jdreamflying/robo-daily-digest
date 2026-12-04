@@ -1,0 +1,699 @@
+{
+  "date": "2026-12-05",
+  "total_scanned": 103,
+  "total_new": 103,
+  "total_unique": 103,
+  "paper_target_date": "2026-12-02",
+  "paper_source_date": "2026-12-02",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 103,
+  "qualified_count": 103,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Praxis-1：从视频预训练到机器人控制",
+      "summary": "Praxis-1 是一个视觉运动策略，建立在一个 270 亿参数的混合专家视频基础模型之上。一个小的动作专家模块读取视频主干，同时去噪下一段视频和动作，因此动作以模型所想象出的未来为条件。为定位剩余误差，我们在留出的 DROID 窗口上比较从真实未来读出的动作与从想象未来读出的动作，后者误差约为前者的五倍，说明大部分误差来自未来预测而非动作转换，这指向更好的视频预测是下一步提升的来源。来自同一次中期训练较晚检查点的微调模型，在闭环仿真中、在中期训练见过的机器人上以及从未见过的机器人上往往得分更高。对于 DROID 和 YAM 检查点，两个联合去噪步骤就足以在单块 GPU 上实时控制。在 DROID 上微调后，Praxis-1 在发布权重时是 NVIDIA RoboLab-120 排行榜上排名第一的世界动作模型和排名第一的开源机器人基础模型，并且能通过短时间微调适应新机器人。我们以 Apache 2.0 许可证发布四个检查点以及运行、服务、仿真和微调它们的代码。",
+      "lede": "Praxis-1 把 270 亿参数的视频基础模型变成机器人策略：动作以模型想象出的未来为条件，误差分析显示瓶颈在预测未来而非生成动作。",
+      "tags": [
+        "视觉运动策略",
+        "视频基础模型",
+        "机器人基础模型"
+      ],
+      "sections": {
+        "background": "机器人视觉运动策略通常直接从图像映射到动作，缺少对场景未来演化的显式建模。视频基础模型蕴含丰富的物理与场景动态知识，但如何把这种“预测未来”的能力转化为可实时执行的机器人动作，仍是待解问题。Praxis-1 探索以视频预训练为起点、让动作以模型想象出的未来为条件的技术路线，并试图厘清误差究竟来自未来预测还是动作转换。",
+        "conclusion": "在留出的 DROID 窗口上，从想象未来读出的动作误差约为从真实未来读出的五倍，表明主要误差来自未来预测而非动作生成。来自同一次中期训练较晚检查点的微调模型，在闭环仿真、中期训练见过的机器人和从未见过的机器人上往往得分更高。在 DROID 上微调后，Praxis-1 在发布权重时位列 NVIDIA RoboLab-120 排行榜的世界动作模型第一和开源机器人基础模型第一，并能通过短时间微调适应新机器人。",
+        "method": "输入是机器人观测，模型据此同时去噪下一段视频和对应的动作块。核心是一个 270 亿参数的混合专家视频基础模型作为主干，配一个小的动作专家模块读取主干表示，使动作以模型想象出的未来为条件。为定位误差来源，作者在留出的 DROID 窗口上分别从真实未来和想象未来读出动作并比较误差。实时性方面，DROID 和 YAM 检查点只需两个联合去噪步骤即可在单块 GPU 上运行。已验证的改进来自同一次中期训练中较晚检查点的微调，其在闭环仿真和新旧机器人上得分更高。",
+        "takeaways": "若要在真实机器人上部署，需要单块 GPU 支撑两个联合去噪步骤的实时推理，并具备目标机器人的少量演示数据用于短时间微调。该方法适合需要预判场景演化的操作任务，例如在 DROID 类平台或 YAM 平台上执行抓取与操作。距离更广泛的真机部署，还缺对更多机器人形态和更长任务时程的验证，以及视频预测质量提升能否直接转化为闭环性能的进一步证据。材料报告的排行榜与仿真结果仅限于其设定，不应外推为普遍优于旧方法。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Praxis-1：从视频预训练到机器人控制",
+          "summary": "Praxis-1 是一个视觉运动策略，建立在一个 270 亿参数的混合专家视频基础模型之上。一个小的动作专家模块读取视频主干，同时去噪下一段视频和动作，因此动作以模型所想象出的未来为条件。为定位剩余误差，我们在留出的 DROID 窗口上比较从真实未来读出的动作与从想象未来读出的动作，后者误差约为前者的五倍，说明大部分误差来自未来预测而非动作转换，这指向更好的视频预测是下一步提升的来源。来自同一次中期训练较晚检查点的微调模型，在闭环仿真中、在中期训练见过的机器人上以及从未见过的机器人上往往得分更高。对于 DROID 和 YAM 检查点，两个联合去噪步骤就足以在单块 GPU 上实时控制。在 DROID 上微调后，Praxis-1 在发布权重时是 NVIDIA RoboLab-120 排行榜上排名第一的世界动作模型和排名第一的开源机器人基础模型，并且能通过短时间微调适应新机器人。我们以 Apache 2.0 许可证发布四个检查点以及运行、服务、仿真和微调它们的代码。",
+          "lede": "Praxis-1 把 270 亿参数的视频基础模型变成机器人策略：动作以模型想象出的未来为条件，误差分析显示瓶颈在预测未来而非生成动作。",
+          "tags": [
+            "视觉运动策略",
+            "视频基础模型",
+            "机器人基础模型"
+          ],
+          "sections": {
+            "background": "机器人视觉运动策略通常直接从图像映射到动作，缺少对场景未来演化的显式建模。视频基础模型蕴含丰富的物理与场景动态知识，但如何把这种“预测未来”的能力转化为可实时执行的机器人动作，仍是待解问题。Praxis-1 探索以视频预训练为起点、让动作以模型想象出的未来为条件的技术路线，并试图厘清误差究竟来自未来预测还是动作转换。",
+            "conclusion": "在留出的 DROID 窗口上，从想象未来读出的动作误差约为从真实未来读出的五倍，表明主要误差来自未来预测而非动作生成。来自同一次中期训练较晚检查点的微调模型，在闭环仿真、中期训练见过的机器人和从未见过的机器人上往往得分更高。在 DROID 上微调后，Praxis-1 在发布权重时位列 NVIDIA RoboLab-120 排行榜的世界动作模型第一和开源机器人基础模型第一，并能通过短时间微调适应新机器人。",
+            "method": "输入是机器人观测，模型据此同时去噪下一段视频和对应的动作块。核心是一个 270 亿参数的混合专家视频基础模型作为主干，配一个小的动作专家模块读取主干表示，使动作以模型想象出的未来为条件。为定位误差来源，作者在留出的 DROID 窗口上分别从真实未来和想象未来读出动作并比较误差。实时性方面，DROID 和 YAM 检查点只需两个联合去噪步骤即可在单块 GPU 上运行。已验证的改进来自同一次中期训练中较晚检查点的微调，其在闭环仿真和新旧机器人上得分更高。",
+            "takeaways": "若要在真实机器人上部署，需要单块 GPU 支撑两个联合去噪步骤的实时推理，并具备目标机器人的少量演示数据用于短时间微调。该方法适合需要预判场景演化的操作任务，例如在 DROID 类平台或 YAM 平台上执行抓取与操作。距离更广泛的真机部署，还缺对更多机器人形态和更长任务时程的验证，以及视频预测质量提升能否直接转化为闭环性能的进一步证据。材料报告的排行榜与仿真结果仅限于其设定，不应外推为普遍优于旧方法。"
+          }
+        },
+        "en": {
+          "title": "Praxis-1: From Video Pretraining to Robot Control",
+          "summary": "Praxis-1 is a visuomotor policy built on a 27B-parameter mixture-of-experts video foundation model. A small action expert reads the video backbone while both denoise the next chunk of video and actions, so actions are conditioned on the future the model imagines. To locate the remaining error, we compare actions read off the true future with actions read off the imagined one on held-out DROID windows; the error is about five times larger with the imagined future, so most of it comes from predicting the future rather than turning it into actions, pointing to better video prediction as the source of the next gains. Fine-tunes from later checkpoints of one mid-training run tend to score higher in closed-loop simulation, on a robot seen in mid-training and on one never seen. For the DROID and YAM checkpoints, two joint denoising steps suffice for real-time control on a single GPU. Fine-tuned on DROID, Praxis-1 is the top world action model and the top open-source robot foundation model on NVIDIA's RoboLab-120 leaderboard at the time the weights were published, and it adapts to new robots with a short fine-tune. Four checkpoints and code to run, serve, simulate and fine-tune them are released under the Apache 2.0 license.",
+          "lede": "Praxis-1 turns a 27B-parameter video foundation model into a robot policy: actions are conditioned on the future the model imagines, and error analysis shows the bottleneck is predicting that future, not generating actions.",
+          "tags": [
+            "visuomotor policy",
+            "video foundation model",
+            "robot foundation model"
+          ],
+          "sections": {
+            "background": "Robot visuomotor policies typically map images directly to actions without explicitly modeling how the scene will evolve. Video foundation models carry rich knowledge of physics and scene dynamics, but turning this future-prediction ability into real-time robot actions remains an open problem. Praxis-1 explores a route that starts from video pretraining and conditions actions on the future the model imagines, and it tries to separate whether error comes from future prediction or from action conversion.",
+            "conclusion": "On held-out DROID windows, actions read off the imagined future have about five times the error of actions read off the true future, indicating that most error comes from future prediction rather than action generation. Fine-tunes from later checkpoints of one mid-training run tend to score higher in closed-loop simulation, on a robot seen in mid-training and on one never seen. Fine-tuned on DROID, Praxis-1 is the top world action model and the top open-source robot foundation model on NVIDIA's RoboLab-120 leaderboard at the time the weights were published, and it adapts to new robots with a short fine-tune.",
+            "method": "The input is robot observation, from which the model jointly denoises the next chunk of video and the corresponding action chunk. The core is a 27B-parameter mixture-of-experts video foundation model as the backbone, paired with a small action expert that reads the backbone representation so that actions are conditioned on the imagined future. To locate error, the authors read actions off the true future and off the imagined future on held-out DROID windows and compare their errors. For real-time operation, the DROID and YAM checkpoints need only two joint denoising steps on a single GPU. The verified improvement comes from fine-tuning later checkpoints of one mid-training run, which score higher in closed-loop simulation and on both seen and unseen robots.",
+            "takeaways": "Deploying on a real robot would require a single GPU that sustains two joint denoising steps for real-time inference, plus a small set of demonstrations on the target robot for a short fine-tune. The approach suits manipulation tasks that benefit from anticipating scene evolution, for example grasping and manipulation on DROID-class or YAM platforms. Broader real-robot deployment still lacks validation across more robot embodiments and longer task horizons, as well as further evidence that better video prediction directly translates into closed-loop performance. The reported leaderboard and simulation results are limited to their setting and should not be generalized as broadly outperforming prior methods."
+          }
+        }
+      },
+      "id": "2612.04352",
+      "original_title": "Praxis-1: From Video Pretraining to Robot Control",
+      "original_summary": "Praxis-1 is a visuomotor policy built on a 27B-parameter mixture-of-experts video foundation model. A small action expert reads the video backbone while both denoise the next chunk of video and actions, so the actions are conditioned on the future the model imagines. To locate the remaining error, we compare actions read off the true future with actions read off the imagined one on held-out DROID windows. The error is about five times larger with the imagined future, so most of it comes from predicting the future, not from turning it into actions, which points to better video prediction as the source of the next gains. Fine-tunes from later checkpoints of one mid-training run tend to score higher in closed-loop simulation, on a robot seen in mid-training and on one never seen. For the DROID and YAM checkpoints, two joint denoising steps are enough for real-time control on a single GPU. Fine-tuned on DROID, Praxis-1 is the top world action model and the top open-source robot foundation model on NVIDIA's RoboLab-120 leaderboard at the time we published the weights, and it adapts to new robots with a short fine-tune. We release four checkpoints and the code to run, serve, simulate and fine-tune them under the Apache 2.0 license.",
+      "url": "https://arxiv.org/abs/2612.04352v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-02T18:59:18+00:00",
+      "authors": [
+        "Aarush Gupta",
+        "Anastasis Germanidis",
+        "Andy Chen",
+        "Anton Pankratov",
+        "Áron Filkey",
+        "Baptiste Bellot-Gurlet",
+        "Cindy Wang",
+        "Cole Garry",
+        "Daniel Mendelevitch",
+        "Ethan Rosenthal",
+        "Georgy Savva",
+        "Hui Zhang",
+        "Jill Couser",
+        "Jimei Yang",
+        "Kyra Mozley",
+        "Lucas Kabela",
+        "Omar El Khalifi",
+        "Oscar Fossey",
+        "Pablo Pernías",
+        "Pedro Gengo",
+        "Piero Esposito",
+        "Rik Heijdens",
+        "Tarek Ayed",
+        "Thomas Rossi",
+        "Wei Zhang",
+        "Yassine Tahi",
+        "Ziyi Tang"
+      ],
+      "score": 5,
+      "versioned_id": "2612.04352v1",
+      "figure": {
+        "path": "./data/2026-12-05/figures/2612.04352.webp",
+        "caption": "Figure 4: Praxis-1 fine-tuned on RT-1, in control of the Google robot in SimplerEnv (simulation, head camera): one episode each of three tasks, frames from start to end. Selected episodes; success rates are in Table 4."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.04352"
+    },
+    {
+      "title": "EmbodiVerse：面向开放世界具身形态的通用物理智能基准",
+      "summary": "现有物理智能基准多集中于少数机器人平台和活动类型，难以评估在意外条件下使用陌生具身形态的能力。作者提出 EmbodiVerse，这是首个聚焦开放世界具身形态与任务场景的大规模基准，包含覆盖 143 种具身形态的 1000 个任务，任务源自真实场景并通过完整的真实到仿真（real-to-sim）流程构建。除理想工况外，该基准还引入实际部署中的干扰，评估对配置信息缺失、传感器故障和执行器故障的适应能力。大量实验显示，前沿基础模型在跨多种形态执行操作与运动时表现出新兴的具身意识与在线辨识能力；但将这种理解转化为可靠、安全的动作，在精确接触控制和持续动态稳定方面仍具挑战。",
+      "lede": "一个覆盖 143 种具身形态、1000 个任务的大规模仿真基准，把配置缺失与传感器、执行器故障纳入评测，检验基础模型能否在陌生身体和异常条件下可靠行动。",
+      "tags": [
+        "开放世界具身基准",
+        "物理智能评测",
+        "真实到仿真"
+      ],
+      "sections": {
+        "background": "物理智能（让机器人在物理世界中感知与行动的人工智能）的评测长期集中在少数机器人平台和有限活动上，无法反映模型在陌生具身形态（embodiment，即机器人的身体结构与传感器执行器配置）和意外工况下的表现。真实部署中常出现配置信息缺失、传感器故障和执行器故障，而现有基准很少系统覆盖这些情况，导致对通用物理智能的评估存在明显盲区。",
+        "conclusion": "EmbodiVerse 包含 1000 个任务、覆盖 143 种具身形态，任务来自真实场景并经真实到仿真流程构建，同时加入配置信息缺失、传感器故障与执行器故障等部署干扰。实验表明，前沿基础模型在跨形态操作与运动任务中展现出新兴的具身意识和在线辨识能力，但把这种理解转化为可靠、安全的动作仍有困难，尤其在精确接触控制和持续动态稳定方面。结论适用于该基准所报告的仿真设定与故障注入条件，尚未给出真机部署验证。",
+        "method": "输入是来自真实场景、经真实到仿真流程构建的 1000 个任务，覆盖 143 种具身形态，并在理想工况之外注入配置信息缺失、传感器故障和执行器故障等干扰。基准按开放世界具身形态与任务场景组织评测，让同一模型在多种形态和异常条件下接受操作与运动任务测试。实验观察到的改进主要体现在前沿基础模型自发表现出的具身意识与在线辨识能力，即模型能根据交互推断自身形态与状态。材料未提供与旧基准的对照证据，因此这些表现应理解为设计动机下的观察结果，而非已证实的全面优越性。",
+        "takeaways": "若要在多形态机器人（如不同构型的操作臂、足式或轮式平台）上评估通用策略，EmbodiVerse 可作为覆盖 143 种形态和 1000 个任务的仿真测试平台，但需要先具备真实到仿真的资产构建流程与故障注入能力。对精确接触控制和持续动态稳定要求高的场景（如装配、抓取、动态行走），现有前沿模型仍可能不可靠，需额外验证安全动作输出。距离真机部署还缺真实硬件上的验证，尤其是传感器与执行器故障条件下的在线辨识与恢复能力。实测结论仅限材料报告的仿真设定与干扰类型。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "EmbodiVerse：面向开放世界具身形态的通用物理智能基准",
+          "summary": "现有物理智能基准多集中于少数机器人平台和活动类型，难以评估在意外条件下使用陌生具身形态的能力。作者提出 EmbodiVerse，这是首个聚焦开放世界具身形态与任务场景的大规模基准，包含覆盖 143 种具身形态的 1000 个任务，任务源自真实场景并通过完整的真实到仿真（real-to-sim）流程构建。除理想工况外，该基准还引入实际部署中的干扰，评估对配置信息缺失、传感器故障和执行器故障的适应能力。大量实验显示，前沿基础模型在跨多种形态执行操作与运动时表现出新兴的具身意识与在线辨识能力；但将这种理解转化为可靠、安全的动作，在精确接触控制和持续动态稳定方面仍具挑战。",
+          "lede": "一个覆盖 143 种具身形态、1000 个任务的大规模仿真基准，把配置缺失与传感器、执行器故障纳入评测，检验基础模型能否在陌生身体和异常条件下可靠行动。",
+          "tags": [
+            "开放世界具身基准",
+            "物理智能评测",
+            "真实到仿真"
+          ],
+          "sections": {
+            "background": "物理智能（让机器人在物理世界中感知与行动的人工智能）的评测长期集中在少数机器人平台和有限活动上，无法反映模型在陌生具身形态（embodiment，即机器人的身体结构与传感器执行器配置）和意外工况下的表现。真实部署中常出现配置信息缺失、传感器故障和执行器故障，而现有基准很少系统覆盖这些情况，导致对通用物理智能的评估存在明显盲区。",
+            "conclusion": "EmbodiVerse 包含 1000 个任务、覆盖 143 种具身形态，任务来自真实场景并经真实到仿真流程构建，同时加入配置信息缺失、传感器故障与执行器故障等部署干扰。实验表明，前沿基础模型在跨形态操作与运动任务中展现出新兴的具身意识和在线辨识能力，但把这种理解转化为可靠、安全的动作仍有困难，尤其在精确接触控制和持续动态稳定方面。结论适用于该基准所报告的仿真设定与故障注入条件，尚未给出真机部署验证。",
+            "method": "输入是来自真实场景、经真实到仿真流程构建的 1000 个任务，覆盖 143 种具身形态，并在理想工况之外注入配置信息缺失、传感器故障和执行器故障等干扰。基准按开放世界具身形态与任务场景组织评测，让同一模型在多种形态和异常条件下接受操作与运动任务测试。实验观察到的改进主要体现在前沿基础模型自发表现出的具身意识与在线辨识能力，即模型能根据交互推断自身形态与状态。材料未提供与旧基准的对照证据，因此这些表现应理解为设计动机下的观察结果，而非已证实的全面优越性。",
+            "takeaways": "若要在多形态机器人（如不同构型的操作臂、足式或轮式平台）上评估通用策略，EmbodiVerse 可作为覆盖 143 种形态和 1000 个任务的仿真测试平台，但需要先具备真实到仿真的资产构建流程与故障注入能力。对精确接触控制和持续动态稳定要求高的场景（如装配、抓取、动态行走），现有前沿模型仍可能不可靠，需额外验证安全动作输出。距离真机部署还缺真实硬件上的验证，尤其是传感器与执行器故障条件下的在线辨识与恢复能力。实测结论仅限材料报告的仿真设定与干扰类型。"
+          }
+        },
+        "en": {
+          "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+          "summary": "Existing benchmarks for physical AI remain concentrated on a narrow range of robotic platforms and activities, limiting their ability to assess unfamiliar embodiment use in unexpected conditions. The authors introduce EmbodiVerse, the first large-scale benchmark focused on open-world embodiments and task scenarios. It comprises 1,000 tasks spanning 143 embodiments, derived from real-world scenarios and constructed through a comprehensive real-to-sim pipeline. Beyond ideal operating conditions, EmbodiVerse incorporates disruptions encountered in practical deployment, evaluating adaptation to missing configuration information, sensor faults, and actuator faults. Extensive experiments reveal emerging embodiment awareness and online identification as frontier foundation models perform manipulation and locomotion across diverse morphologies. Yet translating this understanding into reliable, safe action remains challenging for precise contact control and continuous dynamic stabilization.",
+          "lede": "A large-scale simulated benchmark with 1,000 tasks across 143 embodiments adds missing-configuration, sensor-fault, and actuator-fault conditions to test whether foundation models can act reliably in unfamiliar bodies and abnormal conditions.",
+          "tags": [
+            "Open-World Embodiment Benchmark",
+            "Physical AI Evaluation",
+            "Real-to-Sim"
+          ],
+          "sections": {
+            "background": "Benchmarks for physical AI (AI that perceives and acts in the physical world) have long concentrated on a narrow set of robotic platforms and activities, so they cannot reflect how models behave with unfamiliar embodiments (a robot's body structure and sensor-actuator configuration) or under unexpected conditions. Real deployments often involve missing configuration information, sensor faults, and actuator faults, yet existing benchmarks rarely cover these cases systematically, leaving a clear blind spot in assessing general physical intelligence.",
+            "conclusion": "EmbodiVerse contains 1,000 tasks spanning 143 embodiments, derived from real-world scenarios and built through a real-to-sim pipeline, with deployment disruptions including missing configuration information, sensor faults, and actuator faults. Experiments show that frontier foundation models exhibit emerging embodiment awareness and online identification across morphologies in manipulation and locomotion, but translating this understanding into reliable, safe action remains difficult, especially for precise contact control and continuous dynamic stabilization. These conclusions apply to the simulated settings and fault-injection conditions reported in the material; no real-robot deployment validation is provided.",
+            "method": "The input is a set of 1,000 tasks derived from real-world scenarios and built through a real-to-sim pipeline, covering 143 embodiments, with disruptions such as missing configuration information, sensor faults, and actuator faults added beyond ideal conditions. The benchmark organizes evaluation around open-world embodiments and task scenarios, testing the same model on manipulation and locomotion tasks across many morphologies and abnormal conditions. The improvements observed in experiments are mainly the embodiment awareness and online identification that frontier foundation models exhibit spontaneously, inferring their own morphology and state from interaction. The material provides no controlled comparison against prior benchmarks, so these observations should be read as results motivated by the design rather than demonstrated overall superiority.",
+            "takeaways": "To evaluate generalist policies on multi-morphology robots such as manipulators of different configurations and legged or wheeled platforms, EmbodiVerse can serve as a simulated testbed covering 143 embodiments and 1,000 tasks, provided a real-to-sim asset pipeline and fault injection are available. For scenarios demanding precise contact control and continuous dynamic stabilization, such as assembly, grasping, and dynamic walking, current frontier models may still be unreliable and require extra validation of safe action outputs. Real-robot deployment still lacks validation on physical hardware, particularly online identification and recovery under sensor and actuator faults. The reported findings are limited to the simulated settings and disruption types described in the material."
+          }
+        }
+      },
+      "id": "2612.04362",
+      "original_title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+      "original_summary": "Existing benchmarks for physical AI remain concentrated on a narrow range of robotic platforms and activities, limiting their ability to assess unfamiliar embodiment use in unexpected conditions. We introduce EmbodiVerse, the first large-scale benchmark focused on open-world embodiments and task scenarios. It comprises 1,000 tasks spanning 143 embodiments, derived from real-world scenarios and constructed through a comprehensive real-to-sim pipeline. Beyond ideal operating conditions, EmbodiVerse incorporates disruptions encountered in practical deployment, evaluating adaptation to missing configuration information, sensor faults, and actuator faults. Extensive experiments reveal emerging embodiment awareness and online identification as frontier foundation models perform manipulation and locomotion across diverse morphologies. Yet translating this understanding into reliable, safe action remains challenging for precise contact control and continuous dynamic stabilization. By open-sourcing EmbodiVerse, we provide a shared platform for advancing physical AI in the open world.",
+      "url": "https://arxiv.org/abs/2612.04362v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-02T18:59:55+00:00",
+      "authors": [
+        "Chengyang Li",
+        "Bai Xu",
+        "Chi Su",
+        "Anqi Li",
+        "Haowen Sun",
+        "Kui Wu",
+        "Li Lin",
+        "Yiming Shi",
+        "Jinshan Ren",
+        "Fengrui Tian",
+        "Chenhao Li",
+        "Maximilian Schmitz",
+        "Zhiyang Dou",
+        "Zhen Wu",
+        "Zihan Wang",
+        "Shuangyu Xie",
+        "Kaiyuan Chen",
+        "Yuxin Chen",
+        "Thomas Tian",
+        "Boris Ivanovic",
+        "Yi Ru Wang",
+        "Kolento Hou",
+        "Yuxuan Kuang",
+        "Xiangtong Yao",
+        "Yi Xie",
+        "Jiahui Lei",
+        "Wentao Zhu",
+        "Yizhou Wang",
+        "Yueqi Duan",
+        "Mingsheng Long",
+        "Mingyu Ding",
+        "Alois Knoll",
+        "Jan Peters",
+        "Danica Kragic",
+        "Aude Billard",
+        "Robert Katzschmann",
+        "Dhruv Shah",
+        "Wojciech Matusik",
+        "Marco Pavone",
+        "Abhishek Gupta",
+        "Dieter Fox",
+        "Masayoshi Tomizuka",
+        "Ken Goldberg",
+        "Jitendra Malik",
+        "Zhaoshuo Li",
+        "C. Karen Liu",
+        "Jiajun Wu",
+        "Jianfei Yang",
+        "Shuran Song",
+        "Linxi \"Jim\" Fan",
+        "Ming-Yu Liu",
+        "Pieter Abbeel",
+        "Jialong Wu",
+        "Fangfu Liu",
+        "Jiangran Lyu"
+      ],
+      "score": 4,
+      "versioned_id": "2612.04362v1",
+      "figure": {
+        "path": "./data/2026-12-05/figures/2612.04362.webp",
+        "caption": "Figure 9: Qualitative analysis of locomotion. The panels show a soft robot in a pipe, quadruped fall recovery, and instability in an aerial vehicle and a humanoid."
+      },
+      "attention": {
+        "hf_upvotes": 215,
+        "hf_comments": 2,
+        "github_stars": 100,
+        "github_url": "https://github.com/mirros-lab/embodiverse"
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.04362"
+    },
+    {
+      "title": "MemE-WAM：融合多尺度上下文与潜在转移监督的记忆高效世界动作模型",
+      "summary": "世界动作模型（WAM，用视频式预测辅助机器人动作生成的一类模型）在机器人操作上表现亮眼，但对历史观测的利用有限，导致依赖记忆的任务表现不佳。保留大量历史会带来高昂计算开销，而过度压缩又可能丢失关键的时间动态与细粒度空间细节。为此，作者提出 MemE-WAM：一种记忆高效的世界动作模型，结合多尺度视觉上下文与潜在转移（LT）监督。其多尺度表示对近期观测保留较高的时空分辨率，对久远历史逐步压缩，从而高效建模长期上下文。关键设计是：不再联合生成潜在动作用于策略推理，而是用一个仅在训练阶段使用的潜在动作专家预测过去与未来的转移，塑造压缩后的历史表示以保留任务相关的时空信息，且不增加推理时计算。实验显示，该方法在 RMBench 上达到 87.0%，在 RoboMME 上达到 69.5%，并在真实世界操作任务上表现良好。在动作块推理上，MemE-WAM 默认比 LingBot-VA 快 2.8 倍，两者采用相同优化时快 4.0 倍。这些结果说明，经 LT 监督的多尺度记忆对高效长程机器人操作是有效的。",
+      "lede": "MemE-WAM 用多尺度历史压缩加训练期潜在转移监督，在控制计算成本的同时提升依赖记忆的机器人操作表现。",
+      "tags": [
+        "世界动作模型",
+        "机器人操作",
+        "长程记忆"
+      ],
+      "sections": {
+        "background": "机器人操作中的世界动作模型通常只依赖当前或极短的观测窗口，面对需要回忆先前场景状态的任务时容易失效。直接保留长历史会显著增加计算与存储成本，而简单压缩历史又可能抹掉对决策关键的时间动态和空间细节，因此需要在“记得住”和“算得起”之间找到平衡。",
+        "conclusion": "MemE-WAM 在 RMBench 上取得 87.0%、在 RoboMME 上取得 69.5%，并在真实世界操作任务上表现良好。动作块推理时，它默认比 LingBot-VA 快 2.8 倍，在两者使用相同优化时快 4.0 倍。这些结果支持“多尺度记忆加潜在转移监督”在长程操作中的有效性，但结论限于材料所报告的基准与真机设定。",
+        "method": "输入是机器人历史观测序列，模型将其组织为多尺度视觉表示：近期帧保留较高的时空分辨率，久远帧则被逐步压缩，以控制长上下文成本。训练阶段引入一个仅用于训练的潜在动作专家，由它预测过去与未来的潜在转移，并用该监督信号塑造压缩后的历史表示，使其保留任务相关的时空信息。推理时不再联合生成潜在动作，因此不增加额外计算；动作块推理的加速即来自这一设计。材料未提供与旧方法在同等条件下的逐项对照，故其改进来源应理解为设计动机与所报告基准结果的结合。",
+        "takeaways": "若要在需要回忆先前状态的桌面抓取、装配或移动操作中使用 MemE-WAM，需要具备可连续采集历史观测的相机与机器人平台，并按多尺度方式缓存近期与久远帧。训练阶段还需能构造过去与未来转移的监督信号，这通常要求较完整的示范或交互数据。距离真机部署，仍缺少在更多真实场景、不同任务长度与硬件条件下的验证；现有 87.0%、69.5% 与 2.8 倍、4.0 倍加速仅适用于材料报告的设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "MemE-WAM：融合多尺度上下文与潜在转移监督的记忆高效世界动作模型",
+          "summary": "世界动作模型（WAM，用视频式预测辅助机器人动作生成的一类模型）在机器人操作上表现亮眼，但对历史观测的利用有限，导致依赖记忆的任务表现不佳。保留大量历史会带来高昂计算开销，而过度压缩又可能丢失关键的时间动态与细粒度空间细节。为此，作者提出 MemE-WAM：一种记忆高效的世界动作模型，结合多尺度视觉上下文与潜在转移（LT）监督。其多尺度表示对近期观测保留较高的时空分辨率，对久远历史逐步压缩，从而高效建模长期上下文。关键设计是：不再联合生成潜在动作用于策略推理，而是用一个仅在训练阶段使用的潜在动作专家预测过去与未来的转移，塑造压缩后的历史表示以保留任务相关的时空信息，且不增加推理时计算。实验显示，该方法在 RMBench 上达到 87.0%，在 RoboMME 上达到 69.5%，并在真实世界操作任务上表现良好。在动作块推理上，MemE-WAM 默认比 LingBot-VA 快 2.8 倍，两者采用相同优化时快 4.0 倍。这些结果说明，经 LT 监督的多尺度记忆对高效长程机器人操作是有效的。",
+          "lede": "MemE-WAM 用多尺度历史压缩加训练期潜在转移监督，在控制计算成本的同时提升依赖记忆的机器人操作表现。",
+          "tags": [
+            "世界动作模型",
+            "机器人操作",
+            "长程记忆"
+          ],
+          "sections": {
+            "background": "机器人操作中的世界动作模型通常只依赖当前或极短的观测窗口，面对需要回忆先前场景状态的任务时容易失效。直接保留长历史会显著增加计算与存储成本，而简单压缩历史又可能抹掉对决策关键的时间动态和空间细节，因此需要在“记得住”和“算得起”之间找到平衡。",
+            "conclusion": "MemE-WAM 在 RMBench 上取得 87.0%、在 RoboMME 上取得 69.5%，并在真实世界操作任务上表现良好。动作块推理时，它默认比 LingBot-VA 快 2.8 倍，在两者使用相同优化时快 4.0 倍。这些结果支持“多尺度记忆加潜在转移监督”在长程操作中的有效性，但结论限于材料所报告的基准与真机设定。",
+            "method": "输入是机器人历史观测序列，模型将其组织为多尺度视觉表示：近期帧保留较高的时空分辨率，久远帧则被逐步压缩，以控制长上下文成本。训练阶段引入一个仅用于训练的潜在动作专家，由它预测过去与未来的潜在转移，并用该监督信号塑造压缩后的历史表示，使其保留任务相关的时空信息。推理时不再联合生成潜在动作，因此不增加额外计算；动作块推理的加速即来自这一设计。材料未提供与旧方法在同等条件下的逐项对照，故其改进来源应理解为设计动机与所报告基准结果的结合。",
+            "takeaways": "若要在需要回忆先前状态的桌面抓取、装配或移动操作中使用 MemE-WAM，需要具备可连续采集历史观测的相机与机器人平台，并按多尺度方式缓存近期与久远帧。训练阶段还需能构造过去与未来转移的监督信号，这通常要求较完整的示范或交互数据。距离真机部署，仍缺少在更多真实场景、不同任务长度与硬件条件下的验证；现有 87.0%、69.5% 与 2.8 倍、4.0 倍加速仅适用于材料报告的设定。"
+          }
+        },
+        "en": {
+          "title": "MemE-WAM: Memory-Efficient World Action Models with Multiscale Context and Latent Transition Supervision",
+          "summary": "World action models (WAMs), which use video-like prediction to assist robot action generation, have shown promise in robotic manipulation, but their limited use of historical observations hurts performance on memory-dependent tasks. Keeping extensive history is computationally expensive, while aggressive compression can discard crucial temporal dynamics and fine-grained spatial details. The authors propose MemE-WAM, a memory-efficient world action model that combines multiscale visual context with latent transition (LT) supervision. Its multiscale representation keeps recent observations at higher spatiotemporal resolution while progressively compressing distant history, enabling efficient long-term context modeling. Crucially, instead of jointly generating latent actions for policy inference, a training-only latent-action expert predicts past and future transitions, shaping compressed historical representations to retain task-relevant spatiotemporal information without extra inference-time computation. Experiments report 87.0% on RMBench, 69.5% on RoboMME, and strong performance on real-world manipulation tasks. For action-chunk inference, MemE-WAM is 2.8x faster than LingBot-VA by default and 4.0x faster when both use the same optimizations. These results highlight the effectiveness of LT-supervised multiscale memory for efficient long-horizon robotic manipulation.",
+          "lede": "MemE-WAM combines multiscale history compression with training-time latent transition supervision to improve memory-dependent robotic manipulation while controlling compute cost.",
+          "tags": [
+            "world action models",
+            "robotic manipulation",
+            "long-horizon memory"
+          ],
+          "sections": {
+            "background": "World action models for robotic manipulation often rely on current or very short observation windows and degrade on tasks that require recalling earlier scene states. Retaining long history raises computation and storage costs, while naive compression can erase temporal dynamics and spatial details that matter for decisions, so a balance is needed between remembering and affording.",
+            "conclusion": "MemE-WAM reaches 87.0% on RMBench and 69.5% on RoboMME, and performs well on real-world manipulation tasks. For action-chunk inference it is 2.8x faster than LingBot-VA by default and 4.0x faster when both use the same optimizations. These results support multiscale memory with latent transition supervision for long-horizon manipulation, but the conclusions are limited to the benchmarks and real-world settings reported in the material.",
+            "method": "The input is a sequence of robot observations, organized into a multiscale visual representation: recent frames keep higher spatiotemporal resolution while distant frames are progressively compressed to bound long-context cost. During training, a latent-action expert used only in training predicts past and future latent transitions, and this supervision shapes the compressed historical representations to retain task-relevant spatiotemporal information. At inference, latent actions are no longer jointly generated, so no extra computation is added; the reported action-chunk speedup follows from this design. The material provides no item-by-item comparison against prior methods under identical conditions, so the improvement should be read as a combination of design motivation and the reported benchmark results.",
+            "takeaways": "Using MemE-WAM for tabletop grasping, assembly, or mobile manipulation that requires recalling earlier states would need cameras and a robot platform that continuously collect observations, plus multiscale caching of recent and distant frames. Training also requires supervision signals for past and future transitions, which typically demands fairly complete demonstration or interaction data. Before real-world deployment, validation is still missing across more real scenes, task lengths, and hardware conditions; the reported 87.0%, 69.5%, and 2.8x/4.0x speedups apply only to the settings in the material."
+          }
+        }
+      },
+      "id": "2612.03426",
+      "original_title": "MemE-WAM: Memory-Efficient World Action Models with Multiscale Context and Latent Transition Supervision",
+      "original_summary": "World action models (WAMs) have demonstrated promising capabilities in robotic manipulation, yet their limited access to historical observations hinders performance on memory-dependent tasks. Retaining extensive history incurs substantial computational costs, while aggressive compression risks discarding crucial temporal dynamics and fine-grained spatial details. To address these challenges, we propose MemE-WAM, a memory-efficient world action model that combines multiscale visual context with latent transition (LT) supervision. Our multiscale representation preserves recent observations at higher spatiotemporal resolutions while progressively compressing distant history, enabling efficient long-term context modeling. Crucially, rather than jointly generating latent actions for policy inference, we employ a training-only latent-action expert to predict past and future transitions, shaping compressed historical representations to retain task-relevant spatiotemporal information without additional inference-time computation. Extensive experiments demonstrate strong performance on RMBench (87.0%), RoboMME (69.5%), and real-world manipulation tasks. For action-chunk inference, MemE-WAM achieves a 2.8$\\times$ speedup over LingBot-VA by default and a 4.0$\\times$ speedup when both models use the same optimizations. These results highlight the effectiveness of LT-supervised multiscale memory for efficient long-horizon robotic manipulation.",
+      "url": "https://arxiv.org/abs/2612.03426v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-02T08:55:40+00:00",
+      "authors": [
+        "Mingxin Wang",
+        "Enyi Wang",
+        "Yikun Wang",
+        "Haoning Wu",
+        "Chuxi Xu",
+        "Bowen Jing",
+        "Bin Qian",
+        "Yingdong Hu",
+        "Yan Wang",
+        "Houde Liu"
+      ],
+      "score": 4,
+      "versioned_id": "2612.03426v1",
+      "figure": {
+        "path": "./data/2026-12-05/figures/2612.03426.webp",
+        "caption": "Figure 4: Real-world evaluation of MemE-WAM on three memory-dependent tasks."
+      },
+      "attention": {
+        "hf_upvotes": 6,
+        "hf_comments": 2
+      },
+      "code_url": null,
+      "project_url": "https://thu-wangmx.github.io/MemE-WAM/",
+      "pdf_url": "https://arxiv.org/pdf/2612.03426"
+    },
+    {
+      "title": "新造人形机器人仿真到真机迁移的关键要素",
+      "summary": "研究以自建固件与训练流程的开源人形机器人 Asimov 1 为对象，梳理从零搭建人形机器人时，仿真到真机迁移中哪些接口与训练选择决定成败，并指出哪些不匹配必须显式建模而非随机化。各层匹配后，单一策略无需逐机调参即可迁移到三台独立装配的整机，实现能承受踢扰的全向行走，并在四种地面保持稳定。",
+      "lede": "自建固件与训练流程的开源人形机器人 Asimov 1 上，逐层对齐仿真与真机后，单一策略零调参迁移到三台整机。",
+      "tags": [
+        "人形机器人",
+        "仿真到真机迁移",
+        "强化学习行走"
+      ],
+      "sections": {
+        "background": "用强化学习在仿真中训练人形机器人行走策略再部署到真机，已依赖域随机化和执行器建模等仿真到真机技术。但多数部署使用带固件和参考训练代码的商用机型，接口与训练选择已被厂商定好；面对新造人形机器人，这些选择必须从零决定，而相关做法鲜有文档记录。",
+        "conclusion": "在 Asimov 1 上把固件、训练流程与仿真逐层对齐后，单一策略无需逐台调参即迁移到三台独立装配的整机，实现全向行走，能承受踢扰，并在四种地面保持稳定。结论限于该开源平台与所报告的设定，未给出与其他方法的对照结果。",
+        "method": "输入是自建固件下的关节指令与传感器反馈，以及与之匹配的仿真环境和训练流程。研究逐项说明接口与训练选择如何做出并与仿真对齐，并区分哪些不匹配必须显式建模、哪些可交给域随机化。已验证的改进来自这些层的匹配，使同一策略跨三台整机零调参迁移；材料未提供与旧方法的对照，因此改进来源应理解为设计对齐而非性能超越。",
+        "takeaways": "对自研或新装配的人形机器人团队，这套流程可作为从固件接口到训练配置的检查清单，前提是能自行编写固件并搭建仿真。要复现三台整机零调参迁移与抗踢、多地面稳定，需要独立装配的多台样机和四种地面的实测条件。距离更广泛真机部署，仍缺跨机型、长期运行与更多扰动场景的验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "新造人形机器人仿真到真机迁移的关键要素",
+          "summary": "研究以自建固件与训练流程的开源人形机器人 Asimov 1 为对象，梳理从零搭建人形机器人时，仿真到真机迁移中哪些接口与训练选择决定成败，并指出哪些不匹配必须显式建模而非随机化。各层匹配后，单一策略无需逐机调参即可迁移到三台独立装配的整机，实现能承受踢扰的全向行走，并在四种地面保持稳定。",
+          "lede": "自建固件与训练流程的开源人形机器人 Asimov 1 上，逐层对齐仿真与真机后，单一策略零调参迁移到三台整机。",
+          "tags": [
+            "人形机器人",
+            "仿真到真机迁移",
+            "强化学习行走"
+          ],
+          "sections": {
+            "background": "用强化学习在仿真中训练人形机器人行走策略再部署到真机，已依赖域随机化和执行器建模等仿真到真机技术。但多数部署使用带固件和参考训练代码的商用机型，接口与训练选择已被厂商定好；面对新造人形机器人，这些选择必须从零决定，而相关做法鲜有文档记录。",
+            "conclusion": "在 Asimov 1 上把固件、训练流程与仿真逐层对齐后，单一策略无需逐台调参即迁移到三台独立装配的整机，实现全向行走，能承受踢扰，并在四种地面保持稳定。结论限于该开源平台与所报告的设定，未给出与其他方法的对照结果。",
+            "method": "输入是自建固件下的关节指令与传感器反馈，以及与之匹配的仿真环境和训练流程。研究逐项说明接口与训练选择如何做出并与仿真对齐，并区分哪些不匹配必须显式建模、哪些可交给域随机化。已验证的改进来自这些层的匹配，使同一策略跨三台整机零调参迁移；材料未提供与旧方法的对照，因此改进来源应理解为设计对齐而非性能超越。",
+            "takeaways": "对自研或新装配的人形机器人团队，这套流程可作为从固件接口到训练配置的检查清单，前提是能自行编写固件并搭建仿真。要复现三台整机零调参迁移与抗踢、多地面稳定，需要独立装配的多台样机和四种地面的实测条件。距离更广泛真机部署，仍缺跨机型、长期运行与更多扰动场景的验证。"
+          }
+        },
+        "en": {
+          "title": "What Matters for Sim-to-Real Locomotion on Your Newly Built Humanoid",
+          "summary": "Using Asimov 1, an open-source humanoid for which the authors build the firmware and training pipeline themselves, the study documents which interface and training choices decide sim-to-real transfer when starting from scratch, and which mismatches must be modeled explicitly rather than randomized. With these layers matched, a single policy transfers to three independently assembled units without per-robot tuning, achieving omnidirectional walking that withstands kicks and remains stable on four floor surfaces.",
+          "lede": "On the open-source humanoid Asimov 1 with self-built firmware and training pipeline, layer-by-layer sim-to-real alignment lets a single policy transfer to three units with zero tuning.",
+          "tags": [
+            "humanoid robots",
+            "sim-to-real transfer",
+            "reinforcement learning locomotion"
+          ],
+          "sections": {
+            "background": "Humanoid locomotion policies trained with reinforcement learning in simulation are increasingly deployed on real robots using sim-to-real techniques such as domain randomization and actuator modeling. Most deployments use commercial humanoids that ship with firmware and reference training code, so the interface and training choices that decide transfer are already made. On new humanoids these choices must be made from scratch, yet how to make them is rarely documented.",
+            "conclusion": "On Asimov 1, after aligning firmware, training pipeline, and simulation layer by layer, a single policy transfers to three independently assembled units without per-robot tuning, achieving omnidirectional walking that withstands kicks and remains stable on four floor surfaces. The conclusion is limited to this open-source platform and the reported setting; no comparison against other methods is given.",
+            "method": "The inputs are joint commands and sensor feedback under the self-built firmware, together with a matching simulation environment and training pipeline. The work describes how each interface and training choice is made and matched to simulation, and identifies which mismatches must be modeled explicitly rather than left to domain randomization. The verified improvement comes from matching these layers, enabling one policy to transfer across three units with zero tuning; the material provides no comparison with prior methods, so the gain should be read as design alignment rather than demonstrated superiority.",
+            "takeaways": "For teams building or newly assembling their own humanoids, this pipeline can serve as a checklist from firmware interface to training configuration, provided they can write firmware and build the simulation. Reproducing zero-tuning transfer across three units plus kick resistance and multi-surface stability requires multiple independently assembled units and measurements on four floor surfaces. Broader real-world deployment still lacks validation across robot models, long-duration operation, and more disturbance scenarios."
+          }
+        }
+      },
+      "id": "2612.03747",
+      "original_title": "What Matters for Sim-to-Real Locomotion on Your Newly Built Humanoid",
+      "original_summary": "Humanoid locomotion policies trained with reinforcement learning in simulation are increasingly deployed on real robots, supported by sim-to-real techniques such as domain randomization and actuator modeling. Most such deployments use commercial humanoids that ship with firmware and reference training code, so the interface and training choices that decide transfer are already made. On new humanoids, these choices must be made from scratch, yet how to make them is rarely documented. We address this on Asimov 1, an open-source humanoid for which we build the firmware and training pipeline ourselves. We describe how each choice is made and matched to simulation, and identify which mismatches must be modeled explicitly rather than randomized. With these layers matched, a single policy transfers to three independently assembled units without per-robot tuning, achieving omnidirectional walking that withstands kicks and remains stable on four floor surfaces. We release our training code at https://github.com/menloresearch/cyclotron.",
+      "url": "https://arxiv.org/abs/2612.03747v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-02T12:36:19+00:00",
+      "authors": [
+        "Ariel Bowen Hu",
+        "Ishneet Sukhvinder Singh",
+        "Jasshan Kumeresh",
+        "Zhi Yoong Lim",
+        "Alejandro Elias Garcia",
+        "Jia Qi Yip",
+        "Selim Arguel"
+      ],
+      "score": 4,
+      "versioned_id": "2612.03747v1",
+      "figure": {
+        "path": "./data/2026-12-05/figures/2612.03747.webp",
+        "caption": "Fig. 7: Robustness on hardware. Top: side- and front-kick sequences, with labels showing elapsed time from the start of each recording. Bottom: forward walking on (a) tile, (b) wood, (c) carpet, and (d) a rubber mat."
+      },
+      "attention": {
+        "github_stars": 140,
+        "github_url": "https://github.com/menloresearch/cyclotron"
+      },
+      "code_url": "https://github.com/menloresearch/cyclotron",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.03747"
+    },
+    {
+      "title": "EventWorld：仅凭事件相机预测未来几何",
+      "summary": "EventWorld 是一个仅用事件相机数据预测未来场景几何的框架。它从事件流中提取结构与运动特征，让结构引导运动信息的使用，并在单次前向传播中预测指定时间步的未来几何。训练无需深度或位姿标签。实验显示，其平均深度误差比最佳 RGB 方法降低 19.1%；在未微调的情况下迁移到真实低光场景，误差比基于 RGB 的几何世界模型降低 50.4%。",
+      "lede": "EventWorld 提出仅用事件流预测未来几何，在平均深度误差上较最佳 RGB 方法降低 19.1%，并在真实低光场景零微调迁移中降低 50.4%。",
+      "tags": [
+        "事件相机",
+        "几何预测",
+        "世界模型"
+      ],
+      "sections": {
+        "background": "现有几何世界模型多依赖 RGB 视频预测未来几何，但预测效果取决于场景运动，而 RGB 帧在快速运动和极端光照下难以可靠捕捉运动。事件相机直接响应运动，具有微秒级时间分辨率和高动态范围，为在困难条件下预测几何提供了新思路。",
+        "conclusion": "论文报告，EventWorld 的平均深度误差比最佳 RGB 方法降低 19.1%；在未微调迁移到真实低光场景时，误差比基于 RGB 的几何世界模型降低 50.4%。这些结果支持仅用事件流即可预测未来几何，并说明其在低光等 RGB 失效场景中的适用性。",
+        "method": "输入是事件相机产生的事件流，以及一个待查询的未来时间步。EventWorld 先用预训练编码器从事件中提取结构特征和运动特征；由于事件中结构与运动相互纠缠，它让结构特征引导运动特征的使用方式。随后，模型在单次前向传播中预测该时间步的未来几何。训练不需要深度或位姿标签，因为事件在时间上连续，可为任意未来时间步提供监督目标。",
+        "takeaways": "在快速运动或极端光照下，事件相机可作为 RGB 的补充或替代传感器，用于机器人导航、避障和场景重建；前提是具备事件相机硬件和相应的事件流数据。要走向真机部署，还需在更多真实场景、不同运动速度和传感器噪声条件下验证几何预测精度与实时性。论文的实测结论限于其报告的数据集和低光迁移设定，尚不能外推到所有机器人平台。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "EventWorld：仅凭事件相机预测未来几何",
+          "summary": "EventWorld 是一个仅用事件相机数据预测未来场景几何的框架。它从事件流中提取结构与运动特征，让结构引导运动信息的使用，并在单次前向传播中预测指定时间步的未来几何。训练无需深度或位姿标签。实验显示，其平均深度误差比最佳 RGB 方法降低 19.1%；在未微调的情况下迁移到真实低光场景，误差比基于 RGB 的几何世界模型降低 50.4%。",
+          "lede": "EventWorld 提出仅用事件流预测未来几何，在平均深度误差上较最佳 RGB 方法降低 19.1%，并在真实低光场景零微调迁移中降低 50.4%。",
+          "tags": [
+            "事件相机",
+            "几何预测",
+            "世界模型"
+          ],
+          "sections": {
+            "background": "现有几何世界模型多依赖 RGB 视频预测未来几何，但预测效果取决于场景运动，而 RGB 帧在快速运动和极端光照下难以可靠捕捉运动。事件相机直接响应运动，具有微秒级时间分辨率和高动态范围，为在困难条件下预测几何提供了新思路。",
+            "conclusion": "论文报告，EventWorld 的平均深度误差比最佳 RGB 方法降低 19.1%；在未微调迁移到真实低光场景时，误差比基于 RGB 的几何世界模型降低 50.4%。这些结果支持仅用事件流即可预测未来几何，并说明其在低光等 RGB 失效场景中的适用性。",
+            "method": "输入是事件相机产生的事件流，以及一个待查询的未来时间步。EventWorld 先用预训练编码器从事件中提取结构特征和运动特征；由于事件中结构与运动相互纠缠，它让结构特征引导运动特征的使用方式。随后，模型在单次前向传播中预测该时间步的未来几何。训练不需要深度或位姿标签，因为事件在时间上连续，可为任意未来时间步提供监督目标。",
+            "takeaways": "在快速运动或极端光照下，事件相机可作为 RGB 的补充或替代传感器，用于机器人导航、避障和场景重建；前提是具备事件相机硬件和相应的事件流数据。要走向真机部署，还需在更多真实场景、不同运动速度和传感器噪声条件下验证几何预测精度与实时性。论文的实测结论限于其报告的数据集和低光迁移设定，尚不能外推到所有机器人平台。"
+          }
+        },
+        "en": {
+          "title": "EventWorld: Forecasting Future Geometry from Events Alone",
+          "summary": "EventWorld is a framework that forecasts future scene geometry using only event-camera data. It extracts structure and motion features from events with pretrained encoders, lets structure guide how motion is used, and predicts future geometry at a queried horizon in a single forward pass. Training requires no depth or pose labels. Experiments report a 19.1% reduction in average depth error over the best RGB-based method, and a 50.4% reduction over an RGB-based geometry world model when transferred to real low-light scenes without fine-tuning.",
+          "lede": "EventWorld forecasts future geometry from events alone, reporting a 19.1% lower average depth error than the best RGB-based method and a 50.4% reduction in zero-fine-tuning transfer to real low-light scenes.",
+          "tags": [
+            "event camera",
+            "geometry forecasting",
+            "world model"
+          ],
+          "sections": {
+            "background": "Existing geometry world models largely forecast future geometry from RGB videos, but forecasting depends on scene motion, which RGB frames capture poorly under fast motion and extreme illumination. Event cameras respond directly to motion with microsecond temporal resolution and high dynamic range, offering a way to forecast geometry under such difficult conditions.",
+            "conclusion": "The paper reports that EventWorld reduces average depth error by 19.1% over the best RGB-based method, and by 50.4% over an RGB-based geometry world model when transferred to real low-light scenes without fine-tuning. These results support forecasting future geometry from events alone and indicate applicability in low-light settings where RGB struggles.",
+            "method": "The input is an event stream from an event camera plus a queried future horizon. EventWorld first extracts structure and motion features from events using pretrained encoders; because structure and motion are entangled in events, it lets the structure features guide how motion features are used. It then predicts future geometry at that horizon in a single forward pass. Training needs no depth or pose labels because events are continuous in time and provide targets at any future horizon.",
+            "takeaways": "Under fast motion or extreme illumination, event cameras could complement or replace RGB sensors for robot navigation, obstacle avoidance, and scene reconstruction, provided event-camera hardware and event-stream data are available. Before real-robot deployment, geometry accuracy and real-time performance still need validation across more real scenes, motion speeds, and sensor noise conditions. The reported results are limited to the paper's datasets and low-light transfer setting and do not generalize to all robot platforms."
+          }
+        }
+      },
+      "id": "2612.03691",
+      "original_title": "EventWorld: Forecasting Future Geometry from Events Alone",
+      "original_summary": "Recent geometry world models accurately forecast future geometry from RGB videos. However, forecasting depends on scene motion, which RGB frames capture poorly under fast motion and extreme illumination. Event cameras instead respond directly to motion with microsecond temporal resolution and high dynamic range. In this paper, we propose EventWorld, a novel framework that exploits this property to forecast future geometry from events alone. Our key insight is that forecasting geometry requires scene structure and motion rather than appearance, and events alone carry both because they also occur at scene edges. Specifically, EventWorld extracts structure and motion features from events with pretrained encoders. Structure and motion are entangled in events, so EventWorld lets the structure guide how the motion is used. It then predicts future geometry at a queried horizon in a single forward pass. Its training needs no depth or pose labels because events are continuous in time and provide targets at any future horizon. Extensive experiments show that EventWorld reduces the average depth error by 19.1% over the best RGB-based method. When transferred to real low-light scenes without fine-tuning, it reduces this error by 50.4% over an RGB-based geometry world model. Code: https://github.com/yan391/EventWorld.",
+      "url": "https://arxiv.org/abs/2612.03691v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-02T12:00:21+00:00",
+      "authors": [
+        "Junhao Yan",
+        "Dachun Kai",
+        "Xiaoyan Sun"
+      ],
+      "score": 4,
+      "versioned_id": "2612.03691v1",
+      "figure": {
+        "path": "./data/2026-12-05/figures/2612.03691.webp",
+        "caption": "Figure 2: Overview of EventWorld. Two frozen encoders extract geometric states H (structure) and temporal features E (motion) from past events, and the geometry-guided fusion combines them into H~. The predictor Fθ then predicts the future geometric state Z^h at a queried horizon h in a single forward pass, and the frozen decoder 𝒟g decodes it with the original H into future geometry. Training uses the geometric state of future events as the target and needs no depth or pose labels."
+      },
+      "attention": {
+        "github_stars": 8,
+        "github_url": "https://github.com/yan391/eventworld"
+      },
+      "code_url": "https://github.com/yan391/EventWorld",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.03691"
+    },
+    {
+      "title": "LongContextVLA：通过推理将机器人记忆扩展至数百张图像",
+      "summary": "LongContextVLA 是一个视觉-语言-动作（VLA）模型，能对数百张历史图像进行推理并保持实时推理速度。它基于 Qwen3.5-4B，将稠密视觉历史与推理监督结合，让策略在生成动作前先解读过去事件。在真机贝壳游戏和抽屉收纳任务中，它对未见过的洗牌序列和抽屉配置取得 74.4% 平均成功率，最强竞争基线为 44.4%；消融实验显示比仅用子任务监督训练提升 23.3 个百分点。单张 H100 GPU 上，258k 视觉 token（3.6k 张图像）推理耗时 381 ms，一百万 token（13.9k 张图像）为 824 ms。",
+      "lede": "LongContextVLA 让 VLA 模型在数百张历史图像上推理，并在真机任务中以 74.4% 成功率超过最强基线 44.4%，同时保持实时推理速度。",
+      "tags": [
+        "视觉-语言-动作模型",
+        "长时程记忆",
+        "机器人操作"
+      ],
+      "sections": {
+        "background": "许多机器人任务需要长时程记忆，但多数 VLA 模型只依据当前观测或少量过去帧做决策，难以处理需要回顾数百张历史图像的任务。如何在保持实时推理速度的同时扩展视觉记忆，是长时程机器人操作的关键痛点。",
+        "conclusion": "在真机贝壳游戏和抽屉收纳任务中，LongContextVLA 对未见过的洗牌序列和抽屉配置取得 74.4% 平均成功率，最强竞争基线为 44.4%；消融实验显示比仅用子任务监督训练提升 23.3 个百分点。单张 H100 GPU 上，258k 视觉 token（3.6k 张图像）推理耗时 381 ms，一百万 token（13.9k 张图像）为 824 ms。这些结果限于材料报告的设定。",
+        "method": "模型以当前观测和数百张历史图像作为输入，基于 Qwen3.5-4B 构建。核心做法是把稠密视觉历史与推理监督结合，显式训练策略在生成动作前先解读过去事件。为降低延迟，它复用缓存的视觉特征和模型状态、并行解码推理内容，并按组预测动作 token。已验证的改进来自推理监督与这些加速步骤的配合，消融显示推理监督比仅用子任务监督提升 23.3 个百分点。",
+        "takeaways": "在需要回顾长时程视觉历史的机器人场景中，例如整理收纳或规则推断，若具备单张 H100 级 GPU 和足够的历史图像输入，该模型可望支持实时决策。其记忆上下文还能支持视觉提示，让机器人从人类演示视频中推断分类规则。距离更广泛真机部署，仍需在更多任务和硬件条件下验证延迟与成功率，当前结论仅限材料报告的真机任务与设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "LongContextVLA：通过推理将机器人记忆扩展至数百张图像",
+          "summary": "LongContextVLA 是一个视觉-语言-动作（VLA）模型，能对数百张历史图像进行推理并保持实时推理速度。它基于 Qwen3.5-4B，将稠密视觉历史与推理监督结合，让策略在生成动作前先解读过去事件。在真机贝壳游戏和抽屉收纳任务中，它对未见过的洗牌序列和抽屉配置取得 74.4% 平均成功率，最强竞争基线为 44.4%；消融实验显示比仅用子任务监督训练提升 23.3 个百分点。单张 H100 GPU 上，258k 视觉 token（3.6k 张图像）推理耗时 381 ms，一百万 token（13.9k 张图像）为 824 ms。",
+          "lede": "LongContextVLA 让 VLA 模型在数百张历史图像上推理，并在真机任务中以 74.4% 成功率超过最强基线 44.4%，同时保持实时推理速度。",
+          "tags": [
+            "视觉-语言-动作模型",
+            "长时程记忆",
+            "机器人操作"
+          ],
+          "sections": {
+            "background": "许多机器人任务需要长时程记忆，但多数 VLA 模型只依据当前观测或少量过去帧做决策，难以处理需要回顾数百张历史图像的任务。如何在保持实时推理速度的同时扩展视觉记忆，是长时程机器人操作的关键痛点。",
+            "conclusion": "在真机贝壳游戏和抽屉收纳任务中，LongContextVLA 对未见过的洗牌序列和抽屉配置取得 74.4% 平均成功率，最强竞争基线为 44.4%；消融实验显示比仅用子任务监督训练提升 23.3 个百分点。单张 H100 GPU 上，258k 视觉 token（3.6k 张图像）推理耗时 381 ms，一百万 token（13.9k 张图像）为 824 ms。这些结果限于材料报告的设定。",
+            "method": "模型以当前观测和数百张历史图像作为输入，基于 Qwen3.5-4B 构建。核心做法是把稠密视觉历史与推理监督结合，显式训练策略在生成动作前先解读过去事件。为降低延迟，它复用缓存的视觉特征和模型状态、并行解码推理内容，并按组预测动作 token。已验证的改进来自推理监督与这些加速步骤的配合，消融显示推理监督比仅用子任务监督提升 23.3 个百分点。",
+            "takeaways": "在需要回顾长时程视觉历史的机器人场景中，例如整理收纳或规则推断，若具备单张 H100 级 GPU 和足够的历史图像输入，该模型可望支持实时决策。其记忆上下文还能支持视觉提示，让机器人从人类演示视频中推断分类规则。距离更广泛真机部署，仍需在更多任务和硬件条件下验证延迟与成功率，当前结论仅限材料报告的真机任务与设定。"
+          }
+        },
+        "en": {
+          "title": "LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning",
+          "summary": "LongContextVLA is a vision-language-action (VLA) model that reasons over hundreds of past images while maintaining real-time inference speed. Built on Qwen3.5-4B, it combines dense visual history with reasoning supervision that teaches the policy to interpret past events before generating actions. In real-robot shell-game and drawer put-away tasks, it generalizes to unseen shuffle sequences and drawer configurations, achieving an average success rate of 74.4% versus 44.4% for the strongest competing baseline. Ablation shows a 23.3-percentage-point improvement over training with subtask supervision alone. On a single H100 GPU, inference takes 381 ms at 258k visual tokens (3.6k images) and 824 ms at one million tokens (13.9k images).",
+          "lede": "LongContextVLA lets a VLA model reason over hundreds of past images, reaching 74.4% success on real-robot tasks versus 44.4% for the strongest baseline while maintaining real-time inference speed.",
+          "tags": [
+            "vision-language-action model",
+            "long-horizon memory",
+            "robot manipulation"
+          ],
+          "sections": {
+            "background": "Many robot tasks require long-horizon memory, yet most VLA models condition only on current observations or a small set of past frames, making tasks that need to recall hundreds of historical images difficult. Extending visual memory while preserving real-time inference speed is a key pain point for long-horizon robot manipulation.",
+            "conclusion": "In real-robot shell-game and drawer put-away tasks, LongContextVLA generalizes to unseen shuffle sequences and drawer configurations, achieving an average success rate of 74.4% versus 44.4% for the strongest competing baseline. Ablation shows a 23.3-percentage-point improvement over training with subtask supervision alone. On a single H100 GPU, inference takes 381 ms at 258k visual tokens (3.6k images) and 824 ms at one million tokens (13.9k images). These results are limited to the settings reported in the material.",
+            "method": "The model takes the current observation and hundreds of past images as input and is built on Qwen3.5-4B. Its core approach combines dense visual history with reasoning supervision that explicitly trains the policy to interpret past events before generating actions. To reduce latency, it reuses cached visual features and model states, decodes reasoning in parallel, and predicts action tokens in groups. The verified improvement comes from reasoning supervision together with these acceleration steps; ablation shows reasoning supervision improves over subtask supervision alone by 23.3 percentage points.",
+            "takeaways": "In robot scenarios that require recalling long visual histories, such as tidying or rule inference, the model could support real-time decision-making given a single H100-class GPU and sufficient historical image input. Its memory context can also support visual prompting, letting the robot infer sorting rules from human demonstration videos. Broader real-robot deployment still requires validating latency and success rates across more tasks and hardware conditions; current conclusions are limited to the real-robot tasks and settings reported in the material."
+          }
+        }
+      },
+      "id": "2612.03534",
+      "original_title": "LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning",
+      "original_summary": "Many robot tasks require long-horizon memory, yet most vision-language-action (VLA) models condition only on current observations or a small set of past frames. We present LongContextVLA, a VLA model that reasons over hundreds of past images while maintaining real-time inference speed. Built on Qwen3.5-4B, LongContextVLA combines dense visual history with reasoning supervision that explicitly teaches the policy to interpret past events before generating actions. To reduce inference latency, we reuse cached visual features and model states, decode reasoning in parallel, and predict action tokens in groups. In real-robot shell-game and drawer put-away tasks, LongContextVLA generalizes to unseen shuffle sequences and drawer configurations, achieving an average success rate of 74.4%, compared with 44.4% for the strongest competing baseline. Ablation experiments show a 23.3-percentage-point improvement over training with subtask supervision alone. Separate latency evaluations measure inference times of 381 ms at 258k visual tokens (3.6k images) and 824 ms at one million tokens (13.9k images) on a single H100 GPU. Finally, we show that the memory context can support visual prompting, allowing the robot to infer sorting rules directly from human demonstration videos. Together, our results show that VLAs can reason over long, dense visual histories while maintaining real-time inference speed. Our project website is here: https://jwbkim.github.io/longcontextvla/",
+      "url": "https://arxiv.org/abs/2612.03534v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-02T09:56:17+00:00",
+      "authors": [
+        "Ji Woong Kim",
+        "Ke Wang",
+        "Ajay Sridhar",
+        "Aneesh Muppidi",
+        "Marcel Torne",
+        "Chelsea Finn"
+      ],
+      "score": 4,
+      "versioned_id": "2612.03534v1",
+      "figure": {
+        "path": "./data/2026-12-05/figures/2612.03534.webp",
+        "caption": "Figure 1: LongContextVLA overview. LongContextVLA is a vision-language-action model that reasons over hundreds of images in real time. The model supports up to one million visual tokens (13.9k images) with 0.82 s inference latency on a single H100 GPU, enabled by cached inference and parallel decoding of reasoning and actions. We evaluate the model on three memory-intensive tasks: tracking a hidden object in a shell game, returning objects to drawers based on their usage history, and sorting objects by following a human video demonstration."
+      },
+      "attention": {
+        "github_stars": 5,
+        "github_url": "https://github.com/jwbkim/longcontextvla-code"
+      },
+      "code_url": null,
+      "project_url": "https://jwbkim.github.io/longcontextvla/",
+      "pdf_url": "https://arxiv.org/pdf/2612.03534"
+    },
+    {
+      "title": "DexScale：面向大规模持续机器人学习的解耦式可实时编辑框架",
+      "summary": "DexScale 把强化学习训练从一次性固定作业改造成可持续运行、可在线编辑的过程：仿真器、共享 GPU 数据缓冲和学习器彼此解耦，任一组件都能在不中断作业的情况下更新、替换或扩缩；大语言模型（LLM）代理持续监控并即时修改任务、目标、数据源与算力，使一条策略在任务与数据混合不断变化、算力弹性增减的条件下持续学习。",
+      "lede": "把强化学习训练从“一崩全崩”的固定作业，变成可在线改任务、换数据、扩算力的持续过程。",
+      "tags": [
+        "强化学习训练框架",
+        "持续学习",
+        "LLM 代理编排"
+      ],
+      "sections": {
+        "background": "用强化学习训练一个能覆盖多种技能的高频电机控制策略，越来越需要多块 GPU 协同。但现有流水线把仿真、数据存储和策略优化绑成一个紧耦合作业，规模一大就既脆弱又僵化：单块 GPU 或单个进程失败会拖垮整个作业；每个环境必须预先设计和调好；课程在训练开始前就固定；修正环境错误要从最近检查点重启整个作业。",
+        "conclusion": "DexScale 将训练拆成产生数据的仿真器、存储数据的共享 GPU 缓冲和更新策略的学习器三部分，任一部分都可在线更新、替换或扩缩而不停止作业；每次编辑需声明保留哪些部分、重置哪些部分。LLM 代理持续监控作业，动态修改任务、目标、数据源和算力，把观察到的行为直接变成下一个实验而无需重启，从而实现弹性协同训练：一条策略在任务与数据源混合不断变化、背后算力可增可减的条件下学习。材料未报告具体基准数值或与旧方法的对照结果。",
+        "method": "输入是仿真器产生的训练数据，以及研究者或 LLM 代理下达的编辑指令。核心做法是把训练解耦为仿真器、共享 GPU 数据缓冲和学习器三类独立组件，使它们能分别更新、替换或扩缩而不中断整个作业。每次编辑显式声明保留运行中作业的哪些部分、重置哪些部分，从而在改动任务、目标、数据源或算力时保留可复用的策略与数据。LLM 代理持续监控作业，诊断失败、调整奖励，并用早期策略热启动新的训练阶段。这些设计旨在解决紧耦合作业的脆弱性与僵化问题，材料未给出与旧方法对照的量化改进。",
+        "takeaways": "若拥有多 GPU 集群和可并行仿真的环境，DexScale 适合需要持续扩展技能集的高频电机控制策略训练，例如多任务操作或全身控制。其价值在于作业可在线修改而不整体重启，适合由 LLM 代理驱动的长周期自动研究。真机部署前仍需验证：仿真到真实硬件的迁移效果、在线编辑对策略稳定性的影响，以及组件故障时恢复机制的实际表现；这些在材料中均未报告实测结果。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "DexScale：面向大规模持续机器人学习的解耦式可实时编辑框架",
+          "summary": "DexScale 把强化学习训练从一次性固定作业改造成可持续运行、可在线编辑的过程：仿真器、共享 GPU 数据缓冲和学习器彼此解耦，任一组件都能在不中断作业的情况下更新、替换或扩缩；大语言模型（LLM）代理持续监控并即时修改任务、目标、数据源与算力，使一条策略在任务与数据混合不断变化、算力弹性增减的条件下持续学习。",
+          "lede": "把强化学习训练从“一崩全崩”的固定作业，变成可在线改任务、换数据、扩算力的持续过程。",
+          "tags": [
+            "强化学习训练框架",
+            "持续学习",
+            "LLM 代理编排"
+          ],
+          "sections": {
+            "background": "用强化学习训练一个能覆盖多种技能的高频电机控制策略，越来越需要多块 GPU 协同。但现有流水线把仿真、数据存储和策略优化绑成一个紧耦合作业，规模一大就既脆弱又僵化：单块 GPU 或单个进程失败会拖垮整个作业；每个环境必须预先设计和调好；课程在训练开始前就固定；修正环境错误要从最近检查点重启整个作业。",
+            "conclusion": "DexScale 将训练拆成产生数据的仿真器、存储数据的共享 GPU 缓冲和更新策略的学习器三部分，任一部分都可在线更新、替换或扩缩而不停止作业；每次编辑需声明保留哪些部分、重置哪些部分。LLM 代理持续监控作业，动态修改任务、目标、数据源和算力，把观察到的行为直接变成下一个实验而无需重启，从而实现弹性协同训练：一条策略在任务与数据源混合不断变化、背后算力可增可减的条件下学习。材料未报告具体基准数值或与旧方法的对照结果。",
+            "method": "输入是仿真器产生的训练数据，以及研究者或 LLM 代理下达的编辑指令。核心做法是把训练解耦为仿真器、共享 GPU 数据缓冲和学习器三类独立组件，使它们能分别更新、替换或扩缩而不中断整个作业。每次编辑显式声明保留运行中作业的哪些部分、重置哪些部分，从而在改动任务、目标、数据源或算力时保留可复用的策略与数据。LLM 代理持续监控作业，诊断失败、调整奖励，并用早期策略热启动新的训练阶段。这些设计旨在解决紧耦合作业的脆弱性与僵化问题，材料未给出与旧方法对照的量化改进。",
+            "takeaways": "若拥有多 GPU 集群和可并行仿真的环境，DexScale 适合需要持续扩展技能集的高频电机控制策略训练，例如多任务操作或全身控制。其价值在于作业可在线修改而不整体重启，适合由 LLM 代理驱动的长周期自动研究。真机部署前仍需验证：仿真到真实硬件的迁移效果、在线编辑对策略稳定性的影响，以及组件故障时恢复机制的实际表现；这些在材料中均未报告实测结果。"
+          }
+        },
+        "en": {
+          "title": "DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale",
+          "summary": "DexScale turns reinforcement learning training from a fixed job into a persistent, live-editable process: simulators, a shared GPU data buffer, and learners are decoupled so any component can be updated, replaced, or scaled without stopping the job, while large language model (LLM) agents continuously monitor and revise tasks, objectives, data sources, and compute so one policy keeps learning under a changing mix of tasks and elastic compute.",
+          "lede": "Turning RL training from an all-or-nothing fixed job into a persistent process where tasks, data, and compute can be edited live.",
+          "tags": [
+            "reinforcement learning training framework",
+            "continual learning",
+            "LLM agent orchestration"
+          ],
+          "sections": {
+            "background": "Training a single high-frequency motor control policy that covers many skills with reinforcement learning increasingly requires many GPUs working together. Today's pipelines, however, couple simulation, data storage, and policy optimization into one tightly coupled job, which becomes fragile and rigid at scale: one failed GPU or process brings down the whole job, every environment must be designed and tuned in advance, curricula are fixed before training starts, and correcting an environment error means restarting the entire job from its last checkpoint.",
+            "conclusion": "DexScale splits training into simulators that produce data, a shared GPU buffer that stores it, and learners that update the policy, so any of them can be updated, replaced, or scaled without stopping the job; each edit specifies which parts of the running job it preserves and which it resets. LLM agents monitor the job continuously and revise tasks, objectives, data sources, and compute on the fly, turning observed behavior into the next experiment without a restart. This enables elastic co-training, in which one policy learns from a changing mix of tasks and data sources while the compute behind it grows or shrinks. The material reports no benchmark numbers or comparisons against prior methods.",
+            "method": "The inputs are training data produced by simulators and edit instructions issued by researchers or LLM agents. The core design disaggregates training into simulators, a shared GPU data buffer, and learners, so these components can be updated, replaced, or scaled independently without interrupting the whole job. Each edit explicitly declares which parts of the running job it preserves and which it resets, retaining reusable policies and data when tasks, objectives, data sources, or compute change. LLM agents continuously monitor the job, diagnose failures, tune rewards, and warm-start new training stages from earlier policies. These choices target the fragility and rigidity of tightly coupled jobs; the material provides no controlled quantitative comparison against prior methods.",
+            "takeaways": "Given a multi-GPU cluster and parallelizable simulated environments, DexScale suits training high-frequency motor control policies that must keep expanding their skill set, such as multi-task manipulation or whole-body control. Its value lies in editing a job online without a full restart, which fits long-running autoresearch driven by LLM agents. Before real-robot deployment, sim-to-real transfer, the effect of live edits on policy stability, and recovery behavior under component failure still need validation; none of these are reported as measured results in the material."
+          }
+        }
+      },
+      "id": "2612.04162",
+      "original_title": "DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale",
+      "original_summary": "Training a single high-frequency motor control policy that captures many skills with reinforcement learning (RL) increasingly requires many GPUs working together. Yet today's pipelines run simulation, data storage, and policy optimization as one tightly coupled job, making training at this scale both fragile and rigid: a single failed GPU or process brings down the entire job; every environment must be designed and tuned in advance; curricula are fixed before training starts; and correcting an environment error means restarting the entire job from its last checkpoint. We present DexScale, a framework that turns RL training from a fixed job into a persistent, live-editable process directed by researchers and large language model (LLM) agents. DexScale splits training into separate components (simulators that produce training data, a shared GPU buffer that stores it, and learners that update the policy) so that any of them can be updated, replaced, or scaled without stopping the job. Each edit specifies which parts of the running job it preserves and which it resets. LLM agents monitor the job continuously and revise its tasks, objectives, data sources, and compute on the fly, turning each observed behavior into the next experiment without a restart. This enables elastic co-training, in which one policy learns from a changing mix of tasks and data sources while the compute behind it grows or shrinks. We open-source the framework at [https://dex-scale-framework.github.io/](https://dex-scale-framework.github.io/), alongside reusable instructions that guide LLM agents in diagnosing failures, tuning rewards, and warm-starting new training stages from earlier policies. We hope DexScale not only enables practical scaling for continuous-control RL, but also ushers in a new paradigm of agentic orchestration for long-running autoresearch and continual learning.",
+      "url": "https://arxiv.org/abs/2612.04162v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-02T16:55:51+00:00",
+      "authors": [
+        "Sam Mady",
+        "Mohak Bhardwaj",
+        "Asif Rana",
+        "Nicholas Blauch",
+        "Jessica Yin",
+        "Jayjun Lee",
+        "Patrick Yin",
+        "Karl Van Wyk",
+        "Ankur Handa",
+        "Nathan Ratliff"
+      ],
+      "score": 4,
+      "versioned_id": "2612.04162v1",
+      "figure": {
+        "path": "./data/2026-12-05/figures/2612.04162.webp",
+        "caption": "Fig. 3: Trained skills in motion. Each column progresses from top to bottom. Columns 1–2 show Stand Up and Backflip policies from the agentic campaign (Section V-E). Column 3 shows Flower Pick-Up, obtained by fine-tuning an earlier policy (Section IV-A). Column 4 shows Rizon–Sharpa Lift, trained with the disaggregated workflow (Section V-B). Columns 5–6 show Peg Insertion with the FMB assembly board and Feet Box Lift while hanging from a bar. Counts include joint coordinates controlled by the policy and exclude explicitly frozen joints; Table II gives the action dimensions and control mappings."
+      },
+      "code_url": null,
+      "project_url": "https://dex-scale-framework.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.04162"
+    },
+    {
+      "title": "面向人形机器人的安全条件化运动跟踪",
+      "summary": "强化学习已让人形机器人能够跟踪敏捷的参考运动，但若对外部环境一无所知地盲目跟踪，可能迅速损坏机器人、周围物体或伤及附近人员。纯基于模型的安全层是初步方案，却通常需要对动力学模型和接触做较强假设。为减少假设并弥补人形机器人安全缺口，作者提出一种以安全为条件训练全身跟踪策略的流程：远离障碍时能正常跟踪参考运动，障碍靠近时仅做最小行为调整以保持安全。在高约束场景实验中，该方法在一组参考运动上将期望约束违反幅度降低 97%，并成功迁移到硬件上实现无碰撞运动跟踪；结论还覆盖训练中未见的碰撞几何以及运行时调整保守度参数的情形。总体结果表明，安全可以作为运动跟踪的自然延伸被学习。",
+      "lede": "人形机器人跟踪敏捷动作时如何不撞上人和物？这项研究把安全条件直接纳入全身跟踪策略训练，在高约束场景中将期望约束违反幅度降低 97%，并迁移到硬件实现无碰撞跟踪。",
+      "tags": [
+        "人形机器人",
+        "安全强化学习",
+        "运动跟踪"
+      ],
+      "sections": {
+        "background": "人形机器人用强化学习跟踪敏捷参考运动已取得进展，但现有跟踪策略不感知外部环境，盲目执行可能撞坏自身、周围物体或伤及人员。纯基于模型的安全层虽能提供初步保护，却依赖对动力学模型和接触的强假设，在真实复杂场景中难以可靠工作。因此需要一种减少假设、把安全纳入跟踪策略本身的方法。",
+        "conclusion": "在高约束场景中，该方法在一组参考运动上将期望约束违反幅度降低 97%，并成功迁移到硬件，实现无碰撞运动跟踪。结论还适用于训练中未见的碰撞几何，以及运行时调整保守度参数的情况。这些结果说明安全可以作为运动跟踪的自然延伸被学习，但实验范围限于材料报告的设定。",
+        "method": "输入是参考运动与机器人状态，训练时把安全条件（如与障碍的距离或保守度参数）一并送入策略，让全身跟踪策略在不同安全条件下学习行为。核心做法是以安全为条件训练跟踪策略：远离障碍时正常跟踪，障碍靠近时只做最小调整以保持安全，从而减少对显式动力学模型和接触假设的依赖。已验证的改进来自高约束场景下期望约束违反幅度降低 97%，以及硬件上的无碰撞跟踪迁移；材料未提供与旧方法的直接对照，因此不宜宣称全面优于既有方案。",
+        "takeaways": "在家庭或仓储等有人和障碍物靠近的人形机器人场景中，若已有参考运动生成与仿真训练管线，可尝试把安全条件加入跟踪策略训练。部署需要能提供障碍距离或碰撞几何感知的传感器与运行时参数接口，硬件上还需验证真实感知噪声下的安全性。目前证据限于材料报告的高约束仿真场景与硬件迁移，距离长期自主部署还缺真实动态障碍、多人环境和故障恢复等验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "面向人形机器人的安全条件化运动跟踪",
+          "summary": "强化学习已让人形机器人能够跟踪敏捷的参考运动，但若对外部环境一无所知地盲目跟踪，可能迅速损坏机器人、周围物体或伤及附近人员。纯基于模型的安全层是初步方案，却通常需要对动力学模型和接触做较强假设。为减少假设并弥补人形机器人安全缺口，作者提出一种以安全为条件训练全身跟踪策略的流程：远离障碍时能正常跟踪参考运动，障碍靠近时仅做最小行为调整以保持安全。在高约束场景实验中，该方法在一组参考运动上将期望约束违反幅度降低 97%，并成功迁移到硬件上实现无碰撞运动跟踪；结论还覆盖训练中未见的碰撞几何以及运行时调整保守度参数的情形。总体结果表明，安全可以作为运动跟踪的自然延伸被学习。",
+          "lede": "人形机器人跟踪敏捷动作时如何不撞上人和物？这项研究把安全条件直接纳入全身跟踪策略训练，在高约束场景中将期望约束违反幅度降低 97%，并迁移到硬件实现无碰撞跟踪。",
+          "tags": [
+            "人形机器人",
+            "安全强化学习",
+            "运动跟踪"
+          ],
+          "sections": {
+            "background": "人形机器人用强化学习跟踪敏捷参考运动已取得进展，但现有跟踪策略不感知外部环境，盲目执行可能撞坏自身、周围物体或伤及人员。纯基于模型的安全层虽能提供初步保护，却依赖对动力学模型和接触的强假设，在真实复杂场景中难以可靠工作。因此需要一种减少假设、把安全纳入跟踪策略本身的方法。",
+            "conclusion": "在高约束场景中，该方法在一组参考运动上将期望约束违反幅度降低 97%，并成功迁移到硬件，实现无碰撞运动跟踪。结论还适用于训练中未见的碰撞几何，以及运行时调整保守度参数的情况。这些结果说明安全可以作为运动跟踪的自然延伸被学习，但实验范围限于材料报告的设定。",
+            "method": "输入是参考运动与机器人状态，训练时把安全条件（如与障碍的距离或保守度参数）一并送入策略，让全身跟踪策略在不同安全条件下学习行为。核心做法是以安全为条件训练跟踪策略：远离障碍时正常跟踪，障碍靠近时只做最小调整以保持安全，从而减少对显式动力学模型和接触假设的依赖。已验证的改进来自高约束场景下期望约束违反幅度降低 97%，以及硬件上的无碰撞跟踪迁移；材料未提供与旧方法的直接对照，因此不宜宣称全面优于既有方案。",
+            "takeaways": "在家庭或仓储等有人和障碍物靠近的人形机器人场景中，若已有参考运动生成与仿真训练管线，可尝试把安全条件加入跟踪策略训练。部署需要能提供障碍距离或碰撞几何感知的传感器与运行时参数接口，硬件上还需验证真实感知噪声下的安全性。目前证据限于材料报告的高约束仿真场景与硬件迁移，距离长期自主部署还缺真实动态障碍、多人环境和故障恢复等验证。"
+          }
+        },
+        "en": {
+          "title": "Safety-Conditioned Motion Tracking for Humanoid Robots",
+          "summary": "Reinforcement learning has enabled humanoid robots to track agile reference motions, but blindly tracking them without knowledge of the external environment can quickly damage the robot, its surroundings, or people nearby. Purely model-based safety layers are an initial remedy but typically rely on strong assumptions about dynamics and contacts. To reduce these assumptions and address the humanoid safety gap, the authors present a procedure for training whole-body tracking policies in a safety-conditioned manner, so the robot tracks a reference motion when far from obstacles and makes minimal behavioral adjustments to stay safe when obstacles are near. In highly constrained scenes, the method reduces the expected constraint violation magnitude by 97% across a suite of reference motions and transfers successfully to collision-free motion tracking on hardware. Findings also extend to collision geometry unseen in training and to runtime-adjusted conservatism parameters. Broadly, the results suggest safety can be learned as a natural extension of motion tracking.",
+          "lede": "How can humanoid robots track agile motions without hitting people or objects? This work trains whole-body tracking policies with safety conditions, reducing expected constraint violation magnitude by 97% in highly constrained scenes and transferring to collision-free tracking on hardware.",
+          "tags": [
+            "humanoid robots",
+            "safe reinforcement learning",
+            "motion tracking"
+          ],
+          "sections": {
+            "background": "Reinforcement learning has advanced humanoid tracking of agile reference motions, but current tracking policies are unaware of the external environment, so blind execution can damage the robot, surrounding objects, or people. Purely model-based safety layers offer initial protection but depend on strong assumptions about dynamics and contacts, which are hard to guarantee in real, complex scenes. A method is needed that reduces assumptions and builds safety into the tracking policy itself.",
+            "conclusion": "In highly constrained scenes, the method reduces the expected constraint violation magnitude by 97% across a suite of reference motions and transfers successfully to hardware for collision-free motion tracking. The findings also hold for collision geometry unseen in training and for runtime-adjusted conservatism parameters. These results suggest safety can be learned as a natural extension of motion tracking, though the evidence is limited to the settings reported in the material.",
+            "method": "The input is a reference motion plus robot state, and safety conditions such as obstacle distance or a conservatism parameter are fed into the policy during training so the whole-body tracker learns behavior under different safety conditions. The core procedure trains the tracking policy in a safety-conditioned manner: it tracks normally when far from obstacles and makes only minimal adjustments to stay safe when obstacles are near, reducing reliance on explicit dynamics and contact assumptions. The verified improvement comes from the 97% reduction in expected constraint violation magnitude in highly constrained scenes and from collision-free tracking transfer on hardware; the material provides no direct comparison against prior methods, so broad superiority should not be claimed.",
+            "takeaways": "In humanoid settings such as homes or warehouses where people and obstacles come close, teams with an existing reference-motion and simulation training pipeline could try adding safety conditions to tracking-policy training. Deployment requires sensors that provide obstacle distance or collision geometry and an interface for runtime parameters, and safety under real perception noise still needs hardware validation. Current evidence is limited to the reported highly constrained simulation scenes and hardware transfer; long-term autonomous deployment still lacks validation on dynamic obstacles, crowded environments, and failure recovery."
+          }
+        }
+      },
+      "id": "2612.03087",
+      "original_title": "Safety-Conditioned Motion Tracking for Humanoid Robots",
+      "original_summary": "Reinforcement learning has recently enabled humanoid robots to track agile reference motions, but blindly tracking these motions (with no knowledge of the external environment) can quickly lead to damage or injury to the robot, its surroundings, and any people in close proximity. Purely model-based safety layers provide an initial approach to addressing these problems, but these typically require strong assumptions about the dynamics model and contacts to work reliably. To reduce assumptions and address this gap in humanoid safety, we present a procedure for training whole-body tracking policies in a safety-conditioned manner, allowing the robot to capably track a reference motion when far from obstacles, and minimally adjust its behavior to remain safe when obstacles are near. In experiments on highly-constrained scenes, we demonstrate a reduction in expected constraint violation magnitude of 97% across a suite of reference motions, and show successful transfer to collision-free motion tracking on hardware. Our findings extend to cases where we evaluate on collision geometry unseen in training, and with runtime-adjusted conservatism parameters. Broadly, results suggest that safety can be learned as a natural extension of motion tracking. Code and additional media are available at: https://amazon-far.github.io/safe_motion_tracking",
+      "url": "https://arxiv.org/abs/2612.03087v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-02T03:47:24+00:00",
+      "authors": [
+        "Daniel Morton",
+        "Marco Pavone",
+        "Carmelo Sferrazza",
+        "Koushil Sreenath"
+      ],
+      "score": 4,
+      "versioned_id": "2612.03087v1",
+      "figure": {
+        "path": "./data/2026-12-05/figures/2612.03087.webp",
+        "caption": "Fig. 2: Simulation environments for evaluating performance (tracking and safety). Top: “spheres” (similar to the obstacle geometry seen during training), middle: “cylinders”, bottom: “box”."
+      },
+      "attention": {
+        "github_stars": 3,
+        "github_url": "https://github.com/amazon-far/safe_motion_tracking"
+      },
+      "code_url": null,
+      "project_url": "https://amazon-far.github.io/safe_motion_tracking",
+      "pdf_url": "https://arxiv.org/pdf/2612.03087"
+    }
+  ]
+}
