@@ -1,0 +1,626 @@
+{
+  "date": "2026-12-06",
+  "total_scanned": 117,
+  "total_new": 117,
+  "total_unique": 117,
+  "paper_target_date": "2026-12-03",
+  "paper_source_date": "2026-12-03",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 117,
+  "qualified_count": 117,
+  "mode": "api",
+  "items": [
+    {
+      "title": "SageVLA-A2：统一自回归推理的零样本指令跟随",
+      "summary": "SageVLA-A2 是一个以统一任意到任意自回归推理为核心的具身基础模型。它在单一视觉-语言主干内，将长视觉历史、多模态具身推理与离散动作映射到共享 token 空间，并配合轻量流匹配解码器实现低延迟连续控制。模型在约 1.8 万小时机器人演示和 300 万多模态问答对上训练，单一检查点可在预训练机器人 ARX-ACONE 与 ARX-LIFT2 上零样本执行全新操作任务，并利用视觉历史从抓取失败中恢复；经微调还可适配灵巧本体与视频演示，并在 X2Real、RoboDojo 和 WET-OP Bench 上表现良好。",
+      "lede": "SageVLA-A2 把视觉历史、具身推理和动作放进同一个自回归 token 空间，试图让机器人无需任务特定后训练就能听懂新指令。",
+      "tags": [
+        "具身基础模型",
+        "零样本操作",
+        "自回归推理"
+      ],
+      "sections": {
+        "background": "机器人策略通常依赖任务特定后训练，难以在未见物体和随机摆放中直接执行新指令；同时，视觉历史、推理与动作往往分散在不同模块中，训练数据的组织方式直接影响模型学到什么。如何让一个具身基础模型在共享表示中同时消化长视觉历史、多模态推理和动作，是提升零样本指令跟随能力的关键痛点。",
+        "conclusion": "在约 1.8 万小时机器人演示和 300 万多模态问答对上训练后，单一检查点无需任务特定后训练，即可在预训练机器人 ARX-ACONE 和 ARX-LIFT2 上零样本执行全新操作任务，覆盖多数未见物体与随机摆放，并能利用视觉历史从抓取失败中恢复。模型经微调可适配灵巧本体和视频演示，在 X2Real、RoboDojo 与 WET-OP Bench 上表现良好；这些结论限于材料报告的设定与基准。",
+        "method": "输入是历史帧、语言指令与多模态具身推理数据，全部被映射到同一个自回归视觉-语言主干的共享 token 空间。主干先对已完成步骤、场景状态和当前子任务生成结构化文本推理，再以正向和逆向两种顺序建模未来图像与离散动作，从而内化物理动态和目标导向规划。离散动作由轻量流匹配解码器转为低延迟连续控制，兼顾推理与实时执行。已验证的改进来自统一任意到任意自回归建模与大规模演示、问答数据训练；材料未提供与旧方法的直接对照，因此这里只说明设计动机而非宣称全面优于旧方法。",
+        "takeaways": "在具备 ARX-ACONE 或 ARX-LIFT2 等预训练机器人平台、且能采集长视觉历史与多模态问答数据的条件下，该模型可用于零样本新任务执行和抓取失败恢复。若要部署到灵巧手或新本体，需要相应微调数据和视频演示；若要在真实产线长期运行，还缺对分布外物体、动态环境和安全性的系统验证。X2Real、RoboDojo 与 WET-OP Bench 上的结果仅适用于材料报告的评测设定，不能直接外推为任意场景的部署保证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "SageVLA-A2：统一自回归推理的零样本指令跟随",
+          "summary": "SageVLA-A2 是一个以统一任意到任意自回归推理为核心的具身基础模型。它在单一视觉-语言主干内，将长视觉历史、多模态具身推理与离散动作映射到共享 token 空间，并配合轻量流匹配解码器实现低延迟连续控制。模型在约 1.8 万小时机器人演示和 300 万多模态问答对上训练，单一检查点可在预训练机器人 ARX-ACONE 与 ARX-LIFT2 上零样本执行全新操作任务，并利用视觉历史从抓取失败中恢复；经微调还可适配灵巧本体与视频演示，并在 X2Real、RoboDojo 和 WET-OP Bench 上表现良好。",
+          "lede": "SageVLA-A2 把视觉历史、具身推理和动作放进同一个自回归 token 空间，试图让机器人无需任务特定后训练就能听懂新指令。",
+          "tags": [
+            "具身基础模型",
+            "零样本操作",
+            "自回归推理"
+          ],
+          "sections": {
+            "background": "机器人策略通常依赖任务特定后训练，难以在未见物体和随机摆放中直接执行新指令；同时，视觉历史、推理与动作往往分散在不同模块中，训练数据的组织方式直接影响模型学到什么。如何让一个具身基础模型在共享表示中同时消化长视觉历史、多模态推理和动作，是提升零样本指令跟随能力的关键痛点。",
+            "conclusion": "在约 1.8 万小时机器人演示和 300 万多模态问答对上训练后，单一检查点无需任务特定后训练，即可在预训练机器人 ARX-ACONE 和 ARX-LIFT2 上零样本执行全新操作任务，覆盖多数未见物体与随机摆放，并能利用视觉历史从抓取失败中恢复。模型经微调可适配灵巧本体和视频演示，在 X2Real、RoboDojo 与 WET-OP Bench 上表现良好；这些结论限于材料报告的设定与基准。",
+            "method": "输入是历史帧、语言指令与多模态具身推理数据，全部被映射到同一个自回归视觉-语言主干的共享 token 空间。主干先对已完成步骤、场景状态和当前子任务生成结构化文本推理，再以正向和逆向两种顺序建模未来图像与离散动作，从而内化物理动态和目标导向规划。离散动作由轻量流匹配解码器转为低延迟连续控制，兼顾推理与实时执行。已验证的改进来自统一任意到任意自回归建模与大规模演示、问答数据训练；材料未提供与旧方法的直接对照，因此这里只说明设计动机而非宣称全面优于旧方法。",
+            "takeaways": "在具备 ARX-ACONE 或 ARX-LIFT2 等预训练机器人平台、且能采集长视觉历史与多模态问答数据的条件下，该模型可用于零样本新任务执行和抓取失败恢复。若要部署到灵巧手或新本体，需要相应微调数据和视频演示；若要在真实产线长期运行，还缺对分布外物体、动态环境和安全性的系统验证。X2Real、RoboDojo 与 WET-OP Bench 上的结果仅适用于材料报告的评测设定，不能直接外推为任意场景的部署保证。"
+          }
+        },
+        "en": {
+          "title": "SageVLA-A2: Zero-Shot Instruction Following with Unified Autoregressive Reasoning",
+          "summary": "SageVLA-A2 is an embodied foundation model centered on unified any-to-any autoregressive reasoning. Within a single vision-language backbone, it maps long visual history, multimodal embodied reasoning, and discrete actions into a shared token space, paired with a lightweight flow-matching decoder for low-latency continuous control. Trained on roughly 18,000 hours of robot demonstrations and three million multimodal question-answer pairs, a single checkpoint executes completely new manipulation tasks zero-shot on its pre-training robots, ARX-ACONE and ARX-LIFT2, and uses visual history to recover from failed grasps; it also adapts via fine-tuning to dexterous embodiments and video demonstrations and performs well on X2Real, RoboDojo, and WET-OP Bench.",
+          "lede": "SageVLA-A2 places visual history, embodied reasoning, and actions in one autoregressive token space, aiming to let robots follow new instructions without task-specific post-training.",
+          "tags": [
+            "embodied foundation model",
+            "zero-shot manipulation",
+            "autoregressive reasoning"
+          ],
+          "sections": {
+            "background": "Robot policies often rely on task-specific post-training and struggle to execute new instructions directly on unseen objects and randomized placements; visual history, reasoning, and actions are also typically split across separate modules, and how training data are organized shapes what a model learns. The key pain point is enabling one embodied foundation model to jointly absorb long visual history, multimodal reasoning, and actions in a shared representation for zero-shot instruction following.",
+            "conclusion": "After training on roughly 18,000 hours of robot demonstrations and three million multimodal question-answer pairs, a single checkpoint executes completely new manipulation tasks zero-shot on the pre-training robots ARX-ACONE and ARX-LIFT2 without task-specific post-training, across mostly unseen objects and randomized placements, and uses visual history to recover from failed grasps. Fine-tuning adapts it to dexterous embodiments and video demonstrations, and it performs well on X2Real, RoboDojo, and WET-OP Bench; these conclusions are limited to the settings and benchmarks reported in the material.",
+            "method": "The inputs are historical frames, language instructions, and multimodal embodied reasoning data, all mapped into the shared token space of one autoregressive vision-language backbone. The backbone first generates structured text reasoning over completed steps, scene state, and the immediate subtask, then models future images and discrete actions in both forward and inverse orders to internalize physical dynamics and goal-directed planning. A lightweight flow-matching decoder turns discrete actions into low-latency continuous control, balancing reasoning with real-time execution. The verified improvements come from unified any-to-any autoregressive modeling and large-scale demonstration and question-answer training; the material provides no direct comparison against prior methods, so this describes design motivation rather than a claim of broad superiority.",
+            "takeaways": "Given a pre-training robot platform such as ARX-ACONE or ARX-LIFT2 and the ability to collect long visual histories and multimodal question-answer data, the model can be used for zero-shot new-task execution and recovery from failed grasps. Deploying to dexterous hands or new embodiments requires corresponding fine-tuning data and video demonstrations; long-term operation on a real production line still lacks systematic validation on out-of-distribution objects, dynamic environments, and safety. Results on X2Real, RoboDojo, and WET-OP Bench apply only to the evaluation settings reported in the material and do not guarantee deployment in arbitrary scenarios."
+          }
+        }
+      },
+      "id": "2612.06090",
+      "original_title": "SageVLA-A2: Zero-Shot Instruction Following with Unified Autoregressive Reasoning",
+      "original_summary": "How training data are organized shapes what a model learns. We introduce SageVLA-A2, an embodied foundation model centered on unified any-to-any autoregressive reasoning. Within one autoregressive vision-language backbone, \\ours models long visual history, multimodal embodied reasoning, and discrete actions in a shared token space, paired with a lightweight flow-matching decoder for low-latency continuous control. Conditioned on historical frames, the backbone generates structured text reasoning over completed steps, scene state, and immediate subtasks, while modeling future images and actions in both forward and inverse orders to internalize physical dynamics and goal-directed planning. Trained on roughly 18,000 hours of robot demonstrations and three million multimodal question-answer pairs, a single checkpoint executes completely new manipulation tasks zero-shot on its pre-training robots, ARX-ACONE and ARX-LIFT2, across mostly unseen objects and randomized placements without task-specific post-training, and uses visual history to recover from failed grasps. It also adapts via fine-tuning to dexterous embodiments and video demonstrations, and performs well on X2Real, RoboDojo, and WET-OP Bench. We open-source the pretrained model and code.",
+      "url": "https://arxiv.org/abs/2612.06090v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-03T17:15:28+00:00",
+      "authors": [
+        "Haoxiang Ma",
+        "Jiahao Jiang",
+        "Liqun He",
+        "Xiaoxu Xu",
+        "Yuxiang Zhou",
+        "Ziyan He",
+        "Jiafei Cao",
+        "Jiaqi Peng",
+        "Hangxu Liu",
+        "Guosheng Li",
+        "Zhaxizhuoma",
+        "Hongtao Zhang",
+        "Yili Tang",
+        "Yunsong Zhou",
+        "Yang Tian",
+        "Junhao Cai",
+        "Yangkun Zhu",
+        "Yuan Gao",
+        "Xing Gao",
+        "Dongzhan Zhou",
+        "Ming Zhou",
+        "Chunhua Shen",
+        "Yao Mu",
+        "Weinan Zhang"
+      ],
+      "score": 5,
+      "versioned_id": "2612.06090v1",
+      "figure": {
+        "path": "./data/2026-12-06/figures/2612.06090.webp",
+        "caption": "Figure 4: Zero-shot instruction-following reasoning and future-image prediction from a single pretrained SageVLA-A2 model. Starting from the same out-of-domain observation ot in (a) an unseen real-world single-arm kitchen and (b) a simulated bimanual tabletop, distinct indirect referring instructions ℓ cause the model to generate target-specific scene and subtask descriptions Rt, steering IDM decoding toward diverging goal-directed trajectories at t+H. Skipping autoregressive text reasoning (w/o AR Text) on the same prompt leads direct IBQ prediction to fail."
+      },
+      "attention": {
+        "hf_upvotes": 6,
+        "hf_comments": 1,
+        "github_stars": 584,
+        "github_url": "https://github.com/sage-physicalai/sagevla-a-series"
+      },
+      "code_url": "https://github.com/Sage-PhysicalAI/SageVLA-A-series",
+      "project_url": "https://sage-physicalai.github.io/sagevla-a2/",
+      "pdf_url": "https://arxiv.org/pdf/2612.06090"
+    },
+    {
+      "title": "Thor2：基于对齐运动-力先验的力感知人形全身控制",
+      "summary": "人形机器人在执行接触密集型任务时，需要在外部负载下保持运动跟踪精度和全身平衡。然而，传统模仿学习依赖仅含运动学的演示，缺乏同步力信息；而仿真中启发式合成的力无法捕捉真实的运动-力相位耦合，且常会降低无负载时的跟踪保真度。我们提出 Thor2，一个从同步运动-力演示中学习的力感知全身控制框架。我们的便携采集系统集成了 VR 运动捕捉与双手三轴力传感，记录时空对齐的全身姿态和手部力，这些数据经过动力学可行缩放，并与大规模开源运动在随机手部扰动下混合。通过四阶段渐进训练范式，Thor2 引入有界特征空间残差分支以缓解负载适应中的表示干扰，并搭配一个状态估计器，在部署时无需手部力传感器即可从观测历史中隐式推断力感知潜变量。在 Unitree G1 上，Thor2 保持了无负载跟踪保真度，同时将仿真负载跟踪成功率提升至 85.3%（比最强基线高 7.2 个百分点），并实现了从仿真到真实机器人的零样本迁移，用于多样化的力交互任务。在高层视觉-语言-动作（VLA）策略下，Thor2 进一步将仿真动态推拉小车中的闭环自主操作成功率提升了最多 50 个百分点。",
+      "lede": "Thor2 从同步运动-力演示中学习力感知全身控制，在 Unitree G1 上保持无负载跟踪保真度，并将仿真负载跟踪成功率提升至 85.3%，实现零样本真机迁移。",
+      "tags": [
+        "人形机器人",
+        "力感知全身控制",
+        "模仿学习"
+      ],
+      "sections": {
+        "background": "人形机器人在执行接触密集型任务时，需要在外部负载下同时保持运动跟踪精度和全身平衡。传统模仿学习依赖仅含运动学的演示，缺乏同步力信息；而仿真中启发式合成的力无法捕捉真实的运动-力相位耦合，且常会降低无负载时的跟踪保真度。因此，如何从同步运动-力演示中学习力感知全身控制，成为亟待解决的问题。",
+        "conclusion": "在 Unitree G1 上，Thor2 保持了无负载跟踪保真度，同时将仿真负载跟踪成功率提升至 85.3%（比最强基线高 7.2 个百分点），并实现了从仿真到真实机器人的零样本迁移，用于多样化的力交互任务。在高层视觉-语言-动作（VLA）策略下，Thor2 进一步将仿真动态推拉小车中的闭环自主操作成功率提升了最多 50 个百分点。",
+        "method": "Thor2 的输入是来自便携采集系统的同步运动-力演示，该系统集成 VR 运动捕捉与双手三轴力传感，记录时空对齐的全身姿态和手部力。这些数据经过动力学可行缩放，并与大规模开源运动在随机手部扰动下混合。核心模块包括一个四阶段渐进训练范式，其中引入有界特征空间残差分支以缓解负载适应中的表示干扰，并搭配一个状态估计器，在部署时无需手部力传感器即可从观测历史中隐式推断力感知潜变量。已验证的改进来自同步运动-力先验的对齐以及渐进训练策略，实验表明在保持无负载跟踪保真度的同时提升了负载跟踪成功率。",
+        "takeaways": "Thor2 适用于需要力感知的人形机器人全身控制场景，如接触密集型操作、动态推拉等。部署需要同步运动-力演示数据采集系统（VR 运动捕捉与双手三轴力传感）以及大规模开源运动数据，并经过四阶段渐进训练。在真机部署前，还需验证状态估计器在真实场景中的泛化能力以及零样本迁移的鲁棒性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Thor2：基于对齐运动-力先验的力感知人形全身控制",
+          "summary": "人形机器人在执行接触密集型任务时，需要在外部负载下保持运动跟踪精度和全身平衡。然而，传统模仿学习依赖仅含运动学的演示，缺乏同步力信息；而仿真中启发式合成的力无法捕捉真实的运动-力相位耦合，且常会降低无负载时的跟踪保真度。我们提出 Thor2，一个从同步运动-力演示中学习的力感知全身控制框架。我们的便携采集系统集成了 VR 运动捕捉与双手三轴力传感，记录时空对齐的全身姿态和手部力，这些数据经过动力学可行缩放，并与大规模开源运动在随机手部扰动下混合。通过四阶段渐进训练范式，Thor2 引入有界特征空间残差分支以缓解负载适应中的表示干扰，并搭配一个状态估计器，在部署时无需手部力传感器即可从观测历史中隐式推断力感知潜变量。在 Unitree G1 上，Thor2 保持了无负载跟踪保真度，同时将仿真负载跟踪成功率提升至 85.3%（比最强基线高 7.2 个百分点），并实现了从仿真到真实机器人的零样本迁移，用于多样化的力交互任务。在高层视觉-语言-动作（VLA）策略下，Thor2 进一步将仿真动态推拉小车中的闭环自主操作成功率提升了最多 50 个百分点。",
+          "lede": "Thor2 从同步运动-力演示中学习力感知全身控制，在 Unitree G1 上保持无负载跟踪保真度，并将仿真负载跟踪成功率提升至 85.3%，实现零样本真机迁移。",
+          "tags": [
+            "人形机器人",
+            "力感知全身控制",
+            "模仿学习"
+          ],
+          "sections": {
+            "background": "人形机器人在执行接触密集型任务时，需要在外部负载下同时保持运动跟踪精度和全身平衡。传统模仿学习依赖仅含运动学的演示，缺乏同步力信息；而仿真中启发式合成的力无法捕捉真实的运动-力相位耦合，且常会降低无负载时的跟踪保真度。因此，如何从同步运动-力演示中学习力感知全身控制，成为亟待解决的问题。",
+            "conclusion": "在 Unitree G1 上，Thor2 保持了无负载跟踪保真度，同时将仿真负载跟踪成功率提升至 85.3%（比最强基线高 7.2 个百分点），并实现了从仿真到真实机器人的零样本迁移，用于多样化的力交互任务。在高层视觉-语言-动作（VLA）策略下，Thor2 进一步将仿真动态推拉小车中的闭环自主操作成功率提升了最多 50 个百分点。",
+            "method": "Thor2 的输入是来自便携采集系统的同步运动-力演示，该系统集成 VR 运动捕捉与双手三轴力传感，记录时空对齐的全身姿态和手部力。这些数据经过动力学可行缩放，并与大规模开源运动在随机手部扰动下混合。核心模块包括一个四阶段渐进训练范式，其中引入有界特征空间残差分支以缓解负载适应中的表示干扰，并搭配一个状态估计器，在部署时无需手部力传感器即可从观测历史中隐式推断力感知潜变量。已验证的改进来自同步运动-力先验的对齐以及渐进训练策略，实验表明在保持无负载跟踪保真度的同时提升了负载跟踪成功率。",
+            "takeaways": "Thor2 适用于需要力感知的人形机器人全身控制场景，如接触密集型操作、动态推拉等。部署需要同步运动-力演示数据采集系统（VR 运动捕捉与双手三轴力传感）以及大规模开源运动数据，并经过四阶段渐进训练。在真机部署前，还需验证状态估计器在真实场景中的泛化能力以及零样本迁移的鲁棒性。"
+          }
+        },
+        "en": {
+          "title": "Thor2: Force-Aware Humanoid Whole-Body Control from Aligned Motion-Force Priors",
+          "summary": "Humanoid robots performing contact-rich tasks must maintain motion tracking accuracy and whole-body balance under external loads. However, conventional imitation learning relies on kinematic-only demonstrations lacking synchronized forces, whereas heuristic synthetic forces in simulation fail to capture realistic motion-force phase coupling and often degrade unloaded tracking fidelity. We present Thor2, a force-aware whole-body control framework learned from synchronized motion-force demonstrations. Our portable acquisition system integrates VR motion capture with bimanual 3-axis force sensing to record spatiotemporally aligned whole-body poses and hand forces, which undergo dynamics-feasible scaling and are mixed with large-scale open-source motions under random hand perturbations. Through a four-stage progressive training paradigm, Thor2 introduces a bounded feature-space residual branch to mitigate representational interference during load adaptation, paired with a state estimator that implicitly infers force-aware latents from observation history without hand force sensors at deployment. On the Unitree G1, Thor2 preserves unloaded tracking fidelity while raising simulated loaded tracking success to 85.3% (7.2 percentage points above the strongest baseline), and transfers zero-shot from simulation to the real robot for diverse forceful tasks. Beneath high-level vision-language-action (VLA) policies, Thor2 further boosts closed-loop autonomous manipulation success in simulated dynamic cart pushing and pulling by up to 50 percentage points.",
+          "lede": "Thor2 learns force-aware whole-body control from synchronized motion-force demonstrations, preserving unloaded tracking fidelity on the Unitree G1 and raising simulated loaded tracking success to 85.3% with zero-shot real-robot transfer.",
+          "tags": [
+            "humanoid robot",
+            "force-aware whole-body control",
+            "imitation learning"
+          ],
+          "sections": {
+            "background": "Humanoid robots performing contact-rich tasks must maintain motion tracking accuracy and whole-body balance under external loads. Conventional imitation learning relies on kinematic-only demonstrations lacking synchronized forces, while heuristic synthetic forces in simulation fail to capture realistic motion-force phase coupling and often degrade unloaded tracking fidelity. Thus, learning force-aware whole-body control from synchronized motion-force demonstrations is essential.",
+            "conclusion": "On the Unitree G1, Thor2 preserves unloaded tracking fidelity while raising simulated loaded tracking success to 85.3% (7.2 percentage points above the strongest baseline), and transfers zero-shot from simulation to the real robot for diverse forceful tasks. Beneath high-level vision-language-action (VLA) policies, Thor2 further boosts closed-loop autonomous manipulation success in simulated dynamic cart pushing and pulling by up to 50 percentage points.",
+            "method": "The input to Thor2 is synchronized motion-force demonstrations from a portable acquisition system that integrates VR motion capture with bimanual 3-axis force sensing to record spatiotemporally aligned whole-body poses and hand forces. These data undergo dynamics-feasible scaling and are mixed with large-scale open-source motions under random hand perturbations. Core modules include a four-stage progressive training paradigm with a bounded feature-space residual branch to mitigate representational interference during load adaptation, paired with a state estimator that implicitly infers force-aware latents from observation history without hand force sensors at deployment. The validated improvements stem from the alignment of synchronized motion-force priors and the progressive training strategy, as experiments show enhanced loaded tracking success while preserving unloaded tracking fidelity.",
+            "takeaways": "Thor2 is applicable to humanoid whole-body control scenarios requiring force awareness, such as contact-rich manipulation and dynamic pushing/pulling. Deployment requires a synchronized motion-force demonstration acquisition system (VR motion capture and bimanual 3-axis force sensing) and large-scale open-source motion data, followed by four-stage progressive training. Before real-world deployment, further validation is needed for the state estimator's generalization in real scenarios and the robustness of zero-shot transfer."
+          }
+        }
+      },
+      "id": "2612.05666",
+      "original_title": "Thor2: Force-Aware Humanoid Whole-Body Control from Aligned Motion-Force Priors",
+      "original_summary": "Humanoid robots performing contact-rich tasks must maintain motion tracking accuracy and whole-body balance under external loads. However, conventional imitation learning relies on kinematic-only demonstrations lacking synchronized forces, whereas heuristic synthetic forces in simulation fail to capture realistic motion-force phase coupling and often degrade unloaded tracking fidelity. We present Thor2, a force-aware whole-body control framework learned from synchronized motion-force demonstrations. Our portable acquisition system integrates VR motion capture with bimanual 3-axis force sensing to record spatiotemporally aligned whole-body poses and hand forces, which undergo dynamics-feasible scaling and are mixed with large-scale open-source motions under random hand perturbations. Through a four-stage progressive training paradigm, Thor2 introduces a bounded feature-space residual branch to mitigate representational interference during load adaptation, paired with a state estimator that implicitly infers force-aware latents from observation history without hand force sensors at deployment. On the Unitree G1, Thor2 preserves unloaded tracking fidelity while raising simulated loaded tracking success to 85.3% (7.2 percentage points above the strongest baseline), and transfers zero-shot from simulation to the real robot for diverse forceful tasks. Beneath high-level vision-language-action (VLA) policies, Thor2 further boosts closed-loop autonomous manipulation success in simulated dynamic cart pushing and pulling by up to 50 percentage points.",
+      "url": "https://arxiv.org/abs/2612.05666v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-03T13:19:14+00:00",
+      "authors": [
+        "Gangyang Li",
+        "Weitao Zhang",
+        "Hongwu Wang",
+        "Hongzhe Shi",
+        "Chenhao Yu",
+        "Zhongyuan Wang",
+        "Shaqi Luo"
+      ],
+      "score": 4,
+      "versioned_id": "2612.05666v1",
+      "figure": {
+        "path": "./data/2026-12-06/figures/2612.05666.webp",
+        "caption": "Fig. 2: Overview of the proposed framework. (a) Dataset. Wearable motion capture and bimanual 3-axis force sensors record synchronized demonstrations, which are processed and mixed with random-force open-source motions. (b) Policy training. The policy first learns to track reference motion trajectories without external hand loads. We then introduce hand loads and use a feature-space residual network to improve the policy’s ability to adapt to external forces. Finally, we optimize the state estimator and fine-tune the control policy. (c) Deployment. The frozen estimator and student policy execute in simulation and on hardware without force sensors or privileged inputs."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.05666"
+    },
+    {
+      "title": "Toccata：利用物理仿真梯度扩展灵巧手-物体跟踪",
+      "summary": "Toccata 提出一种通过世界模型梯度学习的通用灵巧手-物体跟踪策略，用物体条件世界模型平滑接触并提供接触前后的有效梯度，在 1,944 条轨迹上验证了梯度与仿真器一致、成功率高于 PPO 且计算量最多减少 28 倍、微调快 72 倍，同一世界模型改用 PPO 则下降 19 个百分点。",
+      "lede": "Toccata 用世界模型梯度替代强化学习来学习灵巧手-物体跟踪，在 1,944 条轨迹上以最多 28 倍更少计算取得更高成功率。",
+      "tags": [
+        "灵巧手-物体跟踪",
+        "世界模型梯度",
+        "物理仿真"
+      ],
+      "sections": {
+        "background": "从人类手-物交互中学习机器人灵巧操作仍是核心难题。基于物理的跟踪能把人类演示转成可执行动作，但多数跟踪器依赖强化学习，计算随数据增长；而仿真器的精确梯度在接触时往往消失或爆炸，难以直接用于学习。",
+        "conclusion": "在 1,944 条轨迹的随机动力学评估中，Toccata 的模型梯度在每个接触阶段都与仿真器对齐，成功率高于 PPO，计算量最多减少 28 倍，微调快 72 倍，并展现出随数据增加而提升的零样本泛化潜力。在同一世界模型上把梯度换成 PPO 会损失 19 个百分点，说明增益主要来自梯度路径而非模型本身。",
+        "method": "输入是人类手-物交互演示与物体状态，策略需要输出灵巧手的跟踪动作。Toccata 用一个以物体为条件的世界模型来预测接触，物体只通过预测的接触力旋量（wrench，即力与力矩）移动，并在接触前加入符号距离引导，使接触前后都有可用的梯度。作者还提出按接触阶段分解的梯度诊断，用来检查模型梯度与仿真器在各阶段是否一致。已验证的改进来自用世界模型梯度替代强化学习：同一世界模型上换回 PPO 会掉 19 个百分点，但该对照仅限材料报告的设定。",
+        "takeaways": "若要在真实灵巧手上部署，需要先有人手-物交互演示数据、可对齐的物体状态估计，以及能支撑世界模型推理的算力。该方法适合需要大量轨迹扩展的灵巧操作场景，如工具使用或手内操作，但零样本泛化目前只是潜力，尚需真机验证。距离真机部署还缺真实接触动力学下的跟踪精度与安全性验证，以及从仿真到真机的梯度一致性检查。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Toccata：利用物理仿真梯度扩展灵巧手-物体跟踪",
+          "summary": "Toccata 提出一种通过世界模型梯度学习的通用灵巧手-物体跟踪策略，用物体条件世界模型平滑接触并提供接触前后的有效梯度，在 1,944 条轨迹上验证了梯度与仿真器一致、成功率高于 PPO 且计算量最多减少 28 倍、微调快 72 倍，同一世界模型改用 PPO 则下降 19 个百分点。",
+          "lede": "Toccata 用世界模型梯度替代强化学习来学习灵巧手-物体跟踪，在 1,944 条轨迹上以最多 28 倍更少计算取得更高成功率。",
+          "tags": [
+            "灵巧手-物体跟踪",
+            "世界模型梯度",
+            "物理仿真"
+          ],
+          "sections": {
+            "background": "从人类手-物交互中学习机器人灵巧操作仍是核心难题。基于物理的跟踪能把人类演示转成可执行动作，但多数跟踪器依赖强化学习，计算随数据增长；而仿真器的精确梯度在接触时往往消失或爆炸，难以直接用于学习。",
+            "conclusion": "在 1,944 条轨迹的随机动力学评估中，Toccata 的模型梯度在每个接触阶段都与仿真器对齐，成功率高于 PPO，计算量最多减少 28 倍，微调快 72 倍，并展现出随数据增加而提升的零样本泛化潜力。在同一世界模型上把梯度换成 PPO 会损失 19 个百分点，说明增益主要来自梯度路径而非模型本身。",
+            "method": "输入是人类手-物交互演示与物体状态，策略需要输出灵巧手的跟踪动作。Toccata 用一个以物体为条件的世界模型来预测接触，物体只通过预测的接触力旋量（wrench，即力与力矩）移动，并在接触前加入符号距离引导，使接触前后都有可用的梯度。作者还提出按接触阶段分解的梯度诊断，用来检查模型梯度与仿真器在各阶段是否一致。已验证的改进来自用世界模型梯度替代强化学习：同一世界模型上换回 PPO 会掉 19 个百分点，但该对照仅限材料报告的设定。",
+            "takeaways": "若要在真实灵巧手上部署，需要先有人手-物交互演示数据、可对齐的物体状态估计，以及能支撑世界模型推理的算力。该方法适合需要大量轨迹扩展的灵巧操作场景，如工具使用或手内操作，但零样本泛化目前只是潜力，尚需真机验证。距离真机部署还缺真实接触动力学下的跟踪精度与安全性验证，以及从仿真到真机的梯度一致性检查。"
+          }
+        },
+        "en": {
+          "title": "Toccata: Scaling Dexterous Hand-Object Tracking with Physics Simulation Gradients",
+          "summary": "Toccata learns a generalist dexterous hand-object tracking policy through world-model gradients. An object-conditioned world model smooths contact and supplies informative gradients before and during contact. On 1,944 trajectories, model gradients align with the simulator in every contact phase, success exceeds PPO with up to 28x less compute and 72x faster fine-tuning, and swapping gradients for PPO on the same world model loses 19 percentage points.",
+          "lede": "Toccata replaces reinforcement learning with world-model gradients for dexterous hand-object tracking, achieving higher success with up to 28x less compute on 1,944 trajectories.",
+          "tags": [
+            "dexterous hand-object tracking",
+            "world-model gradients",
+            "physics simulation"
+          ],
+          "sections": {
+            "background": "Learning robot dexterity from human hand-object interaction remains a central challenge. Physics-based tracking makes human demonstrations executable, but most trackers rely on reinforcement learning, whose compute grows with data, while exact simulator gradients vanish or explode at contact and are hard to use directly for learning.",
+            "conclusion": "In a randomized-dynamics evaluation on 1,944 trajectories, Toccata's model gradients align with the simulator in every contact phase, success is higher than PPO with up to 28x less compute and 72x faster fine-tuning, and it shows potential for zero-shot generalization that improves with more data. Replacing these gradients with PPO on the same world model loses 19 percentage points, indicating the gain comes mainly from the gradient path rather than the model alone.",
+            "method": "The input is human hand-object interaction demonstrations and object state, and the policy must output dexterous hand tracking actions. Toccata uses an object-conditioned world model that predicts contact, moves objects only through predicted contact wrenches (force and torque), and adds signed-distance guidance before contact so useful gradients exist before and during contact. The authors also introduce a phase-resolved gradient diagnostic to check whether model gradients match the simulator in each contact phase. The verified improvement comes from replacing reinforcement learning with world-model gradients: switching back to PPO on the same world model loses 19 percentage points, though this comparison is limited to the reported setting.",
+            "takeaways": "Deploying on a real dexterous hand would require human hand-object demonstration data, alignable object state estimation, and compute for world-model inference. The method suits dexterous manipulation settings that need large-scale trajectory scaling, such as tool use or in-hand manipulation, but zero-shot generalization is only a potential and still needs real-robot validation. Real-world deployment still lacks verification of tracking accuracy and safety under real contact dynamics, plus a sim-to-real check of gradient consistency."
+          }
+        }
+      },
+      "id": "2612.06199",
+      "original_title": "Toccata: Scaling Dexterous Hand-Object Tracking with Physics Simulation Gradients",
+      "original_summary": "Learning robot dexterity from human hand-object interaction remains a central challenge. Physics-based tracking makes human demonstrations executable, yet most trackers rely on reinforcement learning, whose compute grows with data, while exact simulator gradients vanish or explode at contact. We introduce Toccata, a generalist dexterous hand-object tracking policy learned through world-model gradients. Learning through contact needs informative gradients before and during contact; a learned world model provides them by smoothing contact. Toccata realizes this insight with an object-conditioned world model that moves objects only through predicted contact wrenches, plus signed-distance guidance before contact. We further introduce a phase-resolved gradient diagnostic and a randomized-dynamics evaluation on 1,944 trajectories. Experiments show model gradients aligned with the simulator in every contact phase, higher success than PPO with up to 28x less compute, 72x faster fine-tuning, and the potential for zero-shot generalization, which improves with more data. Finally, swapping these gradients for PPO on the same world model loses 19 percentage points.",
+      "url": "https://arxiv.org/abs/2612.06199v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-03T18:17:04+00:00",
+      "authors": [
+        "Tianhao Zang",
+        "Pengfei Zhou",
+        "Hanyu Zhou",
+        "Haidong Huang",
+        "Shixuan Chen",
+        "Wei Zhang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.06199v1",
+      "figure": {
+        "path": "./data/2026-12-06/figures/2612.06199.webp",
+        "caption": "Fig. 3: Toccata policies tracking references in simulation: (a)–(d) bimanual Hard-50 rollouts with outlined keyframes labelled by time and per-hand contact event and intermediate states tinted from blue to pink as time advances, and (e) one frame from each of 16 single-hand training trajectories tracked by one policy."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06199"
+    },
+    {
+      "title": "具身策略模型应该记住什么？学习策略充分记忆以应对非马尔可夫机器人控制",
+      "summary": "机器人操作常需依据当前观测中已不可见的信息行动，例如物体状态变化、失败尝试或已完成子任务。现有策略用短历史、固定动作块或检索片段来近似这种依赖，但没有直接学习一个为动作预测优化的固定容量在线状态。作者提出策略充分记忆（PSM），一个可联合训练的模块，把记忆视为紧凑的策略条件状态而非完整历史缓存。PSM 用可学习事件查询从多模态编码器特征中提取事件令牌，将其匹配到固定大小记忆槽，并用学习到的保留、写入、累积和遗忘算子混合更新每个槽，以可学习空记忆状态为锚点。关键优势是让策略从标准机器人学习目标本身学习记什么和如何更新记忆，同时保持固定推理内存占用，避免外部片段库，且无需任务特定记忆标签。在 RMBench 上，PSM 将 Diffusion Policy 的总平均成功率从 5.8% 提升到 26.6%，将 Mem-0 从 39.2% 提升到 48.2%。Mem-0+PSM 在评估方法中取得最高总平均，并在九个任务中的六个上取得最佳结果。真实世界评估中，PSM 将平均成功率从 19.2% 提升到 27.5%。这些结果展示了学习到的策略充分记忆在依赖记忆的操作任务中支持有效决策的潜力。",
+      "lede": "PSM 让机器人策略自己学习该记住什么：用固定容量记忆槽替代完整历史缓存，在 RMBench 上把 Diffusion Policy 成功率从 5.8% 提到 26.6%，真机平均成功率从 19.2% 提到 27.5%。",
+      "tags": [
+        "具身策略",
+        "记忆模块",
+        "机器人操作"
+      ],
+      "sections": {
+        "background": "机器人操作任务常具有非马尔可夫性质：当前画面看不到的信息，如物体被移动后的状态、之前失败的动作或已完成的子任务，仍会影响下一步决策。现有策略通常用短历史、固定动作块或检索历史片段来近似这种记忆依赖，但这些做法没有直接学习一个为动作预测优化的固定容量在线状态，推理时内存占用或外部存储需求也不理想。",
+        "conclusion": "在 RMBench 基准上，PSM 将 Diffusion Policy 的总平均成功率从 5.8% 提升到 26.6%，将 Mem-0 从 39.2% 提升到 48.2%；Mem-0+PSM 在评估方法中总平均最高，并在九个任务中的六个上最佳。真实世界评估中，平均成功率从 19.2% 提升到 27.5%。这些结果说明，学习到的策略充分记忆能在依赖记忆的操作设定中改善决策，但结论限于材料报告的基准与真机实验设定。",
+        "method": "输入是多模态编码器提取的特征，PSM 用可学习的事件查询从中抽取事件令牌，再把这些令牌匹配到固定大小的记忆槽。每个槽通过学到的保留、写入、累积、遗忘四种算子的混合进行更新，并以可学习的空记忆状态作为锚点，使记忆保持紧凑且容量固定。整个模块与策略联合训练，监督信号就是标准机器人学习目标，因此策略自己学会记什么、何时更新，无需任务特定记忆标签或外部片段库。已验证的改进来自这种联合训练：在 RMBench 上 Diffusion Policy 和 Mem-0 的成功率均提升，真机平均成功率也提升；材料未提供与其他记忆机制的消融对照，因此改进来源应理解为该设计在报告设定下的整体效果。",
+        "takeaways": "在需要记住物体状态变化、失败尝试或子任务进度的桌面操作场景中，若已有多模态编码器和可联合训练的策略，PSM 可作为固定容量记忆模块接入，推理时无需外部片段库。真机部署还需验证在材料未覆盖的传感器噪声、长时任务和不同机器人平台上的表现，并确认固定记忆槽容量是否足够。产业场景如装配、分拣或服务机器人若依赖历史信息，可条件性地尝试该模块，但必须先在与目标任务分布匹配的数据上复现报告中的成功率提升。当前证据限于 RMBench 与材料所述真机评估，尚缺跨任务泛化和长期运行验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "具身策略模型应该记住什么？学习策略充分记忆以应对非马尔可夫机器人控制",
+          "summary": "机器人操作常需依据当前观测中已不可见的信息行动，例如物体状态变化、失败尝试或已完成子任务。现有策略用短历史、固定动作块或检索片段来近似这种依赖，但没有直接学习一个为动作预测优化的固定容量在线状态。作者提出策略充分记忆（PSM），一个可联合训练的模块，把记忆视为紧凑的策略条件状态而非完整历史缓存。PSM 用可学习事件查询从多模态编码器特征中提取事件令牌，将其匹配到固定大小记忆槽，并用学习到的保留、写入、累积和遗忘算子混合更新每个槽，以可学习空记忆状态为锚点。关键优势是让策略从标准机器人学习目标本身学习记什么和如何更新记忆，同时保持固定推理内存占用，避免外部片段库，且无需任务特定记忆标签。在 RMBench 上，PSM 将 Diffusion Policy 的总平均成功率从 5.8% 提升到 26.6%，将 Mem-0 从 39.2% 提升到 48.2%。Mem-0+PSM 在评估方法中取得最高总平均，并在九个任务中的六个上取得最佳结果。真实世界评估中，PSM 将平均成功率从 19.2% 提升到 27.5%。这些结果展示了学习到的策略充分记忆在依赖记忆的操作任务中支持有效决策的潜力。",
+          "lede": "PSM 让机器人策略自己学习该记住什么：用固定容量记忆槽替代完整历史缓存，在 RMBench 上把 Diffusion Policy 成功率从 5.8% 提到 26.6%，真机平均成功率从 19.2% 提到 27.5%。",
+          "tags": [
+            "具身策略",
+            "记忆模块",
+            "机器人操作"
+          ],
+          "sections": {
+            "background": "机器人操作任务常具有非马尔可夫性质：当前画面看不到的信息，如物体被移动后的状态、之前失败的动作或已完成的子任务，仍会影响下一步决策。现有策略通常用短历史、固定动作块或检索历史片段来近似这种记忆依赖，但这些做法没有直接学习一个为动作预测优化的固定容量在线状态，推理时内存占用或外部存储需求也不理想。",
+            "conclusion": "在 RMBench 基准上，PSM 将 Diffusion Policy 的总平均成功率从 5.8% 提升到 26.6%，将 Mem-0 从 39.2% 提升到 48.2%；Mem-0+PSM 在评估方法中总平均最高，并在九个任务中的六个上最佳。真实世界评估中，平均成功率从 19.2% 提升到 27.5%。这些结果说明，学习到的策略充分记忆能在依赖记忆的操作设定中改善决策，但结论限于材料报告的基准与真机实验设定。",
+            "method": "输入是多模态编码器提取的特征，PSM 用可学习的事件查询从中抽取事件令牌，再把这些令牌匹配到固定大小的记忆槽。每个槽通过学到的保留、写入、累积、遗忘四种算子的混合进行更新，并以可学习的空记忆状态作为锚点，使记忆保持紧凑且容量固定。整个模块与策略联合训练，监督信号就是标准机器人学习目标，因此策略自己学会记什么、何时更新，无需任务特定记忆标签或外部片段库。已验证的改进来自这种联合训练：在 RMBench 上 Diffusion Policy 和 Mem-0 的成功率均提升，真机平均成功率也提升；材料未提供与其他记忆机制的消融对照，因此改进来源应理解为该设计在报告设定下的整体效果。",
+            "takeaways": "在需要记住物体状态变化、失败尝试或子任务进度的桌面操作场景中，若已有多模态编码器和可联合训练的策略，PSM 可作为固定容量记忆模块接入，推理时无需外部片段库。真机部署还需验证在材料未覆盖的传感器噪声、长时任务和不同机器人平台上的表现，并确认固定记忆槽容量是否足够。产业场景如装配、分拣或服务机器人若依赖历史信息，可条件性地尝试该模块，但必须先在与目标任务分布匹配的数据上复现报告中的成功率提升。当前证据限于 RMBench 与材料所述真机评估，尚缺跨任务泛化和长期运行验证。"
+          }
+        },
+        "en": {
+          "title": "What Should an Embodied Policy Model Remember? Learning Policy-Sufficient Memory for Non-Markovian Robotic Control",
+          "summary": "Robotic manipulation often requires acting on information no longer visible in the current observation, such as object-state changes, failed attempts, or completed subtasks. Existing policies approximate this dependence with short histories, fixed action chunks, or retrieved episodes, but do not directly learn a fixed-capacity online state optimized for action prediction. The authors propose Policy-Sufficient Memory (PSM), a jointly trainable module that treats memory as a compact policy-conditioning state rather than a full-history cache. PSM uses learnable event queries to extract event tokens from multimodal encoder features, matches them to fixed-size memory slots, and updates each slot with a learned mixture of keep, write, accumulate, and forget operators anchored by a learnable empty-memory state. The key advantage is that PSM lets the policy learn what to remember and how to update memory from the standard robot-learning objective itself, while maintaining a fixed inference-time memory footprint, avoiding external episode banks, and requiring no task-specific memory labels. On RMBench, PSM raises the total average success rate of Diffusion Policy from 5.8% to 26.6% and that of Mem-0 from 39.2% to 48.2%. Mem-0+PSM achieves the highest total average among the evaluated methods and the best result on six of nine tasks. In real-world evaluation, PSM improves the average success rate from 19.2% to 27.5%. These results demonstrate the potential of learned policy-sufficient memory to support effective decision-making in memory-dependent manipulation.",
+          "lede": "PSM lets a robot policy learn what to remember: fixed-capacity memory slots replace full-history caches, raising Diffusion Policy success on RMBench from 5.8% to 26.6% and real-world average success from 19.2% to 27.5%.",
+          "tags": [
+            "embodied policy",
+            "memory module",
+            "robotic manipulation"
+          ],
+          "sections": {
+            "background": "Robotic manipulation is often non-Markovian: information not visible in the current frame, such as an object state changed earlier, a failed attempt, or a completed subtask, still affects the next decision. Existing policies approximate this memory dependence with short histories, fixed action chunks, or retrieved past episodes, but they do not directly learn a fixed-capacity online state optimized for action prediction, and their inference-time memory footprint or external storage requirements are not ideal.",
+            "conclusion": "On RMBench, PSM raises the total average success rate of Diffusion Policy from 5.8% to 26.6% and that of Mem-0 from 39.2% to 48.2%; Mem-0+PSM achieves the highest total average among the evaluated methods and the best result on six of nine tasks. In real-world evaluation, the average success rate improves from 19.2% to 27.5%. These results indicate that learned policy-sufficient memory can improve decision-making in memory-dependent manipulation, but the conclusions are limited to the benchmark and real-world settings reported in the material.",
+            "method": "The input is features from a multimodal encoder; PSM uses learnable event queries to extract event tokens and matches them to fixed-size memory slots. Each slot is updated by a learned mixture of keep, write, accumulate, and forget operators, anchored by a learnable empty-memory state, so memory stays compact and fixed in capacity. The module is trained jointly with the policy using the standard robot-learning objective, so the policy learns what to remember and when to update without task-specific memory labels or external episode banks. The verified gains come from this joint training: success rates improve for both Diffusion Policy and Mem-0 on RMBench, and the real-world average success rate also rises; the material provides no ablation against other memory mechanisms, so the improvement should be understood as the overall effect of this design under the reported settings.",
+            "takeaways": "In tabletop manipulation scenarios that require remembering object-state changes, failed attempts, or subtask progress, PSM can be attached as a fixed-capacity memory module to an existing multimodal encoder and jointly trainable policy, with no external episode bank at inference. Real-world deployment still requires validation under sensor noise, long-horizon tasks, and robot platforms not covered by the material, and confirmation that the fixed slot capacity is sufficient. Industrial scenarios such as assembly, sorting, or service robots that depend on history could conditionally try the module, but the reported success-rate gains must first be reproduced on data matching the target task distribution. Current evidence is limited to RMBench and the real-world evaluation described in the material, with cross-task generalization and long-run validation still missing."
+          }
+        }
+      },
+      "id": "2612.05151",
+      "original_title": "What Should an Embodied Policy Model Remember? Learning Policy-Sufficient Memory for Non-Markovian Robotic Control",
+      "original_summary": "Robotic manipulation often requires acting on information no longer visible in the current observation, such as object-state changes, failed attempts, or completed subtasks. Existing policies approximate this dependence with short histories, fixed action chunks, or retrieved episodes, but do not directly learn a fixed-capacity online state optimized for action prediction. We propose Policy-Sufficient Memory (PSM), a jointly trainable module that treats memory as a compact policy-conditioning state rather than a full-history cache. PSM uses learnable event queries to extract event tokens from multimodal encoder features, matches them to fixed-size memory slots, and updates each slot with a learned mixture of keep, write, accumulate, and forget operators anchored by a learnable empty-memory state. The key advantage is that PSM lets the policy learn what to remember and how to update memory from the standard robot-learning objective itself, while maintaining a fixed inference-time memory footprint, avoiding external episode banks, and requiring no task-specific memory labels. On RMBench, PSM raises the total average success rate of Diffusion Policy from 5.8% to 26.6% and that of Mem-0 from 39.2% to 48.2%. Mem-0+PSM achieves the highest total average among the evaluated methods and the best result on six of nine tasks. In real-world evaluation, PSM improves the average success rate from 19.2% to 27.5%. These results demonstrate the potential of learned policy-sufficient memory to support effective decision-making in memory-dependent manipulation. The project repository is at https://github.com/VDIGPKU/PSM.",
+      "url": "https://arxiv.org/abs/2612.05151v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-03T07:27:49+00:00",
+      "authors": [
+        "Junyang Shu",
+        "Yongtao Wang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.05151v1",
+      "figure": {
+        "path": "./data/2026-12-06/figures/2612.05151.webp",
+        "caption": "Figure 1: Overview of PSM. (1) Memory-dependent manipulation is non-Markovian because current observations can omit task-critical past events. (2) PSM uses human-inspired keep, write, accumulate, and forget operations to update its memory. (3) It maintains a fixed-size policy-conditioning state and learns its memory dynamics end to end from action prediction. (4) PSM improves simulated and real-world memory-dependent manipulation."
+      },
+      "attention": {
+        "github_stars": 5,
+        "github_url": "https://github.com/vdigpku/psm"
+      },
+      "code_url": "https://github.com/VDIGPKU/PSM",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.05151"
+    },
+    {
+      "title": "智能体数据整理：编码智能体可将策略训练至特权代码成功率",
+      "summary": "许多模仿学习机器人策略在仿真中用教师演示训练，教师是读取真实物体状态与接触信息的特权代码。然而这些策略表现可能很差，明显低于生成数据的特权代码。我们把特权代码成功率与用其数据训练的策略成功率之间的差距称为师生性能差距。为缩小该差距，我们提出智能体数据整理（Agentic Data Curation），一种全自主的智能体机器人范式，用编码智能体迭代编写生成演示的代码、训练策略、评估并分析失败、再改进代码以最大化策略成功率。我们发现智能体能自主发现并修复细微数据缺陷，如长时间停顿、策略歧义和易出错动作。在九个基准的25个任务上，策略从基于状态的BC-RNN到视觉-语言-动作模型SmolVLA和π0.5，十一个单任务上的平均机器人策略成功率从基准已发布数据与训练配方的34.5%提升到智能体数据整理的98.0%，部分在仿真中训练的策略可零样本迁移到真机。",
+      "lede": "编码智能体自动改写演示生成代码，把仿真机器人策略平均成功率从34.5%提升到98.0%。",
+      "tags": [
+        "智能体数据整理",
+        "模仿学习",
+        "机器人策略"
+      ],
+      "sections": {
+        "background": "模仿学习常用特权代码（直接读取仿真中物体真实状态与接触信息的教师程序）生成演示，再训练学生策略。但学生策略往往明显不如生成数据的教师，形成师生性能差距。差距来源常是演示数据中的细微缺陷，人工排查成本高。",
+        "conclusion": "在九个基准的25个任务上，覆盖基于状态的BC-RNN到视觉-语言-动作模型SmolVLA和π0.5，十一个单任务的平均成功率从基准已发布数据与训练配方的34.5%升至智能体数据整理的98.0%。部分仿真训练策略可零样本迁移到真机。结论限于材料报告的仿真基准与任务设定。",
+        "method": "输入是任务定义与初始演示生成代码，编码智能体据此写出产生演示的程序。智能体迭代执行训练策略、评估成功率、分析失败原因，并修改代码以消除数据缺陷。已验证的改进来自智能体自主发现并修复长时间停顿、策略歧义和易出错动作等细微问题，从而提升策略成功率。",
+        "takeaways": "若团队已有仿真任务和特权教师代码，可用编码智能体自动迭代数据生成代码，减少人工调试演示的成本。该方法需要可自动评估成功率的仿真环境和可运行的训练流程，真机零样本迁移目前仅在材料报告的部分策略上得到验证。要用于真实产线，还需在更多真机场景验证迁移稳定性与安全性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "智能体数据整理：编码智能体可将策略训练至特权代码成功率",
+          "summary": "许多模仿学习机器人策略在仿真中用教师演示训练，教师是读取真实物体状态与接触信息的特权代码。然而这些策略表现可能很差，明显低于生成数据的特权代码。我们把特权代码成功率与用其数据训练的策略成功率之间的差距称为师生性能差距。为缩小该差距，我们提出智能体数据整理（Agentic Data Curation），一种全自主的智能体机器人范式，用编码智能体迭代编写生成演示的代码、训练策略、评估并分析失败、再改进代码以最大化策略成功率。我们发现智能体能自主发现并修复细微数据缺陷，如长时间停顿、策略歧义和易出错动作。在九个基准的25个任务上，策略从基于状态的BC-RNN到视觉-语言-动作模型SmolVLA和π0.5，十一个单任务上的平均机器人策略成功率从基准已发布数据与训练配方的34.5%提升到智能体数据整理的98.0%，部分在仿真中训练的策略可零样本迁移到真机。",
+          "lede": "编码智能体自动改写演示生成代码，把仿真机器人策略平均成功率从34.5%提升到98.0%。",
+          "tags": [
+            "智能体数据整理",
+            "模仿学习",
+            "机器人策略"
+          ],
+          "sections": {
+            "background": "模仿学习常用特权代码（直接读取仿真中物体真实状态与接触信息的教师程序）生成演示，再训练学生策略。但学生策略往往明显不如生成数据的教师，形成师生性能差距。差距来源常是演示数据中的细微缺陷，人工排查成本高。",
+            "conclusion": "在九个基准的25个任务上，覆盖基于状态的BC-RNN到视觉-语言-动作模型SmolVLA和π0.5，十一个单任务的平均成功率从基准已发布数据与训练配方的34.5%升至智能体数据整理的98.0%。部分仿真训练策略可零样本迁移到真机。结论限于材料报告的仿真基准与任务设定。",
+            "method": "输入是任务定义与初始演示生成代码，编码智能体据此写出产生演示的程序。智能体迭代执行训练策略、评估成功率、分析失败原因，并修改代码以消除数据缺陷。已验证的改进来自智能体自主发现并修复长时间停顿、策略歧义和易出错动作等细微问题，从而提升策略成功率。",
+            "takeaways": "若团队已有仿真任务和特权教师代码，可用编码智能体自动迭代数据生成代码，减少人工调试演示的成本。该方法需要可自动评估成功率的仿真环境和可运行的训练流程，真机零样本迁移目前仅在材料报告的部分策略上得到验证。要用于真实产线，还需在更多真机场景验证迁移稳定性与安全性。"
+          }
+        },
+        "en": {
+          "title": "Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates",
+          "summary": "Many imitation learning robot policies are trained in simulation on demonstrations from a teacher, privileged code that reads ground-truth object states and contacts. However, these policies can perform poorly and substantially underperform the privileged code that generated their data. We call the gap between the success of privileged code and that of the policies trained on its data the teacher-student performance gap. To address this gap, we introduce Agentic Data Curation, a novel, fully autonomous Agentic Robotics paradigm that uses coding agents to iteratively write code that generates demonstrations, trains policies, evaluates and analyzes their failures and refines the code to maximize policy success. We find that agents can autonomously discover and fix subtle data flaws such as long pauses, ambiguous strategies and error-prone motions. Across 25 tasks on nine benchmarks, with policies from state-based BC-RNN to the vision-language-action models SmolVLA and π0.5, average robot policy success on the eleven single tasks rises from 34.5% with the benchmarks' published data and training recipes to 98.0% with Agentic Data Curation, and some policies trained in simulation can transfer to real robots zero-shot.",
+          "lede": "Coding agents automatically rewrite demonstration-generation code, raising average simulated robot policy success from 34.5% to 98.0%.",
+          "tags": [
+            "Agentic Data Curation",
+            "imitation learning",
+            "robot policies"
+          ],
+          "sections": {
+            "background": "Imitation learning often uses privileged code, a teacher program that reads ground-truth object states and contacts in simulation, to generate demonstrations for training student policies. Yet student policies can perform much worse than the teacher that generated their data, a gap called the teacher-student performance gap. The gap often stems from subtle flaws in demonstration data that are costly to find manually.",
+            "conclusion": "Across 25 tasks on nine benchmarks, with policies from state-based BC-RNN to the vision-language-action models SmolVLA and π0.5, average success on the eleven single tasks rises from 34.5% with the benchmarks' published data and training recipes to 98.0% with Agentic Data Curation. Some policies trained in simulation transfer to real robots zero-shot. These conclusions are limited to the simulation benchmarks and task settings reported in the material.",
+            "method": "The input is a task definition and initial demonstration-generation code, from which a coding agent writes programs that produce demonstrations. The agent iteratively trains policies, evaluates success rates, analyzes failures, and edits the code to remove data flaws. The verified gains come from the agent autonomously discovering and fixing subtle issues such as long pauses, ambiguous strategies, and error-prone motions, which raises policy success.",
+            "takeaways": "Teams that already have simulation tasks and privileged teacher code could use coding agents to iterate on data-generation code automatically, reducing manual effort in debugging demonstrations. The method requires a simulation environment with automatic success evaluation and a runnable training pipeline; zero-shot real-robot transfer is verified only for some policies in the reported material. Deployment in real production lines would still need validation of transfer robustness and safety across more real-world scenarios."
+          }
+        }
+      },
+      "id": "2612.06252",
+      "original_title": "Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates",
+      "original_summary": "Many imitation learning robot policies are trained in simulation on demonstrations from a teacher, privileged code that reads ground-truth object states and contacts. However, these policies can perform poorly and substantially underperform the privileged code that generated their data. We call the gap between the success of privileged code and that of the policies trained on its data the teacher-student performance gap. To address this gap, we introduce Agentic Data Curation, a novel, fully autonomous Agentic Robotics paradigm that uses coding agents to iteratively write code that generates demonstrations, trains policies, evaluates and analyzes their failures and refines the code to maximize policy success. We find that agents can autonomously discover and fix subtle data flaws such as long pauses, ambiguous strategies and error-prone motions. Across 25 tasks on nine benchmarks, with policies from state-based BC-RNN to the vision-language-action models SmolVLA and $π_{0.5}$, average robot policy success on the eleven single tasks rises from 34.5% with the benchmarks' published data and training recipes to 98.0% with Agentic Data Curation, and some policies trained in simulation can transfer to real robots zero-shot.",
+      "url": "https://arxiv.org/abs/2612.06252v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-03T18:43:37+00:00",
+      "authors": [
+        "Xinyue Zhu",
+        "Shuangyu Xie",
+        "Kaiyuan Chen",
+        "Uksang Yoo",
+        "Yuke Zhu",
+        "Linxi Fan",
+        "Spencer Huang",
+        "Ken Goldberg"
+      ],
+      "score": 4,
+      "versioned_id": "2612.06252v1",
+      "figure": {
+        "path": "./data/2026-12-06/figures/2612.06252.webp",
+        "caption": "Table 4: Real-World Results. Success (%) in the simulation digital twin (200 held-out scenes) and on the real robot (20 trials), with no real demonstrations or fine-tuning. Images are frames of the real-robot rollouts. Columns as in Table 2."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06252"
+    },
+    {
+      "title": "DexNDF：面向物体的几何灵巧手先验",
+      "summary": "DexNDF 是一种跨本体、感知物体的几何神经距离场，用于从稀疏示教中学习灵巧操作先验。它把旋转关节表示在圆周乘积上（TorusHand），通过本体嵌入、物体感知抓取池化和负采样学习共享的条件能量场，将距离场梯度与黎曼得分联系起来，从而在距离回归之外提供得分方向监督；并用随机退火测地投影统一去噪与采样。仅用运动学对应关系训练轻量适配器即可零样本迁移到未见的手，无需目标手交互数据。在六个训练本体和一只未见手上，位姿去噪、位姿生成、灵巧抓取、基于强化学习的模仿学习和模型预测控制均取得改进。",
+      "lede": "DexNDF 用物体感知的几何神经距离场统一灵巧手先验学习，并在六个本体与一只未见手上验证去噪、生成、抓取与控制的改进。",
+      "tags": [
+        "灵巧操作",
+        "跨本体迁移",
+        "神经距离场"
+      ],
+      "sections": {
+        "background": "灵巧操作先验需要刻画依赖物体的机器人手构型空间，但真实示教数据稀疏，且不同手、不同物体的几何差异大，难以直接共享。现有方法往往绑定单一本体或需要目标手的交互数据，跨本体零样本迁移困难。",
+        "conclusion": "在六个训练本体和一只未见手上，DexNDF 在位姿去噪、位姿生成、灵巧抓取、基于强化学习的模仿学习和模型预测控制五类任务上均报告了改进；未见手仅靠运动学对应训练的轻量适配器即可零样本使用，无需目标手交互数据。",
+        "method": "输入是稀疏示教中的手-物体构型，旋转关节被表示在圆周乘积上（TorusHand），以保持关节角的周期性。模型用本体特定嵌入和物体感知抓取池化学习一个共享的条件距离场，并写成能量模型，把距离场梯度与黎曼得分对应，从而在距离回归之外加入得分方向监督；负采样用于塑造场外区域。随机退火测地投影把去噪和采样统一到同一几何框架。跨本体迁移时只训练轻量适配器，利用运动学对应关系对齐新 hand，不接触目标手交互数据。",
+        "takeaways": "若要在真实灵巧手上部署，需要先有该手的运动学模型和少量示教构型，用于训练适配器；物体几何也需可获取的点云或网格。材料中的验证集中在仿真与已报告的基准，真机上的传感器噪声、接触摩擦和抓取成功率的泛化仍需实测确认。该方法适合作为抓取生成、模仿学习策略初始化和模型预测控制的先验，但跨本体零样本能力目前只在一只未见手上报告。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "DexNDF：面向物体的几何灵巧手先验",
+          "summary": "DexNDF 是一种跨本体、感知物体的几何神经距离场，用于从稀疏示教中学习灵巧操作先验。它把旋转关节表示在圆周乘积上（TorusHand），通过本体嵌入、物体感知抓取池化和负采样学习共享的条件能量场，将距离场梯度与黎曼得分联系起来，从而在距离回归之外提供得分方向监督；并用随机退火测地投影统一去噪与采样。仅用运动学对应关系训练轻量适配器即可零样本迁移到未见的手，无需目标手交互数据。在六个训练本体和一只未见手上，位姿去噪、位姿生成、灵巧抓取、基于强化学习的模仿学习和模型预测控制均取得改进。",
+          "lede": "DexNDF 用物体感知的几何神经距离场统一灵巧手先验学习，并在六个本体与一只未见手上验证去噪、生成、抓取与控制的改进。",
+          "tags": [
+            "灵巧操作",
+            "跨本体迁移",
+            "神经距离场"
+          ],
+          "sections": {
+            "background": "灵巧操作先验需要刻画依赖物体的机器人手构型空间，但真实示教数据稀疏，且不同手、不同物体的几何差异大，难以直接共享。现有方法往往绑定单一本体或需要目标手的交互数据，跨本体零样本迁移困难。",
+            "conclusion": "在六个训练本体和一只未见手上，DexNDF 在位姿去噪、位姿生成、灵巧抓取、基于强化学习的模仿学习和模型预测控制五类任务上均报告了改进；未见手仅靠运动学对应训练的轻量适配器即可零样本使用，无需目标手交互数据。",
+            "method": "输入是稀疏示教中的手-物体构型，旋转关节被表示在圆周乘积上（TorusHand），以保持关节角的周期性。模型用本体特定嵌入和物体感知抓取池化学习一个共享的条件距离场，并写成能量模型，把距离场梯度与黎曼得分对应，从而在距离回归之外加入得分方向监督；负采样用于塑造场外区域。随机退火测地投影把去噪和采样统一到同一几何框架。跨本体迁移时只训练轻量适配器，利用运动学对应关系对齐新 hand，不接触目标手交互数据。",
+            "takeaways": "若要在真实灵巧手上部署，需要先有该手的运动学模型和少量示教构型，用于训练适配器；物体几何也需可获取的点云或网格。材料中的验证集中在仿真与已报告的基准，真机上的传感器噪声、接触摩擦和抓取成功率的泛化仍需实测确认。该方法适合作为抓取生成、模仿学习策略初始化和模型预测控制的先验，但跨本体零样本能力目前只在一只未见手上报告。"
+          }
+        },
+        "en": {
+          "title": "DexNDF: Object-Aware Geometric Dexterous Hand Priors",
+          "summary": "DexNDF is a cross-embodiment, object-aware geometric neural distance field for learning dexterous manipulation priors from sparse demonstrations. It represents revolute joints on a product of circles (TorusHand) and learns a shared conditional energy-based field through embodiment-specific embeddings, object-aware grasp pooling, and negative sampling. By linking distance-field gradients to the Riemannian score, it adds score-direction supervision to distance regression, and a stochastic tempered geodesic projection unifies denoising and sampling. A lightweight adapter trained only from kinematic correspondences enables zero-shot transfer to an unseen hand without target-hand interaction data. Across six training embodiments and one unseen hand, it reports improved pose denoising, pose generation, dexterous grasping, RL-based imitation learning, and model predictive control.",
+          "lede": "DexNDF unifies dexterous hand prior learning with an object-aware geometric neural distance field, reporting gains in denoising, generation, grasping, and control across six embodiments and one unseen hand.",
+          "tags": [
+            "dexterous manipulation",
+            "cross-embodiment transfer",
+            "neural distance field"
+          ],
+          "sections": {
+            "background": "Dexterous manipulation priors must model object-dependent robot-hand configuration spaces, but real demonstrations are sparse and geometry varies widely across hands and objects. Existing approaches often bind to a single embodiment or require target-hand interaction data, making zero-shot cross-embodiment transfer difficult.",
+            "conclusion": "Over six training embodiments and one unseen hand, DexNDF reports improvements in pose denoising, pose generation, dexterous grasping, RL-based imitation learning, and model predictive control. The unseen hand is used zero-shot through a lightweight adapter trained only on kinematic correspondences, with no target-hand interaction data.",
+            "method": "The input is hand-object configurations from sparse demonstrations, with revolute joints represented on a product of circles (TorusHand) to preserve joint-angle periodicity. The model learns a shared conditional distance field using embodiment-specific embeddings and object-aware grasp pooling, formulated as an energy-based model that connects distance-field gradients to the Riemannian score, adding score-direction supervision beyond distance regression; negative sampling shapes the off-manifold region. A stochastic tempered geodesic projection unifies denoising and sampling in one geometric framework. For cross-embodiment transfer, only a lightweight adapter is trained from kinematic correspondences to align a new hand, without target-hand interaction data.",
+            "takeaways": "Deploying on a real dexterous hand would first require its kinematic model and a small set of demonstration configurations to train the adapter, plus object geometry such as point clouds or meshes. The reported validation is on simulation and the stated benchmarks; real-world sensor noise, contact friction, and grasp-success generalization still need empirical confirmation. The method is suited as a prior for grasp generation, imitation-learning policy initialization, and model predictive control, but zero-shot cross-embodiment evidence is currently reported for only one unseen hand."
+          }
+        }
+      },
+      "id": "2612.06306",
+      "original_title": "DexNDF: Object-Aware Geometric Dexterous Hand Priors",
+      "original_summary": "Learning dexterous manipulation priors requires modeling object-dependent robot-hand configuration spaces from sparse demonstrations. We introduce DexNDF, a cross-embodiment, object-aware geometric neural distance field. We represent revolute joints on a product of circles via our TorusHand. Through embodiment-specific embeddings, object-aware grasp pooling, and negative sampling, we learn a shared conditional field, which is formulated as an energy-based model, that connects distance-field gradients to the Riemannian score, yielding a score direction supervision alongside distance regression. Our novel stochastic tempered geodesic projection unifies denoising and sampling. To zero-shot generalize to unseen hands, we train only a lightweight adapter using kinematic correspondences, requiring no target-hand interaction data. Over six training embodiments and one unseen hand, we demonstrate improved denoising and manipulation performance across pose denoising, pose generation, dexterous grasping, RL-based imitation learning, and model predictive control.",
+      "url": "https://arxiv.org/abs/2612.06306v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-03T18:59:04+00:00",
+      "authors": [
+        "Zuhao Liu",
+        "Tolga Birdal"
+      ],
+      "score": 4,
+      "versioned_id": "2612.06306v1",
+      "figure": {
+        "path": "./data/2026-12-06/figures/2612.06306.webp",
+        "caption": "Figure S3: Qualitative Results for RL-based imitation learning, which transforms human demonstrations into valid robot executions."
+      },
+      "code_url": null,
+      "project_url": "https://circle-group.github.io/research/DexNDF/",
+      "pdf_url": "https://arxiv.org/pdf/2612.06306"
+    },
+    {
+      "title": "RoboLINE：从第一人称人类视频中学习交互感知导航",
+      "summary": "RoboLINE 是首个面向“交互感知导航”任务的多模态框架：机器人在前往目标点的同时，需要在自然反应时间内转向正在说话的人，即使说话者与目的地无关。该方法利用第一人称多人类视频学习多人视听动态，用空间音频把注视预测转化为带时序的 Look 控制，从而将说话者朝向与导航解耦，再通过真实到仿真的强化学习与重定向，把人类运动适配为安全的人形机器人动作。在未见场景与零样本场景中，RoboLINE 实现了无碰撞到达、较高路径效率以及及时朝向活跃说话者，单 GPU 上以 10 FPS 流式感知运行，注视预测低于 100 ms，每 2 秒动作块耗时 0.45 秒。",
+      "lede": "RoboLINE 让机器人在走向目的地的同时，在自然反应时间内转向正在说话的人，并从第一人称人类视频中学习这一能力。",
+      "tags": [
+        "交互感知导航",
+        "第一人称视频学习",
+        "人形机器人"
+      ],
+      "sections": {
+        "background": "通用机器人和人形机器人要进入家庭、诊所、办公室等以人为中心的环境，就必须在多人动态场景中安全导航，并在执行任务过程中与人交互。已有工作通常把社交导航与对话交互分开研究，而真实场景要求两者同时发生：机器人既要朝目的地前进，又要在自然反应窗口内转向正在说话的人，即使说话者并不在目的地方向上。作者将这一基本能力定义为交互感知导航，并指出学习该能力面临三重困难：多人视听动态难以仿真，原始人类演示中导航引起的朝向变化与自发转头相互纠缠，人与机器人在物理和安全约束上的差异使直接重定向不可行。",
+        "conclusion": "在未见场景和零样本场景中，RoboLINE 取得了无碰撞到达、路径效率以及及时朝向活跃说话者方面的当前最优表现。系统在单 GPU 上以 10 FPS 进行流式感知，注视预测延迟低于 100 ms，每 2 秒动作块耗时 0.45 秒。这些结果说明，从第一人称人类视频学习交互感知导航是可行的，并且能够把注视控制与导航解耦后迁移到人形机器人执行。",
+        "method": "输入是第一人称多人类视频中的视觉与空间音频信息，以及机器人自身的导航目标。核心做法是用 3D 实体感知视觉与空间音频相结合，预测对活跃说话者的注视方向，并输出带时序的 Look 控制，从而把“看向谁”与“往哪走”解耦。随后，方法通过真实到仿真的强化学习与运动重定向，把学到的人类运动转换为满足人形机器人物理与安全约束的动作。已验证的改进来自上述注视预测与解耦机制，以及重定向环节对安全动作的适配；材料未报告与旧方法的逐项对照，因此其优势应理解为在该任务设定下实现的无碰撞到达、路径效率和及时朝向表现。",
+        "takeaways": "若要在家庭、诊所或办公室中部署，机器人需要具备第一人称视觉与空间音频采集能力，并能在单 GPU 上运行流式感知与动作分块。该方法依赖第一人称多人类视频作为学习来源，以及真实到仿真的强化学习与重定向流程来保证人形平台的安全动作。距离真机部署仍缺少在真实多人环境中的长期验证，包括不同说话人数目、噪声条件和人形硬件约束下的表现；现有结论仅限材料报告的未见与零样本场景设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "RoboLINE：从第一人称人类视频中学习交互感知导航",
+          "summary": "RoboLINE 是首个面向“交互感知导航”任务的多模态框架：机器人在前往目标点的同时，需要在自然反应时间内转向正在说话的人，即使说话者与目的地无关。该方法利用第一人称多人类视频学习多人视听动态，用空间音频把注视预测转化为带时序的 Look 控制，从而将说话者朝向与导航解耦，再通过真实到仿真的强化学习与重定向，把人类运动适配为安全的人形机器人动作。在未见场景与零样本场景中，RoboLINE 实现了无碰撞到达、较高路径效率以及及时朝向活跃说话者，单 GPU 上以 10 FPS 流式感知运行，注视预测低于 100 ms，每 2 秒动作块耗时 0.45 秒。",
+          "lede": "RoboLINE 让机器人在走向目的地的同时，在自然反应时间内转向正在说话的人，并从第一人称人类视频中学习这一能力。",
+          "tags": [
+            "交互感知导航",
+            "第一人称视频学习",
+            "人形机器人"
+          ],
+          "sections": {
+            "background": "通用机器人和人形机器人要进入家庭、诊所、办公室等以人为中心的环境，就必须在多人动态场景中安全导航，并在执行任务过程中与人交互。已有工作通常把社交导航与对话交互分开研究，而真实场景要求两者同时发生：机器人既要朝目的地前进，又要在自然反应窗口内转向正在说话的人，即使说话者并不在目的地方向上。作者将这一基本能力定义为交互感知导航，并指出学习该能力面临三重困难：多人视听动态难以仿真，原始人类演示中导航引起的朝向变化与自发转头相互纠缠，人与机器人在物理和安全约束上的差异使直接重定向不可行。",
+            "conclusion": "在未见场景和零样本场景中，RoboLINE 取得了无碰撞到达、路径效率以及及时朝向活跃说话者方面的当前最优表现。系统在单 GPU 上以 10 FPS 进行流式感知，注视预测延迟低于 100 ms，每 2 秒动作块耗时 0.45 秒。这些结果说明，从第一人称人类视频学习交互感知导航是可行的，并且能够把注视控制与导航解耦后迁移到人形机器人执行。",
+            "method": "输入是第一人称多人类视频中的视觉与空间音频信息，以及机器人自身的导航目标。核心做法是用 3D 实体感知视觉与空间音频相结合，预测对活跃说话者的注视方向，并输出带时序的 Look 控制，从而把“看向谁”与“往哪走”解耦。随后，方法通过真实到仿真的强化学习与运动重定向，把学到的人类运动转换为满足人形机器人物理与安全约束的动作。已验证的改进来自上述注视预测与解耦机制，以及重定向环节对安全动作的适配；材料未报告与旧方法的逐项对照，因此其优势应理解为在该任务设定下实现的无碰撞到达、路径效率和及时朝向表现。",
+            "takeaways": "若要在家庭、诊所或办公室中部署，机器人需要具备第一人称视觉与空间音频采集能力，并能在单 GPU 上运行流式感知与动作分块。该方法依赖第一人称多人类视频作为学习来源，以及真实到仿真的强化学习与重定向流程来保证人形平台的安全动作。距离真机部署仍缺少在真实多人环境中的长期验证，包括不同说话人数目、噪声条件和人形硬件约束下的表现；现有结论仅限材料报告的未见与零样本场景设定。"
+          }
+        },
+        "en": {
+          "title": "RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos",
+          "summary": "RoboLINE is the first multimodal framework for interaction-aware navigation: a robot pursues a destination while orienting toward live speakers within a natural reaction window, even when the speaker is independent of the destination. The method learns multi-person audiovisual dynamics from egocentric multi-human videos, grounds 3D entity-aware visual perception with spatial audio to forecast gaze toward active speakers as timed Look controls, decoupling speaker orientation from navigation, and adapts learned human motion into safe humanoid actions via real-to-sim reinforcement learning and retargeting. Across unseen and zero-shot scenes, RoboLINE achieves state-of-the-art collision-free arrival, path efficiency, and timely orientation toward active speakers, streaming 10 FPS perception with under 100 ms gaze forecasting and 0.45 s per 2 s action chunk on a single GPU.",
+          "lede": "RoboLINE lets a robot head toward a destination while turning toward live speakers within a natural reaction window, learning this capability from egocentric human videos.",
+          "tags": [
+            "interaction-aware navigation",
+            "egocentric video learning",
+            "humanoid robots"
+          ],
+          "sections": {
+            "background": "General-purpose and humanoid robots must navigate safely in dynamic, multi-person environments such as homes, clinics, and offices, and interact with people during an ongoing task. Existing work studies social navigation or conversational interaction in isolation, whereas real settings require both at once: the robot must head toward a destination while turning toward live speakers within a natural reaction window, even when the speaker is not in the destination direction. The authors formulate this fundamental capability as interaction-aware navigation and identify three challenges: multi-person audiovisual dynamics are hard to simulate, raw human demonstrations entangle navigation-induced orientation changes with spontaneous head turns, and human-robot differences in physical and safety constraints prevent naive retargeting.",
+            "conclusion": "Across unseen and zero-shot scenes, RoboLINE achieves state-of-the-art collision-free arrival, path efficiency, and timely orientation toward active speakers. The system streams perception at 10 FPS on a single GPU, with gaze forecasting under 100 ms and 0.45 s per 2 s action chunk. These results indicate that learning interaction-aware navigation from egocentric human videos is feasible and that decoupled gaze control can be transferred to humanoid execution.",
+            "method": "The input is visual and spatial audio information from egocentric multi-human videos together with the robot's navigation goal. The core approach grounds 3D entity-aware visual perception with spatial audio to forecast gaze toward active speakers and outputs timed Look controls, decoupling whom to look at from where to go. It then uses real-to-sim reinforcement learning and motion retargeting to convert learned human motion into actions that satisfy humanoid physical and safety constraints. The verified improvements come from this gaze forecasting and decoupling mechanism plus the safety adaptation in retargeting; the material reports no item-by-item comparison against prior methods, so the advantage should be read as the reported collision-free arrival, path efficiency, and timely orientation under this task setting.",
+            "takeaways": "Deployment in homes, clinics, or offices would require egocentric vision and spatial audio capture plus a single GPU running streaming perception and action chunking. The method depends on egocentric multi-human videos as the learning source and on a real-to-sim reinforcement learning and retargeting pipeline to ensure safe humanoid actions. Real-robot deployment still lacks long-term validation in real multi-person environments, including varying numbers of speakers, noise conditions, and humanoid hardware constraints; the reported conclusions are limited to the unseen and zero-shot settings in the material."
+          }
+        }
+      },
+      "id": "2612.06297",
+      "original_title": "RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos",
+      "original_summary": "For general-purpose and humanoid robots to be useful in human-centric worlds (e.g., homes, clinics, and offices), they must be able to navigate safely in dynamic, multi-person environments and interact with people during an ongoing task. While existing works study social navigation or conversational interaction in isolation, we address both together and formulate this fundamental capability as interaction-aware navigation, pursuing a destination while orienting toward live speakers within a natural reaction window even when the speaker is independent of the destination. We present RoboLINE, the first multimodal framework for learning this task. Learning this capability presents three key challenges: (1) multi-person audiovisual dynamics are hard to simulate, motivating learning from egocentric multi-human videos; (2) raw human demonstrations entangle orientation changes due to navigation with spontaneous head turns; and (3) human-robot differences in physical and safety constraints prevent naive retargeting from humans to robots. RoboLINE addresses these challenges by grounding 3D entity-aware visual perception with spatial audio to forecast gaze toward active speakers as timed Look controls, decoupling speaker orientation from navigation, and adapting learned human motion into safe humanoid actions via real-to-sim reinforcement learning and retargeting. Across unseen and zero-shot scenes, RoboLINE achieves state-of-the-art collision-free arrival, path efficiency, and timely orientation toward active speakers, streaming 10 FPS perception with <100 ms gaze forecasting and 0.45 s per 2 s action chunk on a single GPU.",
+      "url": "https://arxiv.org/abs/2612.06297v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-03T18:57:03+00:00",
+      "authors": [
+        "Mingfei Chen",
+        "Amrita Mazumdar",
+        "Elie Aljalbout",
+        "Alperen Degirmenci",
+        "Shengze Wang",
+        "Claudia D'Arpino",
+        "Christian Jacobsen",
+        "Yashraj Narang",
+        "Eli Shlizerman",
+        "Shalini De Mello",
+        "Koki Nagano"
+      ],
+      "score": 4,
+      "versioned_id": "2612.06297v1",
+      "figure": {
+        "path": "./data/2026-12-06/figures/2612.06297.webp",
+        "caption": "Figure 2: Framework overview. RoboLINE consists of (a) spatially grounded entity-aware perception encoding egocentric video and spatial audio into 3D visual and audio entity tokens; (b) an interaction module identifying active speakers and forecasting target gaze as timed Look controls; (c) a conditional action module generating future root–head trajectories via human-video imitation and real-to-sim post-training (Sec. 3.6); and (d) retargeting and robot control mapping predicted motions and Look controls to robot actions."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06297"
+    },
+    {
+      "title": "SuGA：面向多任务机器人学习的手术式梯度对齐",
+      "summary": "机器人基础模型在接触密集型操作任务上需要后训练，理想情况是用一个多任务策略替代逐任务专家。但简单混合任务数据常会破坏精细技能，也无法实现正向迁移。作者分析后训练中跨任务梯度的交互，发现两个性质：迁移效果会随动作去噪噪声水平改变符号，高噪声下有助于粗动作的任务在低噪声下可能干扰精细控制；迁移在不同模块间也不同，视觉、语言、动作模块中协作的任务可能在另一模块冲突，而大模块会掩盖这些局部冲突。据此提出 SuGA（Surgical Gradient Alignment，手术式梯度对齐），一种在线后训练框架，推理时零额外开销。前向传播中，受约束控制器联合调度任务概率和每任务噪声分布，且不降低单任务性能；反向传播中，模块级梯度门控和任务路由 LoRA 抑制冲突的主干更新，只在模块冲突处隔离任务特定适配。在 π0.5、ABC-DiT 和 5B XR-1 上，SuGA 在冲突技能上缩小了 51%-95% 的仿真专家差距，在视觉随机化下比联合微调最高提升 12.8 个百分点，且不增加参数。在真实双臂机器人上，SuGA 将 π0.5 的成功率从 20.0% 提升到 55.0%，将 XR-1 从 55.0% 提升到 66.7%，并在每个任务上超过单任务专家。",
+      "lede": "SuGA 通过在前向调度任务与噪声、在反向按模块门控梯度，让一个多任务策略在接触密集型操作中接近甚至超过单任务专家。",
+      "tags": [
+        "机器人多任务学习",
+        "梯度对齐",
+        "接触密集型操作"
+      ],
+      "sections": {
+        "background": "机器人基础模型要胜任接触密集型操作，通常需要后训练。业界希望用一个多任务策略代替为每个任务单独训练专家，但直接混合任务数据往往导致精细技能退化，正向迁移也难以兑现。问题根源在于跨任务梯度在训练中如何相互作用尚不清楚，现有做法缺少对梯度冲突的精细控制。",
+        "conclusion": "实验表明，SuGA 在 π0.5、ABC-DiT 和 5B XR-1 上缩小了冲突技能 51%-95% 的仿真专家差距，在视觉随机化下比联合微调最高提升 12.8 个百分点，且不增加推理参数。真实双臂机器人上，π0.5 成功率从 20.0% 升至 55.0%，XR-1 从 55.0% 升至 66.7%，并在每个任务上超过单任务专家。结论限于材料报告的模型、任务和设定。",
+        "method": "输入是多任务演示数据和待后训练的基础模型，前向传播由一个受约束控制器联合调度任务采样概率与每任务的动作去噪噪声分布，在不降低单任务表现的前提下组织训练。反向传播时，模块级梯度门控识别视觉、语言、动作模块中的冲突更新并加以抑制，任务路由 LoRA 只在冲突模块处隔离任务特定适配。这样做的动机来自两个观察：迁移效果随去噪噪声水平改变符号，且不同模块的迁移方向不一致，大模块的整体梯度会掩盖局部冲突。已验证的改进来自对冲突梯度的模块级处理，而非增加推理参数。",
+        "takeaways": "在双臂机器人接触密集型操作中，若已有 π0.5 或 XR-1 这类基础模型和多任务演示数据，SuGA 可作为在线后训练步骤，帮助用一个策略覆盖多个任务并减少对单任务专家的依赖。部署前提是能获取每任务演示并支持反向传播训练，推理端无需额外硬件或参数。距离更广泛真机部署，还需在更多机器人平台、任务类型和视觉随机化条件下验证其缩小专家差距的能力，并确认长期运行中的稳定性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "SuGA：面向多任务机器人学习的手术式梯度对齐",
+          "summary": "机器人基础模型在接触密集型操作任务上需要后训练，理想情况是用一个多任务策略替代逐任务专家。但简单混合任务数据常会破坏精细技能，也无法实现正向迁移。作者分析后训练中跨任务梯度的交互，发现两个性质：迁移效果会随动作去噪噪声水平改变符号，高噪声下有助于粗动作的任务在低噪声下可能干扰精细控制；迁移在不同模块间也不同，视觉、语言、动作模块中协作的任务可能在另一模块冲突，而大模块会掩盖这些局部冲突。据此提出 SuGA（Surgical Gradient Alignment，手术式梯度对齐），一种在线后训练框架，推理时零额外开销。前向传播中，受约束控制器联合调度任务概率和每任务噪声分布，且不降低单任务性能；反向传播中，模块级梯度门控和任务路由 LoRA 抑制冲突的主干更新，只在模块冲突处隔离任务特定适配。在 π0.5、ABC-DiT 和 5B XR-1 上，SuGA 在冲突技能上缩小了 51%-95% 的仿真专家差距，在视觉随机化下比联合微调最高提升 12.8 个百分点，且不增加参数。在真实双臂机器人上，SuGA 将 π0.5 的成功率从 20.0% 提升到 55.0%，将 XR-1 从 55.0% 提升到 66.7%，并在每个任务上超过单任务专家。",
+          "lede": "SuGA 通过在前向调度任务与噪声、在反向按模块门控梯度，让一个多任务策略在接触密集型操作中接近甚至超过单任务专家。",
+          "tags": [
+            "机器人多任务学习",
+            "梯度对齐",
+            "接触密集型操作"
+          ],
+          "sections": {
+            "background": "机器人基础模型要胜任接触密集型操作，通常需要后训练。业界希望用一个多任务策略代替为每个任务单独训练专家，但直接混合任务数据往往导致精细技能退化，正向迁移也难以兑现。问题根源在于跨任务梯度在训练中如何相互作用尚不清楚，现有做法缺少对梯度冲突的精细控制。",
+            "conclusion": "实验表明，SuGA 在 π0.5、ABC-DiT 和 5B XR-1 上缩小了冲突技能 51%-95% 的仿真专家差距，在视觉随机化下比联合微调最高提升 12.8 个百分点，且不增加推理参数。真实双臂机器人上，π0.5 成功率从 20.0% 升至 55.0%，XR-1 从 55.0% 升至 66.7%，并在每个任务上超过单任务专家。结论限于材料报告的模型、任务和设定。",
+            "method": "输入是多任务演示数据和待后训练的基础模型，前向传播由一个受约束控制器联合调度任务采样概率与每任务的动作去噪噪声分布，在不降低单任务表现的前提下组织训练。反向传播时，模块级梯度门控识别视觉、语言、动作模块中的冲突更新并加以抑制，任务路由 LoRA 只在冲突模块处隔离任务特定适配。这样做的动机来自两个观察：迁移效果随去噪噪声水平改变符号，且不同模块的迁移方向不一致，大模块的整体梯度会掩盖局部冲突。已验证的改进来自对冲突梯度的模块级处理，而非增加推理参数。",
+            "takeaways": "在双臂机器人接触密集型操作中，若已有 π0.5 或 XR-1 这类基础模型和多任务演示数据，SuGA 可作为在线后训练步骤，帮助用一个策略覆盖多个任务并减少对单任务专家的依赖。部署前提是能获取每任务演示并支持反向传播训练，推理端无需额外硬件或参数。距离更广泛真机部署，还需在更多机器人平台、任务类型和视觉随机化条件下验证其缩小专家差距的能力，并确认长期运行中的稳定性。"
+          }
+        },
+        "en": {
+          "title": "SuGA: Surgical Gradient Alignment for Multi-Task Robot Learning",
+          "summary": "Robotic foundation models require post-training for contact-rich manipulation, ideally yielding one multi-task policy instead of per-task specialists. Yet simply pooling task data often collapses precision skills and leaves positive transfer unrealized. Analyzing cross-task gradient interactions during post-training reveals two properties: transfer flips sign across action-denoising noise levels, so tasks that help coarse motion at high noise can interfere with fine control at low noise; and transfer differs across vision, language, and action modules, so tasks cooperating in one module can clash in another, while larger modules mask these local clashes in the whole-model gradient. Guided by these findings, SuGA (Surgical Gradient Alignment) is an online post-training framework with zero inference overhead. On the forward pass, a constrained controller jointly schedules task probabilities and per-task noise distributions without degrading individual tasks. On the backward pass, module-wise gradient gating and task-routed LoRA damp conflicting trunk updates and isolate task-specific adaptations only where modules clash. Across π0.5, ABC-DiT, and 5B XR-1, SuGA closes 51%-95% of the simulation specialist gap on conflicting skills and gains up to 12.8 points over joint fine-tuning under visual randomization with zero added parameters. On physical bimanual robots, SuGA raises success from 20.0% to 55.0% on π0.5 and from 55.0% to 66.7% on XR-1, where it outperforms single-task specialists on every task.",
+          "lede": "SuGA schedules tasks and noise on the forward pass and gates gradients by module on the backward pass, letting one multi-task policy approach or exceed single-task specialists in contact-rich manipulation.",
+          "tags": [
+            "robot multi-task learning",
+            "gradient alignment",
+            "contact-rich manipulation"
+          ],
+          "sections": {
+            "background": "Robotic foundation models need post-training for contact-rich manipulation. The goal is one multi-task policy rather than a separate specialist per task, but naive data pooling often degrades precision skills and fails to realize positive transfer. The underlying issue is that cross-task gradient interactions during post-training are poorly understood, and existing methods lack fine-grained control over gradient conflicts.",
+            "conclusion": "Experiments show that SuGA closes 51%-95% of the simulation specialist gap on conflicting skills across π0.5, ABC-DiT, and 5B XR-1, and gains up to 12.8 points over joint fine-tuning under visual randomization with zero added inference parameters. On physical bimanual robots, success rises from 20.0% to 55.0% on π0.5 and from 55.0% to 66.7% on XR-1, outperforming single-task specialists on every task. These conclusions are limited to the models, tasks, and settings reported in the material.",
+            "method": "The input is multi-task demonstration data plus a foundation model to post-train. On the forward pass, a constrained controller jointly schedules task sampling probabilities and per-task action-denoising noise distributions without degrading individual task performance. On the backward pass, module-wise gradient gating detects and damps conflicting updates in the vision, language, and action modules, while task-routed LoRA isolates task-specific adaptations only where modules clash. The design is motivated by two observations: transfer flips sign across denoising noise levels, and transfer directions differ across modules, with whole-model gradients from large modules masking local clashes. The verified gains come from module-level handling of conflicting gradients rather than added inference parameters.",
+            "takeaways": "For contact-rich bimanual manipulation, if a foundation model such as π0.5 or XR-1 and multi-task demonstrations are available, SuGA can serve as an online post-training step to cover multiple tasks with one policy and reduce reliance on per-task specialists. Deployment requires per-task demonstrations and support for backpropagation training; inference needs no extra hardware or parameters. Broader real-robot deployment still requires validation on more robot platforms, task types, and visual randomization conditions, as well as confirmation of long-run stability."
+          }
+        }
+      },
+      "id": "2612.06289",
+      "original_title": "SuGA: Surgical Gradient Alignment for Multi-Task Robot Learning",
+      "original_summary": "Robotic foundation models require post-training for contact-rich manipulation, ideally in one multi-task policy instead of per-task specialists. Yet simply pooling task data often collapses precision skills and leaves positive transfer unrealized. Analyzing how cross-task gradients interact during post-training reveals two properties. First, transfer flips sign across action-denoising noise levels: tasks that aid coarse motion at high noise can interfere with fine control at low noise. Second, transfer differs across vision, language, and action modules: tasks cooperating in one module can clash in another, while larger modules mask these local clashes in the whole-model gradient. Guided by these findings, we present SuGA (Surgical Gradient Alignment), an online post-training framework with zero inference overhead. On the forward pass, a constrained controller jointly schedules task probabilities and per-task noise distributions without degrading individual tasks. On the backward pass, module-wise gradient gating and task-routed LoRA damp conflicting trunk updates and isolate task-specific adaptations only where modules clash. Across $π_{0.5}$, ABC-DiT, and 5B XR-1, SuGA closes 51%-95% of the simulation specialist gap on conflicting skills and gains up to 12.8 points over joint fine-tuning under visual randomization with zero added parameters. On physical bimanual robots, SuGA raises success from 20.0% to 55.0% on $π_{0.5}$ and from 55.0% to 66.7% on XR-1, where it outperforms single-task specialists on every task.",
+      "url": "https://arxiv.org/abs/2612.06289v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-03T18:55:48+00:00",
+      "authors": [
+        "Aditya Dutt",
+        "Rong Xue",
+        "Benjamin J Kolligs",
+        "Junjie Ye",
+        "Yuliang Guo"
+      ],
+      "score": 4,
+      "versioned_id": "2612.06289v1",
+      "figure": {
+        "path": "./data/2026-12-06/figures/2612.06289.webp",
+        "caption": "Figure 3: Overview of SuGA: closed-loop online training via joint task–flow scheduling and modular gradient gating. (a) Closed-loop online architecture: sampled task-i observations oi and noisy actions at pass through the four policy modules to compute the flow loss ℓθ (Eq. 1); every K steps, the online probe on 𝒟val updates the 4-D EMA tensor A¯j,i,b(m) to drive both (b) and (c). (b) Forward task–flow surgery: the constrained controller adapts task probabilities p⋆​(i) (left) and task-conditional flow-time densities π⋆​(t∣i) (right) relative to q0. (c) Backward modular surgery: each module m pairs shared weights Wm with task-routed LoRA Δ​Wm(i) (left), scaling shared-trunk gradients gitrunk,m by the online gate αi(m)∈[αmin,1] while keeping LoRA gradients giLoRA,m unattenuated (right: 4×5 gates, αmin=0.5)."
+      },
+      "code_url": null,
+      "project_url": "https://yuliangguo.github.io/suga",
+      "pdf_url": "https://arxiv.org/pdf/2612.06289"
+    }
+  ]
+}

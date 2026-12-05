@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-06",
+      "papers": {
+        "path": "./data/2026-12-06/papers.json",
+        "count": 8,
+        "total_scanned": 117,
+        "lead": "SageVLA-A2：统一自回归推理的零样本指令跟随"
+      },
+      "news": {
+        "path": "./data/2026-12-06/news.json",
+        "count": 2,
+        "total_scanned": 218,
+        "lead": "IEEE Spectrum 每周机器人视频：会拥抱的通用机器人 Ardan 亮相"
+      },
+      "infographic": "./data/2026-12-06/infographic.png",
+      "infographic_en": "./data/2026-12-06/infographic.en.png"
+    },
+    {
       "date": "2026-12-05",
       "papers": {
         "path": "./data/2026-12-05/papers.json",
