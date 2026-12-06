@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-07",
+  "total_scanned": 3134,
+  "total_unique": 26,
+  "window_count": 190,
+  "window_hours": 48,
+  "cutoff": "2026-12-04T23:02:48.294779+00:00",
+  "window_end": "2026-12-06T23:02:48.294779+00:00",
+  "scored_count": 26,
+  "qualified_count": 3,
+  "event_duplicate_count": 3,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Mistral 推出编程智能体 Vibe，主打大型代码库",
+      "summary": "法国 AI 公司 Mistral 发布编程智能体 Vibe，定位是处理体量庞大的代码库。",
+      "lede": "Mistral 发布编程智能体 Vibe，主打大型代码库场景。",
+      "tags": [
+        "Mistral",
+        "编程智能体",
+        "代码库"
+      ],
+      "analysis": [
+        "Mistral 发布了编程智能体 Vibe，主打在大型代码库中工作。",
+        "官方称其面向“chonky”（体量庞大）的代码库，但未公布具体性能数字。",
+        "目前没有公开的测试结果或使用反馈，实际效果尚待验证。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Mistral 推出编程智能体 Vibe，主打大型代码库",
+          "summary": "法国 AI 公司 Mistral 发布编程智能体 Vibe，定位是处理体量庞大的代码库。",
+          "lede": "Mistral 发布编程智能体 Vibe，主打大型代码库场景。",
+          "tags": [
+            "Mistral",
+            "编程智能体",
+            "代码库"
+          ],
+          "analysis": [
+            "Mistral 发布了编程智能体 Vibe，主打在大型代码库中工作。",
+            "官方称其面向“chonky”（体量庞大）的代码库，但未公布具体性能数字。",
+            "目前没有公开的测试结果或使用反馈，实际效果尚待验证。"
+          ]
+        },
+        "en": {
+          "title": "Mistral launches Vibe, a coding agent built for large codebases",
+          "summary": "French AI company Mistral has released Vibe, a coding agent positioned for working in very large codebases.",
+          "lede": "Mistral has released Vibe, a coding agent aimed at large codebases.",
+          "tags": [
+            "Mistral",
+            "coding agent",
+            "codebases"
+          ],
+          "analysis": [
+            "Mistral released Vibe, a coding agent aimed at working inside large codebases.",
+            "The company describes it as built for \"chonky\" codebases but has not shared specific performance figures.",
+            "No public test results or user feedback are available yet, so its real-world performance remains unverified."
+          ]
+        }
+      },
+      "id": "415333925118b1a867be8e22",
+      "original_title": "Mistral Vibe: The coding agent for chonky codebases",
+      "original_summary": "",
+      "url": "https://mistral.ai/products/vibe",
+      "source": "Hacker News",
+      "published": "2026-12-05T15:38:36+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 478,
+        "comments": 161
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50774578",
+      "image": {
+        "path": "./data/2026-12-07/news_images/415333925118b1a867be8e22.webp",
+        "width": 1200,
+        "height": 630,
+        "source_url": "https://mistral.ai/products/vibe/",
+        "image_url": "https://mistral.ai/cms-media/api/media/file/cover-mistral-sovereign%20copie.webp",
+        "alt": ""
+      }
+    },
+    {
+      "title": "研究：Plato 的 Key-a 旋转与全局缩放让大模型借用其他模型的内部表示",
+      "summary": "一项研究提出用 Key-a 旋转和全局缩放两种方法，让一个大语言模型直接使用另一个模型的内部表示。",
+      "lede": "研究提出让大模型借用其他模型内部表示的新方法。",
+      "tags": [
+        "大语言模型",
+        "模型表示",
+        "AI研究"
+      ],
+      "analysis": [
+        "研究提出 Key-a 旋转和全局缩放两种方法，让一个大语言模型直接使用另一个模型的内部表示。",
+        "材料未给出具体数字或实际影响依据，因此暂无法判断效果大小。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "研究：Plato 的 Key-a 旋转与全局缩放让大模型借用其他模型的内部表示",
+          "summary": "一项研究提出用 Key-a 旋转和全局缩放两种方法，让一个大语言模型直接使用另一个模型的内部表示。",
+          "lede": "研究提出让大模型借用其他模型内部表示的新方法。",
+          "tags": [
+            "大语言模型",
+            "模型表示",
+            "AI研究"
+          ],
+          "analysis": [
+            "研究提出 Key-a 旋转和全局缩放两种方法，让一个大语言模型直接使用另一个模型的内部表示。",
+            "材料未给出具体数字或实际影响依据，因此暂无法判断效果大小。"
+          ]
+        },
+        "en": {
+          "title": "Study: Plato's Key-a rotation and global scaling let an LLM use another model's representations",
+          "summary": "A study proposes Key-a rotation and global scaling as two methods that let one large language model directly use another model's internal representations.",
+          "lede": "A study proposes a way for one large model to borrow another model's internal representations.",
+          "tags": [
+            "large language models",
+            "model representations",
+            "AI research"
+          ],
+          "analysis": [
+            "The study proposes Key-a rotation and global scaling to let one large language model directly use another model's internal representations.",
+            "The material gives no specific numbers or evidence of practical impact, so the size of the effect cannot yet be judged."
+          ]
+        }
+      },
+      "id": "274e613128a6ef1443a7f3e1",
+      "original_title": "Plato's Key-a rotation and a global scale let an LLM use other's representations",
+      "original_summary": "",
+      "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+      "source": "Hacker News",
+      "published": "2026-12-06T02:30:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 109,
+        "comments": 35
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50780294"
+    },
+    {
+      "title": "Gemini API 支持在对话中途插入系统指令",
+      "summary": "谷歌 Gemini API 新增功能，允许开发者在对话进行中随时加入系统指令，不必在会话开始时一次性设定。",
+      "lede": "谷歌 Gemini API 现在支持在对话中途插入系统指令，开发者不必在会话开始时一次性设定。",
+      "tags": [
+        "Gemini API",
+        "系统指令",
+        "谷歌"
+      ],
+      "analysis": [
+        "谷歌为 Gemini API 加入了对话中途设置系统指令的能力。",
+        "此前系统指令只能在会话开头设定，现在开发者可以在对话过程中随时调整。",
+        "这一改动让应用能根据对话进展动态改变模型的行为规则。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Gemini API 支持在对话中途插入系统指令",
+          "summary": "谷歌 Gemini API 新增功能，允许开发者在对话进行中随时加入系统指令，不必在会话开始时一次性设定。",
+          "lede": "谷歌 Gemini API 现在支持在对话中途插入系统指令，开发者不必在会话开始时一次性设定。",
+          "tags": [
+            "Gemini API",
+            "系统指令",
+            "谷歌"
+          ],
+          "analysis": [
+            "谷歌为 Gemini API 加入了对话中途设置系统指令的能力。",
+            "此前系统指令只能在会话开头设定，现在开发者可以在对话过程中随时调整。",
+            "这一改动让应用能根据对话进展动态改变模型的行为规则。"
+          ]
+        },
+        "en": {
+          "title": "Gemini API now supports mid-conversation system instructions",
+          "summary": "Google's Gemini API adds the ability for developers to insert system instructions partway through a conversation, instead of setting them only at the start.",
+          "lede": "Google's Gemini API now lets developers insert system instructions partway through a conversation rather than only at the start.",
+          "tags": [
+            "Gemini API",
+            "system instructions",
+            "Google"
+          ],
+          "analysis": [
+            "Google added the ability to set system instructions mid-conversation in the Gemini API.",
+            "Previously system instructions could only be set at the start of a session; now developers can adjust them during a conversation.",
+            "The change lets apps dynamically change a model's behavior rules as a conversation progresses."
+          ]
+        }
+      },
+      "id": "4346a676d698d15a2edc9f10",
+      "original_title": "Mid-conversation system instructions in the Gemini API",
+      "original_summary": "",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates",
+      "source": "Hacker News",
+      "published": "2026-12-06T17:08:35+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 74,
+        "comments": 24
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50785466",
+      "image": {
+        "path": "./data/2026-12-07/news_images/4346a676d698d15a2edc9f10.webp",
+        "width": 1200,
+        "height": 675,
+        "source_url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+        "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/hero_light_1a_horizon_2784x1566.width-1300.png",
+        "alt": ""
+      }
+    }
+  ]
+}

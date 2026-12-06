@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-07",
+      "papers": {
+        "path": "./data/2026-12-07/papers.json",
+        "count": 8,
+        "total_scanned": 117,
+        "lead": "WAX：为跨本体机器人学习奠定世界-动作表征基础"
+      },
+      "news": {
+        "path": "./data/2026-12-07/news.json",
+        "count": 3,
+        "total_scanned": 190,
+        "lead": "Mistral 推出编程智能体 Vibe，主打大型代码库"
+      },
+      "infographic": "./data/2026-12-07/infographic.png",
+      "infographic_en": "./data/2026-12-07/infographic.en.png"
+    },
+    {
       "date": "2026-12-06",
       "papers": {
         "path": "./data/2026-12-06/papers.json",

@@ -1,0 +1,628 @@
+{
+  "date": "2026-12-07",
+  "total_scanned": 117,
+  "total_new": 117,
+  "total_unique": 109,
+  "paper_target_date": "2026-12-04",
+  "paper_source_date": "2026-12-03",
+  "paper_category": "cs.RO",
+  "previously_published": 8,
+  "scored_count": 109,
+  "qualified_count": 109,
+  "mode": "api",
+  "items": [
+    {
+      "title": "WAX：为跨本体机器人学习奠定世界-动作表征基础",
+      "summary": "WAX 是一种世界-动作模型，通过将共享动作表征锚定在任务空间运动上、并将动力学学习锚定在视觉上下文中，来解决跨本体学习中的动作空间与运动模式差异问题。它先用约 1 万小时人类数据和仅 250 小时机器人数据进行分阶段训练，在夹爪与灵巧手操作基准上验证了有效性，消融实验支持了视觉上下文动力学锚定、共享任务空间运动锚定和分阶段训练设计的作用。",
+      "lede": "WAX 用任务空间运动统一不同本体的动作语义，并用视觉上下文约束未来动力学，在少量机器人数据加大量人类数据上训练跨本体操作模型。",
+      "tags": [
+        "跨本体机器人学习",
+        "世界-动作模型",
+        "灵巧手操作"
+      ],
+      "sections": {
+        "background": "跨本体学习有望让机器人模型利用人类和多种机器人的更广泛操作经验，但不同本体的动作空间和运动模式差异很大，直接学习共享表征很困难。关键难点在于：既要建立可比较的运动语义，又要处理视觉动力学中与本体相关的差异。",
+        "conclusion": "WAX 在多种基准上对夹爪和灵巧手操作均表现出有效性。综合消融实验表明，将动力学学习锚定在视觉上下文、将动作表征锚定在共享任务空间运动中均有收益，分阶段训练设计也得到验证。材料未报告相对旧方法的具体数值提升或百分点。",
+        "method": "输入包括人类与机器人操作数据，以及视觉上下文。动作侧采用分阶段训练：先仅从人类和机器人数据学习共享的末端执行器运动，再在适配阶段引入本体特定关节监督，同时保留任务空间监督。动力学侧用紧凑视觉上下文表征，让未来视频预测以运动趋势和本体相关运动模式为条件；视频到动作的定向注意力使预测的未来特征可供动作生成使用。已验证的改进来自视觉上下文中的动力学锚定、共享任务空间运动中的动作锚定以及分阶段训练设计。",
+        "takeaways": "若要在真实机器人上使用 WAX，需要具备末端执行器运动标注的人类与机器人操作数据，以及能提供视觉上下文的相机系统；灵巧手场景还需本体特定关节监督。材料仅报告约 1 万小时人类数据和 250 小时机器人数据上的训练与基准评测，距离真机部署仍缺真实机器人闭环执行、安全性和长期稳定性验证。其跨本体迁移结论限于所报告的夹爪与灵巧手操作设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "WAX：为跨本体机器人学习奠定世界-动作表征基础",
+          "summary": "WAX 是一种世界-动作模型，通过将共享动作表征锚定在任务空间运动上、并将动力学学习锚定在视觉上下文中，来解决跨本体学习中的动作空间与运动模式差异问题。它先用约 1 万小时人类数据和仅 250 小时机器人数据进行分阶段训练，在夹爪与灵巧手操作基准上验证了有效性，消融实验支持了视觉上下文动力学锚定、共享任务空间运动锚定和分阶段训练设计的作用。",
+          "lede": "WAX 用任务空间运动统一不同本体的动作语义，并用视觉上下文约束未来动力学，在少量机器人数据加大量人类数据上训练跨本体操作模型。",
+          "tags": [
+            "跨本体机器人学习",
+            "世界-动作模型",
+            "灵巧手操作"
+          ],
+          "sections": {
+            "background": "跨本体学习有望让机器人模型利用人类和多种机器人的更广泛操作经验，但不同本体的动作空间和运动模式差异很大，直接学习共享表征很困难。关键难点在于：既要建立可比较的运动语义，又要处理视觉动力学中与本体相关的差异。",
+            "conclusion": "WAX 在多种基准上对夹爪和灵巧手操作均表现出有效性。综合消融实验表明，将动力学学习锚定在视觉上下文、将动作表征锚定在共享任务空间运动中均有收益，分阶段训练设计也得到验证。材料未报告相对旧方法的具体数值提升或百分点。",
+            "method": "输入包括人类与机器人操作数据，以及视觉上下文。动作侧采用分阶段训练：先仅从人类和机器人数据学习共享的末端执行器运动，再在适配阶段引入本体特定关节监督，同时保留任务空间监督。动力学侧用紧凑视觉上下文表征，让未来视频预测以运动趋势和本体相关运动模式为条件；视频到动作的定向注意力使预测的未来特征可供动作生成使用。已验证的改进来自视觉上下文中的动力学锚定、共享任务空间运动中的动作锚定以及分阶段训练设计。",
+            "takeaways": "若要在真实机器人上使用 WAX，需要具备末端执行器运动标注的人类与机器人操作数据，以及能提供视觉上下文的相机系统；灵巧手场景还需本体特定关节监督。材料仅报告约 1 万小时人类数据和 250 小时机器人数据上的训练与基准评测，距离真机部署仍缺真实机器人闭环执行、安全性和长期稳定性验证。其跨本体迁移结论限于所报告的夹爪与灵巧手操作设定。"
+          }
+        },
+        "en": {
+          "title": "WAX: Grounding World-Action Representation for Cross-Embodiment Robot Learning",
+          "summary": "WAX is a world-action model that addresses differences in action spaces and motion patterns across embodiments by grounding shared action representations in task-space motion and grounding dynamics learning in visual context. It is trained in stages on about 10,000 hours of human data and only 250 hours of robot data, and is evaluated on diverse benchmarks covering gripper and dexterous-hand manipulation. Ablations support visual-context dynamics grounding, shared task-space motion grounding, and the staged training design.",
+          "lede": "WAX unifies action semantics across embodiments through task-space motion and constrains future dynamics with visual context, training a cross-embodiment manipulation model on limited robot data plus large-scale human data.",
+          "tags": [
+            "cross-embodiment robot learning",
+            "world-action model",
+            "dexterous manipulation"
+          ],
+          "sections": {
+            "background": "Cross-embodiment learning could let robot models benefit from broader manipulation experience from humans and diverse robots, but differences in action spaces and motion patterns make shared representations hard to learn. The key challenge is to establish comparable motion semantics while accounting for embodiment-related differences in visual dynamics.",
+            "conclusion": "WAX demonstrates effectiveness across diverse benchmarks for both gripper and dexterous-hand manipulation. Comprehensive ablations show benefits from grounding dynamics learning in visual context and action representations in shared task-space motion, and validate the staged training design. The material does not report specific numerical gains or percentage-point improvements over prior methods.",
+            "method": "Inputs include human and robot manipulation data plus visual context. On the action side, a staged procedure first learns shared end-effector motion from human and robot data, then introduces embodiment-specific joint supervision during adaptation while retaining task-space supervision. On the dynamics side, a compact visual context representation conditions future video prediction on motion trends and embodiment-related motion patterns, and directed video-to-action attention makes predicted future features available for action generation. The validated improvements come from visual-context dynamics grounding, shared task-space motion grounding, and the staged training design.",
+            "takeaways": "Deploying WAX on a real robot would require human and robot manipulation data with end-effector motion annotations and a camera system providing visual context; dexterous-hand settings would also need embodiment-specific joint supervision. The material reports training and benchmark evaluation with about 10,000 hours of human data and 250 hours of robot data, but real-robot closed-loop execution, safety, and long-term stability remain unverified. Its cross-embodiment transfer conclusions are limited to the reported gripper and dexterous-hand manipulation settings."
+          }
+        }
+      },
+      "id": "2612.06185",
+      "original_title": "WAX: Grounding World-Action Representation for Cross-Embodiment Robot Learning",
+      "original_summary": "Cross-embodiment learning enables robot models to benefit from a broader range of manipulation experience from humans and diverse robots. However, differences in action spaces and motion patterns make it challenging to learn shared representations across embodiments. Grounding shared world-action representations therefore requires establishing comparable motion semantics while accounting for embodiment-related differences in visual dynamics. We present WAX, a world-action model that grounds shared action representations in task-space motion and dynamics learning in visual context. For action grounding, a staged training procedure first learns shared end-effector motion from human and robot data, then introduces embodiment-specific joint supervision during adaptation while retaining task-space supervision. For dynamics grounding, a compact visual context representation conditions future video prediction on motion trends and embodiment-related motion patterns. Directed video-to-action attention further makes predicted future features available for action generation. We train WAX on about 10,000 hours of human data and only 250 hours of robot data. Evaluations on diverse benchmarks demonstrate its effectiveness across gripper and dexterous-hand manipulation. Comprehensive ablations demonstrate the benefits of grounding dynamics learning in visual context and action representations in shared task-space motion, and validate the staged training design.",
+      "url": "https://arxiv.org/abs/2612.06185v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-03T18:10:25+00:00",
+      "authors": [
+        "Zhihao Sun",
+        "Xinjiang Wang",
+        "Yujian Hu",
+        "Liu Liu",
+        "Yuhan Guo",
+        "Haoyi Jiang",
+        "Xia Chen",
+        "Taojun Ding",
+        "Zhizhong Su",
+        "Yu-Gang Jiang",
+        "Zuxuan Wu"
+      ],
+      "score": 4,
+      "versioned_id": "2612.06185v1",
+      "figure": {
+        "path": "./data/2026-12-07/figures/2612.06185.webp",
+        "caption": "Figure 2: WAX architecture and visual context packing. (a) The dual-branch model jointly predicts future video frames and actions, using compact visual context and directed video-to-action attention. (b) Multi-scale context packing preserves temporal context within a limited token budget."
+      },
+      "code_url": null,
+      "project_url": "https://sunzhihao18.github.io/WAX",
+      "pdf_url": "https://arxiv.org/pdf/2612.06185"
+    },
+    {
+      "title": "RoboMo：通过运动跟踪器引导的可微世界模型连接人形运动生成与全身动力学",
+      "summary": "RoboMo 是一个条件驱动的人形机器人全身运动生成与控制框架：它用文本和音乐的条件扩散模型生成潜在运动序列，并通过语义分解与上下文预测支持长时程生成；随后借助由运动跟踪策略引导的可微机器人世界模型对生成运动做动力学滚动，将跟踪误差反传以把运动分布推向动力学可行区域。文本驱动运动生成与音乐驱动舞蹈生成实验显示了多样、长时程的全身运动，仿真与真机结果进一步表明该物理反馈优化提升了生成运动的物理可执行性。",
+      "lede": "RoboMo 把条件扩散运动生成与运动跟踪策略引导的可微世界模型结合，试图让人形机器人从文本或音乐直接获得可物理执行的全身动作。",
+      "tags": [
+        "人形机器人",
+        "全身运动生成",
+        "可微世界模型"
+      ],
+      "sections": {
+        "background": "现有人形机器人的运动控制与全身运动跟踪已取得明显进展，但系统多依赖预规划轨迹或遥操作，难以从高层任务指令出发实现自主、稳定的全身运动控制。同时，仅保证运动学上合理，并不足以保证机器人能在真实物理环境中稳定执行。",
+        "conclusion": "论文报告：在文本驱动运动生成和音乐驱动舞蹈生成任务上，RoboMo 能生成多样、长时程的全身运动；仿真与真机结果进一步显示，由运动跟踪策略引导的物理反馈优化提升了生成运动的物理可执行性。材料未给出具体数值或百分点，因此不能据此宣称相对旧方法的定量优势。",
+        "method": "输入是文本指令或音乐，框架用模态特定表示分别提取文本语义和音乐的分层时间特征，再以此条件引导潜在空间扩散模型从高斯噪声去噪，生成潜在运动序列。为支持长时程生成，运动掩码机制把条件运动生成与运动预测统一起来；语义分解将长文本指令拆成局部语义段并逐段生成运动，上下文条件运动预测则负责相邻段之间的平滑过渡。由于运动学合理不等于可稳定执行，作者构建了由运动跟踪策略引导的可微机器人世界模型，对生成运动做动力学滚动，并把跟踪误差经可微模型反传，使生成运动分布向动力学可行区域靠拢。已验证的改进来自这一物理反馈优化环节，其效果在仿真与真机中被报告为提升可执行性。",
+        "takeaways": "在条件具备时，这类框架可用于人形机器人从文本指令或音乐节拍出发生成舞蹈、表演或长时程全身动作，减少对预规划轨迹和遥操作的依赖。落地需要可微的机器人动力学模型、可用的运动跟踪策略，以及用于训练和评估的仿真环境与真机平台。距离真机部署仍缺少对更多任务、更多地形与扰动条件下稳定性的系统验证，且材料未报告定量指标，实际收益需在目标硬件上复测。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "RoboMo：通过运动跟踪器引导的可微世界模型连接人形运动生成与全身动力学",
+          "summary": "RoboMo 是一个条件驱动的人形机器人全身运动生成与控制框架：它用文本和音乐的条件扩散模型生成潜在运动序列，并通过语义分解与上下文预测支持长时程生成；随后借助由运动跟踪策略引导的可微机器人世界模型对生成运动做动力学滚动，将跟踪误差反传以把运动分布推向动力学可行区域。文本驱动运动生成与音乐驱动舞蹈生成实验显示了多样、长时程的全身运动，仿真与真机结果进一步表明该物理反馈优化提升了生成运动的物理可执行性。",
+          "lede": "RoboMo 把条件扩散运动生成与运动跟踪策略引导的可微世界模型结合，试图让人形机器人从文本或音乐直接获得可物理执行的全身动作。",
+          "tags": [
+            "人形机器人",
+            "全身运动生成",
+            "可微世界模型"
+          ],
+          "sections": {
+            "background": "现有人形机器人的运动控制与全身运动跟踪已取得明显进展，但系统多依赖预规划轨迹或遥操作，难以从高层任务指令出发实现自主、稳定的全身运动控制。同时，仅保证运动学上合理，并不足以保证机器人能在真实物理环境中稳定执行。",
+            "conclusion": "论文报告：在文本驱动运动生成和音乐驱动舞蹈生成任务上，RoboMo 能生成多样、长时程的全身运动；仿真与真机结果进一步显示，由运动跟踪策略引导的物理反馈优化提升了生成运动的物理可执行性。材料未给出具体数值或百分点，因此不能据此宣称相对旧方法的定量优势。",
+            "method": "输入是文本指令或音乐，框架用模态特定表示分别提取文本语义和音乐的分层时间特征，再以此条件引导潜在空间扩散模型从高斯噪声去噪，生成潜在运动序列。为支持长时程生成，运动掩码机制把条件运动生成与运动预测统一起来；语义分解将长文本指令拆成局部语义段并逐段生成运动，上下文条件运动预测则负责相邻段之间的平滑过渡。由于运动学合理不等于可稳定执行，作者构建了由运动跟踪策略引导的可微机器人世界模型，对生成运动做动力学滚动，并把跟踪误差经可微模型反传，使生成运动分布向动力学可行区域靠拢。已验证的改进来自这一物理反馈优化环节，其效果在仿真与真机中被报告为提升可执行性。",
+            "takeaways": "在条件具备时，这类框架可用于人形机器人从文本指令或音乐节拍出发生成舞蹈、表演或长时程全身动作，减少对预规划轨迹和遥操作的依赖。落地需要可微的机器人动力学模型、可用的运动跟踪策略，以及用于训练和评估的仿真环境与真机平台。距离真机部署仍缺少对更多任务、更多地形与扰动条件下稳定性的系统验证，且材料未报告定量指标，实际收益需在目标硬件上复测。"
+          }
+        },
+        "en": {
+          "title": "RoboMo: Bridging Humanoid Motion Generation and Whole-Body Dynamics via a Motion-Tracker-Guided Differentiable World Model",
+          "summary": "RoboMo is a condition-driven framework for humanoid whole-body motion generation and control. It uses modality-specific representations of text and music to guide a latent-space conditional diffusion model that denoises Gaussian noise into latent motion sequences, with a motion masking mechanism and semantic decomposition supporting long-horizon generation. A differentiable robot world model guided by a motion tracking policy then performs dynamical rollouts of generated motions and backpropagates tracking errors to push the motion distribution toward dynamically feasible regions. Experiments on text-driven motion generation and music-driven dance generation report diverse, long-horizon whole-body motions, and simulation and real-world results indicate that the physical feedback optimization improves physical executability.",
+          "lede": "RoboMo combines conditional diffusion-based motion generation with a motion-tracker-guided differentiable world model, aiming to turn text or music into physically executable whole-body humanoid motions.",
+          "tags": [
+            "humanoid robots",
+            "whole-body motion generation",
+            "differentiable world model"
+          ],
+          "sections": {
+            "background": "Humanoid robots have made significant progress in motion control and whole-body motion tracking, but existing systems predominantly rely on preplanned trajectories or teleoperation. Autonomous and stable whole-body motion control from high-level task instructions remains a key challenge. Moreover, kinematic plausibility alone does not guarantee stable physical execution.",
+            "conclusion": "The paper reports that RoboMo generates diverse, long-horizon whole-body motions in text-driven motion generation and music-driven dance generation. Simulation and real-world results further show that the motion-tracking-policy-guided physical feedback optimization improves the physical executability of generated motions. The material provides no numerical values or percentage points, so no quantitative advantage over prior methods can be claimed from it.",
+            "method": "The inputs are text instructions or music; modality-specific representations extract text semantics and hierarchical temporal features from music, which condition a latent-space diffusion model to denoise Gaussian noise into latent motion sequences. A motion masking mechanism unifies conditional motion generation and motion prediction for long-horizon generation, while semantic decomposition splits long textual instructions into local semantic segments and generates corresponding motion segments, with context-conditioned motion prediction producing smooth transitions between consecutive segments. Because kinematic plausibility does not guarantee stable execution, the authors build a differentiable robot world model guided by a motion tracking policy to perform dynamical rollouts of generated motions and backpropagate tracking errors through the differentiable model, steering the generated motion distribution toward dynamically feasible regions. The validated improvement comes from this physical feedback optimization step, reported in simulation and real-world results as improved executability.",
+            "takeaways": "When the required components are available, such a framework could let humanoid robots generate dance, performance, or long-horizon whole-body motions from text instructions or musical beats, reducing reliance on preplanned trajectories and teleoperation. Deployment requires a differentiable robot dynamics model, a usable motion tracking policy, and simulation environments plus real robot platforms for training and evaluation. Validation is still missing for stability across more tasks, terrains, and perturbations, and since no quantitative metrics are reported, actual gains must be re-measured on the target hardware."
+          }
+        }
+      },
+      "id": "2612.06159",
+      "original_title": "RoboMo: Bridging Humanoid Motion Generation and Whole-Body Dynamics via a Motion-Tracker-Guided Differentiable World Model",
+      "original_summary": "Humanoid robots have made significant progress in motion control and whole-body motion tracking. However, existing systems predominantly rely on preplanned trajectories or teleoperation. Enabling autonomous and stable whole-body motion control from high-level task instructions remains a key challenge. This paper presents RoboMo, a condition-driven framework for whole-body motion generation and control. RoboMo employs modality-specific representations to extract semantic information from text and hierarchical temporal features from music. These representations guide a latent-space conditional diffusion model to denoise Gaussian noise and generate latent motion sequences. To support long-horizon generation, a motion masking mechanism unifies conditional motion generation and motion prediction. Building on this mechanism, semantic decomposition breaks long textual instructions into local semantic segments and generates corresponding motion segments, while context-conditioned motion prediction generates smooth transitions between consecutive segments. However, kinematic plausibility alone does not guarantee stable physical execution. To address this issue, we construct a differentiable robot world model guided by a motion tracking policy to perform dynamical rollouts of generated motions. The resulting tracking errors are backpropagated through the differentiable model to guide the generated motion distribution toward dynamically feasible regions. Extensive experiments on text-driven motion generation and music-driven dance generation demonstrate that RoboMo generates diverse, long-horizon whole-body motions. Simulation and real-world results further show that the proposed motion-tracking-policy-guided physical feedback optimization improves the physical executability of generated motions. Project website:https://Robo-Mo.github.io.",
+      "url": "https://arxiv.org/abs/2612.06159v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-03T17:45:35+00:00",
+      "authors": [
+        "Chenhui Dong",
+        "Zhipeng Wang",
+        "Haozhe Xu",
+        "Wenhao Feng",
+        "Yifei Zhao",
+        "Yanmin Zhou",
+        "Bin He"
+      ],
+      "score": 4,
+      "versioned_id": "2612.06159v1",
+      "figure": {
+        "path": "./data/2026-12-07/figures/2612.06159.webp",
+        "caption": "Fig. 2: Overview of RoboMo. The framework consists of four key components: (a) First, the retargeted robot reference motions are mapped into a compact motion latent space, and modality-specific condition representations are constructed. (b) A masked conditional diffusion model learns the motion distribution in latent space. (c) Furthermore, a physical feedback optimization mechanism is introduced to guide the generated motions toward robot-executable references that satisfy the robot’s dynamic constraints. (d) Task decomposition and transition prediction support long-horizon motion generation, while a whole-body tracking policy produces joint commands."
+      },
+      "code_url": null,
+      "project_url": "https://Robo-Mo.github.io",
+      "pdf_url": "https://arxiv.org/pdf/2612.06159"
+    },
+    {
+      "title": "UniKey：以关键点作为可扩展数据生成与策略学习的统一接口",
+      "summary": "UniKey 把关键点同时用作策略监控与运动规划的统一接口，从而自动采集纠错数据，缓解模仿学习策略在 rollout 中的复合误差问题。方法将操作任务表述为关系关键点上的优化问题，并复用同一组关键点监测任务进度、检测策略偏离；一旦检测到失败，运动规划器从偏离状态接管并生成纠错示范，聚合进训练集用于策略微调。在三个仿真到真机任务和 RoboTwin 基准的十个任务上，相比稠密采样，数据效率提升 2.65 倍，并在仿真与真实世界中取得接近完美的策略性能。",
+      "lede": "UniKey 用一组关键点同时承担策略监控与运动规划，让机器人在失败时自动生成纠错示范，在仿真到真机任务和 RoboTwin 基准上以 2.65 倍数据效率取得接近完美的策略性能。",
+      "tags": [
+        "关键点表示",
+        "模仿学习",
+        "自动纠错数据生成"
+      ],
+      "sections": {
+        "background": "模仿学习策略在 rollout 中容易出现复合误差，即小偏差逐步累积导致任务失败。提升鲁棒性通常需要多轮策略评估，并在失败区域附近由人提供纠错示范，这一过程成本高、难以规模化。核心痛点在于缺少一种既能监控策略执行、又能驱动纠错数据生成的统一表示。",
+        "conclusion": "论文在三个仿真到真机任务和 RoboTwin 基准的十个任务上评估 UniKey。与稠密采样相比，该方法数据效率提升 2.65 倍，并在仿真和真实世界中都取得接近完美的策略性能。结论表明，用关键点统一监控与规划可以自动完成纠错数据采集，减少对人工纠错示范的依赖；但上述性能结论限于材料报告的这些任务设定。",
+        "method": "输入是操作任务的关系关键点表示，任务被建模为关键点上的优化问题，由运动规划求解动作。执行阶段复用同一组关键点监测任务进度，并检测策略是否偏离预期轨迹。一旦检测到失败，规划器从偏离状态接管，生成纠错示范并聚合进训练数据集，用于策略微调。已验证的改进来自关键点接口同时服务监控与规划，使纠错数据自动产生；材料未提供与旧方法在同等条件下的直接对照，因此其优势应理解为设计动机与所报告实验的结果。",
+        "takeaways": "在桌面操作、装配或抓取等需要多轮纠错的机器人场景中，若已有可靠的关键点定义与运动规划器，UniKey 有望把人工纠错示范转为自动采集。落地需要能稳定估计关系关键点的感知硬件与数据，以及可接管偏离状态的规划器。距离真机部署仍缺验证：在更杂乱场景、不同物体与更长任务序列下，关键点检测失败时监控与纠错是否仍可靠，材料尚未报告。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "UniKey：以关键点作为可扩展数据生成与策略学习的统一接口",
+          "summary": "UniKey 把关键点同时用作策略监控与运动规划的统一接口，从而自动采集纠错数据，缓解模仿学习策略在 rollout 中的复合误差问题。方法将操作任务表述为关系关键点上的优化问题，并复用同一组关键点监测任务进度、检测策略偏离；一旦检测到失败，运动规划器从偏离状态接管并生成纠错示范，聚合进训练集用于策略微调。在三个仿真到真机任务和 RoboTwin 基准的十个任务上，相比稠密采样，数据效率提升 2.65 倍，并在仿真与真实世界中取得接近完美的策略性能。",
+          "lede": "UniKey 用一组关键点同时承担策略监控与运动规划，让机器人在失败时自动生成纠错示范，在仿真到真机任务和 RoboTwin 基准上以 2.65 倍数据效率取得接近完美的策略性能。",
+          "tags": [
+            "关键点表示",
+            "模仿学习",
+            "自动纠错数据生成"
+          ],
+          "sections": {
+            "background": "模仿学习策略在 rollout 中容易出现复合误差，即小偏差逐步累积导致任务失败。提升鲁棒性通常需要多轮策略评估，并在失败区域附近由人提供纠错示范，这一过程成本高、难以规模化。核心痛点在于缺少一种既能监控策略执行、又能驱动纠错数据生成的统一表示。",
+            "conclusion": "论文在三个仿真到真机任务和 RoboTwin 基准的十个任务上评估 UniKey。与稠密采样相比，该方法数据效率提升 2.65 倍，并在仿真和真实世界中都取得接近完美的策略性能。结论表明，用关键点统一监控与规划可以自动完成纠错数据采集，减少对人工纠错示范的依赖；但上述性能结论限于材料报告的这些任务设定。",
+            "method": "输入是操作任务的关系关键点表示，任务被建模为关键点上的优化问题，由运动规划求解动作。执行阶段复用同一组关键点监测任务进度，并检测策略是否偏离预期轨迹。一旦检测到失败，规划器从偏离状态接管，生成纠错示范并聚合进训练数据集，用于策略微调。已验证的改进来自关键点接口同时服务监控与规划，使纠错数据自动产生；材料未提供与旧方法在同等条件下的直接对照，因此其优势应理解为设计动机与所报告实验的结果。",
+            "takeaways": "在桌面操作、装配或抓取等需要多轮纠错的机器人场景中，若已有可靠的关键点定义与运动规划器，UniKey 有望把人工纠错示范转为自动采集。落地需要能稳定估计关系关键点的感知硬件与数据，以及可接管偏离状态的规划器。距离真机部署仍缺验证：在更杂乱场景、不同物体与更长任务序列下，关键点检测失败时监控与纠错是否仍可靠，材料尚未报告。"
+          }
+        },
+        "en": {
+          "title": "UniKey: Keypoints as a Unified Interface for Scalable Data Generation and Policy Learning",
+          "summary": "UniKey uses keypoints as a unified interface for both policy monitoring and motion planning, automating corrective data collection to mitigate compounding errors in imitation learning policies. Manipulation tasks are formulated as an optimization problem over relational keypoints, and the same keypoint set monitors task progress and detects policy deviations during rollout. When a failure is detected, the motion planner takes over from the deviated state and generates corrective demonstrations, which are aggregated into the training dataset for policy finetuning. On three sim-to-real tasks and ten tasks from the RoboTwin benchmark, the approach achieves 2.65x higher data efficiency than dense sampling and near-perfect policy performance in both simulation and the real world.",
+          "lede": "UniKey uses one keypoint set for both policy monitoring and motion planning, letting robots automatically generate corrective demonstrations on failure and achieving near-perfect policy performance with 2.65x data efficiency on sim-to-real tasks and the RoboTwin benchmark.",
+          "tags": [
+            "keypoint representation",
+            "imitation learning",
+            "automated corrective data generation"
+          ],
+          "sections": {
+            "background": "Imitation learning policies are prone to compounding errors during rollout, where small deviations accumulate into task failure. Improving robustness typically requires multiple iterations of policy evaluation and human corrective demonstrations around failure regions, which is costly and difficult to scale. The key gap is the lack of a unified representation that can both monitor policy execution and drive corrective data generation.",
+            "conclusion": "UniKey is evaluated on three sim-to-real tasks and ten tasks from the RoboTwin benchmark. Compared with dense sampling, it achieves 2.65x higher data efficiency and near-perfect policy performance in both simulation and the real world. The results indicate that unifying monitoring and planning through keypoints can automate corrective data collection and reduce reliance on human corrective demonstrations; these performance claims are limited to the task settings reported in the material.",
+            "method": "The input is a relational keypoint representation of a manipulation task, which is formulated as an optimization problem over keypoints and solved by a motion planner. During execution, the same keypoint set monitors task progress and detects whether the policy deviates from the expected trajectory. Once a failure is detected, the planner takes over from the deviated state, generates corrective demonstrations, and aggregates them into the training dataset for policy finetuning. The validated improvement comes from the keypoint interface serving both monitoring and planning, which automates corrective data generation; the material provides no direct comparison against prior methods under matched conditions, so the advantage should be read as a design motivation and as the outcome of the reported experiments.",
+            "takeaways": "In robot scenarios such as tabletop manipulation, assembly, or grasping that require repeated correction, UniKey could turn human corrective demonstrations into automated collection if reliable keypoint definitions and a motion planner are available. Deployment requires perception hardware and data that can stably estimate relational keypoints, plus a planner able to take over from deviated states. Validation is still missing for real-world deployment: whether monitoring and correction remain reliable when keypoint detection fails in more cluttered scenes, with different objects, and over longer task sequences is not reported in the material."
+          }
+        }
+      },
+      "id": "2612.05265",
+      "original_title": "UniKey: Keypoints as a Unified Interface for Scalable Data Generation and Policy Learning",
+      "original_summary": "Imitation learning policies are prone to compounding errors during rollout. Improving robustness typically requires multiple iterations of policy evaluation and human corrective demonstrations around failure regions, which is costly and difficult to scale. In this work, we introduce UniKey that uses keypoints as a unified interface for policy monitoring and motion planning, which automates corrective data collection, enabling robust policy performance. We formulate manipulation tasks as an optimization problem over relational keypoints. Additionally, we reuse the same set of keypoints to monitor task progress and detect policy deviations during rollout. Once a failure is detected, the motion planner takes over from the deviated state and generates corrective demonstrations, which are aggregated into the training dataset for policy finetuning. We evaluate our framework on three sim-to-real tasks and ten tasks from the RoboTwin benchmark. Compared with dense sampling, our approach achieves 2.65$\\times$ higher data efficiency and near-perfect policy performance in both simulation and real world. Website: https://yfang777.github.io/UniKey_Blog",
+      "url": "https://arxiv.org/abs/2612.05265v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-03T08:49:33+00:00",
+      "authors": [
+        "Yuan Fang",
+        "Yixuan Wang",
+        "Peng-Hao Hsu",
+        "Richard Cheng",
+        "Changxi Zheng",
+        "Katherine Liu",
+        "Yunzhu Li"
+      ],
+      "score": 4,
+      "versioned_id": "2612.05265v1",
+      "figure": {
+        "path": "./data/2026-12-07/figures/2612.05265.webp",
+        "caption": "Fig. 2: UniKey Overview. (a) A vision-language-model agent generates keypoint programs that enable motion planning based on object keypoints. (b) The imitation learning policy is monitored stage-wise using keypoint programs and step-wise using end-effector keypoint comparisons between the planner and the policy. (c) The planner takes over from the policy state at the detected divergence frame and generates corrective data for policy finetuning. The policy achieves near-perfect performance in simulation through iterations of (b) and (c). (d) The policy is finetuned on the domain-randomized dataset and achieves robust zero-shot performance in the real world."
+      },
+      "attention": {
+        "github_stars": 5,
+        "github_url": "https://github.com/yfang777/unikey"
+      },
+      "code_url": null,
+      "project_url": "https://yfang777.github.io/UniKey_Blog",
+      "pdf_url": "https://arxiv.org/pdf/2612.05265"
+    },
+    {
+      "title": "通过拼接进行探索",
+      "summary": "生成式机器人策略与规划器拟合于示范数据，因此从中采样大多只会返回接近示范路径的结果，即使其他有效路径更适合任务。我们提出拼接（splicing），一种免训练算子：在若干采样路径相交处切开，再把片段接成模型从未采样过的新路径。拼接附带一套小型代数，保证每条拼接路径可执行（匹配位姿、速度和夹爪状态，并闭合接缝处的残余间隙），提供精确图搜索以选出最少步数或最大进展的重组，以及一个平滑算子来处理接缝引入的速度突变。我们将同一算子应用于一个视觉-语言-动作模型、一个世界模型规划器和两个扩散规划器。在 π_{0.5} RoboCasa 上，带平滑的时间最优拼接将成功率提高 5.6 个百分点（95% CI ±3.7），并将成功回合缩短 31%。在 OGBench 的巨型 PointMaze 上，在扩散规划器自身评分下拼接其自身片段，成功率提高 11.3 个百分点（95% CI ±5.5），且当采样候选数增至四倍时增益仍保持。在未见障碍物间的机械臂运动规划中，拼接 100 个扩散样本比同样本中最好的一个多解出 13.3 个百分点的问题（95% CI ±5.8），且没有损失。由于拼接作用于路径，它能与作用于路径时序的方法（如免训练加速）组合：在加速前拼接将成功率最多提高 8.5 个百分点（95% CI ±3.8），而仅加速为 5.9，并将成功回合进一步缩短 15% 至 20%。当候选之间差异很小时，如世界模型规划器的最终精英之间，增益较小（最多 2.3 个百分点，95% CI ±2.2）。",
+      "lede": "一种免训练算子，通过切开并重组采样路径，让生成式机器人策略和规划器探索示范之外的新路径。",
+      "tags": [
+        "路径拼接",
+        "免训练算子",
+        "机器人运动规划"
+      ],
+      "sections": {
+        "background": "生成式机器人策略和规划器通常从示范数据中学习，采样时倾向于复现训练中见过的路径，即使存在其他更优的有效路径。这种对示范的拟合限制了探索能力，使模型难以发现示范之外但同样可行甚至更高效的解。现有方法多通过改进采样或训练来增加多样性，但未直接利用已采样路径之间的结构关系来构造新路径。",
+        "conclusion": "拼接作为一种免训练算子，在多个规划器和策略上验证有效。在 π_{0.5} RoboCasa 上，带平滑的时间最优拼接将成功率提高 5.6 个百分点（95% CI ±3.7），成功回合缩短 31%；在 OGBench 巨型 PointMaze 上，拼接扩散规划器自身片段使成功率提高 11.3 个百分点（95% CI ±5.5），候选数增至四倍时增益仍保持；在未见障碍物间的机械臂运动规划中，拼接 100 个扩散样本比同样本中最好的一个多解出 13.3 个百分点（95% CI ±5.8）且无损失。与免训练加速组合时，先拼接再加速将成功率最多提高 8.5 个百分点（95% CI ±3.8），而仅加速为 5.9，成功回合进一步缩短 15% 至 20%。当候选差异很小时（如世界模型规划器的最终精英），增益较小（最多 2.3 个百分点，95% CI ±2.2）。",
+        "method": "输入是生成式策略或规划器采样出的多条路径，每条路径包含位姿、速度和夹爪状态序列。核心步骤是在路径相交处切开，利用一套小型代数保证片段接合处位姿、速度和夹爪状态匹配并闭合残余间隙，从而生成可执行的新路径；再通过精确图搜索选出最少步数或最大进展的重组，并用平滑算子处理接缝处的速度突变。已验证的改进来自对已采样路径的重新组合而非重新训练，因此能发现模型从未采样过的路径；在多个规划器和策略上的实验表明，拼接带来的增益在候选数增加时仍保持，且可与作用于路径时序的免训练加速方法组合。",
+        "takeaways": "拼接可直接用于机械臂运动规划、视觉-语言-动作策略和世界模型规划器等场景，前提是能获得多条可执行的采样路径及其位姿、速度和夹爪状态。部署时需具备路径相交检测、接缝处状态匹配与平滑处理的计算能力，且候选路径之间需存在可拼接的差异；若候选差异很小（如世界模型规划器的最终精英），增益有限。距离真机部署仍需验证在真实传感器噪声、动态障碍和实时性约束下拼接路径的可执行性与安全性，以及与其他时序优化方法组合时的稳定性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "通过拼接进行探索",
+          "summary": "生成式机器人策略与规划器拟合于示范数据，因此从中采样大多只会返回接近示范路径的结果，即使其他有效路径更适合任务。我们提出拼接（splicing），一种免训练算子：在若干采样路径相交处切开，再把片段接成模型从未采样过的新路径。拼接附带一套小型代数，保证每条拼接路径可执行（匹配位姿、速度和夹爪状态，并闭合接缝处的残余间隙），提供精确图搜索以选出最少步数或最大进展的重组，以及一个平滑算子来处理接缝引入的速度突变。我们将同一算子应用于一个视觉-语言-动作模型、一个世界模型规划器和两个扩散规划器。在 π_{0.5} RoboCasa 上，带平滑的时间最优拼接将成功率提高 5.6 个百分点（95% CI ±3.7），并将成功回合缩短 31%。在 OGBench 的巨型 PointMaze 上，在扩散规划器自身评分下拼接其自身片段，成功率提高 11.3 个百分点（95% CI ±5.5），且当采样候选数增至四倍时增益仍保持。在未见障碍物间的机械臂运动规划中，拼接 100 个扩散样本比同样本中最好的一个多解出 13.3 个百分点的问题（95% CI ±5.8），且没有损失。由于拼接作用于路径，它能与作用于路径时序的方法（如免训练加速）组合：在加速前拼接将成功率最多提高 8.5 个百分点（95% CI ±3.8），而仅加速为 5.9，并将成功回合进一步缩短 15% 至 20%。当候选之间差异很小时，如世界模型规划器的最终精英之间，增益较小（最多 2.3 个百分点，95% CI ±2.2）。",
+          "lede": "一种免训练算子，通过切开并重组采样路径，让生成式机器人策略和规划器探索示范之外的新路径。",
+          "tags": [
+            "路径拼接",
+            "免训练算子",
+            "机器人运动规划"
+          ],
+          "sections": {
+            "background": "生成式机器人策略和规划器通常从示范数据中学习，采样时倾向于复现训练中见过的路径，即使存在其他更优的有效路径。这种对示范的拟合限制了探索能力，使模型难以发现示范之外但同样可行甚至更高效的解。现有方法多通过改进采样或训练来增加多样性，但未直接利用已采样路径之间的结构关系来构造新路径。",
+            "conclusion": "拼接作为一种免训练算子，在多个规划器和策略上验证有效。在 π_{0.5} RoboCasa 上，带平滑的时间最优拼接将成功率提高 5.6 个百分点（95% CI ±3.7），成功回合缩短 31%；在 OGBench 巨型 PointMaze 上，拼接扩散规划器自身片段使成功率提高 11.3 个百分点（95% CI ±5.5），候选数增至四倍时增益仍保持；在未见障碍物间的机械臂运动规划中，拼接 100 个扩散样本比同样本中最好的一个多解出 13.3 个百分点（95% CI ±5.8）且无损失。与免训练加速组合时，先拼接再加速将成功率最多提高 8.5 个百分点（95% CI ±3.8），而仅加速为 5.9，成功回合进一步缩短 15% 至 20%。当候选差异很小时（如世界模型规划器的最终精英），增益较小（最多 2.3 个百分点，95% CI ±2.2）。",
+            "method": "输入是生成式策略或规划器采样出的多条路径，每条路径包含位姿、速度和夹爪状态序列。核心步骤是在路径相交处切开，利用一套小型代数保证片段接合处位姿、速度和夹爪状态匹配并闭合残余间隙，从而生成可执行的新路径；再通过精确图搜索选出最少步数或最大进展的重组，并用平滑算子处理接缝处的速度突变。已验证的改进来自对已采样路径的重新组合而非重新训练，因此能发现模型从未采样过的路径；在多个规划器和策略上的实验表明，拼接带来的增益在候选数增加时仍保持，且可与作用于路径时序的免训练加速方法组合。",
+            "takeaways": "拼接可直接用于机械臂运动规划、视觉-语言-动作策略和世界模型规划器等场景，前提是能获得多条可执行的采样路径及其位姿、速度和夹爪状态。部署时需具备路径相交检测、接缝处状态匹配与平滑处理的计算能力，且候选路径之间需存在可拼接的差异；若候选差异很小（如世界模型规划器的最终精英），增益有限。距离真机部署仍需验证在真实传感器噪声、动态障碍和实时性约束下拼接路径的可执行性与安全性，以及与其他时序优化方法组合时的稳定性。"
+          }
+        },
+        "en": {
+          "title": "Exploration through Splicing",
+          "summary": "Generative robot policies and planners are fit to demonstrations, so sampling them mostly returns paths close to the ones they were shown, even when other valid paths would serve the task better. We propose splicing, a training-free operator that cuts several sampled paths where they meet and joins the pieces into new paths that the model never sampled. Splicing comes with a small algebra that keeps every joined path executable (matching poses, velocities and gripper states, and closing the residual gap at the seam), exact graph searches that select the fewest-step or the most-progress recombination, and a smoothing operator for the abrupt speed changes that seams introduce. We apply the same operator to a vision-language-action model, a world-model planner and two diffusion planners. On π_{0.5} RoboCasa, the time-optimal splice with smoothing raises success by 5.6 percentage points (95% CI ±3.7) and shortens successful episodes by 31%. On the giant PointMaze of OGBench, splicing the diffusion planner's own segments under its own score raises success by 11.3 points (95% CI ±5.5), and the gain persists when four times as many candidates are sampled. On arm motion planning among unseen obstacles, splicing 100 diffusion samples solves 13.3 points more problems than the best of the same samples (95% CI ±5.8) and loses none. Because splicing acts on the path, it composes with methods that act on the timing of a path, such as training-free speed-up: splicing before a speed-up raises success by up to 8.5 points (95% CI ±3.8), against 5.9 for the speed-up alone, and shortens successful episodes by a further 15% to 20%. Where the candidates differ little, as among the final elites of a world-model planner, the gains are smaller (up to 2.3 points, 95% CI ±2.2).",
+          "lede": "A training-free operator that cuts and recombines sampled paths, enabling generative robot policies and planners to explore new paths beyond demonstrations.",
+          "tags": [
+            "path splicing",
+            "training-free operator",
+            "robot motion planning"
+          ],
+          "sections": {
+            "background": "Generative robot policies and planners are typically trained on demonstrations and tend to reproduce paths seen during training, even when other valid paths would better serve the task. This fit to demonstrations limits exploration, making it hard for models to discover feasible or more efficient solutions beyond the demonstrated ones. Existing approaches mostly increase diversity through improved sampling or training, but do not directly exploit the structural relationships among already sampled paths to construct new paths.",
+            "conclusion": "Splicing as a training-free operator is validated across multiple planners and policies. On π_{0.5} RoboCasa, the time-optimal splice with smoothing raises success by 5.6 percentage points (95% CI ±3.7) and shortens successful episodes by 31%; on the giant PointMaze of OGBench, splicing the diffusion planner's own segments raises success by 11.3 points (95% CI ±5.5), and the gain persists when four times as many candidates are sampled; on arm motion planning among unseen obstacles, splicing 100 diffusion samples solves 13.3 points more problems than the best of the same samples (95% CI ±5.8) and loses none. When composed with training-free speed-up, splicing before a speed-up raises success by up to 8.5 points (95% CI ±3.8), against 5.9 for the speed-up alone, and shortens successful episodes by a further 15% to 20%. Where candidates differ little, such as among the final elites of a world-model planner, the gains are smaller (up to 2.3 points, 95% CI ±2.2).",
+            "method": "The input is a set of paths sampled by a generative policy or planner, each containing sequences of poses, velocities and gripper states. The core step cuts paths where they meet and uses a small algebra to ensure that the joined pieces match poses, velocities and gripper states at the seam and close the residual gap, yielding executable new paths; exact graph searches then select the fewest-step or most-progress recombination, and a smoothing operator handles the abrupt speed changes introduced at seams. The validated improvement comes from recombining already sampled paths rather than retraining, so the operator can discover paths the model never sampled; experiments across multiple planners and policies show that the gains persist as the number of candidates increases and compose with training-free speed-up methods that act on path timing.",
+            "takeaways": "Splicing can be applied directly to arm motion planning, vision-language-action policies and world-model planners, provided that multiple executable sampled paths with poses, velocities and gripper states are available. Deployment requires computation for detecting path intersections, matching states at seams and smoothing, and the candidate paths must differ enough to be spliced; when candidates differ little, such as among the final elites of a world-model planner, gains are limited. Validation on real robots is still needed for executability and safety under real sensor noise, dynamic obstacles and real-time constraints, as well as stability when composed with other timing-optimization methods."
+          }
+        }
+      },
+      "id": "2612.06076",
+      "original_title": "Exploration through Splicing",
+      "original_summary": "Generative robot policies and planners are fit to demonstrations, so sampling them mostly returns paths close to the ones they were shown, even when other valid paths would serve the task better. We propose splicing, a training-free operator that cuts several sampled paths where they meet and joins the pieces into new paths that the model never sampled. Splicing comes with a small algebra that keeps every joined path executable (matching poses, velocities and gripper states, and closing the residual gap at the seam), exact graph searches that select the fewest-step or the most-progress recombination, and a smoothing operator for the abrupt speed changes that seams introduce. We apply the same operator to a vision-language-action model, a world-model planner and two diffusion planners. On $π_{0.5}$ RoboCasa, the time-optimal splice with smoothing raises success by 5.6 percentage points (95\\% CI $\\pm$3.7) and shortens successful episodes by 31\\%. On the giant PointMaze of OGBench, splicing the diffusion planner's own segments under its own score raises success by 11.3 points (95\\% CI $\\pm$5.5), and the gain persists when four times as many candidates are sampled. On arm motion planning among unseen obstacles, splicing 100 diffusion samples solves 13.3 points more problems than the best of the same samples (95\\% CI $\\pm$5.8) and loses none. Because splicing acts on the path, it composes with methods that act on the timing of a path, such as training-free speed-up: splicing before a speed-up raises success by up to 8.5 points (95\\% CI $\\pm$3.8), against 5.9 for the speed-up alone, and shortens successful episodes by a further 15\\% to 20\\%. Where the candidates differ little, as among the final elites of a world-model planner, the gains are smaller (up to 2.3 points, 95\\% CI $\\pm$2.2).",
+      "url": "https://arxiv.org/abs/2612.06076v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-03T17:02:40+00:00",
+      "authors": [
+        "Itay Hazan",
+        "Lior Wolf"
+      ],
+      "score": 4,
+      "versioned_id": "2612.06076v1",
+      "figure": {
+        "path": "./data/2026-12-07/figures/2612.06076.webp",
+        "caption": "Fig. 4: Four giant-maze problems with 40 (left) and 160 (right) sampled plans, drawn as in Figure 2. In each, CompDiffuser’s top-ranked plan fails at both sizes and the splice under the planner’s own score succeeds at both sizes. Sampling four times as many plans does not rescue the top-ranked plan on these problems, while splicing the 40 samples already does."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06076"
+    },
+    {
+      "title": "MotionRelay：人形机器人长时程动作的实时生成与连续执行",
+      "summary": "MotionRelay 是一个在线框架，让人形机器人在执行动作的同时持续生成后续动作片段，并在片段边界和指令切换处保持连贯。它通过执行对齐接力（Execution-Aligned Relay）把新生成的片段与正在推进的执行时间线对齐，保留已提交的帧；配合可变前缀训练和四步流蒸馏实现低延迟合成。仿真中该方法显著降低了片段边界的不连续，同时保持动作质量与跟踪稳定性；在 Unitree G1 实体人形机器人上，它实现了响应实时文本指令的平滑动作切换，以及分钟级音乐驱动表演的不间断跟踪。",
+      "lede": "人形机器人不必等整段动作生成完再动：MotionRelay 让生成与执行并行推进，并在片段边界与指令切换处保持连贯。",
+      "tags": [
+        "人形机器人",
+        "实时动作生成",
+        "全身控制"
+      ],
+      "sections": {
+        "background": "多模态动作生成与全身控制已让人形机器人能按文本或音乐做出富有表现力的动作，但常见做法是先离线生成完整参考轨迹再执行。这带来两个问题：动作启动被延迟，且机器人在动作进行中无法响应新指令。若改为边生成边跟踪，则每个片段必须在执行缓冲区耗尽前到达，并且要与已经提交的帧平滑衔接，片段边界和指令切换处的连续性因此成为核心难点。",
+        "conclusion": "在仿真中，MotionRelay 显著减少了片段边界处的不连续，同时维持了动作质量和跟踪稳定性。在 Unitree G1 实体人形机器人上，它能够根据实时文本指令平滑切换动作，并完成分钟级音乐驱动表演的不间断跟踪。这些结果说明，并发生成与执行可以在不牺牲跟踪稳定性的前提下降低启动延迟并支持中途改令；但结论限于材料报告的仿真设定与 G1 平台。",
+        "method": "输入是文本或音乐等条件信号，以及正在推进的执行时间线。执行对齐接力模块把新生成的片段与当前执行进度对齐，并保留已经提交的帧，使片段衔接不打断正在播放的动作。可变前缀训练让模型学会从任意已执行前缀继续生成，从而提升续接的连贯性；四步流蒸馏则把生成过程压缩到少量采样步，以降低合成延迟。已验证的改进主要来自边界不连续性的下降，以及实时指令切换和长时音乐表演中的连续跟踪表现。",
+        "takeaways": "在需要人形机器人随音乐表演或按语音指令即时改动作的场景，如展演、交互服务，这套框架有直接应用潜力，前提是具备 Unitree G1 这类可全身控制的平台和可实时推理的生成模型。落地还需要在执行缓冲区管理、生成延迟波动和指令冲突处理上做工程验证。当前证据来自仿真与单平台真机演示，跨平台泛化、长时间运行稳定性和安全边界仍缺少系统评测。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "MotionRelay：人形机器人长时程动作的实时生成与连续执行",
+          "summary": "MotionRelay 是一个在线框架，让人形机器人在执行动作的同时持续生成后续动作片段，并在片段边界和指令切换处保持连贯。它通过执行对齐接力（Execution-Aligned Relay）把新生成的片段与正在推进的执行时间线对齐，保留已提交的帧；配合可变前缀训练和四步流蒸馏实现低延迟合成。仿真中该方法显著降低了片段边界的不连续，同时保持动作质量与跟踪稳定性；在 Unitree G1 实体人形机器人上，它实现了响应实时文本指令的平滑动作切换，以及分钟级音乐驱动表演的不间断跟踪。",
+          "lede": "人形机器人不必等整段动作生成完再动：MotionRelay 让生成与执行并行推进，并在片段边界与指令切换处保持连贯。",
+          "tags": [
+            "人形机器人",
+            "实时动作生成",
+            "全身控制"
+          ],
+          "sections": {
+            "background": "多模态动作生成与全身控制已让人形机器人能按文本或音乐做出富有表现力的动作，但常见做法是先离线生成完整参考轨迹再执行。这带来两个问题：动作启动被延迟，且机器人在动作进行中无法响应新指令。若改为边生成边跟踪，则每个片段必须在执行缓冲区耗尽前到达，并且要与已经提交的帧平滑衔接，片段边界和指令切换处的连续性因此成为核心难点。",
+            "conclusion": "在仿真中，MotionRelay 显著减少了片段边界处的不连续，同时维持了动作质量和跟踪稳定性。在 Unitree G1 实体人形机器人上，它能够根据实时文本指令平滑切换动作，并完成分钟级音乐驱动表演的不间断跟踪。这些结果说明，并发生成与执行可以在不牺牲跟踪稳定性的前提下降低启动延迟并支持中途改令；但结论限于材料报告的仿真设定与 G1 平台。",
+            "method": "输入是文本或音乐等条件信号，以及正在推进的执行时间线。执行对齐接力模块把新生成的片段与当前执行进度对齐，并保留已经提交的帧，使片段衔接不打断正在播放的动作。可变前缀训练让模型学会从任意已执行前缀继续生成，从而提升续接的连贯性；四步流蒸馏则把生成过程压缩到少量采样步，以降低合成延迟。已验证的改进主要来自边界不连续性的下降，以及实时指令切换和长时音乐表演中的连续跟踪表现。",
+            "takeaways": "在需要人形机器人随音乐表演或按语音指令即时改动作的场景，如展演、交互服务，这套框架有直接应用潜力，前提是具备 Unitree G1 这类可全身控制的平台和可实时推理的生成模型。落地还需要在执行缓冲区管理、生成延迟波动和指令冲突处理上做工程验证。当前证据来自仿真与单平台真机演示，跨平台泛化、长时间运行稳定性和安全边界仍缺少系统评测。"
+          }
+        },
+        "en": {
+          "title": "MotionRelay: Real-Time Generation and Continuous Execution of Long-Horizon Humanoid Motions",
+          "summary": "MotionRelay is an online framework that lets a humanoid robot generate subsequent motion segments while executing current ones, maintaining coherence across segment boundaries and command switches. Its Execution-Aligned Relay aligns newly generated segments with the advancing execution timeline while preserving committed frames; variable-prefix training and four-step flow distillation support coherent continuation and low-latency synthesis. In simulation, the method substantially reduces boundary discontinuities while maintaining motion quality and tracking stability. On a physical Unitree G1 humanoid, it enables smooth transitions in response to real-time text commands and uninterrupted tracking of minute-long music-driven performance.",
+          "lede": "Humanoids need not wait for a full motion to be generated: MotionRelay runs generation and execution in parallel while keeping continuity at segment boundaries and command switches.",
+          "tags": [
+            "humanoid robots",
+            "real-time motion generation",
+            "whole-body control"
+          ],
+          "sections": {
+            "background": "Multimodal motion generation and whole-body control now let humanoid robots perform expressive motions conditioned on text or music, but the common pipeline generates an entire reference trajectory before execution. This delays motion onset and prevents the robot from responding to new commands mid-motion. Generating segments concurrently with tracking reduces startup latency, but each segment must arrive before the execution buffer runs out and must continue smoothly from already committed frames, making continuity at segment boundaries and command switches the central difficulty.",
+            "conclusion": "In simulation, MotionRelay substantially reduces discontinuities at segment boundaries while maintaining motion quality and tracking stability. On a physical Unitree G1 humanoid, it produces smooth motion transitions in response to real-time text commands and uninterrupted tracking of minute-long music-driven performance. These results indicate that concurrent generation and execution can lower startup latency and support mid-motion command changes without sacrificing tracking stability, though the conclusions are limited to the reported simulation setting and the G1 platform.",
+            "method": "The inputs are conditioning signals such as text or music together with the advancing execution timeline. The Execution-Aligned Relay aligns newly generated segments with current execution progress while preserving committed frames, so segment handoffs do not interrupt the motion already playing. Variable-prefix training teaches the model to continue from arbitrary executed prefixes, improving continuation coherence, and four-step flow distillation compresses generation into few sampling steps to reduce synthesis latency. The verified improvements come mainly from reduced boundary discontinuity and from continuous tracking during real-time command switches and long music-driven performance.",
+            "takeaways": "For scenarios where a humanoid must perform to music or change motions on spoken commands, such as exhibitions and interactive services, the framework has direct application potential, provided a whole-body-controllable platform like the Unitree G1 and a generation model that can run in real time. Deployment still requires engineering validation of execution-buffer management, generation-latency fluctuation, and command-conflict handling. Current evidence comes from simulation and a single-platform physical demonstration; cross-platform generalization, long-run stability, and safety boundaries still lack systematic evaluation."
+          }
+        }
+      },
+      "id": "2612.05191",
+      "original_title": "MotionRelay: Real-Time Generation and Continuous Execution of Long-Horizon Humanoid Motions",
+      "original_summary": "Recent advances in multimodal motion generation and whole-body control have enabled humanoid robots to perform expressive motions conditioned on text or music. However, generating an entire reference trajectory before execution delays motion onset and prevents the robot from responding to new commands mid-motion. Generating reference segments concurrently with tracking reduces startup latency, but each segment must arrive before the execution buffer runs out and continue smoothly from already committed frames. We present MotionRelay, an online framework that coordinates concurrent motion generation and whole-body tracking across segment boundaries and command switches. Its Execution-Aligned Relay synchronizes newly generated segments with the advancing execution timeline while preserving committed frames. Variable-prefix training promotes coherent continuation, and four-step flow distillation enables low-latency synthesis. In simulation, MotionRelay substantially reduces boundary discontinuities at segment boundaries while maintaining motion quality and tracking stability. On a physical Unitree G1 humanoid, MotionRelay enables smooth motion transitions in response to real-time text commands and uninterrupted tracking of minute-long music-driven performance.",
+      "url": "https://arxiv.org/abs/2612.05191v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-03T08:01:33+00:00",
+      "authors": [
+        "Yuwei Gui",
+        "Shuai Yuan",
+        "Siyuan Meng",
+        "Wenhao Cui",
+        "Ruibing Hou",
+        "Bingpeng Ma",
+        "Shiguang Shan"
+      ],
+      "score": 4,
+      "versioned_id": "2612.05191v1",
+      "figure": {
+        "path": "./data/2026-12-07/figures/2612.05191.webp",
+        "caption": "Figure 4: Real-world deployment on Unitree G1. Top: Diverse text-conditioned behaviors and multi-stage locomotion commands. Bottom: Continuous music-conditioned motions driven by two one-minute audio clips."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.05191"
+    },
+    {
+      "title": "从语言到协同设计（L2D）：迈向自我进化的机器人",
+      "summary": "L2D 是一个免训练的协同设计框架，输入一段自然语言指令和一台初始机器人，输出优化后的结构设计与控制器，并给出可制造的零件。它让语言决定改什么、仿真决定改多少，覆盖机械臂、夹爪、灵巧手、四足机器人和人形机器人五类平台，涉及运动学、电机、新增关节与连续接触形状。作者在 15 个任务上验证，其中 2 个任务在真机上完成，新增零件经仿真载荷优化后 3D 打印并部署到硬件。",
+      "lede": "只需描述想让机器人做什么，L2D 就能把一句话和一台初始机器人变成优化后的结构、控制器与可打印零件——五类平台 15 个任务，其中 2 个已上真机。",
+      "tags": [
+        "机器人协同设计",
+        "免训练设计优化",
+        "语言引导机器人设计"
+      ],
+      "sections": {
+        "background": "机器人设计同时依赖复杂机械与控制专业知识，通常要经历猜测、打样、测试的缓慢循环，才能找到结构与行为相互匹配的方案。核心痛点是：设计门槛高、迭代周期长，非专家难以把“我想要机器人做什么”直接转化为可制造的结构与控制器。",
+        "conclusion": "作者在五类机器人家族共 15 个任务上演示了 L2D，其中 2 个任务在真实硬件上完成，并报告了仿真与真机结果。材料未给出与旧方法的定量对比，因此不能据此宣称优于既有协同设计方法；结论适用范围限于所报告的任务设定与平台。",
+        "method": "输入是一段自然语言提示和一台起始机器人模型。框架先由语言模型提出设计修改方案，再由基于实测物理的仿真决定修改幅度，从而把“改什么”和“改多少”分开处理。协同设计空间统一覆盖运动学、电机、新增关节和连续接触形状，适用于机械臂、夹爪、灵巧手、四足与人形平台。新增零件在仿真载荷下优化后直接 3D 打印并装到硬件上，整个流程无需训练。已验证的改进来自语言提议与物理仿真的分工，而非端到端学习。",
+        "takeaways": "若拥有可参数化的机器人模型、可靠的物理仿真和 3D 打印条件，L2D 有望把“描述需求即得设计与控制器”用于机械臂改造、夹爪定制或四足/人形附件扩展等场景。真机部署前仍需补充更多任务的真机验证、仿真到现实的偏差评估，以及与人工设计或既有协同设计方法的对照实验。当前证据只支持在所报告的 15 个任务和 2 个真机任务设定内使用。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "从语言到协同设计（L2D）：迈向自我进化的机器人",
+          "summary": "L2D 是一个免训练的协同设计框架，输入一段自然语言指令和一台初始机器人，输出优化后的结构设计与控制器，并给出可制造的零件。它让语言决定改什么、仿真决定改多少，覆盖机械臂、夹爪、灵巧手、四足机器人和人形机器人五类平台，涉及运动学、电机、新增关节与连续接触形状。作者在 15 个任务上验证，其中 2 个任务在真机上完成，新增零件经仿真载荷优化后 3D 打印并部署到硬件。",
+          "lede": "只需描述想让机器人做什么，L2D 就能把一句话和一台初始机器人变成优化后的结构、控制器与可打印零件——五类平台 15 个任务，其中 2 个已上真机。",
+          "tags": [
+            "机器人协同设计",
+            "免训练设计优化",
+            "语言引导机器人设计"
+          ],
+          "sections": {
+            "background": "机器人设计同时依赖复杂机械与控制专业知识，通常要经历猜测、打样、测试的缓慢循环，才能找到结构与行为相互匹配的方案。核心痛点是：设计门槛高、迭代周期长，非专家难以把“我想要机器人做什么”直接转化为可制造的结构与控制器。",
+            "conclusion": "作者在五类机器人家族共 15 个任务上演示了 L2D，其中 2 个任务在真实硬件上完成，并报告了仿真与真机结果。材料未给出与旧方法的定量对比，因此不能据此宣称优于既有协同设计方法；结论适用范围限于所报告的任务设定与平台。",
+            "method": "输入是一段自然语言提示和一台起始机器人模型。框架先由语言模型提出设计修改方案，再由基于实测物理的仿真决定修改幅度，从而把“改什么”和“改多少”分开处理。协同设计空间统一覆盖运动学、电机、新增关节和连续接触形状，适用于机械臂、夹爪、灵巧手、四足与人形平台。新增零件在仿真载荷下优化后直接 3D 打印并装到硬件上，整个流程无需训练。已验证的改进来自语言提议与物理仿真的分工，而非端到端学习。",
+            "takeaways": "若拥有可参数化的机器人模型、可靠的物理仿真和 3D 打印条件，L2D 有望把“描述需求即得设计与控制器”用于机械臂改造、夹爪定制或四足/人形附件扩展等场景。真机部署前仍需补充更多任务的真机验证、仿真到现实的偏差评估，以及与人工设计或既有协同设计方法的对照实验。当前证据只支持在所报告的 15 个任务和 2 个真机任务设定内使用。"
+          }
+        },
+        "en": {
+          "title": "Language to Co-Design (L2D): Towards Self Evolving Robots",
+          "summary": "L2D is a training-free co-design framework that takes a natural-language prompt and a starting robot and returns an optimized design and controller together with manufacturable parts. Language decides what to change while simulation, grounded in measured physics, decides how much. The co-design space spans arms, grippers, hands, quadrupeds, and humanoids, covering kinematics, motors, added joints, and continuous contact shapes. The authors demonstrate L2D on 15 tasks across five robot families, with two tasks on real hardware; added parts are optimized under simulated loads, 3D printed, and deployed.",
+          "lede": "Describe what you want a robot to do, and L2D turns the prompt plus a starting robot into an optimized design, controller, and printable parts—15 tasks across five platforms, two of them on real hardware.",
+          "tags": [
+            "robot co-design",
+            "training-free design optimization",
+            "language-guided robot design"
+          ],
+          "sections": {
+            "background": "Robot design requires expertise in both complex mechanics and control, and typically relies on slow cycles of guessing, prototyping, and testing to find where structure and behavior align. The pain point is a high design barrier and long iteration loops: non-experts cannot easily turn a statement of desired robot behavior into a manufacturable structure and controller.",
+            "conclusion": "The authors demonstrate L2D on 15 tasks across five robot families, with two tasks completed on real hardware, and report both simulation and real results. The material provides no quantitative comparison against prior methods, so it cannot be claimed that L2D outperforms existing co-design approaches; conclusions are limited to the reported task settings and platforms.",
+            "method": "The input is a natural-language prompt plus a starting robot model. A language model proposes design changes, and a simulation grounded in measured physics decides the magnitude of each change, separating what to modify from how much to modify. A unified co-design space covers kinematics, motors, added joints, and continuous contact shapes across arms, grippers, hands, quadrupeds, and humanoids. Added parts are optimized under simulated loads, then 3D printed and mounted on hardware, with no training required. The verified improvement comes from this division of labor between language proposals and physical simulation rather than from end-to-end learning.",
+            "takeaways": "Given parameterized robot models, reliable physics simulation, and 3D printing access, L2D could conditionally support scenarios such as arm modification, custom gripper design, or add-on extension for quadrupeds and humanoids. Before real-world deployment, more real-hardware validation, sim-to-real gap assessment, and controlled comparisons against manual design or existing co-design methods are still needed. Current evidence supports use only within the reported 15 tasks and two real-hardware tasks."
+          }
+        }
+      },
+      "id": "2612.06259",
+      "original_title": "Language to Co-Design (L2D): Towards Self Evolving Robots",
+      "original_summary": "Designing a robot requires expertise in both complex mechanics and control, and relies on slow cycles of guessing, prototyping, and testing to find where design and behavior align. This raises a fundamental question: can robot design be made as simple as describing what we want a robot to do? We present Language to Co-Design (L2D), a training-free co-design framework that turns a prompt and a starting robot into an optimized design and controller, along with manufacturable parts. L2D introduces 1) prompt-to-design proposals grounded in measured physics, where language decides what to change and simulation decides how much; 2) a general co-design space across arms, grippers, hands, quadrupeds, and humanoids, spanning kinematics, motors, added joints, and continuous contact shapes; and 3) a training-free path from prompt to fabrication, in which added parts are optimized under simulated loads, 3D printed, and deployed on hardware. We demonstrate L2D on 15 tasks across five robot families, with two tasks on real hardware. Real and simulation results are available on our project website.",
+      "url": "https://arxiv.org/abs/2612.06259v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-03T18:46:26+00:00",
+      "authors": [
+        "Kehlani Fay",
+        "Michael Tolley",
+        "Sha Yi",
+        "Xiaolong Wang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.06259v1",
+      "figure": {
+        "path": "./data/2026-12-07/figures/2612.06259.webp",
+        "caption": "Figure 8: Go2 soccer kick on hardware. Stock foot (left) vs. L2D’s blade (right); both kicks are deployed with the same tuned DIAL-MPC controller (Table 1a)."
+      },
+      "code_url": null,
+      "project_url": "https://an-axolotl.github.io/Language-Co-Design/",
+      "pdf_url": "https://arxiv.org/pdf/2612.06259"
+    },
+    {
+      "title": "让想象对齐动作：面向世界动作模型的自想象后训练",
+      "summary": "世界动作模型（World Action Model，WAM）先用大规模视频语料训练世界模型预测未来，再由逆动力学动作专家把想象出的未来解码为动作，因此世界模型必须想象出动作专家能够执行的未来。现有离线训练和多数后训练用记录观测监督世界模型，只让想象接近观测，却不告诉模型动作专家能否执行该未来。为此，作者提出自想象后训练（Self-Imagination Post-Training，SIP）：用成功 rollout 中模型自己想象、且已被动作专家解码为完成任务动作的未来，配合每次 rollout 一个二值成功标签来筛选，并以世界模型原生的流匹配目标拟合这些未来，同时冻结动作专家。SIP 在仿真基准和真实场景中取得高任务成功率，能泛化到多种扰动，并支持在真实机器人上可靠部署。",
+      "lede": "世界动作模型的动作全部来自想象未来，但训练却用记录观测监督，导致想象与可执行动作错配；SIP 改用成功 rollout 中模型自己想象并被动作专家成功执行的未来来后训练世界模型。",
+      "tags": [
+        "世界动作模型",
+        "自想象后训练",
+        "机器人操作"
+      ],
+      "sections": {
+        "background": "世界动作模型把未来预测与动作解码分开：世界模型负责想象未来，逆动力学动作专家负责把想象转成动作。由于每个动作都来自想象，世界模型必须想象出动作专家可执行的未来，这就是“想象对齐动作”。但离线训练和多数后训练用记录观测监督世界模型，实际优化的是“想象对齐观测”：想象出的未来虽像记录画面，却没有信号说明动作专家能否执行，形成监督错配。",
+        "conclusion": "作者在仿真基准和真实场景中评估 SIP，报告了高任务成功率，并能泛化到多种扰动，支持在真实机器人上可靠部署。材料未给出具体数值、百分点或与基线的逐项对比，因此不能据此断言 SIP 优于旧方法；其结论范围限于文中报告的仿真与真机设定。",
+        "method": "SIP 的输入是世界模型在成功 rollout 中自己想象出的未来，以及每次 rollout 一个二值成功标签。它先用该标签筛选出任务已完成的想象未来，这些未来已被动作专家解码为成功动作，因而能直接反馈世界模型的想象质量。随后用世界模型原生的流匹配目标拟合这些未来，并保持动作专家冻结，使更新只作用于世界模型的想象分布。这样做的动机是消除“用观测监督”与“动作需可执行”之间的错配；材料未提供与旧方法的对照证据，因此改进来源应理解为设计上的对齐，而非已证实的性能优势。",
+        "takeaways": "SIP 面向依赖世界模型想象再解码动作的机器人操作场景，例如需要长时序预测的抓取与放置任务。落地需要能采集成功 rollout 及其二值成功标签的真机或仿真数据，并具备可冻结的逆动力学动作专家。若要部署到新机器人或新任务，还需验证成功标签的可靠性、想象未来在扰动下的可执行性，以及真机长期运行的稳定性；现有结论仅限材料报告的仿真与真机设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "让想象对齐动作：面向世界动作模型的自想象后训练",
+          "summary": "世界动作模型（World Action Model，WAM）先用大规模视频语料训练世界模型预测未来，再由逆动力学动作专家把想象出的未来解码为动作，因此世界模型必须想象出动作专家能够执行的未来。现有离线训练和多数后训练用记录观测监督世界模型，只让想象接近观测，却不告诉模型动作专家能否执行该未来。为此，作者提出自想象后训练（Self-Imagination Post-Training，SIP）：用成功 rollout 中模型自己想象、且已被动作专家解码为完成任务动作的未来，配合每次 rollout 一个二值成功标签来筛选，并以世界模型原生的流匹配目标拟合这些未来，同时冻结动作专家。SIP 在仿真基准和真实场景中取得高任务成功率，能泛化到多种扰动，并支持在真实机器人上可靠部署。",
+          "lede": "世界动作模型的动作全部来自想象未来，但训练却用记录观测监督，导致想象与可执行动作错配；SIP 改用成功 rollout 中模型自己想象并被动作专家成功执行的未来来后训练世界模型。",
+          "tags": [
+            "世界动作模型",
+            "自想象后训练",
+            "机器人操作"
+          ],
+          "sections": {
+            "background": "世界动作模型把未来预测与动作解码分开：世界模型负责想象未来，逆动力学动作专家负责把想象转成动作。由于每个动作都来自想象，世界模型必须想象出动作专家可执行的未来，这就是“想象对齐动作”。但离线训练和多数后训练用记录观测监督世界模型，实际优化的是“想象对齐观测”：想象出的未来虽像记录画面，却没有信号说明动作专家能否执行，形成监督错配。",
+            "conclusion": "作者在仿真基准和真实场景中评估 SIP，报告了高任务成功率，并能泛化到多种扰动，支持在真实机器人上可靠部署。材料未给出具体数值、百分点或与基线的逐项对比，因此不能据此断言 SIP 优于旧方法；其结论范围限于文中报告的仿真与真机设定。",
+            "method": "SIP 的输入是世界模型在成功 rollout 中自己想象出的未来，以及每次 rollout 一个二值成功标签。它先用该标签筛选出任务已完成的想象未来，这些未来已被动作专家解码为成功动作，因而能直接反馈世界模型的想象质量。随后用世界模型原生的流匹配目标拟合这些未来，并保持动作专家冻结，使更新只作用于世界模型的想象分布。这样做的动机是消除“用观测监督”与“动作需可执行”之间的错配；材料未提供与旧方法的对照证据，因此改进来源应理解为设计上的对齐，而非已证实的性能优势。",
+            "takeaways": "SIP 面向依赖世界模型想象再解码动作的机器人操作场景，例如需要长时序预测的抓取与放置任务。落地需要能采集成功 rollout 及其二值成功标签的真机或仿真数据，并具备可冻结的逆动力学动作专家。若要部署到新机器人或新任务，还需验证成功标签的可靠性、想象未来在扰动下的可执行性，以及真机长期运行的稳定性；现有结论仅限材料报告的仿真与真机设定。"
+          }
+        },
+        "en": {
+          "title": "Aligning Imagination to Action: Self-Imagination Post-Training for World Action Models",
+          "summary": "World Action Models (WAMs) first train a world model to predict the future from large video corpora, then use an inverse dynamics action expert to decode the imagined future into actions. Every action therefore comes from an imagined future, so the world model must imagine futures that the action expert can execute. Existing offline training and most post-training instead supervise the world model with recorded observations, which aligns imagination to observation but gives no signal about whether the action expert can execute the imagined future. The authors propose Self-Imagination Post-Training (SIP), which aligns imagination to action by supervising the world model with futures it imagined during successful rollouts. These futures were already decoded by the action expert into actions that completed the task, so they provide direct feedback on the world model's own imagination. SIP selects them with one binary success label per rollout, fits the world model to them with its native flow-matching objective, and keeps the action expert frozen. SIP is evaluated on simulation benchmarks and real-world scenarios, where it achieves high task success, generalizes across diverse perturbations, and supports reliable deployment on real robots.",
+          "lede": "In world action models, every action is decoded from an imagined future, yet training supervises the world model with recorded observations, creating a mismatch between imagination and executable action; SIP instead post-trains the world model on futures it imagined during successful rollouts and that the action expert successfully executed.",
+          "tags": [
+            "world action models",
+            "self-imagination post-training",
+            "robot manipulation"
+          ],
+          "sections": {
+            "background": "WAMs separate future prediction from action decoding: the world model imagines the future, and an inverse dynamics action expert turns that imagination into actions. Because every action is decoded from an imagined future, the world model must imagine futures the action expert can execute, which the authors call aligning imagination to action. However, offline training and most existing post-training supervise the world model with recorded observations, effectively aligning imagination to observation: the imagined future resembles the recorded observation, but nothing tells the world model whether the action expert can execute it. This is a supervision mismatch.",
+            "conclusion": "The authors evaluate SIP on simulation benchmarks and real-world scenarios, reporting high task success, generalization across diverse perturbations, and reliable deployment on real robots. The material provides no specific numbers, percentage points, or per-baseline comparisons, so it cannot be claimed that SIP outperforms prior methods. The conclusions are limited to the simulation and real-robot settings reported in the material.",
+            "method": "SIP takes as input the futures the world model imagined during successful rollouts, together with one binary success label per rollout. It first uses that label to select imagined futures whose tasks were completed; these futures were already decoded by the action expert into successful actions, so they give direct feedback on the quality of the world model's imagination. It then fits the world model to these futures with its native flow-matching objective while keeping the action expert frozen, so updates only change the world model's imagination distribution. The design motivation is to remove the mismatch between observation-based supervision and the need for executable actions; since the material reports no controlled comparison against prior methods, the improvement should be understood as a design-level alignment rather than a demonstrated performance advantage.",
+            "takeaways": "SIP targets robot manipulation settings that rely on a world model to imagine futures before decoding actions, such as pick-and-place tasks that require long-horizon prediction. Deployment requires data from real or simulated rollouts with binary success labels, plus a frozen inverse dynamics action expert. Before applying it to a new robot or task, one would need to verify the reliability of success labels, the executability of imagined futures under perturbations, and long-term stability on real hardware; current conclusions are limited to the simulation and real-robot settings reported in the material."
+          }
+        }
+      },
+      "id": "2612.06153",
+      "original_title": "Aligning Imagination to Action: Self-Imagination Post-Training for World Action Models",
+      "original_summary": "World Action Models (WAMs) scale well because their world model learns future prediction from large video corpora and an inverse dynamics action expert turns the imagined future into actions. Every action is decoded from the imagined future, so the world model must imagine futures that the action expert can execute. We refer to this as aligning imagination to action. However, offline training and most existing post-training supervise the world model with recorded observations and thereby align imagination to observation. Such supervision makes the imagined future similar to the recorded observation but does not tell the world model whether the action expert can execute this future. To address this supervision mismatch, we propose Self-Imagination Post-Training (SIP), which aligns imagination to action by supervising the world model with the futures it imagined in successful rollouts. The action expert has already decoded these futures into actions that completed the task, so they give the world model direct feedback on its own imagination. SIP selects them with one binary success label per rollout, fits the world model to them with its native flow-matching objective, and keeps the action expert frozen. We evaluate SIP on both simulation benchmarks and real-world scenarios, where it achieves high task success, generalizes across diverse perturbations, and supports reliable deployment on real robots.",
+      "url": "https://arxiv.org/abs/2612.06153v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-03T17:43:30+00:00",
+      "authors": [
+        "Bofang Jia",
+        "Xinyang Song",
+        "Runxu He",
+        "Wei Xiao",
+        "Fengyin Ke",
+        "Haichao Liu",
+        "Qi Zhang",
+        "Bairan Zhang",
+        "Zhenyu Wu",
+        "Peizhi Tang",
+        "Minghui Lin",
+        "Shizhe Zhang",
+        "Jingsong Liang",
+        "Jingbo Gao",
+        "Yuquan Xue",
+        "Yudong Lin",
+        "Wanhua Li",
+        "Ziwei Wang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.06153v1",
+      "figure": null,
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06153"
+    },
+    {
+      "title": "LoopEngine：从部署轨迹中递归自我改进通用机器人策略",
+      "summary": "LoopEngine 是一个递归后训练框架，仅利用二值化的任务成败结果，同时从成功与失败的部署轨迹中改进通用机器人策略。它先模仿成功轨迹，再通过组内轨迹结果对比（含上一轮结果）从失败轨迹中学习，并将更新后的策略重新部署以收集下一轮数据。在仿真基准和真实环境中，该方法在单任务与多任务操作设定下均能持续提升策略性能。",
+      "lede": "LoopEngine 用二值任务结果同时利用成功与失败轨迹，递归后训练通用机器人策略，并在仿真与真实环境中验证其持续改进能力。",
+      "tags": [
+        "机器人策略后训练",
+        "递归自我改进",
+        "操作任务"
+      ],
+      "sections": {
+        "background": "部署中的通用机器人策略会不断产生轨迹，但这些轨迹混合成功与失败。只模仿成功轨迹收益有限，因为成功轨迹反映的是策略已经会做的行为；失败轨迹才揭示需要改进之处。现有后训练方法通常借助学习到的价值模型或质量分数来利用失败数据，但这类估计噪声较大，且对每条轨迹孤立评判，难以稳定指导改进。",
+        "conclusion": "论文在仿真基准和真实世界设定中评估 LoopEngine，报告其在单任务和多任务操作场景下均能持续提升策略性能，并实现有效的后训练。材料未给出具体数值、百分点或与基线方法的量化对比，因此改进幅度与适用范围应限定在论文报告的设定内。",
+        "method": "输入是已部署通用策略在任务中产生的轨迹及其二值任务结果（成功或失败）。框架先对成功轨迹做模仿学习，再把每条失败轨迹的结果与同组其他轨迹（包括上一轮结果）进行比较，据此判断相对优劣并从中学习；当本轮所有结果相同时，引入上一轮比较仍能提供反馈。更新后的策略被重新部署，收集下一轮轨迹，形成递归循环。已验证的改进来自成功模仿与组内相对比较的结合，而非依赖学习到的价值模型或质量分数。",
+        "takeaways": "若在真实产线或服务机器人上部署通用操作策略，并具备自动判定任务成败的二值信号与可重复采集轨迹的条件，LoopEngine 可用于持续后训练。所需条件包括能重新部署策略并成组收集轨迹的运行环境，以及可靠的成功/失败判定。距离真机部署仍缺验证：材料未报告跨任务泛化、长期递归稳定性、失败判定噪声敏感性及具体硬件条件下的量化收益。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "LoopEngine：从部署轨迹中递归自我改进通用机器人策略",
+          "summary": "LoopEngine 是一个递归后训练框架，仅利用二值化的任务成败结果，同时从成功与失败的部署轨迹中改进通用机器人策略。它先模仿成功轨迹，再通过组内轨迹结果对比（含上一轮结果）从失败轨迹中学习，并将更新后的策略重新部署以收集下一轮数据。在仿真基准和真实环境中，该方法在单任务与多任务操作设定下均能持续提升策略性能。",
+          "lede": "LoopEngine 用二值任务结果同时利用成功与失败轨迹，递归后训练通用机器人策略，并在仿真与真实环境中验证其持续改进能力。",
+          "tags": [
+            "机器人策略后训练",
+            "递归自我改进",
+            "操作任务"
+          ],
+          "sections": {
+            "background": "部署中的通用机器人策略会不断产生轨迹，但这些轨迹混合成功与失败。只模仿成功轨迹收益有限，因为成功轨迹反映的是策略已经会做的行为；失败轨迹才揭示需要改进之处。现有后训练方法通常借助学习到的价值模型或质量分数来利用失败数据，但这类估计噪声较大，且对每条轨迹孤立评判，难以稳定指导改进。",
+            "conclusion": "论文在仿真基准和真实世界设定中评估 LoopEngine，报告其在单任务和多任务操作场景下均能持续提升策略性能，并实现有效的后训练。材料未给出具体数值、百分点或与基线方法的量化对比，因此改进幅度与适用范围应限定在论文报告的设定内。",
+            "method": "输入是已部署通用策略在任务中产生的轨迹及其二值任务结果（成功或失败）。框架先对成功轨迹做模仿学习，再把每条失败轨迹的结果与同组其他轨迹（包括上一轮结果）进行比较，据此判断相对优劣并从中学习；当本轮所有结果相同时，引入上一轮比较仍能提供反馈。更新后的策略被重新部署，收集下一轮轨迹，形成递归循环。已验证的改进来自成功模仿与组内相对比较的结合，而非依赖学习到的价值模型或质量分数。",
+            "takeaways": "若在真实产线或服务机器人上部署通用操作策略，并具备自动判定任务成败的二值信号与可重复采集轨迹的条件，LoopEngine 可用于持续后训练。所需条件包括能重新部署策略并成组收集轨迹的运行环境，以及可靠的成功/失败判定。距离真机部署仍缺验证：材料未报告跨任务泛化、长期递归稳定性、失败判定噪声敏感性及具体硬件条件下的量化收益。"
+          }
+        },
+        "en": {
+          "title": "LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts",
+          "summary": "LoopEngine is a recursive post-training framework that improves a generalist robot policy from both successful and failed deployment rollouts using only binary task outcomes. It first imitates successful rollouts, then learns from failed ones by comparing each task result with other rollouts in its group, including the previous round, and redeploys the updated policy to collect the next round. Across simulation benchmarks and real-world settings, it consistently improves policy performance and enables effective post-training in single-task and multitask manipulation.",
+          "lede": "LoopEngine uses binary task outcomes to learn from both successful and failed rollouts, recursively post-training generalist robot policies with validation in simulation and real-world settings.",
+          "tags": [
+            "robot policy post-training",
+            "recursive self-improvement",
+            "manipulation tasks"
+          ],
+          "sections": {
+            "background": "A deployed generalist robot policy continually produces rollouts that mix successes and failures. Imitating only successful rollouts gives limited gain because they reflect behavior the policy already performs, whereas failed rollouts reveal where improvement is needed. Existing post-training methods typically exploit failures through learned value models or quality scores, but these estimates are noisy and judge each rollout in isolation, making stable improvement difficult.",
+            "conclusion": "LoopEngine is evaluated across simulation benchmarks and real-world settings, where it consistently improves policy performance and enables effective post-training in both single-task and multitask manipulation. The material reports no specific numbers, percentage points, or quantitative comparisons against baselines, so the magnitude of improvement and scope should be limited to the settings reported in the paper.",
+            "method": "The input is rollouts produced by a deployed generalist policy together with binary task outcomes (success or failure). The framework first imitates successful rollouts, then learns from failed rollouts by comparing each task result with those of other rollouts in its group, including the previous round, so feedback remains available even when all current results are identical. The updated policy is redeployed to collect the next round, forming a recursive loop. The verified improvement comes from combining success imitation with within-group relative comparison rather than relying on learned value models or quality scores.",
+            "takeaways": "If a generalist manipulation policy is deployed in a real production line or service robot setting with an automatic binary success signal and repeatable rollout collection, LoopEngine could support continual post-training. Required conditions include an environment where the policy can be redeployed and rollouts collected in groups, plus reliable success/failure judgments. Validation still missing for real-world deployment includes cross-task generalization, long-term recursive stability, sensitivity to noisy outcome labels, and quantitative gains under specific hardware conditions, none of which are reported in the material."
+          }
+        }
+      },
+      "id": "2612.06147",
+      "original_title": "LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts",
+      "original_summary": "A deployed generalist robot policy continually produces rollouts that can be used to improve its performance. The key question is how to train on these rollouts when they mix successes and failures. Imitating only the successful rollouts gives limited gain because they reflect behavior the policy already performs, whereas failed rollouts reveal where the policy still needs to improve. Existing post-training methods typically use the failures through learned value models or quality scores, yet these estimates are noisy and judge each rollout in isolation. We introduce LoopEngine, a recursive post-training framework that efficiently improves a generalist policy from both its successful and failed rollouts using only binary task results. LoopEngine first imitates successful rollouts and then learns from failed rollouts by comparing each task result with those of the other rollouts in its group. This comparison also includes the previous round, so it can still give feedback when all current results are identical. The updated policy is redeployed to collect the next round. We evaluate LoopEngine across simulation benchmarks and real-world settings, where it consistently improves policy performance and enables effective post-training across both single-task and multitask manipulation settings.",
+      "url": "https://arxiv.org/abs/2612.06147v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-03T17:41:07+00:00",
+      "authors": [
+        "Bofang Jia",
+        "Runxu He",
+        "Xinyang Song",
+        "Fengyin Ke",
+        "Jingbo Gao",
+        "Qi Zhang",
+        "Wei Xiao",
+        "Zhenyu Wu",
+        "Haichao Liu",
+        "Haoqian Wang",
+        "Shizhe Zhang",
+        "Jingsong Liang",
+        "Yingqi Zheng",
+        "Peizhi Tang",
+        "Minghui Lin",
+        "Yuquan Xue",
+        "Xiaofeng Wang",
+        "Zheng Zhu",
+        "Wanhua Li",
+        "Ziwei Wang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.06147v1",
+      "figure": {
+        "path": "./data/2026-12-07/figures/2612.06147.webp",
+        "caption": "Figure 1: LoopEngine recursively improves a generalist robot policy from its deployment rollouts. Each round applies self-imitation on successful rollouts and then learns from failed rollouts through relative feedback with a cross-round reference. The updated policy is redeployed to collect the next round."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06147"
+    }
+  ]
+}
