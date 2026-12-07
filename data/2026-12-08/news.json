@@ -1,0 +1,255 @@
+{
+  "date": "2026-12-08",
+  "total_scanned": 3141,
+  "total_unique": 35,
+  "window_count": 211,
+  "window_hours": 48,
+  "cutoff": "2026-12-05T23:02:35.742182+00:00",
+  "window_end": "2026-12-07T23:02:35.742182+00:00",
+  "scored_count": 35,
+  "qualified_count": 5,
+  "event_duplicate_count": 0,
+  "mode": "api",
+  "items": [
+    {
+      "title": "伊朗称在霍尔木兹海峡附近捕获一艘曾救援F-16飞行员的美军无人艇",
+      "summary": "伊朗发布了搁浅在岸边的美军Saronic Corsair无人艇的照片和视频。",
+      "lede": "伊朗称捕获一艘曾参与救援F-16飞行员的美军无人艇，并公布了该艇搁浅岸边的画面。",
+      "tags": [
+        "无人艇",
+        "霍尔木兹海峡",
+        "伊朗"
+      ],
+      "analysis": [
+        "伊朗方面发布了照片和视频，称其捕获了一艘在霍尔木兹海峡附近参与救援F-16飞行员的美军Saronic Corsair无人艇。",
+        "画面显示这艘无人艇搁浅在岸边。",
+        "目前没有关于该艇技术状态或后续处置的更多信息。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "伊朗称在霍尔木兹海峡附近捕获一艘曾救援F-16飞行员的美军无人艇",
+          "summary": "伊朗发布了搁浅在岸边的美军Saronic Corsair无人艇的照片和视频。",
+          "lede": "伊朗称捕获一艘曾参与救援F-16飞行员的美军无人艇，并公布了该艇搁浅岸边的画面。",
+          "tags": [
+            "无人艇",
+            "霍尔木兹海峡",
+            "伊朗"
+          ],
+          "analysis": [
+            "伊朗方面发布了照片和视频，称其捕获了一艘在霍尔木兹海峡附近参与救援F-16飞行员的美军Saronic Corsair无人艇。",
+            "画面显示这艘无人艇搁浅在岸边。",
+            "目前没有关于该艇技术状态或后续处置的更多信息。"
+          ]
+        },
+        "en": {
+          "title": "Iran Says It Captured US Drone Boat That Rescued F-16 Pilot Near Strait of Hormuz",
+          "summary": "Iran posted photos and video of a beached US Saronic Corsair drone boat.",
+          "lede": "Iran says it captured a US drone boat that helped rescue an F-16 pilot, releasing images of the vessel beached on shore.",
+          "tags": [
+            "drone boats",
+            "Strait of Hormuz",
+            "Iran"
+          ],
+          "analysis": [
+            "Iran released photos and video saying it captured a US Saronic Corsair drone boat that took part in rescuing an F-16 pilot near the Strait of Hormuz.",
+            "The imagery shows the uncrewed vessel beached on shore.",
+            "No further details were given on the boat's condition or what happens to it next."
+          ]
+        }
+      },
+      "id": "47882b96788b5101e6690f55",
+      "original_title": "Iran claims it captured US drone boat that rescued F-16 pilot near Strait of Hormuz",
+      "original_summary": "Iran posted photos and video of a beached US Saronic Corsair drone boat.",
+      "url": "https://arstechnica.com/gadgets/2026/12/iran-claims-it-captured-us-drone-boat-that-rescued-f-16-pilot-near-strait-of-hormuz",
+      "source": "Ars Technica AI",
+      "published": "2026-12-07T19:02:43+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-08/news_images/47882b96788b5101e6690f55.webp",
+        "width": 1200,
+        "height": 800,
+        "source_url": "https://arstechnica.com/gadgets/2026/12/iran-claims-it-captured-us-drone-boat-that-rescued-f-16-pilot-near-strait-of-hormuz/",
+        "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Saronic_Corsair.jpg",
+        "alt": "A Saronic Corsair drone boat that can operate autonomously at sea. The gray painted sea drone is seen racing across grayish-blue sea water with the bow pointing right."
+      }
+    },
+    {
+      "title": "Motional重写自动驾驶软件后，在拉斯维加斯恢复无安全员Robotaxi运营",
+      "summary": "Motional CEO Laura Major解释公司为何暂停商业部署、重写自动驾驶软件，并回到拉斯维加斯大道，在无安全员情况下恢复运营。",
+      "lede": "Motional在暂停商业部署并重写自动驾驶软件后，于拉斯维加斯恢复无安全员Robotaxi运营。",
+      "tags": [
+        "自动驾驶",
+        "Robotaxi",
+        "Motional"
+      ],
+      "analysis": [
+        "Motional CEO Laura Major说明了公司暂停商业部署、重写自动驾驶软件后，在拉斯维加斯无安全员恢复运营的路径。",
+        "此前报道已提到暂停与重写，这次新增的是恢复运营的具体路径和当前状态。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Motional重写自动驾驶软件后，在拉斯维加斯恢复无安全员Robotaxi运营",
+          "summary": "Motional CEO Laura Major解释公司为何暂停商业部署、重写自动驾驶软件，并回到拉斯维加斯大道，在无安全员情况下恢复运营。",
+          "lede": "Motional在暂停商业部署并重写自动驾驶软件后，于拉斯维加斯恢复无安全员Robotaxi运营。",
+          "tags": [
+            "自动驾驶",
+            "Robotaxi",
+            "Motional"
+          ],
+          "analysis": [
+            "Motional CEO Laura Major说明了公司暂停商业部署、重写自动驾驶软件后，在拉斯维加斯无安全员恢复运营的路径。",
+            "此前报道已提到暂停与重写，这次新增的是恢复运营的具体路径和当前状态。"
+          ]
+        },
+        "en": {
+          "title": "Motional resumes driverless robotaxi service in Las Vegas after rewriting self-driving software",
+          "summary": "Motional CEO Laura Major explains why the company paused commercial deployments, reworked its autonomous driving software, and returned to the Strip without safety drivers.",
+          "lede": "Motional has resumed driverless robotaxi operations in Las Vegas after pausing commercial deployments and rewriting its autonomous driving software.",
+          "tags": [
+            "Self-Driving",
+            "Robotaxi",
+            "Motional"
+          ],
+          "analysis": [
+            "Motional CEO Laura Major detailed how the company paused commercial deployments, rewrote its self-driving software, and resumed operations in Las Vegas without safety drivers.",
+            "Earlier reports covered the pause and rewrite; the new detail is the specific path back to driverless service and its current status."
+          ]
+        }
+      },
+      "id": "3ecdc42e3ef828842f8930bc",
+      "original_title": "Inside Motional’s road to driverless robotaxis with Uber",
+      "original_summary": "Motional CEO Laura Major explains why the company paused commercial deployments, reworked its autonomous driving software, and returned to the Strip without safety drivers.",
+      "url": "https://www.therobotreport.com/inside-motionals-road-to-driverless-robotaxis-with-uber",
+      "source": "The Robot Report",
+      "published": "2026-12-07T18:53:47+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "new_progress": "Motional CEO 详述暂停商业部署、重写自动驾驶软件后，在拉斯维加斯无安全员恢复运营的路径。",
+      "image": {
+        "path": "./data/2026-12-08/news_images/3ecdc42e3ef828842f8930bc.webp",
+        "width": 1000,
+        "height": 649,
+        "source_url": "https://www.therobotreport.com/inside-motionals-road-to-driverless-robotaxis-with-uber/",
+        "image_url": "https://www.therobotreport.com/wp-content/uploads/2026/12/motional-featured.jpg",
+        "alt": "Motional's robotaxi driving at sunset in Las Vegas. "
+      }
+    },
+    {
+      "title": "英伟达、微软、OpenAI 联手推动 AI 智能体跨平台互联",
+      "summary": "OpenAI、英伟达、微软和 Notion 支持一项新倡议，目标是让不同平台的 AI 智能体互相连接。这些公司在周一宣布，将采用新的和现有的“可互操作上下文”标准，使不同 AI 智能体之间能够共享技能、插件和指令。",
+      "lede": "OpenAI、英伟达、微软和 Notion 周一宣布支持一项新倡议，推动不同平台的 AI 智能体互联互通。",
+      "tags": [
+        "人工智能",
+        "微软",
+        "英伟达"
+      ],
+      "analysis": [
+        "OpenAI、英伟达、微软和 Notion 周一宣布，将共同采用“可互操作上下文”标准，让不同 AI 智能体之间共享技能、插件和指令。",
+        "该倡议旨在打通各平台 AI 智能体之间的连接，目前处于企业承诺采用标准的阶段，具体落地时间尚未公布。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "英伟达、微软、OpenAI 联手推动 AI 智能体跨平台互联",
+          "summary": "OpenAI、英伟达、微软和 Notion 支持一项新倡议，目标是让不同平台的 AI 智能体互相连接。这些公司在周一宣布，将采用新的和现有的“可互操作上下文”标准，使不同 AI 智能体之间能够共享技能、插件和指令。",
+          "lede": "OpenAI、英伟达、微软和 Notion 周一宣布支持一项新倡议，推动不同平台的 AI 智能体互联互通。",
+          "tags": [
+            "人工智能",
+            "微软",
+            "英伟达"
+          ],
+          "analysis": [
+            "OpenAI、英伟达、微软和 Notion 周一宣布，将共同采用“可互操作上下文”标准，让不同 AI 智能体之间共享技能、插件和指令。",
+            "该倡议旨在打通各平台 AI 智能体之间的连接，目前处于企业承诺采用标准的阶段，具体落地时间尚未公布。"
+          ]
+        },
+        "en": {
+          "title": "Nvidia, Microsoft and OpenAI team up to connect AI agents across platforms",
+          "summary": "OpenAI, Nvidia, Microsoft and Notion are backing a new initiative aimed at connecting AI agents across platforms. In an announcement on Monday, the companies committed to adopting new and existing \"Interoperable Context\" standards that will let different AI agents share skills, plugins and instructions.",
+          "lede": "OpenAI, Nvidia, Microsoft and Notion on Monday backed a new initiative to connect AI agents across platforms.",
+          "tags": [
+            "AI",
+            "Microsoft",
+            "Nvidia"
+          ],
+          "analysis": [
+            "OpenAI, Nvidia, Microsoft and Notion announced on Monday that they will adopt \"Interoperable Context\" standards, allowing different AI agents to share skills, plugins and instructions.",
+            "The initiative aims to link AI agents across platforms; it is currently at the stage of companies committing to the standards, with no rollout timeline announced."
+          ]
+        }
+      },
+      "id": "f3ce020785b14be694deb896",
+      "original_title": "Nvidia, Microsoft, and OpenAI team up to connect AI agents",
+      "original_summary": "OpenAI, Nvidia, Microsoft, and Notion are backing a new initiative that aims to connect AI agents across platforms, as reported earlier by Bloomberg. In an announcement on Monday, the companies commit to adopting new and existing \"Interoperable Context\" standards that will allow them to share skills, plugins, and instructions between different AI agents: Moving forward, […]",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
+      "source": "The Verge AI",
+      "published": "2026-12-07T18:26:12+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "image": {
+        "path": "./data/2026-12-08/news_images/f3ce020785b14be694deb896.webp",
+        "width": 512,
+        "height": 512,
+        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
+        "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/author_profile_images/195810/EMMA_ROTH.0.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400",
+        "alt": "Emma Roth"
+      }
+    },
+    {
+      "title": "Cohere 更新开源转写模型，并推出 nano 轻量版",
+      "summary": "Cohere 的转写模型新增语音清理模式，适合口述输入。",
+      "lede": "Cohere 更新开源转写模型，新增语音清理模式并推出 nano 轻量版。",
+      "tags": [
+        "AI",
+        "语音转写",
+        "Cohere"
+      ],
+      "analysis": [
+        "Cohere 更新了其开源转写模型，并推出 nano 轻量版。",
+        "新版本加入语音清理模式，可减少杂音，适合口述输入场景。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Cohere 更新开源转写模型，并推出 nano 轻量版",
+          "summary": "Cohere 的转写模型新增语音清理模式，适合口述输入。",
+          "lede": "Cohere 更新开源转写模型，新增语音清理模式并推出 nano 轻量版。",
+          "tags": [
+            "AI",
+            "语音转写",
+            "Cohere"
+          ],
+          "analysis": [
+            "Cohere 更新了其开源转写模型，并推出 nano 轻量版。",
+            "新版本加入语音清理模式，可减少杂音，适合口述输入场景。"
+          ]
+        },
+        "en": {
+          "title": "Cohere updates its open source transcription model and launches a nano version",
+          "summary": "Cohere's transcription model has a speech-cleaning mode suited to dictation.",
+          "lede": "Cohere updated its open source transcription model, adding a speech-cleaning mode and a nano version.",
+          "tags": [
+            "AI",
+            "transcription",
+            "Cohere"
+          ],
+          "analysis": [
+            "Cohere updated its open source transcription model and launched a nano version.",
+            "The update adds a speech-cleaning mode that reduces noise, making it suitable for dictation."
+          ]
+        }
+      },
+      "id": "6f52ac64f0c728aceafda9a1",
+      "original_title": "Cohere updates its open source transcription model, launches a nano version",
+      "original_summary": "Cohere's Transcription model has a mode to clean speech, which is suitable for dictation.",
+      "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version",
+      "source": "TechCrunch AI",
+      "published": "2026-12-07T14:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    }
+  ]
+}

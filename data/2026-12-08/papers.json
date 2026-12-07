@@ -1,0 +1,609 @@
+{
+  "date": "2026-12-08",
+  "total_scanned": 62,
+  "total_new": 62,
+  "total_unique": 62,
+  "paper_target_date": "2026-12-05",
+  "paper_source_date": "2026-12-04",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 62,
+  "qualified_count": 62,
+  "mode": "api",
+  "items": [
+    {
+      "title": "CURRY：面向敏捷全身移动操作的条件视觉残差学习框架",
+      "summary": "CURRY 是一种条件视觉残差学习框架，用于人形机器人的敏捷全身移动操作。它保留稳定的本体感知基础策略，只学习依赖视觉的动作修正，从而避免从像素直接学习完整策略的高昂成本。框架分三阶段：先训练无物体的基础策略跟踪全身参考动作，再用特权物体状态训练物体感知教师策略，最后在教师访问过的匹配状态上，用两个策略的动作差异通过行为克隆监督残差策略。残差策略从本体感知和第一人称深度观测预测动作修正。在仿真中评估了拾放、接抛和单手运球三项任务，并在真实 Unitree G1 人形机器人上成功部署拾放和接抛。结果显示，使用 224x224 深度观测时控制频率达 50 Hz，能处理多样且高动态的任务，并在任务成功率和训练效率上优于强基线。",
+      "lede": "CURRY 不从头学习像素到动作的完整策略，而是保留稳定的本体感知基础策略，只学习视觉依赖的动作修正，并在真实 Unitree G1 上以 50 Hz 运行拾放和接抛。",
+      "tags": [
+        "人形机器人",
+        "全身移动操作",
+        "视觉残差学习"
+      ],
+      "sections": {
+        "background": "敏捷全身移动操作要求人形机器人用第一人称感知把握与物体接触的时机，同时保持平衡。现有方法要么通过计算昂贵的视觉强化学习或策略蒸馏学习完整的像素到动作策略，要么把视觉反馈压缩成低频运动指令，在动态交互中可能响应迟缓。",
+        "conclusion": "CURRY 在仿真中的拾放、接抛和单手运球三项任务上完成评估，并在真实 Unitree G1 人形机器人上成功部署拾放和接抛。使用 224x224 深度观测时控制频率为 50 Hz，能处理多样且高动态的任务，并在任务成功率和训练效率上优于强基线。",
+        "method": "输入是机器人本体感知和第一人称深度观测，输出是叠加在基础策略上的动作修正。第一阶段训练无物体的基础策略，使其跟踪参考全身动作并保持稳定。第二阶段用特权物体状态训练物体感知教师策略，学习交互技能。第三阶段在教师访问过的匹配状态上查询两个策略，用它们的动作差异通过行为克隆监督残差策略，让残差策略只学习依赖视觉的修正。",
+        "takeaways": "在需要把握接触时机的场景中，例如人形机器人拾放、接抛和单手运球，该方法把稳定平衡与视觉交互修正分开学习，降低了对完整像素到动作策略的依赖。部署需要人形平台、第一人称深度相机和能跟踪全身参考动作的基础策略，并需要特权物体状态用于教师训练。目前真机只验证了拾放和接抛，单手运球仅在仿真中评估；要走向更广泛的真机部署，还需验证更多动态任务和不同物体条件下的泛化能力。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "CURRY：面向敏捷全身移动操作的条件视觉残差学习框架",
+          "summary": "CURRY 是一种条件视觉残差学习框架，用于人形机器人的敏捷全身移动操作。它保留稳定的本体感知基础策略，只学习依赖视觉的动作修正，从而避免从像素直接学习完整策略的高昂成本。框架分三阶段：先训练无物体的基础策略跟踪全身参考动作，再用特权物体状态训练物体感知教师策略，最后在教师访问过的匹配状态上，用两个策略的动作差异通过行为克隆监督残差策略。残差策略从本体感知和第一人称深度观测预测动作修正。在仿真中评估了拾放、接抛和单手运球三项任务，并在真实 Unitree G1 人形机器人上成功部署拾放和接抛。结果显示，使用 224x224 深度观测时控制频率达 50 Hz，能处理多样且高动态的任务，并在任务成功率和训练效率上优于强基线。",
+          "lede": "CURRY 不从头学习像素到动作的完整策略，而是保留稳定的本体感知基础策略，只学习视觉依赖的动作修正，并在真实 Unitree G1 上以 50 Hz 运行拾放和接抛。",
+          "tags": [
+            "人形机器人",
+            "全身移动操作",
+            "视觉残差学习"
+          ],
+          "sections": {
+            "background": "敏捷全身移动操作要求人形机器人用第一人称感知把握与物体接触的时机，同时保持平衡。现有方法要么通过计算昂贵的视觉强化学习或策略蒸馏学习完整的像素到动作策略，要么把视觉反馈压缩成低频运动指令，在动态交互中可能响应迟缓。",
+            "conclusion": "CURRY 在仿真中的拾放、接抛和单手运球三项任务上完成评估，并在真实 Unitree G1 人形机器人上成功部署拾放和接抛。使用 224x224 深度观测时控制频率为 50 Hz，能处理多样且高动态的任务，并在任务成功率和训练效率上优于强基线。",
+            "method": "输入是机器人本体感知和第一人称深度观测，输出是叠加在基础策略上的动作修正。第一阶段训练无物体的基础策略，使其跟踪参考全身动作并保持稳定。第二阶段用特权物体状态训练物体感知教师策略，学习交互技能。第三阶段在教师访问过的匹配状态上查询两个策略，用它们的动作差异通过行为克隆监督残差策略，让残差策略只学习依赖视觉的修正。",
+            "takeaways": "在需要把握接触时机的场景中，例如人形机器人拾放、接抛和单手运球，该方法把稳定平衡与视觉交互修正分开学习，降低了对完整像素到动作策略的依赖。部署需要人形平台、第一人称深度相机和能跟踪全身参考动作的基础策略，并需要特权物体状态用于教师训练。目前真机只验证了拾放和接抛，单手运球仅在仿真中评估；要走向更广泛的真机部署，还需验证更多动态任务和不同物体条件下的泛化能力。"
+          }
+        },
+        "en": {
+          "title": "CURRY: A Vision-Conditioned Residual Learning Framework for Agile Whole-Body Loco-Manipulation",
+          "summary": "CURRY is a vision-conditioned residual learning framework for agile whole-body loco-manipulation on humanoid robots. It preserves a stable proprioceptive base policy and learns only the vision-dependent action corrections, avoiding the high cost of learning complete pixel-to-action policies. The framework has three stages: first, an object-free base policy is trained to track reference whole-body motions; second, an object-aware teacher policy is trained with privileged object states; third, the two policies are queried at matched teacher-visited states, and their action discrepancy supervises a residual policy through behavior cloning. The residual policy predicts action corrections from proprioception and egocentric depth observations. It is evaluated on pick-and-place, catch-and-throw, and single-hand dribbling in simulation, and pick-and-place and catch-and-throw are successfully deployed on a real Unitree G1 humanoid. Results show a 50 Hz control frequency using 224x224 depth observations, handling diverse and highly dynamic tasks, and outperforming strong baselines in task success rates and training efficiency.",
+          "lede": "CURRY keeps a stable proprioceptive base policy and learns only vision-dependent action corrections, running pick-and-place and catch-and-throw at 50 Hz on a real Unitree G1.",
+          "tags": [
+            "humanoid robots",
+            "whole-body loco-manipulation",
+            "visual residual learning"
+          ],
+          "sections": {
+            "background": "Agile whole-body loco-manipulation requires a humanoid robot to time contact with objects using egocentric perception while maintaining balance. Existing approaches either learn complete pixel-to-action policies through computationally expensive visual reinforcement learning or policy distillation, or compress visual feedback into low-frequency motion commands that may respond slowly during dynamic interactions.",
+            "conclusion": "CURRY is evaluated on pick-and-place, catch-and-throw, and single-hand dribbling in simulation, and pick-and-place and catch-and-throw are successfully deployed on a real Unitree G1 humanoid. It enables a 50 Hz control frequency using 224x224 depth observations, handles diverse and highly dynamic tasks, and outperforms strong baselines in task success rates and training efficiency.",
+            "method": "The input is robot proprioception and egocentric depth observations, and the output is an action correction added to the base policy. In the first stage, an object-free base policy is trained to track reference whole-body motions and maintain stability. In the second stage, an object-aware teacher policy is trained with privileged object states to learn interaction skills. In the third stage, the two policies are queried at matched teacher-visited states, and their action discrepancy supervises a residual policy through behavior cloning, so the residual policy learns only vision-dependent corrections.",
+            "takeaways": "In scenarios that require timing contact, such as humanoid pick-and-place, catch-and-throw, and single-hand dribbling, the method separates stable balance from vision-based interaction corrections and reduces reliance on complete pixel-to-action policies. Deployment requires a humanoid platform, an egocentric depth camera, a base policy that tracks reference whole-body motions, and privileged object states for teacher training. Real-robot validation currently covers only pick-and-place and catch-and-throw, while single-hand dribbling is evaluated only in simulation; broader real-world deployment still needs validation of generalization across more dynamic tasks and varied object conditions."
+          }
+        }
+      },
+      "id": "2612.06923",
+      "original_title": "CURRY: A Vision-Conditioned Residual Learning Framework for Agile Whole-Body Loco-Manipulation",
+      "original_summary": "Agile whole-body loco-manipulation requires a humanoid robot to use egocentric perception to time contact with objects while maintaining balance. Existing approaches often learn complete pixel-to-action policies through computationally expensive visual reinforcement learning or policy distillation, or compress visual feedback into low-frequency motion commands that may respond slowly during dynamic interactions. To address these limitations, we present CURRY: a vision-Conditioned residUal leaRning fRamework for agile whole-bodY loco-manipulation. It preserves a stable proprioceptive base policy and learns only the vision-dependent action corrections required for interaction. Our framework follows three stages. First, an object-free base policy is trained to track reference whole-body motions. Second, an object-aware teacher policy learns interaction skills using privileged object states. Third, the two policies are queried at matched teacher-visited states, and their action discrepancy is used to supervise a residual policy through behavior-cloning. The residual policy predicts action corrections from proprioception and egocentric depth observations. The proposed framework is evaluated on pick-and-place, catch-and-throw, and single-hand dribbling tasks. We evaluate all three tasks in simulation and successfully deploy pick-and-place and catch-and-throw on a real Unitree G1 humanoid. Experimental results demonstrate that our framework enables a control frequency at 50 Hz using 224x224 depth observations, allowing it to handle diverse and highly dynamic tasks. It further outperforms strong baselines, achieving higher task success rates and greater training efficiency.",
+      "url": "https://arxiv.org/abs/2612.06923v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-04T06:04:29+00:00",
+      "authors": [
+        "Zhixing Zhang",
+        "Yinhuai Wang",
+        "Zixuan Zhuang",
+        "Yansong Zhang",
+        "Qihan Zhao",
+        "Jiayang He",
+        "Koukou Luo",
+        "Ping Tan"
+      ],
+      "score": 5,
+      "versioned_id": "2612.06923v1",
+      "figure": {
+        "path": "./data/2026-12-08/figures/2612.06923.webp",
+        "caption": "Fig. 2: Overview of our framework. (1) an object-free motion tracking base policy πB is trained on the humanoid reference motions in Stage I. (2) an object-aware interaction expert teacher policy πT is trained on the humanoid reference motions and object reference motions in Stage II. (3) Dataset that captures the discrepancy between the base policy πB and the teacher policy πT is first collected in simulation in Stage III. Then the residual policy is trained on the dataset through behavior-cloning. (4) The trained policy is deployed in the real-world directly without further adaptation."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06923"
+    },
+    {
+      "title": "去噪预测编码：端到端生成式世界模型",
+      "summary": "该研究提出去噪预测编码（DPC），把视频生成模型改造成联合嵌入预测架构（JEPA），让高层表征与动力学端到端联合学习，而不是在像素或预先固定的重建式 VAE 特征上做预测。在真实驾驶与导航任务上，DPC 相比冻结表征和确定性预测取得改进；仅用 4,500 小时机器人数据从零训练的 DPC-WAM 世界-动作模型，以远少得多的参数量达到与近期视觉-语言-动作模型和世界-动作模型相当的水平。",
+      "lede": "把视频生成模型的去噪过程变成预测编码，让世界模型的高层表征与动力学一起端到端学出来。",
+      "tags": [
+        "世界模型",
+        "联合嵌入预测架构",
+        "机器人学习"
+      ],
+      "sections": {
+        "background": "世界模型要从过去的观测和动作预测环境如何演化，是策略学习与规划的基础。真实观测往往不完整，高层结构被感知细节掩盖，因此需要一种随机世界模型，并让表征与动力学一起端到端学习。但现有随机世界模型要么直接在像素上预测，要么在动力学学习之前就固定好面向重建的 VAE 特征，表征无法随预测目标调整。",
+        "conclusion": "在真实驾驶和导航场景中，DPC 优于冻结表征和确定性预测两种做法。作者还用 4,500 小时机器人数据从零训练了世界-动作模型 DPC-WAM，其表现与近期视觉-语言-动作模型及世界-动作模型相当，而参数量远少得多。这些结论限于材料报告的真实驾驶、导航与机器人数据设定。",
+        "method": "输入是过去的观测与动作，模型据此预测未来潜变量的分布。DPC 把视频生成模型改造成联合嵌入预测架构：高层表征不预先固定，而是用去噪损失本身做预测编码，即从过去潜变量去噪预测未来潜变量时的误差，来端到端学习表征与动力学。这样表征直接服务于预测未来，而非重建像素细节。材料中的改进来自与冻结表征、确定性预测的对照，而非与所有旧方法的全面比较。",
+        "takeaways": "若要在真实机器人上使用，需要能采集连续观测与动作的传感器数据和相应算力，并先在驾驶、导航或机器人数据上验证表征质量。DPC-WAM 的参数量优势使其适合算力受限的平台，但材料只报告了与近期模型的相当水平，未给出具体任务成功率或部署时延。距离真机部署，还缺闭环控制下的策略学习与规划验证，以及在分布外场景中的鲁棒性测试。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "去噪预测编码：端到端生成式世界模型",
+          "summary": "该研究提出去噪预测编码（DPC），把视频生成模型改造成联合嵌入预测架构（JEPA），让高层表征与动力学端到端联合学习，而不是在像素或预先固定的重建式 VAE 特征上做预测。在真实驾驶与导航任务上，DPC 相比冻结表征和确定性预测取得改进；仅用 4,500 小时机器人数据从零训练的 DPC-WAM 世界-动作模型，以远少得多的参数量达到与近期视觉-语言-动作模型和世界-动作模型相当的水平。",
+          "lede": "把视频生成模型的去噪过程变成预测编码，让世界模型的高层表征与动力学一起端到端学出来。",
+          "tags": [
+            "世界模型",
+            "联合嵌入预测架构",
+            "机器人学习"
+          ],
+          "sections": {
+            "background": "世界模型要从过去的观测和动作预测环境如何演化，是策略学习与规划的基础。真实观测往往不完整，高层结构被感知细节掩盖，因此需要一种随机世界模型，并让表征与动力学一起端到端学习。但现有随机世界模型要么直接在像素上预测，要么在动力学学习之前就固定好面向重建的 VAE 特征，表征无法随预测目标调整。",
+            "conclusion": "在真实驾驶和导航场景中，DPC 优于冻结表征和确定性预测两种做法。作者还用 4,500 小时机器人数据从零训练了世界-动作模型 DPC-WAM，其表现与近期视觉-语言-动作模型及世界-动作模型相当，而参数量远少得多。这些结论限于材料报告的真实驾驶、导航与机器人数据设定。",
+            "method": "输入是过去的观测与动作，模型据此预测未来潜变量的分布。DPC 把视频生成模型改造成联合嵌入预测架构：高层表征不预先固定，而是用去噪损失本身做预测编码，即从过去潜变量去噪预测未来潜变量时的误差，来端到端学习表征与动力学。这样表征直接服务于预测未来，而非重建像素细节。材料中的改进来自与冻结表征、确定性预测的对照，而非与所有旧方法的全面比较。",
+            "takeaways": "若要在真实机器人上使用，需要能采集连续观测与动作的传感器数据和相应算力，并先在驾驶、导航或机器人数据上验证表征质量。DPC-WAM 的参数量优势使其适合算力受限的平台，但材料只报告了与近期模型的相当水平，未给出具体任务成功率或部署时延。距离真机部署，还缺闭环控制下的策略学习与规划验证，以及在分布外场景中的鲁棒性测试。"
+          }
+        },
+        "en": {
+          "title": "Denoising Predictive Coding: End-to-End Generative World Models",
+          "summary": "This work proposes Denoising Predictive Coding (DPC), which turns a video generative model into a Joint-Embedding Predictive Architecture (JEPA) so that high-level representations are learned end to end with the dynamics, rather than predicting in pixels or in reconstruction-oriented VAE features fixed before dynamics learning. On real-world driving and navigation, DPC improves over a frozen representation and deterministic prediction. DPC-WAM, a World-Action Model trained from scratch on 4,500 hours of robot data, is comparable to recent vision-language-action and world-action models with far fewer parameters.",
+          "lede": "Turning the denoising process of a video generative model into predictive coding lets a world model learn high-level representations and dynamics end to end.",
+          "tags": [
+            "world models",
+            "joint-embedding predictive architecture",
+            "robot learning"
+          ],
+          "sections": {
+            "background": "World models predict how an environment evolves from past observations and actions, forming a basis for policy learning and planning. Real-world observations are partial and bury high-level structure in perceptual detail, calling for a stochastic world model whose representation is learned end to end with the dynamics. However, existing stochastic world models predict either in pixels or in reconstruction-oriented VAE features that are fixed before the dynamics are learned, so the representation cannot adapt to the prediction objective.",
+            "conclusion": "On real-world driving and navigation, DPC improves over a frozen representation and deterministic prediction. The authors also train DPC-WAM, a World-Action Model, from scratch on 4,500 hours of robot data; it is comparable to recent vision-language-action and world-action models with far fewer parameters. These conclusions are limited to the real-world driving, navigation, and robot-data settings reported in the material.",
+            "method": "The input is past observations and actions, from which the model predicts future latents. DPC turns a video generative model into a Joint-Embedding Predictive Architecture: the high-level representation is not fixed in advance but learned end to end by predictive coding with the denoising loss itself, namely the error in denoising future latents from past ones. This makes the representation serve prediction of the future rather than reconstruction of pixel detail. The reported improvement comes from comparisons with a frozen representation and deterministic prediction, not from a comprehensive comparison against all prior methods.",
+            "takeaways": "Deploying this on a real robot would require sensors that capture continuous observations and actions, sufficient compute, and validation of representation quality on driving, navigation, or robot data first. The parameter efficiency of DPC-WAM makes it plausible for compute-constrained platforms, but the material reports only parity with recent models, not specific task success rates or deployment latency. Before real-robot deployment, closed-loop policy learning and planning validation, plus robustness tests on out-of-distribution scenes, remain to be shown."
+          }
+        }
+      },
+      "id": "2612.07941",
+      "original_title": "Denoising Predictive Coding: End-to-End Generative World Models",
+      "original_summary": "World models predict how an environment evolves from past observations and actions, a basis for policy learning and planning. Real-world observations are partial and bury high-level structure in perceptual detail, calling for a stochastic world model whose representation is learned end to end with the dynamics. However, existing stochastic world models predict in pixels or in reconstruction-oriented VAE features fixed before the dynamics are learned. To address this, we propose Denoising Predictive Coding (DPC), which turns a video generative model into a Joint-Embedding Predictive Architecture (JEPA): its high-level representation is learned end to end by predictive coding with the denoising loss itself, the error in denoising future latents from past ones. On real-world driving and navigation, DPC improves over a frozen representation and deterministic prediction. DPC-WAM, our World-Action Model trained from scratch on 4,500 hours of robot data, is comparable to recent vision-language-action and world-action models with far fewer parameters.",
+      "url": "https://arxiv.org/abs/2612.07941v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-04T18:41:07+00:00",
+      "authors": [
+        "Dongwon Kim",
+        "Yeho Gwon",
+        "Gawon Seo",
+        "Ying Wang",
+        "Gaoyue Zhou",
+        "Jeany Son",
+        "Suha Kwak"
+      ],
+      "score": 4,
+      "versioned_id": "2612.07941v1",
+      "figure": {
+        "path": "./data/2026-12-08/figures/2612.07941.webp",
+        "caption": "Figure 2: Overview of DPC. (a) One forward pass runs the MoT denoiser over a clean context stream and a noisy stream of the same clip. The noisy stream holds detached, noised latents and actions, so the gradient of the denoising loss returns to the encoder ℰθ only through the clean blocks that a noisy block reads (Secs. 3.1 and 3.2). (b) The block mask: a noisy block attends to itself and to all earlier clean blocks, never to its own clean copy."
+      },
+      "code_url": null,
+      "project_url": "https://kdwonn.github.io/dpc/",
+      "pdf_url": "https://arxiv.org/pdf/2612.07941"
+    },
+    {
+      "title": "AOPSI：面向世界动作模型的辅助在线策略自我改进",
+      "summary": "机器人学习高度依赖专家示范，而专家示范采集成本高、多样性有限。因此，仅用这类示范训练的世界动作模型（WAM，同时预测未来画面与动作的模型）会出现动作暴露偏差：闭环执行时，预测动作偏离专家动作，使实际访问的状态分布偏离训练数据，进而损害后续预测并累积成任务失败。为在训练中让策略频繁经历状态偏移和多样失败模式，作者在 RoboCasa 仿真框架中构建了物体布局更密集、接触动力学更丰富的复合任务数据集，但这些复合任务缺少专家轨迹。为能在这份无标注数据上训练，作者提出辅助在线策略自我改进（AOPSI）：一种迭代流程，无需查询人类专家或教师模型即可收集成功轨迹。每轮在复合训练任务上运行最新策略；对失败尝试，用谓词语言场景图（SG，编码空间关系与物体状态）诊断语义失败并触发辅助动作，随后策略重试任务；成功轨迹加入训练池，提升多样性并让模型接触自身执行产生的状态与物理交互。在与继续使用 RoboCasa 数据训练相同的训练预算下，AOPSI 在 RoboCasa 上成功率提升 3.2 个百分点，在首个复合任务上提升 15.6 个百分点，完整组合任务成功率翻倍以上，未来预测 PSNR 最高提升 3.56 dB。作者将公开全部代码、数据和模型检查点。",
+      "lede": "无需专家标注，让世界动作模型用自己的成功轨迹纠正闭环执行中的偏差。",
+      "tags": [
+        "世界动作模型",
+        "在线自我改进",
+        "机器人操作"
+      ],
+      "sections": {
+        "background": "机器人策略通常从专家示范中学习，但示范采集昂贵且覆盖的场景有限。世界动作模型在闭环执行中一旦动作偏离专家轨迹，就会进入训练分布之外的状态，后续预测随之变差，错误逐步累积导致任务失败，这一现象称为动作暴露偏差。要让模型学会从自身错误中恢复，就需要让它经历更多状态偏移和失败模式，而这类数据往往缺少专家标注。",
+        "conclusion": "在 RoboCasa 仿真中，与继续使用 RoboCasa 数据训练相比，在相同训练预算下，AOPSI 使 RoboCasa 成功率提升 3.2 个百分点，首个复合任务提升 15.6 个百分点，完整组合任务成功率翻倍以上，未来预测 PSNR 最高提升 3.56 dB。这些结果说明，用策略自身成功轨迹补充训练，可以缓解动作暴露偏差；但结论限于材料报告的仿真设定，尚未给出真机验证。",
+        "method": "输入是当前策略在复合任务上的在线运行结果，以及由谓词语言场景图编码的空间关系和物体状态。每轮先让最新策略在复合训练任务上执行；若失败，场景图诊断出语义层面的失败原因并触发一个辅助动作，策略随后重试该任务。成功轨迹被加入训练池，使模型接触到自身执行产生的状态和物理交互，从而扩大训练分布。改进来自用这些自产成功轨迹迭代训练，而非依赖人类专家或教师模型标注。",
+        "takeaways": "若要在真实机器人上使用，需要能稳定获取场景图状态、并能施加辅助动作的执行环境，以及可反复试错的训练场地。该方法适合抓取、放置、接触丰富的操作等容易因小偏差进入失败状态的场景，但前提是辅助动作可靠、失败诊断准确。目前证据仅来自 RoboCasa 仿真，距离真机部署还缺真实传感器噪声、辅助动作安全性和跨场景泛化等验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "AOPSI：面向世界动作模型的辅助在线策略自我改进",
+          "summary": "机器人学习高度依赖专家示范，而专家示范采集成本高、多样性有限。因此，仅用这类示范训练的世界动作模型（WAM，同时预测未来画面与动作的模型）会出现动作暴露偏差：闭环执行时，预测动作偏离专家动作，使实际访问的状态分布偏离训练数据，进而损害后续预测并累积成任务失败。为在训练中让策略频繁经历状态偏移和多样失败模式，作者在 RoboCasa 仿真框架中构建了物体布局更密集、接触动力学更丰富的复合任务数据集，但这些复合任务缺少专家轨迹。为能在这份无标注数据上训练，作者提出辅助在线策略自我改进（AOPSI）：一种迭代流程，无需查询人类专家或教师模型即可收集成功轨迹。每轮在复合训练任务上运行最新策略；对失败尝试，用谓词语言场景图（SG，编码空间关系与物体状态）诊断语义失败并触发辅助动作，随后策略重试任务；成功轨迹加入训练池，提升多样性并让模型接触自身执行产生的状态与物理交互。在与继续使用 RoboCasa 数据训练相同的训练预算下，AOPSI 在 RoboCasa 上成功率提升 3.2 个百分点，在首个复合任务上提升 15.6 个百分点，完整组合任务成功率翻倍以上，未来预测 PSNR 最高提升 3.56 dB。作者将公开全部代码、数据和模型检查点。",
+          "lede": "无需专家标注，让世界动作模型用自己的成功轨迹纠正闭环执行中的偏差。",
+          "tags": [
+            "世界动作模型",
+            "在线自我改进",
+            "机器人操作"
+          ],
+          "sections": {
+            "background": "机器人策略通常从专家示范中学习，但示范采集昂贵且覆盖的场景有限。世界动作模型在闭环执行中一旦动作偏离专家轨迹，就会进入训练分布之外的状态，后续预测随之变差，错误逐步累积导致任务失败，这一现象称为动作暴露偏差。要让模型学会从自身错误中恢复，就需要让它经历更多状态偏移和失败模式，而这类数据往往缺少专家标注。",
+            "conclusion": "在 RoboCasa 仿真中，与继续使用 RoboCasa 数据训练相比，在相同训练预算下，AOPSI 使 RoboCasa 成功率提升 3.2 个百分点，首个复合任务提升 15.6 个百分点，完整组合任务成功率翻倍以上，未来预测 PSNR 最高提升 3.56 dB。这些结果说明，用策略自身成功轨迹补充训练，可以缓解动作暴露偏差；但结论限于材料报告的仿真设定，尚未给出真机验证。",
+            "method": "输入是当前策略在复合任务上的在线运行结果，以及由谓词语言场景图编码的空间关系和物体状态。每轮先让最新策略在复合训练任务上执行；若失败，场景图诊断出语义层面的失败原因并触发一个辅助动作，策略随后重试该任务。成功轨迹被加入训练池，使模型接触到自身执行产生的状态和物理交互，从而扩大训练分布。改进来自用这些自产成功轨迹迭代训练，而非依赖人类专家或教师模型标注。",
+            "takeaways": "若要在真实机器人上使用，需要能稳定获取场景图状态、并能施加辅助动作的执行环境，以及可反复试错的训练场地。该方法适合抓取、放置、接触丰富的操作等容易因小偏差进入失败状态的场景，但前提是辅助动作可靠、失败诊断准确。目前证据仅来自 RoboCasa 仿真，距离真机部署还缺真实传感器噪声、辅助动作安全性和跨场景泛化等验证。"
+          }
+        },
+        "en": {
+          "title": "AOPSI: Assisted On-Policy Self-Improvement for World Action Models",
+          "summary": "Robot learning relies heavily on expert demonstrations, which are costly to collect and limited in diversity. World Action Models (WAMs), which predict future observations together with actions, trained on such demonstrations suffer from action-exposure bias: during closed-loop execution, deviations of predicted actions from expert actions shift the visited state distribution away from the training data, degrading subsequent predictions and compounding into task failure. To expose the policy to frequent state shifts and diverse failure modes during training, the authors build a composite-task dataset in the RoboCasa simulation framework with denser object layouts and richer contact dynamics, but these composite tasks lack expert trajectories. To train on this unannotated dataset, they propose Assisted On-Policy Self-Improvement (AOPSI), an iterative pipeline that collects successful rollouts without querying a human expert or a teacher model. In each round, the latest policy is rolled out on the composite training tasks. For failed attempts, a predicate-language scene graph (SG) encoding spatial relations and object states diagnoses the semantic failure and triggers an assistive action, after which the policy reattempts the task. Successful rollouts are appended to the training pool, increasing diversity and exposing the model to states and physical interactions induced by its own execution. Under the same training budget as continued training on RoboCasa data, AOPSI improves success by 3.2 points on RoboCasa and 15.6 points on the first composite task, more than doubles full-composition success, and raises future-prediction PSNR by up to 3.56 dB. All code, data, and model checkpoints will be released.",
+          "lede": "Without expert labels, a World Action Model uses its own successful rollouts to correct deviations in closed-loop execution.",
+          "tags": [
+            "World Action Models",
+            "On-Policy Self-Improvement",
+            "Robot Manipulation"
+          ],
+          "sections": {
+            "background": "Robot policies are typically learned from expert demonstrations, but demonstrations are expensive to collect and cover limited situations. Once a World Action Model deviates from expert trajectories during closed-loop execution, it enters states outside the training distribution; subsequent predictions degrade and errors compound into task failure, a phenomenon called action-exposure bias. Teaching the model to recover from its own mistakes requires exposing it to more state shifts and failure modes, yet such data usually lacks expert annotations.",
+            "conclusion": "In RoboCasa simulation, under the same training budget as continued training on RoboCasa data, AOPSI improves success by 3.2 points on RoboCasa, by 15.6 points on the first composite task, more than doubles full-composition success, and raises future-prediction PSNR by up to 3.56 dB. These results indicate that supplementing training with the policy's own successful rollouts can mitigate action-exposure bias; however, the conclusions are limited to the reported simulation setting, with no real-robot validation.",
+            "method": "The inputs are online rollouts of the current policy on composite tasks and a predicate-language scene graph encoding spatial relations and object states. Each round first runs the latest policy on the composite training tasks; on failure, the scene graph diagnoses the semantic failure and triggers an assistive action, after which the policy retries the task. Successful rollouts are added to the training pool, exposing the model to states and physical interactions produced by its own execution and thereby widening the training distribution. The improvement comes from iteratively training on these self-generated successful rollouts rather than relying on human-expert or teacher-model annotations.",
+            "takeaways": "Deploying this on a real robot would require an execution environment that reliably provides scene-graph states and can apply assistive actions, plus a training site that permits repeated trial and error. The method suits manipulation scenarios such as grasping, placing, and contact-rich tasks where small deviations easily lead to failure, provided assistive actions are reliable and failure diagnosis is accurate. Current evidence comes only from RoboCasa simulation; real-robot deployment still lacks validation of real sensor noise, assistive-action safety, and cross-scene generalization."
+          }
+        }
+      },
+      "id": "2612.07980",
+      "original_title": "AOPSI: Assisted On-Policy Self-Improvement for World Action Models",
+      "original_summary": "Robot learning relies heavily on expert demonstrations, which are costly to collect and often limited in diversity. Consequently, World Action Models (WAMs) trained on these demonstrations suffer from action-exposure bias: during closed-loop execution, deviations of predicted actions from expert actions shift the visited state distribution away from the training data, degrading subsequent predictions and compounding into task failure. To expose the policy to frequent state shifts and diverse failure modes during training, we construct a composite-task dataset in the RoboCasa simulation framework with denser object layouts and richer contact dynamics; however, these composite tasks lack expert trajectories. To enable training on this unannotated dataset, we propose Assisted On-Policy Self-Improvement (AOPSI), an iterative pipeline that collects successful rollouts without querying a human expert or a teacher model. In each round, we roll out the latest policy on the composite training tasks. For failed attempts, we use a predicate-language scene graph (SG) which encodes spatial relations and object states to diagnose the semantic failure and trigger an assistive action, after which the policy reattempts the task. Successful rollouts are appended to the training pool, increasing the diversity and exposing the model to states and physical interactions induced by its own execution. Under the same training budget as continued training on RoboCasa data, AOPSI improves success by 3.2 points on RoboCasa and 15.6 points on the first composite task, more than doubles full-composition success, and raises future-prediction PSNR by up to 3.56\\,dB. We will release all code, data, and model checkpoints.",
+      "url": "https://arxiv.org/abs/2612.07980v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-04T18:59:39+00:00",
+      "authors": [
+        "Jaden Park",
+        "Yiqun Mei",
+        "Yong Jae Lee",
+        "Shraman Pramanick"
+      ],
+      "score": 4,
+      "versioned_id": "2612.07980v1",
+      "figure": {
+        "path": "./data/2026-12-08/figures/2612.07980.webp",
+        "caption": "Figure 2: Overview of Aopsi. At each collection round k, the current WAM θk attempts the composite tasks that have not yet been completed successfully. When an attempt fails, SG diagnoses the failure and a separate assisted attempt restarts with simulator assistance. Successful rollouts stay fixed throughout future training iterations. All rollouts, including failed trajectories, are combined with the original RoboCasa data and used to train the model to θk+1, which performs the next collection round."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.07980"
+    },
+    {
+      "title": "MorphMPC：通过可微接触模型预测控制实现跨形态的形态感知灵巧性迁移",
+      "summary": "MorphMPC 是一个形态感知框架，把自适应接触分配与可微接触模型预测控制（MPC，用可微接触动力学在线优化控制）组成双层优化问题：外层依据闭环操作表现选择人到机器人的接触点对应关系，内层通过可微接触动力学优化机器人控制。同一套接触隐式 MPC 可直接在硬件上闭环执行，无需迁移或适配仿真训练的策略。在四指灵巧手、减指构型和二指平行夹爪上的 12 个仿真操作任务中，自适应接触分配提升了任务成功率与跟踪精度，机器人手指越少时收益越明显；每条演示的平均重定向时间相比基于强化学习（RL）的流程约加速 85 倍。真机实验任务成功率为 82.5%，固定对应关系的采样基线为 47.5%。",
+      "lede": "MorphMPC 用双层优化把“人到机器人的接触点怎么对应”和“机器人怎么控制”放在同一个可微接触 MPC 框架里求解，并直接在真机上闭环执行。",
+      "tags": [
+        "跨形态操作迁移",
+        "可微接触模型预测控制",
+        "灵巧手操作"
+      ],
+      "sections": {
+        "background": "利用人类操作演示来训练机器人，是替代逐台机器人采集演示的一种可扩展思路，但不同机器人在接触几何与驱动方式上的差异，使跨形态迁移十分困难。现有做法往往依赖仿真中训练的策略再迁移到硬件，或采用固定的接触点对应关系，难以适应手指数量与构型的变化。",
+        "conclusion": "在 12 个仿真操作任务（覆盖四指灵巧手、减指构型与平行夹爪）中，自适应接触分配带来了更高的任务成功率和跟踪精度，且在可用手指更少时提升更明显。每条演示的平均重定向时间相比基于 RL 的流程约加速 85 倍。真机实验任务成功率为 82.5%，固定对应关系的采样基线为 47.5%。这些结果限于材料报告的仿真任务集合与真机设定。",
+        "method": "输入是人类操作演示以及目标机器人的形态与接触几何信息。外层模块根据闭环操作表现，搜索人到机器人的接触点对应关系；内层则在可微接触动力学下优化机器人控制，使接触隐式 MPC 能同时处理接触建立与断开。由于整个优化过程可微，接触分配的好坏可以直接由闭环执行效果反馈。同一套 MPC 形式可直接在硬件上闭环运行，因此不需要把仿真训练的策略迁移或适配到真机。材料中报告的改进来自自适应接触分配，尤其体现在手指数量受限的构型上。",
+        "takeaways": "若要在多指灵巧手、减指手或平行夹爪上复用人类演示，可考虑用该框架统一处理接触分配与控制，硬件需具备可执行 MPC 闭环控制的接口与状态反馈。其收益在手指更少、接触几何差异更大的构型上更明显，但这一判断仅基于材料报告的 12 个仿真任务。真机 82.5% 的成功率是在特定实验设定下取得的，距离广泛部署仍需在更多物体、更多形态和更长任务上验证鲁棒性。相比 RL 流程约 85 倍的重定向加速，意味着演示复用成本可能下降，但该数值是平均每条演示的重定向时间，不宜外推到所有任务。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "MorphMPC：通过可微接触模型预测控制实现跨形态的形态感知灵巧性迁移",
+          "summary": "MorphMPC 是一个形态感知框架，把自适应接触分配与可微接触模型预测控制（MPC，用可微接触动力学在线优化控制）组成双层优化问题：外层依据闭环操作表现选择人到机器人的接触点对应关系，内层通过可微接触动力学优化机器人控制。同一套接触隐式 MPC 可直接在硬件上闭环执行，无需迁移或适配仿真训练的策略。在四指灵巧手、减指构型和二指平行夹爪上的 12 个仿真操作任务中，自适应接触分配提升了任务成功率与跟踪精度，机器人手指越少时收益越明显；每条演示的平均重定向时间相比基于强化学习（RL）的流程约加速 85 倍。真机实验任务成功率为 82.5%，固定对应关系的采样基线为 47.5%。",
+          "lede": "MorphMPC 用双层优化把“人到机器人的接触点怎么对应”和“机器人怎么控制”放在同一个可微接触 MPC 框架里求解，并直接在真机上闭环执行。",
+          "tags": [
+            "跨形态操作迁移",
+            "可微接触模型预测控制",
+            "灵巧手操作"
+          ],
+          "sections": {
+            "background": "利用人类操作演示来训练机器人，是替代逐台机器人采集演示的一种可扩展思路，但不同机器人在接触几何与驱动方式上的差异，使跨形态迁移十分困难。现有做法往往依赖仿真中训练的策略再迁移到硬件，或采用固定的接触点对应关系，难以适应手指数量与构型的变化。",
+            "conclusion": "在 12 个仿真操作任务（覆盖四指灵巧手、减指构型与平行夹爪）中，自适应接触分配带来了更高的任务成功率和跟踪精度，且在可用手指更少时提升更明显。每条演示的平均重定向时间相比基于 RL 的流程约加速 85 倍。真机实验任务成功率为 82.5%，固定对应关系的采样基线为 47.5%。这些结果限于材料报告的仿真任务集合与真机设定。",
+            "method": "输入是人类操作演示以及目标机器人的形态与接触几何信息。外层模块根据闭环操作表现，搜索人到机器人的接触点对应关系；内层则在可微接触动力学下优化机器人控制，使接触隐式 MPC 能同时处理接触建立与断开。由于整个优化过程可微，接触分配的好坏可以直接由闭环执行效果反馈。同一套 MPC 形式可直接在硬件上闭环运行，因此不需要把仿真训练的策略迁移或适配到真机。材料中报告的改进来自自适应接触分配，尤其体现在手指数量受限的构型上。",
+            "takeaways": "若要在多指灵巧手、减指手或平行夹爪上复用人类演示，可考虑用该框架统一处理接触分配与控制，硬件需具备可执行 MPC 闭环控制的接口与状态反馈。其收益在手指更少、接触几何差异更大的构型上更明显，但这一判断仅基于材料报告的 12 个仿真任务。真机 82.5% 的成功率是在特定实验设定下取得的，距离广泛部署仍需在更多物体、更多形态和更长任务上验证鲁棒性。相比 RL 流程约 85 倍的重定向加速，意味着演示复用成本可能下降，但该数值是平均每条演示的重定向时间，不宜外推到所有任务。"
+          }
+        },
+        "en": {
+          "title": "MorphMPC: Morphology-Aware Dexterity Transfer Across Embodiments via Differentiable Contact Model Predictive Control",
+          "summary": "MorphMPC is a morphology-aware framework that formulates adaptive contact assignment and differentiable contact model predictive control (MPC, which optimizes control online using differentiable contact dynamics) as a bilevel optimization problem. The outer level selects human-to-robot correspondences of contact sites based on closed-loop manipulation performance, while the inner level optimizes robot controls through differentiable contact dynamics. The same contact-implicit MPC formulation supports closed-loop execution on hardware without transferring or adapting a simulation-trained policy. Across 12 simulated manipulation tasks on a four-finger dexterous hand, reduced-finger configurations, and a parallel-jaw gripper, adaptive contact assignment improved task success and tracking accuracy, with larger gains when fewer fingers are available. Average per-demonstration retargeting time is about 85x faster than an RL-based pipeline. Physical experiments achieve 82.5% task success versus 47.5% for a fixed-correspondence sampling-based baseline.",
+          "lede": "MorphMPC solves “how human contact sites map to the robot” and “how the robot is controlled” in one bilevel, differentiable contact MPC framework that runs directly in closed loop on hardware.",
+          "tags": [
+            "Cross-embodiment manipulation transfer",
+            "Differentiable contact model predictive control",
+            "Dexterous manipulation"
+          ],
+          "sections": {
+            "background": "Reusing human manipulation demonstrations is a scalable alternative to collecting robot-specific demonstrations, but differences in contact geometry and actuation across embodiments make such transfer difficult. Existing approaches often rely on policies trained in simulation and then transferred to hardware, or on fixed contact correspondences that do not adapt to changes in finger count and morphology.",
+            "conclusion": "On 12 simulated manipulation tasks covering a four-finger dexterous hand, reduced-finger configurations, and a parallel-jaw gripper, adaptive contact assignment yielded higher task success and tracking accuracy, with larger gains when fewer fingers were available. Average per-demonstration retargeting time is about 85x faster than an RL-based pipeline. Physical experiments achieve 82.5% task success versus 47.5% for a fixed-correspondence sampling-based baseline. These results are limited to the simulated task set and hardware setting reported in the material.",
+            "method": "The input is a human manipulation demonstration together with the target robot's morphology and contact geometry. The outer module searches human-to-robot contact-site correspondences based on closed-loop manipulation performance, while the inner module optimizes robot controls under differentiable contact dynamics, so the contact-implicit MPC can handle contact making and breaking. Because the optimization is differentiable, the quality of a contact assignment can be judged directly from closed-loop execution. The same MPC formulation runs in closed loop on hardware, so no simulation-trained policy needs to be transferred or adapted. The reported improvements come from adaptive contact assignment, particularly in configurations with fewer fingers.",
+            "takeaways": "To reuse human demonstrations on multi-finger dexterous hands, reduced-finger hands, or parallel-jaw grippers, this framework could unify contact assignment and control, provided the hardware supports closed-loop MPC execution and state feedback. Gains appear larger for configurations with fewer fingers and larger contact-geometry differences, but this judgment rests only on the 12 simulated tasks reported. The 82.5% physical success rate was obtained in a specific experimental setting; broader deployment still requires validation on more objects, more morphologies, and longer tasks. The roughly 85x retargeting speedup over an RL pipeline suggests lower demonstration-reuse cost, but it is an average per-demonstration retargeting time and should not be extrapolated to all tasks."
+          }
+        }
+      },
+      "id": "2612.07741",
+      "original_title": "MorphMPC: Morphology-Aware Dexterity Transfer Across Embodiments via Differentiable Contact Model Predictive Control",
+      "original_summary": "Transferring human manipulation demonstrations across robot embodiments offers a scalable alternative to collecting robot-specific demonstrations, but differences in contact geometry and actuation make such transfer challenging. We present MorphMPC, a morphology-aware framework that formulates adaptive contact assignment and differentiable contact model predictive control as a bilevel optimization problem. The outer level selects human-to-robot correspondences of contact sites based on closed-loop manipulation performance, while the inner level optimizes robot controls through differentiable contact dynamics. The same contact-implicit MPC formulation supports closed-loop execution on hardware without requiring a simulation-trained policy to be transferred or adapted. We evaluate MorphMPC on 12 simulated manipulation tasks across a four-finger dexterous hand, reduced-finger configurations, and a parallel-jaw gripper. The results show improved task success and tracking accuracy through adaptive contact assignment, particularly when fewer robot fingers are available. Average per-demonstration retargeting time yields an approximately 85x speedup over the RL-based pipeline. Physical experiments achieve 82.5% task success, compared with 47.5% for a fixed-correspondence sampling-based baseline. These results demonstrate the potential to scale human demonstration reuse across robot morphologies within a shared contact-aware control framework.",
+      "url": "https://arxiv.org/abs/2612.07741v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-04T16:14:48+00:00",
+      "authors": [
+        "Chenchang Li",
+        "Wanxin Jin",
+        "Haoyong Yu"
+      ],
+      "score": 4,
+      "versioned_id": "2612.07741v1",
+      "figure": {
+        "path": "./data/2026-12-08/figures/2612.07741.webp",
+        "caption": "Fig. 8: Physical experimental platform comprising a six-DoF robot arm, a wrist-mounted LEAP Hand, and a ZED camera. Object-mounted AprilTags provide pose measurements for closed-loop control."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.07741"
+    },
+    {
+      "title": "EleNav：基于代码世界模型的动态电梯场景仿真到现实社交导航",
+      "summary": "EleNav 提出一种完全在仿真中学习、零样本迁移到真实机器人的礼貌社交导航方法，用于动态电梯场景。它使用代码世界模型生成训练世界，训练一个交互感知的动作块策略，联合推理行人、门和场景几何，并在部署时预测行人运动以修正不安全动作。在 480 个仿真测试世界中，成功率达 94.6±1.0%，社交合规率达 94.7±0.8%，优于 ACT、Diffusion Policy 和 Flow Matching；在 480 次真实轨迹回放中，成功率为 91.7%，对比基线为 77.1-85.4%；在真实电梯大厅的 Unitree A2-W 轮腿机器人上，60 次试验成功 56 次（93.3%）。",
+      "lede": "EleNav 让机器人在仿真中学会礼貌乘梯，并零样本迁移到真实电梯场景，成功率达 93.3%。",
+      "tags": [
+        "社交导航",
+        "仿真到现实",
+        "代码世界模型"
+      ],
+      "sections": {
+        "background": "具身智能体正从实验室走向开放的人类世界，在人群中礼貌导航成为人机共存的必要条件。电梯是机器人服务多层建筑时必须与人共享的狭窄空间，在短暂的时间窗口内，机器人需要解决与进出和穿行行人的路权冲突，这对社交导航提出了极高要求。现有方法难以在仿真中有效学习这类交互并零样本迁移到真实机器人。",
+        "conclusion": "EleNav 在仿真和真实场景中均表现出色。在 480 个仿真测试世界中，成功率达 94.6±1.0%，社交合规率达 94.7±0.8%，优于 ACT、Diffusion Policy 和 Flow Matching。在 480 次真实轨迹回放中，成功率为 91.7%，而对比方法为 77.1-85.4%。在真实电梯大厅的 Unitree A2-W 轮腿机器人上，60 次试验成功 56 次（93.3%）。这些结果验证了完全仿真学习并零样本迁移的可行性，但结论限于所报告的电梯场景和试验设定。",
+        "method": "EleNav 的输入是相机和 LiDAR 数据，输出是机器人的动作。核心是一个代码世界模型，它生成多样化的仿真世界用于训练。在这些世界中，一个交互感知的动作块策略学习联合推理行人、门和场景几何。部署时，该策略预测行人运动，并在执行前修正不安全动作。已验证的改进来自仿真训练和部署时的运动预测修正，但未与旧方法进行直接对照实验，设计动机是解决动态电梯场景中的路权冲突。",
+        "takeaways": "EleNav 适用于多楼层建筑中机器人需与人类共享电梯的场景，例如酒店、办公楼和医院的服务机器人。所需硬件包括相机、LiDAR 和轮腿机器人平台（如 Unitree A2-W），数据条件为仿真生成的多样化世界和真实轨迹回放。距离真机部署还需验证在更复杂人流、不同电梯布局和长期运行中的鲁棒性。若这些条件满足，该方法有望提升机器人在人群中的礼貌导航能力。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "EleNav：基于代码世界模型的动态电梯场景仿真到现实社交导航",
+          "summary": "EleNav 提出一种完全在仿真中学习、零样本迁移到真实机器人的礼貌社交导航方法，用于动态电梯场景。它使用代码世界模型生成训练世界，训练一个交互感知的动作块策略，联合推理行人、门和场景几何，并在部署时预测行人运动以修正不安全动作。在 480 个仿真测试世界中，成功率达 94.6±1.0%，社交合规率达 94.7±0.8%，优于 ACT、Diffusion Policy 和 Flow Matching；在 480 次真实轨迹回放中，成功率为 91.7%，对比基线为 77.1-85.4%；在真实电梯大厅的 Unitree A2-W 轮腿机器人上，60 次试验成功 56 次（93.3%）。",
+          "lede": "EleNav 让机器人在仿真中学会礼貌乘梯，并零样本迁移到真实电梯场景，成功率达 93.3%。",
+          "tags": [
+            "社交导航",
+            "仿真到现实",
+            "代码世界模型"
+          ],
+          "sections": {
+            "background": "具身智能体正从实验室走向开放的人类世界，在人群中礼貌导航成为人机共存的必要条件。电梯是机器人服务多层建筑时必须与人共享的狭窄空间，在短暂的时间窗口内，机器人需要解决与进出和穿行行人的路权冲突，这对社交导航提出了极高要求。现有方法难以在仿真中有效学习这类交互并零样本迁移到真实机器人。",
+            "conclusion": "EleNav 在仿真和真实场景中均表现出色。在 480 个仿真测试世界中，成功率达 94.6±1.0%，社交合规率达 94.7±0.8%，优于 ACT、Diffusion Policy 和 Flow Matching。在 480 次真实轨迹回放中，成功率为 91.7%，而对比方法为 77.1-85.4%。在真实电梯大厅的 Unitree A2-W 轮腿机器人上，60 次试验成功 56 次（93.3%）。这些结果验证了完全仿真学习并零样本迁移的可行性，但结论限于所报告的电梯场景和试验设定。",
+            "method": "EleNav 的输入是相机和 LiDAR 数据，输出是机器人的动作。核心是一个代码世界模型，它生成多样化的仿真世界用于训练。在这些世界中，一个交互感知的动作块策略学习联合推理行人、门和场景几何。部署时，该策略预测行人运动，并在执行前修正不安全动作。已验证的改进来自仿真训练和部署时的运动预测修正，但未与旧方法进行直接对照实验，设计动机是解决动态电梯场景中的路权冲突。",
+            "takeaways": "EleNav 适用于多楼层建筑中机器人需与人类共享电梯的场景，例如酒店、办公楼和医院的服务机器人。所需硬件包括相机、LiDAR 和轮腿机器人平台（如 Unitree A2-W），数据条件为仿真生成的多样化世界和真实轨迹回放。距离真机部署还需验证在更复杂人流、不同电梯布局和长期运行中的鲁棒性。若这些条件满足，该方法有望提升机器人在人群中的礼貌导航能力。"
+          }
+        },
+        "en": {
+          "title": "EleNav: Sim-to-Real Social Navigation in Dynamic Elevator Scenes with a Code World Model",
+          "summary": "EleNav learns courteous social navigation entirely in simulation and transfers zero-shot to a real robot for dynamic elevator scenes. A code world model generates training worlds, where an interaction-aware action-chunk policy learns to jointly reason about pedestrians, doors, and scene geometry from camera and LiDAR. At deployment, it predicts pedestrian motion to correct unsafe actions. Across 480 simulated test worlds, EleNav achieves 94.6±1.0% success rate and 94.7±0.8% social compliance rate, outperforming ACT, Diffusion Policy, and Flow Matching; in 480 real-trajectory replays, success rate is 91.7% versus 77.1-85.4% for baselines; on a Unitree A2-W wheeled-legged robot in a real elevator lobby, it succeeds in 56 of 60 trials (93.3%).",
+          "lede": "EleNav enables robots to learn courteous elevator navigation in simulation and transfer zero-shot to real elevator scenes, achieving a 93.3% success rate.",
+          "tags": [
+            "social navigation",
+            "sim-to-real",
+            "code world model"
+          ],
+          "sections": {
+            "background": "Embodied agents are moving from laboratories into the open human world, making courteous navigation among people a defining requirement for human-robot coexistence. Elevators, which robots must share with people to serve multi-floor buildings, pose this requirement at its most demanding: within a narrow doorway and a fleeting time window, a robot must resolve right-of-way conflicts with exiting, entering, and crossing pedestrians. Existing methods struggle to learn such interactions effectively in simulation and transfer zero-shot to real robots.",
+            "conclusion": "EleNav performs well in both simulation and real scenarios. Across 480 simulated test worlds, it achieves 94.6±1.0% success rate and 94.7±0.8% social compliance rate, outperforming ACT, Diffusion Policy, and Flow Matching. In 480 real-trajectory replays, its success rate is 91.7% versus 77.1-85.4% for baselines. On a Unitree A2-W wheeled-legged robot in a real elevator lobby, it succeeds in 56 of 60 trials (93.3%). These results validate the feasibility of learning entirely in simulation and transferring zero-shot, but conclusions are limited to the reported elevator scenes and trial settings.",
+            "method": "EleNav takes camera and LiDAR data as input and outputs robot actions. At its core, a code world model generates diverse simulated worlds for training. In these worlds, an interaction-aware action-chunk policy learns to jointly reason about pedestrians, doors, and scene geometry. At deployment, the policy predicts pedestrian motion and corrects unsafe actions before execution. The validated improvements come from simulation training and deployment-time motion prediction correction, but no direct comparison with prior methods is reported; the design motivation is to resolve right-of-way conflicts in dynamic elevator scenes.",
+            "takeaways": "EleNav is applicable to scenarios where robots share elevators with humans in multi-floor buildings, such as service robots in hotels, offices, and hospitals. Required hardware includes cameras, LiDAR, and a wheeled-legged robot platform (e.g., Unitree A2-W), with data conditions of diverse simulated worlds and real-trajectory replays. Before real-world deployment, robustness must be validated under more complex pedestrian flows, different elevator layouts, and long-term operation. If these conditions are met, the method could enhance courteous navigation in crowds."
+          }
+        }
+      },
+      "id": "2612.07016",
+      "original_title": "EleNav: Sim-to-Real Social Navigation in Dynamic Elevator Scenes with a Code World Model",
+      "original_summary": "Embodied agents are moving from the laboratory into the open human world, making courteous navigation among people a defining requirement for human-robot coexistence. Elevators, which robots must share with people to serve multi-floor buildings, pose this requirement at its most demanding: within a narrow doorway and a fleeting time window, a robot must resolve right-of-way conflicts with exiting, entering, and crossing pedestrians. We present EleNav, which learns such courtesy entirely in simulation and transfers it zero-shot to a real robot. A code world model generates the worlds in which an interaction-aware action-chunk policy learns to reason jointly about pedestrians, doors, and scene geometry from camera and LiDAR, and at deployment predicts pedestrian motion to correct unsafe actions before execution. Across 480 simulated test worlds, EleNav achieves a 94.6 +/- 1.0% success rate and a 94.7 +/- 0.8% social compliance rate, outperforming ACT, Diffusion Policy, and Flow Matching; in 480 real-trajectory replays, its success rate is 91.7% versus 77.1-85.4%. On a wheeled-legged Unitree A2-W among people in a real elevator lobby, it succeeds in 56 of 60 trials (93.3%).",
+      "url": "https://arxiv.org/abs/2612.07016v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-04T07:45:31+00:00",
+      "authors": [
+        "Yitong Li",
+        "Zhen Luo",
+        "Luyang Mei",
+        "Jinchuan Zhang",
+        "Ziquan Lan",
+        "Wanyu Li",
+        "Xincheng Tang",
+        "Wenkang Hu",
+        "Lai Jiang",
+        "Zhengjie Shu",
+        "Ruigang Yang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.07016v1",
+      "figure": {
+        "path": "./data/2026-12-08/figures/2612.07016.webp",
+        "caption": "Fig. 1: EleNav, trained only in simulation, in mixed flow at an elevator: in simulation (top) and in the real world on a Unitree A2-W (bottom). Left: a boarder walks up, and the robot backs off and waits while a passenger exits and the boarder boards. Right: it boards last. Faded copies are earlier moments; ribbons show motion on the floor. Teal: robot; orange: passenger; violet: boarder. Top: a recorded test episode re-rendered in Isaac Sim (cut-away view), not a replay of the real run. Bottom: composites of one real run in one fixed view; heads, notices, and boards are blurred."
+      },
+      "code_url": null,
+      "project_url": "https://li-yitong.github.io/EleNav/",
+      "pdf_url": "https://arxiv.org/pdf/2612.07016"
+    },
+    {
+      "title": "AutoStageRL：从单段人类视频到跨形态长程移动操作",
+      "summary": "AutoStageRL 用一段人类视频和机器人描述，自动生成分阶段奖励并训练强化学习策略，让四足机械臂 B1Z1、人形机器人 G1 和轮式机械臂 CURI 三类平台完成长程移动操作任务。视觉语言模型把任务拆成子任务并为每段写奖励，奖励检查与技能连续性约束弥补了首次生成奖励大多无法训练的问题。在取物抬升、开抽屉和搬运放置任务上，成功率 68.1%–98.6%，而 Eureka 式基线和专家设计奖励均未完成任务。",
+      "lede": "一段人类视频加一份机器人描述，就能为不同形态的机器人自动生成分阶段奖励并训练长程移动操作策略。",
+      "tags": [
+        "移动操作",
+        "强化学习",
+        "视觉语言模型"
+      ],
+      "sections": {
+        "background": "为移动操作训练强化学习策略通常需要专家手工设计奖励，即使单个技能也很耗时。长程任务更麻烦：专家要么写一个复杂奖励，要么拆成子任务逐段写奖励，还要防止新奖励破坏已学技能，并且每换一种机器人都要重做一遍。",
+        "conclusion": "作者在三类平台上验证：四足机械臂 B1Z1、人形机器人 G1 和轮式机械臂 CURI，每个任务只用一段人类视频，三类平台共享。在取物抬升、开抽屉、搬运放置任务上，AutoStageRL 达到 68.1%–98.6% 的成功率；Eureka 式基线和专家设计奖励均未完成任何任务。材料还指出，视觉语言模型首次生成的子任务奖励中约 95% 不提供学习信号。",
+        "method": "输入是一段人类视频、任务观测和机器人描述。视觉语言模型先把长程任务拆成阶段，从视频中读出任务意图，并为每个阶段写奖励；随后一个策略在机器人预训练全身控制器之上按顺序学习各阶段。由于首次生成的子任务奖励约 95% 无法训练，系统在训练前用奖励检查筛掉不可训练的奖励，并用技能连续性约束让早期阶段学到的技能在后续阶段继续获得奖励。已验证的改进来自这两项机制，使自动生成的奖励变得可用。",
+        "takeaways": "若有一套预训练全身控制器、一段任务人类视频和对应机器人描述，这套流程可尝试迁移到四足、人形或轮式操作平台的新长程任务。落地前仍需验证奖励检查对更多任务和形态的覆盖度，以及技能连续性约束在阶段间存在强干扰时是否仍有效。材料只报告了三类平台和三类任务的仿真或实验设定，真机长期自主运行、感知噪声和安全性尚未验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "AutoStageRL：从单段人类视频到跨形态长程移动操作",
+          "summary": "AutoStageRL 用一段人类视频和机器人描述，自动生成分阶段奖励并训练强化学习策略，让四足机械臂 B1Z1、人形机器人 G1 和轮式机械臂 CURI 三类平台完成长程移动操作任务。视觉语言模型把任务拆成子任务并为每段写奖励，奖励检查与技能连续性约束弥补了首次生成奖励大多无法训练的问题。在取物抬升、开抽屉和搬运放置任务上，成功率 68.1%–98.6%，而 Eureka 式基线和专家设计奖励均未完成任务。",
+          "lede": "一段人类视频加一份机器人描述，就能为不同形态的机器人自动生成分阶段奖励并训练长程移动操作策略。",
+          "tags": [
+            "移动操作",
+            "强化学习",
+            "视觉语言模型"
+          ],
+          "sections": {
+            "background": "为移动操作训练强化学习策略通常需要专家手工设计奖励，即使单个技能也很耗时。长程任务更麻烦：专家要么写一个复杂奖励，要么拆成子任务逐段写奖励，还要防止新奖励破坏已学技能，并且每换一种机器人都要重做一遍。",
+            "conclusion": "作者在三类平台上验证：四足机械臂 B1Z1、人形机器人 G1 和轮式机械臂 CURI，每个任务只用一段人类视频，三类平台共享。在取物抬升、开抽屉、搬运放置任务上，AutoStageRL 达到 68.1%–98.6% 的成功率；Eureka 式基线和专家设计奖励均未完成任何任务。材料还指出，视觉语言模型首次生成的子任务奖励中约 95% 不提供学习信号。",
+            "method": "输入是一段人类视频、任务观测和机器人描述。视觉语言模型先把长程任务拆成阶段，从视频中读出任务意图，并为每个阶段写奖励；随后一个策略在机器人预训练全身控制器之上按顺序学习各阶段。由于首次生成的子任务奖励约 95% 无法训练，系统在训练前用奖励检查筛掉不可训练的奖励，并用技能连续性约束让早期阶段学到的技能在后续阶段继续获得奖励。已验证的改进来自这两项机制，使自动生成的奖励变得可用。",
+            "takeaways": "若有一套预训练全身控制器、一段任务人类视频和对应机器人描述，这套流程可尝试迁移到四足、人形或轮式操作平台的新长程任务。落地前仍需验证奖励检查对更多任务和形态的覆盖度，以及技能连续性约束在阶段间存在强干扰时是否仍有效。材料只报告了三类平台和三类任务的仿真或实验设定，真机长期自主运行、感知噪声和安全性尚未验证。"
+          }
+        },
+        "en": {
+          "title": "AutoStageRL: From Human Video to Long-Horizon Loco-Manipulation Across Embodiments",
+          "summary": "AutoStageRL turns one human video and a robot description into staged rewards and a trained reinforcement learning policy for long-horizon loco-manipulation. A vision-language model decomposes the task into stages and writes a reward per stage, while reward checks and a skill-continuity constraint make the generated rewards trainable. On a quadruped manipulator (B1Z1), a humanoid (G1), and a wheeled manipulator (CURI), it reaches 68.1–98.6% success on pick-and-lift, drawer opening, and carry-and-place, whereas Eureka-style baselines and an expert-designed reward never complete a task.",
+          "lede": "One human video plus a robot description can automatically produce staged rewards and train long-horizon loco-manipulation policies across robot embodiments.",
+          "tags": [
+            "loco-manipulation",
+            "reinforcement learning",
+            "vision-language model"
+          ],
+          "sections": {
+            "background": "Training a reinforcement learning policy for loco-manipulation usually requires an expert to hand-design a reward, which is slow even for one skill. Long-horizon tasks are harder: the expert must write a complicated reward or split the task into sub-tasks with a reward for each, keep new rewards from undoing earlier skills, and redo everything for every new robot.",
+            "conclusion": "The authors evaluate on three embodiments: a quadruped manipulator (B1Z1), a humanoid (G1), and a wheeled manipulator (CURI), with one human video per task shared by all three. AutoStageRL reaches 68.1–98.6% success on pick-and-lift, drawer opening, and carry-and-place, while Eureka-style baselines and an expert-designed reward never complete a task. The material also reports that about 95% of the vision-language model's first-attempt sub-task rewards give no learning signal.",
+            "method": "The input is one human video, task observations, and a robot description. A vision-language model decomposes the long-horizon task into stages, reads the task intent from the video, and writes a reward for each stage; one policy then learns the stages in sequence on top of the robot's pretrained whole-body controller. Because about 95% of first-attempt sub-task rewards are untrainable, reward checks reject them before training and a skill-continuity constraint keeps earlier-stage skills rewarded in later stages. The verified improvement comes from these two mechanisms making generated rewards usable.",
+            "takeaways": "Given a pretrained whole-body controller, one task video, and a robot description, the pipeline could be tried on new long-horizon tasks for quadruped, humanoid, or wheeled manipulator platforms. Before deployment, it still needs validation of how well reward checks cover more tasks and embodiments, and whether the skill-continuity constraint holds when stages strongly interfere. The material reports only three embodiments and three tasks in its experimental setting; long-term real-world autonomy, perception noise, and safety remain unverified."
+          }
+        }
+      },
+      "id": "2612.06980",
+      "original_title": "AutoStageRL: From Human Video to Long-Horizon Loco-Manipulation Across Embodiments",
+      "original_summary": "Training a reinforcement learning (RL) policy for loco-manipulation requires an expert to shape a reward, a slow process even for a single skill. Long-horizon tasks are even harder: the expert must either write a complicated reward or divide the task into sub-tasks, write a reward for each, and keep each new reward from undoing the skills learned before it, and must redo all of it for every new robot. We present AutoStageRL, which turns one human video and a robot description into a trained policy for any type of embodiment. A vision-language model (VLM) decomposes a long-horizon task into stages (sub-tasks), reads the task's intent from the human video, and writes a reward for each stage, and one policy learns the stages in sequence on top of the robot's pretrained whole-body controller. Because 95% of the VLM's first-attempt sub-task rewards give no learning signal, two mechanisms make the generated rewards usable: reward checks reject untrainable rewards before any training, and a skill-continuity constraint keeps skills acquired in earlier stages rewarded in later stages. We show it on three types of embodiment, a quadruped manipulator (B1Z1), a humanoid (G1), and a wheeled manipulator (CURI), with one human video per task shared by all three. AutoStageRL reaches a 68.1-98.6% success rate on pick-and-lift, drawer opening, and carry-and-place, whereas Eureka-style baselines and an expert-designed reward never complete a task. With AutoStageRL, different embodiments can be taught a new task using only a human video, task observations, and a robot description.",
+      "url": "https://arxiv.org/abs/2612.06980v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-04T07:09:20+00:00",
+      "authors": [
+        "Andrew Ting Yan Li",
+        "Zhelin Yang",
+        "Quentin Rouxel",
+        "Fei Chen"
+      ],
+      "score": 4,
+      "versioned_id": "2612.06980v1",
+      "figure": {
+        "path": "./data/2026-12-08/figures/2612.06980.webp",
+        "caption": "Fig. 2: AutoStageRL. Once per task, the VLM plans the stages from the video and the robot description; plans that break a structural check or the skill-continuity constraint are returned to it. For each stage, the VLM writes candidate rewards, reward checks reject those that cannot train, a short training run selects one, and the VLM retunes its weights from rollout video. When the stage’s goal is met, its reward is frozen at its written weights and kept for all later stages."
+      },
+      "code_url": "https://github.com/papers0314/AutoStageRL",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06980"
+    },
+    {
+      "title": "一种简单的世界动作模型",
+      "summary": "研究提出 FAR（特征到动作回归），一种简单快速的世界动作模型（WAM）方案：冻结预训练视觉编码器，仅用 L1 损失从视觉特征直接回归动作块，单次前向生成动作，无需未来想象或迭代去噪。在 LIBERO 上达 98.50% 成功率，RoboTwin 2.0 上达 93.00%，与领先 WAM 相当；真实传送带抓取任务中，6.0 cm/s 下成功率 60%，而 FastWAM 与 π_{0.5} 为 0%。H100 上中位延迟为 LIBERO 5.70 ms、RoboTwin 2.0 5.72 ms（不含 I/O）。",
+      "lede": "冻结视觉特征加一个 L1 回归头，单次前向出动作块——FAR 用极简方案在 LIBERO、RoboTwin 2.0 和真实传送带上取得有竞争力的结果。",
+      "tags": [
+        "世界动作模型",
+        "机器人操作",
+        "视觉特征回归"
+      ],
+      "sections": {
+        "background": "现有世界动作模型（WAM）通常借助视觉世界建模，从当前观测引导动作预测。在训练中见过的任务上做下一动作块预测时，已有方法往往依赖下游视觉微调、未来想象和迭代动作去噪，把预训练视觉模型改造成机器人策略。这些机制是否必要尚不清楚，也带来额外计算与训练复杂度。",
+        "conclusion": "实验表明，良好的预训练视觉特征本身已足够。FAR 在 LIBERO 上取得 98.50% 成功率，在 RoboTwin 2.0 上取得 93.00%，与领先 WAM 相当。真实传送带抓取任务中，FAR 在 6.0 cm/s 下成功率为 60%，FastWAM 与 π_{0.5} 均为 0%。加速后最快配置在 H100 上的中位延迟为 LIBERO 5.70 ms、RoboTwin 2.0 5.72 ms（不含 I/O）。这些结论限于材料报告的训练中已见任务设定。",
+        "method": "输入是当前观测经预训练视觉编码器提取的特征，编码器在训练中保持冻结。核心模块是一个轻量回归头，仅用 L1 损失把冻结视觉特征直接映射为动作块，单次前向完成预测。方法不做未来图像想象，也不进行迭代动作去噪，因此训练与推理流程显著简化。作者用七种预训练视觉编码器实现 FAR，并在 LIBERO、RoboTwin 2.0 和真实传送带抓取任务上验证；改进主要来自冻结特征加直接回归这一简洁设计，而非新增复杂模块。",
+        "takeaways": "FAR 适合训练中已见任务上的快速动作块预测，例如分拣、传送带抓取等对延迟敏感的产线场景。部署需要预训练视觉编码器、任务演示数据以及可加速的推理硬件；材料中 H100 延迟数据不含 I/O，真实控制链路时延仍需实测。若要扩展到新任务或开放环境，还需验证冻结特征与直接回归是否仍足够，以及是否需要微调或世界建模。真实传送带结果仅在 6.0 cm/s 设定下报告，其他速度与物体条件尚待验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "一种简单的世界动作模型",
+          "summary": "研究提出 FAR（特征到动作回归），一种简单快速的世界动作模型（WAM）方案：冻结预训练视觉编码器，仅用 L1 损失从视觉特征直接回归动作块，单次前向生成动作，无需未来想象或迭代去噪。在 LIBERO 上达 98.50% 成功率，RoboTwin 2.0 上达 93.00%，与领先 WAM 相当；真实传送带抓取任务中，6.0 cm/s 下成功率 60%，而 FastWAM 与 π_{0.5} 为 0%。H100 上中位延迟为 LIBERO 5.70 ms、RoboTwin 2.0 5.72 ms（不含 I/O）。",
+          "lede": "冻结视觉特征加一个 L1 回归头，单次前向出动作块——FAR 用极简方案在 LIBERO、RoboTwin 2.0 和真实传送带上取得有竞争力的结果。",
+          "tags": [
+            "世界动作模型",
+            "机器人操作",
+            "视觉特征回归"
+          ],
+          "sections": {
+            "background": "现有世界动作模型（WAM）通常借助视觉世界建模，从当前观测引导动作预测。在训练中见过的任务上做下一动作块预测时，已有方法往往依赖下游视觉微调、未来想象和迭代动作去噪，把预训练视觉模型改造成机器人策略。这些机制是否必要尚不清楚，也带来额外计算与训练复杂度。",
+            "conclusion": "实验表明，良好的预训练视觉特征本身已足够。FAR 在 LIBERO 上取得 98.50% 成功率，在 RoboTwin 2.0 上取得 93.00%，与领先 WAM 相当。真实传送带抓取任务中，FAR 在 6.0 cm/s 下成功率为 60%，FastWAM 与 π_{0.5} 均为 0%。加速后最快配置在 H100 上的中位延迟为 LIBERO 5.70 ms、RoboTwin 2.0 5.72 ms（不含 I/O）。这些结论限于材料报告的训练中已见任务设定。",
+            "method": "输入是当前观测经预训练视觉编码器提取的特征，编码器在训练中保持冻结。核心模块是一个轻量回归头，仅用 L1 损失把冻结视觉特征直接映射为动作块，单次前向完成预测。方法不做未来图像想象，也不进行迭代动作去噪，因此训练与推理流程显著简化。作者用七种预训练视觉编码器实现 FAR，并在 LIBERO、RoboTwin 2.0 和真实传送带抓取任务上验证；改进主要来自冻结特征加直接回归这一简洁设计，而非新增复杂模块。",
+            "takeaways": "FAR 适合训练中已见任务上的快速动作块预测，例如分拣、传送带抓取等对延迟敏感的产线场景。部署需要预训练视觉编码器、任务演示数据以及可加速的推理硬件；材料中 H100 延迟数据不含 I/O，真实控制链路时延仍需实测。若要扩展到新任务或开放环境，还需验证冻结特征与直接回归是否仍足够，以及是否需要微调或世界建模。真实传送带结果仅在 6.0 cm/s 设定下报告，其他速度与物体条件尚待验证。"
+          }
+        },
+        "en": {
+          "title": "A Simple World Action Model",
+          "summary": "The study introduces FAR (feature-to-action regression), a simple and fast world action model (WAM) recipe: freeze pretrained visual encoders and regress action chunks directly from visual features with only an L1 loss, generating actions in one forward pass without future imagination or iterative denoising. It reaches 98.50% success on LIBERO and 93.00% on RoboTwin 2.0, comparable to leading WAMs; on real-world conveyor grasping at 6.0 cm/s it achieves 60% success versus 0% for FastWAM and π_{0.5}. Median H100 latency is 5.70 ms on LIBERO and 5.72 ms on RoboTwin 2.0 (I/O excluded).",
+          "lede": "Frozen visual features plus an L1 regression head, producing action chunks in one forward pass—FAR achieves competitive results on LIBERO, RoboTwin 2.0, and a real conveyor with a minimal recipe.",
+          "tags": [
+            "world action model",
+            "robotic manipulation",
+            "visual feature regression"
+          ],
+          "sections": {
+            "background": "Existing world action models (WAMs) use visual world modeling to guide action prediction from current observations. For next-action-chunk prediction on tasks seen during training, prior methods often rely on downstream visual fine-tuning, future imagination, and iterative action denoising to turn pretrained vision models into robot policies. Whether these mechanisms are necessary is unclear, and they add computational and training complexity.",
+            "conclusion": "Experiments show that good pretrained visual features suffice. FAR achieves 98.50% success on LIBERO and 93.00% on RoboTwin 2.0, comparable to leading WAMs. On real-world conveyor grasping, FAR reaches 60% success at 6.0 cm/s, while FastWAM and π_{0.5} both achieve 0%. With hardware acceleration, the fastest configurations show median H100 latency of 5.70 ms on LIBERO and 5.72 ms on RoboTwin 2.0 (I/O excluded). These conclusions are limited to the training-seen task setting reported in the material.",
+            "method": "The input is features extracted from current observations by a pretrained visual encoder, which stays frozen during training. The core module is a lightweight regression head that maps frozen visual features directly to action chunks using only an L1 loss, completing prediction in a single forward pass. The method performs no future image imagination and no iterative action denoising, greatly simplifying training and inference. The authors implement FAR with seven pretrained visual encoders and evaluate it on LIBERO, RoboTwin 2.0, and real-world conveyor grasping; the gains come from the simple frozen-feature plus direct-regression design rather than added complex modules.",
+            "takeaways": "FAR suits fast action-chunk prediction on training-seen tasks, such as sorting and conveyor grasping in latency-sensitive production lines. Deployment requires a pretrained visual encoder, task demonstration data, and accelerable inference hardware; the reported H100 latencies exclude I/O, so real control-loop latency still needs measurement. Extending to new tasks or open environments requires verifying whether frozen features and direct regression remain sufficient, or whether fine-tuning or world modeling is needed. The real conveyor results are reported only at 6.0 cm/s; other speeds and object conditions remain to be validated."
+          }
+        }
+      },
+      "id": "2612.07966",
+      "original_title": "A Simple World Action Model",
+      "original_summary": "World action models (WAMs) use visual world modeling to guide action prediction from current observations. In the setting of next-action-chunk prediction on tasks seen during training, existing WAMs often use downstream visual fine-tuning, future imagination, and iterative action denoising to turn pretrained vision models into robot policies. But are these mechanisms necessary? We show that good pretrained visual features suffice. We introduce FAR (feature-to-action regression), a simple and fast WAM recipe that regresses actions directly from frozen visual features using only an $L_1$ loss. It generates action chunks in one forward pass without future imagination and keeps the vision backbones fixed during training. We implement FAR with seven pretrained visual encoders and evaluate it on LIBERO, RoboTwin 2.0, and real-world conveyor grasping tasks. Our best configurations achieve 98.50% success on LIBERO and 93.00% on RoboTwin 2.0, comparable to leading WAMs. On real-world conveyor grasping tasks, FAR achieves 60% success at 6.0 cm/s, compared with 0% for FastWAM and $π_{0.5}$. Thanks to FAR's algorithmic simplicity and hardware acceleration, our fastest configurations achieve median H100 latencies of 5.70 ms on LIBERO and 5.72 ms on RoboTwin 2.0 (I/O excluded). To our knowledge, in this setting, FAR is one of the simplest and fastest (when hardware accelerated) WAM recipes to date, with highly competitive performance. Project page: https://haodong2000.github.io/FAR/",
+      "url": "https://arxiv.org/abs/2612.07966v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-04T18:55:57+00:00",
+      "authors": [
+        "Haodong Li",
+        "Shaoteng Liu",
+        "Wei Huang",
+        "Tianyu Wang",
+        "Chongjian Ge",
+        "Shuai Yang",
+        "Chenzhi Liu",
+        "Zanyi Wang",
+        "Xi Chen",
+        "Xiaojuan Qi",
+        "Yukang Chen",
+        "Zhe Lin",
+        "Manmohan Chandraker"
+      ],
+      "score": 4,
+      "versioned_id": "2612.07966v1",
+      "figure": {
+        "path": "./data/2026-12-08/figures/2612.07966.webp",
+        "caption": "Figure 3: Qualitative comparison on real-world dynamic grasping. Left: Both FAR variants lift and retain the moving cup (speed: 4.5 cm/s), whereas FastWAM [38] and π0.5 [16] leave it toppled on the conveyor. Right: FAR’s low latency enables its growing advantage as conveyor speed increases. All methods replan from current observations. Longer delays therefore lead to larger displacements before action execution, especially at higher conveyor speeds. Raw video recordings are provided in our supplementary material."
+      },
+      "attention": {
+        "github_stars": 12,
+        "github_url": "https://github.com/adobe-research/asimplewam"
+      },
+      "code_url": null,
+      "project_url": "https://haodong2000.github.io/FAR/",
+      "pdf_url": "https://arxiv.org/pdf/2612.07966"
+    },
+    {
+      "title": "学习特技驾驶以实现安全自主的敏捷机动",
+      "summary": "本文提出 proLearner，一个安全强化学习框架，像专业驾驶员一样通过教练指令、在接近最优的安全动作带内、分阶段进行特技级车辆控制。将车辆控制问题建模为约束马尔可夫决策过程（CMDP），并用最大熵软演员-评论家（SAC）策略求解。SAC 的支持集受教练指令限制，并通过仅模型迁移的方式串联独立指定的阶段环境，因为单一课程在摩擦极限处很脆弱。贡献包括：带教练限制动作支持的 CMDP/SAC 公式、在有界摩擦带下具有安全性和样本效率保证的专业先验，以及在独立指定环境间仅迁移训练模型的多阶段课程。在 CARLA 仿真和真实车辆上评估了 90° 和 180° 平行漂移停车。在标称摩擦下，留出的 90° 停车在 50 次试验中达到 100% 成功率；干净的 180° 停车在摩擦扫描中达到约 83%；训练在 5.5 米车位中达到约 92% 成功率，平均终端误差 0.28 米 / 2.2°。接受的策略通过建模的轮胎-道路摩擦范围内的最坏情况测试进行认证。",
+      "lede": "proLearner 框架通过教练限制的强化学习，在仿真和真实车辆上实现了安全特技驾驶，90° 漂移停车成功率达 100%。",
+      "tags": [
+        "安全强化学习",
+        "自动驾驶",
+        "特技驾驶"
+      ],
+      "sections": {
+        "background": "在摩擦极限附近进行敏捷车辆控制（如漂移停车）对自动驾驶安全构成挑战。传统方法难以在保证安全的同时实现特技级机动，而强化学习虽具潜力，但面临样本效率低、安全性难以保证以及课程学习在极限条件下脆弱等问题。本文旨在解决如何安全、高效地学习特技驾驶策略，并确保其在真实摩擦变化下的可靠性。",
+        "conclusion": "实验表明，proLearner 在 CARLA 仿真和真实车辆上均能有效学习漂移停车技能。在标称摩擦下，留出的 90° 停车任务 50 次试验成功率达 100%；在摩擦扫描中，干净的 180° 停车任务成功率约 83%；训练在 5.5 米车位中达到约 92% 成功率，平均终端误差为 0.28 米和 2.2°。接受的策略通过建模摩擦范围内的最坏情况测试认证，证明了方法在安全性和性能上的有效性。",
+        "method": "该方法将车辆控制建模为约束马尔可夫决策过程（CMDP），并采用最大熵软演员-评论家（SAC）策略求解。SAC 的动作支持集受教练指令限制，确保策略在接近最优的安全动作带内探索。通过仅迁移模型的方式，将独立指定的阶段环境串联成多阶段课程，避免单一课程在摩擦极限处的脆弱性。专业先验在有界摩擦带下提供了安全性和样本效率保证。已验证的改进来自教练限制的动作支持和多阶段课程设计，这些设计共同提升了学习的安全性和效率。",
+        "takeaways": "该研究为自动驾驶中的敏捷安全机动提供了新思路，可应用于紧急避障、赛道驾驶等场景。实际部署需要高精度车辆动力学模型和摩擦估计，以及能够执行特技动作的线控车辆平台。距离真机部署还需在更广泛的摩擦条件和动态环境中验证策略的鲁棒性，并确保最坏情况认证在实际传感器噪声下的有效性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "学习特技驾驶以实现安全自主的敏捷机动",
+          "summary": "本文提出 proLearner，一个安全强化学习框架，像专业驾驶员一样通过教练指令、在接近最优的安全动作带内、分阶段进行特技级车辆控制。将车辆控制问题建模为约束马尔可夫决策过程（CMDP），并用最大熵软演员-评论家（SAC）策略求解。SAC 的支持集受教练指令限制，并通过仅模型迁移的方式串联独立指定的阶段环境，因为单一课程在摩擦极限处很脆弱。贡献包括：带教练限制动作支持的 CMDP/SAC 公式、在有界摩擦带下具有安全性和样本效率保证的专业先验，以及在独立指定环境间仅迁移训练模型的多阶段课程。在 CARLA 仿真和真实车辆上评估了 90° 和 180° 平行漂移停车。在标称摩擦下，留出的 90° 停车在 50 次试验中达到 100% 成功率；干净的 180° 停车在摩擦扫描中达到约 83%；训练在 5.5 米车位中达到约 92% 成功率，平均终端误差 0.28 米 / 2.2°。接受的策略通过建模的轮胎-道路摩擦范围内的最坏情况测试进行认证。",
+          "lede": "proLearner 框架通过教练限制的强化学习，在仿真和真实车辆上实现了安全特技驾驶，90° 漂移停车成功率达 100%。",
+          "tags": [
+            "安全强化学习",
+            "自动驾驶",
+            "特技驾驶"
+          ],
+          "sections": {
+            "background": "在摩擦极限附近进行敏捷车辆控制（如漂移停车）对自动驾驶安全构成挑战。传统方法难以在保证安全的同时实现特技级机动，而强化学习虽具潜力，但面临样本效率低、安全性难以保证以及课程学习在极限条件下脆弱等问题。本文旨在解决如何安全、高效地学习特技驾驶策略，并确保其在真实摩擦变化下的可靠性。",
+            "conclusion": "实验表明，proLearner 在 CARLA 仿真和真实车辆上均能有效学习漂移停车技能。在标称摩擦下，留出的 90° 停车任务 50 次试验成功率达 100%；在摩擦扫描中，干净的 180° 停车任务成功率约 83%；训练在 5.5 米车位中达到约 92% 成功率，平均终端误差为 0.28 米和 2.2°。接受的策略通过建模摩擦范围内的最坏情况测试认证，证明了方法在安全性和性能上的有效性。",
+            "method": "该方法将车辆控制建模为约束马尔可夫决策过程（CMDP），并采用最大熵软演员-评论家（SAC）策略求解。SAC 的动作支持集受教练指令限制，确保策略在接近最优的安全动作带内探索。通过仅迁移模型的方式，将独立指定的阶段环境串联成多阶段课程，避免单一课程在摩擦极限处的脆弱性。专业先验在有界摩擦带下提供了安全性和样本效率保证。已验证的改进来自教练限制的动作支持和多阶段课程设计，这些设计共同提升了学习的安全性和效率。",
+            "takeaways": "该研究为自动驾驶中的敏捷安全机动提供了新思路，可应用于紧急避障、赛道驾驶等场景。实际部署需要高精度车辆动力学模型和摩擦估计，以及能够执行特技动作的线控车辆平台。距离真机部署还需在更广泛的摩擦条件和动态环境中验证策略的鲁棒性，并确保最坏情况认证在实际传感器噪声下的有效性。"
+          }
+        },
+        "en": {
+          "title": "Learning Stunt Driving for Safe Autonomous Agile Maneuvers",
+          "summary": "We present proLearner, a safe reinforcement learning framework that conducts stunt-level vehicle control the way a professional driver practices: from coach instructions, inside a near-optimal safe action band, through structured phases. We cast the vehicle control problem as a constrained Markov decision process (CMDP) and solve it with a maximum-entropy Soft Actor-Critic (SAC) policy. The SAC support is restricted by coach instructions, and we chain independently specified phase environments with model transfer only, because a single curriculum is brittle at the friction limit. The contributions are a CMDP/SAC formulation with coach-restricted action support, a professional prior with safety and sample-efficiency guarantees under a bounded friction band, and a multi-phase curriculum that transfers only the trained model between independently specified environments. We evaluate 90° and 180° parallel drift-parks in CARLA simulations and also on a real vehicle. Held-out 90° parks reach 100% success on 50 trials at nominal friction; clean 180° parks reach about 83% across a friction sweep; and training reaches about 92% success with 0.28 m / 2.2° mean terminal error in a 5.5 m slot. Accepted policies are certified by a worst-case test over the modeled tire-road friction range.",
+          "lede": "The proLearner framework enables safe stunt driving through coach-restricted reinforcement learning, achieving 100% success in 90° drift parking on both simulation and a real vehicle.",
+          "tags": [
+            "Safe Reinforcement Learning",
+            "Autonomous Driving",
+            "Stunt Driving"
+          ],
+          "sections": {
+            "background": "Agile vehicle control near the friction limit, such as drift parking, poses safety challenges for autonomous driving. Traditional methods struggle to achieve stunt-level maneuvers while ensuring safety, and reinforcement learning, despite its potential, suffers from low sample efficiency, difficulty in guaranteeing safety, and brittle curricula at the limits. This work aims to safely and efficiently learn stunt driving policies that are reliable under real friction variations.",
+            "conclusion": "Experiments show that proLearner effectively learns drift parking skills in both CARLA simulation and on a real vehicle. At nominal friction, held-out 90° parking achieves 100% success over 50 trials; clean 180° parking reaches about 83% success across a friction sweep; and training reaches about 92% success with 0.28 m / 2.2° mean terminal error in a 5.5 m slot. Accepted policies are certified by a worst-case test over the modeled friction range, demonstrating the method's effectiveness in safety and performance.",
+            "method": "The method formulates vehicle control as a constrained Markov decision process (CMDP) and solves it with a maximum-entropy Soft Actor-Critic (SAC) policy. The SAC action support is restricted by coach instructions, ensuring exploration within a near-optimal safe action band. By transferring only the model, independently specified phase environments are chained into a multi-phase curriculum, avoiding the brittleness of a single curriculum at the friction limit. The professional prior provides safety and sample-efficiency guarantees under a bounded friction band. The validated improvements stem from the coach-restricted action support and the multi-phase curriculum design, which together enhance learning safety and efficiency.",
+            "takeaways": "This research offers new insights for agile and safe maneuvers in autonomous driving, applicable to scenarios such as emergency avoidance and track driving. Practical deployment requires high-precision vehicle dynamics models and friction estimation, as well as a drive-by-wire vehicle platform capable of executing stunt maneuvers. Before real-world deployment, further validation is needed to ensure policy robustness across broader friction conditions and dynamic environments, and to confirm the effectiveness of worst-case certification under real sensor noise."
+          }
+        }
+      },
+      "id": "2612.07925",
+      "original_title": "Learning Stunt Driving for Safe Autonomous Agile Maneuvers",
+      "original_summary": "We present proLearner, a safe reinforcement learning framework that conducts stunt-level vehicle control the way a professional driver practices: from coach instructions, inside a near-optimal safe action band, through structured phases. We cast the vehicle control problem as a constrained Markov decision process (CMDP) and solve it with a maximum-entropy Soft Actor-Critic (SAC) policy. The SAC support is restricted by coach instructions, and we chain independently specified phase environments with model transfer only, because a single curriculum is brittle at the friction limit. The contributions are a CMDP/SAC formulation with coach-restricted action support, a professional prior with safety and sample-efficiency guarantees under a bounded friction band, and a multi-phase curriculum that transfers only the trained model between independently specified environments. We evaluate $90^{\\circ}$ and $180^{\\circ}$ parallel drift-parks in CARLA simulations and also on a real vehicle. Held-out $90^{\\circ}$ parks reach 100% success on 50 trials at nominal friction; clean $180^{\\circ}$ parks reach about 83% across a friction sweep; and training reaches about 92% success with 0.28 m / $2.2^{\\circ}$ mean terminal error in a 5.5 m slot. Accepted policies are certified by a worst-case test over the modeled tire-road friction range.",
+      "url": "https://arxiv.org/abs/2612.07925v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-04T18:29:34+00:00",
+      "authors": [
+        "Aliasghar Arab",
+        "Mohammad Rahimi Goloujeh",
+        "Kiruthiga Shekar",
+        "Jingang Yi"
+      ],
+      "score": 4,
+      "versioned_id": "2612.07925v1",
+      "figure": {
+        "path": "./data/2026-12-08/figures/2612.07925.webp",
+        "caption": "Fig. 5: G-Mini autonomous vehicle test-bed: roof-mounted perception unit, brake and throttle actuators, and modular steering robot."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.07925"
+    }
+  ]
+}

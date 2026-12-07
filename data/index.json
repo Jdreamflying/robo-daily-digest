@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-08",
+      "papers": {
+        "path": "./data/2026-12-08/papers.json",
+        "count": 8,
+        "total_scanned": 62,
+        "lead": "CURRY：面向敏捷全身移动操作的条件视觉残差学习框架"
+      },
+      "news": {
+        "path": "./data/2026-12-08/news.json",
+        "count": 4,
+        "total_scanned": 211,
+        "lead": "伊朗称在霍尔木兹海峡附近捕获一艘曾救援F-16飞行员的美军无人艇"
+      },
+      "infographic": "./data/2026-12-08/infographic.png",
+      "infographic_en": "./data/2026-12-08/infographic.en.png"
+    },
+    {
       "date": "2026-12-07",
       "papers": {
         "path": "./data/2026-12-07/papers.json",
