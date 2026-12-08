@@ -1,0 +1,595 @@
+{
+  "date": "2026-12-09",
+  "total_scanned": 77,
+  "total_new": 77,
+  "total_unique": 69,
+  "paper_target_date": "2026-12-06",
+  "paper_source_date": "2026-12-04",
+  "paper_category": "cs.RO",
+  "previously_published": 8,
+  "scored_count": 69,
+  "qualified_count": 69,
+  "mode": "api",
+  "items": [
+    {
+      "title": "双胞胎知道像素不知道的事：视频生成器作为物理接地的机器人世界模型",
+      "summary": "动作条件视频世界模型通过像素重建学习机器人动力学。然而在操作任务中，物理接触只占图像极小部分：夹爪偏移几毫米就可能使抓取失败，但记录演示只观察到一个执行结果。我们提出TwinWM，在训练时将预训练视频生成器与校准的数字双胞胎配对，测试时仅依赖相机图像和关节动作运行。我们将33B视频音频生成器改造为相机感知的多视角机器人世界模型，通过立体声音频通路注入关节动作。在双胞胎中执行相同动作（包括真实机器人上从未运行的反事实编辑），为稀缺真实数据提供平衡轨迹和真值接触状态，用于双胞胎偏好优化（TwinPO）。TwinPO从预测视图恢复3D夹爪和物体运动，并通过接触加权Flow-DPO更新秩128 LoRA适配器。在AgileX Piper工作单元上，TwinWM相比TwinWM（SFT）将留出放置召回率从48.1%提升至64.8%，真实图像召回率提升五倍（10.0%至50.0%），抓取偏移升力曲线误差降低73%，闭环渲染偏差减半，五策略对双胞胎排名从ρ=0.616提升至0.895。在Interactive World Simulator的四个外部真实机器人基准上，TwinWM在刚性、可变形、颗粒和平面推动任务中持续提升反事实准确性。最后，在仅有33个真实演示的暗光Franka FR3装置上，两阶段双胞胎接地将暗光真实机器人一致性从55.0%提升至85.0%，消除真实初始化闭环错误放置（56.5%至0.0%），双胞胎中策略实现成功率三倍提升（7.1%至21.4%），并解锁统计显著的九策略排名（ρ=0.77，95% CI [0.12, 0.89]）。",
+      "lede": "TwinWM在训练时借助数字双胞胎提供反事实接触监督，测试时仅用相机图像和关节动作，在多个真实机器人基准上提升反事实准确性和策略排名相关性。",
+      "tags": [
+        "机器人世界模型",
+        "视频生成",
+        "数字双胞胎"
+      ],
+      "sections": {
+        "background": "动作条件视频世界模型通过像素重建学习机器人动力学，但在操作任务中物理接触仅占图像极小部分，夹爪毫米级偏移即可导致抓取失败，而真实演示只记录单一执行结果，导致接触状态监督稀缺且不平衡。",
+        "conclusion": "在AgileX Piper工作单元上，TwinWM相比SFT基线将留出放置召回率从48.1%提升至64.8%，真实图像召回率从10.0%提升至50.0%，抓取偏移升力曲线误差降低73%，闭环渲染偏差减半，五策略排名相关性从ρ=0.616提升至0.895；在四个外部真实机器人基准上持续提升反事实准确性；在暗光Franka FR3装置上仅用33个真实演示，将暗光真实机器人一致性从55.0%提升至85.0%，消除真实初始化闭环错误放置（56.5%至0.0%），双胞胎中策略成功率从7.1%提升至21.4%，九策略排名相关性ρ=0.77（95% CI [0.12, 0.89]）。",
+        "method": "TwinWM的输入是相机图像和关节动作。训练时，它将预训练33B视频音频生成器改造为相机感知多视角机器人世界模型，通过立体声音频通路注入关节动作；同时在校准的数字双胞胎中执行相同动作（包括真实机器人未运行的反事实编辑），生成平衡轨迹和真值接触状态。TwinPO从预测视图恢复3D夹爪和物体运动，并利用接触加权Flow-DPO更新秩128 LoRA适配器。测试时仅依赖相机图像和关节动作运行。已验证的改进来自双胞胎提供的反事实监督和接触加权优化。",
+        "takeaways": "TwinWM适用于需要精确接触建模的机器人操作场景，如抓取和放置，但需预先构建校准的数字双胞胎。部署时需相机图像和关节动作输入，训练阶段需双胞胎仿真环境。距离真机部署仍需在更多真实机器人平台和任务上验证泛化性，并评估双胞胎校准误差对性能的影响。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "双胞胎知道像素不知道的事：视频生成器作为物理接地的机器人世界模型",
+          "summary": "动作条件视频世界模型通过像素重建学习机器人动力学。然而在操作任务中，物理接触只占图像极小部分：夹爪偏移几毫米就可能使抓取失败，但记录演示只观察到一个执行结果。我们提出TwinWM，在训练时将预训练视频生成器与校准的数字双胞胎配对，测试时仅依赖相机图像和关节动作运行。我们将33B视频音频生成器改造为相机感知的多视角机器人世界模型，通过立体声音频通路注入关节动作。在双胞胎中执行相同动作（包括真实机器人上从未运行的反事实编辑），为稀缺真实数据提供平衡轨迹和真值接触状态，用于双胞胎偏好优化（TwinPO）。TwinPO从预测视图恢复3D夹爪和物体运动，并通过接触加权Flow-DPO更新秩128 LoRA适配器。在AgileX Piper工作单元上，TwinWM相比TwinWM（SFT）将留出放置召回率从48.1%提升至64.8%，真实图像召回率提升五倍（10.0%至50.0%），抓取偏移升力曲线误差降低73%，闭环渲染偏差减半，五策略对双胞胎排名从ρ=0.616提升至0.895。在Interactive World Simulator的四个外部真实机器人基准上，TwinWM在刚性、可变形、颗粒和平面推动任务中持续提升反事实准确性。最后，在仅有33个真实演示的暗光Franka FR3装置上，两阶段双胞胎接地将暗光真实机器人一致性从55.0%提升至85.0%，消除真实初始化闭环错误放置（56.5%至0.0%），双胞胎中策略实现成功率三倍提升（7.1%至21.4%），并解锁统计显著的九策略排名（ρ=0.77，95% CI [0.12, 0.89]）。",
+          "lede": "TwinWM在训练时借助数字双胞胎提供反事实接触监督，测试时仅用相机图像和关节动作，在多个真实机器人基准上提升反事实准确性和策略排名相关性。",
+          "tags": [
+            "机器人世界模型",
+            "视频生成",
+            "数字双胞胎"
+          ],
+          "sections": {
+            "background": "动作条件视频世界模型通过像素重建学习机器人动力学，但在操作任务中物理接触仅占图像极小部分，夹爪毫米级偏移即可导致抓取失败，而真实演示只记录单一执行结果，导致接触状态监督稀缺且不平衡。",
+            "conclusion": "在AgileX Piper工作单元上，TwinWM相比SFT基线将留出放置召回率从48.1%提升至64.8%，真实图像召回率从10.0%提升至50.0%，抓取偏移升力曲线误差降低73%，闭环渲染偏差减半，五策略排名相关性从ρ=0.616提升至0.895；在四个外部真实机器人基准上持续提升反事实准确性；在暗光Franka FR3装置上仅用33个真实演示，将暗光真实机器人一致性从55.0%提升至85.0%，消除真实初始化闭环错误放置（56.5%至0.0%），双胞胎中策略成功率从7.1%提升至21.4%，九策略排名相关性ρ=0.77（95% CI [0.12, 0.89]）。",
+            "method": "TwinWM的输入是相机图像和关节动作。训练时，它将预训练33B视频音频生成器改造为相机感知多视角机器人世界模型，通过立体声音频通路注入关节动作；同时在校准的数字双胞胎中执行相同动作（包括真实机器人未运行的反事实编辑），生成平衡轨迹和真值接触状态。TwinPO从预测视图恢复3D夹爪和物体运动，并利用接触加权Flow-DPO更新秩128 LoRA适配器。测试时仅依赖相机图像和关节动作运行。已验证的改进来自双胞胎提供的反事实监督和接触加权优化。",
+            "takeaways": "TwinWM适用于需要精确接触建模的机器人操作场景，如抓取和放置，但需预先构建校准的数字双胞胎。部署时需相机图像和关节动作输入，训练阶段需双胞胎仿真环境。距离真机部署仍需在更多真实机器人平台和任务上验证泛化性，并评估双胞胎校准误差对性能的影响。"
+          }
+        },
+        "en": {
+          "title": "A Twin Knows What Pixels Don't: Video Generators as Physically Grounded Robot World Models",
+          "summary": "Action-conditioned video world models learn robot dynamics through pixel reconstruction. In manipulation, however, physical contact occupies only a tiny fraction of the image: shifting a gripper by a few millimeters can turn a grasp into a miss, yet recorded demonstrations observe only a single executed outcome. We present TwinWM, which pairs a pretrained video generator with a calibrated digital twin during training while running purely from camera images and joint actions at test time. We adapt a 33B video-audio generator into a camera-aware multi-view robot world model by injecting joint actions through its stereo audio pathway. Executing identical actions in the twin, including counterfactual edits never run on the real robot, supplies both balanced trajectories under scarce real data and ground-truth contact states for Twin Preference Optimization (TwinPO). TwinPO recovers 3D gripper and object motion from predicted views and updates a rank-128 LoRA adapter via contact-weighted Flow-DPO. On our AgileX Piper workcell, TwinWM outperforms TwinWM (SFT) by raising held-out placement recall from 48.1% to 64.8% and lifting real-image recall fivefold (10.0% to 50.0%), while cutting grasp-offset lift-curve error by 73%, halving closed-loop rendering bias, and raising five-policy ranking against the twin from ρ=0.616 to 0.895. Across four external real-robot benchmarks from Interactive World Simulator, TwinWM consistently improves counterfactual accuracy over rigid, deformable, granular, and planar pushing tasks. Finally, on a dark Franka FR3 rig with only 33 real demonstrations, two-stage twin grounding raises dark real-robot agreement from 55.0% to 85.0%, eliminates real-init closed-loop false placements (56.5% to 0.0%), triples realized policy success in the twin (7.1% to 21.4%), and unlocks statistically significant nine-policy ranking (ρ=0.77, 95% CI [0.12, 0.89]).",
+          "lede": "TwinWM leverages a digital twin during training to provide counterfactual contact supervision, and at test time runs purely from camera images and joint actions, improving counterfactual accuracy and policy ranking correlation on multiple real-robot benchmarks.",
+          "tags": [
+            "robot world models",
+            "video generation",
+            "digital twin"
+          ],
+          "sections": {
+            "background": "Action-conditioned video world models learn robot dynamics through pixel reconstruction, but in manipulation physical contact occupies only a tiny fraction of the image. A millimeter-level gripper shift can turn a grasp into a miss, yet real demonstrations record only a single executed outcome, leading to scarce and imbalanced contact-state supervision.",
+            "conclusion": "On the AgileX Piper workcell, TwinWM improves over the SFT baseline by raising held-out placement recall from 48.1% to 64.8%, real-image recall from 10.0% to 50.0%, cutting grasp-offset lift-curve error by 73%, halving closed-loop rendering bias, and increasing five-policy ranking correlation from ρ=0.616 to 0.895. It consistently improves counterfactual accuracy on four external real-robot benchmarks. On a dark Franka FR3 rig with only 33 real demonstrations, it raises dark real-robot agreement from 55.0% to 85.0%, eliminates real-init closed-loop false placements (56.5% to 0.0%), triples realized policy success in the twin (7.1% to 21.4%), and achieves nine-policy ranking correlation ρ=0.77 (95% CI [0.12, 0.89]).",
+            "method": "TwinWM takes camera images and joint actions as input. During training, it adapts a pretrained 33B video-audio generator into a camera-aware multi-view robot world model by injecting joint actions through its stereo audio pathway; simultaneously, it executes identical actions in a calibrated digital twin, including counterfactual edits never run on the real robot, to generate balanced trajectories and ground-truth contact states. TwinPO recovers 3D gripper and object motion from predicted views and updates a rank-128 LoRA adapter via contact-weighted Flow-DPO. At test time, it runs purely from camera images and joint actions. The verified improvements come from the counterfactual supervision and contact-weighted optimization provided by the twin.",
+            "takeaways": "TwinWM is applicable to robotic manipulation scenarios requiring precise contact modeling, such as grasping and placement, but requires a pre-built calibrated digital twin. Deployment needs camera images and joint actions as input, and training requires a twin simulation environment. Before real-world deployment, generalization must be validated on more real robot platforms and tasks, and the impact of twin calibration errors on performance must be assessed."
+          }
+        }
+      },
+      "id": "2612.08422",
+      "original_title": "A Twin Knows What Pixels Don't: Video Generators as Physically Grounded Robot World Models",
+      "original_summary": "Action-conditioned video world models learn robot dynamics through pixel reconstruction. In manipulation, however, physical contact occupies only a tiny fraction of the image: shifting a gripper by a few millimeters can turn a grasp into a miss, yet recorded demonstrations observe only a single executed outcome. We present TwinWM, which pairs a pretrained video generator with a calibrated digital twin during training while running purely from camera images and joint actions at test time. We adapt a 33B video-audio generator into a camera-aware multi-view robot world model by injecting joint actions through its stereo audio pathway. Executing identical actions in the twin, including counterfactual edits never run on the real robot, supplies both balanced trajectories under scarce real data and ground-truth contact states for Twin Preference Optimization (TwinPO). TwinPO recovers 3D gripper and object motion from predicted views and updates a rank-128 LoRA adapter via contact-weighted Flow-DPO. On our AgileX Piper workcell, TwinWM outperforms TwinWM (SFT) by raising held-out placement recall from 48.1% to 64.8% and lifting real-image recall fivefold (10.0% to 50.0%), while cutting grasp-offset lift-curve error by 73%, halving closed-loop rendering bias, and raising five-policy ranking against the twin from $ρ=0.616$ to 0.895. Across four external real-robot benchmarks from Interactive World Simulator, TwinWM consistently improves counterfactual accuracy over rigid, deformable, granular, and planar pushing tasks. Finally, on a dark Franka FR3 rig with only 33 real demonstrations, two-stage twin grounding raises dark real-robot agreement from 55.0% to 85.0%, eliminates real-init closed-loop false placements (56.5% to 0.0%), triples realized policy success in the twin (7.1% to 21.4%), and unlocks statistically significant nine-policy ranking ($ρ=0.77$, 95% CI $[0.12, 0.89]$).",
+      "url": "https://arxiv.org/abs/2612.08422v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-04T23:29:36+00:00",
+      "authors": [
+        "Chen Chen",
+        "Chaonan Ji",
+        "Hanzhuo Huang",
+        "Xiaoqiang Liu",
+        "Guoxin Zhang",
+        "Pengfei Wan"
+      ],
+      "score": 4,
+      "versioned_id": "2612.08422v1",
+      "figure": null,
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.08422"
+    },
+    {
+      "title": "从少量示范到整张桌面：面向VLA策略空间泛化的主动噪声图",
+      "summary": "视觉-语言-动作（VLA）策略具备广泛的操控能力，但物体位置的简单变化就可能显著降低其表现。作者观察到，空间偏移会干扰策略的早期动作，使机器人无法进入其已学操控技能能够成功的状态。对于π_{0.5}这类基于流的VLA，动作由采样噪声生成，不同噪声初始化会导致明显不同的行为。由此提出AIMS-VLA：把少量人类示范转化为可复用的噪声票据，并用贝叶斯主动探索学习其空间有效性。每条示范被蒸馏为紧凑的两阶段噪声干预，在恢复标准高斯噪声采样前将冻结策略引导至有利的交互状态；短探索性 rollout 测量各选项的接近误差，形成关于空间接近可达性的共享高斯过程后验；知识梯度策略据此选择预期覆盖增益最高的放置位置，仅在无选项可达目标时请求新示范。部署时，地图直接为目标位置选择基础策略或某张票据，无需探索试验。在LIBERO的密集可行放置网格和零件位置变化的真实拆解任务上评估，模拟与真机分别将π_{0.5}的全任务成功率提升56.00和52.22个百分点，平均每任务新增示范少于6条。",
+      "lede": "少量人类示范能变成可复用的噪声干预，让冻结的VLA策略在整张桌面上找到合适的起步方式。",
+      "tags": [
+        "视觉-语言-动作策略",
+        "空间泛化",
+        "贝叶斯主动探索"
+      ],
+      "sections": {
+        "background": "VLA策略虽能执行多种操控任务，却对物体摆放位置敏感：位置稍变，策略早期动作就可能偏离，机器人因此到不了已学技能能够奏效的状态。对基于流的VLA（如π_{0.5}）而言，动作从采样噪声出发生成，不同噪声初值会带来差异明显的行为，这提示可以从噪声干预入手改善空间泛化。难点在于：为每个新位置重新收集示范代价高，而少量示范能否迁移到未见位置尚不清楚。",
+        "conclusion": "在LIBERO的密集可行放置网格上，AIMS-VLA将π_{0.5}的全任务成功率提升56.00个百分点；在零件位置变化的真实拆解任务上提升52.22个百分点，平均每任务新增示范少于6条。结论表明，从少量示范提取的噪声干预可跨未见物体位置复用，且部署时无需探索性试验。上述提升限于材料报告的仿真与真机设定。",
+        "method": "输入是少量人类示范和冻结的流式VLA策略π_{0.5}。每条示范被蒸馏成一个紧凑的两阶段噪声干预（噪声票据）：先以该干预把策略导向有利的交互状态，再恢复标准高斯噪声采样继续执行。系统用短探索性 rollout 测量每个选项的接近误差，汇总为关于空间接近可达性的共享高斯过程后验；知识梯度策略依据后验挑选预期覆盖增益最高的放置位置进行测试，仅当所有选项都到不了目标时才请求新示范，当新增放置不再值得其成本时停止探索。已验证的改进来自这些可复用噪声票据与主动选点的结合，部署时地图直接为目标位置选择基础策略或某张票据。",
+        "takeaways": "在桌面分拣、装配或拆解等物体位置频繁变化的场景，若已有冻结的流式VLA策略和少量人类示范，可尝试用该方法构建空间噪声地图以减少逐点重采集。所需条件包括能执行短 rollout 的真机或仿真环境、可记录接近误差的评估方式，以及按需请求示范的交互流程。距离更广泛真机部署仍需验证：在更多任务类型、更大桌面范围与不同物体下的泛化，以及探索成本与示范预算的权衡。实测结论仅限材料报告的LIBERO与真实拆解设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "从少量示范到整张桌面：面向VLA策略空间泛化的主动噪声图",
+          "summary": "视觉-语言-动作（VLA）策略具备广泛的操控能力，但物体位置的简单变化就可能显著降低其表现。作者观察到，空间偏移会干扰策略的早期动作，使机器人无法进入其已学操控技能能够成功的状态。对于π_{0.5}这类基于流的VLA，动作由采样噪声生成，不同噪声初始化会导致明显不同的行为。由此提出AIMS-VLA：把少量人类示范转化为可复用的噪声票据，并用贝叶斯主动探索学习其空间有效性。每条示范被蒸馏为紧凑的两阶段噪声干预，在恢复标准高斯噪声采样前将冻结策略引导至有利的交互状态；短探索性 rollout 测量各选项的接近误差，形成关于空间接近可达性的共享高斯过程后验；知识梯度策略据此选择预期覆盖增益最高的放置位置，仅在无选项可达目标时请求新示范。部署时，地图直接为目标位置选择基础策略或某张票据，无需探索试验。在LIBERO的密集可行放置网格和零件位置变化的真实拆解任务上评估，模拟与真机分别将π_{0.5}的全任务成功率提升56.00和52.22个百分点，平均每任务新增示范少于6条。",
+          "lede": "少量人类示范能变成可复用的噪声干预，让冻结的VLA策略在整张桌面上找到合适的起步方式。",
+          "tags": [
+            "视觉-语言-动作策略",
+            "空间泛化",
+            "贝叶斯主动探索"
+          ],
+          "sections": {
+            "background": "VLA策略虽能执行多种操控任务，却对物体摆放位置敏感：位置稍变，策略早期动作就可能偏离，机器人因此到不了已学技能能够奏效的状态。对基于流的VLA（如π_{0.5}）而言，动作从采样噪声出发生成，不同噪声初值会带来差异明显的行为，这提示可以从噪声干预入手改善空间泛化。难点在于：为每个新位置重新收集示范代价高，而少量示范能否迁移到未见位置尚不清楚。",
+            "conclusion": "在LIBERO的密集可行放置网格上，AIMS-VLA将π_{0.5}的全任务成功率提升56.00个百分点；在零件位置变化的真实拆解任务上提升52.22个百分点，平均每任务新增示范少于6条。结论表明，从少量示范提取的噪声干预可跨未见物体位置复用，且部署时无需探索性试验。上述提升限于材料报告的仿真与真机设定。",
+            "method": "输入是少量人类示范和冻结的流式VLA策略π_{0.5}。每条示范被蒸馏成一个紧凑的两阶段噪声干预（噪声票据）：先以该干预把策略导向有利的交互状态，再恢复标准高斯噪声采样继续执行。系统用短探索性 rollout 测量每个选项的接近误差，汇总为关于空间接近可达性的共享高斯过程后验；知识梯度策略依据后验挑选预期覆盖增益最高的放置位置进行测试，仅当所有选项都到不了目标时才请求新示范，当新增放置不再值得其成本时停止探索。已验证的改进来自这些可复用噪声票据与主动选点的结合，部署时地图直接为目标位置选择基础策略或某张票据。",
+            "takeaways": "在桌面分拣、装配或拆解等物体位置频繁变化的场景，若已有冻结的流式VLA策略和少量人类示范，可尝试用该方法构建空间噪声地图以减少逐点重采集。所需条件包括能执行短 rollout 的真机或仿真环境、可记录接近误差的评估方式，以及按需请求示范的交互流程。距离更广泛真机部署仍需验证：在更多任务类型、更大桌面范围与不同物体下的泛化，以及探索成本与示范预算的权衡。实测结论仅限材料报告的LIBERO与真实拆解设定。"
+          }
+        },
+        "en": {
+          "title": "From a Few Demos to the Whole Table: Active Noise Maps for Spatial Generalization of VLA Policies",
+          "summary": "Vision-language-action (VLA) policies offer broad manipulation capabilities, yet even simple changes in object placement can sharply degrade performance. The authors observe that spatial shifts can disrupt the policy's early actions, preventing the robot from reaching states where its learned skills succeed. For flow-based VLAs such as π_{0.5}, actions are generated from sampled noise, and different noise initializations lead to markedly different behaviors. This motivates AIMS-VLA, which turns a few human demonstrations into reusable noise tickets and learns their spatial effectiveness through Bayesian active exploration. Each demonstration is distilled into a compact two-phase noise intervention that steers the frozen policy toward a favorable interaction state before standard Gaussian noise sampling resumes. Short exploratory rollouts measure each option's approach error and inform a shared Gaussian-process posterior over spatial approach reachability. Guided by this posterior, a knowledge-gradient strategy selects placements with the highest expected coverage gain, tests available options, and requests demonstrations only when none reaches the target. Exploration stops when further placements no longer justify their cost. At deployment, the maps select the base policy or a ticket for the target location without exploratory trials. Evaluated on dense grids of feasible placements in LIBERO and on real-world disassembly with varying part positions, the method improves the full-task success rate of π_{0.5} by 56.00 and 52.22 percentage points in simulation and on a real robot, respectively, with fewer than six new demonstrations per task on average.",
+          "lede": "A few human demonstrations become reusable noise interventions, helping a frozen VLA policy find a good start across the whole table.",
+          "tags": [
+            "vision-language-action policies",
+            "spatial generalization",
+            "Bayesian active exploration"
+          ],
+          "sections": {
+            "background": "VLA policies can perform a variety of manipulation tasks but are sensitive to where objects are placed: a small spatial shift can derail the policy's early actions, so the robot never reaches states where its learned skills succeed. For flow-based VLAs such as π_{0.5}, actions are generated from sampled noise, and different noise initializations produce markedly different behaviors, suggesting noise interventions as a lever for spatial generalization. The difficulty is that collecting demonstrations for every new placement is costly, and it is unclear whether a few demonstrations can transfer to unseen locations.",
+            "conclusion": "On dense grids of feasible placements in LIBERO, AIMS-VLA improves the full-task success rate of π_{0.5} by 56.00 percentage points; on real-world disassembly with varying part positions it improves by 52.22 percentage points, with fewer than six new demonstrations per task on average. The results indicate that noise interventions distilled from a few demonstrations can be reused across unseen object locations, and that deployment requires no exploratory trials. These gains are limited to the simulation and real-robot settings reported in the material.",
+            "method": "The inputs are a few human demonstrations and a frozen flow-based VLA policy, π_{0.5}. Each demonstration is distilled into a compact two-phase noise intervention (a noise ticket): the intervention first steers the policy toward a favorable interaction state, after which standard Gaussian noise sampling resumes. Short exploratory rollouts measure each option's approach error and are aggregated into a shared Gaussian-process posterior over spatial approach reachability; a knowledge-gradient strategy then selects placements with the highest expected coverage gain, tests available options, and requests a new demonstration only when none reaches the target, stopping when further placements no longer justify their cost. The verified improvement comes from combining these reusable noise tickets with active placement selection; at deployment, the maps choose the base policy or a ticket for the target location.",
+            "takeaways": "In settings such as tabletop sorting, assembly, or disassembly where object positions change frequently, a frozen flow-based VLA policy plus a few human demonstrations may allow building a spatial noise map instead of re-collecting data for every placement. Required conditions include an environment for short rollouts (real or simulated), a way to record approach error, and a workflow that can request demonstrations on demand. Broader real-world deployment still needs validation of generalization across more task types, larger table areas, and different objects, as well as the trade-off between exploration cost and demonstration budget. The measured conclusions are limited to the LIBERO and real-world disassembly settings reported in the material."
+          }
+        }
+      },
+      "id": "2612.08215",
+      "original_title": "From a Few Demos to the Whole Table: Active Noise Maps for Spatial Generalization of VLA Policies",
+      "original_summary": "Vision-language-action (VLA) policies exhibit broad manipulation capabilities, yet even simple changes in object placement can sharply degrade their performance. A key observation is that spatial shifts can disrupt the policy's early actions, preventing the robot from reaching states where its learned manipulation skills can succeed. For flow-based VLAs such as $π_{0.5}$, actions are generated from sampled noise, and different noise initializations can lead to markedly different behaviors. This inspires the central idea behind our work: can we identify effective noise interventions from just a few demonstrations and reuse them across unseen object locations? We introduce AIMS-VLA, a framework that transforms a few human demonstrations into reusable noise tickets and learns their spatial effectiveness through Bayesian active exploration. Each demonstration is distilled into a compact, two-phase noise intervention that steers the frozen policy toward a favorable interaction state before standard Gaussian noise sampling resumes. Short exploratory rollouts measure each option's approach error, informing a shared Gaussian-process posterior over spatial approach reachability. Guided by this posterior, a knowledge-gradient strategy selects placements with the highest expected coverage gain, tests available options, and requests demonstrations only when none reaches the target. Exploration stops when further placements no longer justify their cost. At deployment, the maps select the base policy or a ticket for the target location without exploratory trials. We evaluate AIMS-VLA on dense grids of feasible placements across LIBERO and on real-world disassembly with varying part positions. Our method improves the full-task success rate of $π_{0.5}$ by 56.00 and 52.22 percentage points in simulation and on a real robot, respectively, with fewer than six new demonstrations per task on average.",
+      "url": "https://arxiv.org/abs/2612.08215v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-04T19:07:25+00:00",
+      "authors": [
+        "Jiurun Song",
+        "Chang Liu",
+        "Davood Soleymanzadeh",
+        "Minghui Zheng",
+        "Xiao Liang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.08215v1",
+      "figure": {
+        "path": "./data/2026-12-09/figures/2612.08215.webp",
+        "caption": "Figure 4: Real-robot disassembly. (a) Constrained parts. (b) CPU Fan, GPU, and RAM removal in sequence. Colors identify the base policy and tickets in maps of predicted approach reachability."
+      },
+      "code_url": null,
+      "project_url": "https://9r-song.github.io/aims-vla/",
+      "pdf_url": "https://arxiv.org/pdf/2612.08215"
+    },
+    {
+      "title": "STIER：面向机器人学习的立体锚定、身份感知度量级四维手部第一人称重建",
+      "summary": "STIER 是一套离线处理流程，用微调后的视觉语言模型在第一人称立体视频中选出佩戴者的手，跨时间跟踪，并把时序手部重建锚定到立体估计的尺度与位置上，从而得到度量级准确的手部运动标注。在 HOT3D、UmeTrack 和 SHOW3D 上，绝对 MPJPE 相对各数据集最佳基线平均降低 43.8%；在三项真机任务中，用 STIER 重建运动训练的策略平均成功率达到两个单目基线的 2.7 倍。",
+      "lede": "STIER 用立体几何约束和身份感知跟踪，把第一人称视频变成度量级准确的手部运动标注，并在三个数据集和三项真机任务上验证了精度与策略成功率。",
+      "tags": [
+        "第一人称手部重建",
+        "立体视觉",
+        "机器人学习"
+      ],
+      "sections": {
+        "background": "机器人学习需要大量带可靠动作监督的示范数据，但遥操作采集成本高。第一人称视频是可扩展的经验来源，前提是能从中得到准确的手部运动标注。单目重建在绝对手部尺度和深度上存在歧义，而这两项对空间落地的机器人操作很关键；标定过的立体视角能提供几何约束，但还需要一个统一框架，在跨视角、跨时间保持佩戴者手部身份关联，并兼容不同设备。",
+        "conclusion": "在 HOT3D、UmeTrack 和 SHOW3D 三个数据集上，STIER 的绝对 MPJPE 相对各数据集最佳基线平均降低 43.8%。在三项真机任务中，使用 STIER 重建运动训练的策略平均成功率达到两个单目基线的 2.7 倍。这些结果说明，立体锚定与身份感知的结合能同时改善手部重建的度量精度和下游策略表现；结论限于材料报告的这些数据集与真机任务设定。",
+        "method": "输入是标定立体相机采集的第一人称视频。流程先用微调后的视觉语言模型判断画面中哪双手属于佩戴者，并在时间上持续跟踪，解决跨视角、跨时间的身份关联。随后对每帧做手部重建，再把时序重建结果锚定到立体估计提供的绝对尺度与位置上，消除单目在尺度和深度上的歧义。已验证的改进来自这两步组合：身份选择保证跟踪对象正确，立体锚定提供度量约束；材料未报告与旧方法在相同设定下的逐项对照，因此改进来源按设计动机说明。",
+        "takeaways": "若已有标定立体相机和第一人称采集设备，这套流程可把日常操作视频转成带度量尺度的手部动作标注，用于训练操作策略，降低遥操作采集成本。它面向离线处理，不要求实时，适合先积累数据再训练的场景。距离更广泛真机部署，还需验证在更多设备、更多佩戴者和不同光照条件下的身份跟踪与尺度稳定性，并确认下游策略能迁移到新任务和新机器人平台；现有实测结论仅覆盖材料报告的三项真机任务。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "STIER：面向机器人学习的立体锚定、身份感知度量级四维手部第一人称重建",
+          "summary": "STIER 是一套离线处理流程，用微调后的视觉语言模型在第一人称立体视频中选出佩戴者的手，跨时间跟踪，并把时序手部重建锚定到立体估计的尺度与位置上，从而得到度量级准确的手部运动标注。在 HOT3D、UmeTrack 和 SHOW3D 上，绝对 MPJPE 相对各数据集最佳基线平均降低 43.8%；在三项真机任务中，用 STIER 重建运动训练的策略平均成功率达到两个单目基线的 2.7 倍。",
+          "lede": "STIER 用立体几何约束和身份感知跟踪，把第一人称视频变成度量级准确的手部运动标注，并在三个数据集和三项真机任务上验证了精度与策略成功率。",
+          "tags": [
+            "第一人称手部重建",
+            "立体视觉",
+            "机器人学习"
+          ],
+          "sections": {
+            "background": "机器人学习需要大量带可靠动作监督的示范数据，但遥操作采集成本高。第一人称视频是可扩展的经验来源，前提是能从中得到准确的手部运动标注。单目重建在绝对手部尺度和深度上存在歧义，而这两项对空间落地的机器人操作很关键；标定过的立体视角能提供几何约束，但还需要一个统一框架，在跨视角、跨时间保持佩戴者手部身份关联，并兼容不同设备。",
+            "conclusion": "在 HOT3D、UmeTrack 和 SHOW3D 三个数据集上，STIER 的绝对 MPJPE 相对各数据集最佳基线平均降低 43.8%。在三项真机任务中，使用 STIER 重建运动训练的策略平均成功率达到两个单目基线的 2.7 倍。这些结果说明，立体锚定与身份感知的结合能同时改善手部重建的度量精度和下游策略表现；结论限于材料报告的这些数据集与真机任务设定。",
+            "method": "输入是标定立体相机采集的第一人称视频。流程先用微调后的视觉语言模型判断画面中哪双手属于佩戴者，并在时间上持续跟踪，解决跨视角、跨时间的身份关联。随后对每帧做手部重建，再把时序重建结果锚定到立体估计提供的绝对尺度与位置上，消除单目在尺度和深度上的歧义。已验证的改进来自这两步组合：身份选择保证跟踪对象正确，立体锚定提供度量约束；材料未报告与旧方法在相同设定下的逐项对照，因此改进来源按设计动机说明。",
+            "takeaways": "若已有标定立体相机和第一人称采集设备，这套流程可把日常操作视频转成带度量尺度的手部动作标注，用于训练操作策略，降低遥操作采集成本。它面向离线处理，不要求实时，适合先积累数据再训练的场景。距离更广泛真机部署，还需验证在更多设备、更多佩戴者和不同光照条件下的身份跟踪与尺度稳定性，并确认下游策略能迁移到新任务和新机器人平台；现有实测结论仅覆盖材料报告的三项真机任务。"
+          }
+        },
+        "en": {
+          "title": "STIER: Stereo-Anchored, Identity-Aware Metric 4D Hand Egocentric Reconstruction for Robot Learning",
+          "summary": "STIER is an offline pipeline that uses a fine-tuned vision-language model to select the wearer's hands in egocentric stereo video, tracks them over time, and anchors temporal hand reconstructions to stereo estimates of scale and position, yielding metric-accurate hand-motion annotations. On HOT3D, UmeTrack, and SHOW3D, it reduces absolute MPJPE by 43.8% on average relative to the best baseline per dataset; across three real-robot tasks, policies trained with STIER-reconstructed motion reach 2.7 times the average success rate of two monocular baselines.",
+          "lede": "STIER combines stereo geometric constraints with identity-aware tracking to turn egocentric video into metric-accurate hand-motion annotations, validated on three datasets and three real-robot tasks for both accuracy and policy success.",
+          "tags": [
+            "egocentric hand reconstruction",
+            "stereo vision",
+            "robot learning"
+          ],
+          "sections": {
+            "background": "Robot learning needs large amounts of demonstrations with reliable action supervision, but teleoperation is costly to collect. Egocentric video is a scalable source of experience, provided accurate hand-motion annotations can be extracted. Monocular reconstruction is ambiguous in absolute hand scale and depth, which matter for spatially grounded robot manipulation; calibrated stereo views supply geometric constraints, but a unified framework is still needed to maintain wearer-hand association across views and time while supporting different devices.",
+            "conclusion": "On HOT3D, UmeTrack, and SHOW3D, STIER reduces absolute MPJPE by 43.8% on average relative to the best baseline per dataset. Across three real-robot tasks, policies trained with STIER-reconstructed motion reach 2.7 times the average success rate of two monocular baselines. These results indicate that combining stereo anchoring with identity awareness improves both metric hand-reconstruction accuracy and downstream policy performance; the conclusions are limited to the datasets and real-robot tasks reported in the material.",
+            "method": "The input is egocentric video captured by calibrated stereo cameras. A fine-tuned vision-language model first decides which hands in the frame belong to the wearer and tracks them over time, resolving identity association across views and time. Each frame then undergoes hand reconstruction, and the temporal reconstructions are anchored to the absolute scale and position provided by stereo estimates, removing monocular ambiguity in scale and depth. The validated improvement comes from this combination: identity selection keeps tracking on the correct hands, and stereo anchoring supplies metric constraints; the material reports no item-by-item comparison against prior methods under identical settings, so the source of improvement is stated as design motivation.",
+            "takeaways": "Given calibrated stereo cameras and an egocentric capture setup, this pipeline can turn everyday manipulation video into hand-motion annotations with metric scale for training manipulation policies, reducing teleoperation collection cost. It is designed for offline processing rather than real time, fitting scenarios where data is accumulated first and policies are trained later. Broader real-robot deployment still requires validating identity tracking and scale stability across more devices, more wearers, and varied lighting, and confirming that downstream policies transfer to new tasks and robot platforms; the reported empirical conclusions cover only the three real-robot tasks in the material."
+          }
+        }
+      },
+      "id": "2612.07222",
+      "original_title": "STIER: Stereo-Anchored, Identity-Aware Metric 4D Hand Egocentric Reconstruction for Robot Learning",
+      "original_summary": "Scaling robot learning requires diverse demonstrations with reliable action supervision, yet teleoperation remains costly. Egocentric videos offer a scalable source of experience, but their use requires accurate hand-motion annotations. Monocular recovery is ambiguous in absolute hand scale and depth, which are important for spatially grounded robot manipulation. Calibrated stereo views provide geometric constraints. A unified framework must also maintain wearer-hand association across views and time while supporting different devices. We present STIER, an offline pipeline that uses a fine-tuned vision-language model to select the wearer's hands, tracks them over time, and anchors temporal hand reconstructions to stereo estimates of scale and position. Experiments on HOT3D, UmeTrack, and SHOW3D demonstrate a 43.8% average reduction in absolute MPJPE over the best baseline per dataset. Across three real-robot tasks, policies trained with STIER-reconstructed motion achieve 2.7 times the average success rate of the two monocular baselines.",
+      "url": "https://arxiv.org/abs/2612.07222v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-04T10:21:10+00:00",
+      "authors": [
+        "Yuanfan Xu",
+        "Zhehao Xu",
+        "Shurui Zheng",
+        "Chendianer Feng",
+        "Jiesen Zhao",
+        "Kunyang Lin",
+        "Feng Gao",
+        "Chao Yu"
+      ],
+      "score": 4,
+      "versioned_id": "2612.07222v1",
+      "figure": {
+        "path": "./data/2026-12-09/figures/2612.07222.webp",
+        "caption": "Figure 2: STIER overview. (a) Qwen [35] selects SAM 3 [36] masks for EfficientTAM [37] tracking. (b) Stereo joints 𝐏 anchor MANO [34] joints 𝐐. (c) Refinement yields metric 3D joints, wrist poses, and MANO parameters."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.07222"
+    },
+    {
+      "title": "SlipWM：面向机器人结肠镜的传动感知世界模型",
+      "summary": "在机器人结肠镜中，电机推动插入管并不总能带动头端移动，因为滚轮打滑、轴屈曲或头端接触等隐藏传动状态会削弱推力。该研究基于公开数据集（包含指令、电机编码器、内窥镜视频和电磁跟踪的头端位置）发现，在全指令推进的秒数中有21%头端移动不足2毫米。为此提出SlipWM，一种从数秒光流、编码器和指令推断隐藏状态的两阶段扩散世界模型：先预测图像运动，再预测头端轨迹。无需跟踪器即可作为虚拟传感器，提前一秒预测停滞，AUC达0.93（新停滞0.88），优于同编码器分类器及光流和特权EM基线。",
+      "lede": "机器人结肠镜中，电机转动不等于头端前进。SlipWM从光流、编码器和指令中推断隐藏传动状态，无需跟踪器即可提前预测停滞。",
+      "tags": [
+        "机器人结肠镜",
+        "世界模型",
+        "传动感知"
+      ],
+      "sections": {
+        "background": "机器人结肠镜依靠电机推动柔性插入管，但传动链中的滚轮打滑、轴屈曲或头端接触等隐藏状态会导致指令与头端实际运动脱节。在公开数据集中，21%的全指令推进秒数里头端移动不足2毫米，而电机仍正常转动。这种传动失效难以直接观测，给精准控制和安全操作带来挑战。",
+        "conclusion": "SlipWM作为无需头端跟踪器的虚拟传感器，在留出片段上提前一秒预测停滞的AUC为0.93，新停滞为0.88，优于同编码器分类器、光流和特权EM基线。在停滞稀少的采集集上训练的模型能预测其他集多数停滞的头端推进；微调的4B参数视频世界模型在有无EM历史时分别达到76%和86%。当新集无EM片段时，SlipWM预测29%的停滞推进（视频模型43%），并将这些集留出片段的停滞AUC从0.82提升至0.92。",
+        "method": "SlipWM的输入是数秒的光流、电机编码器读数和指令序列，用于推断滚轮打滑等隐藏传动状态。它采用两阶段扩散采样：第一阶段根据历史预测相机将看到的图像运动，第二阶段以该运动为条件生成头端轨迹。由于第一阶段不依赖电磁跟踪器，模型可从无EM的片段中适应新采集集；当训练中停滞稀少且无此类片段时，通过滑移增强（从记录推进中构造反事实停滞）补充缺失工况。已验证的改进来自两阶段扩散结构和滑移增强对隐藏状态的建模。",
+        "takeaways": "SlipWM可作为一种虚拟传感器，在无头端跟踪器的机器人结肠镜系统中提前预警传动停滞，提升操作安全性。部署需要内窥镜视频、电机编码器和指令流，训练阶段可借助EM跟踪数据，但推理时无需跟踪器。若要在真实临床环境中应用，还需在更多设备、患者解剖结构和传动磨损条件下验证泛化性，并确认实时性与失效保护机制的可靠性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "SlipWM：面向机器人结肠镜的传动感知世界模型",
+          "summary": "在机器人结肠镜中，电机推动插入管并不总能带动头端移动，因为滚轮打滑、轴屈曲或头端接触等隐藏传动状态会削弱推力。该研究基于公开数据集（包含指令、电机编码器、内窥镜视频和电磁跟踪的头端位置）发现，在全指令推进的秒数中有21%头端移动不足2毫米。为此提出SlipWM，一种从数秒光流、编码器和指令推断隐藏状态的两阶段扩散世界模型：先预测图像运动，再预测头端轨迹。无需跟踪器即可作为虚拟传感器，提前一秒预测停滞，AUC达0.93（新停滞0.88），优于同编码器分类器及光流和特权EM基线。",
+          "lede": "机器人结肠镜中，电机转动不等于头端前进。SlipWM从光流、编码器和指令中推断隐藏传动状态，无需跟踪器即可提前预测停滞。",
+          "tags": [
+            "机器人结肠镜",
+            "世界模型",
+            "传动感知"
+          ],
+          "sections": {
+            "background": "机器人结肠镜依靠电机推动柔性插入管，但传动链中的滚轮打滑、轴屈曲或头端接触等隐藏状态会导致指令与头端实际运动脱节。在公开数据集中，21%的全指令推进秒数里头端移动不足2毫米，而电机仍正常转动。这种传动失效难以直接观测，给精准控制和安全操作带来挑战。",
+            "conclusion": "SlipWM作为无需头端跟踪器的虚拟传感器，在留出片段上提前一秒预测停滞的AUC为0.93，新停滞为0.88，优于同编码器分类器、光流和特权EM基线。在停滞稀少的采集集上训练的模型能预测其他集多数停滞的头端推进；微调的4B参数视频世界模型在有无EM历史时分别达到76%和86%。当新集无EM片段时，SlipWM预测29%的停滞推进（视频模型43%），并将这些集留出片段的停滞AUC从0.82提升至0.92。",
+            "method": "SlipWM的输入是数秒的光流、电机编码器读数和指令序列，用于推断滚轮打滑等隐藏传动状态。它采用两阶段扩散采样：第一阶段根据历史预测相机将看到的图像运动，第二阶段以该运动为条件生成头端轨迹。由于第一阶段不依赖电磁跟踪器，模型可从无EM的片段中适应新采集集；当训练中停滞稀少且无此类片段时，通过滑移增强（从记录推进中构造反事实停滞）补充缺失工况。已验证的改进来自两阶段扩散结构和滑移增强对隐藏状态的建模。",
+            "takeaways": "SlipWM可作为一种虚拟传感器，在无头端跟踪器的机器人结肠镜系统中提前预警传动停滞，提升操作安全性。部署需要内窥镜视频、电机编码器和指令流，训练阶段可借助EM跟踪数据，但推理时无需跟踪器。若要在真实临床环境中应用，还需在更多设备、患者解剖结构和传动磨损条件下验证泛化性，并确认实时性与失效保护机制的可靠性。"
+          }
+        },
+        "en": {
+          "title": "SlipWM: A Transmission-Aware World Model for Robotic Colonoscopy",
+          "summary": "In robotic colonoscopy, motor commands do not always translate into tip motion because hidden transmission states such as roller slip, shaft buckling, or tip contact can absorb the push. Using a public dataset with commands, motor encoders, endoscopic video, and electromagnetically tracked tip, the study finds that in 21% of seconds with full push commands the tip moves less than 2 mm while the motor turns normally. SlipWM is a two-stage diffusion world model that infers the hidden state from a few seconds of optical flow, encoders, and commands, first predicting image motion and then tip trajectory. It serves as a virtual sensor without a tip tracker, predicting stalls one second ahead with an AUC of 0.93 (0.88 for new stalls), outperforming a same-encoder classifier and optical-flow and privileged EM baselines.",
+          "lede": "In robotic colonoscopy, motor rotation does not guarantee tip advancement. SlipWM infers hidden transmission states from optical flow, encoders, and commands to predict stalls ahead without a tracker.",
+          "tags": [
+            "robotic colonoscopy",
+            "world model",
+            "transmission-aware"
+          ],
+          "sections": {
+            "background": "Robotic colonoscopy relies on motors pushing a flexible insertion tube, but hidden transmission states like roller slip, shaft buckling, or tip contact decouple commands from actual tip motion. In the public dataset, 21% of seconds with full push commands show less than 2 mm tip movement while the motor turns at its usual speed. Such transmission failures are hard to observe directly, challenging precise control and safe operation.",
+            "conclusion": "As a virtual sensor without a tip tracker, SlipWM predicts stalls one second ahead on held-out episodes with an AUC of 0.93 (0.88 for new stalls), outperforming a same-encoder classifier and optical-flow and privileged EM baselines. Models trained on acquisition sets with rare stalls predict tip advance for most stalls in other sets; a fine-tuned 4B-parameter video world model achieves 76% with EM history and 86% without. With episodes of new sets without EM, SlipWM predicts advance for 29% of stalls (43% for the video model) and raises stall AUC on held-out episodes from 0.82 to 0.92.",
+            "method": "SlipWM takes a few seconds of optical flow, motor encoder readings, and command sequences as input to infer hidden transmission states such as roller slip. It samples the future in two diffusion stages: first predicting the image motion the camera will see, then generating the tip trajectory conditioned on that motion. Because the first stage needs no electromagnetic tracker, the model adapts to new acquisition sets from episodes without EM; when stalls are rare in training and no such episodes exist, slip augmentation (counterfactual stalls made from recorded pushes) supplies the missing regime. The validated improvements stem from the two-stage diffusion structure and slip augmentation for modeling hidden states.",
+            "takeaways": "SlipWM can act as a virtual sensor to warn of transmission stalls ahead of time in robotic colonoscopy systems without a tip tracker, improving safety. Deployment requires endoscopic video, motor encoders, and command streams; EM tracking data can aid training but is not needed at inference. For clinical use, generalization must be validated across more devices, patient anatomies, and transmission wear conditions, and real-time performance and fail-safe mechanisms must be confirmed."
+          }
+        }
+      },
+      "id": "2612.08226",
+      "original_title": "SlipWM: A Transmission-Aware World Model for Robotic Colonoscopy",
+      "original_summary": "A world model can follow a command faithfully and still be wrong about a flexible robot: between the motor that pushes the insertion tube of an endoscope and the camera at its tip lies a hidden transmission state, such as roller slip, shaft buckling or tip contact, that decides whether a push moves the tip at all. We study this problem on a public robotic colonoscopy dataset that records commands, motor encoders, endoscopic video and an electromagnetically (EM) tracked tip, and use the tracker as physical ground truth for what each command did. In 21% of the seconds in which the robot pushes at full command, the tip moves less than 2 mm while the motor turns at its usual speed. We propose SlipWM, a world model that infers the hidden state from a few seconds of optical flow, encoders and commands, and samples the future in two stages with diffusion: first the image motion the camera will see, then the tip trajectory given it. Because its first stage needs no tracker, it adapts to a new acquisition set from episodes without EM; when stalls are rare in training and no such episodes exist, slip augmentation, counterfactual stalls made from recorded pushes, supplies the missing regime. Used as a virtual sensor that needs no tip tracker at deployment, it predicts stalls one second ahead on held-out episodes with an AUC of 0.93 (0.88 for new stalls), ahead of a classifier with the same encoder and of optical-flow and privileged EM baselines. Models trained on acquisition sets in which stalls are rare predict tip advance for most stalls in other sets; a fine-tuned 4B-parameter video world model does so for 76% of them with the EM history as input and 86% without it. With episodes of the new sets without EM, SlipWM predicts advance for 29% of the stalls, against 43% for the video model, and raises the stall AUC on held-out episodes of these sets from 0.82 to 0.92.",
+      "url": "https://arxiv.org/abs/2612.08226v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-04T19:19:34+00:00",
+      "authors": [
+        "Tuan-Anh Le",
+        "Anh Mai Vu",
+        "Son Thai Ly",
+        "Vishal M. Patel",
+        "Farshid Alambeigi",
+        "Hien Van Nguyen"
+      ],
+      "score": 4,
+      "versioned_id": "2612.08226v1",
+      "figure": {
+        "path": "./data/2026-12-09/figures/2612.08226.webp",
+        "caption": "Figure 2: Overview of SlipWM. Top: per 15 Hz step, optical-flow statistics, encoder changes and commands are embedded and read by a GRU over the last 3.2 s; its final state is the transmission latent zt. Bottom: the observation denoiser Gθ first samples the optical flow of the next 2 s, F^t, which needs only video to train and therefore also learns from unlabeled episodes of a new acquisition set. Each of the 30 future steps is a token of the noisy tip motion Yσ, the commands to be tested Ut and the sampled flow; conditioned on zt through a token ct, an EDM [41] transformer denoises them in 18 Heun steps into K=32 tip trajectories, which give the stall probability. EM supervises training and scores predictions but is never an input; during training, slip augmentation scales the flow and the targets of some pure pushes by η (orange). Frames, flow and samples are real, from the advancing second (A) of Fig. 9; the flow image spans 1/3 s."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.08226"
+    },
+    {
+      "title": "JAM：面向视觉机器人控制的联合嵌入预测动作模型",
+      "summary": "JAM 是一种面向多视角、语言引导机器人控制的联合嵌入预测动作模型。它把每次观测编码为单个状态 token，在观测历史上做因果建模，并用转移损失与动作损失端到端训练，使同一表征同时服务动力学预测与控制。部署时，0.09B 策略仅凭 RGB 观测和语言指令闭环生成动作块，无需本体感知输入；每块单次前向比 pi0.5 和 Fast-WAM 分别快 10.1 倍和 20.1 倍，在 LIBERO 上平均成功率达 98.4%；0.37B 变体在 RoboTwin 2.0 上平均成功率为 84.64%。",
+      "lede": "JAM 把动力学预测与控制统一到同一嵌入空间，用单次前向生成动作块，在 LIBERO 上达到 98.4% 平均成功率，并显著快于 pi0.5 与 Fast-WAM。",
+      "tags": [
+        "机器人操作",
+        "视觉机器人控制",
+        "世界模型"
+      ],
+      "sections": {
+        "background": "世界动作模型（WAM）通过预测演示中观测如何演变，为机器人控制提供时间监督。现有方法通常把预测目标固定在某个视觉表征空间，或依赖昂贵的基于采样的视觉目标规划，而不是直接的语言引导控制；这使表征与下游控制脱节，部署效率也受限。",
+        "conclusion": "JAM 在 LIBERO 上取得 98.4% 平均成功率；0.09B 策略每动作块单次前向，比 pi0.5 快 10.1 倍、比 Fast-WAM 快 20.1 倍。0.37B 变体在 RoboTwin 2.0 上平均成功率为 84.64%。这些结果限于材料报告的仿真基准设定，尚未给出真机验证。",
+        "method": "输入是多视角 RGB 观测历史和语言指令，每次观测被编码成一个状态 token，供因果预测器在历史上建模。模型用转移损失和动作损失端到端训练，让同一嵌入空间同时承载动力学与控制。共享因果预测器因此兼作世界模型和策略：给定动作段，它预测下一状态转移；给定语言指令，它联合生成动作块并预测相应状态变化。部署时策略闭环输出动作块，每块只需一次前向，且不依赖本体感知输入。",
+        "takeaways": "在需要语言引导、多视角视觉且不便依赖本体感知的桌面操作场景中，JAM 的单 token 状态表征和单次前向动作块生成有潜力降低推理成本；前提是具备多视角 RGB 相机和与任务匹配的演示数据。若要走向真机部署，还需验证真实传感器噪声、标定误差和闭环延迟下的表现，并补充真机成功率与安全性测试。当前 98.4% 和 84.64% 的成功率仅适用于 LIBERO 与 RoboTwin 2.0 的评测设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "JAM：面向视觉机器人控制的联合嵌入预测动作模型",
+          "summary": "JAM 是一种面向多视角、语言引导机器人控制的联合嵌入预测动作模型。它把每次观测编码为单个状态 token，在观测历史上做因果建模，并用转移损失与动作损失端到端训练，使同一表征同时服务动力学预测与控制。部署时，0.09B 策略仅凭 RGB 观测和语言指令闭环生成动作块，无需本体感知输入；每块单次前向比 pi0.5 和 Fast-WAM 分别快 10.1 倍和 20.1 倍，在 LIBERO 上平均成功率达 98.4%；0.37B 变体在 RoboTwin 2.0 上平均成功率为 84.64%。",
+          "lede": "JAM 把动力学预测与控制统一到同一嵌入空间，用单次前向生成动作块，在 LIBERO 上达到 98.4% 平均成功率，并显著快于 pi0.5 与 Fast-WAM。",
+          "tags": [
+            "机器人操作",
+            "视觉机器人控制",
+            "世界模型"
+          ],
+          "sections": {
+            "background": "世界动作模型（WAM）通过预测演示中观测如何演变，为机器人控制提供时间监督。现有方法通常把预测目标固定在某个视觉表征空间，或依赖昂贵的基于采样的视觉目标规划，而不是直接的语言引导控制；这使表征与下游控制脱节，部署效率也受限。",
+            "conclusion": "JAM 在 LIBERO 上取得 98.4% 平均成功率；0.09B 策略每动作块单次前向，比 pi0.5 快 10.1 倍、比 Fast-WAM 快 20.1 倍。0.37B 变体在 RoboTwin 2.0 上平均成功率为 84.64%。这些结果限于材料报告的仿真基准设定，尚未给出真机验证。",
+            "method": "输入是多视角 RGB 观测历史和语言指令，每次观测被编码成一个状态 token，供因果预测器在历史上建模。模型用转移损失和动作损失端到端训练，让同一嵌入空间同时承载动力学与控制。共享因果预测器因此兼作世界模型和策略：给定动作段，它预测下一状态转移；给定语言指令，它联合生成动作块并预测相应状态变化。部署时策略闭环输出动作块，每块只需一次前向，且不依赖本体感知输入。",
+            "takeaways": "在需要语言引导、多视角视觉且不便依赖本体感知的桌面操作场景中，JAM 的单 token 状态表征和单次前向动作块生成有潜力降低推理成本；前提是具备多视角 RGB 相机和与任务匹配的演示数据。若要走向真机部署，还需验证真实传感器噪声、标定误差和闭环延迟下的表现，并补充真机成功率与安全性测试。当前 98.4% 和 84.64% 的成功率仅适用于 LIBERO 与 RoboTwin 2.0 的评测设定。"
+          }
+        },
+        "en": {
+          "title": "JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control",
+          "summary": "JAM is a joint-embedding predictive action model for multi-view, language-guided robot control. It encodes each observation into a single state token for causal modeling over observation history and is trained end-to-end with transition and action losses, so one representation serves both dynamics and control. At deployment, the 0.09B policy generates action chunks in closed loop from RGB observations and language instructions without proprioceptive input; with a single forward pass per chunk, it runs 10.1x and 20.1x faster than pi0.5 and Fast-WAM, respectively, while achieving 98.4% average success on LIBERO. A 0.37B variant reaches 84.64% average success on RoboTwin 2.0.",
+          "lede": "JAM unifies dynamics prediction and control in one embedding space and generates action chunks in a single forward pass, reaching 98.4% average success on LIBERO while running substantially faster than pi0.5 and Fast-WAM.",
+          "tags": [
+            "robot manipulation",
+            "visual robot control",
+            "world models"
+          ],
+          "sections": {
+            "background": "World action models (WAMs) provide temporal supervision for robot control by predicting how observations evolve in demonstrations. Existing approaches commonly predict targets in a fixed visual representation space, or rely on costly sampling-based planning over visual goals rather than direct language-guided control, which can decouple representation from downstream control and limit deployment efficiency.",
+            "conclusion": "JAM achieves 98.4% average success on LIBERO; its 0.09B policy uses a single forward pass per action chunk and runs 10.1x faster than pi0.5 and 20.1x faster than Fast-WAM. A 0.37B variant reaches 84.64% average success on RoboTwin 2.0. These results are limited to the reported simulated benchmark settings, with no real-robot validation reported.",
+            "method": "The input is a history of multi-view RGB observations plus a language instruction, and each observation is encoded into a single state token for a causal predictor to model over the history. JAM is trained end-to-end with transition and action losses, so one embedding space carries both dynamics and control. The shared causal predictor therefore acts as both a world model and a policy: given an action segment it forecasts the next state transition, and given a language instruction it jointly generates an action chunk and predicts the resulting state change. At deployment the policy outputs action chunks in closed loop with one forward pass per chunk and without proprioceptive input.",
+            "takeaways": "For tabletop manipulation that needs language guidance and multi-view vision while avoiding reliance on proprioception, JAM's single-token state representation and one-pass action-chunk generation could reduce inference cost, provided multi-view RGB cameras and task-matched demonstration data are available. Before real-robot deployment, it still needs validation under real sensor noise, calibration error, and closed-loop latency, plus real-robot success and safety testing. The reported 98.4% and 84.64% success rates apply only to the LIBERO and RoboTwin 2.0 evaluation settings."
+          }
+        }
+      },
+      "id": "2612.10944",
+      "original_title": "JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control",
+      "original_summary": "World action models (WAMs) provide temporal supervision for robot control by predicting how observations evolve in demonstrations. Existing approaches, however, commonly predict targets in a fixed visual representation space, or rely on costly sampling-based planning over visual goals rather than direct language-guided control. We introduce JAM, a Joint-Embedding Predictive Action Model for multi-view, language-guided robot control that encodes each observation into a single state token for causal modeling over the observation history. Trained end-to-end with transition and action losses, JAM learns a single representation for both dynamics and control. Within this embedding space, the shared causal predictor serves as both a world model and a control policy. Given an action segment, it forecasts the next state transition; given a language instruction, it jointly generates an action chunk and predicts the resulting state change. At deployment, our 0.09B policy generates action chunks in closed loop from RGB observations and language instructions, without proprioceptive input. With a single forward pass per chunk, it runs 10.1x and 20.1x faster than pi0.5 and Fast-WAM, respectively, while achieving 98.4% average success on LIBERO. On RoboTwin 2.0, a 0.37B variant reaches 84.64% average success.",
+      "url": "https://arxiv.org/abs/2612.10944v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-04T17:50:36+00:00",
+      "authors": [
+        "Yanxu Meng",
+        "Yibin Yan",
+        "Ya Zhang",
+        "Weidi Xie"
+      ],
+      "score": 4,
+      "versioned_id": "2612.10944v1",
+      "figure": {
+        "path": "./data/2026-12-09/figures/2612.10944.webp",
+        "caption": "Figure 3: JAM architecture. A shared causal predictor supports the world model, conditioned on demonstrated actions, and the control policy, conditioned on language. Both predict latent velocities 𝐯^t,s over an interval s (τ for world, T for policy); the policy also produces action chunks. Subspace VISReg regularizes projected features toward a Gaussian distribution, while motion alignment matches scene displacements to image-difference features. Insets show visual aggregation and temporal conditioning."
+      },
+      "code_url": null,
+      "project_url": "https://mengmouxu.github.io/Jam/",
+      "pdf_url": "https://arxiv.org/pdf/2612.10944"
+    },
+    {
+      "title": "LiteVA：面向实时工业操作的紧凑任务条件视觉-动作策略",
+      "summary": "LiteVA 是一个仅 9.54M 参数的任务条件视觉-动作策略，用规范任务 ID 替代自由语言指令，把容量集中在感知与控制上。在冻结的 500 例 RoboTwin 2.0 测试集上成功率为 78.5%，比 SmolVLA 的 30.3% 高 48.2 个百分点，参数少 47 倍；在真实工作台的四个操作任务中 100 次试验成功 67 次，SmolVLA 为 50 次；在 Jetson AGX Orin 上经 TensorRT 构建的仿真任务检查点端到端生成 50 动作块仅需 14.2 ms，比 SmolVLA 的 113.9 ms 快 8 倍，满足 30 Hz 控制器 33.3 ms 的周期。",
+      "lede": "用任务 ID 替代语言指令，9.54M 参数策略在仿真与真实工作台均超过 SmolVLA，并在 Jetson 上满足 30 Hz 实时控制。",
+      "tags": [
+        "视觉-动作策略",
+        "工业机器人操作",
+        "嵌入式实时推理"
+      ],
+      "sections": {
+        "background": "通用视觉-语言-动作（VLA）模型靠数十亿参数实现开放式语言 grounding（将语言指令与视觉场景对应）和跨任务迁移，但工业工作单元通常已由上游调度器指定任务，这种语言 grounding 是冗余的，控制器只需把视觉与本体感知观测映射为动作。大模型还带来参数与推理延迟负担，难以满足实时控制周期。",
+        "conclusion": "在冻结的 500 例 RoboTwin 2.0 测试集上，LiteVA 成功率为 78.5%，比 SmolVLA 的 30.3% 高 48.2 个百分点，参数少 47 倍。真实工作台四个操作任务中，LiteVA 在 100 次试验中成功 67 次，SmolVLA 为 50 次。Jetson AGX Orin 上 TensorRT 构建的仿真任务检查点端到端生成 50 动作块耗时 14.2 ms，比 SmolVLA 的 113.9 ms 快 8 倍，处于 30 Hz 控制器 33.3 ms 周期之内。",
+        "method": "输入是视觉观测、本体感知状态和一个规范任务 ID，而非自由语言指令。模型用预训练 ConvNeXt V2 Atto 编码器提取视觉特征，经前缀混合 Transformer（prefix mixture-of-transformers）融合任务与观测信息，再由流匹配（flow-matching）动作块头一次输出多步动作，并用学习到的本体感知来源先验辅助融合。容量因此集中在感知与控制而非语言理解上，这是其在任务已指定的工业场景中有效的原因。材料未提供与旧方法在相同条件下的消融对照，改进来源应理解为设计动机而非已证实的因果归因。",
+        "takeaways": "若上游调度器能提供规范任务 ID，且工作单元具备固定相机与本体感知接口，这类紧凑策略适合工业分拣、装配等实时操作场景。部署需要 Jetson AGX Orin 级嵌入硬件与 TensorRT 构建，并满足 30 Hz 控制周期。当前真机结果仅覆盖四个任务、100 次试验，距离产线部署还缺更大规模任务集、跨工位泛化与长期稳定性验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "LiteVA：面向实时工业操作的紧凑任务条件视觉-动作策略",
+          "summary": "LiteVA 是一个仅 9.54M 参数的任务条件视觉-动作策略，用规范任务 ID 替代自由语言指令，把容量集中在感知与控制上。在冻结的 500 例 RoboTwin 2.0 测试集上成功率为 78.5%，比 SmolVLA 的 30.3% 高 48.2 个百分点，参数少 47 倍；在真实工作台的四个操作任务中 100 次试验成功 67 次，SmolVLA 为 50 次；在 Jetson AGX Orin 上经 TensorRT 构建的仿真任务检查点端到端生成 50 动作块仅需 14.2 ms，比 SmolVLA 的 113.9 ms 快 8 倍，满足 30 Hz 控制器 33.3 ms 的周期。",
+          "lede": "用任务 ID 替代语言指令，9.54M 参数策略在仿真与真实工作台均超过 SmolVLA，并在 Jetson 上满足 30 Hz 实时控制。",
+          "tags": [
+            "视觉-动作策略",
+            "工业机器人操作",
+            "嵌入式实时推理"
+          ],
+          "sections": {
+            "background": "通用视觉-语言-动作（VLA）模型靠数十亿参数实现开放式语言 grounding（将语言指令与视觉场景对应）和跨任务迁移，但工业工作单元通常已由上游调度器指定任务，这种语言 grounding 是冗余的，控制器只需把视觉与本体感知观测映射为动作。大模型还带来参数与推理延迟负担，难以满足实时控制周期。",
+            "conclusion": "在冻结的 500 例 RoboTwin 2.0 测试集上，LiteVA 成功率为 78.5%，比 SmolVLA 的 30.3% 高 48.2 个百分点，参数少 47 倍。真实工作台四个操作任务中，LiteVA 在 100 次试验中成功 67 次，SmolVLA 为 50 次。Jetson AGX Orin 上 TensorRT 构建的仿真任务检查点端到端生成 50 动作块耗时 14.2 ms，比 SmolVLA 的 113.9 ms 快 8 倍，处于 30 Hz 控制器 33.3 ms 周期之内。",
+            "method": "输入是视觉观测、本体感知状态和一个规范任务 ID，而非自由语言指令。模型用预训练 ConvNeXt V2 Atto 编码器提取视觉特征，经前缀混合 Transformer（prefix mixture-of-transformers）融合任务与观测信息，再由流匹配（flow-matching）动作块头一次输出多步动作，并用学习到的本体感知来源先验辅助融合。容量因此集中在感知与控制而非语言理解上，这是其在任务已指定的工业场景中有效的原因。材料未提供与旧方法在相同条件下的消融对照，改进来源应理解为设计动机而非已证实的因果归因。",
+            "takeaways": "若上游调度器能提供规范任务 ID，且工作单元具备固定相机与本体感知接口，这类紧凑策略适合工业分拣、装配等实时操作场景。部署需要 Jetson AGX Orin 级嵌入硬件与 TensorRT 构建，并满足 30 Hz 控制周期。当前真机结果仅覆盖四个任务、100 次试验，距离产线部署还缺更大规模任务集、跨工位泛化与长期稳定性验证。"
+          }
+        },
+        "en": {
+          "title": "LiteVA: A Compact Task-Conditioned Vision-Action Policy for Real-Time Industrial Manipulation",
+          "summary": "LiteVA is a 9.54M-parameter task-conditioned vision-action policy that replaces free-form language with a canonical task ID and concentrates capacity on perception and control. On a frozen 500-case RoboTwin 2.0 suite it reaches 78.5% success, 48.2 percentage points above SmolVLA's 30.3%, with 47x fewer parameters; on four real-world manipulation tasks it succeeds in 67 of 100 trials versus 50 for SmolVLA; and on a Jetson AGX Orin a TensorRT build of the simulated-task checkpoint generates a 50-action chunk in 14.2 ms end to end, 8x faster than SmolVLA's 113.9 ms and within the 33.3 ms period of a 30 Hz controller.",
+          "lede": "Replacing language instructions with task IDs, a 9.54M-parameter policy beats SmolVLA in simulation and on a physical workcell while meeting a 30 Hz control period on Jetson.",
+          "tags": [
+            "vision-action policy",
+            "industrial robotic manipulation",
+            "embedded real-time inference"
+          ],
+          "sections": {
+            "background": "Generalist vision-language-action (VLA) models scale to billions of parameters to support open-ended language grounding and cross-task transfer, but industrial workcells already have an upstream scheduler that specifies the task, making this grounding redundant; the controller only needs to map visual and proprioceptive observations to actions. Large models also impose parameter and inference-latency costs that are hard to fit into real-time control periods.",
+            "conclusion": "On a frozen 500-case RoboTwin 2.0 suite, LiteVA reaches 78.5% success, 48.2 percentage points above SmolVLA's 30.3%, with 47x fewer parameters. On four real-world manipulation tasks, LiteVA succeeds in 67 of 100 trials versus 50 for SmolVLA. On a Jetson AGX Orin, a TensorRT build of the simulated-task checkpoint generates a 50-action chunk in 14.2 ms end to end, 8x faster than SmolVLA's 113.9 ms and within the 33.3 ms period of a 30 Hz controller.",
+            "method": "The input is visual observation, proprioceptive state, and a canonical task ID instead of free-form language. A pretrained ConvNeXt V2 Atto encoder extracts visual features, prefix mixture-of-transformers fusion combines task and observation information, and a flow-matching action head outputs multi-step action chunks, aided by a learned proprioceptive source prior. Capacity is thus spent on perception and control rather than language understanding, which is why the design suits industrial settings where the task is already specified. The material reports no ablation against prior methods under matched conditions, so the improvement should be read as a design rationale rather than a proven causal attribution.",
+            "takeaways": "If an upstream scheduler can supply a canonical task ID and the workcell has fixed cameras and a proprioceptive interface, such compact policies fit real-time industrial manipulation such as sorting and assembly. Deployment requires embedded hardware at the Jetson AGX Orin level with a TensorRT build and a 30 Hz control period. The real-world results cover only four tasks and 100 trials, so larger task suites, cross-cell generalization, and long-term stability remain to be validated before production deployment."
+          }
+        }
+      },
+      "id": "2612.07734",
+      "original_title": "LiteVA: A Compact Task-Conditioned Vision-Action Policy for Real-Time Industrial Manipulation",
+      "original_summary": "Generalist vision-language-action (VLA) models scale to billions of parameters to support open-ended language grounding and cross-task transfer. In industrial workcells, however, an upstream scheduler already specifies the task, so this grounding is redundant and the controller only needs to map visual and proprioceptive observations to actions. We present LiteVA, a 9.54M-parameter task-conditioned vision-action policy that replaces free-form language with a canonical task ID and spends its capacity on perception and control. It couples a pretrained ConvNeXt V2 Atto encoder with prefix mixture-of-transformers fusion, flow-matching action chunks, and a learned proprioceptive source prior. On a frozen 500-case RoboTwin 2.0 suite, LiteVA reaches 78.5% success, 48.2 percentage points above SmolVLA's 30.3%, with 47$\\times$ fewer parameters. The advantage carries over to a physical workcell: on four real-world manipulation tasks, LiteVA succeeds in 67 of 100 trials, against 50 for SmolVLA. The policy also fits an embedded budget: on a Jetson AGX Orin, a TensorRT build of the simulated-task checkpoint generates a 50-action chunk in 14.2 ms end to end, 8$\\times$ faster than SmolVLA's 113.9 ms and within the 33.3 ms period of a 30 Hz controller. These results position compact, task-conditioned policies as a practical route to industrial manipulation.",
+      "url": "https://arxiv.org/abs/2612.07734v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-04T16:10:25+00:00",
+      "authors": [
+        "Bo Zhan",
+        "Junhao Tan",
+        "Rouru Ruan",
+        "Heshuai Li",
+        "Dongxu Zhou",
+        "Liang Zhang",
+        "Zhijun Yang",
+        "Wenhai Hu",
+        "Weihao Yu"
+      ],
+      "score": 4,
+      "versioned_id": "2612.07734v1",
+      "figure": {
+        "path": "./data/2026-12-09/figures/2612.07734.webp",
+        "caption": "Figure 3: Four real-world manipulation tasks. Initial and completed states from one training demonstration per task, shown through the front camera. The goals are to (a) stack the red block on the blue block, (b) place the fruit in the basket, (c) stand the bracket on one end plate and release it, and (d) insert the cylinder into the circular holder."
+      },
+      "code_url": "https://github.com/aitu-tech/LiteVA",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.07734"
+    },
+    {
+      "title": "AgentHOI：面向稳健人形物体交互的可提示智能体框架",
+      "summary": "AgentHOI 把人形机器人的交互行为基础模型与一个负责技能获取和复用的智能体结合起来，使机器人无需重新训练底层控制器就能获得新技能。该基础模型利用前向-后向表示和无监督强化学习，将身体状态与物体状态嵌入共享潜空间，并仅凭本体感知和物体位姿响应奖励、目标与运动提示。对于多阶段任务，智能体把测得的潜行为与新生成的奖励提示组合成状态反馈程序，再根据试验结果改进程序，并在通过预设完成标准后将其加入持久技能库。仿真中，AgentHOI 在箱子拾取、搬运、推动和踢击上优于四个近期交互控制器；在四个没有预定义可调用技能的任务上，留出成功率（held-out success）为 79.0%，而分阶段奖励程序为 69.9%。真机演示进一步展示了用已获取技能完成货架放置、长程箱子运输、无物体舞蹈、适应变化目标，以及从跌倒、抓取失败和人类干扰中恢复。",
+      "lede": "AgentHOI 用基础模型加智能体的组合，让人形机器人不重训控制器也能学新交互技能，仿真留出成功率 79.0%。",
+      "tags": [
+        "人形机器人",
+        "物体交互",
+        "技能获取"
+      ],
+      "sections": {
+        "background": "通用人形机器人需要处理预定义技能之外的物体交互，但每学一项新技能都重新训练控制器代价高、周期长。现有交互控制器通常绑定固定技能集，难以在任务变化时复用已有行为，因此需要一种不更新底层控制器也能获取并组合新技能的框架。",
+        "conclusion": "在仿真中，AgentHOI 在箱子拾取、搬运、推动和踢击四类任务上优于四个近期交互控制器。在四个没有预定义可调用技能的任务上，其留出成功率为 79.0%，高于分阶段奖励程序的 69.9%。真机演示验证了货架放置、长程箱子运输、无物体舞蹈、目标变化适应，以及从跌倒、抓取失败和人类干扰中恢复；这些结果支持在不更新底层控制器的情况下获取和复用新技能，但结论限于材料报告的仿真设定与真机演示场景。",
+        "method": "输入是机器人本体感知和物体位姿，基础模型把身体状态与物体状态嵌入同一个潜空间，并据此响应奖励、目标与运动提示。它利用前向-后向表示和无监督强化学习训练策略，使同一控制器能按提示产生不同交互行为。对于多阶段任务，智能体把测得的潜行为与新生成的奖励提示组合成状态反馈程序，再根据试验结果改进程序。程序通过预设完成标准后会被加入持久技能库，供后续任务复用；已验证的改进来自这种提示组合与试验反馈机制，而非更新底层控制器。",
+        "takeaways": "在仓储货架放置、箱子搬运或人形机器人服务场景中，若已有本体感知与物体位姿输入，AgentHOI 的技能库机制可用于组合多阶段交互；但这以基础模型已训练、技能完成标准可定义为前提。真机部署还需要验证技能库在长期运行中的可靠性、对新物体的泛化，以及从失败中恢复的稳定性是否在更多场景成立。材料中的真机结果属于演示性质，距离规模化部署仍缺系统性的成功率与安全性评估。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "AgentHOI：面向稳健人形物体交互的可提示智能体框架",
+          "summary": "AgentHOI 把人形机器人的交互行为基础模型与一个负责技能获取和复用的智能体结合起来，使机器人无需重新训练底层控制器就能获得新技能。该基础模型利用前向-后向表示和无监督强化学习，将身体状态与物体状态嵌入共享潜空间，并仅凭本体感知和物体位姿响应奖励、目标与运动提示。对于多阶段任务，智能体把测得的潜行为与新生成的奖励提示组合成状态反馈程序，再根据试验结果改进程序，并在通过预设完成标准后将其加入持久技能库。仿真中，AgentHOI 在箱子拾取、搬运、推动和踢击上优于四个近期交互控制器；在四个没有预定义可调用技能的任务上，留出成功率（held-out success）为 79.0%，而分阶段奖励程序为 69.9%。真机演示进一步展示了用已获取技能完成货架放置、长程箱子运输、无物体舞蹈、适应变化目标，以及从跌倒、抓取失败和人类干扰中恢复。",
+          "lede": "AgentHOI 用基础模型加智能体的组合，让人形机器人不重训控制器也能学新交互技能，仿真留出成功率 79.0%。",
+          "tags": [
+            "人形机器人",
+            "物体交互",
+            "技能获取"
+          ],
+          "sections": {
+            "background": "通用人形机器人需要处理预定义技能之外的物体交互，但每学一项新技能都重新训练控制器代价高、周期长。现有交互控制器通常绑定固定技能集，难以在任务变化时复用已有行为，因此需要一种不更新底层控制器也能获取并组合新技能的框架。",
+            "conclusion": "在仿真中，AgentHOI 在箱子拾取、搬运、推动和踢击四类任务上优于四个近期交互控制器。在四个没有预定义可调用技能的任务上，其留出成功率为 79.0%，高于分阶段奖励程序的 69.9%。真机演示验证了货架放置、长程箱子运输、无物体舞蹈、目标变化适应，以及从跌倒、抓取失败和人类干扰中恢复；这些结果支持在不更新底层控制器的情况下获取和复用新技能，但结论限于材料报告的仿真设定与真机演示场景。",
+            "method": "输入是机器人本体感知和物体位姿，基础模型把身体状态与物体状态嵌入同一个潜空间，并据此响应奖励、目标与运动提示。它利用前向-后向表示和无监督强化学习训练策略，使同一控制器能按提示产生不同交互行为。对于多阶段任务，智能体把测得的潜行为与新生成的奖励提示组合成状态反馈程序，再根据试验结果改进程序。程序通过预设完成标准后会被加入持久技能库，供后续任务复用；已验证的改进来自这种提示组合与试验反馈机制，而非更新底层控制器。",
+            "takeaways": "在仓储货架放置、箱子搬运或人形机器人服务场景中，若已有本体感知与物体位姿输入，AgentHOI 的技能库机制可用于组合多阶段交互；但这以基础模型已训练、技能完成标准可定义为前提。真机部署还需要验证技能库在长期运行中的可靠性、对新物体的泛化，以及从失败中恢复的稳定性是否在更多场景成立。材料中的真机结果属于演示性质，距离规模化部署仍缺系统性的成功率与安全性评估。"
+          }
+        },
+        "en": {
+          "title": "AgentHOI: A Promptable Agentic Framework for Robust Humanoid-Object Interaction",
+          "summary": "AgentHOI couples a humanoid interaction behavior foundation model with an agent for skill acquisition and reuse, so new skills can be obtained without retraining the underlying controller. The foundation model uses forward-backward representations and unsupervised reinforcement learning to embed body and object states in a shared latent space, and its policy follows reward, goal, and motion prompts using only proprioception and object pose. For multi-stage tasks, the agent combines measured latent behaviors with newly generated reward prompts into state-feedback programs, improves them from trial outcomes, and adds them to a persistent skill library once they pass designed completion criteria. In simulation, AgentHOI outperforms four recent interaction controllers on box pickup, carrying, pushing, and kicking; across four tasks without predefined callable skills it reaches 79.0% held-out success versus 69.9% for staged reward programs. Real-world demonstrations on a humanoid show shelf placement with acquired skills, long-horizon box transport, object-free dancing, adaptation to changing goals, and recovery from falls, failed grasps, and human interference.",
+          "lede": "AgentHOI pairs a foundation model with an agent so a humanoid can learn new interaction skills without retraining its controller, reaching 79.0% held-out success in simulation.",
+          "tags": [
+            "humanoid robots",
+            "object interaction",
+            "skill acquisition"
+          ],
+          "sections": {
+            "background": "General-purpose humanoid robots must handle interactions beyond their predefined skills, yet acquiring each new skill by retraining the controller is costly and slow. Existing interaction controllers tend to be tied to fixed skill sets and struggle to reuse behaviors when tasks change, motivating a framework that acquires and composes new skills without updating the underlying controller.",
+            "conclusion": "In simulation, AgentHOI outperforms four recent interaction controllers on box pickup, carrying, pushing, and kicking. Across four tasks without predefined callable skills, it achieves 79.0% held-out success, compared with 69.9% for staged reward programs. Real-world demonstrations cover shelf placement, long-horizon box transport, object-free dancing, adaptation to changing goals, and recovery from falls, failed grasps, and human interference; these results support acquiring and reusing new skills without updating the underlying controller, within the reported simulation settings and demonstration scenarios.",
+            "method": "The inputs are robot proprioception and object pose; the foundation model embeds body and object states in a shared latent space and follows reward, goal, and motion prompts. It is trained with forward-backward representations and unsupervised reinforcement learning, so one controller can produce different interaction behaviors from prompts. For multi-stage tasks, the agent combines measured latent behaviors with newly generated reward prompts into state-feedback programs and improves them from trial outcomes. Programs that pass designed completion criteria enter a persistent skill library for reuse; the verified gains come from this prompt-composition and trial-feedback loop rather than from updating the underlying controller.",
+            "takeaways": "In warehouse shelf placement, box transport, or humanoid service settings, the skill-library mechanism could compose multi-stage interactions given proprioception and object-pose inputs, provided the foundation model is already trained and completion criteria can be defined. Real-world deployment still needs validation of long-run skill-library reliability, generalization to new objects, and recovery stability across more scenarios. The reported real-world results are demonstrations, so systematic success-rate and safety evaluations remain missing before scaled deployment."
+          }
+        }
+      },
+      "id": "2612.07435",
+      "original_title": "AgentHOI: A Promptable Agentic Framework for Robust Humanoid-Object Interaction",
+      "original_summary": "Humanoid robots for general-purpose applications must handle interactions beyond their predefined skills, but acquiring new skills should not require retraining the controller. We present AgentHOI, an agentic framework for humanoid loco-manipulation that integrates an interaction behavior foundation model (BFM) with an agent for skill acquisition and reuse. The BFM exploits forward-backward representations and unsupervised reinforcement learning to embed body and object states in a shared latent space. Its policy follows reward, goal, and motion prompts using only proprioception and object pose. For multi-stage tasks, the agent combines measured latent behaviors with newly generated reward prompts to build state-feedback programs. It improves these programs based on trial outcomes and adds them to a persistent skill library when they pass designed completion criteria. In simulation, AgentHOI outperforms four recent interaction controllers on box pickup, carrying, pushing and kicking. Across four tasks without predefined callable skills, AgentHOI achieves 79.0% held-out success, against 69.9% for staged reward programs. Real-world demonstrations on a humanoid further show shelf placement with acquired skills, long-horizon box transport, object-free dancing, adaptation to changing goals, and recovery from falls, failed grasps, and human interference. These results indicate that AgentHOI can support the acquisition and reuse of new skills without updating the underlying controller. Project page: https://agenthoi.github.io/",
+      "url": "https://arxiv.org/abs/2612.07435v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-04T13:12:28+00:00",
+      "authors": [
+        "Yufei Liu",
+        "Xieyuanli Chen",
+        "Zilong Zhang",
+        "Ang Li",
+        "Hainan Pan",
+        "Kaihong Huang",
+        "Zhiwen Zeng",
+        "Yan Xie",
+        "Huimin Lu"
+      ],
+      "score": 4,
+      "versioned_id": "2612.07435v1",
+      "figure": {
+        "path": "./data/2026-12-09/figures/2612.07435.webp",
+        "caption": "Fig. 2: AgentHOI overview. (a) The interaction BFM is pretrained on action-free body-motion and interaction references together with online physics transitions. The backward map B embeds the interaction state s on the latent sphere 𝕊d−1, where every prompt is a weighted embedding z. The FB value, a joint body-object prior, and physical regularization train the actor, which is then frozen. (b) The agent calls skills from the library ℒ. For a missing skill, it composes latent components into a feedback program P with guards g, discovers components through reward prompts for phases that no component performs, and registers the program only if it passes a verifier Vδ. (c) Programs select latent prompts zt along a path on the sphere, and the frozen actor turns them into whole-body actions."
+      },
+      "code_url": null,
+      "project_url": "https://agenthoi.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.07435"
+    },
+    {
+      "title": "CS-WAM：面向实时分布外自动驾驶的共形安全屏蔽潜在世界-动作模型",
+      "summary": "端到端驾驶规划器和潜在世界-动作模型（WAM）在常规交通中开环精度高，但在闭环分布外（OOD）偏移（如密集交通、传感器盲区、执行器退化）下安全性严重下降。在配对3D语义占用上的真实审计发现主要失效模式：感知退化时学习到的间距预测器过度自信地产生幻觉，而迭代二次规划（QP）安全滤波器尾部延迟高且在未建模OOD动态下失效。我们提出CS-WAM，为紧凑潜在WAM配备无分布在线安全包络和毫秒级纵向屏蔽。CS-WAM将基于最大跨时域乐观残差的无截断在线自适应共形推断（ACI）与通过批量无梯度展开的精确闭式盒约束纵向KKT屏蔽耦合。我们证明在任意非平稳OOD偏移下延迟反馈的O(H/(T gamma))误覆盖界、名义安全巡航期间零干预、以及无需QP求解器的O(H)复杂度。在Occ3D-nuScenes和OccStress-nuScenes上五个种子中，CS-WAM保持89.8%-90.5%覆盖率，而静态共形预测崩溃至42.5%-51.4%；在2400个闭环MetaDrive回合中，CS-WAM在所有四个ID/OOD套件中消除碰撞（OOD交通中从49.0%降至0.0%，总违规从59.0%降至31.0%），中位延迟1.59毫秒（618赫兹，P99比CBF-QP低3.56倍）。通过结合无分布在线不确定性量化与精确闭式控制投影，CS-WAM为在安全关键车辆上部署学习WAM建立了可验证的实时蓝图。",
+      "lede": "CS-WAM为潜在世界-动作模型配备无分布在线安全包络和毫秒级纵向屏蔽，在OOD交通中消除碰撞并保持高覆盖率。",
+      "tags": [
+        "自动驾驶",
+        "安全屏蔽",
+        "共形预测"
+      ],
+      "sections": {
+        "background": "端到端驾驶规划器和潜在世界-动作模型在常规交通中开环精度高，但在闭环分布外偏移（如密集交通、传感器盲区、执行器退化）下安全性严重下降。真实审计发现，感知退化时学习到的间距预测器会过度自信地产生幻觉，而迭代二次规划安全滤波器尾部延迟高且在未建模OOD动态下失效。",
+        "conclusion": "在Occ3D-nuScenes和OccStress-nuScenes上五个种子中，CS-WAM保持89.8%-90.5%覆盖率，而静态共形预测崩溃至42.5%-51.4%；在2400个闭环MetaDrive回合中，CS-WAM在所有四个ID/OOD套件中消除碰撞（OOD交通中从49.0%降至0.0%，总违规从59.0%降至31.0%），中位延迟1.59毫秒（618赫兹，P99比CBF-QP低3.56倍）。",
+        "method": "CS-WAM的输入是紧凑潜在世界-动作模型的预测和感知信息。核心模块包括无截断在线自适应共形推断（ACI），基于最大跨时域乐观残差构建无分布在线安全包络；以及通过批量无梯度展开实现的精确闭式盒约束纵向KKT屏蔽，提供毫秒级纵向安全投影。已验证的改进来自在线共形推断对非平稳OOD偏移的适应性和闭式屏蔽的低延迟与精确性。",
+        "takeaways": "CS-WAM适用于安全关键的自动驾驶场景，需要3D语义占用感知和潜在世界-动作模型作为输入条件。部署需要实时感知和计算平台支持毫秒级屏蔽。距离真机部署还缺在真实车辆上的闭环验证，包括传感器退化和执行器故障等OOD条件的实测。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "CS-WAM：面向实时分布外自动驾驶的共形安全屏蔽潜在世界-动作模型",
+          "summary": "端到端驾驶规划器和潜在世界-动作模型（WAM）在常规交通中开环精度高，但在闭环分布外（OOD）偏移（如密集交通、传感器盲区、执行器退化）下安全性严重下降。在配对3D语义占用上的真实审计发现主要失效模式：感知退化时学习到的间距预测器过度自信地产生幻觉，而迭代二次规划（QP）安全滤波器尾部延迟高且在未建模OOD动态下失效。我们提出CS-WAM，为紧凑潜在WAM配备无分布在线安全包络和毫秒级纵向屏蔽。CS-WAM将基于最大跨时域乐观残差的无截断在线自适应共形推断（ACI）与通过批量无梯度展开的精确闭式盒约束纵向KKT屏蔽耦合。我们证明在任意非平稳OOD偏移下延迟反馈的O(H/(T gamma))误覆盖界、名义安全巡航期间零干预、以及无需QP求解器的O(H)复杂度。在Occ3D-nuScenes和OccStress-nuScenes上五个种子中，CS-WAM保持89.8%-90.5%覆盖率，而静态共形预测崩溃至42.5%-51.4%；在2400个闭环MetaDrive回合中，CS-WAM在所有四个ID/OOD套件中消除碰撞（OOD交通中从49.0%降至0.0%，总违规从59.0%降至31.0%），中位延迟1.59毫秒（618赫兹，P99比CBF-QP低3.56倍）。通过结合无分布在线不确定性量化与精确闭式控制投影，CS-WAM为在安全关键车辆上部署学习WAM建立了可验证的实时蓝图。",
+          "lede": "CS-WAM为潜在世界-动作模型配备无分布在线安全包络和毫秒级纵向屏蔽，在OOD交通中消除碰撞并保持高覆盖率。",
+          "tags": [
+            "自动驾驶",
+            "安全屏蔽",
+            "共形预测"
+          ],
+          "sections": {
+            "background": "端到端驾驶规划器和潜在世界-动作模型在常规交通中开环精度高，但在闭环分布外偏移（如密集交通、传感器盲区、执行器退化）下安全性严重下降。真实审计发现，感知退化时学习到的间距预测器会过度自信地产生幻觉，而迭代二次规划安全滤波器尾部延迟高且在未建模OOD动态下失效。",
+            "conclusion": "在Occ3D-nuScenes和OccStress-nuScenes上五个种子中，CS-WAM保持89.8%-90.5%覆盖率，而静态共形预测崩溃至42.5%-51.4%；在2400个闭环MetaDrive回合中，CS-WAM在所有四个ID/OOD套件中消除碰撞（OOD交通中从49.0%降至0.0%，总违规从59.0%降至31.0%），中位延迟1.59毫秒（618赫兹，P99比CBF-QP低3.56倍）。",
+            "method": "CS-WAM的输入是紧凑潜在世界-动作模型的预测和感知信息。核心模块包括无截断在线自适应共形推断（ACI），基于最大跨时域乐观残差构建无分布在线安全包络；以及通过批量无梯度展开实现的精确闭式盒约束纵向KKT屏蔽，提供毫秒级纵向安全投影。已验证的改进来自在线共形推断对非平稳OOD偏移的适应性和闭式屏蔽的低延迟与精确性。",
+            "takeaways": "CS-WAM适用于安全关键的自动驾驶场景，需要3D语义占用感知和潜在世界-动作模型作为输入条件。部署需要实时感知和计算平台支持毫秒级屏蔽。距离真机部署还缺在真实车辆上的闭环验证，包括传感器退化和执行器故障等OOD条件的实测。"
+          }
+        },
+        "en": {
+          "title": "CS-WAM: Conformal Safety-Shielded Latent World-Action Models for Real-Time Out-of-Distribution Autonomous Driving",
+          "summary": "End-to-end driving planners and latent world-action models (WAMs) achieve strong open-loop accuracy in nominal traffic, yet suffer severe safety degradation under closed-loop out-of-distribution (OOD) shifts such as dense traffic, sensor blindspots, and actuator degradation. A real-world audit on paired 3D semantic occupancy reveals a primary failure mode: learned clearance predictors exhibit overconfident hallucination when perception degrades, while iterative quadratic-programming (QP) safety filters incur high tail latency and fail under unmodeled OOD dynamics. We propose CS-WAM, a Conformal Safety-Shielded Latent World-Action Model equipping compact latent WAMs with distribution-free online safety envelopes and millisecond-level longitudinal shielding. CS-WAM couples unclipped Online Adaptive Conformal Inference (ACI) over max-over-horizon optimistic residuals with an exact closed-form box-constrained longitudinal KKT shield via batched gradient-free rollouts. We prove a delayed-feedback O(H/(T gamma)) miscoverage bound under arbitrary non-stationary OOD shifts, zero intervention during nominal safe cruise, and O(H) complexity without a QP solver. Across five seeds on Occ3D-nuScenes and OccStress-nuScenes, CS-WAM maintains 89.8%-90.5% coverage where static conformal prediction collapses to 42.5%-51.4%; across 2,400 closed-loop MetaDrive episodes, CS-WAM eliminates collisions across all four ID/OOD suites (49.0% to 0.0% in OOD traffic, cutting total violations from 59.0% to 31.0%) at 1.59 ms median latency (618 Hz, 3.56x lower P99 than CBF-QP). By uniting distribution-free online uncertainty quantification with exact closed-form control projection, CS-WAM establishes a verifiable, real-time blueprint for deploying learned WAMs on safety-critical vehicles.",
+          "lede": "CS-WAM equips latent world-action models with distribution-free online safety envelopes and millisecond-level longitudinal shielding, eliminating collisions in OOD traffic while maintaining high coverage.",
+          "tags": [
+            "autonomous driving",
+            "safety shielding",
+            "conformal prediction"
+          ],
+          "sections": {
+            "background": "End-to-end driving planners and latent world-action models achieve strong open-loop accuracy in nominal traffic, yet suffer severe safety degradation under closed-loop out-of-distribution (OOD) shifts such as dense traffic, sensor blindspots, and actuator degradation. A real-world audit reveals that learned clearance predictors exhibit overconfident hallucination when perception degrades, while iterative quadratic-programming safety filters incur high tail latency and fail under unmodeled OOD dynamics.",
+            "conclusion": "Across five seeds on Occ3D-nuScenes and OccStress-nuScenes, CS-WAM maintains 89.8%-90.5% coverage where static conformal prediction collapses to 42.5%-51.4%; across 2,400 closed-loop MetaDrive episodes, CS-WAM eliminates collisions across all four ID/OOD suites (49.0% to 0.0% in OOD traffic, cutting total violations from 59.0% to 31.0%) at 1.59 ms median latency (618 Hz, 3.56x lower P99 than CBF-QP).",
+            "method": "The input to CS-WAM is the prediction and perception information from a compact latent world-action model. Core modules include unclipped Online Adaptive Conformal Inference (ACI) over max-over-horizon optimistic residuals to build distribution-free online safety envelopes, and an exact closed-form box-constrained longitudinal KKT shield via batched gradient-free rollouts for millisecond-level longitudinal safety projection. The verified improvements come from the adaptability of online conformal inference to non-stationary OOD shifts and the low latency and exactness of the closed-form shield.",
+            "takeaways": "CS-WAM is applicable to safety-critical autonomous driving scenarios, requiring 3D semantic occupancy perception and a latent world-action model as input conditions. Deployment requires real-time perception and a computing platform that supports millisecond-level shielding. Before real-vehicle deployment, closed-loop validation on actual vehicles is still needed, including field tests under OOD conditions such as sensor degradation and actuator faults."
+          }
+        }
+      },
+      "id": "2612.07204",
+      "original_title": "CS-WAM: Conformal Safety-Shielded Latent World-Action Models for Real-Time Out-of-Distribution Autonomous Driving",
+      "original_summary": "End-to-end driving planners and latent world-action models (WAMs) achieve strong open-loop accuracy in nominal traffic, yet suffer severe safety degradation under closed-loop out-of-distribution (OOD) shifts such as dense traffic, sensor blindspots, and actuator degradation. A real-world audit on paired 3D semantic occupancy reveals a primary failure mode: learned clearance predictors exhibit overconfident hallucination when perception degrades, while iterative quadratic-programming (QP) safety filters incur high tail latency and fail under unmodeled OOD dynamics. We propose CS-WAM, a Conformal Safety-Shielded Latent World-Action Model equipping compact latent WAMs with distribution-free online safety envelopes and millisecond-level longitudinal shielding. CS-WAM couples unclipped Online Adaptive Conformal Inference (ACI) over max-over-horizon optimistic residuals with an exact closed-form box-constrained longitudinal KKT shield via batched gradient-free rollouts. We prove a delayed-feedback O(H/(T gamma)) miscoverage bound under arbitrary non-stationary OOD shifts, zero intervention during nominal safe cruise, and O(H) complexity without a QP solver. Across five seeds on Occ3D-nuScenes and OccStress-nuScenes, CS-WAM maintains 89.8%-90.5% coverage where static conformal prediction collapses to 42.5%-51.4%; across 2,400 closed-loop MetaDrive episodes, CS-WAM eliminates collisions across all four ID/OOD suites (49.0% to 0.0% in OOD traffic, cutting total violations from 59.0% to 31.0%) at 1.59 ms median latency (618 Hz, 3.56x lower P99 than CBF-QP). By uniting distribution-free online uncertainty quantification with exact closed-form control projection, CS-WAM establishes a verifiable, real-time blueprint for deploying learned WAMs on safety-critical vehicles.",
+      "url": "https://arxiv.org/abs/2612.07204v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-04T10:11:00+00:00",
+      "authors": [
+        "Jianxun Cui",
+        "Ping Wu",
+        "Tianhao Yang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.07204v1",
+      "figure": null,
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.07204"
+    }
+  ]
+}

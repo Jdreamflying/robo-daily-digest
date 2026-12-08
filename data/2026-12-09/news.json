@@ -1,0 +1,375 @@
+{
+  "date": "2026-12-09",
+  "total_scanned": 3145,
+  "total_unique": 58,
+  "window_count": 249,
+  "window_hours": 48,
+  "cutoff": "2026-12-06T23:02:36.449925+00:00",
+  "window_end": "2026-12-08T23:02:36.449925+00:00",
+  "scored_count": 58,
+  "qualified_count": 18,
+  "event_duplicate_count": 1,
+  "mode": "api",
+  "items": [
+    {
+      "title": "亚马逊再次推出送货机器人，为得州客户送货",
+      "summary": "亚马逊的新送货机器人是其进军机器人和无人机领域整体计划的一部分。",
+      "lede": "亚马逊在得克萨斯州重新启用送货机器人，为部分客户配送包裹。",
+      "tags": [
+        "亚马逊",
+        "送货机器人",
+        "机器人"
+      ],
+      "analysis": [
+        "亚马逊发布了新的送货机器人，并开始在得克萨斯州为部分客户送货。",
+        "这是亚马逊在机器人和无人机送货方向上的又一次推进，但材料未给出机器人数量、覆盖范围或配送单量。",
+        "目前尚不清楚该服务是已全面上线还是仍在小范围试验。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "亚马逊再次推出送货机器人，为得州客户送货",
+          "summary": "亚马逊的新送货机器人是其进军机器人和无人机领域整体计划的一部分。",
+          "lede": "亚马逊在得克萨斯州重新启用送货机器人，为部分客户配送包裹。",
+          "tags": [
+            "亚马逊",
+            "送货机器人",
+            "机器人"
+          ],
+          "analysis": [
+            "亚马逊发布了新的送货机器人，并开始在得克萨斯州为部分客户送货。",
+            "这是亚马逊在机器人和无人机送货方向上的又一次推进，但材料未给出机器人数量、覆盖范围或配送单量。",
+            "目前尚不清楚该服务是已全面上线还是仍在小范围试验。"
+          ]
+        },
+        "en": {
+          "title": "Amazon rolls out delivery robots again for Texas customers",
+          "summary": "Amazon's new delivery robots are part of a broader push into robotics and drones.",
+          "lede": "Amazon is bringing delivery robots back to Texas to carry packages to some customers.",
+          "tags": [
+            "Amazon",
+            "delivery robots",
+            "robotics"
+          ],
+          "analysis": [
+            "Amazon has introduced new delivery robots and begun using them to deliver to some customers in Texas.",
+            "The move is another step in Amazon's broader push into robotics and drone delivery, but the material gives no robot count, coverage area or delivery volume.",
+            "It is not clear whether the service is fully live or still a limited trial."
+          ]
+        }
+      },
+      "id": "6d2fb7b49fb16a6c4b06ef1c",
+      "original_title": "Amazon rolls out delivery robots again for deliveries to Texas customers",
+      "original_summary": "Amazon’s new delivery robots are part of a broader push into robotics, drones.",
+      "url": "https://arstechnica.com/ai/2026/12/amazon-rolls-out-delivery-robots-again-for-deliveries-to-texas-customers",
+      "source": "Ars Technica AI",
+      "published": "2026-12-08T19:53:50+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-09/news_images/6d2fb7b49fb16a6c4b06ef1c.webp",
+        "width": 478,
+        "height": 392,
+        "source_url": "https://arstechnica.com/ai/2026/12/amazon-rolls-out-delivery-robots-again-for-deliveries-to-texas-customers/",
+        "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/04/linkedin-profile-picture-headshot-JPG.jpg",
+        "alt": "Photo of Jeremy Hsu"
+      }
+    },
+    {
+      "title": "Maxwell 让 DeepSeek-v4.1-Flash 在 B200 上跑得比同类 GB300 更快",
+      "summary": "Maxwell 称，其优化后的 DeepSeek-v4.1-Flash 在英伟达 B200 上的运行速度快于同类 GB300 配置。",
+      "lede": "Maxwell 称其优化让 DeepSeek-v4.1-Flash 在 B200 上比同类 GB300 更快。",
+      "tags": [
+        "AI 推理",
+        "硬件性能",
+        "DeepSeek"
+      ],
+      "analysis": [
+        "Maxwell 发布了针对 DeepSeek-v4.1-Flash 的优化结果，称在 B200 上的速度超过同类 GB300。",
+        "材料未给出具体速度数字或测试条件，因此无法判断差距大小。",
+        "若结果可复现，用户选硬件时可能不必默认选更新的 GB300。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Maxwell 让 DeepSeek-v4.1-Flash 在 B200 上跑得比同类 GB300 更快",
+          "summary": "Maxwell 称，其优化后的 DeepSeek-v4.1-Flash 在英伟达 B200 上的运行速度快于同类 GB300 配置。",
+          "lede": "Maxwell 称其优化让 DeepSeek-v4.1-Flash 在 B200 上比同类 GB300 更快。",
+          "tags": [
+            "AI 推理",
+            "硬件性能",
+            "DeepSeek"
+          ],
+          "analysis": [
+            "Maxwell 发布了针对 DeepSeek-v4.1-Flash 的优化结果，称在 B200 上的速度超过同类 GB300。",
+            "材料未给出具体速度数字或测试条件，因此无法判断差距大小。",
+            "若结果可复现，用户选硬件时可能不必默认选更新的 GB300。"
+          ]
+        },
+        "en": {
+          "title": "Maxwell runs DeepSeek-v4.1-Flash faster on B200s than comparable GB300s",
+          "summary": "Maxwell says its optimized DeepSeek-v4.1-Flash runs faster on Nvidia B200s than on comparable GB300 setups.",
+          "lede": "Maxwell says its optimization makes DeepSeek-v4.1-Flash faster on B200s than on comparable GB300s.",
+          "tags": [
+            "AI inference",
+            "hardware performance",
+            "DeepSeek"
+          ],
+          "analysis": [
+            "Maxwell released optimization results for DeepSeek-v4.1-Flash and says it runs faster on B200s than on comparable GB300s.",
+            "The material gives no speed figures or test conditions, so the size of the gap is unclear.",
+            "If the result holds up, users may not need to default to the newer GB300 when choosing hardware."
+          ]
+        }
+      },
+      "id": "d21447b170ab433de91fc3d4",
+      "original_title": "Maxwell made DeepSeek-v4.1-Flash on B200s faster than comparable GB300s",
+      "original_summary": "",
+      "url": "https://www.doubleai.com/research/gb300-speed-on-b200-hardware",
+      "source": "Hacker News",
+      "published": "2026-12-07T08:28:33+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 111,
+        "comments": 39
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50792703",
+      "image": {
+        "path": "./data/2026-12-09/news_images/d21447b170ab433de91fc3d4.webp",
+        "width": 1200,
+        "height": 630,
+        "source_url": "https://www.doubleai.com/research/gb300-speed-on-b200-hardware",
+        "image_url": "https://www.doubleai.com/api/media/file/gb300-on-b200-share.jpg",
+        "alt": ""
+      }
+    },
+    {
+      "title": "亚马逊Ergo编码智能体登陆英伟达Vera Rubin与Blackwell平台",
+      "summary": "亚马逊发布Ergo编码智能体，可在英伟达Vera Rubin和Blackwell平台上运行，用于处理跨文件、查文档、反复修改测试的长时编码任务。",
+      "lede": "亚马逊Ergo编码智能体支持英伟达Vera Rubin和Blackwell平台，瞄准长时编码任务。",
+      "tags": [
+        "编码智能体",
+        "英伟达平台",
+        "云计算"
+      ],
+      "analysis": [
+        "亚马逊发布了Ergo编码智能体，并宣布其可在英伟达Vera Rubin和Blackwell平台上运行。",
+        "该智能体面向长时间编码任务，能跨源文件工作、查阅文档并反复修改和测试代码。",
+        "目前材料未给出性能数字或实际使用效果，尚不清楚大规模部署后的具体影响。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "亚马逊Ergo编码智能体登陆英伟达Vera Rubin与Blackwell平台",
+          "summary": "亚马逊发布Ergo编码智能体，可在英伟达Vera Rubin和Blackwell平台上运行，用于处理跨文件、查文档、反复修改测试的长时编码任务。",
+          "lede": "亚马逊Ergo编码智能体支持英伟达Vera Rubin和Blackwell平台，瞄准长时编码任务。",
+          "tags": [
+            "编码智能体",
+            "英伟达平台",
+            "云计算"
+          ],
+          "analysis": [
+            "亚马逊发布了Ergo编码智能体，并宣布其可在英伟达Vera Rubin和Blackwell平台上运行。",
+            "该智能体面向长时间编码任务，能跨源文件工作、查阅文档并反复修改和测试代码。",
+            "目前材料未给出性能数字或实际使用效果，尚不清楚大规模部署后的具体影响。"
+          ]
+        },
+        "en": {
+          "title": "Amazon Ergo coding agent runs on Nvidia Vera Rubin and Blackwell platforms",
+          "summary": "Amazon released Ergo, a coding agent that runs on Nvidia's Vera Rubin and Blackwell platforms and handles long-running coding tasks across source files, documentation, and repeated edits and tests.",
+          "lede": "Amazon's Ergo coding agent supports Nvidia Vera Rubin and Blackwell platforms, targeting long-running coding work.",
+          "tags": [
+            "coding agents",
+            "Nvidia platforms",
+            "cloud computing"
+          ],
+          "analysis": [
+            "Amazon released the Ergo coding agent and said it can run on Nvidia's Vera Rubin and Blackwell platforms.",
+            "The agent is built for long-running coding tasks: working across source files, consulting documentation, and repeatedly editing and testing changes.",
+            "The material gives no performance numbers or real-world results, so the practical impact of large-scale deployment is not yet clear."
+          ]
+        }
+      },
+      "id": "515ad748ff1bd072b28fd10c",
+      "original_title": "Scale Coding Agents with Amazon Ergo on NVIDIA Vera Rubin and NVIDIA Blackwell",
+      "original_summary": "Long-running coding tasks require an agent to work across source files, consult documentation, and repeatedly edit and test its changes. Serving many of these...",
+      "url": "https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-08T15:33:42+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "image": {
+        "path": "./data/2026-12-09/news_images/515ad748ff1bd072b28fd10c.webp",
+        "width": 1024,
+        "height": 576,
+        "source_url": "https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell",
+        "image_url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/09/open-model-unbox-1024x576.jpg",
+        "alt": "Open model graphic."
+      }
+    },
+    {
+      "title": "Nano Banana 3 为图像编辑带来更精准的创作控制",
+      "summary": "Nano Banana 3 发布，主打对图像编辑更精确的控制能力。",
+      "lede": "Nano Banana 3 发布，主打更精准的图像创作控制。",
+      "tags": [
+        "图像编辑",
+        "AI工具",
+        "软件发布"
+      ],
+      "analysis": [
+        "Nano Banana 3 已发布，主打对图像编辑更精确的控制能力。",
+        "目前没有公布具体数字或实测结果，实际效果还需用户验证。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Nano Banana 3 为图像编辑带来更精准的创作控制",
+          "summary": "Nano Banana 3 发布，主打对图像编辑更精确的控制能力。",
+          "lede": "Nano Banana 3 发布，主打更精准的图像创作控制。",
+          "tags": [
+            "图像编辑",
+            "AI工具",
+            "软件发布"
+          ],
+          "analysis": [
+            "Nano Banana 3 已发布，主打对图像编辑更精确的控制能力。",
+            "目前没有公布具体数字或实测结果，实际效果还需用户验证。"
+          ]
+        },
+        "en": {
+          "title": "Nano Banana 3 brings more precise creative control to image editing",
+          "summary": "Nano Banana 3 has launched, focusing on more precise control over image editing.",
+          "lede": "Nano Banana 3 launches with a focus on more precise creative control for images.",
+          "tags": [
+            "image editing",
+            "AI tools",
+            "software release"
+          ],
+          "analysis": [
+            "Nano Banana 3 has been released, focusing on more precise control over image editing.",
+            "No specific figures or test results were disclosed, so its real-world performance still needs user verification."
+          ]
+        }
+      },
+      "id": "d8b919d25b6982d045125666",
+      "original_title": "Nano Banana 3 brings precise creative control to your images",
+      "original_summary": "",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images",
+      "source": "Google DeepMind Blog",
+      "published": "2026-12-08T14:20:38+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "Concept 融资 1800 万美元，教 AI 智能体学会当“好同事”",
+      "summary": "Concept 完成 1800 万美元融资，目标是让 AI 智能体像新员工一样理解公司使命、自身目标和职责范围。",
+      "lede": "Concept 获 1800 万美元融资，想让 AI 智能体像员工一样懂公司、懂职责。",
+      "tags": [
+        "人工智能",
+        "智能体",
+        "企业应用"
+      ],
+      "analysis": [
+        "Concept 宣布完成 1800 万美元融资，用于训练 AI 智能体理解企业使命、目标和角色边界。",
+        "公司创始人 Kong 对 TechCrunch 表示，这种“入职式”理解是当前 AI 智能体缺失的关键环节。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Concept 融资 1800 万美元，教 AI 智能体学会当“好同事”",
+          "summary": "Concept 完成 1800 万美元融资，目标是让 AI 智能体像新员工一样理解公司使命、自身目标和职责范围。",
+          "lede": "Concept 获 1800 万美元融资，想让 AI 智能体像员工一样懂公司、懂职责。",
+          "tags": [
+            "人工智能",
+            "智能体",
+            "企业应用"
+          ],
+          "analysis": [
+            "Concept 宣布完成 1800 万美元融资，用于训练 AI 智能体理解企业使命、目标和角色边界。",
+            "公司创始人 Kong 对 TechCrunch 表示，这种“入职式”理解是当前 AI 智能体缺失的关键环节。"
+          ]
+        },
+        "en": {
+          "title": "Concept raises $18M to teach AI agents to be good coworkers",
+          "summary": "Concept has raised $18 million to make AI agents understand a company's mission, their goals and their role, much like a new employee would.",
+          "lede": "Concept raised $18 million to help AI agents understand a company and their role, like a new hire would.",
+          "tags": [
+            "AI",
+            "agentic AI",
+            "Enterprise"
+          ],
+          "analysis": [
+            "Concept announced it raised $18 million to train AI agents to grasp a company's mission, goals and role boundaries.",
+            "Founder Kong told TechCrunch that this \"onboarding-style\" understanding is a key missing link in today's AI agents."
+          ]
+        }
+      },
+      "id": "972c10c1a48562073334159e",
+      "original_title": "Concept raises $18M to teach AI agents how to be good coworkers",
+      "original_summary": "“When you imagine an employee joining a company or a business, they understand the company's mission, their goals, and their scope and role within the business,” Kong told TechCrunch. “And we think that's a huge missing link within agents today”",
+      "url": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers",
+      "source": "TechCrunch AI",
+      "published": "2026-12-08T20:32:13+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "美司法部：Megaspeed 涉嫌参与英伟达芯片转运中国",
+      "summary": "美国司法部公布更新起诉书，指控一名中国科技高管代表 Megaspeed 参与将英伟达 AI 芯片转运至中国。",
+      "lede": "美国司法部更新起诉书，指控一名中国科技高管代表 Megaspeed 参与将英伟达 AI 芯片转运至中国。",
+      "tags": [
+        "英伟达",
+        "美国司法部",
+        "芯片出口"
+      ],
+      "analysis": [
+        "美国司法部公布更新起诉书，指控一名中国科技高管代表 Megaspeed 参与将英伟达 AI 芯片转运至中国。",
+        "与此前报道相比，新增的是这份更新起诉书把 Megaspeed 与相关转运行为直接联系起来。",
+        "案件还涉及 Super Micro 联合创始人廖益贤（Yih-Shyan \"Wally\" Liaw）等人，属于已有联邦案件的延伸。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "美司法部：Megaspeed 涉嫌参与英伟达芯片转运中国",
+          "summary": "美国司法部公布更新起诉书，指控一名中国科技高管代表 Megaspeed 参与将英伟达 AI 芯片转运至中国。",
+          "lede": "美国司法部更新起诉书，指控一名中国科技高管代表 Megaspeed 参与将英伟达 AI 芯片转运至中国。",
+          "tags": [
+            "英伟达",
+            "美国司法部",
+            "芯片出口"
+          ],
+          "analysis": [
+            "美国司法部公布更新起诉书，指控一名中国科技高管代表 Megaspeed 参与将英伟达 AI 芯片转运至中国。",
+            "与此前报道相比，新增的是这份更新起诉书把 Megaspeed 与相关转运行为直接联系起来。",
+            "案件还涉及 Super Micro 联合创始人廖益贤（Yih-Shyan \"Wally\" Liaw）等人，属于已有联邦案件的延伸。"
+          ]
+        },
+        "en": {
+          "title": "DOJ links Megaspeed to alleged diversion of Nvidia chips to China",
+          "summary": "The US Department of Justice has unsealed an updated indictment alleging that a Chinese tech executive worked on behalf of Megaspeed to divert Nvidia AI chips to China.",
+          "lede": "The US Department of Justice has unsealed an updated indictment alleging that a Chinese tech executive worked on behalf of Megaspeed to divert Nvidia AI chips to China.",
+          "tags": [
+            "Nvidia",
+            "US Department of Justice",
+            "chip exports"
+          ],
+          "analysis": [
+            "The US Department of Justice unsealed an updated indictment alleging that a Chinese tech executive worked on behalf of Megaspeed to divert Nvidia AI chips to China.",
+            "Compared with earlier reporting, the new element is that the updated indictment directly ties Megaspeed to the alleged diversion.",
+            "The case also involves Super Micro cofounder Yih-Shyan \"Wally\" Liaw and others, extending an existing federal case."
+          ]
+        }
+      },
+      "id": "c1892ef1eaabffa514c45764",
+      "original_title": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
+      "original_summary": "The US Department of Justice claims a Chinese tech executive worked on behalf of Megaspeed to divert Nvidia's powerful AI chips to China, as reported earlier by The Associated Press and The New York Times. The updated indictment, unsealed today, builds on a federal case against other individuals, including Super Micro cofounder Yih-Shyan \"Wally\" Liaw, […]",
+      "url": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
+      "source": "The Verge AI",
+      "published": "2026-12-08T19:40:46+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "new_progress": "美国司法部公布更新起诉书，指控一名中国科技高管代表Megaspeed参与将英伟达AI芯片转运至中国。"
+    }
+  ]
+}

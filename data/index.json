@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-09",
+      "papers": {
+        "path": "./data/2026-12-09/papers.json",
+        "count": 8,
+        "total_scanned": 77,
+        "lead": "双胞胎知道像素不知道的事：视频生成器作为物理接地的机器人世界模型"
+      },
+      "news": {
+        "path": "./data/2026-12-09/news.json",
+        "count": 6,
+        "total_scanned": 249,
+        "lead": "亚马逊再次推出送货机器人，为得州客户送货"
+      },
+      "infographic": "./data/2026-12-09/infographic.png",
+      "infographic_en": "./data/2026-12-09/infographic.en.png"
+    },
+    {
       "date": "2026-12-08",
       "papers": {
         "path": "./data/2026-12-08/papers.json",
