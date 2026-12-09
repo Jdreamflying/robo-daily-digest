@@ -1,0 +1,635 @@
+{
+  "date": "2026-12-10",
+  "total_scanned": 119,
+  "total_new": 119,
+  "total_unique": 119,
+  "paper_target_date": "2026-12-07",
+  "paper_source_date": "2026-12-07",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 119,
+  "qualified_count": 119,
+  "mode": "api",
+  "items": [
+    {
+      "title": "MuscleMan：安全的人形机器人全身灵巧重物移动操作",
+      "summary": "MuscleMan 是一个面向人形机器人全身灵巧移动操作的通用约束感知框架，同时处理关节力矩上限与电机热限制两类硬件约束。它在双流策略架构中融合分别预训练的全身控制先验与灵巧手先验，并在自动精修、确保受载时各关节不超力矩与估计热极限的约束感知参考动作上联合微调；微调阶段还通过逐步控制屏障滤波或对期望热代价的拉格朗日约束来考虑每个身体与手指电机的温度。在未改装的 Unitree G1 人形机器人（配 Dex3-1 手）上，MuscleMan 完成 20.4 kg 杠铃挺举、搬运 14.2 kg 梯子、运送 19.5 kg 推车以及推动 315 kg 托盘搬运车，举升与搬运质量均远超厂商额定负载。",
+      "lede": "MuscleMan 让人形机器人在力矩与电机温度双重约束下举起和搬运远超额定负载的重物，并在 Unitree G1 上完成多项重载任务。",
+      "tags": [
+        "人形机器人",
+        "全身移动操作",
+        "力矩与热约束"
+      ],
+      "sections": {
+        "background": "人形机器人全身控制已能复现多种人类动作，但灵巧操作重物仍是难题。重载会从两方面逼近硬件极限：关节力矩可能超限；即使力矩未超限，持续负载也会使电机升温，直至任务中途过热关机。现有方法通常只关注动作复现，较少把力矩与热约束纳入全身移动操作策略。",
+        "conclusion": "在未改装的 Unitree G1（配 Dex3-1 手）上，MuscleMan 完成 20.4 kg 杠铃挺举、14.2 kg 梯子搬运、19.5 kg 推车运送和 315 kg 托盘搬运车推动，举升与搬运质量均远超厂商额定负载。这些结果说明，在材料报告的设定内，力矩与热约束感知的全身策略可支撑远超额定负载的重物操作；结论适用范围限于该平台与所列任务。",
+        "method": "输入是全身与灵巧手分别预训练的先验策略，以及经自动精修、保证受载时各关节不超力矩和估计热极限的约束感知参考动作。核心是双流策略架构：全身流与手部流先各自预训练，再在约束感知参考动作上联合微调。微调时，框架用逐步控制屏障滤波或对期望热代价的拉格朗日约束，把每个身体与手指电机的温度纳入控制。已验证的改进来自约束感知参考动作与热约束机制的结合，使策略在重载下避免力矩超限和电机过热关机；材料未提供与旧方法的对照，因此不宣称优于旧方法。",
+        "takeaways": "在仓储或工业场景中，若人形机器人需搬运超额定负载的杠铃、梯子、推车或托盘车，可考虑采用此类约束感知全身策略；前提是具备可测温的关节与手指电机、准确的力矩估计，以及可自动精修的参考动作管线。部署前还需验证长时间连续作业下的热模型精度、不同环境温度下的稳定性，以及未在材料中报告的任务成功率与安全性指标。当前结论仅限 Unitree G1 与所列任务设定，扩展到其他平台需重新验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "MuscleMan：安全的人形机器人全身灵巧重物移动操作",
+          "summary": "MuscleMan 是一个面向人形机器人全身灵巧移动操作的通用约束感知框架，同时处理关节力矩上限与电机热限制两类硬件约束。它在双流策略架构中融合分别预训练的全身控制先验与灵巧手先验，并在自动精修、确保受载时各关节不超力矩与估计热极限的约束感知参考动作上联合微调；微调阶段还通过逐步控制屏障滤波或对期望热代价的拉格朗日约束来考虑每个身体与手指电机的温度。在未改装的 Unitree G1 人形机器人（配 Dex3-1 手）上，MuscleMan 完成 20.4 kg 杠铃挺举、搬运 14.2 kg 梯子、运送 19.5 kg 推车以及推动 315 kg 托盘搬运车，举升与搬运质量均远超厂商额定负载。",
+          "lede": "MuscleMan 让人形机器人在力矩与电机温度双重约束下举起和搬运远超额定负载的重物，并在 Unitree G1 上完成多项重载任务。",
+          "tags": [
+            "人形机器人",
+            "全身移动操作",
+            "力矩与热约束"
+          ],
+          "sections": {
+            "background": "人形机器人全身控制已能复现多种人类动作，但灵巧操作重物仍是难题。重载会从两方面逼近硬件极限：关节力矩可能超限；即使力矩未超限，持续负载也会使电机升温，直至任务中途过热关机。现有方法通常只关注动作复现，较少把力矩与热约束纳入全身移动操作策略。",
+            "conclusion": "在未改装的 Unitree G1（配 Dex3-1 手）上，MuscleMan 完成 20.4 kg 杠铃挺举、14.2 kg 梯子搬运、19.5 kg 推车运送和 315 kg 托盘搬运车推动，举升与搬运质量均远超厂商额定负载。这些结果说明，在材料报告的设定内，力矩与热约束感知的全身策略可支撑远超额定负载的重物操作；结论适用范围限于该平台与所列任务。",
+            "method": "输入是全身与灵巧手分别预训练的先验策略，以及经自动精修、保证受载时各关节不超力矩和估计热极限的约束感知参考动作。核心是双流策略架构：全身流与手部流先各自预训练，再在约束感知参考动作上联合微调。微调时，框架用逐步控制屏障滤波或对期望热代价的拉格朗日约束，把每个身体与手指电机的温度纳入控制。已验证的改进来自约束感知参考动作与热约束机制的结合，使策略在重载下避免力矩超限和电机过热关机；材料未提供与旧方法的对照，因此不宣称优于旧方法。",
+            "takeaways": "在仓储或工业场景中，若人形机器人需搬运超额定负载的杠铃、梯子、推车或托盘车，可考虑采用此类约束感知全身策略；前提是具备可测温的关节与手指电机、准确的力矩估计，以及可自动精修的参考动作管线。部署前还需验证长时间连续作业下的热模型精度、不同环境温度下的稳定性，以及未在材料中报告的任务成功率与安全性指标。当前结论仅限 Unitree G1 与所列任务设定，扩展到其他平台需重新验证。"
+          }
+        },
+        "en": {
+          "title": "MuscleMan: Safe Humanoid Whole-Body Dexterous Loco-Manipulation of Heavy Objects",
+          "summary": "MuscleMan is a general constraint-aware framework for humanoid whole-body dexterous loco-manipulation that addresses two hardware limits: joint torque limits and motor thermal limits. It fuses separately pre-trained whole-body and dexterous-hand priors in a dual-stream policy architecture, then fine-tunes jointly on constraint-aware reference motions that are automatically refined so no joint exceeds its torque and estimated thermal limits under load. During fine-tuning, it further accounts for the temperature of every body and finger motor via either a per-step control barrier filter or a Lagrangian bound on expected thermal cost. On an unmodified Unitree G1 humanoid with Dex3-1 hands, MuscleMan performs a clean and jerk with a 20.4 kg barbell, carries a 14.2 kg ladder, transports a 19.5 kg dolly, and pushes a 315 kg pallet truck; the lifted and carried masses all far exceed the manufacturer's payload rating.",
+          "lede": "MuscleMan enables a humanoid to lift and carry objects far beyond its rated payload under joint-torque and motor-temperature constraints, demonstrated on a Unitree G1 across several heavy-load tasks.",
+          "tags": [
+            "humanoid robots",
+            "whole-body loco-manipulation",
+            "torque and thermal constraints"
+          ],
+          "sections": {
+            "background": "Humanoid whole-body control has enabled robots to reproduce diverse human motions, yet dexterously manipulating heavy objects remains a significant challenge. Heavy loads push a humanoid against its hardware limits in two ways: joint torques can exceed their limits, and even below them, sustained load heats the motors until they shut down mid-task. Existing methods tend to focus on motion reproduction and rarely incorporate torque and thermal constraints into whole-body loco-manipulation policies.",
+            "conclusion": "On an unmodified Unitree G1 with Dex3-1 hands, MuscleMan performs a clean and jerk with a 20.4 kg barbell, carries a 14.2 kg ladder, transports a 19.5 kg dolly, and pushes a 315 kg pallet truck; the lifted and carried masses all far exceed the manufacturer's payload rating. Within the settings reported in the material, these results indicate that torque- and thermal-aware whole-body policies can support heavy-object manipulation well beyond the rated payload; the scope is limited to this platform and the listed tasks.",
+            "method": "The inputs are separately pre-trained whole-body and dexterous-hand priors, together with constraint-aware reference motions that are automatically refined so no joint exceeds its torque and estimated thermal limits under load. The core is a dual-stream policy architecture: the whole-body stream and the hand stream are pre-trained separately, then fine-tuned jointly on the constraint-aware reference motions. During fine-tuning, the framework accounts for the temperature of every body and finger motor using either a per-step control barrier filter or a Lagrangian bound on expected thermal cost. The verified improvement comes from combining constraint-aware reference motions with the thermal-constraint mechanism, which helps the policy avoid torque saturation and motor thermal shutdown under heavy load; the material provides no comparison against prior methods, so no superiority over them is claimed.",
+            "takeaways": "In warehouse or industrial settings, a humanoid that must lift or carry objects beyond its rated payload, such as a barbell, ladder, dolly, or pallet truck, could consider this kind of constraint-aware whole-body policy; this requires temperature-sensing joint and finger motors, accurate torque estimation, and a pipeline that can automatically refine reference motions. Before deployment, the thermal model's accuracy over long continuous operation, stability across ambient temperatures, and task success and safety metrics not reported in the material still need validation. The current conclusions are limited to the Unitree G1 and the listed task settings, and extending to other platforms requires re-validation."
+          }
+        }
+      },
+      "id": "2612.10181",
+      "original_title": "MuscleMan: Safe Humanoid Whole-Body Dexterous Loco-Manipulation of Heavy Objects",
+      "original_summary": "Recent advances in humanoid whole-body control have enabled robots to reproduce diverse human motions, yet dexterously manipulating heavy objects remains a significant challenge. Heavy loads push a humanoid against its hardware limits in two ways: joint torques can exceed their limits, and even below them, sustained load heats the motors until they shut down mid-task. To enable humanoids to manipulate heavy objects, we present MuscleMan, a general constraint-aware framework for whole-body dexterous loco-manipulation, which we apply to torque and thermal limits. MuscleMan fuses separately pre-trained whole-body and dexterous-hand priors in a dual-stream policy architecture. The model is fine-tuned jointly on constraint-aware reference motions, which are automatically refined so that no joint exceeds its torque and estimated thermal limits under load. During fine-tuning, MuscleMan further accounts for the temperature of every body and finger motor using either a per-step control barrier filter or a Lagrangian bound on the expected thermal cost. On an unmodified Unitree G1 humanoid with Dex3-1 hands, MuscleMan performs a clean and jerk with a 20.4 kg barbell, carries a 14.2 kg ladder, transports a 19.5 kg dolly, and pushes a 315 kg pallet truck. The lifted and carried masses all far exceed the manufacturer's payload rating. Project website: https://muscleman-robot.github.io",
+      "url": "https://arxiv.org/abs/2612.10181v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-07T01:49:15+00:00",
+      "authors": [
+        "Haoyang He",
+        "Jay Karhade",
+        "Karan Khanna",
+        "Jinyao Zhou",
+        "Abhishek Iyer",
+        "Ali-akbar Agha-mohammadi",
+        "Sebastian Scherer",
+        "Xue Bin Peng",
+        "Jay Patrikar",
+        "Dong-Ki Kim",
+        "Shayegan Omidshafiei"
+      ],
+      "score": 5,
+      "versioned_id": "2612.10181v1",
+      "figure": {
+        "path": "./data/2026-12-10/figures/2612.10181.webp",
+        "caption": "Fig. 2: MuscleMan processes reference motions with a constraint-aware reference refinement process, and assembles independently pretrained body and hand skills with constrained RL fine-tuning. The humanoid-object interaction trajectory is refined from a seed reference to a torque- and thermal-constrained adaptation to obtain a simulation-verified motion under load. Body stream and hand stream are pretrained separately with body-only and hand-only data. A single multi-head attention block couples the latent tokens of the two streams and jointly trained with thermal-constrained PPO training."
+      },
+      "code_url": null,
+      "project_url": "https://muscleman-robot.github.io",
+      "pdf_url": "https://arxiv.org/pdf/2612.10181"
+    },
+    {
+      "title": "WE-Dream：通过潜在动作预训练与路由注意力构建可泛化的人形世界-动作模型",
+      "summary": "WE-Dream 是一个 16B 参数的人形世界-动作基础模型，利用最多 1 万小时的人类第一视角视频，通过潜在动作预训练把经验迁移到全身控制。模型采用路由注意力，支持不生成未来视频的高效纯动作推理。作者构建了围绕九项长时程家务任务的房间级真机基准，在 Unitree G1 上联合后训练得到单一通用策略，并在分布内（ID）、新位置/物体/背景泛化（L1）和未见技能组合（L2）三种设定下分别比最强外部基线高 42.2、51.7、65.0 个百分点。潜在动作预训练从 2 千小时扩展到 1 万小时可提升下游表现；在相同 2 千小时数据上，它比手部姿态监督和无动作视频预训练带来更强的人形迁移，ID、L1、L2 分别比手部姿态监督高 20.0、33.3、40.0 个百分点。纯动作推理在混合路由检查点内与联合视频-动作推理的总成功率相近，混合训练优于固定路由；结合 FP8 量化和实时分块，16B 策略可在单张 RTX 5090 上以约 260 ms 延迟运行（比联合模式快 2.9 倍），并维持 30 Hz 连续全身动作流。",
+      "lede": "WE-Dream 用 1 万小时人类视频做潜在动作预训练，再以路由注意力让 16B 人形世界-动作模型在 Unitree G1 上兼顾泛化与实时纯动作推理。",
+      "tags": [
+        "人形机器人",
+        "世界-动作模型",
+        "潜在动作预训练"
+      ],
+      "sections": {
+        "background": "人形机器人全身控制需要大量高质量动作数据，而真机采集成本高、覆盖场景有限。人类第一视角视频蕴含丰富的日常操作经验，但视频没有直接的动作标签，如何把这类无动作视频有效迁移到人形机器人策略仍是难点。同时，世界-动作模型若每次推理都生成未来视频，计算开销大，难以满足真机实时控制需求。现有方法在长时程家务任务上的任务习得与泛化能力也缺少统一的真机评测。",
+        "conclusion": "在九项长时程家务任务构成的房间级真机基准上，WE-Dream 在 Unitree G1 上的 ID、L1、L2 成功率分别比最强外部基线高 42.2、51.7、65.0 个百分点。潜在动作预训练从 2 千小时扩展到 1 万小时可提升下游性能；相同 2 千小时数据下，它比手部姿态监督在 ID、L1、L2 上分别高 20.0、33.3、40.0 个百分点，也强于无动作视频预训练。纯动作推理与联合视频-动作推理的总成功率相近，混合训练优于固定路由；FP8 量化加实时分块使 16B 策略在单张 RTX 5090 上以约 260 ms 延迟运行，比联合模式快 2.9 倍，并保持 30 Hz 全身动作流。",
+        "method": "输入是大规模人类第一视角视频，模型先通过潜在动作预训练从视频中学习可迁移的动作表征，再把这种经验迁移到人形全身控制。WE-Dream 采用路由注意力，使同一个检查点既能走联合视频-动作推理，也能走不生成未来视频的纯动作推理，后者用于降低真机部署延迟。作者在九项长时程家务任务上对 Unitree G1 联合后训练，得到单一通用策略，并按 ID、L1、L2 三种设定评测任务习得与泛化。已验证的改进来自潜在动作预训练的数据规模扩展、与手部姿态监督和无动作视频预训练的对照，以及混合路由训练对两种推理模式的提升；实时性改进来自 FP8 量化与实时分块。",
+        "takeaways": "在家庭服务场景中，若已有大量人类第一视角视频和少量真机示教，可考虑用潜在动作预训练加联合后训练构建单一全身策略，但前提是具备 Unitree G1 级硬件与房间级评测条件。纯动作推理配合 FP8 量化和实时分块，使 16B 模型能在单张 RTX 5090 上以约 260 ms 延迟、30 Hz 输出动作，适合对实时性要求高的全身控制；这一结论限于材料报告的混合路由检查点与相同设置。距离更广泛真机部署，仍需验证更多机器人平台、更多任务类型以及长期运行稳定性，当前泛化结论仅覆盖新位置、新物体、新背景和已学技能的未见组合。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "WE-Dream：通过潜在动作预训练与路由注意力构建可泛化的人形世界-动作模型",
+          "summary": "WE-Dream 是一个 16B 参数的人形世界-动作基础模型，利用最多 1 万小时的人类第一视角视频，通过潜在动作预训练把经验迁移到全身控制。模型采用路由注意力，支持不生成未来视频的高效纯动作推理。作者构建了围绕九项长时程家务任务的房间级真机基准，在 Unitree G1 上联合后训练得到单一通用策略，并在分布内（ID）、新位置/物体/背景泛化（L1）和未见技能组合（L2）三种设定下分别比最强外部基线高 42.2、51.7、65.0 个百分点。潜在动作预训练从 2 千小时扩展到 1 万小时可提升下游表现；在相同 2 千小时数据上，它比手部姿态监督和无动作视频预训练带来更强的人形迁移，ID、L1、L2 分别比手部姿态监督高 20.0、33.3、40.0 个百分点。纯动作推理在混合路由检查点内与联合视频-动作推理的总成功率相近，混合训练优于固定路由；结合 FP8 量化和实时分块，16B 策略可在单张 RTX 5090 上以约 260 ms 延迟运行（比联合模式快 2.9 倍），并维持 30 Hz 连续全身动作流。",
+          "lede": "WE-Dream 用 1 万小时人类视频做潜在动作预训练，再以路由注意力让 16B 人形世界-动作模型在 Unitree G1 上兼顾泛化与实时纯动作推理。",
+          "tags": [
+            "人形机器人",
+            "世界-动作模型",
+            "潜在动作预训练"
+          ],
+          "sections": {
+            "background": "人形机器人全身控制需要大量高质量动作数据，而真机采集成本高、覆盖场景有限。人类第一视角视频蕴含丰富的日常操作经验，但视频没有直接的动作标签，如何把这类无动作视频有效迁移到人形机器人策略仍是难点。同时，世界-动作模型若每次推理都生成未来视频，计算开销大，难以满足真机实时控制需求。现有方法在长时程家务任务上的任务习得与泛化能力也缺少统一的真机评测。",
+            "conclusion": "在九项长时程家务任务构成的房间级真机基准上，WE-Dream 在 Unitree G1 上的 ID、L1、L2 成功率分别比最强外部基线高 42.2、51.7、65.0 个百分点。潜在动作预训练从 2 千小时扩展到 1 万小时可提升下游性能；相同 2 千小时数据下，它比手部姿态监督在 ID、L1、L2 上分别高 20.0、33.3、40.0 个百分点，也强于无动作视频预训练。纯动作推理与联合视频-动作推理的总成功率相近，混合训练优于固定路由；FP8 量化加实时分块使 16B 策略在单张 RTX 5090 上以约 260 ms 延迟运行，比联合模式快 2.9 倍，并保持 30 Hz 全身动作流。",
+            "method": "输入是大规模人类第一视角视频，模型先通过潜在动作预训练从视频中学习可迁移的动作表征，再把这种经验迁移到人形全身控制。WE-Dream 采用路由注意力，使同一个检查点既能走联合视频-动作推理，也能走不生成未来视频的纯动作推理，后者用于降低真机部署延迟。作者在九项长时程家务任务上对 Unitree G1 联合后训练，得到单一通用策略，并按 ID、L1、L2 三种设定评测任务习得与泛化。已验证的改进来自潜在动作预训练的数据规模扩展、与手部姿态监督和无动作视频预训练的对照，以及混合路由训练对两种推理模式的提升；实时性改进来自 FP8 量化与实时分块。",
+            "takeaways": "在家庭服务场景中，若已有大量人类第一视角视频和少量真机示教，可考虑用潜在动作预训练加联合后训练构建单一全身策略，但前提是具备 Unitree G1 级硬件与房间级评测条件。纯动作推理配合 FP8 量化和实时分块，使 16B 模型能在单张 RTX 5090 上以约 260 ms 延迟、30 Hz 输出动作，适合对实时性要求高的全身控制；这一结论限于材料报告的混合路由检查点与相同设置。距离更广泛真机部署，仍需验证更多机器人平台、更多任务类型以及长期运行稳定性，当前泛化结论仅覆盖新位置、新物体、新背景和已学技能的未见组合。"
+          }
+        },
+        "en": {
+          "title": "WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention",
+          "summary": "WE-Dream is a 16B-parameter humanoid world-action foundation model that transfers experience from up to 10k hours of human egocentric video to whole-body control through latent-action pretraining. It uses routed attention to enable efficient action-only inference without generating future video. The authors introduce a room-scale real-robot benchmark built around nine long-horizon household tasks, jointly post-train WE-Dream on these tasks to obtain a single generalist policy for Unitree G1, and evaluate in-distribution performance (ID), generalization to new positions, objects, and backgrounds (L1), and execution of unseen compositions of learned skills (L2). On this benchmark, WE-Dream outperforms the strongest external baseline by 42.2, 51.7, and 65.0 percentage points on ID, L1, and L2, respectively. Scaling latent-action pretraining from 2k to 10k hours improves downstream performance; on the same 2k-hour dataset, latent-action pretraining yields stronger humanoid transfer than hand-pose supervision and action-free video pretraining, improving success over hand-pose supervision by 20.0, 33.3, and 40.0 percentage points on ID, L1, and L2. In an ID ablation, action-only inference achieves similar aggregate success to joint video-action inference within the same mixed-routing checkpoint, while mixed training improves both modes over fixed-route counterparts. With FP8 quantization and real-time chunking, action-only inference runs the 16B policy on a single RTX 5090 with ~260 ms latency (2.9x speedup over joint mode) while maintaining a continuous 30 Hz whole-body action stream.",
+          "lede": "WE-Dream pretrains on 10k hours of human video with latent actions, then uses routed attention so a 16B humanoid world-action model on Unitree G1 combines generalization with real-time action-only inference.",
+          "tags": [
+            "humanoid robots",
+            "world-action models",
+            "latent-action pretraining"
+          ],
+          "sections": {
+            "background": "Whole-body humanoid control requires large amounts of high-quality action data, but real-robot collection is costly and covers limited scenarios. Human egocentric video contains rich everyday manipulation experience, yet it lacks direct action labels, making effective transfer of action-free video to humanoid policies difficult. World-action models that generate future video at every inference step are also computationally expensive and hard to run in real time on robots. Existing methods further lack a unified real-robot evaluation of task acquisition and generalization on long-horizon household tasks.",
+            "conclusion": "On the room-scale real-robot benchmark of nine long-horizon household tasks, WE-Dream on Unitree G1 outperforms the strongest external baseline by 42.2, 51.7, and 65.0 percentage points on ID, L1, and L2, respectively. Scaling latent-action pretraining from 2k to 10k hours improves downstream performance; on the same 2k-hour data it improves over hand-pose supervision by 20.0, 33.3, and 40.0 percentage points on ID, L1, and L2, and is also stronger than action-free video pretraining. Action-only inference achieves similar aggregate success to joint video-action inference, and mixed training improves both modes over fixed-route counterparts. FP8 quantization plus real-time chunking lets the 16B policy run on a single RTX 5090 with ~260 ms latency, 2.9x faster than joint mode, while sustaining a 30 Hz whole-body action stream.",
+            "method": "The input is large-scale human egocentric video; the model first learns transferable action representations through latent-action pretraining and then transfers this experience to humanoid whole-body control. WE-Dream uses routed attention so that a single checkpoint can perform either joint video-action inference or action-only inference without generating future video, the latter reducing real-robot latency. The authors jointly post-train on nine long-horizon household tasks to obtain a single generalist policy for Unitree G1 and evaluate task acquisition and generalization under ID, L1, and L2 settings. Verified improvements come from scaling latent-action pretraining data, comparisons against hand-pose supervision and action-free video pretraining, and mixed-routing training improving both inference modes; the real-time gain comes from FP8 quantization and real-time chunking.",
+            "takeaways": "In home-service scenarios with abundant human egocentric video and limited real-robot demonstrations, latent-action pretraining plus joint post-training is a candidate route to a single whole-body policy, provided Unitree G1-class hardware and a room-scale evaluation setup are available. Action-only inference with FP8 quantization and real-time chunking enables the 16B model to output actions at 30 Hz with ~260 ms latency on a single RTX 5090, suitable for latency-sensitive whole-body control; this result is limited to the reported mixed-routing checkpoint and identical settings. Broader real-robot deployment still requires validation on more robot platforms, more task types, and long-run stability, and the current generalization claims cover only new positions, objects, backgrounds, and unseen compositions of learned skills."
+          }
+        }
+      },
+      "id": "2612.10741",
+      "original_title": "WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention",
+      "original_summary": "We introduce WE-Dream, a 16B-parameter humanoid world-action foundation model that transfers experience from up to 10k hours of human egocentric video to whole-body control through latent-action pretraining. We equip WE-Dream with routed attention to enable efficient action-only inference without generating future video. To evaluate both task acquisition and generalization, we introduce a room-scale real-robot benchmark built around nine long-horizon household tasks. We jointly post-train WE-Dream on these tasks to obtain a single generalist policy for Unitree G1, and evaluate its in-distribution performance (ID), generalization to new positions, objects, and backgrounds (L1), and ability to execute unseen compositions of learned skills (L2). On this benchmark, WE-Dream outperforms the strongest external baseline in each setting by 42.2, 51.7, and 65.0 percentage points on ID, L1, and L2, respectively. Scaling latent-action pretraining from 2k to 10k hours improves downstream performance. On the same 2k-hour dataset, latent-action pretraining yields stronger humanoid transfer than hand-pose supervision and action-free video pretraining, improving success over hand-pose supervision by 20.0, 33.3, and 40.0 percentage points on ID, L1, and L2, respectively. In a separate ID ablation, efficient action-only inference achieves similar aggregate success to joint video-action inference within the same mixed-routing checkpoint, while mixed training improves both modes over their fixed-route counterparts. With FP8 quantization and real-time chunking, action-only inference enables the 16B-parameter policy to run on a single RTX 5090 with ~260 ms latency (2.9x speedup over joint mode) with otherwise identical settings, while maintaining a continuous 30 Hz whole-body action stream. Code, model weights, pretraining data, and real-robot data are available for research purposes on the project page.",
+      "url": "https://arxiv.org/abs/2612.10741v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-07T10:02:47+00:00",
+      "authors": [
+        "Liang Heng",
+        "Boqian Li",
+        "Weiduo Yuan",
+        "Hongyi Jing",
+        "Songlin Wei",
+        "Jionghao Wang",
+        "Xiawei Liu",
+        "Muchen Xu",
+        "Haoyi Lin",
+        "Henghui Bao",
+        "Haonan Chang",
+        "Di Huang",
+        "Yue Wang"
+      ],
+      "score": 5,
+      "versioned_id": "2612.10741v1",
+      "figure": {
+        "path": "./data/2026-12-10/figures/2612.10741.webp",
+        "caption": "Fig. 2: Model architecture, training, and humanoid control. (a) Human-video pretraining uses latent-action targets extracted by a frozen latent action model (LAM). (b) Robot post-training adapts the pretrained model to humanoid commands and states. (c) Both stages use a shared DiT with block-causal attention. Mixed-routing training randomly selects the joint or action-only route with probabilities p and 1−p. The routes differ only in whether action queries read the noisy future-video tokens 𝐯~i; both are trained with video and action flow-matching losses. Arcs indicate information flow to action queries; see Fig. 3 for detailed masks. Slim bars denote single-time vectors and squares denote encoded tokens; counts give tokens per temporal block. (d) The deployed policy runs the same checkpoint in action-only mode, updating 25 instead of 465 tokens per DiT pass at the default input size. With real-time chunking, it supplies a continuous 30 Hz command stream on a single RTX 5090. SONIC converts latent body commands into body joint targets, while hand and neck targets are executed directly."
+      },
+      "code_url": null,
+      "project_url": "https://yuewangwe.github.io/WE-Dream/",
+      "pdf_url": "https://arxiv.org/pdf/2612.10741"
+    },
+    {
+      "title": "ReEmbody：通过零样本数据迁移实现跨本体机器人学习",
+      "summary": "ReEmbody 是一个零样本跨本体数据迁移框架，能把源机器人的演示数据转换成目标机器人可直接用于训练的数据，无需在目标机器人上采集任务专用演示。它通过任务族关系契约、源回放提取的接触与时间证据，以及大语言模型（LLM）智能体生成并借助实测反馈迭代的控制器，完成目标本体的抓取与运动设计，再把成功执行渲染到目标工作空间模型中，生成同步的目标相机观测与目标动作，用于策略微调。在两台配置不同的真实机器人、三个任务上，迁移数据微调后的策略平均成功率为 78.3%–85.0%，且未再做真实世界训练；在 RoboTwin 2.0 的 16 个任务-本体组合上，控制器成功率为 67.7%，学习策略成功率为 51.8%，对应代码生成基线为 50.9% 和 33.3%。",
+      "lede": "ReEmbody 把源机器人演示转成目标机器人可训练数据，在两台真实机器人三个任务上实现 78.3%–85.0% 的平均成功率，无需目标任务演示。",
+      "tags": [
+        "跨本体迁移",
+        "零样本数据迁移",
+        "机器人策略学习"
+      ],
+      "sections": {
+        "background": "机器人数据集规模持续增长，但新本体在已有任务上仍可能缺少训练数据。机械结构、动作接口和相机观测的差异，使已有录制数据难以直接迁移，造成机器人数据“有数据却不好用”的跨本体可用性缺口。",
+        "conclusion": "在材料报告的两台不同配置真实机器人、三个任务上，用迁移数据微调的策略无需额外真实训练即达到 78.3%–85.0% 的平均成功率。在 RoboTwin 2.0 的 16 个任务-本体组合上，ReEmbody 的控制器成功率为 67.7%，学习策略成功率为 51.8%，而 RoboTwin 代码生成基线分别为 50.9% 和 33.3%。这些结果支持零样本迁移数据可用于目标本体策略微调，但适用范围限于上述任务、本体与仿真组合。",
+        "method": "输入是源机器人在某任务上的演示数据，以及目标本体的工作空间模型和相机配置。ReEmbody 先把预定义的任务族关系契约绑定到重建的源物体上，再通过源回放提取接触与时间证据，以保留跨本体的任务关系和交互顺序。随后由 LLM 智能体依据这些线索生成带目标专用抓取与运动的控制器，并用实测的任务与物理反馈迭代修正。被接受的执行会渲染到目标工作空间模型中，产出同步的目标相机观测与目标动作，供策略微调使用。已验证的改进来自这套“关系契约+回放证据+反馈迭代”的转换流程，而非直接复用源动作。",
+        "takeaways": "对已有源演示、但目标机器人缺少任务数据的情形，ReEmbody 提供了一条条件式路径：先具备目标本体的工作空间与相机模型，再借助源回放和实测反馈生成可执行控制器。真机部署前仍需在更多任务、更多本体配置上验证迁移数据的覆盖范围，并确认目标相机观测渲染与真实感知之间的差距。材料中的真机结论仅限两台配置不同的机器人和三个任务，仿真结论仅限 RoboTwin 2.0 的 16 个任务-本体组合，尚不能外推到未测试的机器人或任务。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "ReEmbody：通过零样本数据迁移实现跨本体机器人学习",
+          "summary": "ReEmbody 是一个零样本跨本体数据迁移框架，能把源机器人的演示数据转换成目标机器人可直接用于训练的数据，无需在目标机器人上采集任务专用演示。它通过任务族关系契约、源回放提取的接触与时间证据，以及大语言模型（LLM）智能体生成并借助实测反馈迭代的控制器，完成目标本体的抓取与运动设计，再把成功执行渲染到目标工作空间模型中，生成同步的目标相机观测与目标动作，用于策略微调。在两台配置不同的真实机器人、三个任务上，迁移数据微调后的策略平均成功率为 78.3%–85.0%，且未再做真实世界训练；在 RoboTwin 2.0 的 16 个任务-本体组合上，控制器成功率为 67.7%，学习策略成功率为 51.8%，对应代码生成基线为 50.9% 和 33.3%。",
+          "lede": "ReEmbody 把源机器人演示转成目标机器人可训练数据，在两台真实机器人三个任务上实现 78.3%–85.0% 的平均成功率，无需目标任务演示。",
+          "tags": [
+            "跨本体迁移",
+            "零样本数据迁移",
+            "机器人策略学习"
+          ],
+          "sections": {
+            "background": "机器人数据集规模持续增长，但新本体在已有任务上仍可能缺少训练数据。机械结构、动作接口和相机观测的差异，使已有录制数据难以直接迁移，造成机器人数据“有数据却不好用”的跨本体可用性缺口。",
+            "conclusion": "在材料报告的两台不同配置真实机器人、三个任务上，用迁移数据微调的策略无需额外真实训练即达到 78.3%–85.0% 的平均成功率。在 RoboTwin 2.0 的 16 个任务-本体组合上，ReEmbody 的控制器成功率为 67.7%，学习策略成功率为 51.8%，而 RoboTwin 代码生成基线分别为 50.9% 和 33.3%。这些结果支持零样本迁移数据可用于目标本体策略微调，但适用范围限于上述任务、本体与仿真组合。",
+            "method": "输入是源机器人在某任务上的演示数据，以及目标本体的工作空间模型和相机配置。ReEmbody 先把预定义的任务族关系契约绑定到重建的源物体上，再通过源回放提取接触与时间证据，以保留跨本体的任务关系和交互顺序。随后由 LLM 智能体依据这些线索生成带目标专用抓取与运动的控制器，并用实测的任务与物理反馈迭代修正。被接受的执行会渲染到目标工作空间模型中，产出同步的目标相机观测与目标动作，供策略微调使用。已验证的改进来自这套“关系契约+回放证据+反馈迭代”的转换流程，而非直接复用源动作。",
+            "takeaways": "对已有源演示、但目标机器人缺少任务数据的情形，ReEmbody 提供了一条条件式路径：先具备目标本体的工作空间与相机模型，再借助源回放和实测反馈生成可执行控制器。真机部署前仍需在更多任务、更多本体配置上验证迁移数据的覆盖范围，并确认目标相机观测渲染与真实感知之间的差距。材料中的真机结论仅限两台配置不同的机器人和三个任务，仿真结论仅限 RoboTwin 2.0 的 16 个任务-本体组合，尚不能外推到未测试的机器人或任务。"
+          }
+        },
+        "en": {
+          "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
+          "summary": "ReEmbody is a zero-shot cross-embodiment data transfer framework that converts source robot demonstrations into training data usable by a target robot without collecting task-specific target demonstrations. It binds predefined task-family relation contracts to reconstructed source objects, extracts contact and timing evidence through source replay, and uses a large language model (LLM) agent to develop controllers with target-specific grasps and motions, refining them with measured task and physical feedback. Accepted executions are rendered in a target workspace model to produce synchronized target-camera observations paired with target actions for policy fine-tuning. On three tasks with two differently configured real robots, policies fine-tuned on the transferred data reach 78.3–85.0% mean success without further real-world training; across 16 RoboTwin 2.0 task-body pairs, ReEmbody achieves 67.7% controller success and 51.8% learned-policy success, versus 50.9% and 33.3% for the RoboTwin code-generation baseline.",
+          "lede": "ReEmbody turns source-robot demonstrations into trainable data for a target robot, reaching 78.3–85.0% mean success on three tasks with two real robots and no target-task demonstrations.",
+          "tags": [
+            "cross-embodiment transfer",
+            "zero-shot data transfer",
+            "robot policy learning"
+          ],
+          "sections": {
+            "background": "Robot datasets keep growing, yet a new embodiment can still lack training data for tasks already demonstrated on other robots. Differences in mechanics, action interfaces, and camera observations limit the transfer of existing recordings, creating a gap between the availability of robot data and its usability across embodiments.",
+            "conclusion": "On the three tasks and two differently configured real robots reported in the material, policies fine-tuned on transferred data reach 78.3–85.0% mean success without additional real-world training. Across 16 RoboTwin 2.0 task-body pairs, ReEmbody achieves 67.7% controller success and 51.8% learned-policy success, compared with 50.9% and 33.3% for the RoboTwin code-generation baseline. These results support the use of zero-shot transferred data for target-embodiment policy fine-tuning, but only within the reported tasks, embodiments, and simulation pairs.",
+            "method": "The input is source-robot demonstration data for a task, together with a target workspace model and camera configuration. ReEmbody first binds predefined task-family relation contracts to reconstructed source objects and extracts contact and timing evidence through source replay, preserving task relations and interaction order across embodiments. An LLM agent then uses these cues to develop controllers with target-specific grasps and motions, refining them through measured task and physical feedback. Accepted executions are rendered in the target workspace model, producing synchronized target-camera observations paired with target actions for policy fine-tuning. The verified improvement comes from this relation-contract, replay-evidence, and feedback-refinement conversion pipeline rather than from directly reusing source actions.",
+            "takeaways": "For cases where source demonstrations exist but the target robot lacks task data, ReEmbody offers a conditional path: a target workspace and camera model are required, and source replay plus measured feedback are used to generate executable controllers. Before real-world deployment, the coverage of transferred data still needs validation on more tasks and more embodiment configurations, and the gap between rendered target-camera observations and real perception must be checked. The real-robot conclusions in the material are limited to two differently configured robots and three tasks, and the simulation conclusions to 16 RoboTwin 2.0 task-body pairs; they do not extend to untested robots or tasks."
+          }
+        }
+      },
+      "id": "2612.11007",
+      "original_title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
+      "original_summary": "Robot datasets continue to grow, yet a new embodiment can still lack training data for tasks already demonstrated on other robots. Differences in mechanics, action interfaces, and camera observations limit the transfer of these recordings, creating a gap between the availability of robot data and its usability across embodiments. We present ReEmbody, a framework for zero-shot cross-embodiment data transfer that converts source demonstrations into real-ready training data without collecting task-specific target demonstrations. To preserve task relations and interaction order across embodiments, ReEmbody binds predefined task-family relation contracts to reconstructed source objects and extracts contact and timing evidence through source replay. These cues guide an LLM agent to develop controllers with target-specific grasps and motions and refine them through measured task and physical feedback. Accepted executions are rendered in a target workspace model, producing synchronized target-camera observations paired with target actions for policy fine-tuning. Across three tasks on two differently configured real robots, policies fine-tuned on the transferred data achieve 78.3-85.0% mean success without further real-world training. Across 16 RoboTwin 2.0 task-body pairs, ReEmbody achieves 67.7% controller success and 51.8% learned-policy success, compared with 50.9% and 33.3% for our RoboTwin code-generation baseline.",
+      "url": "https://arxiv.org/abs/2612.11007v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-07T13:01:45+00:00",
+      "authors": [
+        "Yichen Liu",
+        "Guodong Lv",
+        "Yintianrun Zhang",
+        "Quanwei Zhang",
+        "Shilong Li",
+        "Hongyu Zhang",
+        "Kewei Zhang",
+        "Zhengzhe Chen",
+        "Jiaming Liu",
+        "Leixing Wang",
+        "Feixiang Ruan",
+        "Daquan Zhou"
+      ],
+      "score": 4,
+      "versioned_id": "2612.11007v1",
+      "figure": {
+        "path": "./data/2026-12-10/figures/2612.11007.webp",
+        "caption": "Figure 2: ReEmbody overview. A predefined task-family template Φ0 is bound to reconstructed objects as Φj=Bind⁡(Φ0,Sj); source action replay separately supplies contact and timing evidence Ej. The agent generates a target controller and refines it with measured feedback. Admitted executions are rendered with synchronized target cameras for policy fine-tuning."
+      },
+      "attention": {
+        "hf_upvotes": 35,
+        "hf_comments": 2,
+        "github_stars": 19,
+        "github_url": "https://github.com/dagroup-pku/reembody"
+      },
+      "code_url": null,
+      "project_url": "https://dagroup-pku.github.io/ReEmbody.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.11007"
+    },
+    {
+      "title": "成功的假象：为何有效示范会破坏视觉运动策略",
+      "summary": "任务成功是筛选机器人示范数据的标准条件，但成功的示范仍可能让强视觉运动策略在新相机视角下原地冻结或失败。本文指出，任务成功只验证了开环动作完成，未检查闭环视觉观测；据此形式化闭环可靠性，并提出无需标注的框架，结合停顿裁剪、可见性保护视角重渲染与测试时采样。在 LIBERO、LIBERO-Plus、RoboCasa365 和实体 Franka FR3 机械臂上，该框架在 π_{0.5}、GR00T N1.7 和 OpenWAM 上消除冻结陷阱，在剧烈相机偏移下超过原生基线，并在真实人类遥操作与物理操作中取得一致增益。",
+      "lede": "任务成功不等于示范可靠：本文揭示成功示范如何让视觉运动策略冻结或在新视角下失明，并给出无需标注的修复框架。",
+      "tags": [
+        "视觉运动策略",
+        "示范数据筛选",
+        "闭环可靠性"
+      ],
+      "sections": {
+        "background": "机器人示范数据通常以任务是否成功作为保留标准，但成功只说明开环动作序列能完成任务，并不保证策略在闭环中看到的视觉观测是可靠的。作者指出两类失败：时间上，一次停顿若达到一个动作块执行窗口，就会把静止图像与零动作配对，执行零动作又让图像不变，机器人便陷入冻结陷阱；空间上，泛化到大角度相机偏移需要真实三维透视和物体可见性，二维编辑缺少三维视差，而朴素三维重渲染虽保持物理成功，却可能把关键物体裁出画面，使策略视觉失明。",
+        "conclusion": "实验覆盖 LIBERO、LIBERO-Plus、RoboCasa365 和实体 Franka FR3 机械臂。结果显示，该框架在 π_{0.5}、GR00T N1.7 和 OpenWAM 上消除冻结陷阱，在剧烈相机偏移下超过原生基线，并在真实人类遥操作和物理操作中取得一致增益。结论限定在材料报告的这些设定内，未报告其他平台或任务上的效果。",
+        "method": "输入是已有机器人示范数据与训练好的视觉运动策略，不引入新数据。离线整理阶段，停顿裁剪把示范中的停顿控制在动作块执行窗口以内，避免静止图像与零动作形成闭环锁定；可见性保护视角重渲染生成新视角时，拒绝把关键物体裁出画面的三维视图。部署阶段，测试时采样从冻结权重中抽取多个动作块，以逃离残余冻结，无需重新训练。已验证的改进来自这三项设计在报告设定下的组合效果。",
+        "takeaways": "若要在装配、抓取或遥操作等场景使用该框架，需要已有示范数据、可重渲染的三维场景信息，以及能输出动作块的视觉运动策略。部署前还需在目标相机布局和真实硬件上验证停顿裁剪阈值与可见性判定是否适用。材料只报告了 LIBERO、LIBERO-Plus、RoboCasa365 和 Franka FR3 上的结果，跨本体、跨任务和长期运行的泛化仍待验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "成功的假象：为何有效示范会破坏视觉运动策略",
+          "summary": "任务成功是筛选机器人示范数据的标准条件，但成功的示范仍可能让强视觉运动策略在新相机视角下原地冻结或失败。本文指出，任务成功只验证了开环动作完成，未检查闭环视觉观测；据此形式化闭环可靠性，并提出无需标注的框架，结合停顿裁剪、可见性保护视角重渲染与测试时采样。在 LIBERO、LIBERO-Plus、RoboCasa365 和实体 Franka FR3 机械臂上，该框架在 π_{0.5}、GR00T N1.7 和 OpenWAM 上消除冻结陷阱，在剧烈相机偏移下超过原生基线，并在真实人类遥操作与物理操作中取得一致增益。",
+          "lede": "任务成功不等于示范可靠：本文揭示成功示范如何让视觉运动策略冻结或在新视角下失明，并给出无需标注的修复框架。",
+          "tags": [
+            "视觉运动策略",
+            "示范数据筛选",
+            "闭环可靠性"
+          ],
+          "sections": {
+            "background": "机器人示范数据通常以任务是否成功作为保留标准，但成功只说明开环动作序列能完成任务，并不保证策略在闭环中看到的视觉观测是可靠的。作者指出两类失败：时间上，一次停顿若达到一个动作块执行窗口，就会把静止图像与零动作配对，执行零动作又让图像不变，机器人便陷入冻结陷阱；空间上，泛化到大角度相机偏移需要真实三维透视和物体可见性，二维编辑缺少三维视差，而朴素三维重渲染虽保持物理成功，却可能把关键物体裁出画面，使策略视觉失明。",
+            "conclusion": "实验覆盖 LIBERO、LIBERO-Plus、RoboCasa365 和实体 Franka FR3 机械臂。结果显示，该框架在 π_{0.5}、GR00T N1.7 和 OpenWAM 上消除冻结陷阱，在剧烈相机偏移下超过原生基线，并在真实人类遥操作和物理操作中取得一致增益。结论限定在材料报告的这些设定内，未报告其他平台或任务上的效果。",
+            "method": "输入是已有机器人示范数据与训练好的视觉运动策略，不引入新数据。离线整理阶段，停顿裁剪把示范中的停顿控制在动作块执行窗口以内，避免静止图像与零动作形成闭环锁定；可见性保护视角重渲染生成新视角时，拒绝把关键物体裁出画面的三维视图。部署阶段，测试时采样从冻结权重中抽取多个动作块，以逃离残余冻结，无需重新训练。已验证的改进来自这三项设计在报告设定下的组合效果。",
+            "takeaways": "若要在装配、抓取或遥操作等场景使用该框架，需要已有示范数据、可重渲染的三维场景信息，以及能输出动作块的视觉运动策略。部署前还需在目标相机布局和真实硬件上验证停顿裁剪阈值与可见性判定是否适用。材料只报告了 LIBERO、LIBERO-Plus、RoboCasa365 和 Franka FR3 上的结果，跨本体、跨任务和长期运行的泛化仍待验证。"
+          }
+        },
+        "en": {
+          "title": "The Illusion of Success: Why Valid Demonstrations Break Visuomotor Policies",
+          "summary": "Task success is the standard filter for keeping robot demonstrations, yet successful demonstrations can still make strong visuomotor policies freeze in place or fail under new camera views. The paper argues that task success verifies only open-loop action completion and leaves closed-loop visual observations unchecked, formalizes closed-loop reliability, and introduces an annotation-free framework combining pause trimming, visibility-guarded viewpoint re-rendering, and test-time sampling. Across LIBERO, LIBERO-Plus, RoboCasa365, and a physical Franka FR3 arm, the framework eliminates the Freezing Trap on π_{0.5}, GR00T N1.7, and OpenWAM, surpasses native baselines under severe camera shifts, and delivers consistent gains in real-human teleoperation and physical manipulation.",
+          "lede": "Task success does not mean reliable demonstrations: this work shows how successful demonstrations can freeze visuomotor policies or blind them under new views, and offers an annotation-free fix.",
+          "tags": [
+            "visuomotor policies",
+            "demonstration curation",
+            "closed-loop reliability"
+          ],
+          "sections": {
+            "background": "Robot demonstration datasets usually keep a trajectory if the task succeeds, but success only shows that an open-loop action sequence completes the task; it does not guarantee that the visual observations seen in closed loop are reliable. The authors identify two failure modes. In time, a pause lasting one action-chunk execution window pairs a still image with zero motion, and executing zero motion leaves the image unchanged, locking the robot in a Freezing Trap. In space, generalizing to large camera shifts requires true 3D perspective and object visibility; 2D edits lack 3D parallax, while naive 3D re-rendering preserves physical success yet can clip key objects out of frame, leaving the policy visually blind.",
+            "conclusion": "Experiments cover LIBERO, LIBERO-Plus, RoboCasa365, and a physical Franka FR3 arm. The framework eliminates the Freezing Trap across π_{0.5}, GR00T N1.7, and OpenWAM, surpasses native baselines under severe camera shifts, and delivers consistent gains in real-human teleoperation and physical manipulation. These conclusions are limited to the settings reported in the material; effects on other platforms or tasks are not reported.",
+            "method": "The input is existing robot demonstration data plus a trained visuomotor policy, with no new data. During offline curation, pause trimming keeps pauses in demonstrations below the action-chunk execution window, preventing still images paired with zero motion from locking the closed loop; visibility-guarded viewpoint re-rendering generates new views while rejecting 3D views that clip key objects out of frame. At deployment, test-time sampling draws multiple action chunks from frozen weights to escape residual freezing without retraining. The verified improvements come from the combination of these three designs under the reported settings.",
+            "takeaways": "Applying this framework to assembly, grasping, or teleoperation requires existing demonstration data, 3D scene information suitable for re-rendering, and a visuomotor policy that outputs action chunks. Before deployment, the pause-trimming threshold and visibility criterion still need validation on the target camera layout and real hardware. The material reports results only on LIBERO, LIBERO-Plus, RoboCasa365, and Franka FR3; generalization across embodiments, tasks, and long runs remains to be verified."
+          }
+        }
+      },
+      "id": "2612.10781",
+      "original_title": "The Illusion of Success: Why Valid Demonstrations Break Visuomotor Policies",
+      "original_summary": "Task success is the standard filter for keeping robot demonstrations. Yet successful demonstrations can still make strong visuomotor policies freeze in place or fail under new camera views. Our key insight is that task success verifies only open-loop action completion and leaves closed-loop visual observations unchecked. In this paper, we move beyond outcome-only filtering to formalize closed-loop reliability, revealing why outcome-valid demonstrations still break visuomotor policies and establishing principled criteria to prevent these failures. In time, a pause reaching one action-chunk execution window pairs a still image with zero motion. Executing zero motion leaves the image unchanged, locking the robot in a Freezing Trap. In space, generalizing to large camera shifts requires both true 3D perspective and object visibility. While 2D edits lack 3D parallax, naive 3D re-rendering preserves physical success yet clips key objects out of frame, leaving the policy visually blind. We introduce an annotation-free framework combining pause trimming, visibility-guarded viewpoint re-rendering, and test-time sampling with no new data. During offline curation, pause trimming keeps pauses below the execution window, and viewpoint re-rendering rejects 3D views clipping key objects. At deployment, test-time sampling draws multiple action chunks from frozen weights to escape residual freezing without retraining. Experiments across LIBERO, LIBERO-Plus, RoboCasa365, and a physical Franka FR3 arm show that our framework eliminates the Freezing Trap across $π_{0.5}$, GR00T N1.7, and OpenWAM, surpasses native baselines under severe camera shifts, and delivers consistent gains in real-human teleoperation and physical manipulation. Code will be released soon.",
+      "url": "https://arxiv.org/abs/2612.10781v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-07T10:27:03+00:00",
+      "authors": [
+        "Hanyun Cui",
+        "Lingwei Cao",
+        "Kangye Ji",
+        "Yuan Meng",
+        "Zhi Wang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.10781v1",
+      "figure": {
+        "path": "./data/2026-12-10/figures/2612.10781.webp",
+        "caption": "Fig. 2: The Freezing Trap, viewpoint clipping, and targeted interventions. (a) Failure mechanisms. In time, a pause reaching the execution window K≥Hexec pairs a still image with zero motion. Executing zero motion leaves the image unchanged, locking the policy in the Freezing Trap. In space, fixed-center 3D orbits preserve physics from 0∘ to 60∘ yet clip elevated objects out of frame. (b) Targeted interventions. Offline pause trimming removes excess static frames across images, states, and actions to enforce Kmax<Hexec. At deployment, test-time sampling draws M action prefixes from the frozen model and selects an active chunk without retraining. Viewpoint re-rendering resamples 3D cameras under a visibility guard to keep key objects in frame."
+      },
+      "attention": {
+        "hf_upvotes": 5,
+        "hf_comments": 2
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.10781"
+    },
+    {
+      "title": "GEAR-Nav：面向视觉语言导航的几何能量引导聚合与细化",
+      "summary": "GEAR-Nav 提出一种无需机器人演示数据的目标条件导航方法，利用野外第一人称视频训练预训练视觉-语言-动作（VLA）模型。通过离线三维重建和度量目标定位定义解析训练能量，涵盖避碰、间隙、到达目标、进度和运动平滑性。训练预言机对候选路径的能量关于路点求导，并用线搜索选择修正步长；动作头学习这些路点更新并反复应用以细化采样初始路径。迭代数据集聚合在模型诱导的中间路径上收集几何监督，扩展训练覆盖。推理时仅需 RGB 观测和导航目标，无需场景重建、距离图或能量监督。在 300 个帧-目标对上，14 步细化将中位终点距离从 8.87 米降至 1.26 米；在 NVIDIA Isaac Sim 中达到 89.0% 的到达成功率，真实世界试验中无接触或安全干预的成功率为 86.7%；在无碰撞试验中，GEAR 的平均最小障碍间隙在三个真实场景中平均超过 VEGA 6.7 厘米。",
+      "lede": "GEAR-Nav 利用野外视频训练 VLA 模型实现目标条件导航，无需机器人演示，在仿真和真实世界中均取得高成功率。",
+      "tags": [
+        "视觉语言导航",
+        "几何能量引导",
+        "机器人学习"
+      ],
+      "sections": {
+        "background": "目标条件导航的视觉-语言-动作（VLA）模型通常依赖昂贵的机器人演示数据，且对密集杂乱环境的覆盖有限。野外第一人称视频提供了可扩展的多样导航数据源，但缺乏动作标注和目标条件轨迹标签。GEAR-Nav 旨在利用这类视频，无需机器人演示或规划器生成的目标路径，适配预训练 VLA 用于导航。",
+        "conclusion": "在来自留出视频的 300 个帧-目标对上，14 步细化将中位终点距离从 8.87 米降至 1.26 米。尽管未使用目标轨迹训练，GEAR 在 NVIDIA Isaac Sim 中达到 89.0% 的到达成功率，在真实世界试验中无接触或安全干预的成功率为 86.7%。在无碰撞试验中，GEAR 的平均最小障碍间隙在三个真实场景中平均超过 VEGA 6.7 厘米。",
+        "method": "输入为野外第一人称视频，通过离线三维重建和度量目标定位定义解析训练能量，涵盖避碰、间隙、到达目标、进度和运动平滑性。对于每个候选路径，训练预言机对能量关于路点求导，并用线搜索选择修正步长。动作头学习这些路点更新，并反复应用以细化采样的初始路径。迭代数据集聚合在模型诱导的中间路径上收集几何监督，扩展训练覆盖。推理时仅需 RGB 观测和导航目标，无需场景重建、距离图或能量监督。",
+        "takeaways": "GEAR-Nav 为利用大规模野外视频训练机器人导航策略提供了可行路径，条件是需要离线三维重建和度量目标定位来生成训练能量。在真实世界部署时，仅需 RGB 相机和导航目标，无需场景重建或距离传感器。已验证的结论限于材料报告的设定：300 个帧-目标对、NVIDIA Isaac Sim 和真实世界试验；在更复杂动态环境或不同机器人平台上的泛化性仍需进一步验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "GEAR-Nav：面向视觉语言导航的几何能量引导聚合与细化",
+          "summary": "GEAR-Nav 提出一种无需机器人演示数据的目标条件导航方法，利用野外第一人称视频训练预训练视觉-语言-动作（VLA）模型。通过离线三维重建和度量目标定位定义解析训练能量，涵盖避碰、间隙、到达目标、进度和运动平滑性。训练预言机对候选路径的能量关于路点求导，并用线搜索选择修正步长；动作头学习这些路点更新并反复应用以细化采样初始路径。迭代数据集聚合在模型诱导的中间路径上收集几何监督，扩展训练覆盖。推理时仅需 RGB 观测和导航目标，无需场景重建、距离图或能量监督。在 300 个帧-目标对上，14 步细化将中位终点距离从 8.87 米降至 1.26 米；在 NVIDIA Isaac Sim 中达到 89.0% 的到达成功率，真实世界试验中无接触或安全干预的成功率为 86.7%；在无碰撞试验中，GEAR 的平均最小障碍间隙在三个真实场景中平均超过 VEGA 6.7 厘米。",
+          "lede": "GEAR-Nav 利用野外视频训练 VLA 模型实现目标条件导航，无需机器人演示，在仿真和真实世界中均取得高成功率。",
+          "tags": [
+            "视觉语言导航",
+            "几何能量引导",
+            "机器人学习"
+          ],
+          "sections": {
+            "background": "目标条件导航的视觉-语言-动作（VLA）模型通常依赖昂贵的机器人演示数据，且对密集杂乱环境的覆盖有限。野外第一人称视频提供了可扩展的多样导航数据源，但缺乏动作标注和目标条件轨迹标签。GEAR-Nav 旨在利用这类视频，无需机器人演示或规划器生成的目标路径，适配预训练 VLA 用于导航。",
+            "conclusion": "在来自留出视频的 300 个帧-目标对上，14 步细化将中位终点距离从 8.87 米降至 1.26 米。尽管未使用目标轨迹训练，GEAR 在 NVIDIA Isaac Sim 中达到 89.0% 的到达成功率，在真实世界试验中无接触或安全干预的成功率为 86.7%。在无碰撞试验中，GEAR 的平均最小障碍间隙在三个真实场景中平均超过 VEGA 6.7 厘米。",
+            "method": "输入为野外第一人称视频，通过离线三维重建和度量目标定位定义解析训练能量，涵盖避碰、间隙、到达目标、进度和运动平滑性。对于每个候选路径，训练预言机对能量关于路点求导，并用线搜索选择修正步长。动作头学习这些路点更新，并反复应用以细化采样的初始路径。迭代数据集聚合在模型诱导的中间路径上收集几何监督，扩展训练覆盖。推理时仅需 RGB 观测和导航目标，无需场景重建、距离图或能量监督。",
+            "takeaways": "GEAR-Nav 为利用大规模野外视频训练机器人导航策略提供了可行路径，条件是需要离线三维重建和度量目标定位来生成训练能量。在真实世界部署时，仅需 RGB 相机和导航目标，无需场景重建或距离传感器。已验证的结论限于材料报告的设定：300 个帧-目标对、NVIDIA Isaac Sim 和真实世界试验；在更复杂动态环境或不同机器人平台上的泛化性仍需进一步验证。"
+          }
+        },
+        "en": {
+          "title": "GEAR-Nav: Geometric Energy-Guided Aggregation and Refinement for Vision-Language Navigation",
+          "summary": "GEAR-Nav introduces a method for goal-conditioned navigation that trains a pretrained Vision-Language-Action (VLA) model using in-the-wild egocentric videos without robot demonstrations. An analytic training energy is defined via offline 3D reconstruction and metric goal localization, covering collision avoidance, clearance, goal reaching, progress, and motion smoothness. A training oracle differentiates the energy with respect to waypoints and uses line search to select correction steps; the action head learns these waypoint updates and applies them repeatedly to refine a sampled initial path. Iterative dataset aggregation collects geometric supervision at model-induced intermediate paths, expanding training coverage. At inference, only RGB observations and navigation goals are required, without scene reconstruction, distance maps, or energy supervision. On 300 frame-goal pairs, 14 refinement steps reduce median endpoint distance from 8.87 to 1.26 m. GEAR achieves 89.0% goal-reaching success in NVIDIA Isaac Sim and 86.7% success without contact or safety intervention in real-world trials. On collision-free trials, GEAR's mean minimum obstacle clearance exceeds VEGA's by an average of 6.7 cm across three real-world scenarios.",
+          "lede": "GEAR-Nav trains a VLA model for goal-conditioned navigation using in-the-wild videos without robot demonstrations, achieving high success in simulation and real-world trials.",
+          "tags": [
+            "Vision-Language Navigation",
+            "Geometric Energy Guidance",
+            "Robot Learning"
+          ],
+          "sections": {
+            "background": "Vision-Language-Action (VLA) models for goal-conditioned navigation rely heavily on costly robot demonstrations with limited coverage of dense clutter. In-the-wild egocentric videos offer a scalable source of diverse navigation data but lack action annotations and goal-conditioned trajectory labels. GEAR-Nav aims to adapt a pretrained VLA for navigation using such videos without robot demonstrations or planner-generated target paths.",
+            "conclusion": "On 300 frame-goal pairs from held-out videos, 14 refinement steps reduce median endpoint distance from 8.87 to 1.26 m. Despite training without target trajectories, GEAR achieves 89.0% goal-reaching success in NVIDIA Isaac Sim and 86.7% success without contact or safety intervention in real-world trials. On collision-free trials, GEAR's mean minimum obstacle clearance exceeds VEGA's by an average of 6.7 cm across three real-world scenarios.",
+            "method": "The input is in-the-wild egocentric video, and an analytic training energy is defined via offline 3D reconstruction and metric goal localization, covering collision avoidance, clearance, goal reaching, progress, and motion smoothness. For each candidate path, the training oracle differentiates the energy with respect to waypoints and uses line search to select correction steps. The action head learns these waypoint updates and applies them repeatedly to refine a sampled initial path. Iterative dataset aggregation collects geometric supervision at model-induced intermediate paths, expanding training coverage. At inference, only RGB observations and navigation goals are required, without scene reconstruction, distance maps, or energy supervision.",
+            "takeaways": "GEAR-Nav provides a feasible path for training robot navigation policies from large-scale in-the-wild videos, conditional on offline 3D reconstruction and metric goal localization to generate training energy. Real-world deployment requires only an RGB camera and navigation goal, without scene reconstruction or distance sensors. Validated conclusions are limited to the reported settings: 300 frame-goal pairs, NVIDIA Isaac Sim, and real-world trials; generalization to more complex dynamic environments or different robot platforms requires further verification."
+          }
+        }
+      },
+      "id": "2612.11564",
+      "original_title": "GEAR-Nav: Geometric Energy-Guided Aggregation and Refinement for Vision-Language Navigation",
+      "original_summary": "Vision-Language-Action (VLA) models for goal-conditioned navigation rely heavily on robot demonstrations, which are costly to collect and provide limited coverage of dense clutter. In-the-wild egocentric videos offer a scalable source of diverse navigation data, but lack action annotations and goal-conditioned trajectory labels. We introduce GEAR-Nav (GEAR), which adapts a pretrained VLA for navigation using these videos without robot demonstrations or planner-generated target paths. Offline 3D reconstruction and metric goal localization define an analytic training energy for collision avoidance, clearance, goal reaching, progress, and motion smoothness. For each candidate path, the training oracle differentiates the energy with respect to the waypoints and uses a line search to select the correction step. The action head learns these waypoint updates and applies them repeatedly to refine a sampled initial path. An iterative dataset aggregation procedure collects geometric supervision at model-induced intermediate paths, expanding training coverage throughout trajectory generation. GEAR distills spatial reasoning from geometric objectives into the action head, enabling deployment from RGB observations and navigation goals without scene reconstruction, distance maps, or energy supervision at inference. Across 300 frame--goal pairs from held-out videos, 14 refinement steps reduce median endpoint distance to the goal from 8.87 to 1.26 m. Despite training without target trajectories, GEAR achieves 89.0% goal-reaching success in NVIDIA Isaac Sim and 86.7% success without contact or safety intervention in real-world trials. On collision-free trials, GEAR's mean minimum obstacle clearance exceeds VEGA's by an average of 6.7 cm across the three real-world scenarios.",
+      "url": "https://arxiv.org/abs/2612.11564v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-07T17:44:37+00:00",
+      "authors": [
+        "Yohan Abeysinghe",
+        "Gershom Seneviratne",
+        "Jianyu An",
+        "Dinesh Manocha"
+      ],
+      "score": 4,
+      "versioned_id": "2612.11564v1",
+      "figure": {
+        "path": "./data/2026-12-10/figures/2612.11564.webp",
+        "caption": "Fig. 4: Real-world navigation scenarios. Orange paths show the recorded GEAR-Nav routes to the three goals (stars). Crosses mark failed runs on the schematic baseline routes. Table 4 (top) reports results from 20 trials per method and scenario. S denotes success rate, C collision rate, and C​l mean minimum clearance (m) on collision-free trials. N/A indicates that all trials ended in collision."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.11564"
+    },
+    {
+      "title": "LinearEWM：线性时间动作条件具身世界模型作为机器人模拟器",
+      "summary": "LinearEWM 是一种视频世界模型，可根据末端执行器位姿与夹爪状态序列，预测头部相机和两个腕部相机的后续画面，作为机器人操作的快速闭环模拟器。其核心是统一机器人动作编码 URAE：机器人动作位置嵌入 RPE 以逐 token 的射线坐标变换编码双腕位姿，复杂度为线性；多视角 Plücker 编码将动作表示为与头部和腕部视角对齐的稠密射线场，并以逐 token 残差注入。URAE 作为轻量适配器（参数量为骨干的 0.2 倍）为预训练视频 Transformer 注入动作条件。模型采用混合注意力 Sana Video 2.0 骨干与四步蒸馏实现闭环视频生成。在 TriWorldBench 视频生成质量基准上取得当前最优分数；用其生成视频训练的策略在 RoboTwin 上较 SFT 基线提升 26.5 点（71.5% 至 98.0%），在 LIBERO 上提升 8.7 点（88.1% 至 96.8%）。真机实验显示，在 LinearEWM 生成轨迹上训练的策略取得的改进与用真机数据训练的策略相当。",
+      "lede": "一种线性时间复杂度的动作条件视频世界模型，用生成画面替代部分真机交互，并在多个基准上提升下游策略表现。",
+      "tags": [
+        "视频世界模型",
+        "机器人操作",
+        "机器人模拟器"
+      ],
+      "sections": {
+        "background": "机器人策略学习需要大量交互，但在真实硬件上探索成本高且存在安全风险；基于物理的模拟器训练出的策略又受制于明显的仿真到现实差距，难以直接迁移。因此需要一种既快速又能闭环响应动作的模拟手段，用生成视频替代部分真实交互。",
+        "conclusion": "LinearEWM 在 TriWorldBench 视频生成质量基准上取得当前最优分数。作为模拟器，其生成视频用于策略训练后，在 RoboTwin 上从 71.5% 提升到 98.0%（+26.5 点），在 LIBERO 上从 88.1% 提升到 96.8%（+8.7 点），均相对 SFT 基线。真机实验表明，在 LinearEWM 生成轨迹上训练的策略带来的改进与用真机数据训练的策略相当。上述结论限于材料报告的基准与实验设定。",
+        "method": "输入是末端执行器位姿序列与夹爪状态，输出是头部相机和两个腕部相机的后续视频帧。机器人动作位置嵌入 RPE 用逐 token 的射线坐标变换编码双腕位姿，使计算量随 token 数线性增长；多视角 Plücker 编码把动作写成与头部、腕部视角对齐的稠密射线场，并将特征以逐 token 残差注入。两者组成统一机器人动作编码 URAE，作为轻量适配器（参数量为骨干的 0.2 倍）为预训练视频 Transformer 提供动作条件。生成端采用混合注意力的 Sana Video 2.0 骨干，配合四步蒸馏实现闭环视频生成。已验证的改进来自这些编码与蒸馏设计在 TriWorldBench 及下游策略训练中的表现。",
+        "takeaways": "在具备头部与双腕相机、可记录末端位姿和夹爪状态的机械臂平台上，可用 LinearEWM 生成闭环视频来扩充策略训练数据，降低真机试错成本。若下游任务与 RoboTwin、LIBERO 设定相近，材料显示生成数据训练可带来明显提升；但真机部署仍需在目标机器人上验证生成视频的物理一致性与长时闭环稳定性。所需条件包括与训练时一致的相机布局和动作表示，以及足够的预训练视频骨干算力；距离实际产线部署还缺跨场景、跨本体的泛化验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "LinearEWM：线性时间动作条件具身世界模型作为机器人模拟器",
+          "summary": "LinearEWM 是一种视频世界模型，可根据末端执行器位姿与夹爪状态序列，预测头部相机和两个腕部相机的后续画面，作为机器人操作的快速闭环模拟器。其核心是统一机器人动作编码 URAE：机器人动作位置嵌入 RPE 以逐 token 的射线坐标变换编码双腕位姿，复杂度为线性；多视角 Plücker 编码将动作表示为与头部和腕部视角对齐的稠密射线场，并以逐 token 残差注入。URAE 作为轻量适配器（参数量为骨干的 0.2 倍）为预训练视频 Transformer 注入动作条件。模型采用混合注意力 Sana Video 2.0 骨干与四步蒸馏实现闭环视频生成。在 TriWorldBench 视频生成质量基准上取得当前最优分数；用其生成视频训练的策略在 RoboTwin 上较 SFT 基线提升 26.5 点（71.5% 至 98.0%），在 LIBERO 上提升 8.7 点（88.1% 至 96.8%）。真机实验显示，在 LinearEWM 生成轨迹上训练的策略取得的改进与用真机数据训练的策略相当。",
+          "lede": "一种线性时间复杂度的动作条件视频世界模型，用生成画面替代部分真机交互，并在多个基准上提升下游策略表现。",
+          "tags": [
+            "视频世界模型",
+            "机器人操作",
+            "机器人模拟器"
+          ],
+          "sections": {
+            "background": "机器人策略学习需要大量交互，但在真实硬件上探索成本高且存在安全风险；基于物理的模拟器训练出的策略又受制于明显的仿真到现实差距，难以直接迁移。因此需要一种既快速又能闭环响应动作的模拟手段，用生成视频替代部分真实交互。",
+            "conclusion": "LinearEWM 在 TriWorldBench 视频生成质量基准上取得当前最优分数。作为模拟器，其生成视频用于策略训练后，在 RoboTwin 上从 71.5% 提升到 98.0%（+26.5 点），在 LIBERO 上从 88.1% 提升到 96.8%（+8.7 点），均相对 SFT 基线。真机实验表明，在 LinearEWM 生成轨迹上训练的策略带来的改进与用真机数据训练的策略相当。上述结论限于材料报告的基准与实验设定。",
+            "method": "输入是末端执行器位姿序列与夹爪状态，输出是头部相机和两个腕部相机的后续视频帧。机器人动作位置嵌入 RPE 用逐 token 的射线坐标变换编码双腕位姿，使计算量随 token 数线性增长；多视角 Plücker 编码把动作写成与头部、腕部视角对齐的稠密射线场，并将特征以逐 token 残差注入。两者组成统一机器人动作编码 URAE，作为轻量适配器（参数量为骨干的 0.2 倍）为预训练视频 Transformer 提供动作条件。生成端采用混合注意力的 Sana Video 2.0 骨干，配合四步蒸馏实现闭环视频生成。已验证的改进来自这些编码与蒸馏设计在 TriWorldBench 及下游策略训练中的表现。",
+            "takeaways": "在具备头部与双腕相机、可记录末端位姿和夹爪状态的机械臂平台上，可用 LinearEWM 生成闭环视频来扩充策略训练数据，降低真机试错成本。若下游任务与 RoboTwin、LIBERO 设定相近，材料显示生成数据训练可带来明显提升；但真机部署仍需在目标机器人上验证生成视频的物理一致性与长时闭环稳定性。所需条件包括与训练时一致的相机布局和动作表示，以及足够的预训练视频骨干算力；距离实际产线部署还缺跨场景、跨本体的泛化验证。"
+          }
+        },
+        "en": {
+          "title": "LinearEWM: Linear-Time Action-Conditioned Embodied World Model as Robot Simulator",
+          "summary": "LinearEWM is a video world model that acts as a fast, closed-loop simulator for robot manipulation: given a sequence of end-effector poses and gripper states, it predicts what the head camera and the two wrist cameras will see next. Its core is Unified Robot Action Encoding (URAE). Robot action positional embedding (RPE) encodes dual-wrist poses with per-token ray-coordinate transforms at linear complexity, while Multiview Plücker encodes actions as dense ray fields aligned with the head and wrist views and injects the resulting features as per-token residuals. URAE is a lightweight adapter (0.2x the backbone parameters) that conditions a pretrained video transformer on robot actions. LinearEWM pairs a hybrid-attention Sana Video 2.0 backbone with four-step distillation for closed-loop video generation. It achieves the state-of-the-art score on the official TriWorldBench benchmark for video generation quality. Policies trained on its generated videos gain 26.5 points on RoboTwin (from 71.5% to 98.0%) and 8.7 points on LIBERO (from 88.1% to 96.8%) over their SFT baselines. Real-robot experiments show that a policy trained on LinearEWM rollouts achieves improvements comparable to one trained on real-robot data.",
+          "lede": "A linear-time action-conditioned video world model that replaces part of real-world interaction with generated frames and improves downstream policies on multiple benchmarks.",
+          "tags": [
+            "video world model",
+            "robot manipulation",
+            "robot simulator"
+          ],
+          "sections": {
+            "background": "Robot policy learning requires extensive interaction, but exploration on physical hardware is costly and poses safety risks, and a substantial sim-to-real gap limits transfer of policies trained in physics-based simulators. A fast, closed-loop simulator that responds to actions is therefore needed to replace part of real-world interaction with generated video.",
+            "conclusion": "LinearEWM achieves the state-of-the-art score on the official TriWorldBench benchmark for video generation quality. As a simulator, its generated videos improve downstream policies from 71.5% to 98.0% on RoboTwin (+26.5 points) and from 88.1% to 96.8% on LIBERO (+8.7 points) over their SFT baselines. Real-robot experiments show that a policy trained on LinearEWM rollouts achieves improvements comparable to one trained on real-robot data. These conclusions are limited to the benchmarks and settings reported in the material.",
+            "method": "The input is a sequence of end-effector poses and gripper states, and the output is the next video frames from the head camera and two wrist cameras. Robot action positional embedding (RPE) encodes dual-wrist poses using per-token ray-coordinate transforms, keeping computation linear in the number of tokens; Multiview Plücker encodes actions as dense ray fields aligned with the head and wrist views and injects the features as per-token residuals. Together they form Unified Robot Action Encoding (URAE), a lightweight adapter (0.2x the backbone parameters) that conditions a pretrained video transformer on robot actions. Generation uses a hybrid-attention Sana Video 2.0 backbone with four-step distillation for closed-loop video generation. The verified improvements come from these encodings and the distillation design, as measured on TriWorldBench and in downstream policy training.",
+            "takeaways": "On robot arms equipped with a head camera and two wrist cameras that can record end-effector poses and gripper states, LinearEWM can generate closed-loop video to augment policy training data and reduce costly real-world trial and error. If downstream tasks resemble the RoboTwin and LIBERO settings, the material shows clear gains from training on generated data; real-robot deployment still requires validating the physical consistency and long-horizon closed-loop stability of generated video on the target robot. Required conditions include a camera layout and action representation matching training, plus sufficient compute for the pretrained video backbone; generalization across scenes and embodiments remains to be verified before production deployment."
+          }
+        }
+      },
+      "id": "2612.10559",
+      "original_title": "LinearEWM: Linear-Time Action-Conditioned Embodied World Model as Robot Simulator",
+      "original_summary": "Robot policy learning requires extensive interaction, yet exploration on physical hardware is costly and poses safety risks. A substantial sim-to-real gap limits the transfer of policies trained in physics-based simulators. To address these challenges, we introduce LinearEWM, a video world model that acts as a fast, closed-loop simulator for robot manipulation. Given a sequence of end-effector poses and gripper states, it predicts what the head camera and the two wrist cameras will see next. Our robot action positional embedding RPE encodes dual-wrist poses using per-token ray-coordinate transforms with linear complexity. Multiview Plücker encodes robot actions as dense ray fields aligned with the head and wrist views and injects the resulting features as per-token residuals. Together, these encodings form Unified Robot Action Encoding URAE, a lightweight adapter (0.2x the backbone parameters) that conditions a pretrained video transformer on robot actions. Furthermore, LinearEWM pairs the hybrid-attention Sana Video 2.0 backbone with four-step distillation for closed-loop video generation. On the official TriWorldBench benchmark for video generation quality, LinearEWM achieves the state-of-the-art score. We also validate LinearEWM as a simulator for improving downstream robot policies. Policies trained on its generated videos gain 26.5 points on RoboTwin (from 71.5% to 98.0%) and 8.7 points on LIBERO (from 88.1% to 96.8%) over their SFT baselines. Finally, real-robot experiments show that a policy trained on LinearEWM rollouts achieves improvements comparable to one trained on real-robot data.",
+      "url": "https://arxiv.org/abs/2612.10559v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-07T07:56:46+00:00",
+      "authors": [
+        "Hongyu Yan",
+        "Jiahang Cao",
+        "Hang Lai",
+        "Hangjun Ye",
+        "Tao Kong",
+        "Xinghang Li",
+        "Yadong Mu"
+      ],
+      "score": 4,
+      "versioned_id": "2612.10559v1",
+      "figure": {
+        "path": "./data/2026-12-10/figures/2612.10559.webp",
+        "caption": "Figure S2: Refill printer rollout comparison. Selected video frames from rollouts of the SFT π0.5 policy on the physical robot and in Ctrl-World [9], Cosmos-Predict 2.5 [22], WoVR [15], and LinearEWM. All rollouts start from the same observation frame. Yellow borders and red boxes mark visible errors."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.10559"
+    },
+    {
+      "title": "FireNav：动态室内火灾环境中多智能体协同导航的物理基准",
+      "summary": "FireNav 是首个面向动态室内火灾环境的物理基准，用于多智能体协同导航。其底层 FireWorld 基础设施通过语义场景生成和轻量级物理启发的危险传播，将静态 3D 场景自动转换为可配置、可复现的火灾环境，并将动态危险与多模态传感器观测耦合。该基准提供 1,623 个 ObjectNav 和 PersonNav 回合，覆盖 36 个室内场景，并集成统一的风险感知导航框架。实验表明，动态火灾使传统导航的成功率（SR）和路径长度加权成功率（SPL）分别下降 39.1% 和 31.2%；FireNav 平均将 SR 和 SPL 提升 49.5% 和 31.6%，同时将平均危险暴露（AHE）和严重危险暴露率（SHER）降低 13.2% 和 11.2%。在两个物理四足机器人上的部署验证了模拟火灾危险下协同导航的可行性。",
+      "lede": "FireNav 是首个面向动态室内火灾环境的物理基准，用于多智能体协同导航，包含 1,623 个回合和统一的风险感知导航框架，并在两个四足机器人上验证了可行性。",
+      "tags": [
+        "多智能体协同导航",
+        "室内火灾搜救",
+        "物理基准"
+      ],
+      "sections": {
+        "background": "室内火灾搜救对多智能体机器人系统有迫切需求，但真实火灾实验危险、昂贵且难以复现。现有具身导航基准主要针对静态、无危险的单一智能体任务，缺乏对动态火灾环境下多智能体协同导航的系统评估平台。",
+        "conclusion": "在 FireNav 基准上，动态火灾使传统导航的 SR 和 SPL 分别下降 39.1% 和 31.2%。FireNav 框架平均将 SR 和 SPL 提升 49.5% 和 31.6%，并将 AHE 和 SHER 分别降低 13.2% 和 11.2%。跨场景、火情和团队规模的实验评估了鲁棒性，两个物理四足机器人的部署展示了模拟火灾危险下协同导航的可行性。",
+        "method": "FireNav 的输入是静态 3D 室内场景，FireWorld 基础设施通过语义场景生成和轻量级物理启发的危险传播，自动将其转换为可配置、可复现的动态火灾环境，并将演化中的危险与多模态传感器观测耦合。模型校准、物理验证和解耦危险传播在物理保真度与计算效率之间取得平衡。任务构建流程可扩展类别，生成覆盖 36 个室内场景的 1,623 个 ObjectNav 和 PersonNav 回合。FireNav 提供统一的风险感知导航框架，集成多模态感知、危险估计和风险感知协同规划，并配有标准化评估协议。",
+        "takeaways": "FireNav 为室内火灾搜救中的多智能体协同导航提供了可复现的评估平台，适用于需要多模态感知和风险感知规划的机器人团队。使用该基准需要静态 3D 室内场景数据和仿真环境，真机部署还需在真实火灾或更接近真实的热辐射、烟雾条件下验证危险感知与协同规划的有效性。当前结论限于材料报告的仿真设定和两个四足机器人的模拟危险部署，尚未证明在真实火灾中的性能。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "FireNav：动态室内火灾环境中多智能体协同导航的物理基准",
+          "summary": "FireNav 是首个面向动态室内火灾环境的物理基准，用于多智能体协同导航。其底层 FireWorld 基础设施通过语义场景生成和轻量级物理启发的危险传播，将静态 3D 场景自动转换为可配置、可复现的火灾环境，并将动态危险与多模态传感器观测耦合。该基准提供 1,623 个 ObjectNav 和 PersonNav 回合，覆盖 36 个室内场景，并集成统一的风险感知导航框架。实验表明，动态火灾使传统导航的成功率（SR）和路径长度加权成功率（SPL）分别下降 39.1% 和 31.2%；FireNav 平均将 SR 和 SPL 提升 49.5% 和 31.6%，同时将平均危险暴露（AHE）和严重危险暴露率（SHER）降低 13.2% 和 11.2%。在两个物理四足机器人上的部署验证了模拟火灾危险下协同导航的可行性。",
+          "lede": "FireNav 是首个面向动态室内火灾环境的物理基准，用于多智能体协同导航，包含 1,623 个回合和统一的风险感知导航框架，并在两个四足机器人上验证了可行性。",
+          "tags": [
+            "多智能体协同导航",
+            "室内火灾搜救",
+            "物理基准"
+          ],
+          "sections": {
+            "background": "室内火灾搜救对多智能体机器人系统有迫切需求，但真实火灾实验危险、昂贵且难以复现。现有具身导航基准主要针对静态、无危险的单一智能体任务，缺乏对动态火灾环境下多智能体协同导航的系统评估平台。",
+            "conclusion": "在 FireNav 基准上，动态火灾使传统导航的 SR 和 SPL 分别下降 39.1% 和 31.2%。FireNav 框架平均将 SR 和 SPL 提升 49.5% 和 31.6%，并将 AHE 和 SHER 分别降低 13.2% 和 11.2%。跨场景、火情和团队规模的实验评估了鲁棒性，两个物理四足机器人的部署展示了模拟火灾危险下协同导航的可行性。",
+            "method": "FireNav 的输入是静态 3D 室内场景，FireWorld 基础设施通过语义场景生成和轻量级物理启发的危险传播，自动将其转换为可配置、可复现的动态火灾环境，并将演化中的危险与多模态传感器观测耦合。模型校准、物理验证和解耦危险传播在物理保真度与计算效率之间取得平衡。任务构建流程可扩展类别，生成覆盖 36 个室内场景的 1,623 个 ObjectNav 和 PersonNav 回合。FireNav 提供统一的风险感知导航框架，集成多模态感知、危险估计和风险感知协同规划，并配有标准化评估协议。",
+            "takeaways": "FireNav 为室内火灾搜救中的多智能体协同导航提供了可复现的评估平台，适用于需要多模态感知和风险感知规划的机器人团队。使用该基准需要静态 3D 室内场景数据和仿真环境，真机部署还需在真实火灾或更接近真实的热辐射、烟雾条件下验证危险感知与协同规划的有效性。当前结论限于材料报告的仿真设定和两个四足机器人的模拟危险部署，尚未证明在真实火灾中的性能。"
+          }
+        },
+        "en": {
+          "title": "FireNav: A Physics-Grounded Benchmark for Cooperative Multi-Agent Navigation in Dynamic Indoor Fire Environments",
+          "summary": "FireNav is the first physics-grounded benchmark for cooperative multi-agent navigation in dynamic indoor fire environments. Its underlying FireWorld infrastructure automatically transforms static 3D scenes into configurable and reproducible fire environments through semantic scenario generation and lightweight physics-inspired hazard propagation, coupling evolving hazards with multimodal sensor observations. The benchmark provides 1,623 ObjectNav and PersonNav episodes across 36 indoor scenes and integrates a unified hazard-aware navigation framework. Evaluations show that dynamic fire reduces the Success Rate (SR) and Success weighted by Path Length (SPL) of conventional navigation by 39.1% and 31.2%, respectively. FireNav improves SR and SPL by 49.5% and 31.6% on average, while reducing Average Hazard Exposure (AHE) and Severe Hazard Exposure Rate (SHER) by 13.2% and 11.2%. Deployment on two physical quadruped robots demonstrates the feasibility of cooperative navigation under simulated fire hazards.",
+          "lede": "FireNav is the first physics-grounded benchmark for cooperative multi-agent navigation in dynamic indoor fire environments, featuring 1,623 episodes and a unified hazard-aware navigation framework, with feasibility demonstrated on two quadruped robots.",
+          "tags": [
+            "cooperative multi-agent navigation",
+            "indoor fire search and rescue",
+            "physics-grounded benchmark"
+          ],
+          "sections": {
+            "background": "Indoor fire search and rescue urgently needs multi-agent robotic systems, but real-fire experiments are dangerous, expensive, and difficult to reproduce. Existing embodied navigation benchmarks primarily target single-agent tasks in static, hazard-free environments, lacking a systematic evaluation platform for cooperative multi-agent navigation under dynamic fire conditions.",
+            "conclusion": "On the FireNav benchmark, dynamic fire reduces the SR and SPL of conventional navigation by 39.1% and 31.2%, respectively. The FireNav framework improves SR and SPL by 49.5% and 31.6% on average, and reduces AHE and SHER by 13.2% and 11.2%. Experiments across diverse scenes, fire conditions, and team sizes assess robustness, and deployment on two physical quadruped robots demonstrates the feasibility of cooperative navigation under simulated fire hazards.",
+            "method": "The input to FireNav is static 3D indoor scenes, which the FireWorld infrastructure automatically transforms into configurable and reproducible dynamic fire environments through semantic scenario generation and lightweight physics-inspired hazard propagation, coupling evolving hazards with multimodal sensor observations. Model calibration, physical validation, and decoupled hazard propagation balance physical fidelity and computational efficiency. A category-extensible task construction pipeline generates 1,623 ObjectNav and PersonNav episodes across 36 indoor scenes. FireNav provides a unified hazard-aware navigation framework integrating multimodal perception, hazard estimation, and risk-aware cooperative planning, with standardized evaluation protocols.",
+            "takeaways": "FireNav provides a reproducible evaluation platform for cooperative multi-agent navigation in indoor fire search and rescue, suitable for robot teams requiring multimodal perception and risk-aware planning. Using this benchmark requires static 3D indoor scene data and a simulation environment; real-world deployment still needs validation of hazard perception and cooperative planning under real fire or more realistic thermal radiation and smoke conditions. Current conclusions are limited to the simulation settings reported in the material and the simulated-hazard deployment on two quadruped robots, and have not yet demonstrated performance in real fires."
+          }
+        }
+      },
+      "id": "2612.12106",
+      "original_title": "FireNav: A Physics-Grounded Benchmark for Cooperative Multi-Agent Navigation in Dynamic Indoor Fire Environments",
+      "original_summary": "Multi-agent robotic systems offer a promising approach to search and rescue in indoor fires, yet their systematic design and evaluation remain challenging. Real-fire experiments are dangerous, expensive, and difficult to reproduce, while existing embodied navigation benchmarks primarily target single-agent tasks in static, hazard-free environments. To address this gap, we present FireNav, the first physics-grounded benchmark for cooperative multi-agent navigation in dynamic indoor fire environments. Its underlying infrastructure, FireWorld, automatically transforms static 3D scenes into configurable and reproducible fire environments through semantic scenario generation and lightweight physics-inspired hazard propagation, coupling evolving hazards with multimodal sensor observations. Model calibration, physical validation, and decoupled hazard propagation balance physical fidelity and computational efficiency. A category-extensible task construction pipeline enables 1,623 ObjectNav and PersonNav episodes across 36 indoor scenes. FireNav further provides a unified hazard-aware navigation framework integrating multimodal perception, hazard estimation, and risk-aware cooperative planning, with standardized evaluation protocols. Evaluations show that dynamic fire reduces the Success Rate (SR) and Success weighted by Path Length (SPL) of conventional navigation by 39.1% and 31.2%, respectively. Under the same conditions, FireNav improves SR and SPL by 49.5% and 31.6% on average, while reducing Average Hazard Exposure (AHE) and Severe Hazard Exposure Rate (SHER) by 13.2% and 11.2%. Experiments across diverse scenes, fire conditions, and team sizes assess robustness, while deployment on two physical quadruped robots demonstrates the feasibility of cooperative navigation under simulated fire hazards. Dataset, code, and demonstrations are available at https://firenav.github.io/.",
+      "url": "https://arxiv.org/abs/2612.12106v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-07T21:26:40+00:00",
+      "authors": [
+        "Shengding Liu",
+        "Bangguo Yu",
+        "Jie Ma",
+        "Ming Cao",
+        "Yi Zhu",
+        "Qiben Yan"
+      ],
+      "score": 4,
+      "versioned_id": "2612.12106v1",
+      "figure": {
+        "path": "./data/2026-12-10/figures/2612.12106.webp",
+        "caption": "Figure 12. Real-world robot navigation to find a person."
+      },
+      "attention": {
+        "github_stars": 5387,
+        "github_url": "https://github.com/eliahuhorwitz/academic-project-page-template"
+      },
+      "code_url": null,
+      "project_url": "https://firenav.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.12106"
+    },
+    {
+      "title": "UniWAVE：将世界统一为视频，服务具身智能",
+      "summary": "UniWAVE 是一个仅依赖视频的具身智能框架，提出以机器人为中心、紧凑且与相机解耦的动作视频表示，让视频模型直接预测可执行动作，无需额外的逆动力学模型或动作专家。该框架统一支持策略生成、动作条件世界建模和逆动力学建模，并在各自任务上显著优于对应基线。",
+      "lede": "UniWAVE 用一段与相机解耦的动作视频，把视频预测和机器人控制放进同一个模型，省去额外的动作翻译模块。",
+      "tags": [
+        "具身智能",
+        "视频世界模型",
+        "机器人闭环控制"
+      ],
+      "sections": {
+        "background": "世界动作模型（WAM，用视频模型学习物理动态并指导机器人行为）被视为具身智能的有前景路线，但视频表示与机器人动作之间存在表示鸿沟，通常需要额外的逆动力学模型（IDM，把生成视频翻译成动作）或动作专家，导致视觉预测与控制耦合松散。近期方法尝试在像素空间直接渲染动作以共享表示，却依赖相机相关的多视角生成能力和专门预训练来恢复三维动作，通用性受限；多视角视频生成的高计算成本还带来明显推理延迟，难以用于闭环控制。",
+        "conclusion": "论文提出 UniWAVE，一个通用、仅用视频的框架，用于高效准确的闭环机器人控制。其核心是机器人为中心、紧凑、与相机解耦的动作视频表示，使视频模型可直接预测动作，且不对观测或动作配置提出特定要求；点图等其他输入模态也能以视频形式直接纳入。UniWAVE 在同一架构内支持策略生成、动作条件世界建模和逆动力学建模，并在这些任务上显著优于各自的基线。",
+        "method": "输入是视频形式的观测，以及可选的点图等其他模态，统一编码为视频序列。核心是用机器人为中心、紧凑且与相机解耦的动作视频表示，把动作直接画成视频目标，让视频模型在生成过程中同时完成动作预测，而不依赖多视角相机设置或专门预训练。同一架构通过不同条件方式支持策略生成、动作条件世界建模和逆动力学建模，避免为每种任务单独设计模块。论文报告的改进来自这种共享视频表示带来的直接动作预测与统一建模；由于材料未给出与旧方法的逐项对照细节，这里只说明设计动机，不宣称普遍优于旧方法。",
+        "takeaways": "在需要闭环控制的机器人场景中，如桌面操作或移动操作，若已有单目或多目视频观测和可执行动作接口，可尝试用该动作视频表示替代额外的逆动力学模块。部署需要视频模型具备足够推理速度以满足闭环时延，并需要与具体机器人动作空间对齐的数据；点图等额外模态须能转成视频形式。距离真机部署仍缺材料未报告的实机闭环验证、跨机器人构型泛化测试和延迟实测。实测结论仅限论文报告的设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "UniWAVE：将世界统一为视频，服务具身智能",
+          "summary": "UniWAVE 是一个仅依赖视频的具身智能框架，提出以机器人为中心、紧凑且与相机解耦的动作视频表示，让视频模型直接预测可执行动作，无需额外的逆动力学模型或动作专家。该框架统一支持策略生成、动作条件世界建模和逆动力学建模，并在各自任务上显著优于对应基线。",
+          "lede": "UniWAVE 用一段与相机解耦的动作视频，把视频预测和机器人控制放进同一个模型，省去额外的动作翻译模块。",
+          "tags": [
+            "具身智能",
+            "视频世界模型",
+            "机器人闭环控制"
+          ],
+          "sections": {
+            "background": "世界动作模型（WAM，用视频模型学习物理动态并指导机器人行为）被视为具身智能的有前景路线，但视频表示与机器人动作之间存在表示鸿沟，通常需要额外的逆动力学模型（IDM，把生成视频翻译成动作）或动作专家，导致视觉预测与控制耦合松散。近期方法尝试在像素空间直接渲染动作以共享表示，却依赖相机相关的多视角生成能力和专门预训练来恢复三维动作，通用性受限；多视角视频生成的高计算成本还带来明显推理延迟，难以用于闭环控制。",
+            "conclusion": "论文提出 UniWAVE，一个通用、仅用视频的框架，用于高效准确的闭环机器人控制。其核心是机器人为中心、紧凑、与相机解耦的动作视频表示，使视频模型可直接预测动作，且不对观测或动作配置提出特定要求；点图等其他输入模态也能以视频形式直接纳入。UniWAVE 在同一架构内支持策略生成、动作条件世界建模和逆动力学建模，并在这些任务上显著优于各自的基线。",
+            "method": "输入是视频形式的观测，以及可选的点图等其他模态，统一编码为视频序列。核心是用机器人为中心、紧凑且与相机解耦的动作视频表示，把动作直接画成视频目标，让视频模型在生成过程中同时完成动作预测，而不依赖多视角相机设置或专门预训练。同一架构通过不同条件方式支持策略生成、动作条件世界建模和逆动力学建模，避免为每种任务单独设计模块。论文报告的改进来自这种共享视频表示带来的直接动作预测与统一建模；由于材料未给出与旧方法的逐项对照细节，这里只说明设计动机，不宣称普遍优于旧方法。",
+            "takeaways": "在需要闭环控制的机器人场景中，如桌面操作或移动操作，若已有单目或多目视频观测和可执行动作接口，可尝试用该动作视频表示替代额外的逆动力学模块。部署需要视频模型具备足够推理速度以满足闭环时延，并需要与具体机器人动作空间对齐的数据；点图等额外模态须能转成视频形式。距离真机部署仍缺材料未报告的实机闭环验证、跨机器人构型泛化测试和延迟实测。实测结论仅限论文报告的设定。"
+          }
+        },
+        "en": {
+          "title": "UniWAVE: Unifying World as Video for Embodied Intelligence",
+          "summary": "UniWAVE is a video-only framework for embodied intelligence that introduces a robot-centric, compact, camera-decoupled action video representation, letting video models directly predict executable actions without extra inverse dynamics models or action experts. It unifies policy generation, action-conditioned world modeling, and inverse dynamics modeling in one architecture and substantially outperforms the respective baselines.",
+          "lede": "UniWAVE encodes actions as a camera-decoupled action video, putting video prediction and robot control into one model and removing the extra action-translation module.",
+          "tags": [
+            "embodied intelligence",
+            "video world models",
+            "closed-loop robot control"
+          ],
+          "sections": {
+            "background": "World Action Models (WAMs), which use video models to capture physical dynamics and guide robot behavior, are a promising route for embodied intelligence, but a representation gap between video and robot actions usually requires additional inverse dynamics models (IDMs, which translate generated video into actions) or action experts, leaving visual prediction and control loosely coupled. Recent work renders actions directly in pixel space to share a representation, yet relies on camera-dependent multi-view generation and specialized pretraining to recover 3D actions, limiting generality; the high cost of multi-view video generation also adds inference latency that hinders closed-loop control.",
+            "conclusion": "The paper presents UniWAVE, a general, video-only framework for efficient and accurate closed-loop robot control. Its core is a robot-centric, compact, camera-decoupled action video representation that enables direct action prediction by video models without imposing specific requirements on observation or action configurations; other modalities such as point maps can also be incorporated directly in video form. UniWAVE supports policy generation, action-conditioned world modeling, and inverse dynamics modeling within a unified architecture, and substantially outperforms the respective baselines on these tasks.",
+            "method": "The input is video-form observation, optionally with other modalities such as point maps, all encoded as video sequences. The core is a robot-centric, compact, camera-decoupled action video representation that draws actions directly as video targets, so the video model predicts actions during generation without relying on multi-view camera setups or specialized pretraining. The same architecture supports policy generation, action-conditioned world modeling, and inverse dynamics modeling through different conditioning, avoiding separate modules per task. The reported gains come from direct action prediction and unified modeling via this shared video representation; since the material gives no itemized comparison details, this states the design motivation rather than claiming general superiority over prior methods.",
+            "takeaways": "In robot settings that need closed-loop control, such as tabletop or mobile manipulation, this action video representation could replace an extra inverse dynamics module if monocular or multi-view video observations and an executable action interface are available. Deployment requires a video model fast enough for closed-loop latency and data aligned with the specific robot action space; extra modalities such as point maps must be convertible to video form. Real-robot deployment still lacks the real-machine closed-loop validation, cross-robot-configuration generalization tests, and latency measurements not reported in the material. Reported results are limited to the paper's settings."
+          }
+        }
+      },
+      "id": "2612.11656",
+      "original_title": "UniWAVE: Unifying World as Video for Embodied Intelligence",
+      "original_summary": "World Action Models (WAMs) have emerged as a promising paradigm for embodied intelligence by leveraging video models to capture physical dynamics and guide robot behavior. However, the representation gap between video and robot actions often requires additional inverse dynamics models (IDMs) or action experts to translate generated videos into executable actions, leaving visual prediction and robot control loosely coupled. Recent approaches seek to bridge this gap by rendering actions directly in pixel space, enabling a shared representation for video generation and robot control. However, these methods typically rely on camera-dependent, multi-view generation capabilities acquired through specialized pretraining to recover 3D actions, limiting their generality across different robotic settings. Moreover, the high computational cost of multi-view video generation introduces substantial inference latency, making these methods impractical for closed-loop control. In this paper, we present UniWAVE (Unifying World As Video for Embodied Intelligence), a general, video-only framework for efficient and accurate closed-loop robot control. Specifically, we propose a robot-centric, compact, and camera-decoupled action video representation that enables direct action prediction through video models without imposing specific requirements on observation or action configurations. Other input modalities, such as point maps, can also be directly incorporated into our framework in video form. UniWAVE also supports policy generation, action-conditioned world modeling, and inverse dynamics modeling within a unified architecture, significantly outperforming respective baselines.",
+      "url": "https://arxiv.org/abs/2612.11656v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-07T18:44:17+00:00",
+      "authors": [
+        "Yikun Miao",
+        "Hongrui Yin",
+        "Zhiming Liu",
+        "Teng Xi",
+        "Xiaoyi Pang",
+        "Quanxin Shou",
+        "Ziyu Wang",
+        "Bohai Gu",
+        "Haodong Wang",
+        "Guoxin Zhang",
+        "Pengfei Wan",
+        "Song Guo"
+      ],
+      "score": 4,
+      "versioned_id": "2612.11656v1",
+      "figure": {
+        "path": "./data/2026-12-10/figures/2612.11656.webp",
+        "caption": "Figure 1: Overview and performance of UniWAVE. UniWAVE unifies robot observations and actions within a single video backbone without separate action experts, enabling efficient closed-loop control. Without embodied pretraining, UniWAVE outperforms competitive Vision-Language-Action Model (VLA) and WAM baselines on RoboDojo and RoboTwin 2.0, while demonstrating strong performance and generalization in real-world tasks. UniWAVE also achieves substantially lower inference latency than Action Images [55] and lower latency than prior WAMs, highlighting its practicality as a reliable closed-loop policy."
+      },
+      "code_url": null,
+      "project_url": "https://joshmiao.github.io/UniWAVE",
+      "pdf_url": "https://arxiv.org/pdf/2612.11656"
+    }
+  ]
+}

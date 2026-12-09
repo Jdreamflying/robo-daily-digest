@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-10",
+      "papers": {
+        "path": "./data/2026-12-10/papers.json",
+        "count": 8,
+        "total_scanned": 119,
+        "lead": "MuscleMan：安全的人形机器人全身灵巧重物移动操作"
+      },
+      "news": {
+        "path": "./data/2026-12-10/news.json",
+        "count": 10,
+        "total_scanned": 255,
+        "lead": "Neuralink用户借助脑机接口独立控制机械臂"
+      },
+      "infographic": "./data/2026-12-10/infographic.png",
+      "infographic_en": "./data/2026-12-10/infographic.en.png"
+    },
+    {
       "date": "2026-12-09",
       "papers": {
         "path": "./data/2026-12-09/papers.json",

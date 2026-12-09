@@ -1,0 +1,595 @@
+{
+  "date": "2026-12-10",
+  "total_scanned": 3147,
+  "total_unique": 69,
+  "window_count": 255,
+  "window_hours": 48,
+  "cutoff": "2026-12-07T23:02:51.890246+00:00",
+  "window_end": "2026-12-09T23:02:51.890246+00:00",
+  "scored_count": 69,
+  "qualified_count": 19,
+  "event_duplicate_count": 6,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Neuralink用户借助脑机接口独立控制机械臂",
+      "summary": "感恩节期间，Neuralink用户通过公司技术独立操控了机械臂。",
+      "lede": "Neuralink用户用脑信号独立操控机械臂，试验在感恩节期间进行。",
+      "tags": [
+        "脑机接口",
+        "机械臂",
+        "医疗机器人"
+      ],
+      "analysis": [
+        "Neuralink发布消息称，其用户在感恩节期间用脑机接口独立控制了机械臂。",
+        "材料未给出参与人数、控制精度或试验时长等具体数字。",
+        "这属于试验中的进展，说明脑信号已能驱动外部机械臂完成实际操作。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Neuralink用户借助脑机接口独立控制机械臂",
+          "summary": "感恩节期间，Neuralink用户通过公司技术独立操控了机械臂。",
+          "lede": "Neuralink用户用脑信号独立操控机械臂，试验在感恩节期间进行。",
+          "tags": [
+            "脑机接口",
+            "机械臂",
+            "医疗机器人"
+          ],
+          "analysis": [
+            "Neuralink发布消息称，其用户在感恩节期间用脑机接口独立控制了机械臂。",
+            "材料未给出参与人数、控制精度或试验时长等具体数字。",
+            "这属于试验中的进展，说明脑信号已能驱动外部机械臂完成实际操作。"
+          ]
+        },
+        "en": {
+          "title": "Neuralink users independently control robotic arms with brain signals",
+          "summary": "During the Thanksgiving period, Neuralink users used the company's technology to independently control robotic arms.",
+          "lede": "Neuralink users controlled robotic arms with brain signals in a Thanksgiving-period trial.",
+          "tags": [
+            "brain-computer interface",
+            "robotic arm",
+            "medical robotics"
+          ],
+          "analysis": [
+            "Neuralink said its users independently controlled robotic arms with its brain-computer interface over Thanksgiving.",
+            "The material gives no numbers on participants, control precision or trial length.",
+            "This is a trial-stage advance showing brain signals can drive a physical robotic arm in real use."
+          ]
+        }
+      },
+      "id": "ae4bb8f259532b58062ac227",
+      "original_title": "Inside Neuralink’s brain-controlled robot arm",
+      "original_summary": "Over the Thanksgiving season, Neuralink users were able to use the company's technology to independently control robotic arms.",
+      "url": "https://www.therobotreport.com/inside-neuralinks-brain-controlled-robot-arm",
+      "source": "The Robot Report",
+      "published": "2026-12-09T19:41:35+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-10/news_images/ae4bb8f259532b58062ac227.webp",
+        "width": 1200,
+        "height": 800,
+        "source_url": "https://www.therobotreport.com/inside-neuralinks-brain-controlled-robot-arm/",
+        "image_url": "https://www.therobotreport.com/wp-content/uploads/2026/12/CR5_4578-scaled.jpg",
+        "alt": "Arbaugh at the 2026 Robotics Summit & Expo. "
+      }
+    },
+    {
+      "title": "World Mechanics 获3000万美元融资，研究驱动机器人的AI内部机制",
+      "summary": "一家新实验室表示将深入神经网络内部，理解生成式AI如何认识物理世界。",
+      "lede": "一家名为 World Mechanics 的新实验室宣布成立，并获3000万美元融资，计划研究驱动机器人的生成式AI如何理解物理世界。",
+      "tags": [
+        "人工智能",
+        "机器人",
+        "融资"
+      ],
+      "analysis": [
+        "World Mechanics 宣布成立并获得3000万美元融资，用于研究驱动机器人的生成式AI内部机制。",
+        "该实验室称将深入神经网络，弄清AI如何理解物理世界，但尚未公布具体研究结果或应用时间表。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "World Mechanics 获3000万美元融资，研究驱动机器人的AI内部机制",
+          "summary": "一家新实验室表示将深入神经网络内部，理解生成式AI如何认识物理世界。",
+          "lede": "一家名为 World Mechanics 的新实验室宣布成立，并获3000万美元融资，计划研究驱动机器人的生成式AI如何理解物理世界。",
+          "tags": [
+            "人工智能",
+            "机器人",
+            "融资"
+          ],
+          "analysis": [
+            "World Mechanics 宣布成立并获得3000万美元融资，用于研究驱动机器人的生成式AI内部机制。",
+            "该实验室称将深入神经网络，弄清AI如何理解物理世界，但尚未公布具体研究结果或应用时间表。"
+          ]
+        },
+        "en": {
+          "title": "World Mechanics launches with $30 million to study the AI inside robots",
+          "summary": "A new lab says it will look deep inside neural networks to understand how generative AI grasps the physical world.",
+          "lede": "A new lab called World Mechanics has launched with $30 million to study how the generative AI behind robots understands the physical world.",
+          "tags": [
+            "AI",
+            "Robotics",
+            "Funding"
+          ],
+          "analysis": [
+            "World Mechanics announced its launch with $30 million in funding to study the inner workings of the generative AI that powers robots.",
+            "The lab says it will look inside neural networks to understand how AI grasps the physical world, but has not yet published findings or a timeline for applications."
+          ]
+        }
+      },
+      "id": "609f9e5f02005efe702f03f0",
+      "original_title": "World Mechanics launches with $30 million to peer inside the AI that powers robots",
+      "original_summary": "A neolab says it will go deep inside neural networks to understand how generative AI understands the physical world.",
+      "url": "https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots",
+      "source": "TechCrunch Robotics",
+      "published": "2026-12-09T21:17:22+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-10/news_images/609f9e5f02005efe702f03f0.webp",
+        "width": 1200,
+        "height": 800,
+        "source_url": "https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/",
+        "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2303423320.jpg?resize=1200,800",
+        "alt": ""
+      }
+    },
+    {
+      "title": "外科医生评价强生Monarch机器人：患者术后快速出院且结石清除",
+      "summary": "“这简直令人难以置信地兴奋。患者不仅恢复良好，而且很快就出院了，结石也完全清除。”",
+      "lede": "一位外科医生讲述使用强生Monarch机器人治疗肾结石的经历，称患者恢复快且结石清除。",
+      "tags": [
+        "医疗机器人",
+        "肾结石手术",
+        "强生"
+      ],
+      "analysis": [
+        "一位外科医生分享了对强生Monarch机器人用于肾结石手术的亲身使用体验。",
+        "患者术后恢复良好、快速出院且结石清除，但材料未给出具体手术数量或恢复时间。",
+        "这一反馈为Monarch在泌尿外科的实际应用提供了初步的临床印象。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "外科医生评价强生Monarch机器人：患者术后快速出院且结石清除",
+          "summary": "“这简直令人难以置信地兴奋。患者不仅恢复良好，而且很快就出院了，结石也完全清除。”",
+          "lede": "一位外科医生讲述使用强生Monarch机器人治疗肾结石的经历，称患者恢复快且结石清除。",
+          "tags": [
+            "医疗机器人",
+            "肾结石手术",
+            "强生"
+          ],
+          "analysis": [
+            "一位外科医生分享了对强生Monarch机器人用于肾结石手术的亲身使用体验。",
+            "患者术后恢复良好、快速出院且结石清除，但材料未给出具体手术数量或恢复时间。",
+            "这一反馈为Monarch在泌尿外科的实际应用提供了初步的临床印象。"
+          ]
+        },
+        "en": {
+          "title": "Surgeon reviews J&J's Monarch robot for kidney stones: patient discharged quickly and stone-free",
+          "summary": "\"It was just unbelievably exciting. The patient not only did well but was discharged very quickly and was stone free.\"",
+          "lede": "A surgeon describes using Johnson & Johnson's Monarch robot to treat a kidney stone, saying the patient recovered quickly and was stone-free.",
+          "tags": [
+            "Healthcare Robotics",
+            "Kidney Stone Surgery",
+            "Johnson & Johnson"
+          ],
+          "analysis": [
+            "A surgeon shared a firsthand account of using Johnson & Johnson's Monarch robot for a kidney stone procedure.",
+            "The patient recovered well, was discharged quickly and was stone-free, though the material gives no procedure count or recovery timeline.",
+            "The feedback offers an early clinical impression of Monarch's use in urology."
+          ]
+        }
+      },
+      "id": "6957de0b9d7a180f1af380cc",
+      "original_title": "A surgeon’s take on J&J’s Monarch robot for kidney stones",
+      "original_summary": "“It was just unbelievably exciting. The patient not only did well but was discharged very quickly and was stone free.\"",
+      "url": "https://www.therobotreport.com/a-surgeons-take-on-jjs-monarch-robot-for-kidney-stones",
+      "source": "The Robot Report",
+      "published": "2026-12-09T15:40:38+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-10/news_images/6957de0b9d7a180f1af380cc.webp",
+        "width": 1200,
+        "height": 779,
+        "source_url": "https://www.therobotreport.com/a-surgeons-take-on-jjs-monarch-robot-for-kidney-stones/",
+        "image_url": "https://www.therobotreport.com/wp-content/uploads/2026/12/JJ-monarch-featured.jpg",
+        "alt": "Johnson & Johnson's Monarch Platform, featuring the surgeon console and three robotic arms. "
+      }
+    },
+    {
+      "title": "Rivian 将推出对标特斯拉 FSD 的自动驾驶功能，Uber 再投 2.5 亿美元",
+      "summary": "Rivian 将开始推送一项自动驾驶功能，目标是成为特斯拉全自动驾驶软件的有力替代方案。该功能允许司机在车辆行驶于城市街道和高速公路时双手离开方向盘。",
+      "lede": "Rivian 将推送对标特斯拉 FSD 的自动驾驶功能，Uber 因此再投 2.5 亿美元。",
+      "tags": [
+        "交通",
+        "自动驾驶",
+        "Rivian"
+      ],
+      "analysis": [
+        "Rivian 宣布将开始推送对标特斯拉 FSD 的自动驾驶功能，Uber 将因此追加 2.5 亿美元投资。",
+        "该功能允许司机在城市街道和高速公路上双手离开方向盘，但材料未说明具体推送时间、覆盖范围或安全记录。",
+        "这笔投资能否到账取决于功能表现，材料未给出更多条件。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Rivian 将推出对标特斯拉 FSD 的自动驾驶功能，Uber 再投 2.5 亿美元",
+          "summary": "Rivian 将开始推送一项自动驾驶功能，目标是成为特斯拉全自动驾驶软件的有力替代方案。该功能允许司机在车辆行驶于城市街道和高速公路时双手离开方向盘。",
+          "lede": "Rivian 将推送对标特斯拉 FSD 的自动驾驶功能，Uber 因此再投 2.5 亿美元。",
+          "tags": [
+            "交通",
+            "自动驾驶",
+            "Rivian"
+          ],
+          "analysis": [
+            "Rivian 宣布将开始推送对标特斯拉 FSD 的自动驾驶功能，Uber 将因此追加 2.5 亿美元投资。",
+            "该功能允许司机在城市街道和高速公路上双手离开方向盘，但材料未说明具体推送时间、覆盖范围或安全记录。",
+            "这笔投资能否到账取决于功能表现，材料未给出更多条件。"
+          ]
+        },
+        "en": {
+          "title": "Rivian to launch Tesla FSD rival, unlocking another $250M from Uber",
+          "summary": "Rivian will begin rolling out an automated driving feature meant as a strong alternative to Tesla's Full Self-Driving software, letting drivers take their hands off the wheel as the vehicle navigates city streets and highways.",
+          "lede": "Rivian will roll out a Tesla FSD rival, and Uber is adding another $250 million.",
+          "tags": [
+            "Transportation",
+            "Autonomous vehicles",
+            "Rivian"
+          ],
+          "analysis": [
+            "Rivian said it will begin rolling out an automated driving feature positioned against Tesla's Full Self-Driving software, and Uber will add another $250 million in investment as a result.",
+            "The feature lets drivers keep their hands off the wheel on city streets and highways, but the material does not specify a rollout date, coverage area or safety record.",
+            "Whether the investment is paid out depends on the feature's performance; the material gives no further conditions."
+          ]
+        }
+      },
+      "id": "8d13176758190204b5203ef8",
+      "original_title": "Rivian’s answer to Tesla FSD will unlock another $250M investment from Uber",
+      "original_summary": "Rivian will begin rolling out what it hopes will be a compelling alternative to Tesla’s Full Self-Driving software — an automated driving feature that allows drivers to keep their hands off the wheel as their vehicle navigates city streets and highways.",
+      "url": "https://techcrunch.com/2026/12/09/rivians-answer-to-tesla-fsd-unlocks-an-investment-from-uber",
+      "source": "TechCrunch Transportation",
+      "published": "2026-12-09T14:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics"
+    },
+    {
+      "title": "Reflection Robotics发布新模型，目标是一次学会电子制造任务",
+      "summary": "Reflection Robotics推出一个深度学习模型，目标是让机器人快速学会精密电子制造任务。该公司7月完成1200万美元种子轮融资，由Cota Capital和Fusion Fund共同领投。",
+      "lede": "Reflection Robotics发布新模型，目标是一次学会电子制造任务，公司7月完成1200万美元种子轮融资。",
+      "tags": [
+        "人工智能",
+        "机器人",
+        "独家"
+      ],
+      "analysis": [
+        "Reflection Robotics发布了新模型，目标是一次学会电子制造中的精密操作。",
+        "公司7月完成1200万美元种子轮融资，由Cota Capital和Fusion Fund共同领投。",
+        "目前该模型仍处于训练阶段，材料未给出实际生产效果的数据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Reflection Robotics发布新模型，目标是一次学会电子制造任务",
+          "summary": "Reflection Robotics推出一个深度学习模型，目标是让机器人快速学会精密电子制造任务。该公司7月完成1200万美元种子轮融资，由Cota Capital和Fusion Fund共同领投。",
+          "lede": "Reflection Robotics发布新模型，目标是一次学会电子制造任务，公司7月完成1200万美元种子轮融资。",
+          "tags": [
+            "人工智能",
+            "机器人",
+            "独家"
+          ],
+          "analysis": [
+            "Reflection Robotics发布了新模型，目标是一次学会电子制造中的精密操作。",
+            "公司7月完成1200万美元种子轮融资，由Cota Capital和Fusion Fund共同领投。",
+            "目前该模型仍处于训练阶段，材料未给出实际生产效果的数据。"
+          ]
+        },
+        "en": {
+          "title": "Reflection Robotics unveils model aimed at one-shot electronics manufacturing",
+          "summary": "Reflection Robotics has introduced a deep-learning model intended to let robots quickly learn precise electronics manufacturing tasks. The company closed a $12 million seed round in July, co-led by Cota Capital and Fusion Fund.",
+          "lede": "Reflection Robotics unveiled a model aimed at one-shot electronics manufacturing, after closing a $12 million seed round in July.",
+          "tags": [
+            "AI",
+            "Robotics",
+            "Exclusive"
+          ],
+          "analysis": [
+            "Reflection Robotics released a new model aimed at learning precise electronics manufacturing tasks in one shot.",
+            "The company closed a $12 million seed round in July, co-led by Cota Capital and Fusion Fund.",
+            "The model is still being trained, and the materials provide no data on real production results."
+          ]
+        }
+      },
+      "id": "27439c66a271f66539cf7349",
+      "original_title": "Reflection Robotics’ new model aims to one-shot electronics manufacturing",
+      "original_summary": "It’s been a season of hype for physical AI, but Reflection Robotics took a quieter approach. The team closed a $12 million seed round in July, co-led by Cota Capital and Fusion Fund, with plans to train a deep-learning model that could be quickly taught how to perform precise tasks. “We told him stay stealth […]",
+      "url": "https://techcrunch.com/2026/12/09/reflection-robotics-new-model-aims-to-one-shot-electronics-manufacturing",
+      "source": "TechCrunch Robotics",
+      "published": "2026-12-09T12:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics"
+    },
+    {
+      "title": "Burro 移动机器人拓展铁路货场和停车场新用途",
+      "summary": "Burro 正把机器人用于铁路货场和汽车停车场，同时继续服务种植户，并投资仿真测试以覆盖更多环境。",
+      "lede": "Burro 的移动机器人开始进入铁路货场和汽车停车场，同时继续在农田工作。",
+      "tags": [
+        "移动机器人",
+        "物流",
+        "仿真测试"
+      ],
+      "analysis": [
+        "Burro 宣布其移动机器人新增铁路货场和汽车停车场两类工作场景。",
+        "公司仍在服务农业种植户，并投入仿真技术测试机器人在更多环境中的表现。",
+        "这些新场景目前处于实际使用阶段，仿真投入用于扩大测试范围。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Burro 移动机器人拓展铁路货场和停车场新用途",
+          "summary": "Burro 正把机器人用于铁路货场和汽车停车场，同时继续服务种植户，并投资仿真测试以覆盖更多环境。",
+          "lede": "Burro 的移动机器人开始进入铁路货场和汽车停车场，同时继续在农田工作。",
+          "tags": [
+            "移动机器人",
+            "物流",
+            "仿真测试"
+          ],
+          "analysis": [
+            "Burro 宣布其移动机器人新增铁路货场和汽车停车场两类工作场景。",
+            "公司仍在服务农业种植户，并投入仿真技术测试机器人在更多环境中的表现。",
+            "这些新场景目前处于实际使用阶段，仿真投入用于扩大测试范围。"
+          ]
+        },
+        "en": {
+          "title": "Burro's mobile robots take on rail yards and car lots",
+          "summary": "Burro is deploying its robots in rail yards and car lots while continuing to serve growers, and is investing in simulation to test them across more environments.",
+          "lede": "Burro's mobile robots are moving into rail yards and car lots while keeping their farm duties.",
+          "tags": [
+            "mobile robots",
+            "logistics",
+            "simulation testing"
+          ],
+          "analysis": [
+            "Burro said its mobile robots are now working in rail yards and car lots, adding to its existing agricultural use.",
+            "The company continues to serve growers and is investing in simulation to test robots across a wider range of environments.",
+            "The new deployments are in active use, while the simulation work is aimed at expanding testing coverage."
+          ]
+        }
+      },
+      "id": "8214989096a41fd763932cb6",
+      "original_title": "Burro’s mobile robots finding new fields of work",
+      "original_summary": "Burro is putting its robots to work in rail yards and car lots while continuing to serve growers. It’s investing in simulation to help test its robots across a wider range of environments.",
+      "url": "https://www.therobotreport.com/burro-mobile-robots-finding-new-fields-of-work",
+      "source": "The Robot Report",
+      "published": "2026-12-08T18:44:41+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics"
+    },
+    {
+      "title": "Theta：直接以神经网络权重为训练数据的基础模型",
+      "summary": "研究团队发布 Theta，一个直接学习神经网络权重本身的基础模型，而非学习文本或图像。",
+      "lede": "Theta 尝试让模型直接学习神经网络权重，而不是文本或图像。",
+      "tags": [
+        "基础模型",
+        "神经网络",
+        "机器学习"
+      ],
+      "analysis": [
+        "研究团队发布了 Theta，一个把神经网络权重当作训练数据的基础模型。",
+        "目前公开信息未给出模型规模、训练数据量或性能数字。",
+        "若方法成立，未来或可用于分析、生成或复用已有模型的权重。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Theta：直接以神经网络权重为训练数据的基础模型",
+          "summary": "研究团队发布 Theta，一个直接学习神经网络权重本身的基础模型，而非学习文本或图像。",
+          "lede": "Theta 尝试让模型直接学习神经网络权重，而不是文本或图像。",
+          "tags": [
+            "基础模型",
+            "神经网络",
+            "机器学习"
+          ],
+          "analysis": [
+            "研究团队发布了 Theta，一个把神经网络权重当作训练数据的基础模型。",
+            "目前公开信息未给出模型规模、训练数据量或性能数字。",
+            "若方法成立，未来或可用于分析、生成或复用已有模型的权重。"
+          ]
+        },
+        "en": {
+          "title": "Theta: A foundation model trained directly on neural network weights",
+          "summary": "Researchers released Theta, a foundation model that learns from neural network weights themselves rather than from text or images.",
+          "lede": "Theta tries to learn directly from neural network weights instead of text or images.",
+          "tags": [
+            "foundation model",
+            "neural networks",
+            "machine learning"
+          ],
+          "analysis": [
+            "Researchers released Theta, a foundation model that treats neural network weights as its training data.",
+            "Public information so far gives no model size, training data volume or performance figures.",
+            "If the approach holds up, it could later help analyze, generate or reuse existing model weights."
+          ]
+        }
+      },
+      "id": "b5c656f20056f3c178e8e856",
+      "original_title": "Theta – A foundation model trained on neural network weights directly",
+      "original_summary": "",
+      "url": "https://weightspacelabs.ai/theta",
+      "source": "Hacker News",
+      "published": "2026-12-09T14:59:58+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 448,
+        "comments": 155
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50823377"
+    },
+    {
+      "title": "OpenAI 与 Moonshot 合作，在 ChatGPT 中提前预警暴力相关伤害",
+      "summary": "OpenAI 与 Moonshot 加强 ChatGPT 安全防护，通过聊天内警告和临时暂停账号来帮助预防暴力相关伤害。",
+      "lede": "OpenAI 与 Moonshot 联手为 ChatGPT 增加聊天内警告和临时暂停账号功能，以更早介入潜在的暴力相关风险。",
+      "tags": [
+        "安全与对齐",
+        "ChatGPT",
+        "暴力预防"
+      ],
+      "analysis": [
+        "OpenAI 与 Moonshot 宣布合作，在 ChatGPT 中加入聊天内警告和临时暂停账号两项新措施。",
+        "这些措施旨在在潜在暴力风险出现前更早介入，而不是等到伤害发生后才处理。",
+        "目前这些防护处于上线阶段，具体触发标准和暂停时长未在材料中说明。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "OpenAI 与 Moonshot 合作，在 ChatGPT 中提前预警暴力相关伤害",
+          "summary": "OpenAI 与 Moonshot 加强 ChatGPT 安全防护，通过聊天内警告和临时暂停账号来帮助预防暴力相关伤害。",
+          "lede": "OpenAI 与 Moonshot 联手为 ChatGPT 增加聊天内警告和临时暂停账号功能，以更早介入潜在的暴力相关风险。",
+          "tags": [
+            "安全与对齐",
+            "ChatGPT",
+            "暴力预防"
+          ],
+          "analysis": [
+            "OpenAI 与 Moonshot 宣布合作，在 ChatGPT 中加入聊天内警告和临时暂停账号两项新措施。",
+            "这些措施旨在在潜在暴力风险出现前更早介入，而不是等到伤害发生后才处理。",
+            "目前这些防护处于上线阶段，具体触发标准和暂停时长未在材料中说明。"
+          ]
+        },
+        "en": {
+          "title": "OpenAI and Moonshot partner to add earlier warnings for violence-related harm in ChatGPT",
+          "summary": "OpenAI and Moonshot are strengthening ChatGPT safeguards with in-chat warnings and temporary account pauses to help prevent violence-related harm.",
+          "lede": "OpenAI and Moonshot are teaming up to add in-chat warnings and temporary account pauses to ChatGPT, aiming to intervene earlier in potential violence-related risks.",
+          "tags": [
+            "Safety and Alignment",
+            "ChatGPT",
+            "Violence Prevention"
+          ],
+          "analysis": [
+            "OpenAI and Moonshot announced a partnership that adds in-chat warnings and temporary account pauses to ChatGPT.",
+            "The measures aim to intervene earlier when potential violence risks appear, rather than responding only after harm occurs.",
+            "The safeguards are being rolled out, though the materials do not specify trigger criteria or pause duration."
+          ]
+        }
+      },
+      "id": "9aaa3714ce73d7126d38cbb6",
+      "original_title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+      "original_summary": "Learn how OpenAI and Moonshot are strengthening ChatGPT safeguards with in-chat warnings and temporary account pauses to help prevent violence-related harm.",
+      "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+      "source": "OpenAI News",
+      "published": "2026-12-09T18:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "研究估算ChatGPT和Codex每次查询的能耗、用水与排放",
+      "summary": "新研究估算了回答ChatGPT和Codex查询所消耗的能源、水以及产生的排放，并介绍了发现、方法和局限。",
+      "lede": "新研究估算AI聊天查询的能耗、用水和排放，并说明方法与局限。",
+      "tags": [
+        "人工智能",
+        "能源消耗",
+        "环境"
+      ],
+      "analysis": [
+        "研究人员发布了一项估算，测算回答ChatGPT和Codex查询所用的能源、水和排放。",
+        "研究同时说明了估算方法和局限，提醒读者这些数字依赖假设条件。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "研究估算ChatGPT和Codex每次查询的能耗、用水与排放",
+          "summary": "新研究估算了回答ChatGPT和Codex查询所消耗的能源、水以及产生的排放，并介绍了发现、方法和局限。",
+          "lede": "新研究估算AI聊天查询的能耗、用水和排放，并说明方法与局限。",
+          "tags": [
+            "人工智能",
+            "能源消耗",
+            "环境"
+          ],
+          "analysis": [
+            "研究人员发布了一项估算，测算回答ChatGPT和Codex查询所用的能源、水和排放。",
+            "研究同时说明了估算方法和局限，提醒读者这些数字依赖假设条件。"
+          ]
+        },
+        "en": {
+          "title": "Study estimates energy, water and emissions per ChatGPT and Codex query",
+          "summary": "New research estimates the energy, water and emissions used to answer ChatGPT and Codex queries, and lays out the findings, methodology and limits.",
+          "lede": "New research estimates the energy, water and emissions behind AI chat queries and explains its methods and limits.",
+          "tags": [
+            "Artificial intelligence",
+            "Energy use",
+            "Environment"
+          ],
+          "analysis": [
+            "Researchers published an estimate of the energy, water and emissions used to answer ChatGPT and Codex queries.",
+            "The work also sets out its methodology and limits, noting that the figures depend on assumptions."
+          ]
+        }
+      },
+      "id": "d07834eb3d561c9210d3e331",
+      "original_title": "How much water and electricity does AI use?",
+      "original_summary": "New research estimates the energy, water and emissions used to answer ChatGPT and Codex queries. Explore the findings, methodology and limits.",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "source": "OpenAI News",
+      "published": "2026-12-09T09:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "SPECTER3 发布：面向科学搜索和专利检索的嵌入模型",
+      "summary": "SPECTER3 是一款新的文本嵌入模型，用于科学文献搜索和专利检索。",
+      "lede": "SPECTER3 嵌入模型发布，目标场景是科学文献搜索和专利检索。",
+      "tags": [
+        "嵌入模型",
+        "科学搜索",
+        "专利检索"
+      ],
+      "analysis": [
+        "研究团队发布了 SPECTER3 嵌入模型，用于科学搜索和专利检索。",
+        "材料没有给出性能数字或对比结果，因此无法判断实际提升幅度。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "SPECTER3 发布：面向科学搜索和专利检索的嵌入模型",
+          "summary": "SPECTER3 是一款新的文本嵌入模型，用于科学文献搜索和专利检索。",
+          "lede": "SPECTER3 嵌入模型发布，目标场景是科学文献搜索和专利检索。",
+          "tags": [
+            "嵌入模型",
+            "科学搜索",
+            "专利检索"
+          ],
+          "analysis": [
+            "研究团队发布了 SPECTER3 嵌入模型，用于科学搜索和专利检索。",
+            "材料没有给出性能数字或对比结果，因此无法判断实际提升幅度。"
+          ]
+        },
+        "en": {
+          "title": "SPECTER3 released: an embedding model for scientific search and patent retrieval",
+          "summary": "SPECTER3 is a new text embedding model aimed at scientific literature search and patent retrieval.",
+          "lede": "SPECTER3, an embedding model for scientific literature search and patent retrieval, has been released.",
+          "tags": [
+            "embedding model",
+            "scientific search",
+            "patent retrieval"
+          ],
+          "analysis": [
+            "The research team released SPECTER3, an embedding model for scientific search and patent retrieval.",
+            "The material gives no performance numbers or comparisons, so the practical gain is unclear."
+          ]
+        }
+      },
+      "id": "4816f202c85eefc0393d95a3",
+      "original_title": "SPECTER3: Embeddings for scientific search and patent retrieval",
+      "original_summary": "",
+      "url": "https://huggingface.co/blog/allenai/specter3",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-08T20:06:21+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    }
+  ]
+}
