@@ -1,0 +1,637 @@
+{
+  "date": "2026-12-11",
+  "total_scanned": 110,
+  "total_new": 110,
+  "total_unique": 110,
+  "paper_target_date": "2026-12-08",
+  "paper_source_date": "2026-12-08",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 110,
+  "qualified_count": 110,
+  "mode": "api",
+  "items": [
+    {
+      "title": "AgentMimic：基于智能体权重编辑的人形机器人全身控制跨本体迁移",
+      "summary": "AgentMimic 提出一种无需梯度训练的人形机器人全身运动跟踪策略跨本体迁移方法：直接编辑在 Unitree G1 上预训练的策略权重，将其迁移到形态、尺度和动力学差异显著的 Unitree H2，并在真机上验证。方法由四个前沿大语言模型（LLM）智能体构成闭环，分别负责网络结构检查、仿真行为研究、结构化权重编辑和仿真到真机（sim-to-real）压力测试。实验将 SONIC 与 SuperMimic 两个预训练策略迁移至 H2，并展示了向更多本体的迁移与 H2 真机实验，表明智能体权重编辑可作为重训练的实用替代方案。",
+      "lede": "不重训练、不用原始数据，四个 LLM 智能体闭环编辑权重，把 G1 上的全身跟踪策略搬到形态迥异的 H2，并走上真机。",
+      "tags": [
+        "人形机器人全身控制",
+        "跨本体策略迁移",
+        "智能体权重编辑"
+      ],
+      "sections": {
+        "background": "全身运动跟踪让人形机器人模仿多样行为，但把已训练好的策略扩展到新本体，通常需要大规模运动数据和大量算力重新训练。这种重训练成本高，且依赖原始训练数据与训练流程，使跨本体复用变得困难。AgentMimic 关注的问题是：能否不经过梯度训练，直接把已有跟踪策略迁移到新的人形机器人上。",
+        "conclusion": "作者用 AgentMimic 将在 Unitree G1 上预训练的 SONIC 和 SuperMimic 迁移到形态、尺度和动力学差异显著的 Unitree H2，并进一步展示向其他本体的迁移，同时在 H2 上完成真机实验验证。结果表明，智能体权重编辑是跨本体人形控制中替代重训练的一种可行方案。材料未报告与重训练基线的定量对比数值。",
+        "method": "输入是一个已在某一人形机器人上预训练好的全身运动跟踪策略，以及目标本体的仿真环境；整个过程不需要 GPU 训练、原始训练数据或原训练流程。四个前沿 LLM 智能体组成闭环：网络智能体检查预训练策略，判断需要修改哪些权重或层、是否需要增加层；研究智能体在仿真中探查网络不同部分，弄清内部特征如何控制机器人运动；编辑智能体把研究发现转化为结构化权重编辑；仿真到真机智能体在控制延迟和随机化物理条件下对编辑后的策略做压力测试，并用观察到的失败指导下一轮迭代。每次编辑都来自对网络如何控制机器人的推理，因此这一过程也在加深对策略的理解，而不是把它当作黑盒。已验证的改进来自这一闭环迭代：研究智能体定位可编辑部分，编辑智能体实施修改，仿真到真机智能体用失败反馈驱动后续编辑。",
+        "takeaways": "若要在形态、尺度和动力学差异较大的新本体上复用已有全身跟踪策略，AgentMimic 提供了一条不依赖 GPU 重训练、原始数据和训练管线的路径，适合数据与算力受限的实验室或产品团队。落地需要目标本体的仿真模型，以及能承受控制延迟与随机化物理的压力测试环境；真机部署前还需在目标硬件上验证编辑后策略的稳定性与安全性。材料仅在 Unitree G1 到 H2 的迁移及 H2 真机实验中报告了结果，其他本体和场景的适用性仍需额外验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "AgentMimic：基于智能体权重编辑的人形机器人全身控制跨本体迁移",
+          "summary": "AgentMimic 提出一种无需梯度训练的人形机器人全身运动跟踪策略跨本体迁移方法：直接编辑在 Unitree G1 上预训练的策略权重，将其迁移到形态、尺度和动力学差异显著的 Unitree H2，并在真机上验证。方法由四个前沿大语言模型（LLM）智能体构成闭环，分别负责网络结构检查、仿真行为研究、结构化权重编辑和仿真到真机（sim-to-real）压力测试。实验将 SONIC 与 SuperMimic 两个预训练策略迁移至 H2，并展示了向更多本体的迁移与 H2 真机实验，表明智能体权重编辑可作为重训练的实用替代方案。",
+          "lede": "不重训练、不用原始数据，四个 LLM 智能体闭环编辑权重，把 G1 上的全身跟踪策略搬到形态迥异的 H2，并走上真机。",
+          "tags": [
+            "人形机器人全身控制",
+            "跨本体策略迁移",
+            "智能体权重编辑"
+          ],
+          "sections": {
+            "background": "全身运动跟踪让人形机器人模仿多样行为，但把已训练好的策略扩展到新本体，通常需要大规模运动数据和大量算力重新训练。这种重训练成本高，且依赖原始训练数据与训练流程，使跨本体复用变得困难。AgentMimic 关注的问题是：能否不经过梯度训练，直接把已有跟踪策略迁移到新的人形机器人上。",
+            "conclusion": "作者用 AgentMimic 将在 Unitree G1 上预训练的 SONIC 和 SuperMimic 迁移到形态、尺度和动力学差异显著的 Unitree H2，并进一步展示向其他本体的迁移，同时在 H2 上完成真机实验验证。结果表明，智能体权重编辑是跨本体人形控制中替代重训练的一种可行方案。材料未报告与重训练基线的定量对比数值。",
+            "method": "输入是一个已在某一人形机器人上预训练好的全身运动跟踪策略，以及目标本体的仿真环境；整个过程不需要 GPU 训练、原始训练数据或原训练流程。四个前沿 LLM 智能体组成闭环：网络智能体检查预训练策略，判断需要修改哪些权重或层、是否需要增加层；研究智能体在仿真中探查网络不同部分，弄清内部特征如何控制机器人运动；编辑智能体把研究发现转化为结构化权重编辑；仿真到真机智能体在控制延迟和随机化物理条件下对编辑后的策略做压力测试，并用观察到的失败指导下一轮迭代。每次编辑都来自对网络如何控制机器人的推理，因此这一过程也在加深对策略的理解，而不是把它当作黑盒。已验证的改进来自这一闭环迭代：研究智能体定位可编辑部分，编辑智能体实施修改，仿真到真机智能体用失败反馈驱动后续编辑。",
+            "takeaways": "若要在形态、尺度和动力学差异较大的新本体上复用已有全身跟踪策略，AgentMimic 提供了一条不依赖 GPU 重训练、原始数据和训练管线的路径，适合数据与算力受限的实验室或产品团队。落地需要目标本体的仿真模型，以及能承受控制延迟与随机化物理的压力测试环境；真机部署前还需在目标硬件上验证编辑后策略的稳定性与安全性。材料仅在 Unitree G1 到 H2 的迁移及 H2 真机实验中报告了结果，其他本体和场景的适用性仍需额外验证。"
+          }
+        },
+        "en": {
+          "title": "AgentMimic: Cross-Embodiment Transfer for Humanoid Whole-Body Control with Agentic Weight Editing",
+          "summary": "AgentMimic transfers a humanoid whole-body motion-tracking policy pretrained on one robot to new humanoids by directly editing its weights, without gradient-based training. A closed loop of four frontier LLM agents inspects the network, studies how internal features control motion in simulation, turns findings into structured edits, and stress-tests the edited policy under control delays and randomized physics to guide further iterations. The authors transfer SONIC and SuperMimic, pretrained on the Unitree G1, to the larger Unitree H2, which differs substantially in morphology, scale, and dynamics, demonstrate transfer to additional embodiments, and validate the approach in real-world experiments on the H2.",
+          "lede": "No retraining and no original data: four LLM agents edit weights in a closed loop to move a whole-body tracking policy from the G1 to the very different H2, and onto real hardware.",
+          "tags": [
+            "humanoid whole-body control",
+            "cross-embodiment policy transfer",
+            "agentic weight editing"
+          ],
+          "sections": {
+            "background": "Whole-body motion tracking lets humanoids imitate diverse behaviors, but extending an existing trained policy to a new embodiment typically requires substantial retraining with large-scale motion data and compute. Such retraining also depends on the original training data and pipeline, making cross-embodiment reuse costly. AgentMimic asks whether an existing tracking policy can be transferred to a new humanoid directly, without gradient-based training.",
+            "conclusion": "The authors use AgentMimic to transfer SONIC and SuperMimic, pretrained on the Unitree G1, to the larger Unitree H2, which differs substantially in morphology, scale, and dynamics. They further demonstrate transfer to additional embodiments and validate the approach in real-world experiments on the H2. The results suggest that agentic weight editing is a practical alternative to retraining for cross-embodiment humanoid control. The material reports no quantitative comparison against retraining baselines.",
+            "method": "The input is a whole-body motion-tracking policy pretrained on one humanoid plus a simulation environment for the target embodiment; no GPU training, original training data, or original training pipeline is required. Four frontier LLM agents form a closed loop: a network agent inspects the pretrained policy and identifies which weights or layers to modify and whether additional layers are needed; a study agent probes different parts of the network in simulation to find how internal features control the robot's motion; an edit agent turns these findings into structured edits; and a sim-to-real agent stress-tests the edited policy under control delays and randomized physics, using observed failures to guide subsequent iterations. Because each edit is derived by reasoning about how the network controls the robot, the process builds understanding of the policy rather than treating it as a black box. The validated improvements come from this iterative loop: the study agent locates editable parts, the edit agent applies modifications, and the sim-to-real agent feeds failures back into later edits.",
+            "takeaways": "When an existing whole-body tracking policy must be reused on a new embodiment with substantially different morphology, scale, and dynamics, AgentMimic offers a path that avoids GPU retraining, original data, and the original training pipeline, which suits labs or product teams with limited data and compute. Deployment requires a simulation model of the target robot and a stress-test environment that can exercise control delays and randomized physics; before real-world deployment, the edited policy's stability and safety still need validation on the target hardware. Results are reported only for transfer from the Unitree G1 to the H2 and for real-world H2 experiments, so applicability to other embodiments and scenarios requires further verification."
+          }
+        }
+      },
+      "id": "2612.12289",
+      "original_title": "AgentMimic: Cross-Embodiment Transfer for Humanoid Whole-Body Control with Agentic Weight Editing",
+      "original_summary": "Whole-body motion tracking enables humanoids to imitate diverse behaviors, yet extending existing trained policies to a new embodiment typically requires substantial retraining with large-scale motion data and compute. We present AgentMimic, which transfers a tracking policy pretrained on one humanoid to new humanoids by directly editing its weights, without gradient-based training. Editing the weights does not require GPU training, the original training data, or its training pipeline. Since each edit is derived by reasoning about how the network controls the robot, editing weights enables a greater understanding of the policy rather than treating it as a black box. AgentMimic leverages a closed loop of four frontier LLM agents. A network agent inspects the pretrained policy and identifies which weights or layers to modify and whether additional layers are needed. A study agent investigates different parts of the network in simulation to find how the model's internal features control the robot's motion. An edit agent leverages these findings into structured edits. A sim-to-real agent stress-tests the edited policy under control delays and randomized physics, using observed failures to guide subsequent iterations. We use AgentMimic to transfer SONIC and SuperMimic, pretrained on the Unitree G1, to the larger Unitree H2 that is substantially different in morphology, scale, and dynamics. We further demonstrate transfer to additional embodiments and validate the approach in real-world experiments on the H2. These results suggest that agentic weight editing is a practical alternative to retraining for cross-embodiment humanoid control. Our project website is available at https://agentmimic.github.io/.",
+      "url": "https://arxiv.org/abs/2612.12289v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-08T01:24:28+00:00",
+      "authors": [
+        "Jason Chen",
+        "Toan Nguyen",
+        "Yue Wang",
+        "Daniel Seita"
+      ],
+      "score": 4,
+      "versioned_id": "2612.12289v1",
+      "figure": {
+        "path": "./data/2026-12-11/figures/2612.12289.webp",
+        "caption": "Fig. 3: Real-World and Simulated Motions on the Unitree H2. The SONIC policy edited by AgentMimic controls a physical Unitree H2 (top) and the H2 in simulation (bottom). In real, the H2 performs (1) walking toward the camera, (2) a deep squat, (3) single-leg balance with each leg lifted in turn, (4) dancing, (5) a high kick with the leg raised above the head, and (6) single-leg hops with the other knee tucked. In simulation, it performs more dynamic motions that were not used for tuning: (7) a humanoid skipping with a leg switch in the air into a roundhouse kick, (8) a running leap with both feet off the ground, (9) a baseball pitch with a high leg lift and a release in a deep lunge, and (10) a fast spin on one foot with the knee tucked. Keyframes progress from left to right."
+      },
+      "attention": {
+        "github_stars": 28,
+        "github_url": "https://github.com/jasoon-chen/agentmimic"
+      },
+      "code_url": null,
+      "project_url": "https://agentmimic.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.12289"
+    },
+    {
+      "title": "RobotDLSS：基于参考图像的仿真到真实渲染",
+      "summary": "RobotDLSS 是一种单步扩散渲染器，利用少量目标场景与物体的真实参考图像，把仿真图像转换为像素对齐、照片级真实的视频帧，在单张 H100 上达到 14.5 FPS。它在静态与移动相机、多种机器人上优于现有图像编辑、视频生成和神经渲染方法，并支持两类机器人应用：一是生成真实感训练数据，使扩散策略、π_{0.5} 和 MolmoBot 仅用仿真数据训练即可泛化到真机操作任务，并显著优于光线追踪加纹理替换增强；二是在仿真中准确评估真实机器人策略，在 SIMPLER 中优于手工调参的视觉匹配。",
+      "lede": "RobotDLSS 用少量真实参考图像把仿真画面变成像素对齐的真实感视频，既能生成训练数据，也能在仿真中评估真实策略。",
+      "tags": [
+        "仿真到真实渲染",
+        "机器人学习",
+        "扩散策略"
+      ],
+      "sections": {
+        "background": "仿真对扩展机器人学习至关重要，但仿真渲染图像与真实图像差异明显，这一视觉仿真到真实的差距限制了仿真数据的使用。机器人领域尚无标准化的仿真到真实渲染技术，现有方法在特定场景之外泛化差、几何一致性弱，且难以灵活适配不同机器人应用。",
+        "conclusion": "RobotDLSS 在静态和移动相机、多种机器人上，图像质量优于现有图像编辑、视频生成和神经渲染方法，单张 H100 上运行达 14.5 FPS。在应用层面，仅用其生成仿真数据训练的扩散策略、π_{0.5} 和 MolmoBot 能泛化到真机操作任务，并显著优于光线追踪加纹理替换增强；在 SIMPLER 中评估真实机器人策略时，也优于手工调参的视觉匹配。",
+        "method": "输入是仿真图像以及少量目标场景和物体的真实参考图像。RobotDLSS 作为单步扩散渲染器，借鉴游戏中的 DLSS 思路，在参考图像约束下直接合成照片级真实且与仿真像素对齐的视频帧。其改进来自参考图像提供的真实外观与几何线索，使输出既保持仿真中的像素对应关系，又具备真实感。材料报告其在多种机器人和相机运动下图像质量优于对比方法，但未给出与旧方法在全部场景下的普适优势证明。",
+        "takeaways": "若拥有目标场景和物体的少量真实参考图像，RobotDLSS 可用于为操作策略生成真实感仿真训练数据，降低真机数据采集需求；也可在仿真中评估真实机器人策略，替代手工视觉匹配。部署需要单张 H100 级 GPU 以维持 14.5 FPS，并需准备参考图像。距离更广泛真机部署，仍需验证在更多场景、机器人和任务上的泛化性，以及参考图像获取成本与策略评估结论的可信度。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "RobotDLSS：基于参考图像的仿真到真实渲染",
+          "summary": "RobotDLSS 是一种单步扩散渲染器，利用少量目标场景与物体的真实参考图像，把仿真图像转换为像素对齐、照片级真实的视频帧，在单张 H100 上达到 14.5 FPS。它在静态与移动相机、多种机器人上优于现有图像编辑、视频生成和神经渲染方法，并支持两类机器人应用：一是生成真实感训练数据，使扩散策略、π_{0.5} 和 MolmoBot 仅用仿真数据训练即可泛化到真机操作任务，并显著优于光线追踪加纹理替换增强；二是在仿真中准确评估真实机器人策略，在 SIMPLER 中优于手工调参的视觉匹配。",
+          "lede": "RobotDLSS 用少量真实参考图像把仿真画面变成像素对齐的真实感视频，既能生成训练数据，也能在仿真中评估真实策略。",
+          "tags": [
+            "仿真到真实渲染",
+            "机器人学习",
+            "扩散策略"
+          ],
+          "sections": {
+            "background": "仿真对扩展机器人学习至关重要，但仿真渲染图像与真实图像差异明显，这一视觉仿真到真实的差距限制了仿真数据的使用。机器人领域尚无标准化的仿真到真实渲染技术，现有方法在特定场景之外泛化差、几何一致性弱，且难以灵活适配不同机器人应用。",
+            "conclusion": "RobotDLSS 在静态和移动相机、多种机器人上，图像质量优于现有图像编辑、视频生成和神经渲染方法，单张 H100 上运行达 14.5 FPS。在应用层面，仅用其生成仿真数据训练的扩散策略、π_{0.5} 和 MolmoBot 能泛化到真机操作任务，并显著优于光线追踪加纹理替换增强；在 SIMPLER 中评估真实机器人策略时，也优于手工调参的视觉匹配。",
+            "method": "输入是仿真图像以及少量目标场景和物体的真实参考图像。RobotDLSS 作为单步扩散渲染器，借鉴游戏中的 DLSS 思路，在参考图像约束下直接合成照片级真实且与仿真像素对齐的视频帧。其改进来自参考图像提供的真实外观与几何线索，使输出既保持仿真中的像素对应关系，又具备真实感。材料报告其在多种机器人和相机运动下图像质量优于对比方法，但未给出与旧方法在全部场景下的普适优势证明。",
+            "takeaways": "若拥有目标场景和物体的少量真实参考图像，RobotDLSS 可用于为操作策略生成真实感仿真训练数据，降低真机数据采集需求；也可在仿真中评估真实机器人策略，替代手工视觉匹配。部署需要单张 H100 级 GPU 以维持 14.5 FPS，并需准备参考图像。距离更广泛真机部署，仍需验证在更多场景、机器人和任务上的泛化性，以及参考图像获取成本与策略评估结论的可信度。"
+          }
+        },
+        "en": {
+          "title": "RobotDLSS: Sim-to-Real Rendering from Reference Images",
+          "summary": "RobotDLSS is a one-step diffusion renderer that uses a few reference real images of target scenes and objects to convert simulated images into pixel-aligned, photorealistic video frames, running at 14.5 FPS on a single H100. It outperforms existing image-editing, video-generation, and neural-rendering methods on image quality for static and moving cameras over diverse robots, and supports two robotics applications: generating realistic training data, where diffusion policy, π_{0.5}, and MolmoBot trained entirely on simulated data generalize to real-robot manipulation tasks and improve significantly over ray-tracing with texture-swap augmentation; and accurate evaluation of real robot policies in simulation, outperforming hand-tuned visual matching in SIMPLER.",
+          "lede": "RobotDLSS turns simulated frames into pixel-aligned photorealistic video using a few real reference images, supporting both training-data generation and real-policy evaluation in simulation.",
+          "tags": [
+            "sim-to-real rendering",
+            "robot learning",
+            "diffusion policy"
+          ],
+          "sections": {
+            "background": "Simulation is fundamental to scaling robot learning, but images rendered in simulation differ significantly from real images. This visual sim-to-real gap limits the use of simulated data. No standardized sim-to-real rendering technique yet exists for robotics; existing methods generalize poorly beyond specific scenarios, have weak geometric consistency, and lack flexibility across robotics applications.",
+            "conclusion": "RobotDLSS outperforms existing image-editing, video-generation, and neural-rendering methods on image quality for static and moving cameras over diverse robots, while running at 14.5 FPS on a single H100. In application, diffusion policy, π_{0.5}, and MolmoBot trained entirely on its generated simulated data generalize to real-robot manipulation tasks and improve significantly over ray-tracing with texture-swap augmentation; for evaluating real robot policies in SIMPLER, it also outperforms hand-tuned visual matching.",
+            "method": "The inputs are simulated images and a few reference real images of target scenes and objects. RobotDLSS is a one-step diffusion renderer inspired by DLSS in video games; under the constraint of reference images, it directly synthesizes photorealistic video frames that are pixel-aligned with the simulation. Its improvement comes from the real appearance and geometric cues provided by the reference images, so the output preserves pixel correspondence from simulation while gaining realism. The material reports better image quality than compared methods across diverse robots and camera motion, but does not prove universal superiority over prior methods in all scenarios.",
+            "takeaways": "Given a few real reference images of target scenes and objects, RobotDLSS can generate realistic simulated training data for manipulation policies, reducing real-robot data collection, and can evaluate real robot policies in simulation instead of hand-tuned visual matching. Deployment requires a single H100-class GPU to sustain 14.5 FPS and requires reference images. Broader real-robot deployment still needs validation of generalization across more scenes, robots, and tasks, as well as the cost of obtaining reference images and the credibility of policy evaluation conclusions."
+          }
+        }
+      },
+      "id": "2612.14021",
+      "original_title": "RobotDLSS: Sim-to-Real Rendering from Reference Images",
+      "original_summary": "Simulation is fundamental to scaling robot learning, yet images rendered in simulation differ significantly from real images. This visual sim-to-real gap limits the use of simulated data. No standardized sim-to-real rendering technique yet exists for robotics. Existing methods generalize poorly beyond specific scenarios, have weak geometric consistency, and lack flexibility across robotics applications. We present RobotDLSS, a one-step diffusion renderer inspired by DLSS for video games. Given simulated images and a few reference real images of target scenes and objects, RobotDLSS synthesizes photorealistic, pixel-aligned video frames grounded in the references. RobotDLSS outperforms existing image-editing, video-generation, and neural-rendering methods on image quality for static and moving cameras over diverse robots, while running at 14.5 FPS on a single H100. We demonstrate two robotics applications: (i) RobotDLSS generates realistic training data. We train diffusion policy, $π_{0.5}$ and MolmoBot entirely on simulated data. They generalize to real-robot manipulation tasks and improve significantly over ray-tracing with texture-swap augmentation. (ii) RobotDLSS enables accurate evaluation of real robot policies in simulation, outperforming hand-tuned visual matching in SIMPLER. Code and models: https://allenai.github.io/RobotDLSS",
+      "url": "https://arxiv.org/abs/2612.14021v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-08T21:56:12+00:00",
+      "authors": [
+        "Xinyu Zhang",
+        "Tobias Jülg",
+        "Naman Shah",
+        "Max Argus",
+        "Jason Lee",
+        "Winson Han",
+        "Sumeet Batra",
+        "Rohun Tripathi",
+        "Jiafei Duan",
+        "Dieter Fox"
+      ],
+      "score": 4,
+      "versioned_id": "2612.14021v1",
+      "figure": {
+        "path": "./data/2026-12-11/figures/2612.14021.webp",
+        "caption": "Figure 6: Qualitative comparison. Each row renders one simulated frame (first column) with every method; the last column is the real frame. Rows 1, 2, and 4 are from our Franka recordings, row 3 is a dexterous hand from HRDexDB [51], row 5 is the bimanual setup of DuoBench [37], and row 6 is the Google Robot environment of SIMPLER [48]. The last two rows have no pixel-aligned real frame and show a real image of the target domain. In row 4, our milk box differs due to a pose-tracking error."
+      },
+      "attention": {
+        "github_stars": 24,
+        "github_url": "https://github.com/allenai/robotdlss"
+      },
+      "code_url": null,
+      "project_url": "https://allenai.github.io/RobotDLSS",
+      "pdf_url": "https://arxiv.org/pdf/2612.14021"
+    },
+    {
+      "title": "GraphGit：具备场景图记忆与可核验世界建模的机器人操作",
+      "summary": "GraphGit 将操作场景记忆组织为带版本的场景图，每次变化都以带类型的提交记录，并标注引发变化的智能体（机器人或人）。世界模型读取这段历史，预测任务所需的下一次变化，再将其转成有依据的子目标交给视觉-语言-动作（VLA）执行器；由于子目标与图记录同形，系统可直接用后续观测比对来确认完成，无需另训验证器。在 RoboMME 记忆任务仿真和真实 Piper X 机械臂上，它在计数、物体恒存以及区分机器人自身动作与人动作方面明显优于无记忆的 pi_0.5 策略，且完整变化历史比当前图快照更有用。",
+      "lede": "GraphGit 用带版本的场景图记录“发生了什么变化”，让机器人记住视野之外的状态，并把预测变化变成可核验的子目标。",
+      "tags": [
+        "机器人操作",
+        "场景图记忆",
+        "世界模型"
+      ],
+      "sections": {
+        "background": "许多操作任务依赖机器人已看不到的信息，例如不透明容器里已有几块积木、刚才高亮的是哪个方块、物体是机器人还是人移动的。视觉-语言-动作策略只依据当前视野行动，一旦视野无法说明全部情况就会失败；以文本、关键帧或预测图像保存的记忆又难以判断下一步是否真的完成。",
+        "conclusion": "在 RoboMME 基准的记忆任务仿真和真实 Piper X 机械臂上，GraphGit 在计数、物体恒存、区分机器人自身动作与人动作方面明显优于无记忆的 pi_0.5 策略；完整变化历史也远比当前场景图快照有用。结论限于材料报告的这些设定，尚未给出更广泛任务或平台的验证。",
+        "method": "输入是场景随时间的观测流，系统把场景表示为带版本的场景图，每次变化写成带类型的提交并记录引发变化的智能体。世界模型读取这段提交历史，预测任务所需的下一次变化。该预测被转成有依据的子目标，交给视觉-语言-动作执行器执行；由于子目标与图记录同形，系统用后续观测与记录比对来确认完成，而无需单独训练验证器。材料中的改进来自记录变化历史而非仅保存当前状态，这一设计动机在计数、物体恒存和人机动作区分任务上得到实测支持。",
+        "takeaways": "在需要追踪不可见状态的家用或仓储操作中，例如向不透明容器装填、记住刚被高亮的物体、区分人机共同改动，若机器人具备场景图式状态记录和可执行子目标的 VLA 策略，可考虑采用变化历史记忆。部署需要能持续写入带类型提交的场景图模块、可读取历史的世界模型，以及真实机械臂上的感知与执行链路；材料仅在 Piper X 上验证。距离更广泛真机部署，还缺多物体、长时程和多人干扰等条件下的验证，以及世界模型预测出错时的恢复机制评估。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "GraphGit：具备场景图记忆与可核验世界建模的机器人操作",
+          "summary": "GraphGit 将操作场景记忆组织为带版本的场景图，每次变化都以带类型的提交记录，并标注引发变化的智能体（机器人或人）。世界模型读取这段历史，预测任务所需的下一次变化，再将其转成有依据的子目标交给视觉-语言-动作（VLA）执行器；由于子目标与图记录同形，系统可直接用后续观测比对来确认完成，无需另训验证器。在 RoboMME 记忆任务仿真和真实 Piper X 机械臂上，它在计数、物体恒存以及区分机器人自身动作与人动作方面明显优于无记忆的 pi_0.5 策略，且完整变化历史比当前图快照更有用。",
+          "lede": "GraphGit 用带版本的场景图记录“发生了什么变化”，让机器人记住视野之外的状态，并把预测变化变成可核验的子目标。",
+          "tags": [
+            "机器人操作",
+            "场景图记忆",
+            "世界模型"
+          ],
+          "sections": {
+            "background": "许多操作任务依赖机器人已看不到的信息，例如不透明容器里已有几块积木、刚才高亮的是哪个方块、物体是机器人还是人移动的。视觉-语言-动作策略只依据当前视野行动，一旦视野无法说明全部情况就会失败；以文本、关键帧或预测图像保存的记忆又难以判断下一步是否真的完成。",
+            "conclusion": "在 RoboMME 基准的记忆任务仿真和真实 Piper X 机械臂上，GraphGit 在计数、物体恒存、区分机器人自身动作与人动作方面明显优于无记忆的 pi_0.5 策略；完整变化历史也远比当前场景图快照有用。结论限于材料报告的这些设定，尚未给出更广泛任务或平台的验证。",
+            "method": "输入是场景随时间的观测流，系统把场景表示为带版本的场景图，每次变化写成带类型的提交并记录引发变化的智能体。世界模型读取这段提交历史，预测任务所需的下一次变化。该预测被转成有依据的子目标，交给视觉-语言-动作执行器执行；由于子目标与图记录同形，系统用后续观测与记录比对来确认完成，而无需单独训练验证器。材料中的改进来自记录变化历史而非仅保存当前状态，这一设计动机在计数、物体恒存和人机动作区分任务上得到实测支持。",
+            "takeaways": "在需要追踪不可见状态的家用或仓储操作中，例如向不透明容器装填、记住刚被高亮的物体、区分人机共同改动，若机器人具备场景图式状态记录和可执行子目标的 VLA 策略，可考虑采用变化历史记忆。部署需要能持续写入带类型提交的场景图模块、可读取历史的世界模型，以及真实机械臂上的感知与执行链路；材料仅在 Piper X 上验证。距离更广泛真机部署，还缺多物体、长时程和多人干扰等条件下的验证，以及世界模型预测出错时的恢复机制评估。"
+          }
+        },
+        "en": {
+          "title": "GraphGit: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling",
+          "summary": "GraphGit organizes manipulation-scene memory as a versioned scene graph in which every change is recorded as a typed commit together with the agent that caused it (robot or person). A world model reads this history and predicts the next change the task requires; the prediction becomes a grounded subgoal for a vision-language-action (VLA) executor. Because the subgoal has the same form as the graph's records, the system confirms completion by comparing it with later observations instead of training a separate verifier. On the memory tasks of the RoboMME benchmark in simulation and on a real Piper X arm, it clearly outperforms a memoryless pi_0.5 policy in counting, object permanence, and distinguishing the robot's own actions from a person's, and the full change history proves far more useful than a snapshot of the current graph.",
+          "lede": "GraphGit records what changed in a versioned scene graph, letting a robot remember state beyond its view and turn predicted changes into checkable subgoals.",
+          "tags": [
+            "robotic manipulation",
+            "scene-graph memory",
+            "world model"
+          ],
+          "sections": {
+            "background": "Many manipulation tasks depend on information the robot can no longer see, such as how many blocks are already inside an opaque bin, which cube was highlighted a moment ago, or whether an object was moved by the robot or by a person. Vision-language-action policies act on what is currently in view and fail once the view no longer tells the whole story; memories kept as text, keyframes, or predicted images make it hard to tell whether the next step has actually been completed.",
+            "conclusion": "In simulation on the memory tasks of the RoboMME benchmark and on a real Piper X arm, GraphGit clearly outperforms a memoryless pi_0.5 policy in counting, object permanence, and telling the robot's own actions from a person's; the full history of changes is also far more useful than a snapshot of the current graph. These conclusions are limited to the settings reported in the material and have not been validated on broader tasks or platforms.",
+            "method": "The input is a stream of observations over time; the system represents the scene as a versioned scene graph and writes each change as a typed commit that records the agent causing it. A world model reads this commit history and predicts the next change the task requires. That prediction is turned into a grounded subgoal for a vision-language-action executor; because the subgoal has the same form as the graph's records, the system confirms completion by comparing it with later observations rather than training a separate verifier. The reported improvement comes from recording the history of changes rather than only the current state, a design motivation supported by measured results on counting, object permanence, and robot-versus-person action attribution.",
+            "takeaways": "In household or warehouse manipulation that must track invisible state, such as filling an opaque container, remembering a recently highlighted object, or separating human from robot changes, a change-history memory is worth considering if the robot has scene-graph-style state records and a VLA policy that can execute grounded subgoals. Deployment requires a module that continuously writes typed commits, a world model that can read the history, and a perception-and-execution pipeline on a real arm; the material validates this only on a Piper X. Before broader real-world deployment, validation is still needed under multi-object, long-horizon, and multi-person interference conditions, along with evaluation of recovery when the world model's prediction is wrong."
+          }
+        }
+      },
+      "id": "2612.13192",
+      "original_title": "GraphGit: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling",
+      "original_summary": "Many manipulation tasks depend on things the robot can no longer see, such as how many blocks are already inside an opaque bin, which cube was highlighted a moment ago, or whether an object was moved by the robot or by a person. Vision-language-action policies act on what is currently in view and fail once the view no longer tells the whole story, and existing memories kept as text, keyframes, or predicted images make it hard to tell whether the next step has actually been completed. We present GraphGit, a manipulation system that remembers the scene as a versioned scene graph, in which every change is recorded as a typed commit together with the agent that caused it. A world model reads this history and predicts the next change the task requires. The prediction is turned into a grounded subgoal for a vision-language-action executor, and because it is written in the same form as the graph's own records, the system confirms its completion by comparing it with later observations instead of training a separate verifier. In simulation on the memory tasks of the RoboMME benchmark and on a real Piper X arm, GraphGit clearly outperforms a memoryless pi_0.5 policy in counting, object permanence, and telling the robot's own actions from a person's, and the full history of changes proves far more useful than a snapshot of the current graph. These results suggest that recording what has changed, rather than only what currently is, gives robots a memory that is both useful for planning and directly checkable.",
+      "url": "https://arxiv.org/abs/2612.13192v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-08T13:46:56+00:00",
+      "authors": [
+        "Xin Long",
+        "Yue Cao",
+        "Ziyue Zhang",
+        "Guanqiu Guo",
+        "Chuan Yan",
+        "Haojia Gao",
+        "Zhuo Zou",
+        "Xueqian Wang",
+        "Bokui Chen"
+      ],
+      "score": 4,
+      "versioned_id": "2612.13192v1",
+      "figure": {
+        "path": "./data/2026-12-11/figures/2612.13192.webp",
+        "caption": "Fig. 1: Overview of GraphGit. GraphGit uses observed scene changes as memory, predicts the next required diff, and renders it as a grounded subgoal for π0.5. The graph update after execution provides the evidence used to check progress. In the Piper X example, the grasp commits +held​_​by, the world model predicts −on⁡(cube​_​1,table), the subgoal asks π0.5 to lift the cube at its projected image location, and the step is marked DONE once the on edge closes. On RoboMME the subgoal drives the frozen GroundSG checkpoint, and on Piper X a π0.5 executor fine-tuned on real demonstrations. The right panel reports the RoboMME seven-task mean with privileged graph updates and BinFill over 20 paired trials on Piper X."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.13192"
+    },
+    {
+      "title": "ViTacDex：面向灵巧手内物体重定向的视触觉策略学习",
+      "summary": "ViTacDex 是一个面向通用手内物体重定向的视触觉策略学习框架。该方法把重定向建模为目标条件下的轴角旋转任务，采用两阶段教师—学生训练，将策略蒸馏到真实世界可用的视觉、触觉与本体感知模态上。研究引入融合部分点云、部分可观测物体位姿与稠密触觉特征的视触觉表示，并用域随机化模拟遮挡与噪声等真实传感不确定性；部署侧结合遮挡感知位姿跟踪流程与学习式触觉感知模型。仿真实验显示，该视触觉策略优于单模态基线，并在严重视觉退化下保持稳健；在配备触觉的 Allegro 手上进行的真机实验实现了对多种未见物体的零样本迁移，在挑战条件下完成精确控制。",
+      "lede": "ViTacDex 把视觉、触觉与本体感知融合进一个教师—学生策略，让 Allegro 手在未见物体上零样本完成手内旋转。",
+      "tags": [
+        "视触觉策略学习",
+        "灵巧手内重定向",
+        "零样本真机迁移"
+      ],
+      "sections": {
+        "background": "手内物体重定向是灵巧操作的基础能力，但难度很高：抓持本身不稳定，物体位姿常被手指遮挡，视觉与触觉各自只能提供部分信息。现有方法多依赖单一模态，难以在遮挡、噪声和未见物体上保持稳健，因此需要把视觉与触觉的互补信息纳入统一策略，并解决仿真到真机的传感差异。",
+        "conclusion": "作者在仿真中比较了视触觉策略与单模态基线，报告所提方法表现更优，并在严重视觉退化条件下保持稳健。真机方面，在配备触觉的 Allegro 手上实现了对多种未见物体的零样本迁移，并在挑战条件下完成精确重定向；材料未给出具体成功率或百分点数值，结论限定于该平台与报告设定。",
+        "method": "输入包括部分点云观测、部分可观测的物体位姿、稠密触觉特征与本体感知，输出是目标条件下的轴角旋转动作。训练采用两阶段教师—学生范式：先训练教师策略，再蒸馏为学生策略，使学生只依赖真实世界可获得的视觉、触觉与本体感知。视触觉表示把点云、位姿与触觉特征融合，并用域随机化模拟遮挡和噪声等传感不确定性。真机部署时接入遮挡感知位姿跟踪流程与学习式触觉感知模型，以弥合仿真与真实传感之间的差距。",
+        "takeaways": "若要在真实灵巧手上部署，需要带触觉传感的多指手（如 Allegro）、可获取部分点云与位姿跟踪的视觉系统，以及能提供稠密触觉特征的学习式触觉模型。该框架适合抓持不稳定、物体被手指遮挡的手内旋转场景，并有望延伸到工具使用等更复杂操作，但这些属于条件性设想。距离更广泛真机部署，仍需在更多手型、触觉硬件与物体类别上验证零样本迁移，并量化严重遮挡与传感噪声下的成功率。材料报告的仿真优势与真机零样本结果均限于其设定，不能外推为普遍优于旧方法。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "ViTacDex：面向灵巧手内物体重定向的视触觉策略学习",
+          "summary": "ViTacDex 是一个面向通用手内物体重定向的视触觉策略学习框架。该方法把重定向建模为目标条件下的轴角旋转任务，采用两阶段教师—学生训练，将策略蒸馏到真实世界可用的视觉、触觉与本体感知模态上。研究引入融合部分点云、部分可观测物体位姿与稠密触觉特征的视触觉表示，并用域随机化模拟遮挡与噪声等真实传感不确定性；部署侧结合遮挡感知位姿跟踪流程与学习式触觉感知模型。仿真实验显示，该视触觉策略优于单模态基线，并在严重视觉退化下保持稳健；在配备触觉的 Allegro 手上进行的真机实验实现了对多种未见物体的零样本迁移，在挑战条件下完成精确控制。",
+          "lede": "ViTacDex 把视觉、触觉与本体感知融合进一个教师—学生策略，让 Allegro 手在未见物体上零样本完成手内旋转。",
+          "tags": [
+            "视触觉策略学习",
+            "灵巧手内重定向",
+            "零样本真机迁移"
+          ],
+          "sections": {
+            "background": "手内物体重定向是灵巧操作的基础能力，但难度很高：抓持本身不稳定，物体位姿常被手指遮挡，视觉与触觉各自只能提供部分信息。现有方法多依赖单一模态，难以在遮挡、噪声和未见物体上保持稳健，因此需要把视觉与触觉的互补信息纳入统一策略，并解决仿真到真机的传感差异。",
+            "conclusion": "作者在仿真中比较了视触觉策略与单模态基线，报告所提方法表现更优，并在严重视觉退化条件下保持稳健。真机方面，在配备触觉的 Allegro 手上实现了对多种未见物体的零样本迁移，并在挑战条件下完成精确重定向；材料未给出具体成功率或百分点数值，结论限定于该平台与报告设定。",
+            "method": "输入包括部分点云观测、部分可观测的物体位姿、稠密触觉特征与本体感知，输出是目标条件下的轴角旋转动作。训练采用两阶段教师—学生范式：先训练教师策略，再蒸馏为学生策略，使学生只依赖真实世界可获得的视觉、触觉与本体感知。视触觉表示把点云、位姿与触觉特征融合，并用域随机化模拟遮挡和噪声等传感不确定性。真机部署时接入遮挡感知位姿跟踪流程与学习式触觉感知模型，以弥合仿真与真实传感之间的差距。",
+            "takeaways": "若要在真实灵巧手上部署，需要带触觉传感的多指手（如 Allegro）、可获取部分点云与位姿跟踪的视觉系统，以及能提供稠密触觉特征的学习式触觉模型。该框架适合抓持不稳定、物体被手指遮挡的手内旋转场景，并有望延伸到工具使用等更复杂操作，但这些属于条件性设想。距离更广泛真机部署，仍需在更多手型、触觉硬件与物体类别上验证零样本迁移，并量化严重遮挡与传感噪声下的成功率。材料报告的仿真优势与真机零样本结果均限于其设定，不能外推为普遍优于旧方法。"
+          }
+        },
+        "en": {
+          "title": "ViTacDex: Visuo-Tactile Policy Learning for Dexterous In-hand Object Reorientation",
+          "summary": "ViTacDex is a visuo-tactile policy learning framework for general in-hand object reorientation. It formulates reorientation as a goal-conditioned axis-angle rotation task and uses a two-stage teacher-student paradigm to distill a policy for the real-world sensing modalities of vision, tactile sensing, and proprioception. The method introduces a visuo-tactile representation combining partial point cloud observations, partially observable object pose, and dense tactile features, together with domain randomization to model realistic sensing uncertainties such as occlusion and noise. For deployment it integrates an occlusion-aware pose tracking pipeline and learned tactile perception models. Simulation experiments report that the visuo-tactile policy outperforms unimodal baselines and remains robust under severe visual degradation; real-world experiments on a tactile-enabled Allegro hand demonstrate zero-shot transfer across diverse unseen objects and challenging conditions.",
+          "lede": "ViTacDex fuses vision, touch, and proprioception into a teacher-student policy that lets an Allegro hand reorient unseen objects zero-shot.",
+          "tags": [
+            "visuo-tactile policy learning",
+            "dexterous in-hand reorientation",
+            "zero-shot real-world transfer"
+          ],
+          "sections": {
+            "background": "In-hand object reorientation is a fundamental yet difficult dexterous manipulation capability: grasps are inherently unstable, object pose is often occluded by fingers, and vision and touch each provide only partial information. Methods relying on a single modality struggle under occlusion, noise, and unseen objects, motivating a unified policy that exploits the complementary roles of vision and touch while addressing the simulation-to-reality sensing gap.",
+            "conclusion": "In simulation, the visuo-tactile policy is reported to outperform unimodal baselines and to remain robust under severe visual degradation. On a tactile-enabled Allegro hand, real-world experiments demonstrate zero-shot transfer across diverse unseen objects and precise reorientation under challenging conditions. The material reports no specific success rates or percentage-point values, so the conclusions are limited to the reported platform and settings.",
+            "method": "Inputs are partial point cloud observations, partially observable object pose, dense tactile features, and proprioception; the output is a goal-conditioned axis-angle rotation action. Training follows a two-stage teacher-student paradigm: a teacher policy is trained first and then distilled into a student that relies only on vision, touch, and proprioception available in the real world. The visuo-tactile representation fuses point clouds, pose, and tactile features, while domain randomization models sensing uncertainties such as occlusion and noise. Real-world deployment adds an occlusion-aware pose tracking pipeline and learned tactile perception models to bridge the simulation-to-reality sensing gap.",
+            "takeaways": "Deployment on a real dexterous hand would require a tactile-enabled multi-finger hand such as the Allegro, a vision system providing partial point clouds and pose tracking, and learned tactile models that output dense tactile features. The framework targets in-hand rotation where grasps are unstable and objects are occluded by fingers, and could conditionally extend to more complex manipulation such as tool use. Broader real-world deployment still needs validation of zero-shot transfer across more hand designs, tactile hardware, and object categories, plus quantified success rates under severe occlusion and sensing noise. The reported simulation advantage and real-world zero-shot results are confined to the stated settings and should not be generalized as universally superior to prior methods."
+          }
+        }
+      },
+      "id": "2612.12760",
+      "original_title": "ViTacDex: Visuo-Tactile Policy Learning for Dexterous In-hand Object Reorientation",
+      "original_summary": "In-hand object reorientation is a fundamental yet challenging capability for dexterous robot manipulation. Both vision and tactile sensing can provide complementary information necessary for robust control under uncertainty that generalizes across diverse objects and sensing conditions. In this work, we present ViTacDex, a visuo-tactile policy learning framework for general in-hand object reorientation. Our approach formulates reorientation as a goal-conditioned axis-angle rotation task and adopts a two-stage teacher-student training paradigm to distill a policy for the real-world sensing modalities of vision, tactile sensing, and proprioception. We introduce a visuo-tactile representation that combines partial point cloud observations, partially observable object pose, and dense tactile features, together with domain randomization to model realistic sensing uncertainties such as occlusion and noise. We further integrate an occlusion-aware pose tracking pipeline and learned tactile perception models for real-world deployment. Simulation experiments demonstrate that the proposed visuo-tactile policy outperforms unimodal baselines and remains robust under severe visual degradation. Real-world experiments on a tactile-enabled Allegro hand demonstrate zero-shot transfer across diverse unseen objects and challenging conditions, highlighting the complementary roles of vision and touch to enable precise control under inherently unstable grasp configurations and severe partial observability. Overall, this shows a new level of human-like dexterity with robot hands and points towards more complex manipulations such as dexterous tool use. Project website: https://he-relier.github.io/ViTacDex/.",
+      "url": "https://arxiv.org/abs/2612.12760v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-08T09:00:07+00:00",
+      "authors": [
+        "Max Yang",
+        "Wenhao He",
+        "Chenghua Lu",
+        "Yijiong Lin",
+        "David A. W. Barton",
+        "Nathan F. Lepora"
+      ],
+      "score": 4,
+      "versioned_id": "2612.12760v1",
+      "figure": {
+        "path": "./data/2026-12-11/figures/2612.12760.webp",
+        "caption": "Figure 2: Overview of the approach: Left: The simulation setup including the curated training object set, noisy point cloud and partial object pose formulation. Middle: Training using teacher-student policy distillation. The teacher is trained using privileged shape and contact information with RL, and the student aims to imitate the teacher’s action given real-world observations. Right: Training environment for performing in-hand reorientation in any hand direction, with a few example objects from the diverse object set used."
+      },
+      "attention": {
+        "github_stars": 4462,
+        "github_url": "https://github.com/nerfies/nerfies.github.io"
+      },
+      "code_url": null,
+      "project_url": "https://he-relier.github.io/ViTacDex/",
+      "pdf_url": "https://arxiv.org/pdf/2612.12760"
+    },
+    {
+      "title": "面向机器人操作的安全感知扩散策略：去噪时CBF过滤",
+      "summary": "针对扩散式操作控制在避障与任务推进之间的冲突，本文提出一种控制屏障函数（CBF，用于在动作生成过程中强制满足安全约束）安全过滤器，直接嵌入预训练扩散策略的动作去噪过程。方法在选定的去噪步上对中间动作块做离散时间CBF约束下的轨迹级投影，并反馈到后续去噪步，无需重新训练策略；控制器只执行短动作前缀并从新观测重规划。在robomimic的Can、Square、Lift任务上每种方法300次仿真试验中，该过滤器取得42.7%的成功与安全联合成功率，分别比最佳约束状态空间扩散基线和保路径安全过滤高25.4和32.4个百分点；在Can与Square上，去噪时投影比仅对最终输出过滤最多提升22.5个百分点，加入障碍感知CBF约束比仅用动作边界最多提升50.0个百分点。真实UR3机械臂演示显示，障碍物留在工作空间内时仍能完成绕障通行。",
+      "lede": "一种不重新训练扩散策略、而是在动作去噪过程中施加控制屏障函数约束的安全过滤方法，在仿真中同时提升成功与安全，并在UR3上演示绕障通行。",
+      "tags": [
+        "扩散策略",
+        "控制屏障函数",
+        "机器人操作安全"
+      ],
+      "sections": {
+        "background": "扩散策略能生成多样的操作动作，但在执行中同时保证避障与任务推进仍很困难。约束状态空间规划对逆动力学误差和跟踪误差敏感；保路径安全过滤虽能阻止不安全运动，却无法把被阻挡的轨迹重新引导到可行方向，因此容易停在障碍前而无法完成任务。",
+        "conclusion": "在robomimic的Can、Square、Lift三个任务上，每种方法各做300次仿真试验，该过滤器取得42.7%的成功与安全联合成功率，比最佳约束状态空间扩散基线高25.4个百分点，比保路径安全过滤高32.4个百分点。在Can和Square上，去噪时投影比仅对最终输出过滤最多提升22.5个百分点；加入障碍感知CBF约束比仅用动作边界最多提升50.0个百分点。真实UR3演示中，障碍物保持在工作空间内时机器人仍能绕障通行。上述结论限于材料报告的仿真设定与UR3演示场景。",
+        "method": "输入是预训练扩散策略在去噪过程中产生的中间动作块，以及当前观测和障碍约束。核心做法是在选定的去噪步上，把中间动作块按离散时间CBF约束做轨迹级投影，使其满足安全条件，再把投影后的动作块送回后续去噪步继续生成，从而在不重新训练策略的前提下重塑标称动作块以绕开障碍。控制器只执行动作块的一小段前缀，然后根据更新后的观测重新规划。已验证的改进来自去噪时投影与障碍感知CBF约束的结合；材料未提供与旧方法在相同条件下的逐项对照分解，因此其设计动机是让安全约束在动作生成早期生效，而非事后截断。",
+        "takeaways": "在机械臂抓取与放置等场景中，若已有预训练扩散策略、可获取障碍物几何信息并能实时重规划，该方法有望在保持任务推进的同时降低碰撞风险。部署需要能表达障碍约束的CBF模型、较短的控制周期以及可靠的观测更新；真实UR3演示只覆盖障碍物留在工作空间内的绕障通行。距离更广泛的真机部署，还需验证动态障碍、感知噪声、不同机械臂与任务分布下的成功率和安全性，并给出与基线的真机对照数据。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "面向机器人操作的安全感知扩散策略：去噪时CBF过滤",
+          "summary": "针对扩散式操作控制在避障与任务推进之间的冲突，本文提出一种控制屏障函数（CBF，用于在动作生成过程中强制满足安全约束）安全过滤器，直接嵌入预训练扩散策略的动作去噪过程。方法在选定的去噪步上对中间动作块做离散时间CBF约束下的轨迹级投影，并反馈到后续去噪步，无需重新训练策略；控制器只执行短动作前缀并从新观测重规划。在robomimic的Can、Square、Lift任务上每种方法300次仿真试验中，该过滤器取得42.7%的成功与安全联合成功率，分别比最佳约束状态空间扩散基线和保路径安全过滤高25.4和32.4个百分点；在Can与Square上，去噪时投影比仅对最终输出过滤最多提升22.5个百分点，加入障碍感知CBF约束比仅用动作边界最多提升50.0个百分点。真实UR3机械臂演示显示，障碍物留在工作空间内时仍能完成绕障通行。",
+          "lede": "一种不重新训练扩散策略、而是在动作去噪过程中施加控制屏障函数约束的安全过滤方法，在仿真中同时提升成功与安全，并在UR3上演示绕障通行。",
+          "tags": [
+            "扩散策略",
+            "控制屏障函数",
+            "机器人操作安全"
+          ],
+          "sections": {
+            "background": "扩散策略能生成多样的操作动作，但在执行中同时保证避障与任务推进仍很困难。约束状态空间规划对逆动力学误差和跟踪误差敏感；保路径安全过滤虽能阻止不安全运动，却无法把被阻挡的轨迹重新引导到可行方向，因此容易停在障碍前而无法完成任务。",
+            "conclusion": "在robomimic的Can、Square、Lift三个任务上，每种方法各做300次仿真试验，该过滤器取得42.7%的成功与安全联合成功率，比最佳约束状态空间扩散基线高25.4个百分点，比保路径安全过滤高32.4个百分点。在Can和Square上，去噪时投影比仅对最终输出过滤最多提升22.5个百分点；加入障碍感知CBF约束比仅用动作边界最多提升50.0个百分点。真实UR3演示中，障碍物保持在工作空间内时机器人仍能绕障通行。上述结论限于材料报告的仿真设定与UR3演示场景。",
+            "method": "输入是预训练扩散策略在去噪过程中产生的中间动作块，以及当前观测和障碍约束。核心做法是在选定的去噪步上，把中间动作块按离散时间CBF约束做轨迹级投影，使其满足安全条件，再把投影后的动作块送回后续去噪步继续生成，从而在不重新训练策略的前提下重塑标称动作块以绕开障碍。控制器只执行动作块的一小段前缀，然后根据更新后的观测重新规划。已验证的改进来自去噪时投影与障碍感知CBF约束的结合；材料未提供与旧方法在相同条件下的逐项对照分解，因此其设计动机是让安全约束在动作生成早期生效，而非事后截断。",
+            "takeaways": "在机械臂抓取与放置等场景中，若已有预训练扩散策略、可获取障碍物几何信息并能实时重规划，该方法有望在保持任务推进的同时降低碰撞风险。部署需要能表达障碍约束的CBF模型、较短的控制周期以及可靠的观测更新；真实UR3演示只覆盖障碍物留在工作空间内的绕障通行。距离更广泛的真机部署，还需验证动态障碍、感知噪声、不同机械臂与任务分布下的成功率和安全性，并给出与基线的真机对照数据。"
+          }
+        },
+        "en": {
+          "title": "Safety-Aware Diffusion Policies via Denoising-Time CBF Filtering for Robotic Manipulation",
+          "summary": "To resolve the conflict between collision avoidance and task progress in diffusion-based manipulation control, this work proposes a control barrier function (CBF, a constraint that enforces safety during action generation) safety filter embedded directly in the action-denoising process of a pretrained diffusion policy. At selected denoising steps, intermediate action chunks are projected under discrete-time CBF constraints and fed back into subsequent denoising steps, requiring no policy retraining; the controller executes a short action prefix and replans from updated observations. Across 300 simulation trials per method on the robomimic Can, Square, and Lift tasks, the filter achieves an aggregate joint success-and-safety rate of 42.7%, exceeding the best constrained state-space diffusion baseline by 25.4 percentage points and path-preserving safety filtering by 32.4 percentage points. On Can and Square, denoising-time projection improves joint success and safety by up to 22.5 percentage points over final-output filtering, and adding obstacle-aware CBF constraints yields gains of up to 50.0 percentage points over action bounds alone. Real UR3 demonstrations show obstacle-aware passage while the obstacle remains in the workspace.",
+          "lede": "A safety filter that enforces control barrier function constraints during action denoising without retraining the diffusion policy, improving both success and safety in simulation and demonstrating obstacle-aware passage on a UR3.",
+          "tags": [
+            "diffusion policy",
+            "control barrier function",
+            "robot manipulation safety"
+          ],
+          "sections": {
+            "background": "Diffusion policies can generate diverse manipulation actions, but ensuring collision avoidance while maintaining task progress during execution remains difficult. Constrained state-space plans are sensitive to inverse-dynamics and tracking errors, while path-preserving safety filters can stop unsafe motion but cannot redirect a blocked trajectory, so the robot may halt before an obstacle instead of completing the task.",
+            "conclusion": "On the robomimic Can, Square, and Lift tasks with 300 simulation trials per method, the filter achieves an aggregate joint success-and-safety rate of 42.7%, 25.4 percentage points above the best constrained state-space diffusion baseline and 32.4 percentage points above path-preserving safety filtering. On Can and Square, denoising-time projection improves joint success and safety by up to 22.5 percentage points over final-output filtering, and adding obstacle-aware CBF constraints yields gains of up to 50.0 percentage points over action bounds alone. In real UR3 demonstrations, the robot passes around an obstacle while it remains in the workspace. These conclusions are limited to the reported simulation settings and the UR3 demonstration scenario.",
+            "method": "The input is the intermediate action chunk produced during denoising by a pretrained diffusion policy, together with the current observation and obstacle constraints. At selected denoising steps, the intermediate chunk is projected onto the discrete-time CBF constraint set and fed back into subsequent denoising steps, reshaping the nominal action chunk around obstacles without retraining the policy. The controller executes a short prefix of the chunk and replans from updated observations. The verified improvement comes from combining denoising-time projection with obstacle-aware CBF constraints; the material does not provide a per-component comparison under identical conditions, so the design motivation is to enforce safety early in action generation rather than truncating outputs afterward.",
+            "takeaways": "In scenarios such as robotic pick-and-place, the method could reduce collision risk while preserving task progress if a pretrained diffusion policy, obstacle geometry, and real-time replanning are available. Deployment requires a CBF model that expresses obstacle constraints, a short control period, and reliable observation updates; the real UR3 demonstration covers only passage around an obstacle that remains in the workspace. Broader real-world deployment still needs validation of success and safety under dynamic obstacles, perception noise, different manipulators, and shifted task distributions, along with real-robot comparisons against baselines."
+          }
+        }
+      },
+      "id": "2612.12245",
+      "original_title": "Safety-Aware Diffusion Policies via Denoising-Time CBF Filtering for Robotic Manipulation",
+      "original_summary": "Ensuring collision avoidance while maintaining task progress remains a challenge for diffusion-based manipulation control. Constrained state-space plans remain sensitive to inverse-dynamics and tracking errors during execution, while path-preserving safety filters can stop unsafe motion but cannot redirect a blocked trajectory. To address these limitations, we propose a control barrier function (CBF) safety filter that enforces constraints directly within the action-denoising process of a pretrained diffusion policy. Our method combines trajectory-level projection under discrete-time CBF constraints with task-conditioned denoising to reshape nominal action chunks around obstacles without retraining the policy. At selected denoising steps, intermediate chunks are projected to satisfy CBF constraints and fed back into subsequent denoising steps. The controller executes a short action prefix and replans from updated observations. We evaluate our method on the Can, Square, and Lift tasks from robomimic and on a real UR3 manipulator. Across 300 simulation trials per method, our filter achieves an aggregate joint success-and-safety rate of 42.7%, exceeding the best constrained state-space diffusion baseline by 25.4 percentage points and path-preserving safety filtering by 32.4 percentage points. On Can and Square, denoising-time projection improves joint success and safety by up to 22.5 percentage points over final-output filtering, while adding obstacle-aware CBF constraints yields gains of up to 50.0 percentage points over action bounds alone. UR3 demonstrations further show obstacle-aware passage while the obstacle remains in the workspace. Project page: https://dasf-project.github.io/.",
+      "url": "https://arxiv.org/abs/2612.12245v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-08T00:26:12+00:00",
+      "authors": [
+        "Huayang Cui",
+        "Jianing Zhao",
+        "Ruijia Liu",
+        "Qifeng Yuan",
+        "Mingyang Feng",
+        "Xiang Yin"
+      ],
+      "score": 4,
+      "versioned_id": "2612.12245v1",
+      "figure": {
+        "path": "./data/2026-12-11/figures/2612.12245.webp",
+        "caption": "Fig. 5: Real-robot comparison. DP and Post-CBF contact the obstacle. PACS stops along the nominal path and resumes after obstacle removal; Ours illustrates obstacle-aware passage. Red/green curves denote nominal/filtered action chunks, with thick execution prefixes. Amber stripes indicate PACS braking. Red shading highlights physical obstacles (DP/PACS) or constraint spheres (Post-CBF/Ours). Overlays are schematic; the final frames do not establish task completion."
+      },
+      "attention": {
+        "github_stars": 4462,
+        "github_url": "https://github.com/nerfies/nerfies.github.io"
+      },
+      "code_url": null,
+      "project_url": "https://dasf-project.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.12245"
+    },
+    {
+      "title": "GPS-VLA：为视觉-语言-动作模型构建具身感知与符号记忆",
+      "summary": "GPS-VLA 提出一种双记忆设计，为预训练的视觉-语言-动作（VLA）策略同时配备感知记忆与符号记忆：感知记忆压缩整段回合的视觉历史并直接调节动作执行，符号记忆则以结构化任务状态和语义关系记录过去事件与进度；仅训练时使用的目标单元损失促使策略真正依据符号记录行动。真实世界、仿真与分布外（OoD）实验验证了该方法在长时程、依赖记忆的操作任务中的有效性。",
+      "lede": "GPS-VLA 用感知记忆与符号记忆两条分工明确的通路，让预训练 VLA 策略在长时程、依赖记忆的操作任务中同时获得视觉细节与任务进度信息。",
+      "tags": [
+        "视觉-语言-动作模型",
+        "长时程操作",
+        "双记忆架构"
+      ],
+      "sections": {
+        "background": "VLA 模型在操作任务上进展显著，但在多阶段、长时程、非马尔可夫任务中仍表现不佳：这类任务需要超出当前观测的记忆，既要保留过去观测中的细粒度视觉信息，也要积累跨事件的任务知识。现有做法包括关键帧、扩大上下文窗口、文本记忆或显式记录，也有工作把多种表示组合起来；但组合并不保证两种表示都有效参与动作生成——任务级描述可能缺少精确动作所需的空间 grounding（与视觉场景的空间对应），而简单拼接文本历史反而可能降低性能。",
+        "conclusion": "作者主张这些互补需求应由承担不同功能角色的记忆通路来满足，并提出 GPS-VLA 双记忆设计。论文称真实世界、仿真与 OoD 实验验证了该方法在长时程、依赖记忆的操作任务中的有效性；材料未给出具体数值或百分点，因此无法量化其提升幅度，结论适用范围限于材料报告的这些实验设定。",
+        "method": "输入是预训练 VLA 策略的当前观测与任务指令，以及整段回合的历史信息。感知记忆把整个回合的视觉历史压缩成紧凑表示，并直接调制动作执行；符号记忆则维护结构化的任务状态与语义关系，用于捕捉过去事件、跟踪任务进度，补充感知记忆未必显式表达的信息。训练阶段额外加入目标单元损失（goal-cell loss），只在训练时使用，目的是让策略真正依据符号记录行动，而不只是被动接收这些记录。已验证的改进来自这两条记忆通路的分工与上述训练约束，材料未提供与旧方法的逐项对照数据。",
+        "takeaways": "若要在真实机器人上使用，需要能持续采集并压缩整段回合视觉流的感知管线，以及可维护结构化任务状态的符号模块，二者都要接入预训练 VLA 策略。可能适用的场景包括多阶段装配、需要回看历史的长时程桌面操作等依赖记忆的任务；但这些都是条件性设想，尚未在材料之外得到验证。距离真机部署还缺量化验证：材料未报告成功率、提升百分点等具体指标，也未说明在未见任务与真实硬件条件下的泛化边界。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "GPS-VLA：为视觉-语言-动作模型构建具身感知与符号记忆",
+          "summary": "GPS-VLA 提出一种双记忆设计，为预训练的视觉-语言-动作（VLA）策略同时配备感知记忆与符号记忆：感知记忆压缩整段回合的视觉历史并直接调节动作执行，符号记忆则以结构化任务状态和语义关系记录过去事件与进度；仅训练时使用的目标单元损失促使策略真正依据符号记录行动。真实世界、仿真与分布外（OoD）实验验证了该方法在长时程、依赖记忆的操作任务中的有效性。",
+          "lede": "GPS-VLA 用感知记忆与符号记忆两条分工明确的通路，让预训练 VLA 策略在长时程、依赖记忆的操作任务中同时获得视觉细节与任务进度信息。",
+          "tags": [
+            "视觉-语言-动作模型",
+            "长时程操作",
+            "双记忆架构"
+          ],
+          "sections": {
+            "background": "VLA 模型在操作任务上进展显著，但在多阶段、长时程、非马尔可夫任务中仍表现不佳：这类任务需要超出当前观测的记忆，既要保留过去观测中的细粒度视觉信息，也要积累跨事件的任务知识。现有做法包括关键帧、扩大上下文窗口、文本记忆或显式记录，也有工作把多种表示组合起来；但组合并不保证两种表示都有效参与动作生成——任务级描述可能缺少精确动作所需的空间 grounding（与视觉场景的空间对应），而简单拼接文本历史反而可能降低性能。",
+            "conclusion": "作者主张这些互补需求应由承担不同功能角色的记忆通路来满足，并提出 GPS-VLA 双记忆设计。论文称真实世界、仿真与 OoD 实验验证了该方法在长时程、依赖记忆的操作任务中的有效性；材料未给出具体数值或百分点，因此无法量化其提升幅度，结论适用范围限于材料报告的这些实验设定。",
+            "method": "输入是预训练 VLA 策略的当前观测与任务指令，以及整段回合的历史信息。感知记忆把整个回合的视觉历史压缩成紧凑表示，并直接调制动作执行；符号记忆则维护结构化的任务状态与语义关系，用于捕捉过去事件、跟踪任务进度，补充感知记忆未必显式表达的信息。训练阶段额外加入目标单元损失（goal-cell loss），只在训练时使用，目的是让策略真正依据符号记录行动，而不只是被动接收这些记录。已验证的改进来自这两条记忆通路的分工与上述训练约束，材料未提供与旧方法的逐项对照数据。",
+            "takeaways": "若要在真实机器人上使用，需要能持续采集并压缩整段回合视觉流的感知管线，以及可维护结构化任务状态的符号模块，二者都要接入预训练 VLA 策略。可能适用的场景包括多阶段装配、需要回看历史的长时程桌面操作等依赖记忆的任务；但这些都是条件性设想，尚未在材料之外得到验证。距离真机部署还缺量化验证：材料未报告成功率、提升百分点等具体指标，也未说明在未见任务与真实硬件条件下的泛化边界。"
+          }
+        },
+        "en": {
+          "title": "GPS-VLA: Grounded Perceptual and Symbolic Memory for Vision-Language-Action Models",
+          "summary": "GPS-VLA introduces a dual-memory design that equips pretrained Vision-Language-Action (VLA) policies with both perceptual memory and symbolic memory: perceptual memory compresses the visual history of an entire episode and directly modulates action execution, while symbolic memory provides a structured task-state representation and semantic relationships to record past events and track progress. A training-only goal-cell loss pushes the policy to act on the symbolic records rather than merely receive them. Real-world, simulation, and out-of-distribution (OoD) experiments validate the method on long-horizon, memory-dependent manipulation tasks.",
+          "lede": "GPS-VLA gives pretrained VLA policies two functionally distinct memory pathways—perceptual and symbolic—so that long-horizon, memory-dependent manipulation can draw on both visual detail and task progress.",
+          "tags": [
+            "Vision-Language-Action models",
+            "long-horizon manipulation",
+            "dual-memory architecture"
+          ],
+          "sections": {
+            "background": "VLA models have made significant progress on manipulation tasks but still struggle with multi-stage, long-horizon, and non-Markovian tasks. Such tasks require memory beyond the current observation, retaining both fine-grained visual information from past observations and task-specific knowledge accumulated across events. Existing approaches use keyframes, context-window scaling, textual memory, or explicit records, and some combine multiple representations. However, combining representations does not guarantee that both effectively contribute to action generation: task-level descriptions may lack the spatial grounding needed for precise actions, while naive integration of textual history can degrade performance.",
+            "conclusion": "The authors argue that these complementary requirements are best addressed by memory pathways serving different functional roles, and propose the GPS-VLA dual-memory design. The paper states that real-world, simulation, and OoD experiments validate its effectiveness on long-horizon, memory-dependent manipulation tasks. The material reports no specific numbers or percentage points, so the magnitude of improvement cannot be quantified, and the conclusions are limited to the experimental settings reported.",
+            "method": "The input is the current observation and task instruction of a pretrained VLA policy together with history from the full episode. Perceptual memory compresses the visual history of the entire episode into a compact representation and directly modulates action execution. Symbolic memory maintains a structured task-state representation and semantic relationships to capture past events and track task progress, complementing information that perceptual memory may not explicitly represent. A goal-cell loss is added during training only, so that the policy acts on the symbolic records rather than merely receiving them. The validated improvement comes from this division of labor between the two memory pathways and the training constraint; the material provides no item-by-item comparison against prior methods.",
+            "takeaways": "Deployment on a real robot would require a perceptual pipeline that continuously captures and compresses the visual stream of an entire episode, plus a symbolic module that maintains structured task state, both connected to a pretrained VLA policy. Plausible scenarios include multi-stage assembly and long-horizon tabletop manipulation that must recall history; these are conditional suggestions not verified beyond the reported material. Quantitative validation is still missing for real-world deployment: the material reports no success rates or percentage-point gains and does not specify generalization boundaries on unseen tasks or real hardware."
+          }
+        }
+      },
+      "id": "2612.14078",
+      "original_title": "GPS-VLA: Grounded Perceptual and Symbolic Memory for Vision-Language-Action Models",
+      "original_summary": "Vision-Language-Action (VLA) models have recently made significant progress in manipulation tasks; however, they still struggle with multi-stage, long-horizon, and non-Markovian tasks. These tasks require memory beyond current observations, often requiring the retention of both fine-grained visual information from past observations and task-specific knowledge accumulated across events. Existing approaches use keyframes, context-window scaling, textual memory, or explicit records, and some combine multiple representations. However, combining these representations does not guarantee that both effectively contribute to action generation: task-level descriptions may lack the spatial grounding needed for precise actions, while naive integration of textual history can degrade performance. We argue that these complementary requirements are best addressed through memory pathways that serve different functional roles. In this work, we introduce GPS-VLA, a dual-memory design that equips pretrained VLA policies with complementary perceptual and symbolic memory. Perceptual memory provides a compressed visual history of the entire episode and directly modulates action execution. In contrast, symbolic memory provides a structured task-state representation and semantic relationships to capture past events and track progress that perceptual memory may not explicitly represent. A training-only goal-cell loss makes the policy act on the symbolic records rather than merely receive them. Extensive real-world, simulation, and OoD experiments validate GPS-VLA's effectiveness in long-horizon, memory-dependent manipulation tasks. Project page: https://kumarmanas.github.io/GPS-VLA/",
+      "url": "https://arxiv.org/abs/2612.14078v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-08T23:15:47+00:00",
+      "authors": [
+        "Kumar Manas",
+        "Sanjay Haresh",
+        "Pankhuri Vanjani",
+        "Zhuoyue Li",
+        "Rudolf Lioutikov",
+        "Georgia Chalvatzaki"
+      ],
+      "score": 4,
+      "versioned_id": "2612.14078v1",
+      "figure": {
+        "path": "./data/2026-12-11/figures/2612.14078.webp",
+        "caption": "Figure 3: Real-robot results. Each column is one step of a task: a frame from a GPS-VLA rollout (elapsed time in the corner) above the percentage of 20 rollouts per method that reached it. Shaded: full-task success. Dashed ellipse: start location of the sponge."
+      },
+      "code_url": null,
+      "project_url": "https://kumarmanas.github.io/GPS-VLA/",
+      "pdf_url": "https://arxiv.org/pdf/2612.14078"
+    },
+    {
+      "title": "Tartan*：用100小时雷达、热成像与事件数据扩展多模态感知",
+      "summary": "Tartan* 是一个109小时的多模态数据集，首次将激光雷达、双目RGB相机与原始时域毫米波雷达、双目热成像相机和双目事件相机组合在一起，用手持轻量系统在室内、室外和越野环境以及昼夜条件下采集，并提供硬件时间同步、跨模态标定和大规模SLAM重建。",
+      "lede": "Tartan* 用109小时手持采集数据，把雷达、热成像和事件相机与激光雷达、双目RGB放在同一时间与空间基准上，为少样本模态的大规模感知研究提供基础。",
+      "tags": [
+        "多模态数据集",
+        "毫米波雷达",
+        "事件相机"
+      ],
+      "sections": {
+        "background": "基础模型依靠大规模数据在相机和激光雷达等成熟传感器上取得了显著进展，但毫米波雷达、热成像相机和事件相机等较少被研究的模态同样需要大规模、多样化的数据才能训练或开发类似模型。目前这类传感器缺少规模和多样性足够的数据集，成为方法发展的主要瓶颈。",
+        "conclusion": "作者发布了Tartan*数据集，总时长109小时，覆盖室内、室外和越野环境，包含白天与夜间条件，并包含车辆和机器人难以进入的空间。数据集首次同时包含上述多种模态，在三种相机模态上均提供双目图像对，并具备传感器间硬件时间同步、精确的跨模态标定以及高保真大规模SLAM重建。材料未报告基于该数据集的模型训练或下游任务精度结果。",
+        "method": "采集使用一套紧凑轻量的手持系统，同时记录激光雷达、双目RGB相机、原始时域毫米波雷达、双目热成像相机和双目事件相机。所有传感器经过硬件时间同步和跨模态标定，使不同模态的数据在时间与空间上可对齐。采集路线覆盖室内、室外和越野场景，并在昼夜不同光照下进行，以增加环境与条件多样性。随后利用大规模SLAM重建提供高保真位姿与场景几何，为多模态数据提供统一参考。这些设计针对的是数据规模与多样性不足的问题，材料未给出与旧数据集或旧方法的定量对比。",
+        "takeaways": "该数据集适合用于研究雷达、热成像和事件相机与激光雷达、RGB相机的融合感知，例如夜间或弱光下的障碍物检测、越野环境建图，以及事件相机的高动态场景感知。使用这些数据需要能够同步采集上述传感器的硬件平台，并依赖提供的标定与SLAM位姿进行跨模态对齐。若要部署到真实机器人，还需在目标平台上验证标定迁移、时间同步稳定性和下游感知模型的实时性，这些在材料中尚未报告。结论仅适用于该数据集所覆盖的环境与采集设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Tartan*：用100小时雷达、热成像与事件数据扩展多模态感知",
+          "summary": "Tartan* 是一个109小时的多模态数据集，首次将激光雷达、双目RGB相机与原始时域毫米波雷达、双目热成像相机和双目事件相机组合在一起，用手持轻量系统在室内、室外和越野环境以及昼夜条件下采集，并提供硬件时间同步、跨模态标定和大规模SLAM重建。",
+          "lede": "Tartan* 用109小时手持采集数据，把雷达、热成像和事件相机与激光雷达、双目RGB放在同一时间与空间基准上，为少样本模态的大规模感知研究提供基础。",
+          "tags": [
+            "多模态数据集",
+            "毫米波雷达",
+            "事件相机"
+          ],
+          "sections": {
+            "background": "基础模型依靠大规模数据在相机和激光雷达等成熟传感器上取得了显著进展，但毫米波雷达、热成像相机和事件相机等较少被研究的模态同样需要大规模、多样化的数据才能训练或开发类似模型。目前这类传感器缺少规模和多样性足够的数据集，成为方法发展的主要瓶颈。",
+            "conclusion": "作者发布了Tartan*数据集，总时长109小时，覆盖室内、室外和越野环境，包含白天与夜间条件，并包含车辆和机器人难以进入的空间。数据集首次同时包含上述多种模态，在三种相机模态上均提供双目图像对，并具备传感器间硬件时间同步、精确的跨模态标定以及高保真大规模SLAM重建。材料未报告基于该数据集的模型训练或下游任务精度结果。",
+            "method": "采集使用一套紧凑轻量的手持系统，同时记录激光雷达、双目RGB相机、原始时域毫米波雷达、双目热成像相机和双目事件相机。所有传感器经过硬件时间同步和跨模态标定，使不同模态的数据在时间与空间上可对齐。采集路线覆盖室内、室外和越野场景，并在昼夜不同光照下进行，以增加环境与条件多样性。随后利用大规模SLAM重建提供高保真位姿与场景几何，为多模态数据提供统一参考。这些设计针对的是数据规模与多样性不足的问题，材料未给出与旧数据集或旧方法的定量对比。",
+            "takeaways": "该数据集适合用于研究雷达、热成像和事件相机与激光雷达、RGB相机的融合感知，例如夜间或弱光下的障碍物检测、越野环境建图，以及事件相机的高动态场景感知。使用这些数据需要能够同步采集上述传感器的硬件平台，并依赖提供的标定与SLAM位姿进行跨模态对齐。若要部署到真实机器人，还需在目标平台上验证标定迁移、时间同步稳定性和下游感知模型的实时性，这些在材料中尚未报告。结论仅适用于该数据集所覆盖的环境与采集设定。"
+          }
+        },
+        "en": {
+          "title": "Tartan*: Scaling Multimodal Perception with 100h of Radar, Thermal, and Event Data",
+          "summary": "Tartan* is a 109-hour multimodal dataset that, for the first time, combines lidar and stereo RGB cameras with raw time-domain mmWave radar, stereo thermal cameras, and stereo event cameras. It was collected with a compact handheld system across indoor, outdoor, and off-road environments in day and night conditions, and provides hardware time synchronization, cross-modal calibration, and large-scale SLAM reconstructions.",
+          "lede": "Tartan* provides 109 hours of handheld-collected data that places radar, thermal, and event cameras on the same temporal and spatial reference as lidar and stereo RGB, offering a foundation for large-scale perception research on understudied modalities.",
+          "tags": [
+            "multimodal dataset",
+            "mmWave radar",
+            "event camera"
+          ],
+          "sections": {
+            "background": "Foundation models trained at scale have driven major progress in computer vision and perception, but this progress has centered on widely studied sensors such as cameras and lidar. Understudied modalities such as mmWave radar, thermal cameras, and event cameras stand to benefit similarly from data scaling, yet they lack datasets of sufficient size and diversity to train or develop such models.",
+            "conclusion": "The authors release Tartan*, a 109-hour dataset covering indoor, outdoor, and off-road environments in both day and night conditions, including spaces difficult for vehicles and robots to access. It is the first dataset to combine these modalities, provides stereo pairs in all three camera modalities, and includes hardware time synchronization between sensors, accurate cross-modal calibrations, and high-fidelity large-scale SLAM reconstructions. The material does not report model training or downstream accuracy results based on this dataset.",
+            "method": "Data is collected with a compact and lightweight handheld system that simultaneously records lidar, stereo RGB cameras, raw time-domain mmWave radar, stereo thermal cameras, and stereo event cameras. All sensors undergo hardware time synchronization and cross-modal calibration so that data from different modalities can be aligned in time and space. Collection routes span indoor, outdoor, and off-road scenes under both day and night lighting to increase environmental and conditional diversity. Large-scale SLAM reconstructions then provide high-fidelity poses and scene geometry as a common reference for the multimodal data. These design choices target the lack of data scale and diversity; the material provides no quantitative comparison against prior datasets or methods.",
+            "takeaways": "The dataset is suited to studying fusion of radar, thermal, and event cameras with lidar and RGB cameras, for example nighttime or low-light obstacle detection, off-road mapping, and high-dynamic-range perception with event cameras. Using it requires a hardware platform that can synchronously record these sensors and relies on the provided calibration and SLAM poses for cross-modal alignment. Deployment on a real robot would still require validating calibration transfer, time-synchronization stability, and real-time performance of downstream perception models on the target platform, none of which is reported in the material. Conclusions are limited to the environments and collection setup covered by this dataset."
+          }
+        }
+      },
+      "id": "2612.14077",
+      "original_title": "Tartan*: Scaling Multimodal Perception with 100h of Radar, Thermal, and Event Data",
+      "original_summary": "Foundation models trained at scale on large datasets have revolutionized computer vision and perception. While this progress has centered on widely studied sensors such as cameras and lidar, underexplored modalities such as mmWave radar, thermal cameras, and event cameras stand to benefit just as much from data scaling. However, these sensors lack datasets of the size and diversity needed to train or develop such models. To address this gap, we present Tartan*: a 109-hour multimodal dataset which includes conventional lidar and stereo RGB cameras with raw time-domain mmWave radar, stereo thermal cameras, and stereo event cameras. Tartan* is collected using a compact and lightweight handheld system, enabling coverage across a diverse set of environments (indoor, outdoor, and off-road) in both day and night conditions, including spaces difficult for vehicles and robots to access. In addition to being the first dataset to combine these modalities, Tartan* provides stereo pairs in all three camera modalities, diverse coverage across environments and conditions, hardware time synchronization between sensors, accurate cross-modal calibrations, and high-fidelity large-scale SLAM reconstructions.",
+      "url": "https://arxiv.org/abs/2612.14077v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-08T23:11:47+00:00",
+      "authors": [
+        "Jui-Te Huang",
+        "Parv Maheshwari",
+        "Tianshu Huang",
+        "Jihwan Kim",
+        "Eungchang Mason Lee",
+        "Ayaan Shaikh",
+        "Gunhee Shin",
+        "Kritan Bhandari",
+        "Mayuri Murugan",
+        "Trevor Chartier",
+        "Geethika Hemkumar",
+        "Bill Chang",
+        "Jiting Cai",
+        "Brian Ebiyau",
+        "Xiang Fei",
+        "Sejun Ahn",
+        "Hyeokjoon Kwon",
+        "Nicholas Leone",
+        "Junbin Yuan",
+        "Michael Kaess",
+        "Shehryar Khattak",
+        "Sebastian Scherer",
+        "Wenshan Wang",
+        "Anthony Rowe"
+      ],
+      "score": 4,
+      "versioned_id": "2612.14077v1",
+      "figure": {
+        "path": "./data/2026-12-11/figures/2612.14077.webp",
+        "caption": "Figure 2: The Tartan* system is a lightweight handheld device with stereo RGB cameras, a lidar, a mmWave radar, stereo thermal cameras, stereo event cameras, and an IMU. Batteries and a Jetson Orin are carried in a backpack unit."
+      },
+      "code_url": null,
+      "project_url": "http://tartanstar.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.14077"
+    },
+    {
+      "title": "EgoExoWM：面向世界模型的智能体—环境分解",
+      "summary": "EgoExoWM 把世界模型拆成两部分：智能体（ego）用解析模型预测自身未来状态，环境交互则交给学习模型。这样整体需要学习的动力学更简单，参数显著减少。在 OGBench 的 Cube 与 Scene 机器人任务上，它以约三分之一的预测器参数超过既有基线 13 个百分点，并且能适应控制器增益、频率等智能体变化而性能下降很小。",
+      "lede": "把已知的智能体运动交给解析模型，让学习模型专注环境交互，EgoExoWM 用更少参数在 OGBench 机器人任务上取得更高成功率。",
+      "tags": [
+        "世界模型",
+        "机器人操作",
+        "智能体—环境分解"
+      ],
+      "sections": {
+        "background": "世界模型通常用一个大网络，从当前状态和动作预测未来状态。但很多自然系统可以分成智能体（ego，如机械臂）和它作用的环境（exo，如桌面物体）：整个系统维度高、噪声大，智能体本身却维度低、定义清楚，运动还服从已知的确定性方程。用数据去学这部分，等于把容量花在已经解决的问题上。",
+        "conclusion": "作者提出 EgoExoWM，让智能体用极简解析模型预测自身未来状态，再用这些预测去条件化一个学习模型，由后者刻画智能体与环境的交互。这样整体模型要学的动力学复杂度下降，参数需求明显减少。在 OGBench 的 Cube 和 Scene 机器人任务上，EgoExoWM 以约三分之一的预测器参数，比既有基线高出 13 个百分点。此外，当控制器增益、频率等智能体属性变化时，它的性能下降很小。",
+        "method": "输入是当前状态与动作，以及智能体自身的解析动力学描述。第一步，用极简解析 ego 模型预测智能体未来的状态轨迹；第二步，把这些预测作为条件，送入一个学习模型，由它捕捉智能体与环境之间的交互。这样学习模型不必再重复建模智能体已确定的运动，只需处理更难的环境交互部分。已验证的改进来自这种分解：在 OGBench Cube 与 Scene 任务上，参数约为基线三分之一时仍高出 13 个百分点；对控制器增益和频率变化的适应性则来自解析 ego 模型本身。",
+        "takeaways": "在机械臂抓取、桌面操作等智能体运动规律已知的场景，这种分解有望降低世界模型的参数与算力需求，但前提是能写出可靠的 ego 解析模型。部署需要已知智能体的运动方程和控制器参数，并具备可采集状态与动作的仿真或真机数据。目前结果限于 OGBench 的 Cube 与 Scene 仿真任务，还需在真机上验证解析模型失配、感知噪声和接触复杂时的表现。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "EgoExoWM：面向世界模型的智能体—环境分解",
+          "summary": "EgoExoWM 把世界模型拆成两部分：智能体（ego）用解析模型预测自身未来状态，环境交互则交给学习模型。这样整体需要学习的动力学更简单，参数显著减少。在 OGBench 的 Cube 与 Scene 机器人任务上，它以约三分之一的预测器参数超过既有基线 13 个百分点，并且能适应控制器增益、频率等智能体变化而性能下降很小。",
+          "lede": "把已知的智能体运动交给解析模型，让学习模型专注环境交互，EgoExoWM 用更少参数在 OGBench 机器人任务上取得更高成功率。",
+          "tags": [
+            "世界模型",
+            "机器人操作",
+            "智能体—环境分解"
+          ],
+          "sections": {
+            "background": "世界模型通常用一个大网络，从当前状态和动作预测未来状态。但很多自然系统可以分成智能体（ego，如机械臂）和它作用的环境（exo，如桌面物体）：整个系统维度高、噪声大，智能体本身却维度低、定义清楚，运动还服从已知的确定性方程。用数据去学这部分，等于把容量花在已经解决的问题上。",
+            "conclusion": "作者提出 EgoExoWM，让智能体用极简解析模型预测自身未来状态，再用这些预测去条件化一个学习模型，由后者刻画智能体与环境的交互。这样整体模型要学的动力学复杂度下降，参数需求明显减少。在 OGBench 的 Cube 和 Scene 机器人任务上，EgoExoWM 以约三分之一的预测器参数，比既有基线高出 13 个百分点。此外，当控制器增益、频率等智能体属性变化时，它的性能下降很小。",
+            "method": "输入是当前状态与动作，以及智能体自身的解析动力学描述。第一步，用极简解析 ego 模型预测智能体未来的状态轨迹；第二步，把这些预测作为条件，送入一个学习模型，由它捕捉智能体与环境之间的交互。这样学习模型不必再重复建模智能体已确定的运动，只需处理更难的环境交互部分。已验证的改进来自这种分解：在 OGBench Cube 与 Scene 任务上，参数约为基线三分之一时仍高出 13 个百分点；对控制器增益和频率变化的适应性则来自解析 ego 模型本身。",
+            "takeaways": "在机械臂抓取、桌面操作等智能体运动规律已知的场景，这种分解有望降低世界模型的参数与算力需求，但前提是能写出可靠的 ego 解析模型。部署需要已知智能体的运动方程和控制器参数，并具备可采集状态与动作的仿真或真机数据。目前结果限于 OGBench 的 Cube 与 Scene 仿真任务，还需在真机上验证解析模型失配、感知噪声和接触复杂时的表现。"
+          }
+        },
+        "en": {
+          "title": "EgoExoWM: Agent-Environment Factorization for World Models",
+          "summary": "EgoExoWM splits a world model into two parts: an analytical ego model predicts the agent's own future states, while a learned model captures agent-environment interaction. This reduces the dynamics the overall model must learn and cuts parameters substantially. On the OGBench Cube and Scene robotic tasks, it outperforms established baselines by 13 percentage points with roughly a third of their predictor parameters, and adapts to changes in controller gains and frequencies with minimal performance drop.",
+          "lede": "By handing the agent's known motion to an analytical model and letting the learned model focus on environment interaction, EgoExoWM achieves higher success with fewer parameters on OGBench robotic tasks.",
+          "tags": [
+            "world models",
+            "robotic manipulation",
+            "agent-environment factorization"
+          ],
+          "sections": {
+            "background": "World models typically train a large network to predict future states from the current state and actions. Many natural systems, however, split into an agent (ego), such as a robot arm, and the environment (exo) it acts on, such as objects on a table. The full system is high-dimensional and noisy, but the agent itself is low-dimensional and well defined, and its motion follows well-known deterministic equations. Learning the agent's dynamics from data therefore spends capacity on an already solved problem.",
+            "conclusion": "The authors propose EgoExoWM, in which a minimal analytical ego model predicts the agent's own future states, and these predictions condition a learned model that captures agent-environment interaction. This lowers the complexity of the dynamics the overall model must learn and reduces parameter needs. On the OGBench Cube and Scene robotic tasks, EgoExoWM outperforms established baselines by 13 percentage points with roughly a third of their predictor parameters. It also adapts to changes in the agent, such as controller gains and frequencies, with minimal performance drop.",
+            "method": "The input is the current state and action together with an analytical description of the agent's own dynamics. First, a minimal analytical ego model predicts the agent's future state trajectory. Second, these predictions condition a learned model that captures the interaction between agent and environment. The learned model thus avoids re-modeling the agent's already determined motion and focuses on the harder interaction part. The verified gains come from this factorization: on OGBench Cube and Scene it remains 13 percentage points ahead with about a third of the baseline parameters, and robustness to controller gain and frequency changes comes from the analytical ego model itself.",
+            "takeaways": "In settings where the agent's motion is known, such as robot-arm grasping or tabletop manipulation, this factorization could lower the parameter and compute needs of world models, provided a reliable analytical ego model can be written. Deployment requires known motion equations and controller parameters for the agent, plus simulation or real-robot data that records states and actions. Results are currently limited to the OGBench Cube and Scene simulated tasks; real-robot validation is still needed for analytical-model mismatch, perception noise, and complex contact."
+          }
+        }
+      },
+      "id": "2612.13857",
+      "original_title": "EgoExoWM: Agent-Environment Factorization for World Models",
+      "original_summary": "World models learn system dynamics from observation, typically by training large networks to predict future states from the current state and actions. Most natural systems, however, split into an agent (ego) and the environment (exo) it acts on, such as a robot arm manipulating objects on a table. The full system may be high-dimensional and noisy, but the agent itself is low-dimensional and well defined, and its motion follows well-known deterministic equations. As such, learning the agent's dynamics from data spends capacity on a solved problem. We, therefore, propose EgoExoWM, a world model in which the agent predicts its own future states with a minimal analytical ego model, and these predictions condition a learned model that captures the agent-environment interaction. We show that this reduces the complexity of the dynamics the overall model must learn, so it needs significantly fewer parameters. In fact, on the OGBench Cube and Scene robotic tasks, EgoExoWM outperforms established baselines by 13 percentage points with roughly a third of their predictor parameters. Beyond saving compute, its ego model lets EgoExoWM adapt to changes in the agent, such as controller gains and frequencies, with minimal performance drop. Project Page: https://raktimgg.github.io/egoexowm-website/",
+      "url": "https://arxiv.org/abs/2612.13857v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-08T19:01:37+00:00",
+      "authors": [
+        "Raktim Gautam Goswami",
+        "Prashanth Krishnamurthy",
+        "Mike Rabbat",
+        "Farshad Khorrami",
+        "Yann LeCun"
+      ],
+      "score": 4,
+      "versioned_id": "2612.13857v1",
+      "figure": {
+        "path": "./data/2026-12-11/figures/2612.13857.webp",
+        "caption": "Figure 4: Example tasks. Start and goal images for the OGBench [25] Cube and Scene tasks, the real-world robot tasks, and the HighwayEnv [18] navigation task. Given the start observation and the goal image, the planner must find actions that reach the goal. The real-world images show the exterior camera with the wrist camera inset; both views are used in the observation and the goal."
+      },
+      "code_url": null,
+      "project_url": "https://raktimgg.github.io/egoexowm-website/",
+      "pdf_url": "https://arxiv.org/pdf/2612.13857"
+    }
+  ]
+}

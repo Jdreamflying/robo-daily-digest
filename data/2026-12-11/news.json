@@ -1,0 +1,548 @@
+{
+  "date": "2026-12-11",
+  "total_scanned": 3167,
+  "total_unique": 72,
+  "window_count": 273,
+  "window_hours": 48,
+  "cutoff": "2026-12-08T23:02:39.702470+00:00",
+  "window_end": "2026-12-10T23:02:39.702470+00:00",
+  "scored_count": 72,
+  "qualified_count": 24,
+  "event_duplicate_count": 2,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Newton 发布 v1.9.0，新增检查工作区、电气执行器和 MuJoCo 4.1 支持",
+      "summary": "Newton v1.9.0 是 v1.8.0 之后的功能版本。它将停靠式检查工作区设为 ViewerGL 默认界面，新增带电机和共享电源的实验性电气执行器模型，并迁移到 MuJoCo 4.1，其中 SolverMuJoCo 可将可变形体作为 flex 与刚体一起模拟。",
+      "lede": "Newton v1.9.0 正式发布，带来默认检查工作区、实验性电气执行器和 MuJoCo 4.1 可变形体支持，并报告多项性能提升。",
+      "tags": [
+        "Newton",
+        "仿真",
+        "MuJoCo"
+      ],
+      "analysis": [
+        "Newton 发布了 v1.9.0，相比此前报道新增了 ViewerGL 检查工作区、实验性电气执行器模型、MuJoCo 4.1 可变形体支持、OptiX 光线追踪和触觉传感器。",
+        "在 8192 个世界的 G1 和人形场景中，finalize() 提速 54% 到 68%，复制提速最高 2.6 倍，首帧前总启动时间缩短 27% 到 46%。",
+        "这些改进让机器人仿真模型能表现电源电压下降和回差，并加快大规模场景的启动和碰撞计算。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Newton 发布 v1.9.0，新增检查工作区、电气执行器和 MuJoCo 4.1 支持",
+          "summary": "Newton v1.9.0 是 v1.8.0 之后的功能版本。它将停靠式检查工作区设为 ViewerGL 默认界面，新增带电机和共享电源的实验性电气执行器模型，并迁移到 MuJoCo 4.1，其中 SolverMuJoCo 可将可变形体作为 flex 与刚体一起模拟。",
+          "lede": "Newton v1.9.0 正式发布，带来默认检查工作区、实验性电气执行器和 MuJoCo 4.1 可变形体支持，并报告多项性能提升。",
+          "tags": [
+            "Newton",
+            "仿真",
+            "MuJoCo"
+          ],
+          "analysis": [
+            "Newton 发布了 v1.9.0，相比此前报道新增了 ViewerGL 检查工作区、实验性电气执行器模型、MuJoCo 4.1 可变形体支持、OptiX 光线追踪和触觉传感器。",
+            "在 8192 个世界的 G1 和人形场景中，finalize() 提速 54% 到 68%，复制提速最高 2.6 倍，首帧前总启动时间缩短 27% 到 46%。",
+            "这些改进让机器人仿真模型能表现电源电压下降和回差，并加快大规模场景的启动和碰撞计算。"
+          ]
+        },
+        "en": {
+          "title": "Newton releases v1.9.0 with inspection workspace, electrical actuators, and MuJoCo 4.1 support",
+          "summary": "Newton v1.9.0 is a feature release following v1.8.0. It makes a docked inspection workspace the default ViewerGL interface, adds experimental electrical actuator models with motors and shared power supplies, and moves to MuJoCo 4.1, where SolverMuJoCo simulates deformables as flexes alongside rigid bodies.",
+          "lede": "Newton v1.9.0 is out with a default inspection workspace, experimental electrical actuators, MuJoCo 4.1 deformable support, and reported performance gains.",
+          "tags": [
+            "Newton",
+            "Simulation",
+            "MuJoCo"
+          ],
+          "analysis": [
+            "Newton released v1.9.0, adding a ViewerGL inspection workspace, experimental electrical actuator models, MuJoCo 4.1 deformable support, OptiX ray tracing, and tactile sensing compared with previous reports.",
+            "For G1 and humanoid scenes at 8,192 worlds, finalize() is 54% to 68% faster, replication is up to 2.6 times faster, and total startup through the first frame is 27% to 46% faster.",
+            "These changes let robot models represent supply sag and backlash, and speed up startup and collision computation for large scenes."
+          ]
+        }
+      },
+      "id": "cdea274fde07acfca273c893",
+      "original_title": "Release v1.9.0",
+      "original_summary": "Newton v1.9.0 Newton v1.9.0 is a feature release following v1.8.0. It makes a docked inspection workspace the default ViewerGL interface, adds experimental electrical actuator models with motors and shared power supplies, and moves to MuJoCo 4.1, where SolverMuJoCo simulates deformables as flexes next to rigid bodies. If you are upgrading from a previous version, review the upgrade guidance below. For the complete list of changes, see the changelog. Highlights Inspect running simulations in ViewerGL. The docked workspace is now the default GUI, with a scene explorer, State, Control and Model inspectors, a recordable timeline, a console, and collision inspection. Existing UI callbacks move into its panels; pass ViewerGL(legacy_gui=True) to keep the 1.8 layout. Headless rendering is unaffected. (#4880) Experimental: electrical actuator models. Duty-space DC motors, command interfaces, encoder sensors, fixed transmissions across several joints, and shared DC or battery power supplies let robot models represent supply sag and backlash instead of ideal torque sources. Motors, clamps and power supplies also import from USD. (#4504, #5228, #5765, #5904) Deformables in SolverMuJoCo with MuJoCo 4.1. Springs, triangles and tetrahedra are simulated as MuJoCo flexes alongside rigid bodies, and newton.solvers.mujoco.add_flex() authors flexes directly. Opt-in deterministic=wp.DeterministicMode.RUN_TO_RUN can repeat supported contact-rich rollouts bit for bit on the same device and software stack, at a substantial performance cost. (#5183, #5750) Experimental: hardware-accelerated ray tracing with warp-optix. SensorCamera(..., backend=\"optix\") and newton.intersect_ray(..., backend=\"optix\") trace rays on the GPU's ray-tracing hardware through OptiX. In the benchmarks of the implementing changes on an RTX PRO 6000 Blackwell, rendering thousands of worlds took 2.6 to 6 times less GPU time than the Warp BVH backend. Install it with the optix extra, available for Python 3.12 on Linux and Windows; build the acceleration once with Model.bvh_build_shapes(state, backend=\"optix\") and refit it each frame. OptiX rendering cannot be captured in CUDA graphs. (#5285, #5334) Per-shape friction modes. newton.ShapeFrictionMode selects sliding, torsional and rolling friction per shape and replaces solver-specific friction switches; MJCF, URDF and USD importers set it. VBD gains torsional and rolling friction on rigid contacts. Support for the torsional and rolling components varies by solver. (#5064, #4094) Experimental: tactile sensing. newton.sensors.SensorTactile reports per-taxel skin deformation of compliant hydroelastic shapes. The new example reads fingertip maps while a robot hand inserts a peg; run it with python -m newton.examples sensor_tactile. (#5733, #5735) Model cameras. Cameras are model entities declared with ModelBuilder.add_camera(), imported from USD and MJCF and replicated per world, and SensorCamera renders them or sites directly. (#4921) Experimental: Kamino for closed kinematic loops. The PADMM and SCC backends detect and drop redundant joint constraints, and Kamino gains rod joints, general D6 joints and an LDL block-sparse backend. The DVI backend is now named SCC. (#5452, #5689, #4935, #5462, #4925) Experimental: kinematic particles and more robust MPM. ParticleFlags.KINEMATIC with Control.particle_target_q drives deformable particles to prescribed positions. Implicit MPM adds collider and volume recovery, winding-number collider signs and contact shielding. (#5162, #5021) New guides and examples. A performance guide and a hydroelastic contact guide join the documentation. A differentiable ANYmal-D backflip example optimizes a jump end to end through the contact pipeline. (#5091, #5586, #5260) Performance improvements Performance figures compare Newton 1.9.0 with Newton 1.8.0 in the reported benchmarks; results vary by workload and GPU. Shorter model startup. For G1 and humanoid scenes at 8,192 worlds, finalize() is 54 to 68% faster, replication is up to 2.6 times faster, and total startup through the first frame is 27 to 46% faster. (#5575, #5407, #5408) Faster collision pipeline setup. First construction is about 2.5 times faster, and rebuilding an equivalent pipeline is nearly instantaneous in the measured setup, which reduces repeated scene startup work. (#5606) Faster convex hull collision. On both tested GPUs, collision time for split convex hulls falls 77% (about 4.5 times faster), and general convex collision time falls 24 to 54%. (#5411) Faster SDF mesh and cloth collision. Measured collision time falls 37 to 57% across the SDF mesh benchmarks, roughly a 2 times speedup in two of the three cases. Faster MuJoCo stepping with MuJoCo Warp 4.1. Measured steps per second rise 22% for G1, 20% for the humanoid, 14% for cartpole and 30% for the G1 kitchen scene. Most of the gain comes from upstream MuJoCo Warp 4.1. (#5750, #5641) Announcements Upgrade attention MuJoCo 4.1 packages. The sim extra requires mujoco-core and mujoco-warp 4.1. In an existing pip environment run pip uninstall -y mujoco before pip install --upgrade \"newton[sim]\"; if the upgrade already ran, run pip uninstall -y mujoco and then pip install --force-reinstall --no-deps \"mujoco-core~=4.1.0\". Retest contact behavior, because mujoco:geom_solmix no longer has an effect. (#5337, #5750) Read solver outputs from observables. State.body_qdd, State.body_parent_f and Contacts.force are removed; request the corresponding SolverBase.Observables and pass them to SolverBase.step() and to SensorIMU.update() and SensorContact.update(). Solvers also stop writing State.body_f and State.particle_f; these now keep external inputs, and no observable replaces the internal-force readback, so code that relied on it must compute those forces itself. (#5595, #5434, #5492) Preserve XPBD torsional and rolling friction. The default SLIDING mode stops SolverXPBD from applying torsional and rolling friction even when the coefficients are nonzero, without a warning. Set builder.default_shape_cfg.friction_mode = newton.ShapeFrictionMode.SLIDING_TORSIONAL_ROLLING before adding shapes to restore the 1.8 behavior; imported shapes with an authored condim do not take the builder default. (#5064) Update per-world array indexing. Model.gravity and other WORLD-frequency arrays now have world_count + 1 entries, with the global world -1 at the final index. Code that treated [0] as the global world or allocated only world_count values must use [-1] for global data and account for the extra entry. (#5211) Deformables next to SolverMuJoCo. A model with springs, triangles or tetrahedra is now simulated by SolverMuJoCo as well, and such models require use_mujoco_contacts=True. If another solver steps the same particles, move to SolverCoupled and assign the particles to that solver's entry. (#5183) ViewerGL workspace. Interactive frames cost about 1 to 2 ms more CPU time than with the 1.8 sidebar; pass ViewerGL(legacy_gui=True) where frame rate matters more than inspection. ViewerBase.log_contacts() draws contact-force arrows only from its observables argument. (#4880) Parent-child collision filtering. Filters now cover weld groups: bodies joined by fixed joints share their parent-child filters, so models with fixed joints gain filter pairs. Add the joint or the shapes with collision_filter_parent=False to keep two welded bodies colliding. (#4897) Rod and cable mass. Rod segments and imported USD cables use cylinder mass and inertia without the overlapping capsule caps, so mass and inertia change at equal density. Pass total_mass to ModelBuilder.add_rod() to prescribe the mass. (#5328) Experimental: Kamino defaults. PADMM measures the dual residual in constraint space, detects redundant joint constraints and solves bilateral rows without penalty by default, and speculative contacts that can close within the step are kept. The changelog names the options that restore the previous behavior. (#5452) CoACD decompositions. Convex decomposition searches two cut levels deep and returns about a third as many, larger parts. Pass mcts_iterations=5, mcts_max_depth=1 to approximate_meshes() for the previous decompositions. (#5527) Builder order with replication. Add global entities such as the ground plane before ModelBuilder.replicate() and set shared attribute values on the source builder; the examples now follow this pattern, which speeds up model building. (#5741) See the full changelog for specialized migrations, including MJCF joint equalities, USD ignore_paths, TetMesh material reads, example logging and the actuator entry layout. Breaking changes and removals Remove the legacy sensor request path: SensorIMU(request_state_attributes=True) and SensorContact(request_contact_attributes=True) raise, and both update() methods require observables=. (#5595) Replace Model.contacts() and Model.collide() with a CollisionPipeline(model), pipeline.contacts() and pipeline.collide(state, contacts). Replace newton.sensors.SensorTiledCamera with SensorCamera and a flat camera_transforms array. Replace ModelBuilder.add_constraint_mimic() and the constraint_mimic_* arrays with joint-owned mimic relationships set by ModelBuilder.set_joint_mimic(). The legacy AVBD rigid path of SolverVBD and its rigid_avbd_*beta, rigid_contact_hard and *_k_start arguments are removed; compliant ALM is the only rigid formulation. add_rod(body_frame_origin=\"start\") now raises. (#5259) Remove friction_smoothing from SolverSemiImplicit and SolverFeatherstone calls; use shape kf and mu. Open3D is no longer part of the importers extra; install newton[remesh] for Poisson remeshing. (#5400) See the complete removal list for all removed arguments and attributes. New deprecations Actuator names. DriveBase, DrivePD, DrivePID and the neural drives become ActuatorControlBase, ActuatorControlPD, ActuatorControlPID and ActuatorControlNeural*; Actuator(drive=...) becomes control=, and Delay becomes CommandInterfaceDelay passed as command_interface=. The old names keep working with a warning. (#5904, #4504) Sensor keywords. Remove request_state_attributes=False from SensorIMU and request_contact_attributes=False from SensorContact; they have no effect and warn. (#5883) Determinism arguments. Pass wp.DeterministicMode.RUN_TO_RUN or NOT_GUARANTEED instead of a bool to CollisionPipeline, geometry.NarrowPhase and geometry.HydroelasticSDF. (#5593) Static-kinematic contact pairs. Pass include_static_kinematic_pairs explicitly to CollisionPipeline for models with static-kinematic or kinematic-kinematic pairs. (#5871) MuJoCo options. SolverMuJoCo(separate_worlds=...), mujoco:condim, mujoco:geom_solmix and mujoco:site_size_is_display are deprecated; use ShapeConfig.friction_mode and mujoco:geom_priority. VBD rigid arguments. Omit rigid_compliant_alm, rigid_avbd_gamma and the rigid_avbd_*alpha arguments. (#5259) Legacy muscles. Replace ModelBuilder.add_muscle() and the muscle_* data with SolverMuJoCo muscle actuators. Experimental: Kamino. Replace dynamics_solver=\"dvi\" and config.dvi with \"scc\" and config.scc. See the complete deprecation list for all affected keywords and attributes. Upcoming removals and platform support Python. Newton supports Python 3.11 to 3.14; Python 3.10 support is removed. (#5353, #5300) CUDA 12. GPU support for CUDA 12 is removed. With the standard Warp wheels, CUDA acceleration requires an R580-series or newer driver and a Turing or newer GPU. (#5679) Static-kinematic contact pairs. The default of include_static_kinematic_pairs will change to False in a future release. (#5871) Kamino DVI aliases. dynamics_solver=\"dvi\" and config.dvi are eligible for removal in 1.10. Dependency updates The sim extra requires mujoco-core and mujoco-warp 4.1. Newton requires warp-lang>=1.19.0; release development and validation use Warp 1.20.0. USD import requires newton-usd-schemas>=0.9.0, and the importers extra requires usd-core>=25.8 and scipy>=1.14.1. ViewerRTX requires ovrtx 0.6 and ovstage 0.3 or newer and also supports OVRTX 0.7 with OVStage 0.4. The new optix extra installs warp-optix 0.3.2 for the OptiX ray-tracing backend, on Python 3.12 for Linux x86-64, Linux aarch64 and Windows x86-64. (#5781) See the dependency comparison for complete requirements. Acknowledgments Thanks to the Newton maintainers, TSC, project members and community contributors. Contributions from outside the Newton maintainer and project-member groups include: @sohailshk for MJCF fromto geoms, scalar actuator gear, joint frame updates on the MuJoCo CPU backend, URDF planar joints and plane normals. (#5456, #5294, #5373, #5295, #5332) @M-Colley for keeping MuJoCo contact margins and for faster model finalization and custom attribute replication. (#5125, #5378, #5407, #5408) @Codnay for MJCF noslip options, one-value solref defaults and box contacts against one-sided mesh triangles. (#5137, #5128, #5241) @dundysm for mesh inertia precision, mirrored USD body rotations and deterministic contact ordering for very large models. (#5292, #5287, #5281) @Lynn-hh for MJCF filterparent support and the static friction coefficient on shape materials. (#4897, #4306) @tpannila for the differentiable ANYmal-D backflip example and the Featherstone gradient fixes behind it. (#5260) @han-xudong for imported joint springdamper gains and rigid contact precision. (#5115, #5185) @deepspace28 for the hydroelastic contact guide and shared MuJoCo contact pair rows. (#5586, #4702) @Chr0mium24 for hollow mesh shell inertia and slow-body velocities in XPBD. (#5249, #5250) @kms8720 for display color and opacity on USD cloth deformables. (#4387, #5155) @jack60612 for USD site precision, spatial tendon pulley divisors and MuJoCo contact excludes. (#5321, #5325, #5579) @cola1917, @CalaW, @Double7sBurger, @huster-wgm, @Idate96, @jnskkmhr, @ktyang512, @MokiMeow, @Noietch, @Revinand, @saime428, @tridev-tej, @CSYSLAM and @Epic-Eric for fixes across Steel, collision, MuJoCo, MPM, the importers and the viewer. (#5010, #4987, #5187, #4632, #5375, #5706, #4250, #5388, #5532, #5582, #5255, #5491, #5927, #5719)",
+      "url": "https://github.com/newton-physics/newton/releases/tag/v1.9.0",
+      "source": "Newton Releases",
+      "published": "2026-12-10T16:17:58+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "robotics",
+      "engagement": {
+        "github_stars": 6106
+      },
+      "new_progress": "Newton 发布 v1.9.0 正式版，新增 ViewerGL 检查工作区、实验性电气执行器模型、MuJoCo 4.1 可变形体支持、OptiX 光线追踪和触觉传感器，并报告多项仿真性能提升。"
+    },
+    {
+      "title": "新导航系统Meridian让机器人不靠GPS也能定位",
+      "summary": "新导航系统“Meridian”通过将航拍图像与机器人从地面看到的景象进行匹配，帮助机器人锁定自身位置。",
+      "lede": "新导航系统Meridian通过比对航拍图像和地面视野，帮助机器人在没有GPS的情况下定位。",
+      "tags": [
+        "机器人",
+        "导航",
+        "计算机视觉"
+      ],
+      "analysis": [
+        "研究团队发布了名为Meridian的导航系统，让机器人在没有GPS信号时也能确定位置。",
+        "该系统把无人机或卫星拍摄的航拍图像与机器人地面摄像头看到的画面进行比对，从而推算出所在位置。",
+        "这项研究目前处于实验阶段，若后续验证可靠，可支持机器人在室内、地下或GPS受干扰的环境中自主行动。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "新导航系统Meridian让机器人不靠GPS也能定位",
+          "summary": "新导航系统“Meridian”通过将航拍图像与机器人从地面看到的景象进行匹配，帮助机器人锁定自身位置。",
+          "lede": "新导航系统Meridian通过比对航拍图像和地面视野，帮助机器人在没有GPS的情况下定位。",
+          "tags": [
+            "机器人",
+            "导航",
+            "计算机视觉"
+          ],
+          "analysis": [
+            "研究团队发布了名为Meridian的导航系统，让机器人在没有GPS信号时也能确定位置。",
+            "该系统把无人机或卫星拍摄的航拍图像与机器人地面摄像头看到的画面进行比对，从而推算出所在位置。",
+            "这项研究目前处于实验阶段，若后续验证可靠，可支持机器人在室内、地下或GPS受干扰的环境中自主行动。"
+          ]
+        },
+        "en": {
+          "title": "New Meridian navigation system lets robots locate themselves without GPS",
+          "summary": "The new \"Meridian\" navigation system helps robots lock in on their location by matching aerial images with what they see from the ground.",
+          "lede": "The new Meridian navigation system matches aerial images with ground-level views to help robots find their position without GPS.",
+          "tags": [
+            "Robotics",
+            "Navigation",
+            "Computer vision"
+          ],
+          "analysis": [
+            "Researchers released a navigation system called Meridian that lets robots determine their location when GPS is unavailable.",
+            "The system compares aerial images taken by drones or satellites with what a robot's ground camera sees to work out where it is.",
+            "The work is at the experimental stage; if later tests hold up, it could support robots operating indoors, underground or where GPS is disrupted."
+          ]
+        }
+      },
+      "id": "dbed6396cfc101638a5d4064",
+      "original_title": "No GPS? No problem.",
+      "original_summary": "The new “Meridian” navigation system helps robots lock in on their location by matching aerial images with what they see from the ground.",
+      "url": "https://news.mit.edu/2026/no-gps-no-problem-1210",
+      "source": "MIT News Robotics",
+      "published": "2026-12-10T05:00:00+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-11/news_images/dbed6396cfc101638a5d4064.webp",
+        "width": 900,
+        "height": 600,
+        "source_url": "https://news.mit.edu/2026/no-gps-no-problem-1210",
+        "image_url": "https://news.mit.edu/sites/default/files/styles/news_article__image_gallery/public/images/202612/MIT-Meridian-01-press_0.jpg?itok=mk6kQw4a",
+        "alt": "Mason Peterson and Andy Li, and a screen view of the navigation system in action"
+      }
+    },
+    {
+      "title": "ARLOG推出AI视觉机器人拣选系统，将AutoStore端口变为全天候自动拣选站",
+      "summary": "ARLOG发布了一套AI视觉机器人单品拣选系统，可将AutoStore端口改造成持续运行的自动拣选站，处理仓库中多种货物。",
+      "lede": "ARLOG发布AI视觉机器人拣选系统，让AutoStore端口可全天候自动处理多种仓库货物。",
+      "tags": [
+        "协作机器人",
+        "物流",
+        "新闻"
+      ],
+      "analysis": [
+        "ARLOG发布了这套AI视觉机器人拣选系统，目标是把AutoStore的取货端口变成能连续工作的自动拣选站。",
+        "系统依靠机器视觉识别并抓取形状、大小不一的仓库货物，从而减少对人工拣选的依赖。",
+        "目前该消息只说明系统已推出，尚未给出拣选速度、准确率或部署规模等数据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "ARLOG推出AI视觉机器人拣选系统，将AutoStore端口变为全天候自动拣选站",
+          "summary": "ARLOG发布了一套AI视觉机器人单品拣选系统，可将AutoStore端口改造成持续运行的自动拣选站，处理仓库中多种货物。",
+          "lede": "ARLOG发布AI视觉机器人拣选系统，让AutoStore端口可全天候自动处理多种仓库货物。",
+          "tags": [
+            "协作机器人",
+            "物流",
+            "新闻"
+          ],
+          "analysis": [
+            "ARLOG发布了这套AI视觉机器人拣选系统，目标是把AutoStore的取货端口变成能连续工作的自动拣选站。",
+            "系统依靠机器视觉识别并抓取形状、大小不一的仓库货物，从而减少对人工拣选的依赖。",
+            "目前该消息只说明系统已推出，尚未给出拣选速度、准确率或部署规模等数据。"
+          ]
+        },
+        "en": {
+          "title": "ARLOG turns AutoStore ports into round-the-clock automated picking stations with AI-vision robots",
+          "summary": "ARLOG launched an AI-vision robotic piece-picking system that turns AutoStore ports into continuously running automated stations for varied warehouse goods.",
+          "lede": "ARLOG launched an AI-vision robotic picking system that lets AutoStore ports handle varied warehouse goods around the clock.",
+          "tags": [
+            "Collaborative Robots",
+            "Logistics",
+            "News"
+          ],
+          "analysis": [
+            "ARLOG released an AI-vision robotic piece-picking system designed to turn AutoStore ports into automated picking stations that run continuously.",
+            "The system uses machine vision to identify and grasp warehouse goods of different shapes and sizes, reducing reliance on manual picking.",
+            "The announcement says the system has launched but gives no figures on picking speed, accuracy or deployment scale."
+          ]
+        }
+      },
+      "id": "78bd022ab94296191fb6aea9",
+      "original_title": "ARLOG turns AutoStore ports into 24/7 automated picking stations",
+      "original_summary": "ARLOG launched an AI-vision robotic piece-picking system that turns AutoStore ports into continuous automated stations for varied warehouse goods.",
+      "url": "https://www.therobotreport.com/arlog-turns-autostore-ports-into-24-7-automated-picking-stations",
+      "source": "The Robot Report",
+      "published": "2026-12-09T23:29:14+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-11/news_images/78bd022ab94296191fb6aea9.webp",
+        "width": 770,
+        "height": 500,
+        "source_url": "https://www.therobotreport.com/arlog-turns-autostore-ports-into-24-7-automated-picking-stations/",
+        "image_url": "https://www.therobotreport.com/wp-content/uploads/2026/12/ARLOG-picking-robot.jpg",
+        "alt": "a six axis robot arm picks items from a bin."
+      }
+    },
+    {
+      "title": "Rivian发布D2机器人出租车，将接入Uber网络",
+      "summary": "Rivian在帕洛阿尔托的AI与自动驾驶活动上发布D2，这是基于中型R2 SUV打造的专用机器人出租车，名称既致敬星球大战机器人，也用于区分其自动驾驶车队与消费者车辆。",
+      "lede": "Rivian发布基于R2 SUV的专用机器人出租车D2，计划接入Uber网络。",
+      "tags": [
+        "自动驾驶汽车",
+        "电动汽车",
+        "新闻"
+      ],
+      "analysis": [
+        "Rivian发布了专为Uber网络设计的机器人出租车D2，基于R2 SUV打造。",
+        "D2是专用自动驾驶车队车型，与消费者自有车辆区分。",
+        "该车型计划接入Uber网络，具体时间未公布。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Rivian发布D2机器人出租车，将接入Uber网络",
+          "summary": "Rivian在帕洛阿尔托的AI与自动驾驶活动上发布D2，这是基于中型R2 SUV打造的专用机器人出租车，名称既致敬星球大战机器人，也用于区分其自动驾驶车队与消费者车辆。",
+          "lede": "Rivian发布基于R2 SUV的专用机器人出租车D2，计划接入Uber网络。",
+          "tags": [
+            "自动驾驶汽车",
+            "电动汽车",
+            "新闻"
+          ],
+          "analysis": [
+            "Rivian发布了专为Uber网络设计的机器人出租车D2，基于R2 SUV打造。",
+            "D2是专用自动驾驶车队车型，与消费者自有车辆区分。",
+            "该车型计划接入Uber网络，具体时间未公布。"
+          ]
+        },
+        "en": {
+          "title": "Rivian unveils D2 robotaxi bound for Uber's network",
+          "summary": "At its AI and Autonomy event in Palo Alto, Rivian unveiled the D2, a purpose-built robotaxi version of its mid-sized R2 SUV. The name nods to the Star Wars droid and distinguishes its autonomous fleet from consumer-owned vehicles.",
+          "lede": "Rivian unveiled the D2, a purpose-built robotaxi based on the R2 SUV, planned for Uber's network.",
+          "tags": [
+            "Autonomous Cars",
+            "Electric Cars",
+            "News"
+          ],
+          "analysis": [
+            "Rivian unveiled the D2, a purpose-built robotaxi designed for Uber's network, based on the R2 SUV.",
+            "The D2 is a dedicated autonomous fleet vehicle, distinct from consumer-owned cars.",
+            "The vehicle is planned to join Uber's network; timing was not disclosed."
+          ]
+        }
+      },
+      "id": "e3852cf6f4b851378806dff0",
+      "original_title": "Rivian unveils the D2, a purpose-built robotaxi bound for Uber’s network",
+      "original_summary": "At its AI and Autonomy event in Palo Alto today, Rivian unveiled the D2 - a purpose-built robotaxi version of its mid-sized R2 SUV. The new badge serves as both a nod to the Star Wars droid and a way to distinguish its autonomous fleet from consumer-owned vehicles. Rivian describes the D2 as a vehicle […]",
+      "url": "https://www.theverge.com/transportation/1052513/rivian-d2-robotaxi-uber-r2-autonomous-suv",
+      "source": "The Verge Transportation",
+      "published": "2026-12-09T14:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "new_progress": "Rivian在AI与自动驾驶活动上发布专为Uber网络设计的D2 robotaxi车型，基于R2 SUV打造。"
+    },
+    {
+      "title": "Qwen-SVG：阿里发布可生成矢量图形的AI模型",
+      "summary": "阿里巴巴推出名为Qwen-SVG的AI模型，可根据文字描述生成SVG矢量图形。",
+      "lede": "阿里巴巴发布Qwen-SVG，一款根据文字生成矢量图形的AI模型。",
+      "tags": [
+        "Qwen-SVG",
+        "矢量图形",
+        "AI模型"
+      ],
+      "analysis": [
+        "阿里巴巴发布了Qwen-SVG模型，用于根据文字生成SVG矢量图形。",
+        "SVG是一种用代码描述图形的格式，放大后不会变模糊。",
+        "目前公开信息有限，尚不清楚模型的具体效果和开放范围。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Qwen-SVG：阿里发布可生成矢量图形的AI模型",
+          "summary": "阿里巴巴推出名为Qwen-SVG的AI模型，可根据文字描述生成SVG矢量图形。",
+          "lede": "阿里巴巴发布Qwen-SVG，一款根据文字生成矢量图形的AI模型。",
+          "tags": [
+            "Qwen-SVG",
+            "矢量图形",
+            "AI模型"
+          ],
+          "analysis": [
+            "阿里巴巴发布了Qwen-SVG模型，用于根据文字生成SVG矢量图形。",
+            "SVG是一种用代码描述图形的格式，放大后不会变模糊。",
+            "目前公开信息有限，尚不清楚模型的具体效果和开放范围。"
+          ]
+        },
+        "en": {
+          "title": "Qwen-SVG: Alibaba releases AI model that generates vector graphics",
+          "summary": "Alibaba has introduced Qwen-SVG, an AI model that generates SVG vector graphics from text descriptions.",
+          "lede": "Alibaba has released Qwen-SVG, an AI model that generates vector graphics from text.",
+          "tags": [
+            "Qwen-SVG",
+            "vector graphics",
+            "AI model"
+          ],
+          "analysis": [
+            "Alibaba released Qwen-SVG, a model that turns text into SVG vector graphics.",
+            "SVG is a code-based image format that stays sharp when scaled up.",
+            "Public details are limited, so the model's performance and availability are not yet clear."
+          ]
+        }
+      },
+      "id": "5085980f99ddc5d7ba29bceb",
+      "original_title": "Qwen-SVG",
+      "original_summary": "",
+      "url": "https://github.com/QwenLM/Qwen-SVG",
+      "source": "Hacker News",
+      "published": "2026-12-10T12:50:21+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 598,
+        "comments": 82
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50837516"
+    },
+    {
+      "title": "Anthropic 推出 Explore，一个 Claude 工件应用商店",
+      "summary": "Anthropic 发布 Explore，让用户浏览和获取 Claude 生成的工件（artifacts，即 Claude 在对话中生成的可交互内容，如网页、小工具）。",
+      "lede": "Anthropic 发布 Explore，把 Claude 生成的工件集中到一个可浏览的应用商店里。",
+      "tags": [
+        "Anthropic",
+        "Claude",
+        "应用商店"
+      ],
+      "analysis": [
+        "Anthropic 发布了 Explore，一个面向 Claude 工件的应用商店。",
+        "目前没有公布上架数量、开放时间或收费方式等细节。",
+        "该商店意在让用户发现并复用他人用 Claude 做出的可交互内容。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Anthropic 推出 Explore，一个 Claude 工件应用商店",
+          "summary": "Anthropic 发布 Explore，让用户浏览和获取 Claude 生成的工件（artifacts，即 Claude 在对话中生成的可交互内容，如网页、小工具）。",
+          "lede": "Anthropic 发布 Explore，把 Claude 生成的工件集中到一个可浏览的应用商店里。",
+          "tags": [
+            "Anthropic",
+            "Claude",
+            "应用商店"
+          ],
+          "analysis": [
+            "Anthropic 发布了 Explore，一个面向 Claude 工件的应用商店。",
+            "目前没有公布上架数量、开放时间或收费方式等细节。",
+            "该商店意在让用户发现并复用他人用 Claude 做出的可交互内容。"
+          ]
+        },
+        "en": {
+          "title": "Anthropic launches Explore, an app store for Claude artifacts",
+          "summary": "Anthropic released Explore, a store where users can browse and get artifacts made with Claude, such as interactive web pages and small tools.",
+          "lede": "Anthropic launched Explore, which gathers Claude-made artifacts into a browsable app store.",
+          "tags": [
+            "Anthropic",
+            "Claude",
+            "app store"
+          ],
+          "analysis": [
+            "Anthropic released Explore, an app store for artifacts made with Claude.",
+            "No details were given on how many items are listed, when it opens, or pricing.",
+            "The store is meant to let users find and reuse interactive content others made with Claude."
+          ]
+        }
+      },
+      "id": "2973dea73102431d07577942",
+      "original_title": "Anthropic announces Explore, a Claude artifacts app store",
+      "original_summary": "",
+      "url": "https://claude.com/resources/articles/explore-artifacts",
+      "source": "Hacker News",
+      "published": "2026-12-09T21:50:25+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 157,
+        "comments": 116
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50829443"
+    },
+    {
+      "title": "AlphaFold Kinome 用三维蛋白结构绘制六个物种的细胞信号通路图",
+      "summary": "AlphaFold Kinome 利用蛋白质的三维结构，绘制细胞在六个物种中如何传递信号。",
+      "lede": "AlphaFold Kinome 用三维蛋白结构绘制六个物种的细胞信号传递图。",
+      "tags": [
+        "AlphaFold",
+        "蛋白质结构",
+        "细胞信号"
+      ],
+      "analysis": [
+        "研究团队发布了 AlphaFold Kinome，用三维蛋白结构来梳理细胞内部的信号传递网络。",
+        "这项工作覆盖六个物种，把激酶（细胞内负责传递信号的一类蛋白）之间的连接关系画成图谱。",
+        "图谱展示的是细胞信号线路的整体布局，有助于理解信号在细胞内如何传导。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "AlphaFold Kinome 用三维蛋白结构绘制六个物种的细胞信号通路图",
+          "summary": "AlphaFold Kinome 利用蛋白质的三维结构，绘制细胞在六个物种中如何传递信号。",
+          "lede": "AlphaFold Kinome 用三维蛋白结构绘制六个物种的细胞信号传递图。",
+          "tags": [
+            "AlphaFold",
+            "蛋白质结构",
+            "细胞信号"
+          ],
+          "analysis": [
+            "研究团队发布了 AlphaFold Kinome，用三维蛋白结构来梳理细胞内部的信号传递网络。",
+            "这项工作覆盖六个物种，把激酶（细胞内负责传递信号的一类蛋白）之间的连接关系画成图谱。",
+            "图谱展示的是细胞信号线路的整体布局，有助于理解信号在细胞内如何传导。"
+          ]
+        },
+        "en": {
+          "title": "AlphaFold Kinome maps cell signaling across six species using 3D protein structures",
+          "summary": "AlphaFold Kinome uses 3D protein structures to map how cells send signals across six species.",
+          "lede": "AlphaFold Kinome uses 3D protein structures to map cell signaling across six species.",
+          "tags": [
+            "AlphaFold",
+            "protein structure",
+            "cell signaling"
+          ],
+          "analysis": [
+            "A research effort called AlphaFold Kinome has been released, using 3D protein structures to chart the cell's internal signaling network.",
+            "The work covers six species and maps the connections among kinases, a class of proteins that pass signals inside cells.",
+            "The resulting map shows the overall layout of cellular signaling circuits, helping explain how signals travel within cells."
+          ]
+        }
+      },
+      "id": "f3b98ebd5cc3efb04e7a2538",
+      "original_title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+      "original_summary": "AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species.",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell",
+      "source": "Google DeepMind Blog",
+      "published": "2026-12-10T13:59:25+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "OpenAI与Ligo推出冷冻电镜AI测试基准，GPT-6.2 Astra在部分简单结构上追平专家",
+      "summary": "OpenAI和Ligo Biosciences构建了CryoAnalysisBench，用100项冷冻电镜任务测试AI。GPT-6.2 Astra在部分较简单的分子结构上达到专家水平。",
+      "lede": "OpenAI和Ligo Biosciences推出冷冻电镜AI测试基准，GPT-6.2 Astra在部分简单分子结构上追平专家。",
+      "tags": [
+        "研究",
+        "人工智能",
+        "生物技术"
+      ],
+      "analysis": [
+        "OpenAI和Ligo Biosciences发布了CryoAnalysisBench，用100项冷冻电镜任务检验AI解析分子结构的能力。",
+        "在部分较简单的分子结构上，GPT-6.2 Astra的结果与专家一致。",
+        "这意味着AI有望分担冷冻电镜中重复的结构解析工作，但复杂结构仍需专家把关。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "OpenAI与Ligo推出冷冻电镜AI测试基准，GPT-6.2 Astra在部分简单结构上追平专家",
+          "summary": "OpenAI和Ligo Biosciences构建了CryoAnalysisBench，用100项冷冻电镜任务测试AI。GPT-6.2 Astra在部分较简单的分子结构上达到专家水平。",
+          "lede": "OpenAI和Ligo Biosciences推出冷冻电镜AI测试基准，GPT-6.2 Astra在部分简单分子结构上追平专家。",
+          "tags": [
+            "研究",
+            "人工智能",
+            "生物技术"
+          ],
+          "analysis": [
+            "OpenAI和Ligo Biosciences发布了CryoAnalysisBench，用100项冷冻电镜任务检验AI解析分子结构的能力。",
+            "在部分较简单的分子结构上，GPT-6.2 Astra的结果与专家一致。",
+            "这意味着AI有望分担冷冻电镜中重复的结构解析工作，但复杂结构仍需专家把关。"
+          ]
+        },
+        "en": {
+          "title": "OpenAI and Ligo launch cryo-EM AI benchmark; GPT-6.2 Astra matches experts on some simpler structures",
+          "summary": "OpenAI and Ligo Biosciences built CryoAnalysisBench to test AI on 100 cryo-EM tasks. GPT-6.2 Astra matched expert results on some simpler molecular structures.",
+          "lede": "OpenAI and Ligo Biosciences have launched a cryo-EM AI benchmark, with GPT-6.2 Astra matching experts on some simpler molecular structures.",
+          "tags": [
+            "Research",
+            "AI",
+            "Biotech"
+          ],
+          "analysis": [
+            "OpenAI and Ligo Biosciences released CryoAnalysisBench, a test of AI's ability to work out molecular structures across 100 cryo-EM tasks.",
+            "On some simpler molecular structures, GPT-6.2 Astra's results matched those of experts.",
+            "This suggests AI could take on repetitive structure-solving work in cryo-EM, while complex structures still need expert review."
+          ]
+        }
+      },
+      "id": "4009cd96dd72937025034d39",
+      "original_title": "Reconstructing molecular structures with AI",
+      "original_summary": "OpenAI and Ligo Biosciences built CryoAnalysisBench to test AI on 100 cryo-EM tasks. GPT-6.2 Astra matched expert results on some simpler molecular structures.",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "source": "OpenAI News",
+      "published": "2026-12-10T08:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "英伟达将对区域云厂商的AI系统保留所有权，以打击芯片走私",
+      "summary": "英伟达CEO黄仁勋在向美国众议院情报委员会闭门听证会准备的发言中表示，公司将采取新的合规政策，对供应给区域云厂商的计算机系统保留所有权，以回应芯片走私担忧。",
+      "lede": "英伟达CEO黄仁勋在众议院情报委员会闭门听证中表示，公司将保留对区域云厂商AI系统的所有权，以打击芯片走私。",
+      "tags": [
+        "英伟达",
+        "芯片走私",
+        "AI政策"
+      ],
+      "analysis": [
+        "英伟达CEO黄仁勋在众议院情报委员会闭门听证中宣布，公司将保留对供应给区域云厂商的AI计算机系统的所有权。",
+        "此举旨在应对芯片走私担忧，是英伟达新合规政策的一部分。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "英伟达将对区域云厂商的AI系统保留所有权，以打击芯片走私",
+          "summary": "英伟达CEO黄仁勋在向美国众议院情报委员会闭门听证会准备的发言中表示，公司将采取新的合规政策，对供应给区域云厂商的计算机系统保留所有权，以回应芯片走私担忧。",
+          "lede": "英伟达CEO黄仁勋在众议院情报委员会闭门听证中表示，公司将保留对区域云厂商AI系统的所有权，以打击芯片走私。",
+          "tags": [
+            "英伟达",
+            "芯片走私",
+            "AI政策"
+          ],
+          "analysis": [
+            "英伟达CEO黄仁勋在众议院情报委员会闭门听证中宣布，公司将保留对供应给区域云厂商的AI计算机系统的所有权。",
+            "此举旨在应对芯片走私担忧，是英伟达新合规政策的一部分。"
+          ]
+        },
+        "en": {
+          "title": "Nvidia to retain ownership of AI systems supplied to regional cloud providers to combat chip smuggling",
+          "summary": "Nvidia CEO Jensen Huang said in remarks prepared for a closed-door hearing before the US House Intelligence Committee that the company will adopt a new compliance policy, retaining ownership of computer systems it supplies to regional cloud providers, in response to concerns about chip smuggling.",
+          "lede": "Nvidia CEO Jensen Huang said at a closed-door House Intelligence Committee hearing that the company will retain ownership of AI systems supplied to regional cloud providers to combat chip smuggling.",
+          "tags": [
+            "Nvidia",
+            "Chip Smuggling",
+            "AI Policy"
+          ],
+          "analysis": [
+            "Nvidia CEO Jensen Huang announced at a closed-door House Intelligence Committee hearing that the company will retain ownership of AI computer systems it supplies to regional cloud providers.",
+            "The move aims to address chip smuggling concerns and is part of Nvidia's new compliance policy."
+          ]
+        }
+      },
+      "id": "b9382a098cc3bf6a4ce4f2c8",
+      "original_title": "Jensen Huang says Nvidia will ‘retain ownership’ of AI cloud systems to combat chip smuggling",
+      "original_summary": "Nvidia CEO Jensen Huang says the company will adopt a new compliance policy in response to concerns about chip smuggling. In remarks prepared for a closed-door hearing before the US House Intelligence Committee, Huang says Nvidia will \"retain ownership\" of the computer systems it supplies to regional cloud providers, as reported earlier by Bloomberg. \"Had […]",
+      "url": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing",
+      "source": "The Verge AI",
+      "published": "2026-12-10T21:28:16+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "new_progress": "黄仁勋在众议院情报委员会闭门听证中表示，英伟达将对供应给区域云厂商的计算机系统保留所有权，以应对芯片走私担忧。"
+    }
+  ]
+}
