@@ -1,0 +1,629 @@
+{
+  "date": "2026-12-12",
+  "total_scanned": 97,
+  "total_new": 97,
+  "total_unique": 97,
+  "paper_target_date": "2026-12-09",
+  "paper_source_date": "2026-12-09",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 97,
+  "qualified_count": 97,
+  "mode": "api",
+  "items": [
+    {
+      "title": "机器人日常考试：评测日常工作中可自我改进的机器人使用智能体",
+      "summary": "现有具身智能基准多只考察孤立任务，缺少连续人机交互、持久物理状态和跨天自我改进的评估。为此，作者提出 Robot Daily Exam（RDE）基准：智能体在家庭、办公室、医院、图书馆、餐厅和超市六个真实工作场景中各连续工作 10 个工作日，每个场景配有模拟日常作息与人机协作的有状态用户模拟器。智能体需跨工作日持续运行，并把交互反馈提炼为可复用的工作区笔记和控制代码。作者用同一 Codex 框架评测前沿多模态大模型，发现：在仅控制电机（motors）的低层模式下，GPT-6.2 Astra（31.7%）和 GPT-6.2 Sol（31.5%）显著优于其他模型（0.3%–6.6%），前五名模型均取得正的跨天增益（+1.9%–6.1%）；跨天记忆在各模型层级上带来一致提升（+13.2%）；把工作场所约束作为隐藏上下文会降低第 1 天得分，但交互反馈能积累更丰富的工作区信息，隐藏上下文在第 6–10 天反超提前披露的上下文；用用户模拟器作验证器时，整体模型排名与物理验证接近，但会系统性高估子任务完成度，说明对话反馈与物理验证需要解耦。",
+      "lede": "机器人能否像人一样在连续工作日中记住环境、从反馈中学习并越做越好？RDE 基准用六个工作场景各 10 个工作日的设定来检验这一点。",
+      "tags": [
+        "具身智能基准",
+        "机器人使用智能体",
+        "跨天自我改进"
+      ],
+      "sections": {
+        "background": "大语言模型正被部署为直接控制物理机器人的机器人使用智能体，但现有具身基准大多只评测孤立任务，忽略了持续的人机交互、持久的物理状态以及跨天的自我改进能力。真实日常工作恰恰要求智能体在多个工作日中记住环境状态、从反馈中学习并复用经验，因此需要一个能考察这些能力的评测基准。",
+        "conclusion": "在六个工作场景各连续 10 个工作日的设定下，仅控制电机的低层模式中，GPT-6.2 Astra 得分为 31.7%，GPT-6.2 Sol 为 31.5%，明显高于其他模型的 0.3%–6.6%；前五名模型均获得 +1.9%–6.1% 的跨天增益。跨天记忆在各模型层级上带来 +13.2% 的一致提升。将工作场所约束作为隐藏上下文会压低第 1 天得分，但交互反馈使工作区积累更丰富，隐藏上下文在第 6–10 天反超提前披露的上下文。用户模拟器作验证器时，整体排名与物理验证接近，但会系统性高估子任务完成度。",
+        "method": "智能体在每个场景中连续工作 10 个工作日，输入包括当前观测、历史交互以及自身积累的工作区笔记和控制代码。每个工作场景配有有状态用户模拟器，按日常作息与人机协作方式给出交互反馈，智能体需把反馈提炼为可复用的笔记和代码，从而在后续工作日中改进表现。评测在仅控制电机的低层模式下进行，所有前沿多模态大模型使用同一 Codex 框架，以保证比较条件一致。已验证的改进来自跨天记忆带来的 +13.2% 提升，以及隐藏上下文与交互反馈结合后在第 6–10 天的反超；这些结论均限于材料报告的设定。",
+        "takeaways": "若要在家庭、办公室、医院、图书馆、餐厅或超市等场景部署可自我改进的机器人使用智能体，需要具备跨天持久记忆、可写入的工作区笔记与控制代码，以及能提供交互反馈的用户或模拟器。材料显示跨天记忆带来 +13.2% 的提升，但这一结论限于六个场景各 10 个工作日的模拟设定。用户模拟器作验证器会系统性高估子任务完成度，因此真机部署前还需补充物理验证，确认对话反馈与实际任务完成一致。仅控制电机的低层模式得分整体偏低（最高 31.7%），说明从基准到真实日常工作的落地仍有明显差距。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "机器人日常考试：评测日常工作中可自我改进的机器人使用智能体",
+          "summary": "现有具身智能基准多只考察孤立任务，缺少连续人机交互、持久物理状态和跨天自我改进的评估。为此，作者提出 Robot Daily Exam（RDE）基准：智能体在家庭、办公室、医院、图书馆、餐厅和超市六个真实工作场景中各连续工作 10 个工作日，每个场景配有模拟日常作息与人机协作的有状态用户模拟器。智能体需跨工作日持续运行，并把交互反馈提炼为可复用的工作区笔记和控制代码。作者用同一 Codex 框架评测前沿多模态大模型，发现：在仅控制电机（motors）的低层模式下，GPT-6.2 Astra（31.7%）和 GPT-6.2 Sol（31.5%）显著优于其他模型（0.3%–6.6%），前五名模型均取得正的跨天增益（+1.9%–6.1%）；跨天记忆在各模型层级上带来一致提升（+13.2%）；把工作场所约束作为隐藏上下文会降低第 1 天得分，但交互反馈能积累更丰富的工作区信息，隐藏上下文在第 6–10 天反超提前披露的上下文；用用户模拟器作验证器时，整体模型排名与物理验证接近，但会系统性高估子任务完成度，说明对话反馈与物理验证需要解耦。",
+          "lede": "机器人能否像人一样在连续工作日中记住环境、从反馈中学习并越做越好？RDE 基准用六个工作场景各 10 个工作日的设定来检验这一点。",
+          "tags": [
+            "具身智能基准",
+            "机器人使用智能体",
+            "跨天自我改进"
+          ],
+          "sections": {
+            "background": "大语言模型正被部署为直接控制物理机器人的机器人使用智能体，但现有具身基准大多只评测孤立任务，忽略了持续的人机交互、持久的物理状态以及跨天的自我改进能力。真实日常工作恰恰要求智能体在多个工作日中记住环境状态、从反馈中学习并复用经验，因此需要一个能考察这些能力的评测基准。",
+            "conclusion": "在六个工作场景各连续 10 个工作日的设定下，仅控制电机的低层模式中，GPT-6.2 Astra 得分为 31.7%，GPT-6.2 Sol 为 31.5%，明显高于其他模型的 0.3%–6.6%；前五名模型均获得 +1.9%–6.1% 的跨天增益。跨天记忆在各模型层级上带来 +13.2% 的一致提升。将工作场所约束作为隐藏上下文会压低第 1 天得分，但交互反馈使工作区积累更丰富，隐藏上下文在第 6–10 天反超提前披露的上下文。用户模拟器作验证器时，整体排名与物理验证接近，但会系统性高估子任务完成度。",
+            "method": "智能体在每个场景中连续工作 10 个工作日，输入包括当前观测、历史交互以及自身积累的工作区笔记和控制代码。每个工作场景配有有状态用户模拟器，按日常作息与人机协作方式给出交互反馈，智能体需把反馈提炼为可复用的笔记和代码，从而在后续工作日中改进表现。评测在仅控制电机的低层模式下进行，所有前沿多模态大模型使用同一 Codex 框架，以保证比较条件一致。已验证的改进来自跨天记忆带来的 +13.2% 提升，以及隐藏上下文与交互反馈结合后在第 6–10 天的反超；这些结论均限于材料报告的设定。",
+            "takeaways": "若要在家庭、办公室、医院、图书馆、餐厅或超市等场景部署可自我改进的机器人使用智能体，需要具备跨天持久记忆、可写入的工作区笔记与控制代码，以及能提供交互反馈的用户或模拟器。材料显示跨天记忆带来 +13.2% 的提升，但这一结论限于六个场景各 10 个工作日的模拟设定。用户模拟器作验证器会系统性高估子任务完成度，因此真机部署前还需补充物理验证，确认对话反馈与实际任务完成一致。仅控制电机的低层模式得分整体偏低（最高 31.7%），说明从基准到真实日常工作的落地仍有明显差距。"
+          }
+        },
+        "en": {
+          "title": "Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work",
+          "summary": "Existing embodied benchmarks mostly evaluate isolated tasks and neglect continual human interaction, persistent physical state, and cross-day self-improvement. To address this gap, the authors introduce Robot Daily Exam (RDE), a benchmark in which an agent works 10 consecutive workdays in each of six realistic workplaces: Home, Office, Hospital, Library, Restaurant, and Supermarket. Each workplace includes a stateful user simulator that models daily routines and human-robot collaboration. Agents must operate continuously across workdays and distill interactive feedback into reusable workspace notes and control code. Using the same Codex harness to evaluate frontier multimodal large language models, the authors report three main findings: in the low-level motor-only (motors) mode, GPT-6.2 Astra (31.7%) and GPT-6.2 Sol (31.5%) substantially outperform all other models (0.3%-6.6%), and the top five models all achieve positive cross-day gains (+1.9%-6.1%); cross-day memory yields consistent improvements across model tiers (+13.2%); keeping workplace constraints as hidden context lowers Day 1 scores relative to upfront disclosure, but interactive feedback drives richer workspace accumulation, and hidden context overtakes disclosed context on Days 6-10; using the user simulator as a verifier closely tracks physical verification in overall model rankings yet systematically overestimates subtask completion, underscoring the need to decouple dialogue feedback from physical verification.",
+          "lede": "Can a robot remember its environment, learn from feedback, and improve across consecutive workdays? The RDE benchmark tests this with six workplaces over 10 workdays each.",
+          "tags": [
+            "embodied benchmark",
+            "robot-use agents",
+            "cross-day self-improvement"
+          ],
+          "sections": {
+            "background": "Large language models are increasingly deployed as robot-use agents that directly control physical robots, but most existing embodied benchmarks evaluate only isolated tasks. They neglect continual human interaction, persistent physical state, and cross-day self-improvement, which real daily work requires as agents must remember environment state, learn from feedback, and reuse experience across workdays.",
+            "conclusion": "Across six workplaces with 10 consecutive workdays each, the low-level motor-only mode gives GPT-6.2 Astra 31.7% and GPT-6.2 Sol 31.5%, well above the 0.3%-6.6% of other models, and the top five models all show positive cross-day gains of +1.9%-6.1%. Cross-day memory yields a consistent +13.2% improvement across model tiers. Keeping workplace constraints as hidden context lowers Day 1 scores, but interactive feedback produces richer workspace accumulation, and hidden context overtakes disclosed context on Days 6-10. Using the user simulator as a verifier closely tracks physical verification in overall rankings but systematically overestimates subtask completion.",
+            "method": "The agent works 10 consecutive workdays in each workplace, taking as input current observations, interaction history, and its own accumulated workspace notes and control code. Each workplace includes a stateful user simulator that models daily routines and human-robot collaboration and provides interactive feedback, which the agent must distill into reusable notes and code to improve on later workdays. Evaluation runs in the low-level motor-only mode, and all frontier multimodal large language models use the same Codex harness for a consistent comparison. The verified improvements come from the +13.2% gain from cross-day memory and the overtaking of disclosed context by hidden context on Days 6-10; these results are limited to the reported setting.",
+            "takeaways": "Deploying a self-improving robot-use agent in a home, office, hospital, library, restaurant, or supermarket would require persistent cross-day memory, writable workspace notes and control code, and a user or simulator that provides interactive feedback. The reported +13.2% gain from cross-day memory is limited to the simulated setting of six workplaces with 10 workdays each. Because the user simulator as a verifier systematically overestimates subtask completion, physical verification is still needed before real-robot deployment to confirm that dialogue feedback matches actual task completion. Scores in the motor-only mode remain low overall (at most 31.7%), indicating a clear gap between this benchmark and real daily work."
+          }
+        }
+      },
+      "id": "2612.15352",
+      "original_title": "Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work",
+      "original_summary": "Large language models (LLMs) are increasingly deployed as robot-use agents that directly control physical robots. However, most existing embodied benchmarks evaluate only isolated tasks, neglecting continual human interaction, persistent physical state, and cross-day self-improvement. To address this gap, we introduce Robot Daily Exam (RDE), a benchmark in which an agent works 10 consecutive workdays in each of six realistic workplaces: Home, Office, Hospital, Library, Restaurant, and Supermarket. Each workplace includes a stateful user simulator that models daily routines and human-robot collaboration. Agents must operate continuously across workdays and distill interactive feedback into reusable workspace notes and control code, which tests their ability to self-improve in physical environments. We evaluate frontier multimodal large language models (MLLMs) using the same Codex harness. Our main findings are threefold: (1) In the low-level motor-only (motors) mode, GPT-6.2 Astra (31.7%) and GPT-6.2 Sol (31.5%) substantially outperform all other models (0.3%-6.6%), and the top five models all achieve positive cross-day gains (+1.9%-6.1%). (2) Cross-day memory yields consistent improvements across model tiers (+13.2%); keeping workplace constraints as hidden context lowers Day 1 scores relative to upfront disclosure, but interactive feedback drives richer workspace accumulation, and hidden context overtakes disclosed context on Days 6-10. (3) Using the user simulator as a verifier closely tracks physical verification in overall model rankings, yet systematically overestimates subtask completion, underscoring the need to decouple dialogue feedback from physical verification.",
+      "url": "https://arxiv.org/abs/2612.15352v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-09T17:36:59+00:00",
+      "authors": [
+        "Jiaji Deng",
+        "Hao Chen",
+        "Yue Wu",
+        "Zhaoyang Liu",
+        "Bolin Ding"
+      ],
+      "score": 4,
+      "versioned_id": "2612.15352v1",
+      "figure": {
+        "path": "./data/2026-12-12/figures/2612.15352.webp",
+        "caption": "Figure 1: Overview of Robot Daily Exam and headline motors performance. Top & Middle: The six 3D workplaces (Home, Office, Hospital, Library, Restaurant, and Supermarket), where a dual-arm mobile robot (Galaxea R1 Pro) handles 10 asynchronous subtasks per day alongside simulated users, with workplace constraints kept as hidden context. Bottom: (a) Overall 10-day physical scores of the eight models under motors, led by GPT-6.2 Astra (31.7%) and GPT-6.2 Sol (31.5%). (b) Early-period (Days 1–5) vs. late-period (Days 6–10) scores relative to the no-gain diagonal, showing positive cross-day improvement among the top five models."
+      },
+      "attention": {
+        "hf_upvotes": 15,
+        "hf_comments": 2,
+        "github_stars": 8,
+        "github_url": "https://github.com/tapeo-ai/robot-daily-exam"
+      },
+      "code_url": "https://github.com/tapeo-ai/robot-daily-exam",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.15352"
+    },
+    {
+      "title": "FORM-HOI：大规模4D人体-物体交互数据集与无标记处理流程",
+      "summary": "FORM-HOI是一个无需标记或可穿戴传感器的大规模4D人体-物体交互数据集，包含50名受试者与96件日常物体交互的43.6小时多视角立体视频。自动流程融合视觉基础模型的逐视角预测，生成全身运动和度量6自由度物体轨迹，经自动检查和轻量人工审核标记失败片段而不修改姿态。与基于标记的动作捕捉相比，标注达到厘米级精度。研究还将交互重定向到人形机器人，在物理仿真中学习移动-操作策略，为每个物体生成成功策略轨迹。使用FORM-HOI训练提升了4D HOI重建和运动预测的跨域泛化能力，并使仿真中的人形策略学习显著更可靠。",
+      "lede": "FORM-HOI用无标记多视角视频和自动流程，构建大规模4D人体-物体交互数据集，并验证其在人形机器人策略学习中的效用。",
+      "tags": [
+        "4D人体-物体交互数据集",
+        "无标记动作捕捉",
+        "人形机器人策略学习"
+      ],
+      "sections": {
+        "background": "学习重建、预测和模仿人体-物体交互（HOI）需要记录人和物体如何运动的4D数据。现有4D HOI数据集规模小，因为它们依赖标记、可穿戴传感器或人工标注，采集成本高且难以扩展。",
+        "conclusion": "FORM-HOI提供43.6小时多视角立体视频，覆盖50名受试者和96件日常物体。自动标注与基于标记的动作捕捉相比达到厘米级精度。在物理仿真中，重定向到人形机器人后，为每个物体生成了成功的移动-操作策略轨迹。使用该数据集训练提升了4D HOI重建和运动预测的跨域泛化，并使仿真中的人形策略学习显著更可靠。",
+        "method": "输入是多视角立体视频，记录受试者与物体的交互过程。核心步骤是融合视觉基础模型的逐视角预测，生成全身运动和度量6自由度物体轨迹，再通过自动检查和轻量人工审核标记失败片段而不修改姿态。已验证的改进来自该自动标注流程：与基于标记的动作捕捉对比达到厘米级精度，且用其训练提升了4D HOI重建和运动预测的跨域泛化。",
+        "takeaways": "若具备多视角摄像系统和视觉基础模型，该流程可用于采集大规模人体-物体交互数据，支持人形机器人的移动-操作策略学习。在物理仿真中，重定向交互后为每个物体生成了成功策略轨迹，但真机部署仍需验证仿真到现实的迁移。使用FORM-HOI训练可提升4D HOI重建和运动预测的跨域泛化，但结论限于材料报告的设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "FORM-HOI：大规模4D人体-物体交互数据集与无标记处理流程",
+          "summary": "FORM-HOI是一个无需标记或可穿戴传感器的大规模4D人体-物体交互数据集，包含50名受试者与96件日常物体交互的43.6小时多视角立体视频。自动流程融合视觉基础模型的逐视角预测，生成全身运动和度量6自由度物体轨迹，经自动检查和轻量人工审核标记失败片段而不修改姿态。与基于标记的动作捕捉相比，标注达到厘米级精度。研究还将交互重定向到人形机器人，在物理仿真中学习移动-操作策略，为每个物体生成成功策略轨迹。使用FORM-HOI训练提升了4D HOI重建和运动预测的跨域泛化能力，并使仿真中的人形策略学习显著更可靠。",
+          "lede": "FORM-HOI用无标记多视角视频和自动流程，构建大规模4D人体-物体交互数据集，并验证其在人形机器人策略学习中的效用。",
+          "tags": [
+            "4D人体-物体交互数据集",
+            "无标记动作捕捉",
+            "人形机器人策略学习"
+          ],
+          "sections": {
+            "background": "学习重建、预测和模仿人体-物体交互（HOI）需要记录人和物体如何运动的4D数据。现有4D HOI数据集规模小，因为它们依赖标记、可穿戴传感器或人工标注，采集成本高且难以扩展。",
+            "conclusion": "FORM-HOI提供43.6小时多视角立体视频，覆盖50名受试者和96件日常物体。自动标注与基于标记的动作捕捉相比达到厘米级精度。在物理仿真中，重定向到人形机器人后，为每个物体生成了成功的移动-操作策略轨迹。使用该数据集训练提升了4D HOI重建和运动预测的跨域泛化，并使仿真中的人形策略学习显著更可靠。",
+            "method": "输入是多视角立体视频，记录受试者与物体的交互过程。核心步骤是融合视觉基础模型的逐视角预测，生成全身运动和度量6自由度物体轨迹，再通过自动检查和轻量人工审核标记失败片段而不修改姿态。已验证的改进来自该自动标注流程：与基于标记的动作捕捉对比达到厘米级精度，且用其训练提升了4D HOI重建和运动预测的跨域泛化。",
+            "takeaways": "若具备多视角摄像系统和视觉基础模型，该流程可用于采集大规模人体-物体交互数据，支持人形机器人的移动-操作策略学习。在物理仿真中，重定向交互后为每个物体生成了成功策略轨迹，但真机部署仍需验证仿真到现实的迁移。使用FORM-HOI训练可提升4D HOI重建和运动预测的跨域泛化，但结论限于材料报告的设定。"
+          }
+        },
+        "en": {
+          "title": "FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions",
+          "summary": "FORM-HOI is a large-scale 4D human-object interaction dataset captured without markers or wearable sensors, containing 43.6 hours of multiview stereo video of 50 subjects interacting with 96 everyday objects. An automatic pipeline fuses per-view predictions of vision foundation models into whole-body motion and metric 6-DoF object trajectories, with automated checks and lightweight human review flagging failure segments without changing any pose. Against marker-based motion capture, annotations reach centimeter-level accuracy. The interactions are retargeted onto a humanoid robot to learn loco-manipulation policies in physics simulation, yielding successful policy trajectories for every object. Training with FORM-HOI improves cross-domain generalization of 4D HOI reconstruction and motion forecasting, and makes humanoid policy learning in simulation substantially more reliable.",
+          "lede": "FORM-HOI uses markerless multiview video and an automatic pipeline to build a large-scale 4D human-object interaction dataset and validates its utility for humanoid policy learning.",
+          "tags": [
+            "4D human-object interaction dataset",
+            "markerless motion capture",
+            "humanoid policy learning"
+          ],
+          "sections": {
+            "background": "Learning to reconstruct, forecast, and imitate human-object interactions (HOI) requires 4D data that records how both the person and the object move. Existing 4D HOI datasets remain small because they rely on markers, wearable sensors, or manual annotation, making capture costly and difficult to scale.",
+            "conclusion": "FORM-HOI provides 43.6 hours of multiview stereo video covering 50 subjects and 96 everyday objects. Automatic annotations reach centimeter-level accuracy against marker-based motion capture. After retargeting to a humanoid robot in physics simulation, successful loco-manipulation policy trajectories are generated for every object. Training with the dataset improves cross-domain generalization of 4D HOI reconstruction and motion forecasting, and makes humanoid policy learning in simulation substantially more reliable.",
+            "method": "The input is multiview stereo video recording subjects interacting with objects. The core step fuses per-view predictions of vision foundation models into whole-body motion and metric 6-DoF object trajectories, then automated checks and lightweight human review flag failure segments without changing any pose. The verified improvement comes from this automatic annotation pipeline: it reaches centimeter-level accuracy against marker-based motion capture, and training with it improves cross-domain generalization of 4D HOI reconstruction and motion forecasting.",
+            "takeaways": "Given a multiview camera system and vision foundation models, the pipeline can be used to collect large-scale human-object interaction data to support humanoid loco-manipulation policy learning. In physics simulation, retargeted interactions yield successful policy trajectories for every object, but real-robot deployment still requires validation of sim-to-real transfer. Training with FORM-HOI improves cross-domain generalization of 4D HOI reconstruction and motion forecasting, but conclusions are limited to the settings reported in the material."
+          }
+        }
+      },
+      "id": "2612.15683",
+      "original_title": "FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions",
+      "original_summary": "Learning to reconstruct, forecast, and imitate human-object interactions (HOI) requires 4D data that records how both the person and the object move. Existing 4D HOI datasets, however, remain small, because they rely on markers, wearable sensors, or manual annotation. We introduce FORM-HOI, a large-scale 4D HOI dataset captured without markers or wearable sensors, with 43.6 hours of multiview stereo video of 50 subjects interacting with 96 everyday objects. An automatic pipeline annotates the recordings by fusing per-view predictions of vision foundation models into whole-body motion and metric 6-DoF object trajectories. Automated checks and a lightweight human review then flag failure segments without changing any pose. Against marker-based motion capture, the annotations reach centimeter-level accuracy. We further retarget the interactions onto a humanoid robot and learn loco-manipulation policies in physics simulation, yielding successful policy trajectories for every object. Training with FORM-HOI improves the cross-domain generalization of 4D HOI reconstruction and motion forecasting methods. It also makes humanoid policy learning substantially more reliable. Project page: https://nvidia-isaac.github.io/FORM-HOI/",
+      "url": "https://arxiv.org/abs/2612.15683v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-09T19:01:28+00:00",
+      "authors": [
+        "Daniel Zou",
+        "Shalin Jain",
+        "Xianghui Xie",
+        "Ziqiang Huang",
+        "Hang Qiu",
+        "Umar Iqbal",
+        "Jiefeng Li",
+        "Jingrui Yu",
+        "Aleksandr Efitorov",
+        "Xinghao Zhu",
+        "Huihua Zhao",
+        "Jan Kautz",
+        "Yan Chang",
+        "Soha Pouya",
+        "Stan Birchfield",
+        "Hesam Rabeti",
+        "Bowen Wen"
+      ],
+      "score": 4,
+      "versioned_id": "2612.15683v1",
+      "figure": {
+        "path": "./data/2026-12-12/figures/2612.15683.webp",
+        "caption": "Figure 2: Per-clip annotation pipeline. Given four synchronized stereo videos, a metric object mesh, and a text prompt naming the object, we annotate the person and the object separately. Detectron2 [71] and SAM [52, 7] segment the person, and SAM3D-Body [85] predicts per-view MHR [15] parameters and 2D keypoints, which are averaged in the world frame and refined by multiview fitting. Grounding DINO [35] and SAM segment the object, FoundationStereo [67] provides metric depth, and per-view FoundationPose [64] trackers are refined independently and fused at every frame. The fused pose restarts all trackers at the next frame. Automated checks and a subsequent lightweight human review mark failure segments before retargeting and physical grounding on a Unitree G1 humanoid."
+      },
+      "code_url": null,
+      "project_url": "https://nvidia-isaac.github.io/FORM-HOI/",
+      "pdf_url": "https://arxiv.org/pdf/2612.15683"
+    },
+    {
+      "title": "RoboEscape：用于诊断双系统VLA的物理密室基准",
+      "summary": "双系统机器人可能因规划器选错子目标或策略无法执行正确子目标而失败，端到端成功率无法区分二者。我们提出RoboEscape，一个在Isaac Sim中链式密室谜题的基准，移动操作机器人需发现线索和前提条件并物理执行。RoboEscape通过两种方式诊断失败：在子目标交接处用特权参考替换规划器（系统2）或执行器（系统1），并沿六个人工评定的难度轴报告成功率，而非从模型成功推导。在参考执行下，八个VLM规划器中最好的一个能逃出一个场景，但在另一个场景中没有一个能解决五个谜题中的多于一个；学习到的VLA执行器在43%到73%的谜题试验中成功。配套平台RoboEscape Dojo（RED）通过一个LeRobot和ROS 2接口驱动模拟和真实的FFW-SG2。",
+      "lede": "RoboEscape是一个在Isaac Sim中构建的物理密室基准，通过替换规划器或执行器来诊断双系统VLA的失败来源，并配套RED平台驱动模拟与真实FFW-SG2。",
+      "tags": [
+        "双系统VLA",
+        "机器人基准",
+        "物理密室"
+      ],
+      "sections": {
+        "background": "双系统VLA机器人将任务分解为规划器（系统2）选择子目标和执行器（系统1）执行动作。端到端成功无法区分失败源于规划错误还是执行错误，导致调试困难。现有基准缺乏对两种失败模式的分离诊断，且难度评估常依赖模型成功率而非人类评定。",
+        "conclusion": "在参考执行器下，八个VLM规划器中最好的一个能逃出一个场景，但在另一个场景中没有一个能解决五个谜题中的多于一个；学习到的VLA执行器在43%到73%的谜题试验中成功。这些结果在RoboEscape基准设定内表明规划与执行能力存在显著差距，且端到端成功掩盖了具体失败来源。",
+        "method": "RoboEscape在Isaac Sim中构建链式密室谜题，移动操作机器人需发现线索和前提条件并物理执行。诊断时在子目标交接处用特权参考替换规划器或执行器，从而隔离系统2或系统1的失败。成功率沿六个人工评定的难度轴报告，而非从模型成功推导。配套平台RED通过统一的LeRobot和ROS 2接口驱动模拟和真实的FFW-SG2。",
+        "takeaways": "若要在真实移动操作机器人上部署双系统VLA，需具备仿真到真实的接口（如RED）和人类评定的难度轴来诊断规划与执行失败。当前结果限于Isaac Sim和FFW-SG2平台，真机部署前需验证真实环境中的线索发现和物理交互鲁棒性。规划器在复杂谜题上的低成功率提示需改进系统2的推理与探索能力。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "RoboEscape：用于诊断双系统VLA的物理密室基准",
+          "summary": "双系统机器人可能因规划器选错子目标或策略无法执行正确子目标而失败，端到端成功率无法区分二者。我们提出RoboEscape，一个在Isaac Sim中链式密室谜题的基准，移动操作机器人需发现线索和前提条件并物理执行。RoboEscape通过两种方式诊断失败：在子目标交接处用特权参考替换规划器（系统2）或执行器（系统1），并沿六个人工评定的难度轴报告成功率，而非从模型成功推导。在参考执行下，八个VLM规划器中最好的一个能逃出一个场景，但在另一个场景中没有一个能解决五个谜题中的多于一个；学习到的VLA执行器在43%到73%的谜题试验中成功。配套平台RoboEscape Dojo（RED）通过一个LeRobot和ROS 2接口驱动模拟和真实的FFW-SG2。",
+          "lede": "RoboEscape是一个在Isaac Sim中构建的物理密室基准，通过替换规划器或执行器来诊断双系统VLA的失败来源，并配套RED平台驱动模拟与真实FFW-SG2。",
+          "tags": [
+            "双系统VLA",
+            "机器人基准",
+            "物理密室"
+          ],
+          "sections": {
+            "background": "双系统VLA机器人将任务分解为规划器（系统2）选择子目标和执行器（系统1）执行动作。端到端成功无法区分失败源于规划错误还是执行错误，导致调试困难。现有基准缺乏对两种失败模式的分离诊断，且难度评估常依赖模型成功率而非人类评定。",
+            "conclusion": "在参考执行器下，八个VLM规划器中最好的一个能逃出一个场景，但在另一个场景中没有一个能解决五个谜题中的多于一个；学习到的VLA执行器在43%到73%的谜题试验中成功。这些结果在RoboEscape基准设定内表明规划与执行能力存在显著差距，且端到端成功掩盖了具体失败来源。",
+            "method": "RoboEscape在Isaac Sim中构建链式密室谜题，移动操作机器人需发现线索和前提条件并物理执行。诊断时在子目标交接处用特权参考替换规划器或执行器，从而隔离系统2或系统1的失败。成功率沿六个人工评定的难度轴报告，而非从模型成功推导。配套平台RED通过统一的LeRobot和ROS 2接口驱动模拟和真实的FFW-SG2。",
+            "takeaways": "若要在真实移动操作机器人上部署双系统VLA，需具备仿真到真实的接口（如RED）和人类评定的难度轴来诊断规划与执行失败。当前结果限于Isaac Sim和FFW-SG2平台，真机部署前需验证真实环境中的线索发现和物理交互鲁棒性。规划器在复杂谜题上的低成功率提示需改进系统2的推理与探索能力。"
+          }
+        },
+        "en": {
+          "title": "RoboEscape: A Physical Escape-Room Benchmark for Diagnosing Dual-System VLAs",
+          "summary": "A dual-system robot can fail because its planner chose the wrong subgoal or because its policy could not execute the right one, and end-to-end success does not tell the two apart. We present RoboEscape, a benchmark of chained escape-room puzzles in Isaac Sim in which a mobile manipulator must discover clues and prerequisites and then physically act on them. RoboEscape diagnoses failures in two ways: it replaces the planner (System 2) or the executor (System 1) with a privileged reference at the subgoal handoff, and it reports success along six difficulty axes rated by humans rather than derived from model success. With execution supplied by the reference, the best of eight VLM planners escape one scenario, but none solves more than one of five puzzles in another; learned VLA executors succeed on 43% to 73% of puzzle trials. RoboEscape Dojo (RED), the accompanying platform, drives the simulated and real FFW-SG2 through one LeRobot and ROS 2 interface.",
+          "lede": "RoboEscape is a physical escape-room benchmark built in Isaac Sim that diagnoses failure sources of dual-system VLAs by substituting the planner or executor, with the RED platform driving simulated and real FFW-SG2.",
+          "tags": [
+            "Dual-System VLA",
+            "Robot Benchmark",
+            "Physical Escape Room"
+          ],
+          "sections": {
+            "background": "Dual-system VLA robots decompose tasks into a planner (System 2) that selects subgoals and an executor (System 1) that performs actions. End-to-end success cannot distinguish whether failure stems from planning or execution errors, complicating debugging. Existing benchmarks lack separated diagnosis of these two failure modes, and difficulty is often assessed by model success rather than human ratings.",
+            "conclusion": "With the reference executor, the best of eight VLM planners escapes one scenario, but none solves more than one of five puzzles in another; learned VLA executors succeed on 43% to 73% of puzzle trials. Within the RoboEscape benchmark setting, these results indicate a significant gap between planning and execution capabilities, and end-to-end success masks the specific failure source.",
+            "method": "RoboEscape builds chained escape-room puzzles in Isaac Sim, where a mobile manipulator must discover clues and prerequisites and then physically act on them. For diagnosis, it replaces the planner or executor with a privileged reference at the subgoal handoff, isolating failures of System 2 or System 1. Success is reported along six human-rated difficulty axes rather than derived from model success. The accompanying RED platform drives the simulated and real FFW-SG2 through a unified LeRobot and ROS 2 interface.",
+            "takeaways": "Deploying dual-system VLAs on real mobile manipulators requires a sim-to-real interface (e.g., RED) and human-rated difficulty axes to diagnose planning versus execution failures. Current results are limited to the Isaac Sim and FFW-SG2 platform; before real-world deployment, robustness of clue discovery and physical interaction in real environments must be validated. The low success of planners on complex puzzles suggests improving System 2 reasoning and exploration."
+          }
+        }
+      },
+      "id": "2612.14646",
+      "original_title": "RoboEscape: A Physical Escape-Room Benchmark for Diagnosing Dual-System VLAs",
+      "original_summary": "A dual-system robot can fail because its planner chose the wrong subgoal or because its policy could not execute the right one, and end-to-end success does not tell the two apart. We present RoboEscape, a benchmark of chained escape-room puzzles in Isaac Sim in which a mobile manipulator must discover clues and prerequisites and then physically act on them. RoboEscape diagnoses failures in two ways: it replaces the planner (System 2) or the executor (System 1) with a privileged reference at the subgoal handoff, and it reports success along six difficulty axes rated by humans rather than derived from model success. With execution supplied by the reference, the best of eight VLM planners escape one scenario, but none solves more than one of five puzzles in another; learned VLA executors succeed on 43% to 73% of puzzle trials. RoboEscape Dojo (RED), the accompanying platform, drives the simulated and real FFW-SG2 through one LeRobot and ROS 2 interface.",
+      "url": "https://arxiv.org/abs/2612.14646v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-09T09:34:18+00:00",
+      "authors": [
+        "Sungwoong Kim",
+        "Donghoon Kang",
+        "Jaemin Lee",
+        "Sangjun Park",
+        "Minhyeok Oh",
+        "Hoseok Lee",
+        "Jongmin Park",
+        "Taeheon Kim",
+        "Youngjae Yu"
+      ],
+      "score": 4,
+      "versioned_id": "2612.14646v1",
+      "figure": {
+        "path": "./data/2026-12-12/figures/2612.14646.webp",
+        "caption": "Figure 7: Real deployment on the AI Worker (FFW-SG2). Demonstrations collected through real-robot teleoperation and recorded as a LeRobot dataset are used to fine-tune π0.5, and the checkpoint is evaluated on the real robot. Real and simulated robots share the same LeRobot robot interface and ROS 2 topics (Sec. 4.2)."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.14646"
+    },
+    {
+      "title": "NablaEngine：面向机器人凸软接触动力学的精确梯度高效可微仿真",
+      "summary": "NablaEngine 是一个 GPU 物理引擎，针对 MuJoCo 的凸软接触动力学实现精确可微仿真。它把收敛后接触求解的隐式微分与碰撞几何的逐位重放、每个世界一个 warp 的前向计算，以及覆盖整个控制步的单一反向内核结合起来，使反向传播能对状态、控制和物理参数求精确梯度，且受支持的 MuJoCo 模型无需修改即可运行。在人形机器人基准上，前向仿真在相同 GPU、批量不超过 4096 个世界时约为 MuJoCo Warp 的 5 倍，反向耗时少于一次前向步；动力学与 float64 MuJoCo 接近，梯度与 float64 有限差分一致。这些梯度支撑了摩擦接触下的规划、人形跟踪与手内重定向策略的快速训练、接触中的轨迹修正，以及 40 个人形参数 8 秒内 0.16% 误差的系统辨识。",
+      "lede": "NablaEngine 用精确梯度打通 MuJoCo 凸软接触动力学，让规划、策略训练与系统辨识都能直接穿过接触做优化。",
+      "tags": [
+        "可微物理仿真",
+        "接触动力学",
+        "机器人学习与规划"
+      ],
+      "sections": {
+        "background": "可微仿真让机器人学习、规划与系统辨识能直接穿过动力学做优化，但接触梯度在实践中问题突出：计算昂贵，常与仿真所用接触模型不一致，接触发生前信息量低，在刚性动力学或接触切换处难以使用。这些痛点催生了平滑模型与采样方法，而 NablaEngine 试图在保留 MuJoCo 凸软接触模型的前提下给出精确梯度。",
+        "conclusion": "在人形机器人基准上，前向仿真在相同 GPU、批量至多 4096 个世界时约为 MuJoCo Warp 的 5 倍，反向传播耗时少于一次前向步。测试的接触工况中，动力学与 float64 MuJoCo 接近，梯度与 float64 有限差分一致。应用侧报告：方块搬运规划 0.6 秒优化内 90% 成功率；用梯度精修最佳采样规划器后，手内重定向误差降低 17%；单 GPU 上全身跟踪训练不到 6 分钟；人形机器人登上 0.86 米平台在 18 次试验中成功 16 次，而仅用策略为 0 次；40 个人形参数的系统辨识 8 秒内达到 0.16% 误差。",
+        "method": "输入是受支持的 MuJoCo 模型及其状态、控制和物理参数，前向计算沿用 MuJoCo 的凸软接触动力学。核心做法是对收敛后的接触求解做隐式微分，并用碰撞几何的逐位重放保证反向与正向看到同一几何，再以每个世界一个 warp 的前向通道和覆盖整个控制步的单一反向内核完成梯度计算。精确反向对状态、控制和物理参数求导，受支持的模型无需改动即可运行。已验证的改进来自这套精确梯度与工程实现的组合，而非替换接触模型；材料未给出与旧方法在同等条件下的全面对照，因此结论限于所报告的基准与设定。",
+        "takeaways": "若需要穿过摩擦接触做规划、轨迹修正或系统辨识，这套精确梯度可在单 GPU 上以较短优化时间给出可用结果，但前提是模型属于受支持的 MuJoCo 凸软接触范围。训练人形跟踪或手内重定向策略时，梯度可显著缩短训练时间，不过材料只报告了特定基准与单 GPU 设定。真机部署前仍需验证：仿真到现实的接触参数迁移、感知噪声下的梯度稳定性，以及 0.86 米平台这类任务在真实硬件上的重复成功率。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "NablaEngine：面向机器人凸软接触动力学的精确梯度高效可微仿真",
+          "summary": "NablaEngine 是一个 GPU 物理引擎，针对 MuJoCo 的凸软接触动力学实现精确可微仿真。它把收敛后接触求解的隐式微分与碰撞几何的逐位重放、每个世界一个 warp 的前向计算，以及覆盖整个控制步的单一反向内核结合起来，使反向传播能对状态、控制和物理参数求精确梯度，且受支持的 MuJoCo 模型无需修改即可运行。在人形机器人基准上，前向仿真在相同 GPU、批量不超过 4096 个世界时约为 MuJoCo Warp 的 5 倍，反向耗时少于一次前向步；动力学与 float64 MuJoCo 接近，梯度与 float64 有限差分一致。这些梯度支撑了摩擦接触下的规划、人形跟踪与手内重定向策略的快速训练、接触中的轨迹修正，以及 40 个人形参数 8 秒内 0.16% 误差的系统辨识。",
+          "lede": "NablaEngine 用精确梯度打通 MuJoCo 凸软接触动力学，让规划、策略训练与系统辨识都能直接穿过接触做优化。",
+          "tags": [
+            "可微物理仿真",
+            "接触动力学",
+            "机器人学习与规划"
+          ],
+          "sections": {
+            "background": "可微仿真让机器人学习、规划与系统辨识能直接穿过动力学做优化，但接触梯度在实践中问题突出：计算昂贵，常与仿真所用接触模型不一致，接触发生前信息量低，在刚性动力学或接触切换处难以使用。这些痛点催生了平滑模型与采样方法，而 NablaEngine 试图在保留 MuJoCo 凸软接触模型的前提下给出精确梯度。",
+            "conclusion": "在人形机器人基准上，前向仿真在相同 GPU、批量至多 4096 个世界时约为 MuJoCo Warp 的 5 倍，反向传播耗时少于一次前向步。测试的接触工况中，动力学与 float64 MuJoCo 接近，梯度与 float64 有限差分一致。应用侧报告：方块搬运规划 0.6 秒优化内 90% 成功率；用梯度精修最佳采样规划器后，手内重定向误差降低 17%；单 GPU 上全身跟踪训练不到 6 分钟；人形机器人登上 0.86 米平台在 18 次试验中成功 16 次，而仅用策略为 0 次；40 个人形参数的系统辨识 8 秒内达到 0.16% 误差。",
+            "method": "输入是受支持的 MuJoCo 模型及其状态、控制和物理参数，前向计算沿用 MuJoCo 的凸软接触动力学。核心做法是对收敛后的接触求解做隐式微分，并用碰撞几何的逐位重放保证反向与正向看到同一几何，再以每个世界一个 warp 的前向通道和覆盖整个控制步的单一反向内核完成梯度计算。精确反向对状态、控制和物理参数求导，受支持的模型无需改动即可运行。已验证的改进来自这套精确梯度与工程实现的组合，而非替换接触模型；材料未给出与旧方法在同等条件下的全面对照，因此结论限于所报告的基准与设定。",
+            "takeaways": "若需要穿过摩擦接触做规划、轨迹修正或系统辨识，这套精确梯度可在单 GPU 上以较短优化时间给出可用结果，但前提是模型属于受支持的 MuJoCo 凸软接触范围。训练人形跟踪或手内重定向策略时，梯度可显著缩短训练时间，不过材料只报告了特定基准与单 GPU 设定。真机部署前仍需验证：仿真到现实的接触参数迁移、感知噪声下的梯度稳定性，以及 0.86 米平台这类任务在真实硬件上的重复成功率。"
+          }
+        },
+        "en": {
+          "title": "NablaEngine: Efficient Differentiable Simulation with Exact Gradients of Convex Soft-Contact Dynamics for Robotics",
+          "summary": "NablaEngine is a GPU physics engine for MuJoCo's convex soft-contact dynamics that provides exact differentiable simulation. It combines implicit differentiation of the converged contact solve with bitwise replay of collision geometry, a one-warp-per-world forward pass, and a single kernel that runs the adjoint of a whole control step. The exact backward pass differentiates forward dynamics with respect to states, controls, and physical parameters, and supported MuJoCo models run unchanged. On a humanoid benchmark, forward simulation is about five times as fast as MuJoCo Warp on the same GPU at matched batch sizes up to 4,096 worlds, and the backward pass takes less time than one forward step. Dynamics closely match float64 MuJoCo across tested contact regimes, and gradients agree with float64 finite differences. These gradients enable planning through frictional contact, fast training of humanoid tracking and in-hand reorientation policies, trajectory correction through contact, and system identification of 40 humanoid parameters to 0.16% error in 8 s.",
+          "lede": "NablaEngine delivers exact gradients through MuJoCo's convex soft-contact dynamics, letting planning, policy training, and system identification optimize directly through contact.",
+          "tags": [
+            "differentiable physics simulation",
+            "contact dynamics",
+            "robot learning and planning"
+          ],
+          "sections": {
+            "background": "Differentiable simulation promises more efficient robot learning, planning, and system identification by optimizing directly through dynamics, but contact gradients are expensive to compute, are often computed for a different contact model than the one simulated, carry little information before contact, and are hard to use through stiff dynamics or contact transitions. These pain points have motivated smoothed models and sampling-based methods; NablaEngine instead targets exact gradients while retaining MuJoCo's convex soft-contact model.",
+            "conclusion": "On a humanoid benchmark, forward simulation is about five times as fast as MuJoCo Warp on the same GPU at matched batch sizes up to 4,096 worlds, and the backward pass takes less time than one forward step. Across tested contact regimes, dynamics closely match float64 MuJoCo and gradients agree with float64 finite differences. Reported applications include 90% success on cube carrying within 0.6 s of optimization, 17% lower in-hand reorientation error than the best sampling planner when refining its plans with the gradient, whole-body tracking trained in under 6 minutes on one GPU, a humanoid reaching a 0.86 m platform in 16 of 18 trials versus none for the policy alone, and 40 humanoid parameters identified to 0.16% error in 8 s.",
+            "method": "The input is a supported MuJoCo model together with states, controls, and physical parameters, and the forward computation follows MuJoCo's convex soft-contact dynamics. The core is implicit differentiation of the converged contact solve, paired with bitwise replay of collision geometry so the backward pass sees the same geometry as the forward pass, plus a one-warp-per-world forward pass and a single kernel that runs the adjoint of a whole control step. The exact backward pass differentiates with respect to states, controls, and physical parameters, and supported models run unchanged. The verified gains come from this combination of exact gradients and engineering rather than from replacing the contact model; the material does not provide a comprehensive head-to-head comparison against prior methods, so conclusions are limited to the reported benchmarks and settings.",
+            "takeaways": "When planning through frictional contact, correcting trajectories, or identifying parameters, these exact gradients can yield usable results within short optimization times on a single GPU, provided the model falls within the supported MuJoCo convex soft-contact range. For training humanoid tracking or in-hand reorientation policies, the gradients can substantially shorten training, though the material reports only specific benchmarks and a single-GPU setting. Before real-robot deployment, open questions include sim-to-real transfer of contact parameters, gradient stability under sensing noise, and repeatable success on hardware for tasks such as the 0.86 m platform climb."
+          }
+        }
+      },
+      "id": "2612.14423",
+      "original_title": "NablaEngine: Efficient Differentiable Simulation with Exact Gradients of Convex Soft-Contact Dynamics for Robotics",
+      "original_summary": "Differentiable simulation promises to make robot learning, planning and system identification more efficient by optimizing directly through dynamics. In practice, contact gradients can be expensive to compute, computed for a different contact model than the one used for simulation, uninformative before contact, and difficult to use through stiff dynamics or contact transitions. These challenges have motivated smoothed models and sampling-based methods. We introduce NablaEngine, a GPU physics engine for MuJoCo's convex soft-contact dynamics. We combine implicit differentiation of the converged contact solve with bitwise replay of collision geometry, a one-warp-per-world forward pass, and a single kernel that runs the adjoint of a whole control step. The exact backward pass differentiates the forward dynamics with respect to states, controls and physical parameters, and supported MuJoCo models run unchanged. On a humanoid benchmark, forward simulation is about five times as fast as MuJoCo Warp on the same GPU at matched batch sizes up to 4,096 worlds, and the backward pass takes less time than one forward step. Across the tested contact regimes, the dynamics closely match float64 MuJoCo and the gradients agree with float64 finite differences. These gradients enable planning through frictional contact (90% success on cube carrying within 0.6 s of optimization; 17% lower in-hand reorientation error than the best sampling planner by refining its plans with the gradient), fast training of humanoid tracking and in-hand reorientation policies (whole-body tracking in under 6 minutes on one GPU), trajectory correction through contact (a humanoid onto a 0.86 m platform in 16 of 18 trials, versus none for the policy alone), and accurate system identification (40 humanoid parameters to 0.16% error in 8 s).",
+      "url": "https://arxiv.org/abs/2612.14423v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-09T06:26:09+00:00",
+      "authors": [
+        "Weyl Lu",
+        "Shaoxiong Yao",
+        "Gao Zhu",
+        "Weijie Lai",
+        "Yubei Chen"
+      ],
+      "score": 4,
+      "versioned_id": "2612.14423v1",
+      "figure": null,
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.14423"
+    },
+    {
+      "title": "RoboExam：面向机器人组件与系统的共享任务基准",
+      "summary": "RoboExam 是一个共享任务基准与评测工具包，用同一套操作任务和评测条件，分别考察视觉语言模型（VLM，能看图并做语言推理的模型）、动作条件世界模型（ACWM，根据动作预测未来画面或结果的模型）和机器人策略，并另设真机部署评测轨道。基准包含双臂平台上的 24 个操作任务、2,400 条训练示范和 600 个共享仿真评测案例，覆盖分布内、视觉变化、语义变化、行为变化和失败恢复五种条件。作者还构建了一个混合智能体，把 VLM 推理、机器人技能执行和可选的 ACWM 预测工具组合起来，并用决策回放分析预测在系统中的作用。结果显示，VLM 智能体与机器人策略各自擅长的任务不同，视觉变化是对策略、ACWM 和混合智能体影响最大的条件；即使给定真实未来，智能体在计划失败后也很少能到达局部目标，即便在已知存在可执行修复的状态下也是如此。",
+      "lede": "一个让视觉语言模型、世界模型和机器人策略在同一批操作任务与评测条件下同台比较的基准，并揭示计划失败后的恢复仍是短板。",
+      "tags": [
+        "机器人操作基准",
+        "视觉语言模型",
+        "世界模型与策略评测"
+      ],
+      "sections": {
+        "background": "机器人智能体正把视觉语言推理、动作结果预测和机器人控制整合进交互控制回路，但这三类组件通常在不同任务和不同条件的独立基准上评测，难以比较各自的任务优势，也难以追踪组件输出如何影响最终执行。RoboExam 针对这一评测割裂问题，提出共享任务与共享评测条件的统一基准。",
+        "conclusion": "在 24 个双臂操作任务、2,400 条训练示范和 600 个共享仿真评测案例上，VLM 智能体与机器人策略在不同任务上各有优势；视觉变化是对策略、ACWM 和混合智能体影响最大的条件。决策回放进一步显示，即使提供真实未来，智能体在计划失败后也很少到达局部目标，即便该状态已知存在可执行的修复方案。真机部署由第四个评测轨道单独考察。",
+        "method": "输入是共享的双臂操作任务与五种评测条件（分布内、视觉变化、语义变化、行为变化、失败恢复），各轨道保留自己的输入格式和评价指标。VLM 轨道考察视觉语言推理，ACWM 轨道考察动作条件下的结果预测，策略轨道考察控制执行，三者使用同一批任务和评测案例以便横向对照。混合智能体把 VLM 推理、机器人技能执行和可选的 ACWM 预测工具串联起来，用于观察预测信息在系统内部如何被使用。决策回放则固定状态与未来信息，检查计划失败后的恢复行为，从而定位失败发生在预测还是修复执行环节。",
+        "takeaways": "若要在真实双臂平台上部署这类系统，需要与基准同类的操作示范数据和覆盖视觉、语义、行为变化的测试集，并单独验证失败恢复能力。混合智能体的设计说明可以把 VLM 推理、技能库和世界模型预测组合成条件判断式的工具调用流程，但材料只报告了仿真与决策回放结果，真机轨道尚未给出结论。距离真机部署还缺的验证包括：在真实传感器噪声和物体外观变化下的策略鲁棒性，以及计划失败后修复动作能否被可靠执行。上述结论仅适用于 RoboExam 报告的任务设定与五种评测条件。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "RoboExam：面向机器人组件与系统的共享任务基准",
+          "summary": "RoboExam 是一个共享任务基准与评测工具包，用同一套操作任务和评测条件，分别考察视觉语言模型（VLM，能看图并做语言推理的模型）、动作条件世界模型（ACWM，根据动作预测未来画面或结果的模型）和机器人策略，并另设真机部署评测轨道。基准包含双臂平台上的 24 个操作任务、2,400 条训练示范和 600 个共享仿真评测案例，覆盖分布内、视觉变化、语义变化、行为变化和失败恢复五种条件。作者还构建了一个混合智能体，把 VLM 推理、机器人技能执行和可选的 ACWM 预测工具组合起来，并用决策回放分析预测在系统中的作用。结果显示，VLM 智能体与机器人策略各自擅长的任务不同，视觉变化是对策略、ACWM 和混合智能体影响最大的条件；即使给定真实未来，智能体在计划失败后也很少能到达局部目标，即便在已知存在可执行修复的状态下也是如此。",
+          "lede": "一个让视觉语言模型、世界模型和机器人策略在同一批操作任务与评测条件下同台比较的基准，并揭示计划失败后的恢复仍是短板。",
+          "tags": [
+            "机器人操作基准",
+            "视觉语言模型",
+            "世界模型与策略评测"
+          ],
+          "sections": {
+            "background": "机器人智能体正把视觉语言推理、动作结果预测和机器人控制整合进交互控制回路，但这三类组件通常在不同任务和不同条件的独立基准上评测，难以比较各自的任务优势，也难以追踪组件输出如何影响最终执行。RoboExam 针对这一评测割裂问题，提出共享任务与共享评测条件的统一基准。",
+            "conclusion": "在 24 个双臂操作任务、2,400 条训练示范和 600 个共享仿真评测案例上，VLM 智能体与机器人策略在不同任务上各有优势；视觉变化是对策略、ACWM 和混合智能体影响最大的条件。决策回放进一步显示，即使提供真实未来，智能体在计划失败后也很少到达局部目标，即便该状态已知存在可执行的修复方案。真机部署由第四个评测轨道单独考察。",
+            "method": "输入是共享的双臂操作任务与五种评测条件（分布内、视觉变化、语义变化、行为变化、失败恢复），各轨道保留自己的输入格式和评价指标。VLM 轨道考察视觉语言推理，ACWM 轨道考察动作条件下的结果预测，策略轨道考察控制执行，三者使用同一批任务和评测案例以便横向对照。混合智能体把 VLM 推理、机器人技能执行和可选的 ACWM 预测工具串联起来，用于观察预测信息在系统内部如何被使用。决策回放则固定状态与未来信息，检查计划失败后的恢复行为，从而定位失败发生在预测还是修复执行环节。",
+            "takeaways": "若要在真实双臂平台上部署这类系统，需要与基准同类的操作示范数据和覆盖视觉、语义、行为变化的测试集，并单独验证失败恢复能力。混合智能体的设计说明可以把 VLM 推理、技能库和世界模型预测组合成条件判断式的工具调用流程，但材料只报告了仿真与决策回放结果，真机轨道尚未给出结论。距离真机部署还缺的验证包括：在真实传感器噪声和物体外观变化下的策略鲁棒性，以及计划失败后修复动作能否被可靠执行。上述结论仅适用于 RoboExam 报告的任务设定与五种评测条件。"
+          }
+        },
+        "en": {
+          "title": "RoboExam: A Shared-Task Benchmark for Robotic Components and Systems",
+          "summary": "RoboExam is a shared-task benchmark and evaluation toolkit that assesses vision-language models (VLMs), action-conditioned world models (ACWMs), and robot policies under the same manipulation tasks and evaluation conditions, with a fourth track for real-robot deployment. It contains 24 manipulation tasks on a dual-arm platform, 2,400 training demonstrations, and 600 shared simulation evaluation cases spanning five conditions: in-distribution, visual, semantic, and behavioral variation, and failure recovery. The authors also build a hybrid agent that combines VLM reasoning, robotic skill execution, and an optional ACWM forecasting tool, and use decision replay to study how forecasts are used inside a system. Results show that VLM agents and robot policies excel on different tasks, visual variation is the condition that most affects policies, ACWMs, and the hybrid agent, and even with ground-truth futures the agent rarely reaches the local goal after a failed plan, even at states where an executable repair is known to exist.",
+          "lede": "A benchmark that puts vision-language models, world models, and robot policies on the same manipulation tasks and evaluation conditions, revealing that recovery after a failed plan remains a weak point.",
+          "tags": [
+            "robotic manipulation benchmark",
+            "vision-language models",
+            "world models and policy evaluation"
+          ],
+          "sections": {
+            "background": "Robotic agents increasingly integrate vision-language reasoning, action-outcome prediction, and robot control into interactive control loops, yet these components are typically evaluated on separate benchmarks with different tasks and conditions. This makes it hard to compare their task-specific strengths and to trace how component outputs inform execution. RoboExam addresses this evaluation gap with shared tasks and shared evaluation conditions.",
+            "conclusion": "Across 24 dual-arm manipulation tasks, 2,400 training demonstrations, and 600 shared simulation evaluation cases, VLM agents and robot policies excel on different tasks, and visual variation is the condition that most affects policies, ACWMs, and the hybrid agent. Decision replay shows that even with ground-truth futures, the agent rarely attains the local goal after a failed plan, even at states where an executable repair is known to exist. Real-robot deployment is evaluated in a separate fourth track.",
+            "method": "The input is a shared set of dual-arm manipulation tasks under five conditions (in-distribution, visual, semantic, and behavioral variation, and failure recovery), while each track keeps its own input format and metrics. The VLM track probes vision-language reasoning, the ACWM track probes action-conditioned outcome prediction, and the policy track probes control execution, all on the same tasks and evaluation cases for cross-track comparison. The hybrid agent chains VLM reasoning, robotic skill execution, and an optional ACWM forecasting tool to observe how forecast information is used inside a system. Decision replay fixes states and future information to examine recovery after a failed plan, locating whether failure arises in prediction or in repair execution.",
+            "takeaways": "Deploying such a system on a real dual-arm platform would require manipulation demonstration data of the kind used in the benchmark and test sets covering visual, semantic, and behavioral variation, with failure recovery validated separately. The hybrid agent design suggests a conditional tool-use pipeline combining VLM reasoning, a skill library, and world-model forecasts, but the material reports only simulation and decision-replay results, with no conclusion yet from the real-robot track. Missing validation for real deployment includes policy robustness under real sensor noise and object appearance changes, and whether repair actions after a failed plan can be executed reliably. These conclusions are limited to the task settings and five evaluation conditions reported in RoboExam."
+          }
+        }
+      },
+      "id": "2612.15228",
+      "original_title": "RoboExam: A Shared-Task Benchmark for Robotic Components and Systems",
+      "original_summary": "Robotic agents increasingly integrate vision-language reasoning, action-outcome prediction, and robot control into interactive control loops. However, vision-language models (VLMs), action-conditioned world models (ACWMs), and robot policies are typically evaluated on separate benchmarks with different tasks and conditions. This makes it difficult to compare their task-specific strengths and trace how component outputs inform execution. We therefore introduce RoboExam, a benchmark and evaluation toolkit with three simulation tracks for VLM agents, ACWMs, and robot policies. The tracks share manipulation tasks and evaluation conditions while retaining track-specific inputs and metrics. RoboExam comprises 24 manipulation tasks on a dual-arm platform, 2,400 training demonstrations, and 600 shared simulation evaluation cases under five conditions: in-distribution, visual, semantic, and behavioral variation, and failure recovery. A fourth track evaluates real-robot deployment. To study how forecasts are used within a system, we build a hybrid agent combining VLM reasoning, robotic skill execution, and an optional ACWM forecasting tool. Across tracks, VLM agents and robot policies excel on different tasks, and visual variation is the condition that most affects policies, ACWMs, and the hybrid agent. Decision replay shows that even with ground-truth futures, the agent rarely attains the local goal after a failed plan, even at states where an executable repair is known to exist.",
+      "url": "https://arxiv.org/abs/2612.15228v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-09T16:17:02+00:00",
+      "authors": [
+        "Weimin Ouyang",
+        "Jixian Wu",
+        "Ziyi Wang",
+        "Yi Zhang",
+        "Xiaobao Wei",
+        "Hao Jiang",
+        "Bohua Zhang",
+        "Yichen Guo",
+        "Sixiang Chen",
+        "Zhimo Song",
+        "Shilong Zou",
+        "Haoran Li",
+        "Yang Ding",
+        "Meihao Fan",
+        "Tinghao Wang",
+        "Zhiyuan Qin",
+        "Xiaozhu Ju",
+        "Jian Tang",
+        "Shanghang Zhang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.15228v1",
+      "figure": {
+        "path": "./data/2026-12-12/figures/2612.15228.webp",
+        "caption": "Figure 1: Task coverage and scene design. The circular chart shows mean ID duration and overlapping capability tags; the gallery groups all 24 tasks by their requirements. Full mapping and conditional tags: Sec. A.1."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.15228"
+    },
+    {
+      "title": "DexCoRe：基于离线手-物交互的纯手部灵巧重定向",
+      "summary": "DexCoRe 提出一种仅依赖手部观测的灵巧手重定向方法：它先用带接触记忆的交互图，从仿真手套驱动的抓取中离线生成接触一致的人手-机器人手配对，再训练一个结构化纯手部预测器，并在 CPU 上以 0.99ms 完成带约束的运动学解码。在初步的未见物体评测中，该方法在多数姿态、接触和控制指标上优于 DexPilot 与 GeoRT，并接近一个物体感知参考方法；在三项真实任务（拧瓶盖、分离嵌套杯、手中转笔再抓取）中，平均成功率从 DexPilot 的 50.0% 和 GeoRT 的 48.3% 提升到 88.3%，且超时封顶的完成时间更短。",
+      "lede": "DexCoRe 用离线接触一致的手-物配对监督纯手部重定向器，在未见物体评测中接近物体感知方法，并把三项真实任务的平均成功率提升到 88.3%。",
+      "tags": [
+        "灵巧手重定向",
+        "遥操作",
+        "手-物交互"
+      ],
+      "sections": {
+        "background": "灵巧手遥操作需要弥合人手与机器人手之间的形态差异，而两者之间通常不存在标准对应关系。纯手部重定向器易于部署，但不能可靠保持交互几何；物体感知方法能锚定接触，却依赖运行时物体感知，在精度抓取场景中代价较高。作者据此假设：用离线生成的接触一致配对来监督纯手部重定向器，可提升对未见物体的交互保真度，并缩小与物体感知方法的差距。",
+        "conclusion": "在初步的未见物体评测中，DexCoRe 在多数姿态、接触和控制指标上超过 DexPilot 与 GeoRT，并接近物体感知参考方法。三项真实任务中，平均成功率由 DexPilot 的 50.0%、GeoRT 的 48.3% 提升至 88.3%，超时封顶的完成时间也更短。这些结果支持离线接触一致监督能改善纯手部重定向的交互保真度，但结论限于材料报告的评测设定与任务范围。",
+        "method": "输入是纯手部观测，不依赖运行时物体感知。方法先在仿真中由手套驱动抓取，利用带接触记忆的交互图离线生成接触一致的人手-机器人手配对，作为监督信号。随后训练一个结构化的纯手部预测器，并用带约束的运动学解码输出机器人手姿态，在 CPU 上耗时 0.99ms。已验证的改进来自离线接触一致配对监督与约束解码的结合；材料未提供与旧方法在相同条件下的消融对照，因此其设计动机是保持交互几何而不引入运行时物体感知。",
+        "takeaways": "在需要精度抓取的遥操作场景中，例如拧瓶盖、分离嵌套杯或手中转笔再抓取，若已有手套驱动仿真数据与目标机器人手模型，可尝试用离线接触一致配对训练纯手部重定向器。部署需要能实时采集人手姿态的输入设备，以及可在 CPU 上低延迟运行的推理与运动学解码。距离更广泛的真机部署，仍需在更多物体类别、不同机器人手形态和长期运行条件下验证泛化性与稳定性；现有成功率结论仅限材料报告的三项任务与评测设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "DexCoRe：基于离线手-物交互的纯手部灵巧重定向",
+          "summary": "DexCoRe 提出一种仅依赖手部观测的灵巧手重定向方法：它先用带接触记忆的交互图，从仿真手套驱动的抓取中离线生成接触一致的人手-机器人手配对，再训练一个结构化纯手部预测器，并在 CPU 上以 0.99ms 完成带约束的运动学解码。在初步的未见物体评测中，该方法在多数姿态、接触和控制指标上优于 DexPilot 与 GeoRT，并接近一个物体感知参考方法；在三项真实任务（拧瓶盖、分离嵌套杯、手中转笔再抓取）中，平均成功率从 DexPilot 的 50.0% 和 GeoRT 的 48.3% 提升到 88.3%，且超时封顶的完成时间更短。",
+          "lede": "DexCoRe 用离线接触一致的手-物配对监督纯手部重定向器，在未见物体评测中接近物体感知方法，并把三项真实任务的平均成功率提升到 88.3%。",
+          "tags": [
+            "灵巧手重定向",
+            "遥操作",
+            "手-物交互"
+          ],
+          "sections": {
+            "background": "灵巧手遥操作需要弥合人手与机器人手之间的形态差异，而两者之间通常不存在标准对应关系。纯手部重定向器易于部署，但不能可靠保持交互几何；物体感知方法能锚定接触，却依赖运行时物体感知，在精度抓取场景中代价较高。作者据此假设：用离线生成的接触一致配对来监督纯手部重定向器，可提升对未见物体的交互保真度，并缩小与物体感知方法的差距。",
+            "conclusion": "在初步的未见物体评测中，DexCoRe 在多数姿态、接触和控制指标上超过 DexPilot 与 GeoRT，并接近物体感知参考方法。三项真实任务中，平均成功率由 DexPilot 的 50.0%、GeoRT 的 48.3% 提升至 88.3%，超时封顶的完成时间也更短。这些结果支持离线接触一致监督能改善纯手部重定向的交互保真度，但结论限于材料报告的评测设定与任务范围。",
+            "method": "输入是纯手部观测，不依赖运行时物体感知。方法先在仿真中由手套驱动抓取，利用带接触记忆的交互图离线生成接触一致的人手-机器人手配对，作为监督信号。随后训练一个结构化的纯手部预测器，并用带约束的运动学解码输出机器人手姿态，在 CPU 上耗时 0.99ms。已验证的改进来自离线接触一致配对监督与约束解码的结合；材料未提供与旧方法在相同条件下的消融对照，因此其设计动机是保持交互几何而不引入运行时物体感知。",
+            "takeaways": "在需要精度抓取的遥操作场景中，例如拧瓶盖、分离嵌套杯或手中转笔再抓取，若已有手套驱动仿真数据与目标机器人手模型，可尝试用离线接触一致配对训练纯手部重定向器。部署需要能实时采集人手姿态的输入设备，以及可在 CPU 上低延迟运行的推理与运动学解码。距离更广泛的真机部署，仍需在更多物体类别、不同机器人手形态和长期运行条件下验证泛化性与稳定性；现有成功率结论仅限材料报告的三项任务与评测设定。"
+          }
+        },
+        "en": {
+          "title": "DexCoRe: Hand-Only Dexterous Retargeting from Offline Hand--Object Interactions",
+          "summary": "DexCoRe presents a hand-only dexterous retargeting method: it first generates contact-consistent human-to-robot hand pairs offline from simulated glove-driven grasps using interaction graphs with contact memory, then trains a structured hand-only predictor with constrained kinematic decoding that runs at 0.99ms on CPU. In preliminary unseen-object evaluation, it outperforms DexPilot and GeoRT on most posture, contact, and control metrics while approaching an object-aware reference. Across three real-world tasks (cap unscrewing, nested-cup separation, and in-hand pen regrasp), it raises mean success from 50.0% for DexPilot and 48.3% for GeoRT to 88.3%, with shorter timeout-capped completion times.",
+          "lede": "DexCoRe supervises a hand-only retargeter with offline contact-consistent hand-object pairs, approaching object-aware methods on unseen objects and raising mean success to 88.3% across three real-world tasks.",
+          "tags": [
+            "dexterous retargeting",
+            "teleoperation",
+            "hand-object interaction"
+          ],
+          "sections": {
+            "background": "Dexterous-hand teleoperation must bridge morphological differences between human and robot hands, for which no canonical correspondence generally exists. Hand-only retargeters are practical to deploy but do not reliably preserve interaction geometry, whereas object-aware methods anchor contacts at the cost of runtime object perception, which is costly in precision grasping. The authors hypothesize that supervising a hand-only retargeter with offline contact-consistent pairs improves unseen-object interaction fidelity and narrows the gap to object-aware methods.",
+            "conclusion": "In preliminary unseen-object evaluation, DexCoRe outperforms DexPilot and GeoRT on most posture, contact, and control metrics and approaches an object-aware reference. Across three real-world tasks, mean success rises from 50.0% for DexPilot and 48.3% for GeoRT to 88.3%, with shorter timeout-capped completion times. These results support that offline contact-consistent supervision improves the interaction fidelity of hand-only retargeting, but the conclusions are limited to the evaluation settings and tasks reported in the material.",
+            "method": "The input is hand-only observation, without runtime object perception. The method first uses glove-driven grasps in simulation to generate contact-consistent human-to-robot hand pairs offline via interaction graphs with contact memory, which serve as supervision. It then trains a structured hand-only predictor and applies constrained kinematic decoding to output robot-hand poses at 0.99ms on CPU. The validated improvement comes from combining offline contact-consistent pair supervision with constrained decoding; the material provides no ablation against prior methods under identical conditions, so the design motivation is to preserve interaction geometry without runtime object perception.",
+            "takeaways": "In teleoperation scenarios requiring precision grasping, such as cap unscrewing, nested-cup separation, or in-hand pen regrasp, a hand-only retargeter can be trained with offline contact-consistent pairs if glove-driven simulation data and a target robot-hand model are available. Deployment requires an input device that captures human hand poses in real time, plus inference and kinematic decoding that run with low latency on CPU. Broader real-world deployment still needs validation of generalization and stability across more object categories, different robot-hand morphologies, and long-running conditions; the reported success rates are limited to the three tasks and evaluation settings in the material."
+          }
+        }
+      },
+      "id": "2612.14623",
+      "original_title": "DexCoRe: Hand-Only Dexterous Retargeting from Offline Hand--Object Interactions",
+      "original_summary": "Dexterous-hand teleoperation must bridge morphological differences between human and robot hands, which generally lack a canonical correspondence. Hand-only retargeters are practical to deploy but do not reliably preserve interaction geometry, whereas object-aware methods anchor contacts at the cost of runtime object perception. In precision grasping, we hypothesize that supervising a hand-only retargeter with offline contact-consistent pairs improves unseen-object interaction fidelity over existing baselines, narrows the gap to object-aware methods, and supports live teleoperation. We present DexCoRe, which generates these pairs offline from simulated glove-driven grasps via interaction graphs with contact memory, and runs a structured hand-only predictor with constrained kinematic decoding at 0.99ms on CPU. In preliminary unseen-object evaluation, DexCoRe outperforms DexPilot and GeoRT on most posture, contact, and control metrics while approaching an object-aware reference. Across three real-world tasks (cap unscrewing, nested-cup separation, and in-hand pen regrasp), it raises mean success from 50.0% for DexPilot and 48.3% for GeoRT to 88.3% with shorter timeout-capped completion times.",
+      "url": "https://arxiv.org/abs/2612.14623v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-09T09:17:47+00:00",
+      "authors": [
+        "Kai Miao",
+        "Jiayun Li",
+        "Bihui Yin",
+        "Yilin Mo"
+      ],
+      "score": 4,
+      "versioned_id": "2612.14623v1",
+      "figure": {
+        "path": "./data/2026-12-12/figures/2612.14623.webp",
+        "caption": "Fig. 2: Overview of DexCoRe. (1) Glove-driven simulation records keypoints and object poses; (2) offline interaction-graph retargeting with contact anchors generates references; (3) five finger networks and a pinch network predict geometric targets, decoded by (4) a constrained QP into joint commands."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.14623"
+    },
+    {
+      "title": "基于应变建模的高可变形动态机器人接触力学",
+      "summary": "针对高可变形动态机器人的接触仿真难题，提出基于几何可变应变（GVS）的模块化接触力学框架，在SoRoSim++中实现两种速度级接触求解器，基准测试中两求解器结果差异在杆长的4%以内，运行速度达实时的2.4至12.3倍，并在混合软刚体机械臂上与实验对比，标记点均方根误差为机器人长度的2.5%。",
+      "lede": "高可变形动态机器人的接触仿真长期缺乏兼顾精度与效率的工具，本文用应变基降阶模型把刚体接触求解器引入混合软刚体机器人，并在真机上验证了摩擦接触精度。",
+      "tags": [
+        "软体机器人",
+        "接触力学",
+        "降阶建模"
+      ],
+      "sections": {
+        "background": "软体机器人常需在快速、大变形条件下进行安全自适应物理交互，但现有接触力学主要面向刚体动力学，对高可变形动态机器人的接触仿真仍缺乏准确高效的方法。混合软刚体机器人同时包含软连续体与刚性关节，其碰撞检测与接触求解难以直接复用刚体机器人中成熟的算法，成为仿真与真机部署之间的关键瓶颈。",
+        "conclusion": "在包含冲击、自接触、抓取和摩擦矩的基准测试中，基于非线性互补问题（NCP）与基于柔顺模型的两种求解器结果差异在杆长的4%以内，运行速度达到实时的2.4至12.3倍，并与离散Cosserat杆仿真器进行了对比。在由Franka机械臂与长度控制腱驱动连续体机器人组成的混合软刚体串联机器人摩擦接触平面实验中，仿真与实测的标记点均方根误差为机器人长度的2.5%。",
+        "method": "输入为混合软刚体机器人的几何与物理参数，采用几何可变应变（GVS）这一几何精确的应变基降阶模型描述软杆的大变形。核心步骤是对每根杆做拉格朗日凸分解，使刚体机器人中的碰撞检测与接触求解器可直接应用于混合机器人。接触在速度层求解，可选用非线性互补问题（NCP）或由强凸优化求解的柔顺模型，两者均考虑滚动与自旋阻力。两种求解器均采用隐式-显式时间积分，并处理闭链、坐标控制关节、关节限位和长度控制缆绳等约束。已验证的改进来自GVS降阶建模与刚体接触求解器的模块化结合，以及速度层接触求解对动态大变形交互的适配。",
+        "takeaways": "该框架可服务于混合软刚体夹爪、柔性腿四足机器人和双臂操作可变形线性物体等场景，但需具备GVS建模能力与SoRoSim++物理引擎环境。若要在真机部署，还需在更多接触模式与真实传感器噪声下验证求解器的实时性与精度，当前实测仅覆盖Franka机械臂加腱驱动连续体机器人与平面摩擦接触这一设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "基于应变建模的高可变形动态机器人接触力学",
+          "summary": "针对高可变形动态机器人的接触仿真难题，提出基于几何可变应变（GVS）的模块化接触力学框架，在SoRoSim++中实现两种速度级接触求解器，基准测试中两求解器结果差异在杆长的4%以内，运行速度达实时的2.4至12.3倍，并在混合软刚体机械臂上与实验对比，标记点均方根误差为机器人长度的2.5%。",
+          "lede": "高可变形动态机器人的接触仿真长期缺乏兼顾精度与效率的工具，本文用应变基降阶模型把刚体接触求解器引入混合软刚体机器人，并在真机上验证了摩擦接触精度。",
+          "tags": [
+            "软体机器人",
+            "接触力学",
+            "降阶建模"
+          ],
+          "sections": {
+            "background": "软体机器人常需在快速、大变形条件下进行安全自适应物理交互，但现有接触力学主要面向刚体动力学，对高可变形动态机器人的接触仿真仍缺乏准确高效的方法。混合软刚体机器人同时包含软连续体与刚性关节，其碰撞检测与接触求解难以直接复用刚体机器人中成熟的算法，成为仿真与真机部署之间的关键瓶颈。",
+            "conclusion": "在包含冲击、自接触、抓取和摩擦矩的基准测试中，基于非线性互补问题（NCP）与基于柔顺模型的两种求解器结果差异在杆长的4%以内，运行速度达到实时的2.4至12.3倍，并与离散Cosserat杆仿真器进行了对比。在由Franka机械臂与长度控制腱驱动连续体机器人组成的混合软刚体串联机器人摩擦接触平面实验中，仿真与实测的标记点均方根误差为机器人长度的2.5%。",
+            "method": "输入为混合软刚体机器人的几何与物理参数，采用几何可变应变（GVS）这一几何精确的应变基降阶模型描述软杆的大变形。核心步骤是对每根杆做拉格朗日凸分解，使刚体机器人中的碰撞检测与接触求解器可直接应用于混合机器人。接触在速度层求解，可选用非线性互补问题（NCP）或由强凸优化求解的柔顺模型，两者均考虑滚动与自旋阻力。两种求解器均采用隐式-显式时间积分，并处理闭链、坐标控制关节、关节限位和长度控制缆绳等约束。已验证的改进来自GVS降阶建模与刚体接触求解器的模块化结合，以及速度层接触求解对动态大变形交互的适配。",
+            "takeaways": "该框架可服务于混合软刚体夹爪、柔性腿四足机器人和双臂操作可变形线性物体等场景，但需具备GVS建模能力与SoRoSim++物理引擎环境。若要在真机部署，还需在更多接触模式与真实传感器噪声下验证求解器的实时性与精度，当前实测仅覆盖Franka机械臂加腱驱动连续体机器人与平面摩擦接触这一设定。"
+          }
+        },
+        "en": {
+          "title": "Contact Mechanics of Highly Deformable and Dynamic Robots via Strain-Based Modeling",
+          "summary": "To address contact simulation for highly deformable and dynamic robots, a modular contact mechanics framework based on the Geometric Variable Strain (GVS) approach is presented and implemented in SoRoSim++. Two velocity-level contact solvers agree within 4% of the rod length on benchmarks, run 2.4 to 12.3 times faster than real time, and achieve an RMS marker error of 2.5% of the robot length against an experiment on a hybrid soft-rigid serial robot.",
+          "lede": "Contact simulation for highly deformable and dynamic robots has long lacked tools balancing accuracy and efficiency; this work brings rigid-body contact solvers into hybrid soft-rigid robots via strain-based reduced-order modeling and validates frictional contact accuracy on real hardware.",
+          "tags": [
+            "Soft Robotics",
+            "Contact Mechanics",
+            "Reduced-Order Modeling"
+          ],
+          "sections": {
+            "background": "Soft robots often require safe and adaptive physical interaction under fast, highly dynamic motions with large deformations, yet contact mechanics has matured mainly for rigid-body dynamics, leaving accurate and efficient simulation of such interactions for highly deformable and dynamic robots an open problem. Hybrid soft-rigid robots combine soft continua with rigid joints, and their collision detection and contact resolution cannot directly reuse mature rigid-body robotics algorithms, forming a key bottleneck between simulation and real-world deployment.",
+            "conclusion": "On benchmarks with impacts, self-contact, grasping, and frictional moments, the two solvers based on a Nonlinear Complementarity Problem (NCP) and on a compliant model agree within 4% of the rod length, run 2.4 to 12.3 times faster than real time, and are compared with a discretized Cosserat rod simulator. In an experiment on a hybrid soft-rigid serial robot, a Franka arm with a length-controlled tendon-driven continuum robot in frictional contact with a plane, the simulation achieves an RMS marker error of 2.5% of the robot length.",
+            "method": "The input is the geometric and physical parameters of a hybrid soft-rigid robot, described by the Geometric Variable Strain (GVS) approach, a geometrically exact strain-based reduced-order model for large deformations of soft rods. A Lagrangian convex decomposition of each rod lets collision detection and contact solvers from rigid-body robotics apply directly to hybrid robots. Contact is resolved at the velocity level, either as a Nonlinear Complementarity Problem (NCP) or with a compliant model solved by strongly convex optimization, both including rolling and spin resistance. Both solvers use implicit-explicit time integration and handle constraints such as closed chains, coordinate-controlled joints, joint limits, and length-controlled cables. The validated improvement comes from the modular combination of GVS reduced-order modeling with rigid-body contact solvers and from velocity-level contact resolution suited to dynamic large-deformation interaction.",
+            "takeaways": "The framework can serve scenarios such as hybrid soft-rigid grippers, quadrupeds with flexible legs, and dual-arm manipulation of deformable linear objects, conditional on GVS modeling capability and the SoRoSim++ physics engine environment. For real-world deployment, real-time performance and accuracy still need validation under more contact modes and realistic sensor noise; the current experimental validation is limited to a Franka arm with a tendon-driven continuum robot in frictional contact with a plane."
+          }
+        }
+      },
+      "id": "2612.15202",
+      "original_title": "Contact Mechanics of Highly Deformable and Dynamic Robots via Strain-Based Modeling",
+      "original_summary": "Safe and adaptive physical interaction is one of the defining principles of soft robotics. These interactions often involve fast, highly dynamic motions with large deformations. While contact mechanics has matured for rigid-body dynamics, simulating such interactions accurately and efficiently for highly deformable and dynamic robots remains an open problem. We present a modular contact mechanics framework for hybrid soft-rigid robots based on the Geometric Variable Strain (GVS) approach, a geometrically exact, strain-based reduced-order model. Combined with GVS, a Lagrangian convex decomposition of each rod lets the collision detection and contact solvers of rigid-body robotics apply directly to hybrid robots. Contact is resolved at the velocity level, either as a Nonlinear Complementarity Problem (NCP) or with a compliant model solved by strongly convex optimization, both with rolling and spin resistance. Both solvers use implicit-explicit time integration and handle constraints such as closed chains, coordinate-controlled joints, joint limits, and length-controlled cables. The framework is implemented in SoRoSim++, an open-source C++ physics engine for soft robots (https://github.com/GVSRobotics/sorosimpp). On benchmarks with impacts, self-contact, grasping, and frictional moments, the two solvers agree within 4% of the rod length, run 2.4 to 12.3 times faster than real time, and are compared with a discretized Cosserat rod simulator. To demonstrate practical applications, we apply the framework to a hybrid soft-rigid gripper, a quadruped with flexible legs, and dual-arm manipulation of a deformable linear object. Finally, the simulation is compared with an experiment on a hybrid soft-rigid serial robot (a Franka arm with a length-controlled tendon-driven continuum robot) in frictional contact with a plane, with an RMS marker error of 2.5% of the robot length.",
+      "url": "https://arxiv.org/abs/2612.15202v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-09T15:56:28+00:00",
+      "authors": [
+        "Anup Teejo Mathew",
+        "Anees Peringal",
+        "Daniele Caradonna",
+        "Fathinah Asma Izzati",
+        "Vincent Lebastard",
+        "Frederic Boyer",
+        "Federico Renda"
+      ],
+      "score": 4,
+      "versioned_id": "2612.15202v1",
+      "figure": {
+        "path": "./data/2026-12-12/figures/2612.15202.webp",
+        "caption": "Figure 16: Comparison with the experiment on the hybrid soft-rigid serial robot in contact with a plane. (a) Experiment and simulation from the same viewpoint, with the simulated normal (blue) and friction (orange) forces, taut (red) and slack (black) tendons, and measured (green) and simulated (black) markers. (b) Measured (solid) and simulated (dashed) distances ‖𝒓m1‖ and ‖𝒓m2‖, with the RMS marker error of each phase in % of L; the triangles mark the snapshots in (a)."
+      },
+      "attention": {
+        "github_stars": 11,
+        "github_url": "https://github.com/gvsrobotics/sorosimpp"
+      },
+      "code_url": "https://github.com/GVSRobotics/sorosimpp",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.15202"
+    },
+    {
+      "title": "Prompt2Fly：面向自主空中运输的大语言模型与视觉语言行为树框架",
+      "summary": "Prompt2Fly 是一个分层框架，把大语言模型（LLM，负责语言理解与任务规划）和视觉语言模型（VLM，负责看图理解与导航）结合起来，将自然语言指令翻译成可执行的空中吊挂载荷运输任务，并使用机器人第一视角观测。LLM 依据经过验证的空中运输行为生成反应式行为树，同时提取任务相关上下文来约束 VLM 导航技能。作者在缆绳吊挂载荷运输场景中，用机载相机和磁吸拾取机构开展大量真机实验，系统能在多种环境和任务规格下识别并运输载荷。据作者所知，这是首个用视觉语言实现吊挂载荷空中机器人自主运输的系统。",
+      "lede": "Prompt2Fly 用 LLM 生成行为树、用 VLM 做导航，让吊挂载荷空中机器人听懂自然语言并自主完成运输，已在真机多环境实验中验证。",
+      "tags": [
+        "空中运输",
+        "视觉语言模型",
+        "行为树"
+      ],
+      "sections": {
+        "background": "空中机器人适合在安全攸关场景中高效运送包裹，但长时序任务的可靠执行需要与人类监督者有效协作。实现这种共享自主，需要自然语言沟通、可解释的任务分解，以及对安全攸关决策的显式人工监督机制。吊挂载荷运输中，欠驱动且相互耦合的载荷动力学带来多重挑战，现有方法难以把自然语言指令稳定地落到可执行、可监督的飞行任务上。",
+        "conclusion": "作者在缆绳吊挂载荷运输上验证了 Prompt2Fly，通过机载相机和磁吸拾取机构开展大量真机实验。系统能在多种环境和不同任务规格下识别并运输载荷。据作者所知，这是首个展示基于视觉语言的吊挂载荷空中机器人自主运输的系统。材料未报告具体成功率、误差或对比基线数值，因此不能据此宣称优于旧方法。",
+        "method": "输入是操作者的自然语言指令和机器人第一视角图像观测。LLM 负责把指令转成反应式行为树，行为树的节点来自经过验证的空中运输行为库，同时提取任务相关上下文。该上下文用于约束 VLM 驱动的导航技能，让预训练模型的语义推理与泛化能力同成熟规划控制算法的可解释性和模块化结合。执行阶段由行为树组织拾取、运输等动作，在吊挂载荷动力学下完成长时序任务。已验证的改进来自真机实验中多环境、多任务规格下的载荷识别与运输，而非与旧方法的受控对比。",
+        "takeaways": "在仓储搬运、户外包裹投送等场景，若已有自然语言任务接口和机载相机，可设想用该框架把指令转成可监督的飞行行为树。落地需要机载计算支持 LLM/VLM 推理、磁吸或类似拾取机构，以及经过验证的运输行为库。距离真机部署仍缺安全攸关决策的人工接管验证、失败恢复测试和更多载荷与环境的泛化评估；现有结论仅限材料报告的吊挂载荷真机设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Prompt2Fly：面向自主空中运输的大语言模型与视觉语言行为树框架",
+          "summary": "Prompt2Fly 是一个分层框架，把大语言模型（LLM，负责语言理解与任务规划）和视觉语言模型（VLM，负责看图理解与导航）结合起来，将自然语言指令翻译成可执行的空中吊挂载荷运输任务，并使用机器人第一视角观测。LLM 依据经过验证的空中运输行为生成反应式行为树，同时提取任务相关上下文来约束 VLM 导航技能。作者在缆绳吊挂载荷运输场景中，用机载相机和磁吸拾取机构开展大量真机实验，系统能在多种环境和任务规格下识别并运输载荷。据作者所知，这是首个用视觉语言实现吊挂载荷空中机器人自主运输的系统。",
+          "lede": "Prompt2Fly 用 LLM 生成行为树、用 VLM 做导航，让吊挂载荷空中机器人听懂自然语言并自主完成运输，已在真机多环境实验中验证。",
+          "tags": [
+            "空中运输",
+            "视觉语言模型",
+            "行为树"
+          ],
+          "sections": {
+            "background": "空中机器人适合在安全攸关场景中高效运送包裹，但长时序任务的可靠执行需要与人类监督者有效协作。实现这种共享自主，需要自然语言沟通、可解释的任务分解，以及对安全攸关决策的显式人工监督机制。吊挂载荷运输中，欠驱动且相互耦合的载荷动力学带来多重挑战，现有方法难以把自然语言指令稳定地落到可执行、可监督的飞行任务上。",
+            "conclusion": "作者在缆绳吊挂载荷运输上验证了 Prompt2Fly，通过机载相机和磁吸拾取机构开展大量真机实验。系统能在多种环境和不同任务规格下识别并运输载荷。据作者所知，这是首个展示基于视觉语言的吊挂载荷空中机器人自主运输的系统。材料未报告具体成功率、误差或对比基线数值，因此不能据此宣称优于旧方法。",
+            "method": "输入是操作者的自然语言指令和机器人第一视角图像观测。LLM 负责把指令转成反应式行为树，行为树的节点来自经过验证的空中运输行为库，同时提取任务相关上下文。该上下文用于约束 VLM 驱动的导航技能，让预训练模型的语义推理与泛化能力同成熟规划控制算法的可解释性和模块化结合。执行阶段由行为树组织拾取、运输等动作，在吊挂载荷动力学下完成长时序任务。已验证的改进来自真机实验中多环境、多任务规格下的载荷识别与运输，而非与旧方法的受控对比。",
+            "takeaways": "在仓储搬运、户外包裹投送等场景，若已有自然语言任务接口和机载相机，可设想用该框架把指令转成可监督的飞行行为树。落地需要机载计算支持 LLM/VLM 推理、磁吸或类似拾取机构，以及经过验证的运输行为库。距离真机部署仍缺安全攸关决策的人工接管验证、失败恢复测试和更多载荷与环境的泛化评估；现有结论仅限材料报告的吊挂载荷真机设定。"
+          }
+        },
+        "en": {
+          "title": "Prompt2Fly: An LLM and Vision-Language Behavior Tree Framework for Autonomous Aerial Transportation",
+          "summary": "Prompt2Fly is a hierarchical framework that combines large language models (LLMs, for language understanding and task planning) with vision-language models (VLMs, for visual understanding and navigation) to translate natural-language commands into executable aerial payload-transportation missions using egocentric robot observations. The LLM generates reactive behavior trees grounded in validated aerial transportation behaviors while extracting task-relevant context to condition VLM-based navigation skills. The authors demonstrate Prompt2Fly on cable-suspended payload transportation with extensive real-world experiments using onboard cameras and a magnetic pickup mechanism; the system identifies and transports payloads in various environments and under different task specifications. To the best of their knowledge, it is the first system to demonstrate vision-language-based autonomous payload transportation using slung-load aerial robots.",
+          "lede": "Prompt2Fly uses an LLM to generate behavior trees and a VLM for navigation, letting a slung-load aerial robot follow natural-language commands and transport payloads autonomously, validated in real-world multi-environment experiments.",
+          "tags": [
+            "aerial transportation",
+            "vision-language models",
+            "behavior trees"
+          ],
+          "sections": {
+            "background": "Aerial robots are versatile platforms for efficient package transportation in safety-critical scenarios, but reliable long-horizon mission execution requires effective collaboration with human supervisors. Shared autonomy for these aerial systems needs natural-language communication, interpretable task decomposition, and explicit mechanisms for human oversight of safety-critical decisions. Cable-suspended payload transportation adds underactuated and coupled payload dynamics, making it hard to ground natural-language commands in executable, superviseable flight missions.",
+            "conclusion": "The authors validate Prompt2Fly on cable-suspended payload transportation through extensive real-world experiments using onboard cameras and a magnetic pickup mechanism. The system identifies and transports payloads in various environments and under different task specifications. To the best of their knowledge, this is the first system to demonstrate vision-language-based autonomous payload transportation using slung-load aerial robots. The material reports no success rates, error figures, or baseline comparisons, so no claim of superiority over prior methods can be made.",
+            "method": "The inputs are natural-language operator commands and egocentric robot image observations. An LLM turns commands into reactive behavior trees whose nodes come from a validated library of aerial transportation behaviors, while extracting task-relevant context. That context conditions VLM-based navigation skills, combining the semantic reasoning and generalization of pretrained models with the interpretability and modularity of established planning and control algorithms. Execution is organized by the behavior tree to perform pickup and transport under slung-load dynamics over long horizons. The demonstrated improvement comes from real-world payload identification and transport across environments and task specifications, not from a controlled comparison against prior methods.",
+            "takeaways": "In scenarios such as warehouse handling or outdoor parcel delivery, given a natural-language task interface and onboard cameras, the framework could in principle turn commands into superviseable flight behavior trees. Deployment requires onboard compute for LLM/VLM inference, a magnetic or similar pickup mechanism, and a validated behavior library. Before real-world deployment, validation is still missing for human takeover of safety-critical decisions, failure-recovery testing, and generalization across more payloads and environments; reported conclusions are limited to the slung-load real-world setting in the material."
+          }
+        }
+      },
+      "id": "2612.15907",
+      "original_title": "Prompt2Fly: An LLM and Vision-Language Behavior Tree Framework for Autonomous Aerial Transportation",
+      "original_summary": "Aerial robots are versatile platforms for efficient package transportation in safety-critical scenarios, but reliable long-horizon mission execution requires effective collaboration with human supervisors. Enabling shared autonomy for these aerial systems requires natural-language communication, interpretable task decomposition, and explicit mechanisms for human oversight of safety-critical decisions. To address these challenges, we present Prompt2Fly, a hierarchical framework that combines large language models (LLMs) and vision-language models (VLMs) to translate natural-language commands into executable aerial payload-transportation missions using egocentric robot observations. Prompt2Fly employs an LLM to generate reactive behavior trees grounded in validated aerial transportation behaviors, while extracting task-relevant context to condition VLM-based navigation skills. This architecture combines the semantic reasoning and generalization capabilities of pretrained models with the interpretability and modularity of established planning and control algorithms. We demonstrate Prompt2Fly on cable-suspended payload transportation, where the system's underactuated and coupled payload dynamics introduce multiple challenges. We validate the framework through extensive real-world experiments using onboard cameras and a magnetic pickup mechanism. The system identifies and transports payloads in various environments and under different task specifications. To the best of our knowledge, Prompt2Fly is the first system to demonstrate vision-language-based autonomous payload transportation using slung-load aerial robots.",
+      "url": "https://arxiv.org/abs/2612.15907v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-09T23:39:12+00:00",
+      "authors": [
+        "Miguel Gil-Castilla",
+        "Mrunal Sarvaiya",
+        "Guillermo Heredia",
+        "Anibal Ollero",
+        "Giuseppe Loianno"
+      ],
+      "score": 4,
+      "versioned_id": "2612.15907v1",
+      "figure": {
+        "path": "./data/2026-12-12/figures/2612.15907.webp",
+        "caption": "Figure 4: A long-range payload transportation mission demonstrating the zero-shot deployment of Prompt2Fly. The operator prompt, shown on the left, instructs the robot to locate the red box next to the ladder and transport it to the specified destination. Sequential snapshots of the experiment are shown on the right."
+      },
+      "code_url": null,
+      "project_url": "https://mrunaljsarvaiya.github.io/prompt2fly",
+      "pdf_url": "https://arxiv.org/pdf/2612.15907"
+    }
+  ]
+}

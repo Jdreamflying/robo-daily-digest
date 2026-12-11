@@ -1,0 +1,557 @@
+{
+  "date": "2026-12-12",
+  "total_scanned": 3173,
+  "total_unique": 63,
+  "window_count": 262,
+  "window_hours": 48,
+  "cutoff": "2026-12-09T23:02:34.153872+00:00",
+  "window_end": "2026-12-11T23:02:34.153872+00:00",
+  "scored_count": 63,
+  "qualified_count": 23,
+  "event_duplicate_count": 0,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Genesis 物理引擎发布 v1.5.1：光栅化器视觉大改，可微刚体仿真提速约 1.8 倍",
+      "summary": "Genesis 发布 v1.5.1，重做光栅化器渲染并加入金属、玻璃、水等材质，修复地形碰撞漂移、抖动和下沉问题，可微刚体仿真提速约 1.8 倍。",
+      "lede": "Genesis 发布 v1.5.1，重做光栅化器渲染并修复地形碰撞稳定性，可微刚体仿真提速约 1.8 倍。",
+      "tags": [
+        "物理仿真",
+        "机器人",
+        "开源软件"
+      ],
+      "analysis": [
+        "Genesis 团队发布了 v1.5.1 版本，对光栅化器做了大幅视觉升级，并修复了物体在地形上漂移、抖动、振荡和下沉的问题。",
+        "这一版中可微刚体仿真约快 1.8 倍，场景重置和接触查询更快且不再触发 GPU 同步，升级到 Quadrants 1.5.0 后编译时间最多缩短 30%。",
+        "光栅化器现在能渲染金属、玻璃、水和透明阴影，并支持聚光灯、法线贴图、遮挡贴图和鱼眼相机，调试视图可显示接触岛和休眠状态。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Genesis 物理引擎发布 v1.5.1：光栅化器视觉大改，可微刚体仿真提速约 1.8 倍",
+          "summary": "Genesis 发布 v1.5.1，重做光栅化器渲染并加入金属、玻璃、水等材质，修复地形碰撞漂移、抖动和下沉问题，可微刚体仿真提速约 1.8 倍。",
+          "lede": "Genesis 发布 v1.5.1，重做光栅化器渲染并修复地形碰撞稳定性，可微刚体仿真提速约 1.8 倍。",
+          "tags": [
+            "物理仿真",
+            "机器人",
+            "开源软件"
+          ],
+          "analysis": [
+            "Genesis 团队发布了 v1.5.1 版本，对光栅化器做了大幅视觉升级，并修复了物体在地形上漂移、抖动、振荡和下沉的问题。",
+            "这一版中可微刚体仿真约快 1.8 倍，场景重置和接触查询更快且不再触发 GPU 同步，升级到 Quadrants 1.5.0 后编译时间最多缩短 30%。",
+            "光栅化器现在能渲染金属、玻璃、水和透明阴影，并支持聚光灯、法线贴图、遮挡贴图和鱼眼相机，调试视图可显示接触岛和休眠状态。"
+          ]
+        },
+        "en": {
+          "title": "Genesis physics engine v1.5.1 overhauls rasterizer visuals and speeds up differentiable rigid simulation by about 1.8x",
+          "summary": "Genesis released v1.5.1, reworking rasterizer rendering with metals, glass and water, fixing terrain collision drift, chattering and sinking, and making differentiable rigid simulation about 1.8x faster.",
+          "lede": "Genesis released v1.5.1, reworking rasterizer rendering and fixing terrain collision stability, with differentiable rigid simulation about 1.8x faster.",
+          "tags": [
+            "physics simulation",
+            "robotics",
+            "open-source software"
+          ],
+          "analysis": [
+            "The Genesis team released v1.5.1, a major visual overhaul of the rasterizer that also fixes objects drifting, rocking, oscillating, chattering or sinking on terrain.",
+            "Differentiable rigid simulation is about 1.8x faster, scene resets and contact queries are faster and free of GPU syncs, and moving to Quadrants 1.5.0 cuts compilation time by up to 30%.",
+            "The rasterizer now renders metals, glass, water and transparent shadows and adds spot lights, normal maps, occlusion maps and fisheye cameras, while the debug view can show contact islands and hibernation."
+          ]
+        }
+      },
+      "id": "7317dad63b94d2cc19371e61",
+      "original_title": "Genesis v1.5.1",
+      "original_summary": "This release brings a major visual overhaul to the rasterizer while making it faster and adding richer debug views. Scene export and trajectory recording now cover all entity types. Terrain collision has been reworked to fix drifting, chattering, and sinking. On the performance side, differentiable rigid simulation is ~1.8x faster, scene resets and contact queries are faster and free of GPU syncs, and migrating to Quadrants 1.5.0 cuts compilation time by up to 30% across the board. Circular arrows & debug visualization Terrain contact stability Spot lights, normal & occlusion maps Fisheye cameras Contact islands & hibernation Breaking / Changing [FEATURE] Render metals, glass, water and transparent shadows in the rasterizer. (@duburcqa) (#3943) [BUG FIX] Fix geoms drifting, rocking, oscillating, chattering or sinking on terrain. (@Milotrince, @duburcqa) (#3998, #4015, #4036, #4038) New Features Improve floor reflections and point-light shadows in the rasterizer. (@duburcqa) (#3944) Add spot lights, normal maps and occlusion maps to the rasterizer. (@duburcqa) (#3954) Add fisheye cameras to the rasterizer. (@duburcqa) (#3957) Add contact island and hibernation visualization in the debug view. (@duburcqa) (#3364) Show collision mesh edges and applied external forces in the debug view. (@duburcqa) (#4025, #4039, #4045) Add circular arrows for external torques, IMU gyroscopes, and contact friction torques. (@duburcqa) (#4046, #4048) Support scene export and trajectory recording for all entities. (@Milotrince) (#3598, #3859) Add sensors through the entity or link they belong to. (@duburcqa) (#3989, #3990) Select joints, DOFs and kinematic paths with smart indices. (@duburcqa) (#3993, #4005) Add capsule and ellipsoid primitive morphs. (@Milotrince) (#4033) Bug Fixes Fix smooth primitives sinking too deep into non-convex meshes. (@duburcqa) (#4013) Fix meshes losing contacts on CUDA in fp64. (@duburcqa) (#4023) Fix spurious deep contacts causing objects to jump under GJK collision. (@duburcqa) (#4028) Fix edge cases in capsule-capsule collision detection. (@Milotrince) (#4043) Fix broken watertightness and convexity of small capsules. (@duburcqa) (#4059) Fix rigid constraint solver warm-start breaking contact island isolation. (@duburcqa) (#4035) Fix NaN in elliptic friction cone under tangential underflow in fp32. (@Milotrince) (#4041) Fix NaN divergence in elliptic-cone constraint solves under stiff contact. (@duburcqa) (#4057, #4064) Fix rigid model setters breaking differentiable rollouts and unify friction accessors. (@duburcqa) (#4065) Fix non-refreshable getters returning None when querying unmodified environments. (@duburcqa) (#3994) Fix upside-down height fields when sampling Y-up terrain meshes. (@sudongtan) (#3982) Fix terrain generation failing with fewer than 4 coarse random uniform samples. (@eust-w) (#3934) Fix missing joint drives when loading single-DOF USD generic joints. (@jeongseok-meta) (#3903) Fix spikes and kinks on the visual mesh of MPM and PBD entities. (@duburcqa) (#3947) Fix SPH liquid starting inside a coupled rigid body failing on CPU. (@duburcqa) (#4063) Fix particle overflow, reset, and foam emission bugs in particle emitters and samplers. (@singhharsh1708) (#3742) Fix stale camera renders on Metal and render passes disagreeing along edges. (@duburcqa) (#3922) Fix non-deterministic rendering on macOS. (@duburcqa) (#3935) Fix objects behind transparent texels being hidden in the rasterizer. (@Kashu7100) (#3924) Fix debug and regular views casting shadows from each other's meshes. (@duburcqa) (#4007) Fix z-fighting between collinear contact normal and force arrows. (@duburcqa) (#4054) Fix viewer overlay crashing with latest imgui-bundle. (@hughperkins) (#3988) Fix mouse drag spring scaling when dragging articulated entities. (@duburcqa) (#4003) Fix adding sensors failing when options hold native renderer assets. (@duburcqa) (#4000) Fix plot recorders failing on exit. (@singhharsh1708) (#3930) Fix 'inv_T' failing on batches of homogeneous transforms. (@MohammadHijjawi97) (#3866) Miscellaneous Speed up compilation and differentiable steps by upgrading Quadrants to 1.5.0. (@hughperkins) (#3931, #3932, #3991) Speed up small GPU loops by sizing their grid to two waves of the device. (@duburcqa) (#3945) Speed up rasterizer cameras and the interactive viewer. (@duburcqa) (#3936, #3960) Speed up scene reset by reducing Python overhead and avoiding GPU syncs. (@duburcqa) (#4049) Speed up repeated and padded 'get_contacts' queries. (@duburcqa) (#4021, #4053) Speed up the backward pass of differentiable rigid simulation. (@duburcqa) (#3926) Speed up and fix edge cases in inverse kinematics. (@Milotrince) (#3857) Speed up the coupling of SPH liquids with decomposed rigid geoms. (@duburcqa) (#3968) Speed up 'transform_by_quat' on torch tensors. (@Kashu7100) (#3913) Support switching performance mode dynamically in the same process. (@duburcqa) (#4062) Require torch 2.11 on AMD GPU. (@duburcqa) (#3921) Fix loop serialization warnings when building rigid scenes. (@duburcqa) (#4006) Keep contact arrows legible on slender and small links. (@duburcqa) (#4027) Always clear contacts and constraints during rigid state restore. (@duburcqa) (#3995) Add lazy cleanup of stale cache and input quantities. (@duburcqa) (#4026, #4029, #4031) Expose original asset provenance of rigid geometries. (@duburcqa) (#3999, #4002) Add MPM muscle group coloring in the debug view and clean up legacy helpers and unused API. (@Milotrince, @duburcqa) (#3927, #3965) Disable cache when sampling a point cloud with no seed. (@Revinand) (#3848)",
+      "url": "https://github.com/Genesis-Embodied-AI/genesis-world/releases/tag/v1.5.1",
+      "source": "Genesis Releases",
+      "published": "2026-12-11T13:52:17+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "robotics",
+      "engagement": {
+        "github_stars": 30409
+      },
+      "image": {
+        "path": "./data/2026-12-12/news_images/7317dad63b94d2cc19371e61.webp",
+        "width": 1200,
+        "height": 473,
+        "source_url": "https://github.com/Genesis-Embodied-AI/genesis-world/releases/tag/v1.5.1",
+        "image_url": "https://private-user-images.githubusercontent.com/17752950/735462322-7364d1a4-3849-4c64-9a26-0482e3cd432e.gif?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTcwMzA2MjIsIm5iZiI6MTc5NzAzMDMyMiwicGF0aCI6Ii8xNzc1Mjk1MC83MzU0NjIzMjItNzM2NGQxYTQtMzg0OS00YzY0LTlhMjYtMDQ4MmUzY2Q0MzJlLmdpZj9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEyMTElMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjExVDIzMDUyMlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTNkZmFlMzgxZmY0ZjM0MDhlYzgxMGVmMjM2NTI2YmRlMzE1NjU4NjUwMGZiOWI3ZGIzNzc4YTE2ZmJlYzY3NTYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRmdpZiJ9.NBZaMwW_ESWgzSbKLDuaLfWGk0Q0zf3kxKIJsbXWQ1w",
+        "alt": "Circular arrows and debug visualization"
+      }
+    },
+    {
+      "title": "LeRobot 发布 v0.7.1，默认开启 Trackio 同步并移除 Reachy2 支持",
+      "summary": "开源机器人学习库 LeRobot 发布 v0.7.1，带来多项不兼容改动：登录用户的训练记录默认同步到私有 Space，自定义代码需显式授权，Reachy2 支持被移除。",
+      "lede": "LeRobot v0.7.1 发布，默认开启 Trackio 同步，自定义代码需显式授权，Reachy2 支持被移除。",
+      "tags": [
+        "LeRobot",
+        "开源机器人",
+        "版本更新"
+      ],
+      "analysis": [
+        "LeRobot 发布了 v0.7.1 版本，这是对 v0.7.0 的一次不兼容更新。",
+        "登录用户的运行记录现在默认同步到私有的 <user>/lerobot-trackio Space，需用 --trackio.push_to_hub=false 保持本地。",
+        "Reachy2 的机器人、遥操作、相机及 lerobot[reachy2] 扩展被移除，需要该功能的用户应留在 0.7.0。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "LeRobot 发布 v0.7.1，默认开启 Trackio 同步并移除 Reachy2 支持",
+          "summary": "开源机器人学习库 LeRobot 发布 v0.7.1，带来多项不兼容改动：登录用户的训练记录默认同步到私有 Space，自定义代码需显式授权，Reachy2 支持被移除。",
+          "lede": "LeRobot v0.7.1 发布，默认开启 Trackio 同步，自定义代码需显式授权，Reachy2 支持被移除。",
+          "tags": [
+            "LeRobot",
+            "开源机器人",
+            "版本更新"
+          ],
+          "analysis": [
+            "LeRobot 发布了 v0.7.1 版本，这是对 v0.7.0 的一次不兼容更新。",
+            "登录用户的运行记录现在默认同步到私有的 <user>/lerobot-trackio Space，需用 --trackio.push_to_hub=false 保持本地。",
+            "Reachy2 的机器人、遥操作、相机及 lerobot[reachy2] 扩展被移除，需要该功能的用户应留在 0.7.0。"
+          ]
+        },
+        "en": {
+          "title": "LeRobot Releases v0.7.1, Enables Trackio Sync by Default and Drops Reachy2",
+          "summary": "The open-source robot learning library LeRobot released v0.7.1 with several breaking changes: logged-in users' runs now sync to a private Space by default, custom code needs explicit consent, and Reachy2 support is removed.",
+          "lede": "LeRobot v0.7.1 is out, turning on Trackio sync by default, requiring explicit consent for custom code, and removing Reachy2 support.",
+          "tags": [
+            "LeRobot",
+            "open-source robotics",
+            "release"
+          ],
+          "analysis": [
+            "LeRobot released v0.7.1, a breaking update from v0.7.0.",
+            "Logged-in users' runs now sync by default to a private <user>/lerobot-trackio Space; use --trackio.push_to_hub=false to keep runs local.",
+            "Reachy2's robot, teleoperator, camera and the lerobot[reachy2] extra are removed, so users who need it should stay on 0.7.0."
+          ]
+        }
+      },
+      "id": "54d48546f894ea422d918f3d",
+      "original_title": "Release v0.7.1",
+      "original_summary": "⚠️ Breaking changes (v0.7.0 -> v0.7.1) Trackio on by default (#5217): logged-in users' runs now sync to a private <user>/lerobot-trackio Space. Use --trackio.push_to_hub=false to keep runs local, or --trackio.enable=false to disable. Explicit consent for custom code (#5384): PI0-FAST, FineART, WALL-X (FAST tokenizer) and reward classifiers with a custom encoder need --policy.trust_remote_code=true (--reward_model. for reward models, --model. for lerobot-policy-server). EnvHub (#5276, #5361, #5513): lerobot-env-server requires --trust_remote_code=true; lerobot-eval --trust_remote_code is replaced by --env.trust_remote_code=true; environments load from Spaces only (republish model repos as Spaces); LEROBOT_SIM is deprecated in favour of sim_settings(). Reachy2 removed (#5651): robot, teleoperator, camera and the lerobot[reachy2] extra. Stay on 0.7.0 if you need it. rename_map collisions raise (#5316) instead of silently dropping a key. Rename the existing key too, e.g. {\"action.cartesian\": \"action\", \"action\": \"action.joint\"}. RA-BC / reward scoring (#4554, #4553, #5457): compute_rabc_weights.py is replaced by lerobot-score; --sample_weighting.progress_path and head_mode become score_name and signal_name (convert old progress files with examples/dataset/convert_rabc_progress_to_scores.py); RoboMeter reward_output/success_threshold and TOPReward success_threshold are removed from configs; compute_reward() raises in favour of the typed prediction methods; create_progress_videos.py is renamed create_score_videos.py. LeKiwi (#4941): teleop_keys and _from_keyboard_to_base_action() are removed; drive the base with --teleop.type=composite (see the updated examples). Dependencies: pygame → pygame-ce (#5584; pip users: pip uninstall pygame first), rerun-sdk>=0.38.1 (#5294, #5654), motorbridge>=0.6 and no python-can in the yam extra (#5380). Behavior changes PI0 / PI05 mask padded actions in the loss (#5106, #5108): loss curves shift. RA-BC weights are normalized over the dataset and across ranks (#5505, #5609). ALOHA and PushT eval send the dataset instruction instead of the gym id (#5390); override with --env.instruction. RoboTwin picks instructions from the episode seed (#5355). G1 locomotion actions gain 16 remote.button.* keys (#4990). OpenArm no longer re-zeroes the leader on connect (#5358). Python API make_env() no longer takes a repo id, hub_cache_dir or trust_remote_code: use make_env(HubEnvConfig(hub_path=..., trust_remote_code=True, use_native_batch=True)). EnvConfig.create_envs(), create_env() and sim_config() are removed; check_served moved to lerobot.envs.factory (#5338, #5513). lerobot.robots.unitree_g1.controllers → lerobot.controllers.unitree_g1 (#5339). Re-exports moved (#5215): ActionInterpolator → lerobot.policies.rtc, EMAConfig → lerobot.optim, FeatureSpec → lerobot.inference. lerobot.utils.doctest_utils is removed and lerobot.streaming requires the dataset extra. make_sample_weighter(dataset_root=, dataset_repo_id=) → make_sample_weighter(dataset=) (#4554). GamepadTeleop.action_features uses one key per channel (#5584). What's Changed chore(dependencies): Bump lerobot to 0.7.1 by @imstevenpmwork in #5269 fix(docker): resolve robosuite with RoboCasa's MuJoCo pin by @Maximellerbach in #5293 chore(dependencies): update uv.lock by @imstevenpmwork in #5271 docs: add RoboColosseum benchmark guide by @sangnt1552314 in #5274 feat(policies): sharded safetensors checkpoints in the transformers layout by @imstevenpmwork in #5306 fix(processor): refuse rename_map collisions instead of silently dropping a key by @CarolinePascal in #5316 fix(tests): checkpoint resolution molmoact2 by @imstevenpmwork in #5322 feat(policies): add Praxis-1 by @imstevenpmwork in #5321 docs(praxis): refresh stale statements; no internal path in the base fixture by @hzhang86 in #5325 feat(dataset): support storage options for remote Lance datasets by @yanghua in #4794 refactor(g1): clarify controller naming and fix stale exo joystick input by @cetiennec in #4990 fix(deps): relax lancedb upper bound to 1.0.0 by @yanghua in #5341 docs(datasets): make the v3 loading example runnable by @zhangyue19921010 in #5303 refactor(envs): make EnvConfig options only, build envs in the factory by @Maximellerbach in #5338 feat(envhub): explicit trust, whole-repository loading, and a complete EnvHub guide by @Maximellerbach in #5276 fix(utils): preserve small rotation vectors by @Afloat16 in #5159 fix(datasets): escape paths in video concat manifests by @dipeshbabu in #5168 chore: fix typo in pyproject.toml comment by @dheiver2 in #5275 fix(openarm): preserve leader zeros and decode handshake replies by @Maximellerbach in #5358 fix(praxis): backward numerics, padded-chunk frame stacks, merged device, raw bimanual gripper by @hzhang86 in #5328 chore(hf-libero): bumping hf-libero lower bound version to 0.1.5 by @CarolinePascal in #5386 fix(yam): controller lifecycle fixes and feedback freshness from motorbridge 0.6 by @s1lent4gnt in #5380 refactor: move robot controllers to a top-level lerobot.controllers package by @nepyope in #5339 fix(robotwin): speed up reset with 100 seeded instruction candidates by @JinHe-102 in #5355 fix(fastwam): stage checkpoint weights on CPU to avoid loading OOM by @JinHe-102 in #5237 fix(sim): keep terminal observations when vector simulators reuse buffers by @rudycelekli in #5404 fix(eval): save dataset episodes when a rollout reaches its step cap by @rudycelekli in #5405 fix(eval): keep per-episode simulator metrics in eval_info.json by @xSurus in #5279 fix(sim): fall back to spawn for async workers without forkserver by @Maximellerbach in #5412 fix(datasets): clean stale metadata after feature removal by @Teddy-Liao in #5142 fix(envs): send ALOHA and PushT their dataset instruction instead of the gym id by @stock-code in #5390 fix(env-server): keep Zenoh syntax compatible with Python 3.11 by @Maximellerbach in #5397 fix(eval): keep per-episode seeds in eval_info.json for every benchmark by @stock-code in #5424 fix(env): defer signal shutdown until the owner loop by @manfromnowhere143 in #5295 fix(processor): preserve sample indices when filtering tensor fields by @zhangyue19921010 in #5420 feat(envhub): load environments from Spaces by @Maximellerbach in #5361 fix(processor): require explicit consent for custom code by @Maximellerbach in #5384 feat(processor): add JointReorderProcessorStep by @nepyope in #5446 feat(policies): add the NAT VLA policy (nat_vla) by @ahadjawaid in #5416 feat(fastwam): return the imagined video with return_predicted_video by @AlejandroParedesLT in #5336 fix(train): keep the restored sampler epoch after accelerate prepare by @HaomingSong in #5483 fix(datasets): import TorchCodec before the streaming worker threads start by @HaomingSong in #5484 fix(configs): validate eval.n_episodes and eval.batch_size in EvalConfig by @theguysudo in #5465 fix(train): reduce policy sub-losses by name across ranks by @zhangyue19921010 in #5460 fix(act): build the inference latent in the weights' dtype by @arun-elr in #5191 fix(processor): match Hub artifacts independently of their filename suffix by @zhangyue19921010 in #5452 fix(train): unwrap the policy before building the sample weighter by @HipsterBrown in #5499 feat(processor): add JointAffineProcessorStep by @s1lent4gnt in #5480 feat(datasets): add non-dropping mode to streaming video encoder by @waterEand in #4462 fix(envhub): pass --env.task to the repository in-process, as the server does by @Maximellerbach in #5509 feat(sim): sim_settings per suite, with features declared up front by @Maximellerbach in #5513 feat(envhub): serve a repository from its own simulator image by @Maximellerbach in #5508 feat(teleop): control mobile bases with optional leader arms by @cetiennec in #4941 refactor(rewards): expose typed semantic prediction APIs by @s1lent4gnt in #4553 fix(policies): fineart FAST byte alphabet, gaussian_actor kwargs, vla_jepa padding masks by @pkooij in #5583 ci(benchmark): cache the simulator base stage, build the policy image once and load images with zstd by @Maximellerbach in #5530 chore(dependencies): bump rerun-sdk to >=0.38.1,<0.45.0 by @oxkitsune in #5294 fix(pi05): mask padded actions in the loss by @johyeongseob in #5108 fix(pi0): mask padded actions in the loss by @johyeongseob in #5106 feat(rewards): score datasets with reward models through lerobot-score by @s1lent4gnt in #4554 feat(profiling): benchmark all policies for inference and training by @pkooij in #3389 fix(train): normalize RA-BC weights across data-parallel ranks by @zhangyue19921010 in #5505 feat(rewards): visualize reward scores by @s1lent4gnt in #5457 refactor(vla_jepa): use shared flow-matching helpers by @AlejandroParedesLT in #4861 fix(ci): wait for the published release to reach the index before testing it by @imstevenpmwork in #5595 feat(robots): add optional joint_limits to omx_follower by @langpeu in #5606 feat(teleop): drive mobile bases with a gamepad by @cetiennec in #5584 fix(ci): make model profiling run without jq or root, with the HF token by @Maximellerbach in #5641 chore(robots): purge reachy2 by @imstevenpmwork in #5651 chore(deps): widen dependency compatibility ranges by @imstevenpmwork in #5642 fix(fastwam): mask padded video frames in the training loss by @hiteshK03 in #5632 chore(deps): update Rerun and Foxglove SDK bounds by @imstevenpmwork in #5654 chore(deps): allow OpenAI Python SDK 3 by @imstevenpmwork in #5655 chore(deps): support pandas 3.1 by @imstevenpmwork in #5656 fix(deps): raise the Requests minimum to 2.32.5 by @imstevenpmwork in #5652 feat(ci): publish the CPU/GPU images on the Hub and cache CI image builds there by @Maximellerbach in #5618 chore(dependencies): update uv.lock by @imstevenpmwork in #5310 perf(praxis): precompute context during action playback by @hzhang86 in #5582 docs(praxis): the praxis-sim EnvHub Space (eval, rollout, record) by @hzhang86 in #5520 perf(praxis): skip the unused passes of the sampler; fixtures match their public copies by @hzhang86 in #5408 feat(praxis): the SO-100 / SO-101 rig (joint-space checkpoint, one or two cameras) by @hzhang86 in #5409 fix(datasets): fall back to default branch when revision is omitted on untagged repos by @HaomingSong in #5571 test: stabilize runner-sensitive tests by @imstevenpmwork in #5667 fix(train): normalize RA-BC weights over the dataset instead of the batch by @HaomingSong in #5609 refactor(config): enable trackio tracking by default by @imstevenpmwork in #5217 feat: use the Hugging Face container registry images in HF Jobs, CI and the docs by @Maximellerbach in #5639 fix(record): save driver-clamped actions for opted-in robots by @cetiennec in #5650 feat(datasets): load a dataset from a repository subfolder by @HaomingSong in #5521 test(yam): avoid deadlock in mocked controller startup by @imstevenpmwork in #5677 refactor: import other lerobot packages through their package API by @CarolinePascal in #5215 fix(datasets): set repo_type in metadata create and drop streaming_data_root fallbacks by @HaomingSong in #5570 feat(datasets): support subfolder in HF Storage Buckets and url_root by @HaomingSong in #5585 docs(policies): add third-party policies page by @Maximellerbach in #5688 fix(praxis): skip the last video step in the precomputed plan by @hzhang86 in #5684 chore(dependencies): update uv.lock by @imstevenpmwork in #5685 New Contributors @sangnt1552314 made their first contribution in #5274 @hzhang86 made their first contribution in #5325 @zhangyue19921010 made their first contribution in #5303 @dheiver2 made their first contribution in #5275 @JinHe-102 made their first contribution in #5355 @rudycelekli made their first contribution in #5404 @xSurus made their first contribution in #5279 @Teddy-Liao made their first contribution in #5142 @stock-code made their first contribution in #5390 @manfromnowhere143 made their first contribution in #5295 @ahadjawaid made their first contribution in #5416 @AlejandroParedesLT made their first contribution in #5336 @theguysudo made their first contribution in #5465 @arun-elr made their first contribution in #5191 @HipsterBrown made their first contribution in #5499 @waterEand made their first contribution in #4462 @oxkitsune made their first contribution in #5294 @johyeongseob made their first contribution in #5108 @langpeu made their first contribution in #5606 @hiteshK03 made their first contribution in #5632 Full Changelog: v0.7.0...v0.7.1",
+      "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.1",
+      "source": "LeRobot Releases",
+      "published": "2026-12-10T16:25:50+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "robotics",
+      "engagement": {
+        "github_stars": 29398
+      }
+    },
+    {
+      "title": "德州演示自主直升机与无人机协同灭火",
+      "summary": "德州农工大学展示无人驾驶飞机与人员如何协作应对火灾。",
+      "lede": "德州农工大学在德州完成一次灭火模拟演示，自主直升机与无人机同地面人员协同行动。",
+      "tags": [
+        "新兴技术",
+        "现代飞行",
+        "空中灭火"
+      ],
+      "analysis": [
+        "德州农工大学在德州演示了自主直升机与无人机配合人员灭火的模拟场景。",
+        "演示使用UH-60L黑鹰直升机和Near Earth Autonomy公司的自主技术，属于试验性质，尚未投入实际灭火。",
+        "这类协作方式旨在让飞机在火灾中承担侦察或投水等任务，减少人员风险。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "德州演示自主直升机与无人机协同灭火",
+          "summary": "德州农工大学展示无人驾驶飞机与人员如何协作应对火灾。",
+          "lede": "德州农工大学在德州完成一次灭火模拟演示，自主直升机与无人机同地面人员协同行动。",
+          "tags": [
+            "新兴技术",
+            "现代飞行",
+            "空中灭火"
+          ],
+          "analysis": [
+            "德州农工大学在德州演示了自主直升机与无人机配合人员灭火的模拟场景。",
+            "演示使用UH-60L黑鹰直升机和Near Earth Autonomy公司的自主技术，属于试验性质，尚未投入实际灭火。",
+            "这类协作方式旨在让飞机在火灾中承担侦察或投水等任务，减少人员风险。"
+          ]
+        },
+        "en": {
+          "title": "Autonomous Helicopter and Drones Simulate Firefighting in Texas",
+          "summary": "Texas A&M University demonstrated how uncrewed aircraft and human personnel could work together to respond to fires.",
+          "lede": "Texas A&M University completed a firefighting simulation in Texas with an autonomous helicopter and drones operating alongside ground personnel.",
+          "tags": [
+            "Emerging Technologies",
+            "Modern Flying",
+            "Aerial Firefighting"
+          ],
+          "analysis": [
+            "Texas A&M University ran a simulated firefighting demonstration in Texas in which an autonomous helicopter and drones worked alongside human personnel.",
+            "The demo used a UH-60L Black Hawk helicopter and autonomy technology from Near Earth Autonomy; it was a trial, not an operational firefighting deployment.",
+            "The goal is for aircraft to take on tasks such as scouting or water drops during fires, reducing risk to people."
+          ]
+        }
+      },
+      "id": "b77cb2ff07a50a912c01c24f",
+      "original_title": "Autonomous Helicopter, Drones Simulate Firefighting in Texas",
+      "original_summary": "Texas A&M University demonstrates how uncrewed aircraft and human personnel could collaborate to respond to blazes.",
+      "url": "https://www.flyingmag.com/autonomous-helicopter-drones-firefighting-texas",
+      "source": "FLYING",
+      "published": "2026-12-11T19:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-12/news_images/b77cb2ff07a50a912c01c24f.webp",
+        "width": 1200,
+        "height": 675,
+        "source_url": "https://www.flyingmag.com/autonomous-helicopter-drones-firefighting-texas/",
+        "image_url": "https://www.flyingmag.com/wp-content/uploads/2026/12/SAFER-Web.jpg",
+        "alt": "Autonomous UH-60L Black Hawk helicopter picks up water"
+      }
+    },
+    {
+      "title": "海柔创新三个月内签约机器人数量翻倍",
+      "summary": "HaiPick Climb 是一种简化版自动仓储系统，使用高大的移动机器人穿行窄巷道，最高可拣取12米（39.4英尺）高的货箱。",
+      "lede": "海柔创新称，其签约机器人数量在三个月内翻倍，主打高货位窄巷道拣选方案。",
+      "tags": [
+        "自动仓储",
+        "移动机器人",
+        "物流"
+      ],
+      "analysis": [
+        "海柔创新（Hai Robotics）宣布其签约机器人数量在三个月内翻倍。",
+        "其 HaiPick Climb 系统用移动机器人替代固定货架，可拣取最高12米的货箱。",
+        "这一进展表明窄巷道、高货位方案正被更多仓库采用。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "海柔创新三个月内签约机器人数量翻倍",
+          "summary": "HaiPick Climb 是一种简化版自动仓储系统，使用高大的移动机器人穿行窄巷道，最高可拣取12米（39.4英尺）高的货箱。",
+          "lede": "海柔创新称，其签约机器人数量在三个月内翻倍，主打高货位窄巷道拣选方案。",
+          "tags": [
+            "自动仓储",
+            "移动机器人",
+            "物流"
+          ],
+          "analysis": [
+            "海柔创新（Hai Robotics）宣布其签约机器人数量在三个月内翻倍。",
+            "其 HaiPick Climb 系统用移动机器人替代固定货架，可拣取最高12米的货箱。",
+            "这一进展表明窄巷道、高货位方案正被更多仓库采用。"
+          ]
+        },
+        "en": {
+          "title": "Hai Robotics doubles contracted robots in three months",
+          "summary": "HaiPick Climb is a simplified automated storage and retrieval system (ASRS) that uses tall mobile robots to navigate narrow aisles and pick bins up to 12 meters (39.4 ft) high.",
+          "lede": "Hai Robotics says its contracted robot count doubled in three months, led by its tall, narrow-aisle picking system.",
+          "tags": [
+            "Automated Warehouse",
+            "Mobile Robots",
+            "Logistics"
+          ],
+          "analysis": [
+            "Hai Robotics said its number of contracted robots doubled in three months.",
+            "Its HaiPick Climb system uses mobile robots to reach bins up to 12 meters high in narrow aisles.",
+            "The growth suggests more warehouses are adopting tall, narrow-aisle picking setups."
+          ]
+        }
+      },
+      "id": "033809cd565529c3624b377a",
+      "original_title": "How Hai Robotics doubled its contracted robots in three months",
+      "original_summary": "HaiPick Climb is a simplified ASRS that uses tall, mobile robots which navigate narrow aisles to pick bins up to 12 meters high (39.4 ft).",
+      "url": "https://www.therobotreport.com/how-hai-robotics-doubled-its-contracted-robots-in-three-months",
+      "source": "The Robot Report",
+      "published": "2026-12-10T23:49:12+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics"
+    },
+    {
+      "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra",
+      "summary": "OpenAI 推出新旗舰模型 GPT-6.3 Astra，面向最困难的工作任务。",
+      "lede": "OpenAI 推出新旗舰模型 GPT-6.3 Astra，主打处理高难度工作任务。",
+      "tags": [
+        "产品",
+        "人工智能",
+        "大模型"
+      ],
+      "analysis": [
+        "OpenAI 发布了新旗舰模型 GPT-6.3 Astra。",
+        "官方称该模型用于处理最困难的工作任务，但未公布具体性能数字或对比数据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "OpenAI 发布旗舰模型 GPT-6.3 Astra",
+          "summary": "OpenAI 推出新旗舰模型 GPT-6.3 Astra，面向最困难的工作任务。",
+          "lede": "OpenAI 推出新旗舰模型 GPT-6.3 Astra，主打处理高难度工作任务。",
+          "tags": [
+            "产品",
+            "人工智能",
+            "大模型"
+          ],
+          "analysis": [
+            "OpenAI 发布了新旗舰模型 GPT-6.3 Astra。",
+            "官方称该模型用于处理最困难的工作任务，但未公布具体性能数字或对比数据。"
+          ]
+        },
+        "en": {
+          "title": "OpenAI releases flagship model GPT-6.3 Astra",
+          "summary": "OpenAI introduced GPT-6.3 Astra, its new flagship model for the hardest work tasks.",
+          "lede": "OpenAI has launched GPT-6.3 Astra, a new flagship model aimed at the hardest work tasks.",
+          "tags": [
+            "Product",
+            "Artificial Intelligence",
+            "Large Language Models"
+          ],
+          "analysis": [
+            "OpenAI released GPT-6.3 Astra, its new flagship model.",
+            "The company says the model is built for the hardest work tasks, but shared no specific performance figures or comparisons."
+          ]
+        }
+      },
+      "id": "c530ccf1893932c2fbedac9b",
+      "original_title": "Introducing GPT‑6.3 Astra",
+      "original_summary": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "source": "OpenAI News",
+      "published": "2026-12-11T19:00:00+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "ai_frontier",
+      "engagement": {
+        "hn_points": 877,
+        "hn_comments": 503
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50857431"
+    },
+    {
+      "title": "OpenFace 推出开源 AI 模型永久存档",
+      "summary": "OpenFace 上线一个面向开源 AI 模型的永久存档，目标是让这些模型长期可获取。",
+      "lede": "OpenFace 推出开源 AI 模型永久存档，让模型长期可获取。",
+      "tags": [
+        "开源AI",
+        "模型存档",
+        "OpenFace"
+      ],
+      "analysis": [
+        "OpenFace 发布了开源 AI 模型的永久存档。",
+        "目前没有公开的模型数量或存储规模数据。",
+        "该存档意在让开源模型长期可获取，避免因原发布方下线而丢失。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "OpenFace 推出开源 AI 模型永久存档",
+          "summary": "OpenFace 上线一个面向开源 AI 模型的永久存档，目标是让这些模型长期可获取。",
+          "lede": "OpenFace 推出开源 AI 模型永久存档，让模型长期可获取。",
+          "tags": [
+            "开源AI",
+            "模型存档",
+            "OpenFace"
+          ],
+          "analysis": [
+            "OpenFace 发布了开源 AI 模型的永久存档。",
+            "目前没有公开的模型数量或存储规模数据。",
+            "该存档意在让开源模型长期可获取，避免因原发布方下线而丢失。"
+          ]
+        },
+        "en": {
+          "title": "OpenFace launches permanent archive for open-source AI models",
+          "summary": "OpenFace has launched a permanent archive for open-source AI models, aiming to keep them available over the long term.",
+          "lede": "OpenFace launched a permanent archive for open-source AI models to keep them available long term.",
+          "tags": [
+            "open-source AI",
+            "model archive",
+            "OpenFace"
+          ],
+          "analysis": [
+            "OpenFace released a permanent archive for open-source AI models.",
+            "No public figures on model count or storage size were given.",
+            "The archive is meant to keep open-source models available long term, so they are not lost if the original publisher goes offline."
+          ]
+        }
+      },
+      "id": "aadd54951392e42a09d751d7",
+      "original_title": "OpenFace – A permanent archive for open-source AI models",
+      "original_summary": "",
+      "url": "https://openface.co/",
+      "source": "Hacker News",
+      "published": "2026-12-11T08:57:01+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 830,
+        "comments": 165
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50850418"
+    },
+    {
+      "title": "消息称 DeepSeek 考虑以 2500 亿美元估值上市，拟 2 月初递交申请",
+      "summary": "知情人士称，DeepSeek 正评估约 2500 亿美元估值的 IPO，计划最早 2 月初提交上市申请。",
+      "lede": "知情人士称，DeepSeek 正评估约 2500 亿美元估值的 IPO，计划最早 2 月初提交申请。",
+      "tags": [
+        "DeepSeek",
+        "IPO",
+        "估值"
+      ],
+      "analysis": [
+        "知情人士透露，DeepSeek 正在权衡以约 2500 亿美元估值进行首次公开募股（IPO，即公司首次向公众发行股票）。",
+        "消息称其计划最早在 2 月初递交上市申请。",
+        "目前这仍处于评估阶段，估值和递交时间都可能变化。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "消息称 DeepSeek 考虑以 2500 亿美元估值上市，拟 2 月初递交申请",
+          "summary": "知情人士称，DeepSeek 正评估约 2500 亿美元估值的 IPO，计划最早 2 月初提交上市申请。",
+          "lede": "知情人士称，DeepSeek 正评估约 2500 亿美元估值的 IPO，计划最早 2 月初提交申请。",
+          "tags": [
+            "DeepSeek",
+            "IPO",
+            "估值"
+          ],
+          "analysis": [
+            "知情人士透露，DeepSeek 正在权衡以约 2500 亿美元估值进行首次公开募股（IPO，即公司首次向公众发行股票）。",
+            "消息称其计划最早在 2 月初递交上市申请。",
+            "目前这仍处于评估阶段，估值和递交时间都可能变化。"
+          ]
+        },
+        "en": {
+          "title": "Sources: DeepSeek weighs $250B IPO valuation, filing as early as early February",
+          "summary": "People familiar with the matter say DeepSeek is evaluating an IPO at about a $250 billion valuation and plans to file as early as early February.",
+          "lede": "Sources say DeepSeek is evaluating an IPO at about a $250 billion valuation and plans to file as early as early February.",
+          "tags": [
+            "DeepSeek",
+            "IPO",
+            "valuation"
+          ],
+          "analysis": [
+            "People familiar with the matter say DeepSeek is weighing an initial public offering (IPO, when a company first sells shares to the public) at a valuation of about $250 billion.",
+            "The sources say it plans to submit its listing application as early as early February.",
+            "The plan is still under evaluation, and both the valuation and the filing timing could change."
+          ]
+        }
+      },
+      "id": "91ae0ea2c2932b581a96bd0e",
+      "original_title": "DeepSeek weighs $250B IPO valuation, filing by early February, sources say",
+      "original_summary": "",
+      "url": "https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10",
+      "source": "Hacker News",
+      "published": "2026-12-10T19:11:45+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 348,
+        "comments": 10,
+        "hn_points": 445,
+        "hn_comments": 435
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50836838"
+    },
+    {
+      "title": "研究：进化策略可在大规模下微调大语言模型，不再依赖强化学习",
+      "summary": "一项研究提出用进化策略在大规模上微调大语言模型，作为强化学习之外的替代方案。",
+      "lede": "一项研究提出用进化策略在大规模上微调大语言模型，作为强化学习之外的替代方案。",
+      "tags": [
+        "进化策略",
+        "大语言模型",
+        "微调"
+      ],
+      "analysis": [
+        "研究团队发布了关于进化策略在大规模下微调大语言模型的方法。",
+        "该方法被定位为强化学习之外的替代路径，但材料未给出具体数字或实际影响依据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "研究：进化策略可在大规模下微调大语言模型，不再依赖强化学习",
+          "summary": "一项研究提出用进化策略在大规模上微调大语言模型，作为强化学习之外的替代方案。",
+          "lede": "一项研究提出用进化策略在大规模上微调大语言模型，作为强化学习之外的替代方案。",
+          "tags": [
+            "进化策略",
+            "大语言模型",
+            "微调"
+          ],
+          "analysis": [
+            "研究团队发布了关于进化策略在大规模下微调大语言模型的方法。",
+            "该方法被定位为强化学习之外的替代路径，但材料未给出具体数字或实际影响依据。"
+          ]
+        },
+        "en": {
+          "title": "Study: Evolution strategies can fine-tune large language models at scale without reinforcement learning",
+          "summary": "A study proposes using evolution strategies to fine-tune large language models at scale as an alternative to reinforcement learning.",
+          "lede": "A study proposes using evolution strategies to fine-tune large language models at scale as an alternative to reinforcement learning.",
+          "tags": [
+            "evolution strategies",
+            "large language models",
+            "fine-tuning"
+          ],
+          "analysis": [
+            "The research team released a method for fine-tuning large language models at scale using evolution strategies.",
+            "The approach is positioned as an alternative to reinforcement learning, but the material provides no specific figures or evidence of real-world impact."
+          ]
+        }
+      },
+      "id": "1dff474bfb30f17016713ee9",
+      "original_title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
+      "original_summary": "",
+      "url": "https://arxiv.org/abs/2509.24372",
+      "source": "Hacker News",
+      "published": "2026-12-11T17:12:56+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 153,
+        "comments": 35
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50855968"
+    },
+    {
+      "title": "新工具可在毫秒内缓解电网拥堵",
+      "summary": "CANOS-PST 和 CANOS-Switch 帮助电网运营商在毫秒级时间内缓解电网拥堵。",
+      "lede": "两款新工具瞄准电网拥堵，主打毫秒级响应。",
+      "tags": [
+        "电网",
+        "能源",
+        "机器人"
+      ],
+      "analysis": [
+        "发布方推出了 CANOS-PST 和 CANOS-Switch 两款工具。",
+        "它们能在毫秒级时间内帮助电网运营商缓解拥堵。",
+        "材料未给出具体数字或实际应用影响。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "新工具可在毫秒内缓解电网拥堵",
+          "summary": "CANOS-PST 和 CANOS-Switch 帮助电网运营商在毫秒级时间内缓解电网拥堵。",
+          "lede": "两款新工具瞄准电网拥堵，主打毫秒级响应。",
+          "tags": [
+            "电网",
+            "能源",
+            "机器人"
+          ],
+          "analysis": [
+            "发布方推出了 CANOS-PST 和 CANOS-Switch 两款工具。",
+            "它们能在毫秒级时间内帮助电网运营商缓解拥堵。",
+            "材料未给出具体数字或实际应用影响。"
+          ]
+        },
+        "en": {
+          "title": "New tools ease power grid congestion in milliseconds",
+          "summary": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.",
+          "lede": "Two new tools target grid congestion with millisecond-level response.",
+          "tags": [
+            "power grid",
+            "energy",
+            "robotics"
+          ],
+          "analysis": [
+            "The developer released two tools, CANOS-PST and CANOS-Switch.",
+            "They help grid operators relieve congestion in milliseconds.",
+            "The material gives no specific figures or evidence of real-world impact."
+          ]
+        }
+      },
+      "id": "7ca95df875c0ffa18ab1a448",
+      "original_title": "Easing power grid congestion",
+      "original_summary": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.",
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion",
+      "source": "Google DeepMind Blog",
+      "published": "2026-12-11T14:59:34+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    }
+  ]
+}
