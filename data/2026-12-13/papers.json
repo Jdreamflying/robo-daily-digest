@@ -1,0 +1,682 @@
+{
+  "date": "2026-12-13",
+  "total_scanned": 82,
+  "total_new": 82,
+  "total_unique": 82,
+  "paper_target_date": "2026-12-10",
+  "paper_source_date": "2026-12-10",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 82,
+  "qualified_count": 82,
+  "mode": "api",
+  "items": [
+    {
+      "title": "实时模仿：数分钟内完成机器人学习",
+      "summary": "为新操作任务学习可靠策略仍需数小时乃至数天的实际耗时。已有研究多关注样本效率而非时间效率，通常先收集离线示范，再用在线人类干预和经验通过模仿学习或强化学习（RL）改进策略。我们发现一种极其简单的算法——实时模仿（live imitation）——在时间效率和样本效率上都能优于更复杂的先前方法。其核心原则是尽可能快地更新策略：在收集干预数据的同时并行执行梯度更新，并在每次策略查询时部署最新权重，甚至在一个回合中途也如此。该过程从随机初始化的策略开始，跳过离线示范收集和预训练。当精确的人类纠正难以提供时，实时模仿期间收集的数据还可用于启动残差强化学习，同样不需要离线数据。在九个真实双臂任务上，实时模仿（可选配强化学习）从机器人开机起算，在17至40分钟内于七个任务上达到88%至100%的成功率，并在两小时内在两个最难任务上达到63%至69%。在四个与先前方法对比的任务中，有三个任务上实时模仿在对方尚未开始在线学习前就已达到高成功率。在相同在线学习时间下，实时模仿（可选配强化学习）以相当或更少的在线样本，比先前的人在回路模仿学习和强化学习方法高出12至25个百分点，尽管这些先前方法使用了大量离线数据和训练。",
+      "lede": "一种从随机策略开始、边收集人类干预边并行更新权重的简单算法，在九个真实双臂任务上把学习时间压缩到数十分钟。",
+      "tags": [
+        "实时模仿学习",
+        "人在回路学习",
+        "双臂操作"
+      ],
+      "sections": {
+        "background": "为新操作任务训练可靠策略仍要耗费数小时到数天的实际时间。先前工作主要优化样本效率，常见做法是先收集离线示范，再通过在线人类干预和经验用模仿学习或强化学习改进策略，但离线数据收集与预训练本身耗时，且在线学习启动慢。",
+        "conclusion": "在九个真实双臂任务上，实时模仿（可选配残差强化学习）从开机起算，17至40分钟内于七个任务达到88%至100%成功率，两个最难任务在一小时内达到63%至69%。在四个对比任务中的三个上，它在先前方法开始在线学习前就已达到高成功率；相同在线学习时间下，比先前人在回路模仿学习和强化学习方法高12至25个百分点，在线样本相当或更少，而先前方法还使用了大量离线数据和训练。",
+        "method": "输入是随机初始化的策略、机器人实时交互数据以及人类干预纠正。核心做法是让策略更新与干预收集并行进行，每次策略查询都使用最新权重，甚至在一个回合中途切换，从而把学习时间压缩到与数据收集同步。它跳过离线示范收集和预训练，直接从零开始在线学习。当精确人类纠正难以提供时，实时模仿期间收集的数据可用来启动残差强化学习，同样不需要离线数据。已验证的改进来自这种“更新尽可能快”的并行在线流程，而非更复杂的算法结构。",
+        "takeaways": "若实验室或产线已有双臂机器人、人类干预接口和在线训练算力，实时模仿有望把新操作任务的策略学习从数小时压缩到数十分钟，适合快速换线或新任务试产。其结论限于材料报告的真实双臂任务设定；单臂、移动操作或更高精度任务尚需验证。距离真机部署还缺长期稳定性、安全性以及非专家干预质量下降时的表现验证。残差强化学习路径也需在更多任务上确认其收益。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "实时模仿：数分钟内完成机器人学习",
+          "summary": "为新操作任务学习可靠策略仍需数小时乃至数天的实际耗时。已有研究多关注样本效率而非时间效率，通常先收集离线示范，再用在线人类干预和经验通过模仿学习或强化学习（RL）改进策略。我们发现一种极其简单的算法——实时模仿（live imitation）——在时间效率和样本效率上都能优于更复杂的先前方法。其核心原则是尽可能快地更新策略：在收集干预数据的同时并行执行梯度更新，并在每次策略查询时部署最新权重，甚至在一个回合中途也如此。该过程从随机初始化的策略开始，跳过离线示范收集和预训练。当精确的人类纠正难以提供时，实时模仿期间收集的数据还可用于启动残差强化学习，同样不需要离线数据。在九个真实双臂任务上，实时模仿（可选配强化学习）从机器人开机起算，在17至40分钟内于七个任务上达到88%至100%的成功率，并在两小时内在两个最难任务上达到63%至69%。在四个与先前方法对比的任务中，有三个任务上实时模仿在对方尚未开始在线学习前就已达到高成功率。在相同在线学习时间下，实时模仿（可选配强化学习）以相当或更少的在线样本，比先前的人在回路模仿学习和强化学习方法高出12至25个百分点，尽管这些先前方法使用了大量离线数据和训练。",
+          "lede": "一种从随机策略开始、边收集人类干预边并行更新权重的简单算法，在九个真实双臂任务上把学习时间压缩到数十分钟。",
+          "tags": [
+            "实时模仿学习",
+            "人在回路学习",
+            "双臂操作"
+          ],
+          "sections": {
+            "background": "为新操作任务训练可靠策略仍要耗费数小时到数天的实际时间。先前工作主要优化样本效率，常见做法是先收集离线示范，再通过在线人类干预和经验用模仿学习或强化学习改进策略，但离线数据收集与预训练本身耗时，且在线学习启动慢。",
+            "conclusion": "在九个真实双臂任务上，实时模仿（可选配残差强化学习）从开机起算，17至40分钟内于七个任务达到88%至100%成功率，两个最难任务在一小时内达到63%至69%。在四个对比任务中的三个上，它在先前方法开始在线学习前就已达到高成功率；相同在线学习时间下，比先前人在回路模仿学习和强化学习方法高12至25个百分点，在线样本相当或更少，而先前方法还使用了大量离线数据和训练。",
+            "method": "输入是随机初始化的策略、机器人实时交互数据以及人类干预纠正。核心做法是让策略更新与干预收集并行进行，每次策略查询都使用最新权重，甚至在一个回合中途切换，从而把学习时间压缩到与数据收集同步。它跳过离线示范收集和预训练，直接从零开始在线学习。当精确人类纠正难以提供时，实时模仿期间收集的数据可用来启动残差强化学习，同样不需要离线数据。已验证的改进来自这种“更新尽可能快”的并行在线流程，而非更复杂的算法结构。",
+            "takeaways": "若实验室或产线已有双臂机器人、人类干预接口和在线训练算力，实时模仿有望把新操作任务的策略学习从数小时压缩到数十分钟，适合快速换线或新任务试产。其结论限于材料报告的真实双臂任务设定；单臂、移动操作或更高精度任务尚需验证。距离真机部署还缺长期稳定性、安全性以及非专家干预质量下降时的表现验证。残差强化学习路径也需在更多任务上确认其收益。"
+          }
+        },
+        "en": {
+          "title": "Live Imitation: Robot Learning in Minutes",
+          "summary": "Learning a reliable policy for a new manipulation task still takes hours or days of wall-clock time. Prior research has made significant progress optimizing for sample-efficient rather than time-efficient learning, often by collecting offline demonstrations and then using online human interventions and experience to improve the policy with imitation or reinforcement learning (RL). We find that a strikingly simple algorithm, which we call live imitation, can improve both the time and sample efficiency of learning over more complex prior approaches. Its core principle is to update the policy as quickly as possible: performing gradient steps concurrently with intervention collection and deploying the latest weights at every policy query, even mid-episode. We start this process from a randomly initialized policy, bypassing offline demonstration collection and pretraining. When precise human corrections are hard to provide, the data collected during live imitation can also seed residual RL, again without offline data. Across nine real-world bimanual tasks, live imitation, with optional RL, reaches 88 to 100% success on seven tasks in 17 to 40 minutes from robot power-on, and 63 to 69% on the two hardest tasks within an hour. On three of the four tasks where we compare against prior methods, it reaches high success before they even begin online learning. With the same online learning time, live imitation, with optional RL, outperforms prior human-in-the-loop imitation and RL methods by 12 to 25 percentage points with comparable or fewer online samples, even though these past methods use significant offline data and training.",
+          "lede": "A simple algorithm that starts from a random policy and updates weights in parallel with human intervention collection compresses learning to tens of minutes across nine real-world bimanual tasks.",
+          "tags": [
+            "live imitation learning",
+            "human-in-the-loop learning",
+            "bimanual manipulation"
+          ],
+          "sections": {
+            "background": "Training a reliable policy for a new manipulation task still costs hours to days of wall-clock time. Prior work has mainly optimized sample efficiency, typically by collecting offline demonstrations and then improving the policy with online human interventions and experience via imitation or reinforcement learning, but offline data collection and pretraining are themselves time-consuming and delay the start of online learning.",
+            "conclusion": "Across nine real-world bimanual tasks, live imitation with optional residual RL reaches 88 to 100% success on seven tasks in 17 to 40 minutes from robot power-on, and 63 to 69% on the two hardest tasks within an hour. On three of the four comparison tasks, it reaches high success before prior methods even begin online learning. With the same online learning time, it outperforms prior human-in-the-loop imitation and RL methods by 12 to 25 percentage points with comparable or fewer online samples, even though those prior methods also use significant offline data and training.",
+            "method": "The inputs are a randomly initialized policy, real-time robot interaction data, and human intervention corrections. The core step runs policy updates concurrently with intervention collection and deploys the latest weights at every policy query, even mid-episode, so learning time overlaps with data collection. It skips offline demonstration collection and pretraining and learns online from scratch. When precise human corrections are hard to provide, data collected during live imitation can seed residual RL, again without offline data. The verified gains come from this parallel online loop that updates as fast as possible, not from a more complex algorithm.",
+            "takeaways": "If a lab or production line already has a bimanual robot, a human intervention interface, and online training compute, live imitation could compress policy learning for a new manipulation task from hours to tens of minutes, which suits rapid line changes or pilot runs of new tasks. The conclusions are limited to the real-world bimanual task settings reported in the material; single-arm, mobile manipulation, or higher-precision tasks still need validation. Before real-world deployment, long-term stability, safety, and behavior when non-expert intervention quality drops remain to be verified. The residual RL path also needs confirmation of its benefits on more tasks."
+          }
+        }
+      },
+      "id": "2612.16126",
+      "original_title": "Live Imitation: Robot Learning in Minutes",
+      "original_summary": "Learning a reliable policy for a new manipulation task still takes hours or days of wall-clock time. Prior research has made significant progress optimizing for sample-efficient rather than time-efficient learning, often by collecting offline demonstrations and then using online human interventions and experience to improve the policy with imitation or reinforcement learning (RL). We find that a strikingly simple algorithm, which we call live imitation, can improve both the time and sample efficiency of learning over more complex prior approaches. Its core principle is to update the policy as quickly as possible: performing gradient steps concurrently with intervention collection and deploying the latest weights at every policy query, even mid-episode. We start this process from a randomly initialized policy, bypassing offline demonstration collection and pretraining. When precise human corrections are hard to provide, the data collected during live imitation can also seed residual RL, again without offline data. Across nine real-world bimanual tasks, live imitation, with optional RL, reaches 88 to 100% success on seven tasks in 17 to 40 minutes from robot power-on, and 63 to 69% on the two hardest tasks within an hour. On three of the four tasks where we compare against prior methods, it reaches high success before they even begin online learning. With the same online learning time, live imitation, with optional RL, outperforms prior human-in-the-loop imitation and RL methods by 12 to 25 percentage points with comparable or fewer online samples, even though these past methods use significant offline data and training.",
+      "url": "https://arxiv.org/abs/2612.16126v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-10T04:54:16+00:00",
+      "authors": [
+        "Aneesh Muppidi",
+        "Lars Ankile",
+        "John Hua Yao",
+        "Ajay Sridhar",
+        "Brian Kim",
+        "Chelsea Finn"
+      ],
+      "score": 5,
+      "versioned_id": "2612.16126v1",
+      "figure": {
+        "path": "./data/2026-12-13/figures/2612.16126.webp",
+        "caption": "Figure 1: Live imitation learns bimanual manipulation tasks to high success in under an hour from robot power-on, while prior methods (offline imitation and online HG-DAgger) incur substantial wall-clock costs from demonstration collection and offline training. We evaluate on nine real-world bimanual tasks (left). On pouring wine (top right photo), where the robot picks up a glass and a bottle and pours without spilling, live imitation reaches 100% success 22 minutes after power-on (right)."
+      },
+      "code_url": "https://github.com/Aneeshers/live-imitation/tree/master",
+      "project_url": "https://aneeshers.github.io",
+      "pdf_url": "https://arxiv.org/pdf/2612.16126"
+    },
+    {
+      "title": "具备世界模型前瞻的实时视觉-语言-动作策略",
+      "summary": "视觉-语言-动作（VLA）策略推理延迟高，是实时机器人控制的主要障碍。异步动作分块虽让 VLA 推理与机器人执行重叠，但每个新动作块仍基于过时的视觉观测规划，造成观测与执行错位。作者提出 WM4VLA 实时推理框架，通过预测执行时刻的观测来缓解该错位：机器人执行已提交动作时，世界模型先预测执行时刻观测，VLA 再从该预测规划下一动作块。由于预测先于 VLA 推理，世界模型的每毫秒延迟都会拉长所需预测时域，使预测精度与速度紧密耦合。WM4VLA 用两项设计应对：一是时域条件世界模型，学习动作条件动力学并直接预测调度时域的观测，不生成中间帧；二是端到端加速方案，在单张消费级 NVIDIA RTX 4090 GPU 上把延迟从 4.18 s 降至 31.3 ms。作者在 Kinetix 与 Meta-World 仿真及真实动态传送带抓取任务上评估，无论是否重训练策略，均优于实时异步 VLA 基线，表明世界模型前瞻用于高保真实时控制可行。",
+      "lede": "WM4VLA 用世界模型预测执行时刻的观测，让异步 VLA 不再依据过时画面规划动作，并在单张 RTX 4090 上把世界模型延迟从 4.18 s 压到 31.3 ms。",
+      "tags": [
+        "视觉-语言-动作策略",
+        "世界模型",
+        "实时机器人控制"
+      ],
+      "sections": {
+        "background": "VLA 策略把视觉感知、语言指令和动作输出放进一个模型，但推理延迟高，难以满足实时机器人控制。异步动作分块让机器人在执行当前动作块时并行推理下一块，从而掩盖部分延迟；问题在于新动作块仍依据过时的视觉观测规划，机器人执行时场景已变化，形成观测与执行错位，在动态任务中尤其明显。",
+        "conclusion": "作者在 Kinetix 和 Meta-World 仿真以及真实动态传送带抓取任务上评估 WM4VLA，无论是否对策略重训练，都优于实时异步 VLA 基线。端到端加速方案在单张消费级 NVIDIA RTX 4090 GPU 上把世界模型延迟从 4.18 s 降到 31.3 ms。这些结果支持世界模型前瞻用于高保真实时控制的可行性，但结论限于材料报告的仿真与真机设定。",
+        "method": "输入是机器人已提交的动作和当前视觉观测；机器人执行这些动作时，时域条件世界模型学习动作条件动力学，直接预测调度时域上的执行时刻观测，不生成中间帧。随后 VLA 以该预测观测为输入规划下一动作块，使规划依据与执行时刻对齐。由于预测先于 VLA 推理，世界模型延迟会拉长所需预测时域，因此作者配套端到端加速方案，在单张 RTX 4090 上把延迟从 4.18 s 降至 31.3 ms。已验证的改进来自预测观测替代过时观测，以及加速后缩短的预测时域；材料未提供与旧方法在同等条件下的逐项对照。",
+        "takeaways": "在动态传送带抓取等场景中，若已有 VLA 策略、单张消费级 GPU 和可采集的动作-观测数据，WM4VLA 有望缓解异步执行中的观测错位。部署前需在目标机器人上验证世界模型预测精度是否随预测时域拉长而足够稳定，以及 31.3 ms 级延迟在具体控制频率下是否仍满足实时要求。当前结论限于 Kinetix、Meta-World 仿真和传送带抓取真机任务，迁移到其他形态或更复杂动态环境仍需额外验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "具备世界模型前瞻的实时视觉-语言-动作策略",
+          "summary": "视觉-语言-动作（VLA）策略推理延迟高，是实时机器人控制的主要障碍。异步动作分块虽让 VLA 推理与机器人执行重叠，但每个新动作块仍基于过时的视觉观测规划，造成观测与执行错位。作者提出 WM4VLA 实时推理框架，通过预测执行时刻的观测来缓解该错位：机器人执行已提交动作时，世界模型先预测执行时刻观测，VLA 再从该预测规划下一动作块。由于预测先于 VLA 推理，世界模型的每毫秒延迟都会拉长所需预测时域，使预测精度与速度紧密耦合。WM4VLA 用两项设计应对：一是时域条件世界模型，学习动作条件动力学并直接预测调度时域的观测，不生成中间帧；二是端到端加速方案，在单张消费级 NVIDIA RTX 4090 GPU 上把延迟从 4.18 s 降至 31.3 ms。作者在 Kinetix 与 Meta-World 仿真及真实动态传送带抓取任务上评估，无论是否重训练策略，均优于实时异步 VLA 基线，表明世界模型前瞻用于高保真实时控制可行。",
+          "lede": "WM4VLA 用世界模型预测执行时刻的观测，让异步 VLA 不再依据过时画面规划动作，并在单张 RTX 4090 上把世界模型延迟从 4.18 s 压到 31.3 ms。",
+          "tags": [
+            "视觉-语言-动作策略",
+            "世界模型",
+            "实时机器人控制"
+          ],
+          "sections": {
+            "background": "VLA 策略把视觉感知、语言指令和动作输出放进一个模型，但推理延迟高，难以满足实时机器人控制。异步动作分块让机器人在执行当前动作块时并行推理下一块，从而掩盖部分延迟；问题在于新动作块仍依据过时的视觉观测规划，机器人执行时场景已变化，形成观测与执行错位，在动态任务中尤其明显。",
+            "conclusion": "作者在 Kinetix 和 Meta-World 仿真以及真实动态传送带抓取任务上评估 WM4VLA，无论是否对策略重训练，都优于实时异步 VLA 基线。端到端加速方案在单张消费级 NVIDIA RTX 4090 GPU 上把世界模型延迟从 4.18 s 降到 31.3 ms。这些结果支持世界模型前瞻用于高保真实时控制的可行性，但结论限于材料报告的仿真与真机设定。",
+            "method": "输入是机器人已提交的动作和当前视觉观测；机器人执行这些动作时，时域条件世界模型学习动作条件动力学，直接预测调度时域上的执行时刻观测，不生成中间帧。随后 VLA 以该预测观测为输入规划下一动作块，使规划依据与执行时刻对齐。由于预测先于 VLA 推理，世界模型延迟会拉长所需预测时域，因此作者配套端到端加速方案，在单张 RTX 4090 上把延迟从 4.18 s 降至 31.3 ms。已验证的改进来自预测观测替代过时观测，以及加速后缩短的预测时域；材料未提供与旧方法在同等条件下的逐项对照。",
+            "takeaways": "在动态传送带抓取等场景中，若已有 VLA 策略、单张消费级 GPU 和可采集的动作-观测数据，WM4VLA 有望缓解异步执行中的观测错位。部署前需在目标机器人上验证世界模型预测精度是否随预测时域拉长而足够稳定，以及 31.3 ms 级延迟在具体控制频率下是否仍满足实时要求。当前结论限于 Kinetix、Meta-World 仿真和传送带抓取真机任务，迁移到其他形态或更复杂动态环境仍需额外验证。"
+          }
+        },
+        "en": {
+          "title": "Real-Time VLAs with World Model Foresight",
+          "summary": "The high inference latency of vision-language-action (VLA) policies remains a major obstacle to real-time robot control. Asynchronous action chunking overlaps VLA inference with robot execution, but each new chunk is still planned from a stale visual observation, causing observation-execution misalignment. The authors propose WM4VLA, a real-time VLA inference framework that mitigates this misalignment by forecasting the execution-time observation. While the robot executes committed actions, a world model first forecasts the execution-time observation, and the VLA then plans the next chunk from that forecast. Because forecasting precedes VLA inference, every millisecond of world-model latency extends the required forecast horizon, tightly coupling forecasting accuracy and speed. WM4VLA addresses this with two designs: a horizon-conditioned world model that learns action-conditioned dynamics and directly forecasts the observation at the scheduled horizon without generating intermediate frames, and an end-to-end acceleration scheme that reduces latency from 4.18 s to 31.3 ms on a single consumer-grade NVIDIA RTX 4090 GPU. Experiments on Kinetix and Meta-World simulation and a real-world dynamic conveyor-picking task show that WM4VLA outperforms real-time asynchronous VLA baselines both without and with policy retraining, demonstrating the feasibility of world-model foresight for high-fidelity real-time control.",
+          "lede": "WM4VLA uses a world model to forecast the execution-time observation, so asynchronous VLA policies no longer plan from stale frames, and cuts world-model latency from 4.18 s to 31.3 ms on a single RTX 4090.",
+          "tags": [
+            "vision-language-action policies",
+            "world models",
+            "real-time robot control"
+          ],
+          "sections": {
+            "background": "VLA policies combine visual perception, language instructions, and action output in one model, but their high inference latency makes real-time robot control difficult. Asynchronous action chunking hides part of this latency by running inference for the next chunk while the robot executes the current one. The problem is that each new chunk is still planned from a stale visual observation, so the scene has changed by the time the robot executes it, creating observation-execution misalignment that is especially visible in dynamic tasks.",
+            "conclusion": "WM4VLA is evaluated on Kinetix and Meta-World simulation and on a real-world dynamic conveyor-picking task, outperforming real-time asynchronous VLA baselines both without and with policy retraining. The end-to-end acceleration scheme reduces world-model latency from 4.18 s to 31.3 ms on a single consumer-grade NVIDIA RTX 4090 GPU. These results support the feasibility of world-model foresight for high-fidelity real-time control, but the conclusions are limited to the simulation and real-world settings reported in the material.",
+            "method": "The inputs are the robot's committed actions and the current visual observation; while the robot executes those actions, a horizon-conditioned world model learns action-conditioned dynamics and directly forecasts the observation at the scheduled horizon without generating intermediate frames. The VLA then plans the next action chunk from that forecast observation, aligning the planning basis with execution time. Because forecasting precedes VLA inference, world-model latency extends the required forecast horizon, so the authors add an end-to-end acceleration scheme that cuts latency from 4.18 s to 31.3 ms on a single RTX 4090. The verified improvement comes from replacing stale observations with forecast observations and from the shorter forecast horizon enabled by acceleration; the material does not provide item-by-item comparisons against prior methods under identical conditions.",
+            "takeaways": "In scenarios such as dynamic conveyor picking, WM4VLA could mitigate observation misalignment in asynchronous execution if a VLA policy, a single consumer-grade GPU, and collectable action-observation data are available. Before deployment, one must verify on the target robot that world-model forecast accuracy remains sufficient as the forecast horizon grows, and that 31.3 ms-level latency still meets the real-time requirement at the specific control frequency. The current conclusions are limited to Kinetix and Meta-World simulation and the conveyor-picking real-world task; transfer to other embodiments or more complex dynamic environments still requires additional validation."
+          }
+        }
+      },
+      "id": "2612.17132",
+      "original_title": "Real-Time VLAs with World Model Foresight",
+      "original_summary": "The high inference latency of vision-language-action (VLA) policies remains a major obstacle to real-time robot control. Asynchronous action chunking overlaps VLA inference with robot execution, but each new chunk is still planned from a stale visual observation, causing observation-execution misalignment. We propose WM4VLA, a real-time VLA inference framework that mitigates this misalignment by forecasting the execution-time observation. WM4VLA follows an execution-aligned schedule that coordinates ongoing robot execution with sequential world-model forecasting and VLA inference. As the robot executes committed actions, the world model first forecasts the execution-time observation, and the VLA then plans the next chunk from that forecast. Because forecasting precedes VLA inference, every millisecond of world-model latency extends the required forecast horizon, tightly coupling forecasting accuracy and speed. WM4VLA addresses this coupling through two key designs, namely a horizon-conditioned world model that learns action-conditioned dynamics and directly forecasts the observation at the scheduled horizon without generating intermediate frames, and an end-to-end acceleration scheme that reduces latency from 4.18 s to 31.3 ms on a single consumer-grade NVIDIA RTX 4090 GPU. To evaluate WM4VLA, we conduct challenging experiments in simulation on Kinetix and Meta-World, and on a real-world dynamic conveyor-picking task. Our method outperforms real-time asynchronous VLA baselines both without and with policy retraining, demonstrating the feasibility of world-model foresight for high-fidelity real-time control.",
+      "url": "https://arxiv.org/abs/2612.17132v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-10T17:13:33+00:00",
+      "authors": [
+        "Kangye Ji",
+        "Lei Bai",
+        "Huanan Liu",
+        "Ye Li",
+        "Hanyun Cui",
+        "Liuyang Song",
+        "Chenglei Wu",
+        "Hongbo Zhang",
+        "Yuan Meng",
+        "Zhi Wang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.17132v1",
+      "figure": {
+        "path": "./data/2026-12-13/figures/2612.17132.webp",
+        "caption": "Figure 5: Qualitative real-world comparison on a Franka Research 3 robot. Time progresses from left to right, and rows show synchronous execution (Sync), naive asynchronous execution (Naive Async), RTC, and WM4VLA. The illustrated Sync, Naive Async, and RTC rollouts fail, whereas the WM4VLA rollout succeeds."
+      },
+      "attention": {
+        "hf_upvotes": 20,
+        "hf_comments": 2,
+        "github_stars": 19,
+        "github_url": "https://github.com/ky-ji/wm4vla"
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.17132"
+    },
+    {
+      "title": "MiDiVLA：从互联网视频中以多尺度解耦潜在动作预训练视觉-语言-动作模型",
+      "summary": "MiDiVLA 提出一种从无标注互联网视频中学习潜在动作的框架，通过多尺度解耦动力学建模为视觉-语言-动作（VLA）模型提供预训练伪标签，从而减少对大规模遥操作轨迹的依赖。在 LARY 表征质量评测、SimplerEnv 仿真和四个真实 Franka 操作任务上，使用 EgoDex 预训练后，SimplerEnv 平均成功率从 52.1% 提升到 64.6%，Franka 任务从 38.7% 提升到 61.7%。",
+      "lede": "无需动作标注的互联网视频，能否成为 VLA 模型的预训练数据来源？MiDiVLA 用多尺度解耦动力学从视频中提取潜在动作，在仿真和真实 Franka 任务上验证了预训练收益。",
+      "tags": [
+        "视觉-语言-动作模型",
+        "互联网视频预训练",
+        "潜在动作学习"
+      ],
+      "sections": {
+        "background": "视觉-语言-动作（VLA）模型有望实现通用机器人操作，但现有训练高度依赖大规模遥操作轨迹，采集成本高、规模难以扩展。互联网视频数量庞大且无需动作标注，如何从中提取可迁移的动作信息用于 VLA 预训练，是降低数据门槛的关键问题。",
+        "conclusion": "作者基于两个经验观察设计方法：动作信息分布在多个量化尺度上，而非局限于单一尺度；尺度特定约束能重塑这一分布，且最粗尺度是唯一没有上游路径导致动作泄漏的位置，因而定位最清晰。实验显示，MiDiVLA 在 LARY 上取得有竞争力的平均表征质量，在机器人中心划分上尤其突出；以 EgoDex 预训练后，SimplerEnv 平均成功率从 52.1% 升至 64.6%，四个真实 Franka 任务从 38.7% 升至 61.7%。这些结论限于材料报告的设定。",
+        "method": "输入是无标注互联网视频帧序列。方法对视频做多尺度量化动力学建模，并对最粗尺度施加退化约束，使时间上关键的动态集中到该尺度，压缩过程抑制外观特定信息、保留与动作相关的状态转移。另一条时间组合分支鼓励学习可复用的转移动态，而非帧特定伪影。由此得到的潜在动作作为伪标签用于 VLA 预训练，随后用有限机器人数据做适配。改进来自多尺度解耦与退化约束的设计，材料未提供与旧方法的直接对照。",
+        "takeaways": "若拥有大量无标注第一人称或互联网操作视频，可先用 MiDiVLA 生成潜在动作伪标签预训练 VLA，再用少量真机遥操作数据适配，以降低数据采集成本。落地需要能处理视频的预训练算力，以及目标机器人上的少量示教数据；真实部署前还需在更多任务、不同相机视角和物体类别上验证泛化性。当前成功率提升仅在 SimplerEnv 仿真和四个 Franka 任务上实测，尚不能外推到其他机器人平台或开放环境。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "MiDiVLA：从互联网视频中以多尺度解耦潜在动作预训练视觉-语言-动作模型",
+          "summary": "MiDiVLA 提出一种从无标注互联网视频中学习潜在动作的框架，通过多尺度解耦动力学建模为视觉-语言-动作（VLA）模型提供预训练伪标签，从而减少对大规模遥操作轨迹的依赖。在 LARY 表征质量评测、SimplerEnv 仿真和四个真实 Franka 操作任务上，使用 EgoDex 预训练后，SimplerEnv 平均成功率从 52.1% 提升到 64.6%，Franka 任务从 38.7% 提升到 61.7%。",
+          "lede": "无需动作标注的互联网视频，能否成为 VLA 模型的预训练数据来源？MiDiVLA 用多尺度解耦动力学从视频中提取潜在动作，在仿真和真实 Franka 任务上验证了预训练收益。",
+          "tags": [
+            "视觉-语言-动作模型",
+            "互联网视频预训练",
+            "潜在动作学习"
+          ],
+          "sections": {
+            "background": "视觉-语言-动作（VLA）模型有望实现通用机器人操作，但现有训练高度依赖大规模遥操作轨迹，采集成本高、规模难以扩展。互联网视频数量庞大且无需动作标注，如何从中提取可迁移的动作信息用于 VLA 预训练，是降低数据门槛的关键问题。",
+            "conclusion": "作者基于两个经验观察设计方法：动作信息分布在多个量化尺度上，而非局限于单一尺度；尺度特定约束能重塑这一分布，且最粗尺度是唯一没有上游路径导致动作泄漏的位置，因而定位最清晰。实验显示，MiDiVLA 在 LARY 上取得有竞争力的平均表征质量，在机器人中心划分上尤其突出；以 EgoDex 预训练后，SimplerEnv 平均成功率从 52.1% 升至 64.6%，四个真实 Franka 任务从 38.7% 升至 61.7%。这些结论限于材料报告的设定。",
+            "method": "输入是无标注互联网视频帧序列。方法对视频做多尺度量化动力学建模，并对最粗尺度施加退化约束，使时间上关键的动态集中到该尺度，压缩过程抑制外观特定信息、保留与动作相关的状态转移。另一条时间组合分支鼓励学习可复用的转移动态，而非帧特定伪影。由此得到的潜在动作作为伪标签用于 VLA 预训练，随后用有限机器人数据做适配。改进来自多尺度解耦与退化约束的设计，材料未提供与旧方法的直接对照。",
+            "takeaways": "若拥有大量无标注第一人称或互联网操作视频，可先用 MiDiVLA 生成潜在动作伪标签预训练 VLA，再用少量真机遥操作数据适配，以降低数据采集成本。落地需要能处理视频的预训练算力，以及目标机器人上的少量示教数据；真实部署前还需在更多任务、不同相机视角和物体类别上验证泛化性。当前成功率提升仅在 SimplerEnv 仿真和四个 Franka 任务上实测，尚不能外推到其他机器人平台或开放环境。"
+          }
+        },
+        "en": {
+          "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+          "summary": "MiDiVLA is a framework that learns latent actions from unlabeled Internet videos via multi-scale decoupled dynamics modeling, providing pseudo-labels for pretraining vision-language-action (VLA) models and reducing reliance on large-scale teleoperated trajectories. On LARY representation quality, SimplerEnv, and four real-world Franka manipulation tasks, EgoDex pretraining improves average success from 52.1% to 64.6% in SimplerEnv and from 38.7% to 61.7% on the Franka tasks.",
+          "lede": "Can unlabeled Internet videos serve as pretraining data for VLA models? MiDiVLA extracts latent actions from video via multi-scale decoupled dynamics and validates pretraining gains in simulation and on real Franka tasks.",
+          "tags": [
+            "vision-language-action models",
+            "Internet video pretraining",
+            "latent action learning"
+          ],
+          "sections": {
+            "background": "Vision-language-action (VLA) models are promising for general-purpose robotic manipulation, but their training relies heavily on large-scale teleoperated trajectories, which are costly to collect and hard to scale. Internet videos are abundant and require no action labels; extracting transferable action information from them for VLA pretraining is a key way to lower the data barrier.",
+            "conclusion": "The design is motivated by two empirical observations: action information is distributed across multiple quantization scales rather than confined to any single scale, and scale-specific constraints can reshape this distribution, with the coarsest scale being the only placement with no upstream path for action leakage and thus the clearest localization. MiDiVLA achieves competitive average representation quality on LARY, with particular strength on robot-centric splits. With EgoDex pretraining, average success improves from 52.1% to 64.6% in SimplerEnv and from 38.7% to 61.7% on four real-world Franka tasks. These conclusions are limited to the settings reported in the material.",
+            "method": "The input is a sequence of unlabeled Internet video frames. The method performs multi-scale quantized dynamics modeling and applies a degeneration constraint to the coarsest scale, concentrating temporally critical dynamics there so that compression suppresses appearance-specific information while preserving action-relevant transitions. A temporal composition branch further encourages reusable transition dynamics over frame-specific artifacts. The resulting latent actions serve as pseudo-labels for VLA pretraining, followed by adaptation with limited robot data. The gains come from the multi-scale decoupling and degeneration constraint design; the material provides no direct comparison against prior methods.",
+            "takeaways": "Given a large corpus of unlabeled egocentric or Internet manipulation videos, one could use MiDiVLA to generate latent-action pseudo-labels for VLA pretraining, then adapt with a small amount of real-robot teleoperation data to reduce collection cost. Deployment requires pretraining compute for video processing and a small set of demonstrations on the target robot; before real-world use, generalization must still be validated across more tasks, camera viewpoints, and object categories. The reported success gains are measured only in SimplerEnv simulation and four Franka tasks and cannot yet be extrapolated to other robot platforms or open environments."
+          }
+        }
+      },
+      "id": "2612.16918",
+      "original_title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+      "original_summary": "Vision-language-action (VLA) models are promising for general-purpose robotic manipulation, but their reliance on large-scale teleoperated trajectories limits scalability. We propose \\textbf{MiDiVLA}, a framework for learning latent actions from unlabeled Internet videos through multi-scale decoupled dynamics modeling. The framework is motivated by two empirical observations: (1) action information is distributed across multiple quantization scales rather than confined to any individual scale, and (2) scale-specific constraints can reshape this distribution, and the coarsest scale is the only placement with no upstream path for action leakage, which yields the clearest localization. MiDiVLA therefore applies a degeneration constraint to concentrate temporally critical dynamics at the coarsest scale, where compression suppresses appearance-specific information while preserving action-relevant transitions. A temporal composition branch further promotes reusable transition dynamics over frame-specific artifacts. The resulting latent actions provide pseudo-labels for VLA pretraining on Internet videos, followed by adaptation with limited robot data. We evaluate MiDiVLA on LARY, SimplerEnv, and four real-world Franka manipulation tasks. MiDiVLA achieves competitive average representation quality on LARY, with particular strength on robot-centric splits. With EgoDex pretraining, it improves average success from 52.1\\% to 64.6\\% in SimplerEnv and from 38.7\\% to 61.7\\% on the Franka tasks.",
+      "url": "https://arxiv.org/abs/2612.16918v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-10T15:22:19+00:00",
+      "authors": [
+        "Weiyu Zhao",
+        "Haozhe Xie",
+        "Shuo Yang",
+        "Sizhe Zhao",
+        "Huan Wang",
+        "Shuigen Wang",
+        "Qinglin Liu",
+        "Chenyang Wang",
+        "Shengping Zhang",
+        "Xiangyang Ji"
+      ],
+      "score": 4,
+      "versioned_id": "2612.16918v1",
+      "figure": {
+        "path": "./data/2026-12-13/figures/2612.16918.webp",
+        "caption": "Fig. 1: Comparison between MiDiVLA and previous work. Internet videos provide abundant transition examples, but single-scale latent-action pretraining tends to entangle action with appearance. MiDiVLA instead learns multi-scale decoupled representations, using the coarsest tokens as compact latent action supervision while retaining appearance and context at finer scales. MiDiVLA achieves consistent improvements across LARY, SimplerEnv, and real-world manipulation evaluations."
+      },
+      "attention": {
+        "hf_upvotes": 36,
+        "hf_comments": 2,
+        "github_stars": 28,
+        "github_url": "https://github.com/weiyu0726/midivla"
+      },
+      "code_url": null,
+      "project_url": "https://weiyu0726.github.io/midivla/",
+      "pdf_url": "https://arxiv.org/pdf/2612.16918"
+    },
+    {
+      "title": "PyRUA-Coder 1.0：迈向实时开放世界机器人使用智能体",
+      "summary": "机器人使用智能体需兼顾实时执行与开放世界泛化。本文提出残差上下文推理（RCR），用行级语义标注替代显式思维链，将代码作为动作、推理与记忆的统一表示。基于此构建的27B模型PyRUA-Coder 1.0仅在仿真中训练，在五个仿真基准上相比同等规模推理智能体令牌消耗降低18-45倍，单次推理约1秒；RCR在两项未见基准上零样本成功率分别提升6.6和12.1个百分点；在RoboTwin 2.0上达到57.1%成功率，是评估中最强视觉-语言-动作或世界动作模型的3.8倍；同一策略在未见过的真实双臂机器人上零样本实时运行。",
+      "lede": "PyRUA-Coder 1.0提出用代码作为动作、推理与记忆的统一表示，以残差上下文推理替代显式思维链，在仿真训练后零样本部署到真实双臂机器人，实现实时开放世界操作。",
+      "tags": [
+        "机器人使用智能体",
+        "代码动作表示",
+        "残差上下文推理"
+      ],
+      "sections": {
+        "background": "机器人使用智能体需要同时满足实时执行和开放世界泛化两个看似矛盾的目标。传统方法依赖显式推理（如思维链）来提升泛化性，但这会带来高令牌消耗和延迟，难以满足实时性要求。作者观察到显式推理的需求与基于文本的动作表示紧密相关，而基于代码的动作表示则不同：可执行代码本身能捕获空间关系、时间依赖和组合逻辑，从而减少对显式推理的依赖。",
+        "conclusion": "PyRUA-Coder 1.0在五个仿真基准上优于同等规模的推理智能体，令牌消耗降低18-45倍，单次推理约1秒。RCR相比仅代码生成在两项未见基准上零样本成功率分别提升6.6和12.1个百分点。在RoboTwin 2.0（涉及未见机器人和物理引擎）上达到57.1%成功率，是评估中最强视觉-语言-动作或世界动作模型的3.8倍。同一策略在未见过的真实双臂机器人上零样本实时运行。这些结果支持了有效开放世界机器人使用需要更具表达力的动作表示辅以任务相关残差上下文，而非更多显式推理的结论。",
+        "method": "输入包括任务指令和视觉观测，输出为可执行代码形式的动作。核心是残差上下文推理（RCR），用行级语义标注替代独立的显式推理，保留可执行代码未表达的任务相关上下文。代码统一了直接末端执行器控制、高层函数调用与残差上下文语义，成为动作、推理和记忆的共享表示。模型PyRUA-Coder 1.0为27B参数，完全在仿真中通过残差上下文蒸馏和强化学习训练。已验证的改进来自RCR带来的零样本成功率提升（6.6和12.1个百分点）以及相比推理智能体的令牌效率（18-45倍降低）。",
+        "takeaways": "在需要实时响应的开放世界机器人操作场景（如家庭服务、仓储物流）中，若具备仿真训练环境和代码执行接口，PyRUA-Coder 1.0可零样本部署到未见过的真实双臂机器人。所需硬件包括双臂机器人平台和实时推理计算设备；数据条件为仿真训练数据，无需真实机器人数据。距离真机部署还需验证在更复杂真实环境中的长期鲁棒性、安全性以及代码执行失败时的恢复机制。当前结论限于材料报告的仿真基准和单一真实双臂机器人设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "PyRUA-Coder 1.0：迈向实时开放世界机器人使用智能体",
+          "summary": "机器人使用智能体需兼顾实时执行与开放世界泛化。本文提出残差上下文推理（RCR），用行级语义标注替代显式思维链，将代码作为动作、推理与记忆的统一表示。基于此构建的27B模型PyRUA-Coder 1.0仅在仿真中训练，在五个仿真基准上相比同等规模推理智能体令牌消耗降低18-45倍，单次推理约1秒；RCR在两项未见基准上零样本成功率分别提升6.6和12.1个百分点；在RoboTwin 2.0上达到57.1%成功率，是评估中最强视觉-语言-动作或世界动作模型的3.8倍；同一策略在未见过的真实双臂机器人上零样本实时运行。",
+          "lede": "PyRUA-Coder 1.0提出用代码作为动作、推理与记忆的统一表示，以残差上下文推理替代显式思维链，在仿真训练后零样本部署到真实双臂机器人，实现实时开放世界操作。",
+          "tags": [
+            "机器人使用智能体",
+            "代码动作表示",
+            "残差上下文推理"
+          ],
+          "sections": {
+            "background": "机器人使用智能体需要同时满足实时执行和开放世界泛化两个看似矛盾的目标。传统方法依赖显式推理（如思维链）来提升泛化性，但这会带来高令牌消耗和延迟，难以满足实时性要求。作者观察到显式推理的需求与基于文本的动作表示紧密相关，而基于代码的动作表示则不同：可执行代码本身能捕获空间关系、时间依赖和组合逻辑，从而减少对显式推理的依赖。",
+            "conclusion": "PyRUA-Coder 1.0在五个仿真基准上优于同等规模的推理智能体，令牌消耗降低18-45倍，单次推理约1秒。RCR相比仅代码生成在两项未见基准上零样本成功率分别提升6.6和12.1个百分点。在RoboTwin 2.0（涉及未见机器人和物理引擎）上达到57.1%成功率，是评估中最强视觉-语言-动作或世界动作模型的3.8倍。同一策略在未见过的真实双臂机器人上零样本实时运行。这些结果支持了有效开放世界机器人使用需要更具表达力的动作表示辅以任务相关残差上下文，而非更多显式推理的结论。",
+            "method": "输入包括任务指令和视觉观测，输出为可执行代码形式的动作。核心是残差上下文推理（RCR），用行级语义标注替代独立的显式推理，保留可执行代码未表达的任务相关上下文。代码统一了直接末端执行器控制、高层函数调用与残差上下文语义，成为动作、推理和记忆的共享表示。模型PyRUA-Coder 1.0为27B参数，完全在仿真中通过残差上下文蒸馏和强化学习训练。已验证的改进来自RCR带来的零样本成功率提升（6.6和12.1个百分点）以及相比推理智能体的令牌效率（18-45倍降低）。",
+            "takeaways": "在需要实时响应的开放世界机器人操作场景（如家庭服务、仓储物流）中，若具备仿真训练环境和代码执行接口，PyRUA-Coder 1.0可零样本部署到未见过的真实双臂机器人。所需硬件包括双臂机器人平台和实时推理计算设备；数据条件为仿真训练数据，无需真实机器人数据。距离真机部署还需验证在更复杂真实环境中的长期鲁棒性、安全性以及代码执行失败时的恢复机制。当前结论限于材料报告的仿真基准和单一真实双臂机器人设定。"
+          }
+        },
+        "en": {
+          "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+          "summary": "Robot-use agents must reconcile real-time execution with open-world generalization. This paper proposes Residual Contextual Reasoning (RCR), which replaces explicit chain-of-thought with line-level semantic annotations, using code as a shared representation for action, reasoning, and memory. The resulting 27B model, PyRUA-Coder 1.0, trained exclusively in simulation, reduces token consumption by 18-45x compared to an equally sized reasoning agent across five simulation benchmarks, achieving approximately 1 s per inference turn. RCR improves zero-shot task success over code-only generation by 6.6 and 12.1 percentage points on two unseen benchmarks. On RoboTwin 2.0, it achieves 57.1% success, 3.8x that of the strongest evaluated vision-language-action or world action model. The same policy operates zero-shot and in real time on an unseen physical dual-arm robot.",
+          "lede": "PyRUA-Coder 1.0 uses code as a unified representation for action, reasoning, and memory, replacing explicit chain-of-thought with residual contextual reasoning, and deploys zero-shot to a physical dual-arm robot after simulation training for real-time open-world manipulation.",
+          "tags": [
+            "robot-use agent",
+            "code-based action representation",
+            "residual contextual reasoning"
+          ],
+          "sections": {
+            "background": "Robot-use agents must satisfy two seemingly competing objectives: real-time execution and open-world generalization. Conventional approaches rely on explicit reasoning (e.g., chain-of-thought) to improve generalization, but this incurs high token consumption and latency, hindering real-time performance. The authors observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Code-based action representation differs: executable code inherently captures spatial relationships, temporal dependencies, and compositional logic, reducing the need for explicit reasoning.",
+            "conclusion": "PyRUA-Coder 1.0 outperforms an equally sized reasoning agent on five simulation benchmarks with 18-45x lower token consumption and approximately 1 s per inference turn. RCR improves zero-shot task success over code-only generation by 6.6 and 12.1 percentage points on two unseen benchmarks. On RoboTwin 2.0 (involving an unseen robot and physics engine), it achieves 57.1% success, 3.8x that of the strongest evaluated vision-language-action or world action model. The same policy operates zero-shot and in real time on an unseen physical dual-arm robot. These results suggest that effective open-world robot use requires a more expressive action representation complemented by task-relevant residual context, rather than more explicit reasoning.",
+            "method": "The input consists of task instructions and visual observations, and the output is action in the form of executable code. The core is Residual Contextual Reasoning (RCR), which replaces standalone explicit reasoning with line-level semantic annotations that preserve task-relevant context beyond what executable code expresses. Code unifies direct end-effector control, high-level function calls, and residual contextual semantics, serving as a shared representation for action, reasoning, and memory. PyRUA-Coder 1.0 is a 27B-parameter model trained exclusively in simulation through Residual Context Distillation and reinforcement learning. The verified improvements come from RCR's zero-shot success gains (6.6 and 12.1 percentage points) and token efficiency (18-45x reduction) compared to a reasoning agent.",
+            "takeaways": "In open-world robot manipulation scenarios requiring real-time response (e.g., home service, warehouse logistics), PyRUA-Coder 1.0 can be deployed zero-shot to an unseen physical dual-arm robot if a simulation training environment and code execution interface are available. Required hardware includes a dual-arm robot platform and real-time inference computing; data conditions require only simulation training data, with no real robot data. Before real-world deployment, long-term robustness in more complex real environments, safety, and recovery mechanisms for code execution failures need verification. Current conclusions are limited to the simulation benchmarks and the single physical dual-arm robot setting reported in the material."
+          }
+        }
+      },
+      "id": "2612.17172",
+      "original_title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+      "original_summary": "Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation. While conventional end-effector (EEF) actions encode isolated motions, executable code inherently captures spatial relationships, temporal dependencies, and compositional logic, making much of the explicit chain-of-thought redundant. This motivates Residual Contextual Reasoning (RCR), which replaces standalone reasoning with line-level semantic annotations that preserve task-relevant context beyond what executable code expresses. By unifying direct EEF control and high-level function calls with residual contextual semantics, code becomes a shared representation for action, reasoning, and memory. Building on this principle, we introduce PyRUA-Coder 1.0, an open 27B robot-use agent trained exclusively in simulation through Residual Context Distillation and reinforcement learning. Across five simulation benchmarks, PyRUA-Coder outperforms an equally sized reasoning agent with 18-45x lower token consumption and achieves approximately 1 s per inference turn. RCR further improves zero-shot task success over code-only generation by 6.6 and 12.1 percentage points on two unseen benchmarks. On RoboTwin 2.0, involving an unseen robot and physics engine, PyRUA-Coder achieves 57.1% success, 3.8x that of the strongest evaluated vision-language-action or world action model. The same policy operates zero-shot and in real time on an unseen physical dual-arm robot. These results suggest that effective open-world robot use requires not more explicit reasoning, but a more expressive action representation complemented by task-relevant residual context.",
+      "url": "https://arxiv.org/abs/2612.17172v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-10T17:37:58+00:00",
+      "authors": [
+        "Ruiyang Si",
+        "Guodong Lv",
+        "Jiayu Huang",
+        "Haoqing Wang",
+        "Xiaoyi Zhang",
+        "Kewei Zhang",
+        "Feixiang Ruan",
+        "Yintianrun Zhang",
+        "Yufan Deng",
+        "Yichen Liu",
+        "Xu Huang",
+        "Ye Huang",
+        "Yihao Zhang",
+        "Hao Chen",
+        "Shukai Gong",
+        "Duomin Wang",
+        "Haiwen Feng",
+        "Xiuyu Li",
+        "Zhen Dong",
+        "Daquan Zhou"
+      ],
+      "score": 4,
+      "versioned_id": "2612.17172v1",
+      "figure": {
+        "path": "./data/2026-12-13/figures/2612.17172.webp",
+        "caption": "Figure 9: Zero-shot real-world deployment on an unseen dual-arm Franka Research 3. Keyframes from continuous, unedited runs in seven task families (Copy Painting, Toy Sorting, Clutter Search, Chemistry Experiment, Block Arrangement, Towel Folding and Desk Tidying), served locally on a single 48 GB RTX 4090 GPU without real-robot training data."
+      },
+      "attention": {
+        "hf_upvotes": 52,
+        "hf_comments": 3
+      },
+      "code_url": "https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder",
+      "project_url": "https://dagroup-pku.github.io/PyRUA-Lean/coder/",
+      "pdf_url": "https://arxiv.org/pdf/2612.17172"
+    },
+    {
+      "title": "GeoAlign-WAM：利用视频基础先验实现可泛化且鲁棒机器人操作的4D世界动作模型",
+      "summary": "GeoAlign-WAM 把预训练视频先验与机器人基座坐标系下的像素对齐点图结合起来，构建几何感知的世界动作模型。RGB 与点图特征被编码到兼容的潜空间网格，并沿空间宽度拼接，以同时表示外观、三维结构和时间演化；动作专家从当前多模态上下文预测可执行动作块，轻量卷积头读取预测的未来潜变量生成辅助动作块，对称几何-动作对齐损失约束两者一致。结构化注意力阻止动作分支访问未来 token，部署时可移除未来生成分支和辅助头。模型在 LIBERO 上达到 97.4% 成功率，LIBERO-Plus 81.0%，LIBERO-Occ 83.1%，三个真机任务平均 84.0%；相比 Fast WAM，遮挡下平均成功率提升 11.9 个百分点，真机提升 13.3 个百分点。LIBERO-Plus 在相机偏移下增益明显，但在部分语言和光照扰动下仍有弱点。",
+      "lede": "GeoAlign-WAM 用机器人基座坐标系下的点图把视频先验与笛卡尔动作对齐，在 LIBERO 与真机任务上报告了明确增益，同时暴露出语言和光照扰动下的局限。",
+      "tags": [
+        "机器人操作",
+        "世界动作模型",
+        "几何对齐"
+      ],
+      "sections": {
+        "background": "视频基础模型能为机器人操作提供时间先验，但生成看似合理的图像并不直接约束场景几何与笛卡尔控制之间的关系。图像像素标识的是视线方向，而非唯一的度量位置；末端执行器命令却必须在机器人工作空间中解析空间关系。这一错位使仅依赖图像预测的世界模型在遮挡、相机偏移等条件下容易失效，需要把几何信息显式引入动作预测。",
+        "conclusion": "在材料报告的设定内，GeoAlign-WAM 在 LIBERO 上取得 97.4% 成功率，LIBERO-Plus 81.0%，LIBERO-Occ 83.1%，三个真机任务平均 84.0%。与 Fast WAM 相比，遮挡条件下平均成功率提高 11.9 个百分点，真机提高 13.3 个百分点。LIBERO-Plus 结果显示相机偏移下增益显著，但部分语言和光照扰动下仍存在弱点，说明结论适用范围受这些条件限制。",
+        "method": "输入是 RGB 观测及其在机器人基座坐标系下的像素对齐点图，二者分别编码为兼容的潜空间网格，并沿空间宽度拼接，联合表示外观、三维结构和时间演化。动作专家从当前多模态上下文预测可执行动作块；同时，一个轻量卷积头读取预测的未来潜变量，生成辅助动作块。对称几何-动作对齐损失惩罚两个预测之间的不一致，促使动作分支利用几何结构。结构化注意力阻止动作分支访问未来 token，因此部署时可移除未来生成分支和辅助头，只保留动作通路。",
+        "takeaways": "在需要精细空间关系的机器人操作场景中，例如遮挡下的抓取或相机位置变化的桌面操作，该方法有潜在应用价值，但需具备机器人基座坐标系下的点图输入和预训练视频先验。部署需要能提供 RGB 与像素对齐点图的感知硬件或标定流程，以及足够的数据微调动作专家。距离真机广泛部署，仍需验证在材料未覆盖的语言指令变化、光照扰动和更多真实任务上的表现，当前实测结论仅限所报告的 LIBERO 系列与三个真机任务设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "GeoAlign-WAM：利用视频基础先验实现可泛化且鲁棒机器人操作的4D世界动作模型",
+          "summary": "GeoAlign-WAM 把预训练视频先验与机器人基座坐标系下的像素对齐点图结合起来，构建几何感知的世界动作模型。RGB 与点图特征被编码到兼容的潜空间网格，并沿空间宽度拼接，以同时表示外观、三维结构和时间演化；动作专家从当前多模态上下文预测可执行动作块，轻量卷积头读取预测的未来潜变量生成辅助动作块，对称几何-动作对齐损失约束两者一致。结构化注意力阻止动作分支访问未来 token，部署时可移除未来生成分支和辅助头。模型在 LIBERO 上达到 97.4% 成功率，LIBERO-Plus 81.0%，LIBERO-Occ 83.1%，三个真机任务平均 84.0%；相比 Fast WAM，遮挡下平均成功率提升 11.9 个百分点，真机提升 13.3 个百分点。LIBERO-Plus 在相机偏移下增益明显，但在部分语言和光照扰动下仍有弱点。",
+          "lede": "GeoAlign-WAM 用机器人基座坐标系下的点图把视频先验与笛卡尔动作对齐，在 LIBERO 与真机任务上报告了明确增益，同时暴露出语言和光照扰动下的局限。",
+          "tags": [
+            "机器人操作",
+            "世界动作模型",
+            "几何对齐"
+          ],
+          "sections": {
+            "background": "视频基础模型能为机器人操作提供时间先验，但生成看似合理的图像并不直接约束场景几何与笛卡尔控制之间的关系。图像像素标识的是视线方向，而非唯一的度量位置；末端执行器命令却必须在机器人工作空间中解析空间关系。这一错位使仅依赖图像预测的世界模型在遮挡、相机偏移等条件下容易失效，需要把几何信息显式引入动作预测。",
+            "conclusion": "在材料报告的设定内，GeoAlign-WAM 在 LIBERO 上取得 97.4% 成功率，LIBERO-Plus 81.0%，LIBERO-Occ 83.1%，三个真机任务平均 84.0%。与 Fast WAM 相比，遮挡条件下平均成功率提高 11.9 个百分点，真机提高 13.3 个百分点。LIBERO-Plus 结果显示相机偏移下增益显著，但部分语言和光照扰动下仍存在弱点，说明结论适用范围受这些条件限制。",
+            "method": "输入是 RGB 观测及其在机器人基座坐标系下的像素对齐点图，二者分别编码为兼容的潜空间网格，并沿空间宽度拼接，联合表示外观、三维结构和时间演化。动作专家从当前多模态上下文预测可执行动作块；同时，一个轻量卷积头读取预测的未来潜变量，生成辅助动作块。对称几何-动作对齐损失惩罚两个预测之间的不一致，促使动作分支利用几何结构。结构化注意力阻止动作分支访问未来 token，因此部署时可移除未来生成分支和辅助头，只保留动作通路。",
+            "takeaways": "在需要精细空间关系的机器人操作场景中，例如遮挡下的抓取或相机位置变化的桌面操作，该方法有潜在应用价值，但需具备机器人基座坐标系下的点图输入和预训练视频先验。部署需要能提供 RGB 与像素对齐点图的感知硬件或标定流程，以及足够的数据微调动作专家。距离真机广泛部署，仍需验证在材料未覆盖的语言指令变化、光照扰动和更多真实任务上的表现，当前实测结论仅限所报告的 LIBERO 系列与三个真机任务设定。"
+          }
+        },
+        "en": {
+          "title": "GeoAlign-WAM: A 4D World Action Model for Generalizable and Robust Robot Manipulation Using Video Foundation Prior",
+          "summary": "GeoAlign-WAM combines a pretrained video prior with pixel-aligned pointmaps in the robot base frame to form a geometry-aware world action model. RGB and pointmap features are encoded into compatible latent grids and concatenated along the spatial width dimension to jointly represent appearance, three-dimensional structure, and temporal evolution. An action expert predicts executable action chunks from the current multimodal context, while a lightweight convolutional head reads the predicted future latent to produce an auxiliary action chunk, and a symmetric geometry-action alignment loss penalizes disagreement between the two predictions. Structured attention prevents the action branch from accessing future tokens, so the future-generation branch and auxiliary head can be removed at deployment. GeoAlign-WAM achieves 97.4% success on LIBERO, 81.0% on LIBERO-Plus, 83.1% on LIBERO-Occ, and 84.0% across three real-robot tasks; compared with Fast WAM, mean success increases by 11.9 percentage points under occlusion and 13.3 points on the real robot. LIBERO-Plus results show substantial gains under camera shifts, although weaknesses remain under some language and lighting perturbations.",
+          "lede": "GeoAlign-WAM aligns a video prior with Cartesian actions through pointmaps in the robot base frame, reporting clear gains on LIBERO and real-robot tasks while exposing limitations under language and lighting perturbations.",
+          "tags": [
+            "robot manipulation",
+            "world action model",
+            "geometric alignment"
+          ],
+          "sections": {
+            "background": "Video foundation models provide temporal priors for robot manipulation, but plausible image prediction does not explicitly constrain the relationship between scene geometry and Cartesian control. Image pixels identify viewing rays rather than unique metric locations, whereas end-effector commands must resolve spatial relationships in the robot workspace. This mismatch makes world models that rely only on image prediction fragile under conditions such as occlusion and camera shifts, motivating explicit geometric grounding for action prediction.",
+            "conclusion": "Within the settings reported in the material, GeoAlign-WAM achieves 97.4% success on LIBERO, 81.0% on LIBERO-Plus, 83.1% on LIBERO-Occ, and 84.0% across three real-robot tasks. Compared with Fast WAM, mean success increases by 11.9 percentage points under occlusion and 13.3 points on the real robot. LIBERO-Plus results show substantial gains under camera shifts, but weaknesses remain under some language and lighting perturbations, which limits the scope of the conclusions.",
+            "method": "The input is an RGB observation together with a pixel-aligned pointmap expressed in the robot base frame; both are encoded into compatible latent grids and concatenated along the spatial width dimension to jointly represent appearance, three-dimensional structure, and temporal evolution. An action expert predicts executable action chunks from the current multimodal context, while a lightweight convolutional head reads the predicted future latent to produce an auxiliary action chunk. A symmetric geometry-action alignment loss penalizes disagreement between the two predictions, encouraging the action branch to use geometric structure. Structured attention prevents the action branch from accessing future tokens, so the future-generation branch and auxiliary head can be removed at deployment, leaving only the action pathway.",
+            "takeaways": "The method is potentially applicable to manipulation scenarios that require fine spatial relationships, such as grasping under occlusion or tabletop operation under camera shifts, provided that pointmaps in the robot base frame and a pretrained video prior are available. Deployment requires perception hardware or calibration procedures that supply RGB and pixel-aligned pointmaps, plus sufficient data to fine-tune the action expert. Before broad real-robot deployment, validation is still needed on language instruction variation, lighting perturbations, and additional real tasks not covered by the material; the reported results are limited to the LIBERO suite and the three real-robot task settings."
+          }
+        }
+      },
+      "id": "2612.16256",
+      "original_title": "GeoAlign-WAM: A 4D World Action Model for Generalizable and Robust Robot Manipulation Using Video Foundation Prior",
+      "original_summary": "Video foundation models provide temporal priors for robot manipulation, but plausible image prediction does not explicitly constrain the relationship between scene geometry and Cartesian control. Image pixels identify viewing rays rather than unique metric locations, whereas end-effector commands must resolve spatial relationships in the robot workspace. We present GeoAlign-WAM, a geometry-aware world action model that combines a pretrained video prior with pixel-aligned pointmaps in the robot base frame. RGB and pointmap features are encoded into compatible latent grids and concatenated along the spatial width dimension to jointly represent appearance, three-dimensional structure, and temporal evolution. An action expert predicts executable action chunks from the current multimodal context. A lightweight convolutional head reads the predicted future latent to produce an auxiliary action chunk, and a symmetric geometry-action alignment loss penalizes disagreement between the two predictions. Structured attention prevents the action branch from accessing future tokens, allowing the future-generation branch and auxiliary head to be removed at deployment. GeoAlign-WAM achieves 97.4% success on LIBERO, 81.0% on LIBERO-Plus, 83.1% on LIBERO-Occ, and 84.0% across three real-robot tasks. Compared with Fast WAM, mean success increases by 11.9 percentage points under occlusion and 13.3 points on the real robot. LIBERO-Plus results show substantial gains under camera shifts, although weaknesses remain under some language and lighting perturbations. Project page: https://lzrbit.github.io/GeoAlign-WAM/",
+      "url": "https://arxiv.org/abs/2612.16256v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-10T07:25:13+00:00",
+      "authors": [
+        "Zirui Li",
+        "Yujie Yan",
+        "Zhi Hou",
+        "Runjia Tan",
+        "Lei Yang",
+        "Yangang Ren",
+        "Ziwei Liu",
+        "Chen Lv"
+      ],
+      "score": 4,
+      "versioned_id": "2612.16256v1",
+      "figure": {
+        "path": "./data/2026-12-13/figures/2612.16256.webp",
+        "caption": "Figure 2: GeoAlign-WAM architecture. The Wan video backbone denoises future RGB/XYZ latents; an auxiliary readout aligns their action prediction with the action expert. Deployment uses only the current-context action path."
+      },
+      "attention": {
+        "github_stars": 4462,
+        "github_url": "https://github.com/nerfies/nerfies.github.io"
+      },
+      "code_url": null,
+      "project_url": "https://lzrbit.github.io/GeoAlign-WAM/",
+      "pdf_url": "https://arxiv.org/pdf/2612.16256"
+    },
+    {
+      "title": "Emelia：面向可泛化人形移动操作探索—掌握—蒸馏闭环",
+      "summary": "人形移动操作控制器大多只是参考轨迹跟踪器，能力受限于参考库。Emelia 构建仅给目的地的策略，并同步生成机器人可执行的参考库：探索策略尝试稀疏目标，通过结果与过程检查的执行加入库；掌握策略闭环排练参考，DAgger 将反馈蒸馏回探索器。651 条演示、三轮后覆盖率从 32% 升至 100%，OOD 成功率从 52.9% 升至 77.9%；Unitree G1 上六任务 122/128 成功、零摔倒。",
+      "lede": "Emelia 让人形机器人自己探索稀疏目标、筛选可执行参考并闭环蒸馏，三轮把覆盖率从 32% 推到 100%。",
+      "tags": [
+        "人形移动操作",
+        "自我改进闭环",
+        "参考库蒸馏"
+      ],
+      "sections": {
+        "background": "人形移动操作控制器通常充当参考轨迹跟踪器，其能力上限由参考库决定。遥操作、动作捕捉或生成模型提供的参考成本高、需重定向，且可能在真机上失败，因此需要一种能自行扩充并验证参考库的方法。",
+        "conclusion": "在 651 条演示基础上，三轮循环将覆盖范围从 32% 提升到 100%，OOD 成功率从 52.9% 提升到 77.9%。在 Unitree G1 上，由扩充后参考库蒸馏出的策略在六个任务中 128 次试验成功 122 次，零摔倒。结论限于材料报告的仿真与真机设定。",
+        "method": "输入是稀疏目标与已有演示，探索策略尝试到达目标，执行结果同时接受结果检查和过程检查，通过者进入参考库。掌握策略在闭环中排练这些参考，DAgger 把闭环反馈蒸馏回探索器，形成自我改进循环。过程检查收紧用于防止步态退化并保持跨模拟器迁移，扩散世界—动作探索器用于加速分布外发现。已验证的改进来自过程检查与蒸馏闭环，而非仅按结果筛选。",
+        "takeaways": "若有人形机器人需在稀疏目标下扩展移动操作技能，可考虑用该闭环自动积累可执行参考，减少遥操作与重定向成本。所需条件包括初始演示、可闭环执行的仿真环境和真机平台；真机部署前还需验证过程检查在目标硬件上的迁移与安全性。材料仅在 Unitree G1 与报告设定内给出零摔倒结果，其他平台需另行验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Emelia：面向可泛化人形移动操作探索—掌握—蒸馏闭环",
+          "summary": "人形移动操作控制器大多只是参考轨迹跟踪器，能力受限于参考库。Emelia 构建仅给目的地的策略，并同步生成机器人可执行的参考库：探索策略尝试稀疏目标，通过结果与过程检查的执行加入库；掌握策略闭环排练参考，DAgger 将反馈蒸馏回探索器。651 条演示、三轮后覆盖率从 32% 升至 100%，OOD 成功率从 52.9% 升至 77.9%；Unitree G1 上六任务 122/128 成功、零摔倒。",
+          "lede": "Emelia 让人形机器人自己探索稀疏目标、筛选可执行参考并闭环蒸馏，三轮把覆盖率从 32% 推到 100%。",
+          "tags": [
+            "人形移动操作",
+            "自我改进闭环",
+            "参考库蒸馏"
+          ],
+          "sections": {
+            "background": "人形移动操作控制器通常充当参考轨迹跟踪器，其能力上限由参考库决定。遥操作、动作捕捉或生成模型提供的参考成本高、需重定向，且可能在真机上失败，因此需要一种能自行扩充并验证参考库的方法。",
+            "conclusion": "在 651 条演示基础上，三轮循环将覆盖范围从 32% 提升到 100%，OOD 成功率从 52.9% 提升到 77.9%。在 Unitree G1 上，由扩充后参考库蒸馏出的策略在六个任务中 128 次试验成功 122 次，零摔倒。结论限于材料报告的仿真与真机设定。",
+            "method": "输入是稀疏目标与已有演示，探索策略尝试到达目标，执行结果同时接受结果检查和过程检查，通过者进入参考库。掌握策略在闭环中排练这些参考，DAgger 把闭环反馈蒸馏回探索器，形成自我改进循环。过程检查收紧用于防止步态退化并保持跨模拟器迁移，扩散世界—动作探索器用于加速分布外发现。已验证的改进来自过程检查与蒸馏闭环，而非仅按结果筛选。",
+            "takeaways": "若有人形机器人需在稀疏目标下扩展移动操作技能，可考虑用该闭环自动积累可执行参考，减少遥操作与重定向成本。所需条件包括初始演示、可闭环执行的仿真环境和真机平台；真机部署前还需验证过程检查在目标硬件上的迁移与安全性。材料仅在 Unitree G1 与报告设定内给出零摔倒结果，其他平台需另行验证。"
+          }
+        },
+        "en": {
+          "title": "Emelia: An Exploration-Mastery-Distillation Loop for Generalizable Humanoid Locomanipulation",
+          "summary": "Humanoid locomanipulation controllers mostly act as reference trackers, so their capability is bounded by their reference library. Emelia builds a destination-only policy and its robot-executable reference library jointly: an exploration policy attempts sparse targets, executions passing outcome and process checks join the library, a mastery policy rehearses references in closed loop, and DAgger distills feedback back into the explorer. From 651 demonstrations, three rounds expand coverage from 32% to 100% and raise OOD success from 52.9% to 77.9%; on a Unitree G1, six tasks succeed in 122/128 trials with zero falls.",
+          "lede": "Emelia lets a humanoid explore sparse targets, filter executable references, and distill them in closed loop, lifting coverage from 32% to 100% in three rounds.",
+          "tags": [
+            "humanoid locomanipulation",
+            "self-improving loop",
+            "reference-library distillation"
+          ],
+          "sections": {
+            "background": "Humanoid locomanipulation controllers largely act as reference trackers, so their capability is bounded by their reference library. References from teleoperation, motion capture, or generative models are costly, require retargeting, and may fail on the robot, motivating a method that can expand and validate its own reference library.",
+            "conclusion": "Starting from 651 demonstrations, three rounds expand coverage from 32% to 100% and raise OOD success from 52.9% to 77.9%. On a Unitree G1, a policy distilled from the expanded library succeeds in 122/128 trials across six tasks with zero falls. These conclusions are limited to the simulation and real-robot settings reported in the material.",
+            "method": "The input is sparse targets plus existing demonstrations; an exploration policy attempts targets, and executions are admitted to the reference library only if they pass both outcome and process checks. A mastery policy then rehearses these references in closed loop, and DAgger distills that closed-loop feedback back into the explorer, forming a self-improving loop. Tightened process checks are used to prevent gait degradation and preserve cross-simulator transfer, while a diffusion world-action explorer accelerates out-of-distribution discovery. The verified gains come from the process checks and the distillation loop, not from outcome-only filtering.",
+            "takeaways": "If a humanoid robot needs to expand locomanipulation skills under sparse targets, this loop could automatically accumulate executable references and reduce teleoperation and retargeting cost. Required conditions include initial demonstrations, a closed-loop simulation environment, and a real robot platform; before real-world deployment, transfer and safety of the process checks on the target hardware still need validation. The zero-fall result is reported only for the Unitree G1 under the stated setting, and other platforms require separate verification."
+          }
+        }
+      },
+      "id": "2612.16207",
+      "original_title": "Emelia: An Exploration-Mastery-Distillation Loop for Generalizable Humanoid Locomanipulation",
+      "original_summary": "Humanoid locomanipulation controllers act largely as reference trackers, so their capability is bounded by their reference library. Yet references from teleoperation, mocap, or generative models are costly, require retargeting, and may fail on the robot. We present Emelia, a self-improving loop that builds a destination-only policy and its robot-executable reference library jointly. Each round, an exploration policy attempts sparse targets, and executions passing outcome and process checks join the library. A mastery policy then rehearses these references in closed loop, and DAgger distills that feedback mastery back into the explorer. Unlike outcome-only filtering, tightened process checks prevent gait degradation and preserve cross-simulator transfer, while a diffusion world-action explorer accelerates OOD discovery. From 651 demonstrations, three rounds expand coverage from 32% to 100% and raise OOD success from 52.9% to 77.9%. On a Unitree G1, a policy distilled from the expanded library succeeds in 122/128 trials across six tasks with zero falls. Project page: https://nangongyeee.github.io/Emelia/",
+      "url": "https://arxiv.org/abs/2612.16207v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-10T06:26:41+00:00",
+      "authors": [
+        "Tongye Xu",
+        "Yumeng Liu",
+        "Yijun Fan",
+        "Jian Deng",
+        "Haojian Lu",
+        "Yiyi Liao",
+        "Rong Xiong",
+        "Yue Wang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.16207v1",
+      "figure": {
+        "path": "./data/2026-12-13/figures/2612.16207.webp",
+        "caption": "Fig. 6: Physical Unitree G1 (left) and MuJoCo sim-to-sim (right) at matching phases across all six hardware tasks (eight phases each): large-box carry/push/pull, crate carry/push, and small-box carry. Real and simulated postures closely match."
+      },
+      "attention": {
+        "github_stars": 8,
+        "github_url": "https://github.com/nangongyeee/emelia"
+      },
+      "code_url": null,
+      "project_url": "https://nangongyeee.github.io/Emelia/",
+      "pdf_url": "https://arxiv.org/pdf/2612.16207"
+    },
+    {
+      "title": "生成式动作合成：从运动学演示中推断机器人动作",
+      "summary": "运动捕捉手套和 DexUMI 式外骨骼采集的运动学演示比机器人遥操作数据更易获取，但只记录手部观测运动，缺少接触时所需的关节指令。本文提出生成式动作合成（GAS），用遥操作数据中“指令关节目标与观测手部状态之间的残差”训练条件生成模型，再为纯运动学演示逐帧合成动作标签。在杯子抓取、毛巾折叠、拧瓶盖、试管插入、拔 USB、魔方操作等任务上，GAS 零样本合成可用动作；用其训练的策略在杯子抓取、试管插入、拧瓶盖和毛巾折叠上取得高成功率，并优于“状态即动作”基线和固定启发式偏移。",
+      "lede": "无需机器人遥操作，也能把动捕手套采集的手部运动变成可训练的动作标签——GAS 用遥操作残差训练生成模型，为纯运动学演示补上接触时缺失的关节指令。",
+      "tags": [
+        "生成式动作合成",
+        "灵巧手操作",
+        "运动学演示重标注"
+      ],
+      "sections": {
+        "background": "灵巧手的运动学演示可由动捕手套或 DexUMI 式外骨骼快速采集，成本低于机器人遥操作，但这类数据只包含观测到的手部运动，不包含机器人关节指令。接触物体或环境时需要施加力，关节指令往往偏离观测手部构型，缺失的正是这部分信息。遥操作数据则通过“指令关节目标与观测手部状态之差”直接记录该残差，因此可作为监督来源。",
+        "conclusion": "作者在多种操作任务上验证 GAS 能零样本合成动作，包括杯子抓取、毛巾折叠、拧瓶盖、试管插入、拔 USB 和魔方操作，其中部分任务超出训练分布。用合成动作训练的策略在杯子抓取、试管插入、拧瓶盖和毛巾折叠上成功率高，并优于朴素“状态即动作”基线和固定启发式偏移。结论表明机器人数据可为无动作的运动学演示提供监督，将其转化为策略训练数据；但材料未给出具体成功率数值和跨任务泛化的定量边界。",
+        "method": "输入是纯运动学演示中每一帧的过去与未来视觉观测以及观测到的关节状态。GAS 先在机器人遥操作数据上学习一个条件生成模型，建模“指令关节目标减去观测手部状态”的残差分布。重标注时，模型以当前帧的视觉上下文和关节状态为条件，采样合理的指令残差，再与观测状态相加得到合成动作标签。已验证的改进来自用遥操作残差作为监督，使合成动作在接触阶段能偏离观测构型；材料未与旧方法做直接对照，因此其优势应理解为设计动机与基线比较结果。",
+        "takeaways": "若已有动捕手套或外骨骼采集的灵巧手演示，并具备少量同任务遥操作数据，GAS 可把前者转化为带动作标签的策略训练数据，用于抓取、折叠、拧盖、插拔等桌面操作。部署前提是能获得与演示相近的视觉观测和关节状态，且残差模型覆盖目标任务的接触模式。距离真机部署仍需验证：在材料报告的设定之外，合成动作能否安全处理未见物体与接触力，以及成功率数值和失败模式尚未在摘要中量化。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "生成式动作合成：从运动学演示中推断机器人动作",
+          "summary": "运动捕捉手套和 DexUMI 式外骨骼采集的运动学演示比机器人遥操作数据更易获取，但只记录手部观测运动，缺少接触时所需的关节指令。本文提出生成式动作合成（GAS），用遥操作数据中“指令关节目标与观测手部状态之间的残差”训练条件生成模型，再为纯运动学演示逐帧合成动作标签。在杯子抓取、毛巾折叠、拧瓶盖、试管插入、拔 USB、魔方操作等任务上，GAS 零样本合成可用动作；用其训练的策略在杯子抓取、试管插入、拧瓶盖和毛巾折叠上取得高成功率，并优于“状态即动作”基线和固定启发式偏移。",
+          "lede": "无需机器人遥操作，也能把动捕手套采集的手部运动变成可训练的动作标签——GAS 用遥操作残差训练生成模型，为纯运动学演示补上接触时缺失的关节指令。",
+          "tags": [
+            "生成式动作合成",
+            "灵巧手操作",
+            "运动学演示重标注"
+          ],
+          "sections": {
+            "background": "灵巧手的运动学演示可由动捕手套或 DexUMI 式外骨骼快速采集，成本低于机器人遥操作，但这类数据只包含观测到的手部运动，不包含机器人关节指令。接触物体或环境时需要施加力，关节指令往往偏离观测手部构型，缺失的正是这部分信息。遥操作数据则通过“指令关节目标与观测手部状态之差”直接记录该残差，因此可作为监督来源。",
+            "conclusion": "作者在多种操作任务上验证 GAS 能零样本合成动作，包括杯子抓取、毛巾折叠、拧瓶盖、试管插入、拔 USB 和魔方操作，其中部分任务超出训练分布。用合成动作训练的策略在杯子抓取、试管插入、拧瓶盖和毛巾折叠上成功率高，并优于朴素“状态即动作”基线和固定启发式偏移。结论表明机器人数据可为无动作的运动学演示提供监督，将其转化为策略训练数据；但材料未给出具体成功率数值和跨任务泛化的定量边界。",
+            "method": "输入是纯运动学演示中每一帧的过去与未来视觉观测以及观测到的关节状态。GAS 先在机器人遥操作数据上学习一个条件生成模型，建模“指令关节目标减去观测手部状态”的残差分布。重标注时，模型以当前帧的视觉上下文和关节状态为条件，采样合理的指令残差，再与观测状态相加得到合成动作标签。已验证的改进来自用遥操作残差作为监督，使合成动作在接触阶段能偏离观测构型；材料未与旧方法做直接对照，因此其优势应理解为设计动机与基线比较结果。",
+            "takeaways": "若已有动捕手套或外骨骼采集的灵巧手演示，并具备少量同任务遥操作数据，GAS 可把前者转化为带动作标签的策略训练数据，用于抓取、折叠、拧盖、插拔等桌面操作。部署前提是能获得与演示相近的视觉观测和关节状态，且残差模型覆盖目标任务的接触模式。距离真机部署仍需验证：在材料报告的设定之外，合成动作能否安全处理未见物体与接触力，以及成功率数值和失败模式尚未在摘要中量化。"
+          }
+        },
+        "en": {
+          "title": "Generative Action Synthesis: Inferring Robot Actions from Kinematic Demonstrations",
+          "summary": "Kinematic demonstrations from motion-capture gloves and DexUMI-style exoskeletons are easier and faster to collect than robot teleoperation data, but they record only observed hand motion, not the joint commands needed during contact. This work proposes Generative Action Synthesis (GAS), which trains a conditional generative model on the residual between commanded joint targets and observed hand states from teleoperation data, then synthesizes action labels for kinematic-only demonstrations frame by frame. GAS synthesizes useful actions zero-shot across mug grasping, towel folding, cap twisting, test tube insertion, USB unplugging, and Rubik's-cube manipulation. Policies trained with these synthesized actions achieve high success rates on mug grasping, test tube insertion, cap twisting, and towel folding, outperforming both a naive state-as-action baseline and constant heuristic offsets.",
+          "lede": "Motion-capture hand demonstrations can become trainable action labels without robot teleoperation: GAS learns from teleoperation residuals to fill in the joint commands missing during contact.",
+          "tags": [
+            "generative action synthesis",
+            "dexterous manipulation",
+            "kinematic demonstration relabeling"
+          ],
+          "sections": {
+            "background": "Dexterous-hand kinematic demonstrations can be collected quickly with motion-capture gloves or DexUMI-style exoskeletons at lower cost than robot teleoperation, but they contain only observed hand motion and no robot joint commands. During contact, applying forces to objects or the environment requires joint commands that differ from the observed hand configuration, and this information is missing. Teleoperation data directly capture the missing signal as the residual between commanded joint targets and observed hand states, making it a source of supervision.",
+            "conclusion": "The authors evaluate GAS on diverse manipulation tasks, including mug grasping, towel folding, cap twisting, test tube insertion, USB unplugging, and Rubik's-cube manipulation, some beyond the training distribution, and show zero-shot synthesis of useful actions. Policies trained with synthesized actions achieve high success rates on mug grasping, test tube insertion, cap twisting, and towel folding, outperforming a naive state-as-action baseline and constant heuristic offsets. The results suggest robot data can supervise the conversion of action-free kinematic demonstrations into policy training data; the material does not report specific success-rate numbers or quantitative generalization boundaries.",
+            "method": "The input is, for each frame of a kinematic-only demonstration, past and future visual observations together with the observed joint state. GAS first learns a conditional generative model on robot teleoperation data to capture the distribution of residuals between commanded joint targets and observed hand states. For relabeling, the model conditions on visual context and joint state to sample plausible command residuals, which are added to the observed state to form synthesized action labels. The validated improvement comes from using teleoperation residuals as supervision so that synthesized actions can deviate from the observed configuration during contact; the material reports no direct comparison against prior methods, so the advantage should be read as design motivation plus baseline comparisons.",
+            "takeaways": "Given dexterous-hand demonstrations from motion-capture gloves or exoskeletons and a small amount of same-task teleoperation data, GAS could convert the former into action-labeled policy training data for tabletop tasks such as grasping, folding, cap twisting, and insertion or unplugging. Deployment requires access to visual observations and joint states similar to the demonstrations, and a residual model that covers the contact modes of the target task. Before real-robot deployment, it remains to verify whether synthesized actions safely handle unseen objects and contact forces beyond the reported settings, and success-rate numbers and failure modes are not quantified in the abstract."
+          }
+        }
+      },
+      "id": "2612.17334",
+      "original_title": "Generative Action Synthesis: Inferring Robot Actions from Kinematic Demonstrations",
+      "original_summary": "For dexterous hands, kinematic demonstrations from motion-capture gloves and DexUMI-style exoskeletons are easier and faster to collect than demonstrations collected via robot teleoperation, but they record only observed hand motion, not the corresponding joint commands. This missing information is crucial during contact, when applying forces to objects or the environment requires joint commands to differ from the hand's observed configuration. Robot teleoperation data directly capture this missing information through the residual between commanded joint targets and observed hand states. In this work, we propose Generative Action Synthesis (GAS), which trains a conditional generative model of these residuals from robot teleoperation data and uses it to synthesize action labels for kinematic-only demonstrations. For each frame, the model uses past and future visual observations together with observed joint states to sample plausible command residuals for relabeling kinematic-only demonstrations. GAS synthesizes useful actions zero-shot across diverse manipulation tasks beyond its training distribution, including mug grasping, towel folding, cap twisting, test tube insertion, USB unplugging, and Rubik's-cube manipulation. With these synthesized actions, we train policies for mug grasping, test tube insertion, cap twisting, and towel folding that achieve high success rates and outperform both naive state-as-action baselines and constant heuristic offsets. These results suggest that robot data can provide supervision for converting action-free kinematic demonstrations into useful training data for robot policies. More videos are available at https://generative-action-synthesis.github.io",
+      "url": "https://arxiv.org/abs/2612.17334v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-10T18:59:32+00:00",
+      "authors": [
+        "Elvis Hsieh",
+        "Wen-Han Hsieh",
+        "Zu Wang",
+        "Jiahe Pan",
+        "André Gonçalves Gomes",
+        "Xiaowen Qiu",
+        "Preston Culbertson",
+        "Zhenjia Xu"
+      ],
+      "score": 4,
+      "versioned_id": "2612.17334v1",
+      "figure": {
+        "path": "./data/2026-12-13/figures/2612.17334.webp",
+        "caption": "Figure 3: An overview of our approach. We first train a multimodal action-synthesis model on a broad set of robot teleoperation pretraining data to learn the relationship between measured hand states and commanded joint targets. We then apply the model to synthesize contact-aware hand actions for task-disjoint glove demonstrations. Finally, we train visuomotor behavior-cloning policies on the synthesized demonstrations to obtain coordinated arm–hand manipulation."
+      },
+      "code_url": null,
+      "project_url": "https://generative-action-synthesis.github.io",
+      "pdf_url": "https://arxiv.org/pdf/2612.17334"
+    },
+    {
+      "title": "从我的机器人到你的机器人：将本地经验转化为可迁移的机器人技能",
+      "summary": "机器人开发者在实现和调试任务时会积累宝贵经验。要把这些经验迁移到新的本体、相机或场景，基于学习的方法通常需要新数据和重新训练模型权重。本文转而研究编码智能体能否把这类经验提炼成显式的任务技能，让另一个智能体无需新数据或重新训练即可适配到不同机器人。为验证这一可能，作者提出 OpenSauce——一个框架与共享平台，将平台无关的任务技能与平台绑定的环境 MCP（告诉智能体如何操作各平台的接口）分离。在八个仿真平台和两个真实机器人本体上评估了仿真到仿真、仿真到真实、真实到真实的迁移。相比从零开发，技能使适配时间减少 33.5–46.5%、token 用量减少 29.8–47.7%，平均测试成功率在仿真到仿真中从 41.1% 升至 93.3%，仿真到真实从 30.0% 升至 89.4%，真实到真实从 30.0% 升至 94.4%。与代表性的视觉-语言-动作模型和世界动作模型相比，OpenSauce 跨平台迁移更好（平均成功率 100% 对至多 61.3%），在场景扰动下泛化更好（83.3% 对至多 70.7%），且无需演示数据或 GPU 训练，适配成本低逾 100 倍（0.88 美元对 192 美元）。此外，低成本开放权重模型能以低 73.9% 的成本适配蒸馏技能，同时基本保持测试成功率。作者还观察到模型训练中熟悉的选择——如何时停止、跨任务联合学习、示例顺序——会影响蒸馏的成本与迁移。这些结果表明显式技能是模型权重的有前景补充。OpenSauce 已作为开源机器人技能平台发布，作者鼓励社区探索从权重到技能的转变。",
+      "lede": "不训练新权重，而是把调试经验写成显式技能：OpenSauce 在八个仿真平台和两个真实本体上把迁移成功率最高提升到 94.4%，适配成本仅 0.88 美元。",
+      "tags": [
+        "机器人技能迁移",
+        "编码智能体",
+        "跨本体泛化"
+      ],
+      "sections": {
+        "background": "机器人开发者在实现和调试任务时积累了大量经验，但这些经验往往绑定在特定机器人本体、相机和场景上。基于学习的方法要把经验迁移到新平台，通常需要采集新数据并重新训练模型权重，成本高、周期长。作者由此提出一个问题：能否让编码智能体把本地经验提炼成显式、可读的任务技能，使另一个智能体无需新数据或重新训练就能适配到不同机器人？",
+        "conclusion": "在八个仿真平台和两个真实机器人本体上，OpenSauce 在仿真到仿真、仿真到真实、真实到真实三类迁移中均显著提升成功率：仿真到仿真从 41.1% 升至 93.3%，仿真到真实从 30.0% 升至 89.4%，真实到真实从 30.0% 升至 94.4%；相比从零开发，适配时间减少 33.5–46.5%、token 用量减少 29.8–47.7%。与代表性视觉-语言-动作模型和世界动作模型相比，OpenSauce 跨平台迁移平均成功率 100% 对至多 61.3%，场景扰动下泛化 83.3% 对至多 70.7%，且无需演示或 GPU 训练，适配成本 0.88 美元对 192 美元。低成本开放权重模型适配蒸馏技能时成本再降 73.9% 而基本保持成功率。这些结论限于材料报告的八个仿真平台、两个真实本体及相应任务设定。",
+        "method": "输入是开发者在本地平台上调试任务时积累的经验，以及目标平台的接口说明。OpenSauce 将平台无关的任务技能与平台绑定的环境 MCP（告诉智能体如何操作每个平台的接口）分离，由编码智能体把本地经验蒸馏成显式技能文本。迁移时，另一个智能体读取该技能并配合目标平台的 MCP 执行任务，无需新演示数据或 GPU 训练。已验证的改进来自这种技能与接口分离的设计：同一技能可在不同本体、相机和场景间复用，适配时间和 token 用量随之下降。材料未提供与旧方法在相同条件下的逐项对照，因此其优势应理解为在该框架设定内测得的结果。",
+        "takeaways": "对拥有多台机器人或频繁更换相机、场景的实验室与产线，若已有可用的编码智能体和各平台的 MCP 接口，可尝试把调试经验写成显式技能再迁移，以减少重复采数和训练。所需条件是目标平台具备可调用的操作接口，且技能描述足够明确；低成本开放权重模型也可承担适配，材料显示其成本低 73.9% 而成功率基本保持。距离真机部署仍需验证更多本体与任务类型、长期运行稳定性，以及技能在接口变化时的鲁棒性。材料中关于停止时机、跨任务联合学习和示例顺序影响蒸馏成本与迁移的观察，提示技能编写流程本身也需调优。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "从我的机器人到你的机器人：将本地经验转化为可迁移的机器人技能",
+          "summary": "机器人开发者在实现和调试任务时会积累宝贵经验。要把这些经验迁移到新的本体、相机或场景，基于学习的方法通常需要新数据和重新训练模型权重。本文转而研究编码智能体能否把这类经验提炼成显式的任务技能，让另一个智能体无需新数据或重新训练即可适配到不同机器人。为验证这一可能，作者提出 OpenSauce——一个框架与共享平台，将平台无关的任务技能与平台绑定的环境 MCP（告诉智能体如何操作各平台的接口）分离。在八个仿真平台和两个真实机器人本体上评估了仿真到仿真、仿真到真实、真实到真实的迁移。相比从零开发，技能使适配时间减少 33.5–46.5%、token 用量减少 29.8–47.7%，平均测试成功率在仿真到仿真中从 41.1% 升至 93.3%，仿真到真实从 30.0% 升至 89.4%，真实到真实从 30.0% 升至 94.4%。与代表性的视觉-语言-动作模型和世界动作模型相比，OpenSauce 跨平台迁移更好（平均成功率 100% 对至多 61.3%），在场景扰动下泛化更好（83.3% 对至多 70.7%），且无需演示数据或 GPU 训练，适配成本低逾 100 倍（0.88 美元对 192 美元）。此外，低成本开放权重模型能以低 73.9% 的成本适配蒸馏技能，同时基本保持测试成功率。作者还观察到模型训练中熟悉的选择——如何时停止、跨任务联合学习、示例顺序——会影响蒸馏的成本与迁移。这些结果表明显式技能是模型权重的有前景补充。OpenSauce 已作为开源机器人技能平台发布，作者鼓励社区探索从权重到技能的转变。",
+          "lede": "不训练新权重，而是把调试经验写成显式技能：OpenSauce 在八个仿真平台和两个真实本体上把迁移成功率最高提升到 94.4%，适配成本仅 0.88 美元。",
+          "tags": [
+            "机器人技能迁移",
+            "编码智能体",
+            "跨本体泛化"
+          ],
+          "sections": {
+            "background": "机器人开发者在实现和调试任务时积累了大量经验，但这些经验往往绑定在特定机器人本体、相机和场景上。基于学习的方法要把经验迁移到新平台，通常需要采集新数据并重新训练模型权重，成本高、周期长。作者由此提出一个问题：能否让编码智能体把本地经验提炼成显式、可读的任务技能，使另一个智能体无需新数据或重新训练就能适配到不同机器人？",
+            "conclusion": "在八个仿真平台和两个真实机器人本体上，OpenSauce 在仿真到仿真、仿真到真实、真实到真实三类迁移中均显著提升成功率：仿真到仿真从 41.1% 升至 93.3%，仿真到真实从 30.0% 升至 89.4%，真实到真实从 30.0% 升至 94.4%；相比从零开发，适配时间减少 33.5–46.5%、token 用量减少 29.8–47.7%。与代表性视觉-语言-动作模型和世界动作模型相比，OpenSauce 跨平台迁移平均成功率 100% 对至多 61.3%，场景扰动下泛化 83.3% 对至多 70.7%，且无需演示或 GPU 训练，适配成本 0.88 美元对 192 美元。低成本开放权重模型适配蒸馏技能时成本再降 73.9% 而基本保持成功率。这些结论限于材料报告的八个仿真平台、两个真实本体及相应任务设定。",
+            "method": "输入是开发者在本地平台上调试任务时积累的经验，以及目标平台的接口说明。OpenSauce 将平台无关的任务技能与平台绑定的环境 MCP（告诉智能体如何操作每个平台的接口）分离，由编码智能体把本地经验蒸馏成显式技能文本。迁移时，另一个智能体读取该技能并配合目标平台的 MCP 执行任务，无需新演示数据或 GPU 训练。已验证的改进来自这种技能与接口分离的设计：同一技能可在不同本体、相机和场景间复用，适配时间和 token 用量随之下降。材料未提供与旧方法在相同条件下的逐项对照，因此其优势应理解为在该框架设定内测得的结果。",
+            "takeaways": "对拥有多台机器人或频繁更换相机、场景的实验室与产线，若已有可用的编码智能体和各平台的 MCP 接口，可尝试把调试经验写成显式技能再迁移，以减少重复采数和训练。所需条件是目标平台具备可调用的操作接口，且技能描述足够明确；低成本开放权重模型也可承担适配，材料显示其成本低 73.9% 而成功率基本保持。距离真机部署仍需验证更多本体与任务类型、长期运行稳定性，以及技能在接口变化时的鲁棒性。材料中关于停止时机、跨任务联合学习和示例顺序影响蒸馏成本与迁移的观察，提示技能编写流程本身也需调优。"
+          }
+        },
+        "en": {
+          "title": "From My Robot to Yours: Turning Local Experience into Transferable Robot Skills",
+          "summary": "Robot developers accumulate valuable experience when implementing and debugging tasks. To transfer this experience to a new embodiment, camera, or scene, learning-based approaches typically require new data and retraining of model weights. This work instead investigates whether coding agents can distill such experience into explicit task skills that another agent can adapt to a different robot without new data or retraining. To validate this possibility, the authors introduce OpenSauce, a framework and sharing platform that separates platform-agnostic task skills from platform-bound environment MCPs (interfaces that tell the agent how to operate each platform). OpenSauce is evaluated on sim-to-sim, sim-to-real, and real-to-real transfer across eight simulation platforms and two real robot embodiments. Relative to developing from scratch, skills reduce adaptation time by 33.5-46.5% and token use by 29.8-47.7%, and raise mean test success from 41.1% to 93.3% in sim-to-sim, from 30.0% to 89.4% in sim-to-real, and from 30.0% to 94.4% in real-to-real transfer. Compared with representative vision-language-action and world action models, OpenSauce transfers better across platforms (100% vs. at most 61.3% mean success) and generalizes better under scene perturbations (83.3% vs. at most 70.7%), without demonstrations or GPU training and at over 100x lower adaptation cost ($0.88 vs. $192). Moreover, a low-cost open-weight model can adapt a distilled skill at 73.9% lower cost while largely maintaining test success. The authors also observe that choices familiar from model training, such as when to stop, joint learning across tasks, and example order, affect cost and transfer in distillation. These results suggest that explicit skills are a promising complement to model weights. OpenSauce is released as an open-source robot skill platform, and the community is encouraged to explore this shift from weights to skills.",
+          "lede": "Instead of training new weights, write debugging experience as explicit skills: OpenSauce raises transfer success to as high as 94.4% across eight simulation platforms and two real embodiments at $0.88 adaptation cost.",
+          "tags": [
+            "robot skill transfer",
+            "coding agents",
+            "cross-embodiment generalization"
+          ],
+          "sections": {
+            "background": "Robot developers accumulate substantial experience while implementing and debugging tasks, but this experience is usually tied to a specific embodiment, camera, and scene. Transferring it to a new platform with learning-based methods typically requires collecting new data and retraining model weights, which is costly and slow. The authors therefore ask whether coding agents can distill local experience into explicit, readable task skills so that another agent can adapt to a different robot without new data or retraining.",
+            "conclusion": "Across eight simulation platforms and two real robot embodiments, OpenSauce substantially improves success in all three transfer settings: sim-to-sim rises from 41.1% to 93.3%, sim-to-real from 30.0% to 89.4%, and real-to-real from 30.0% to 94.4%. Relative to developing from scratch, adaptation time drops by 33.5-46.5% and token use by 29.8-47.7%. Compared with representative vision-language-action and world action models, OpenSauce achieves 100% vs. at most 61.3% mean cross-platform success and 83.3% vs. at most 70.7% under scene perturbations, without demonstrations or GPU training and at $0.88 vs. $192 adaptation cost. A low-cost open-weight model adapts a distilled skill at 73.9% lower cost while largely maintaining success. These conclusions are limited to the eight simulation platforms, two real embodiments, and task settings reported in the material.",
+            "method": "The input is the experience a developer accumulates while debugging tasks on a local platform, together with interface descriptions of the target platform. OpenSauce separates platform-agnostic task skills from platform-bound environment MCPs, the interfaces that tell the agent how to operate each platform, and a coding agent distills local experience into explicit skill text. For transfer, another agent reads the skill and executes the task through the target platform's MCP, without new demonstrations or GPU training. The verified gains come from this separation of skills and interfaces: one skill can be reused across embodiments, cameras, and scenes, which lowers adaptation time and token use. The material does not provide a like-for-like comparison against prior methods under identical conditions, so the advantage should be read as measured within this framework's setting.",
+            "takeaways": "For labs or production lines with multiple robots or frequent camera and scene changes, explicit skills are worth trying when a coding agent and per-platform MCP interfaces are available, since they can reduce repeated data collection and training. The prerequisite is a callable operation interface on the target platform and a sufficiently precise skill description; a low-cost open-weight model can also handle adaptation, with the material reporting 73.9% lower cost and largely maintained success. Before real deployment, more embodiments and task types, long-run stability, and robustness to interface changes still need validation. The reported effects of stopping criteria, joint learning across tasks, and example order on distillation cost and transfer suggest that the skill-authoring workflow itself also needs tuning."
+          }
+        }
+      },
+      "id": "2612.17072",
+      "original_title": "From My Robot to Yours: Turning Local Experience into Transferable Robot Skills",
+      "original_summary": "Robot developers accumulate valuable experience when implementing and debugging tasks. To transfer this experience to a new embodiment, camera, or scene, learning-based approaches typically require new data and retraining of model weights. Instead, we investigate whether coding agents can distill this experience into explicit task skills, which another agent can adapt to a different robot without new data or retraining. To validate this possibility, we introduce OpenSauce, a framework and sharing platform that separates platform-agnostic task skills from platform-bound environment MCPs (interfaces that tell the agent how to operate each platform). We evaluate OpenSauce on sim-to-sim, sim-to-real, and real-to-real transfer across eight simulation platforms and two real robot embodiments. Relative to developing from scratch, skills reduce adaptation time by 33.5-46.5% and token use by 29.8-47.7%, and raise mean test success from 41.1% to 93.3% in sim-to-sim, from 30.0% to 89.4% in sim-to-real, and from 30.0% to 94.4% in real-to-real transfer. Compared with representative vision-language-action and world action models, OpenSauce transfers better across platforms (100% vs. at most 61.3% mean success) and generalizes better under scene perturbations (83.3% vs. at most 70.7%), without demonstrations or GPU training and at over 100x lower adaptation cost ($0.88 vs. $192). Moreover, a low-cost open-weight model can adapt a distilled skill at 73.9% lower cost while largely maintaining test success. We also observe that choices familiar from model training, such as when to stop, joint learning across tasks, and example order, affect cost and transfer in distillation. These results suggest that explicit skills are a promising complement to model weights. We release OpenSauce as an open-source robot skill platform and encourage the community to explore this shift from weights to skills.",
+      "url": "https://arxiv.org/abs/2612.17072v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-10T16:48:52+00:00",
+      "authors": [
+        "Peiyan Li",
+        "Tianyi Xia",
+        "Yunfan Lou",
+        "Yutao Wang",
+        "Xiyu Zhu",
+        "Tianle Jin",
+        "Chengdong Xu",
+        "Zihan Wang",
+        "Zeding Li",
+        "Junjian Chi",
+        "Qisen Ma",
+        "Wenke Xia",
+        "Zhi Wang",
+        "Wen Ye",
+        "Yixiang Chen",
+        "Jiabing Yang",
+        "Yuan Xu",
+        "Yuze Zhu",
+        "Yide Guan",
+        "Wenxuan Song",
+        "Qiwei Li",
+        "Jun Guo",
+        "Pinxin Liu",
+        "Yingdong Hu",
+        "Dong An",
+        "Keji He",
+        "Chenyang Si",
+        "Shiyu Huang",
+        "Zhibo Pang",
+        "Sizhe An",
+        "Xiao Ma",
+        "Hanwu Liu",
+        "Yan Huang",
+        "Liang Wang",
+        "Tao Kong",
+        "Baoqiu Cui",
+        "Tieniu Tan"
+      ],
+      "score": 4,
+      "versioned_id": "2612.17072v1",
+      "figure": {
+        "path": "./data/2026-12-13/figures/2612.17072.webp",
+        "caption": "Figure 2: Cross-platform skill transfer in our experiments. The arrows point from the source platform to the target platform where the skill is adapted. Yellow indicates sim-to-sim, teal sim-to-real, and coral real-to-real transfer. The representative images show how embodiment, camera configuration, objects, and workspaces can differ along a single route. Each NERO experiment uses one arm."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.17072"
+    }
+  ]
+}

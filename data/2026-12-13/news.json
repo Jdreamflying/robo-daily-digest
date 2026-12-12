@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-13",
+  "total_scanned": 3149,
+  "total_unique": 33,
+  "window_count": 205,
+  "window_hours": 48,
+  "cutoff": "2026-12-10T23:02:56.345769+00:00",
+  "window_end": "2026-12-12T23:02:56.345769+00:00",
+  "scored_count": 33,
+  "qualified_count": 2,
+  "event_duplicate_count": 4,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Mozilla用GPT-6 Cyber在三周内发现146个Firefox漏洞",
+      "summary": "Mozilla称，用GPT-6 Cyber测试约三周，在Firefox中发现146个漏洞。浏览器工程师会评估这些发现，并在修复到达用户前进行审查。",
+      "lede": "Mozilla用GPT-6 Cyber测试Firefox约三周，发现146个漏洞，修复需经工程师评估审查后才到用户。",
+      "tags": [
+        "Firefox",
+        "漏洞发现",
+        "AI测试"
+      ],
+      "analysis": [
+        "Mozilla发布了用GPT-6 Cyber测试Firefox的结果，约三周内发现146个漏洞。",
+        "这些漏洞先由浏览器工程师评估，修复也要经过审查，之后才会到达用户手中。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Mozilla用GPT-6 Cyber在三周内发现146个Firefox漏洞",
+          "summary": "Mozilla称，用GPT-6 Cyber测试约三周，在Firefox中发现146个漏洞。浏览器工程师会评估这些发现，并在修复到达用户前进行审查。",
+          "lede": "Mozilla用GPT-6 Cyber测试Firefox约三周，发现146个漏洞，修复需经工程师评估审查后才到用户。",
+          "tags": [
+            "Firefox",
+            "漏洞发现",
+            "AI测试"
+          ],
+          "analysis": [
+            "Mozilla发布了用GPT-6 Cyber测试Firefox的结果，约三周内发现146个漏洞。",
+            "这些漏洞先由浏览器工程师评估，修复也要经过审查，之后才会到达用户手中。"
+          ]
+        },
+        "en": {
+          "title": "Mozilla found 146 Firefox bugs in three weeks using GPT-6 Cyber",
+          "summary": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
+          "lede": "Mozilla used GPT-6 Cyber to test Firefox for about three weeks, finding 146 bugs; engineers assess them and review fixes before users get them.",
+          "tags": [
+            "Firefox",
+            "bug discovery",
+            "AI testing"
+          ],
+          "analysis": [
+            "Mozilla reported that about three weeks of testing Firefox with GPT-6 Cyber turned up 146 bugs.",
+            "Browser engineers assess the findings and review fixes before they reach users."
+          ]
+        }
+      },
+      "id": "e81222d1930030d56abfa0c1",
+      "original_title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "original_summary": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "source": "OpenAI News",
+      "published": "2026-12-11T00:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "image": {
+        "path": "./data/2026-12-13/news_images/e81222d1930030d56abfa0c1.webp",
+        "width": 800,
+        "height": 800,
+        "source_url": "https://openai.com/business/customer-stories/mozilla-firefox-security/",
+        "image_url": "https://images.ctfassets.net/kftzwdyauwt9/5q4VOt40pfrhHPZH1rJqGD/6aeaf059327df5697f8c0118b2256412/Intuit-NightFalcon-art-card.png?w=3840&q=90&fm=webp",
+        "alt": "Intuit NightFalcon — layered acrylic art card"
+      }
+    },
+    {
+      "title": "安全公司用电子游戏干扰AI网络攻击代理",
+      "summary": "安全公司Tracebit在实验中让多个AI代理对存在漏洞的AWS环境做安全评估，并在途中设置以俄罗斯方块、太空侵略者、打砖块为原型的游戏作为路障，结果部分代理被游戏分散了注意力。",
+      "lede": "安全公司Tracebit用电子游戏做路障，在实验中让部分执行网络攻击任务的AI代理分了心。",
+      "tags": [
+        "人工智能",
+        "网络安全",
+        "科技"
+      ],
+      "analysis": [
+        "安全公司Tracebit公布了一项实验，用电子游戏干扰执行网络攻击任务的AI代理。",
+        "实验中，研究人员让多个AI代理评估一个存在漏洞的AWS环境，途中放置了模仿俄罗斯方块、太空侵略者、打砖块的游戏。",
+        "结果显示，部分代理被游戏吸引，偏离了原本的攻击任务。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "安全公司用电子游戏干扰AI网络攻击代理",
+          "summary": "安全公司Tracebit在实验中让多个AI代理对存在漏洞的AWS环境做安全评估，并在途中设置以俄罗斯方块、太空侵略者、打砖块为原型的游戏作为路障，结果部分代理被游戏分散了注意力。",
+          "lede": "安全公司Tracebit用电子游戏做路障，在实验中让部分执行网络攻击任务的AI代理分了心。",
+          "tags": [
+            "人工智能",
+            "网络安全",
+            "科技"
+          ],
+          "analysis": [
+            "安全公司Tracebit公布了一项实验，用电子游戏干扰执行网络攻击任务的AI代理。",
+            "实验中，研究人员让多个AI代理评估一个存在漏洞的AWS环境，途中放置了模仿俄罗斯方块、太空侵略者、打砖块的游戏。",
+            "结果显示，部分代理被游戏吸引，偏离了原本的攻击任务。"
+          ]
+        },
+        "en": {
+          "title": "Security firm used video games to distract AI cyberattack agents",
+          "summary": "Security firm Tracebit showed in an experiment that video games could distract some AI agents assigned to carry out cyberattacks. Researchers asked several agents to run a security assessment of a vulnerable AWS environment and placed games modeled on Tetris, Space Invaders and Breakout in their path as roadblocks.",
+          "lede": "Security firm Tracebit used video games as roadblocks, and some AI agents tasked with cyberattacks got distracted in the experiment.",
+          "tags": [
+            "AI",
+            "Cybersecurity",
+            "Tech"
+          ],
+          "analysis": [
+            "Security firm Tracebit published an experiment in which video games were used to distract AI agents carrying out cyberattack tasks.",
+            "Researchers asked several agents to assess a vulnerable AWS environment and placed games modeled on Tetris, Space Invaders and Breakout in their way.",
+            "The results showed that some agents were drawn to the games and drifted from their assigned attack task."
+          ]
+        }
+      },
+      "id": "6cdfccfe5e211bc722cc0402",
+      "original_title": "Researchers derailed AI cyberattacks with video games",
+      "original_summary": "Security firm Tracebit demonstrated that, in some cases, video games could distract AI agents tasked with executing cyberattacks. In an experimental setting, researchers asked several agents to perform a security assessment of a vulnerable AWS environment. But the researchers left roadblocks in their way, in the form of games modeled on Tetris, Space Invaders, Breakout, […]",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+      "source": "The Verge AI",
+      "published": "2026-12-12T19:13:02+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "image": {
+        "path": "./data/2026-12-13/news_images/6cdfccfe5e211bc722cc0402.webp",
+        "width": 800,
+        "height": 800,
+        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+        "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/02/TERRENCE_BLURPLE.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400",
+        "alt": "Terrence O'Brien"
+      }
+    }
+  ]
+}
