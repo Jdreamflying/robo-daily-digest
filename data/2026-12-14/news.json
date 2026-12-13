@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-14",
+  "total_scanned": 3140,
+  "total_unique": 17,
+  "window_count": 170,
+  "window_hours": 48,
+  "cutoff": "2026-12-11T23:04:25.828782+00:00",
+  "window_end": "2026-12-13T23:04:25.828782+00:00",
+  "scored_count": 17,
+  "qualified_count": 1,
+  "event_duplicate_count": 2,
+  "mode": "api",
+  "items": [
+    {
+      "title": "AI智能体用303台显示器的密钥破解HDMI的HDCP 2.x加密",
+      "summary": "一个AI智能体从303台显示器中提取密钥，破解了HDMI的HDCP 2.x内容保护加密。",
+      "lede": "一个AI智能体从303台显示器中提取密钥，破解了HDMI的HDCP 2.x内容保护加密。",
+      "tags": [
+        "HDCP 2.x",
+        "HDMI",
+        "AI智能体"
+      ],
+      "analysis": [
+        "一个AI智能体从303台显示器中提取密钥，破解了HDMI的HDCP 2.x内容保护加密。",
+        "HDCP 2.x是防止盗录高清视频的加密标准，密钥通常藏在每台显示器的芯片里。",
+        "这次破解说明该保护可能被绕过，但具体影响和是否已公开尚未说明。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "AI智能体用303台显示器的密钥破解HDMI的HDCP 2.x加密",
+          "summary": "一个AI智能体从303台显示器中提取密钥，破解了HDMI的HDCP 2.x内容保护加密。",
+          "lede": "一个AI智能体从303台显示器中提取密钥，破解了HDMI的HDCP 2.x内容保护加密。",
+          "tags": [
+            "HDCP 2.x",
+            "HDMI",
+            "AI智能体"
+          ],
+          "analysis": [
+            "一个AI智能体从303台显示器中提取密钥，破解了HDMI的HDCP 2.x内容保护加密。",
+            "HDCP 2.x是防止盗录高清视频的加密标准，密钥通常藏在每台显示器的芯片里。",
+            "这次破解说明该保护可能被绕过，但具体影响和是否已公开尚未说明。"
+          ]
+        },
+        "en": {
+          "title": "AI agent cracks HDMI's HDCP 2.x encryption using keys from 303 monitors",
+          "summary": "An AI agent extracted keys from 303 monitors and cracked HDMI's HDCP 2.x content protection encryption.",
+          "lede": "An AI agent extracted keys from 303 monitors and cracked HDMI's HDCP 2.x content protection encryption.",
+          "tags": [
+            "HDCP 2.x",
+            "HDMI",
+            "AI agent"
+          ],
+          "analysis": [
+            "An AI agent extracted keys from 303 monitors and cracked HDMI's HDCP 2.x content protection encryption.",
+            "HDCP 2.x is an encryption standard meant to stop copying of high-definition video, with keys usually stored in each monitor's chip.",
+            "The crack suggests the protection can be bypassed, but its practical impact and whether it has been published are not yet clear."
+          ]
+        }
+      },
+      "id": "7b9eec91640a987a6aef8c48",
+      "original_title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+      "original_summary": "",
+      "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models",
+      "source": "Hacker News",
+      "published": "2026-12-12T21:18:38+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 302,
+        "comments": 85
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50869724"
+    }
+  ]
+}

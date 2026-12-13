@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-14",
+      "papers": {
+        "path": "./data/2026-12-14/papers.json",
+        "count": 8,
+        "total_scanned": 82,
+        "lead": "REUSE：面向任务条件手内操作的重抓取"
+      },
+      "news": {
+        "path": "./data/2026-12-14/news.json",
+        "count": 1,
+        "total_scanned": 170,
+        "lead": "AI智能体用303台显示器的密钥破解HDMI的HDCP 2.x加密"
+      },
+      "infographic": "./data/2026-12-14/infographic.png",
+      "infographic_en": "./data/2026-12-14/infographic.en.png"
+    },
+    {
       "date": "2026-12-13",
       "papers": {
         "path": "./data/2026-12-13/papers.json",

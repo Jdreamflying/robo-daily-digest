@@ -1,0 +1,613 @@
+{
+  "date": "2026-12-14",
+  "total_scanned": 82,
+  "total_new": 82,
+  "total_unique": 74,
+  "paper_target_date": "2026-12-11",
+  "paper_source_date": "2026-12-10",
+  "paper_category": "cs.RO",
+  "previously_published": 8,
+  "scored_count": 74,
+  "qualified_count": 74,
+  "mode": "api",
+  "items": [
+    {
+      "title": "REUSE：面向任务条件手内操作的重抓取",
+      "summary": "研究在抓取工具后、使用前判断当前手内抓取是否适合指定用途，并在不适合时于手内调整抓取。构建含三种工具的仿真基准，用视觉语言模型根据第三人称与腕部视角判断抓取状态，用强化学习教师从最终使用反向串联拾取、重抓取与使用，再蒸馏为视觉-语言-动作策略。实验显示先判断再决定是否重抓取可显著提升后续使用成功率，锤子达99.7%、铅笔达89.7%，接近理想判断；腕部视角对铅笔判断关键，缺失时降至42.8%；策略自主执行时成功率分别为97.0%和75.9%；剪刀因重抓取无害，总是张开钳口最佳，达98.9%。",
+      "lede": "拾起工具不等于会用工具：REUSE 先判断手中抓取是否适合指定用途，再决定是否在手内重抓取，仿真中把锤子和铅笔的后续使用成功率提升到接近理想判断。",
+      "tags": [
+        "任务条件手内重抓取",
+        "视觉-语言-动作策略",
+        "灵巧手工具使用"
+      ],
+      "sections": {
+        "background": "灵巧手拾起工具后常需改变握持方式才能完成指定用途，例如锤子从敲击转为撬动、剪刀从闭合转为张开、铅笔从橡皮端转为笔尖。面向任务的抓取只在拾取前选一次抓取，手内重定向则直接给定目标，二者都不判断手中已有抓取是否适合被指令的用途，因此需要研究任务条件的手内重抓取。",
+        "conclusion": "在教师交付的抓取上，直接使用工具的成功率为锤子50.2%、铅笔46.7%，总是重抓取为50.0%和44.3%；先判断再决定是否重抓取提升到99.7%和89.7%，与理想判断相差不超过1.3个百分点。锤子总以敲击抓取交付，仅凭指令即可判断；铅笔需从图像读取抓取，去掉腕部视角后降至42.8%。由视觉-语言-动作策略自主执行该步骤时，使用成功率为97.0%和75.9%。剪刀在不需要时重抓取也无害，总是张开钳口最佳，为98.9%，不做该步骤为94.3%。通用多模态模型答对规划器测试问题的28.9%，规划器为77.1%。",
+        "method": "输入是指令用途、当前手内抓取，以及第三人称和腕部两个视角的图像。核心模块是一个视觉语言模型，它在由仿真器谓词标注的抓取状态上微调，用来判断当前抓取是否支持该用途。若判断为不支持，则由强化学习教师从最终使用反向串联拾取、重抓取和使用，学习如何改变手内抓取。最后把重抓取行为蒸馏为视觉-语言-动作策略，使其能自主执行该步骤。已验证的改进来自先判断再决定是否重抓取，以及腕部视角提供的抓取信息。",
+        "takeaways": "若要在真实灵巧手上部署，需要能提供第三人称与腕部视觉、并支持手内重抓取的硬件，以及覆盖目标工具抓取状态的标注数据。该方法适合锤子、铅笔、剪刀这类拾取后需调整握持才能使用的工具场景，但当前结论限于仿真基准中三种工具和所报告的设定。距离真机部署仍需验证视觉语言模型判断在真实图像与接触噪声下的可靠性，以及蒸馏策略在真实手内重抓取中的执行稳定性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "REUSE：面向任务条件手内操作的重抓取",
+          "summary": "研究在抓取工具后、使用前判断当前手内抓取是否适合指定用途，并在不适合时于手内调整抓取。构建含三种工具的仿真基准，用视觉语言模型根据第三人称与腕部视角判断抓取状态，用强化学习教师从最终使用反向串联拾取、重抓取与使用，再蒸馏为视觉-语言-动作策略。实验显示先判断再决定是否重抓取可显著提升后续使用成功率，锤子达99.7%、铅笔达89.7%，接近理想判断；腕部视角对铅笔判断关键，缺失时降至42.8%；策略自主执行时成功率分别为97.0%和75.9%；剪刀因重抓取无害，总是张开钳口最佳，达98.9%。",
+          "lede": "拾起工具不等于会用工具：REUSE 先判断手中抓取是否适合指定用途，再决定是否在手内重抓取，仿真中把锤子和铅笔的后续使用成功率提升到接近理想判断。",
+          "tags": [
+            "任务条件手内重抓取",
+            "视觉-语言-动作策略",
+            "灵巧手工具使用"
+          ],
+          "sections": {
+            "background": "灵巧手拾起工具后常需改变握持方式才能完成指定用途，例如锤子从敲击转为撬动、剪刀从闭合转为张开、铅笔从橡皮端转为笔尖。面向任务的抓取只在拾取前选一次抓取，手内重定向则直接给定目标，二者都不判断手中已有抓取是否适合被指令的用途，因此需要研究任务条件的手内重抓取。",
+            "conclusion": "在教师交付的抓取上，直接使用工具的成功率为锤子50.2%、铅笔46.7%，总是重抓取为50.0%和44.3%；先判断再决定是否重抓取提升到99.7%和89.7%，与理想判断相差不超过1.3个百分点。锤子总以敲击抓取交付，仅凭指令即可判断；铅笔需从图像读取抓取，去掉腕部视角后降至42.8%。由视觉-语言-动作策略自主执行该步骤时，使用成功率为97.0%和75.9%。剪刀在不需要时重抓取也无害，总是张开钳口最佳，为98.9%，不做该步骤为94.3%。通用多模态模型答对规划器测试问题的28.9%，规划器为77.1%。",
+            "method": "输入是指令用途、当前手内抓取，以及第三人称和腕部两个视角的图像。核心模块是一个视觉语言模型，它在由仿真器谓词标注的抓取状态上微调，用来判断当前抓取是否支持该用途。若判断为不支持，则由强化学习教师从最终使用反向串联拾取、重抓取和使用，学习如何改变手内抓取。最后把重抓取行为蒸馏为视觉-语言-动作策略，使其能自主执行该步骤。已验证的改进来自先判断再决定是否重抓取，以及腕部视角提供的抓取信息。",
+            "takeaways": "若要在真实灵巧手上部署，需要能提供第三人称与腕部视觉、并支持手内重抓取的硬件，以及覆盖目标工具抓取状态的标注数据。该方法适合锤子、铅笔、剪刀这类拾取后需调整握持才能使用的工具场景，但当前结论限于仿真基准中三种工具和所报告的设定。距离真机部署仍需验证视觉语言模型判断在真实图像与接触噪声下的可靠性，以及蒸馏策略在真实手内重抓取中的执行稳定性。"
+          }
+        },
+        "en": {
+          "title": "REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation",
+          "summary": "This work studies task-conditioned in-hand regrasping: after picking up a tool, judge whether the current grasp affords the instructed use, and if not, change the grasp in hand. A simulated benchmark with three tools is presented. A vision-language model fine-tuned on grasp states labeled by simulator predicates makes the judgment from third-person and wrist views; reinforcement-learning teachers chained backward from the final use pick, regrasp, and use the tools; and the regrasp is distilled into a vision-language-action policy. Judging before regrasping raises subsequent use success to 99.7% for the hammer and 89.7% for the pencil, within 1.3 points of an oracle decision; the wrist view is critical for the pencil, which falls to 42.8% without it; the policy alone reaches 97.0% and 75.9%; for scissors, always opening the jaw is best at 98.9%.",
+          "lede": "Picking up a tool is not the same as being ready to use it: REUSE judges whether the current grasp affords the instructed use and decides whether to regrasp in hand, raising subsequent use success for the hammer and pencil close to an oracle decision in simulation.",
+          "tags": [
+            "task-conditioned in-hand regrasping",
+            "vision-language-action policy",
+            "dexterous tool use"
+          ],
+          "sections": {
+            "background": "A dexterous hand often must change how it holds a tool after picking it up to perform the instructed use, such as rotating a hammer from striking to prying, opening closed scissors before cutting, or flipping a pencil held eraser-end forward. Task-oriented grasping chooses a grasp once before the pick, and in-hand reorientation is given its goal; neither judges whether the grasp already in the hand fits the instructed use. Task-conditioned in-hand regrasping is therefore studied.",
+            "conclusion": "From grasps delivered by a teacher, using the tool directly succeeds from 50.2% of hammer and 46.7% of pencil starts, and always regrasping from 50.0% and 44.3%; judging first raises this to 99.7% and 89.7%, within 1.3 points of an oracle decision. The hammer is always delivered in the strike grasp, so the instruction alone decides; the pencil grasp must be read from images, and without the wrist view it falls to 42.8%. When the vision-language-action policy takes the step by itself, use succeeds from 97.0% and 75.9%. For scissors, whose regrasp is harmless when not needed, always opening the jaw is best at 98.9% against 94.3% without the step. A general-purpose multimodal model answers 28.9% of the planner's test questions, the planner 77.1%.",
+            "method": "The input is the instructed use, the current in-hand grasp, and images from a third-person and a wrist view. A vision-language model, fine-tuned on grasp states labeled by simulator predicates, judges whether the current grasp affords the use. If not, reinforcement-learning teachers chained backward from the final use learn to pick, regrasp, and use the tools. The regrasp is then distilled into a vision-language-action policy that can take the step autonomously. The verified gains come from judging before deciding whether to regrasp and from the wrist view supplying grasp information.",
+            "takeaways": "Deployment on a real dexterous hand would require hardware with third-person and wrist vision that supports in-hand regrasping, plus labeled data covering grasp states of the target tools. The approach suits tool scenarios such as hammers, pencils, and scissors that need a grasp change after picking, but the reported conclusions are limited to the three tools and settings of the simulated benchmark. Real-world deployment still needs validation of the vision-language model's judgment under real images and contact noise, and of the distilled policy's execution stability in real in-hand regrasping."
+          }
+        }
+      },
+      "id": "2612.16579",
+      "original_title": "REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation",
+      "original_summary": "A dexterous hand can change how it holds a tool after picking it up, and tool use often requires it: a claw hammer picked for striking must be rotated in the hand before it can pry, closed scissors must be opened before cutting, and a pencil held eraser-end forward must be flipped before writing. Task-oriented grasping chooses a grasp once, before the pick; in-hand reorientation is given its goal. Neither judges whether the grasp already in the hand fits the instructed use. We study task-conditioned in-hand regrasping: given the use and the current grasp, judge whether the grasp affords the use, and if not, change it in hand. We present REUSE (REgrasping for USE) and a simulated benchmark with three tools. A vision-language model (VLM), fine-tuned on grasp states labeled by simulator predicates, makes the judgment from a third-person and a wrist view; reinforcement-learning teachers, chained backward from the final use, pick, regrasp, and use the tools; and the regrasp is distilled into a vision-language-action (VLA) policy. We test the step by the use that follows it. From grasps that a teacher delivers, using the tool directly succeeds from 50.2% of the hammer and 46.7% of the pencil starts, and always regrasping from 50.0% and 44.3%; judging first raises this to 99.7% and 89.7%, within 1.3 points of an oracle decision. The hammer is always delivered in the strike grasp, so the instruction alone decides; the pencil grasp must be read from the images, and without the wrist view the pencil falls to 42.8%. When the VLA takes the step by itself, the use succeeds from 97.0% and 75.9%. For scissors, whose regrasp is harmless when it is not needed, always opening the jaw is best (98.9% against 94.3% without the step). A general-purpose multimodal model answers 28.9% of the planner's test questions, the planner 77.1%.",
+      "url": "https://arxiv.org/abs/2612.16579v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-10T11:38:35+00:00",
+      "authors": [
+        "Wolin Liang",
+        "Yirui Yuan",
+        "Chenxu Zhang",
+        "Zhoutou Liu",
+        "Yang Gao",
+        "Zhanpeng Jin"
+      ],
+      "score": 4,
+      "versioned_id": "2612.16579v1",
+      "figure": {
+        "path": "./data/2026-12-14/figures/2612.16579.webp",
+        "caption": "Figure 2: REUSE framework, shown for pulling a driven nail. Deployment: the VLM planner states the object state and whether the current grasp affords the next use, then names the subtask zt (a regrasp here, as the hammer is held for striking); the VLA executes the regrasp. Training: stage teachers are chained in reverse order; states of their rollouts supervise the planner, and episodes of the regrasp experts supervise the VLA. Either model can take the judgment in the experiments."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.16579"
+    },
+    {
+      "title": "流模型后训练即表征分布匹配",
+      "summary": "FlowRDM 把流模型的后训练统一表述为表征分布匹配：在特征空间中将样本对齐到按奖励加权的分布，使高奖励样本无需奖励梯度即可引导更新。在视觉生成与具身控制的多任务、多基座模型上，该方法达到或超过现有最优方法；在 SD3.5-Medium 与 FLUX.1-dev 上，总奖励分别较各自基座模型提升 59.7% 和 14.1%，并在总奖励及两个未参与训练的奖励模型上优于 DiffusionART 与 DiffusionNFT。仅用模拟视频后训练的 Cosmos3-Super 与 Cosmos3-Nano 在 Physics-IQ Verified 上得分 67.8 和 63.7；闭环驾驶中，基座策略的“每责任事件行驶距离”提升 45.5%；从零开始的人形运动跟踪在全部七种运动上超过 FPO++ 与 Gaussian PPO，且环境步数少 33%。",
+      "lede": "FlowRDM 将流模型后训练转化为特征空间中的奖励加权分布匹配，在视觉生成、闭环驾驶和人形运动跟踪上报告了多项提升。",
+      "tags": [
+        "流模型后训练",
+        "表征分布匹配",
+        "具身控制"
+      ],
+      "sections": {
+        "background": "流模型（一类通过逐步去噪或流场积分生成样本的生成模型）常用不可微奖励做后训练，但多数方法要么独立加权每个样本，要么让一组样本沿同一均值方向移动，忽略了样本之间的关系。在具身控制中，这种忽略尤其成问题，因为动作优劣取决于同一访问状态下的相对比较。",
+        "conclusion": "FlowRDM 在视觉生成和具身控制的多类任务与基座模型上达到或超过现有最优方法。SD3.5-Medium 和 FLUX.1-dev 的总奖励分别比基座提升 59.7% 和 14.1%，并在总奖励和两个未参与训练的奖励模型上优于 DiffusionART 与 DiffusionNFT。仅用模拟视频后训练的 Cosmos3-Super 和 Cosmos3-Nano 在 Physics-IQ Verified 上得 67.8 和 63.7；闭环驾驶中每责任事件行驶距离提升 45.5%；从零开始的人形运动跟踪在全部七种运动上超过 FPO++ 和 Gaussian PPO，环境步数少 33%。这些结果限于材料报告的设定。",
+        "method": "输入是流模型生成的样本及其对应的不可微奖励，在具身控制中还包含同一访问状态下采样的动作。核心做法是在特征空间中将样本匹配到按奖励加权的分布，让高奖励样本引导更新，而不需要奖励梯度。这样做的动机是保留样本间关系，而不是独立加权或只沿一个均值方向移动。已验证的改进来自这种表征分布匹配目标，但材料未提供与各设计选择逐一对照的消融证据。",
+        "takeaways": "若要在机器人策略后训练中使用 FlowRDM，需要能对采样动作打分的奖励函数，以及在具身控制中按同一访问状态组织动作样本的数据管线。人形运动跟踪的结果表明，从零训练时可能以更少环境步数达到更好跟踪，但该结论限于材料报告的七种运动和仿真设定。闭环驾驶的 45.5% 提升来自特定基座策略与评测口径，迁移到真实车辆前还需真机或高保真闭环验证。视觉生成上的奖励提升不能直接外推到机器人任务，部署前仍需验证奖励模型与真实任务目标的一致性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "流模型后训练即表征分布匹配",
+          "summary": "FlowRDM 把流模型的后训练统一表述为表征分布匹配：在特征空间中将样本对齐到按奖励加权的分布，使高奖励样本无需奖励梯度即可引导更新。在视觉生成与具身控制的多任务、多基座模型上，该方法达到或超过现有最优方法；在 SD3.5-Medium 与 FLUX.1-dev 上，总奖励分别较各自基座模型提升 59.7% 和 14.1%，并在总奖励及两个未参与训练的奖励模型上优于 DiffusionART 与 DiffusionNFT。仅用模拟视频后训练的 Cosmos3-Super 与 Cosmos3-Nano 在 Physics-IQ Verified 上得分 67.8 和 63.7；闭环驾驶中，基座策略的“每责任事件行驶距离”提升 45.5%；从零开始的人形运动跟踪在全部七种运动上超过 FPO++ 与 Gaussian PPO，且环境步数少 33%。",
+          "lede": "FlowRDM 将流模型后训练转化为特征空间中的奖励加权分布匹配，在视觉生成、闭环驾驶和人形运动跟踪上报告了多项提升。",
+          "tags": [
+            "流模型后训练",
+            "表征分布匹配",
+            "具身控制"
+          ],
+          "sections": {
+            "background": "流模型（一类通过逐步去噪或流场积分生成样本的生成模型）常用不可微奖励做后训练，但多数方法要么独立加权每个样本，要么让一组样本沿同一均值方向移动，忽略了样本之间的关系。在具身控制中，这种忽略尤其成问题，因为动作优劣取决于同一访问状态下的相对比较。",
+            "conclusion": "FlowRDM 在视觉生成和具身控制的多类任务与基座模型上达到或超过现有最优方法。SD3.5-Medium 和 FLUX.1-dev 的总奖励分别比基座提升 59.7% 和 14.1%，并在总奖励和两个未参与训练的奖励模型上优于 DiffusionART 与 DiffusionNFT。仅用模拟视频后训练的 Cosmos3-Super 和 Cosmos3-Nano 在 Physics-IQ Verified 上得 67.8 和 63.7；闭环驾驶中每责任事件行驶距离提升 45.5%；从零开始的人形运动跟踪在全部七种运动上超过 FPO++ 和 Gaussian PPO，环境步数少 33%。这些结果限于材料报告的设定。",
+            "method": "输入是流模型生成的样本及其对应的不可微奖励，在具身控制中还包含同一访问状态下采样的动作。核心做法是在特征空间中将样本匹配到按奖励加权的分布，让高奖励样本引导更新，而不需要奖励梯度。这样做的动机是保留样本间关系，而不是独立加权或只沿一个均值方向移动。已验证的改进来自这种表征分布匹配目标，但材料未提供与各设计选择逐一对照的消融证据。",
+            "takeaways": "若要在机器人策略后训练中使用 FlowRDM，需要能对采样动作打分的奖励函数，以及在具身控制中按同一访问状态组织动作样本的数据管线。人形运动跟踪的结果表明，从零训练时可能以更少环境步数达到更好跟踪，但该结论限于材料报告的七种运动和仿真设定。闭环驾驶的 45.5% 提升来自特定基座策略与评测口径，迁移到真实车辆前还需真机或高保真闭环验证。视觉生成上的奖励提升不能直接外推到机器人任务，部署前仍需验证奖励模型与真实任务目标的一致性。"
+          }
+        },
+        "en": {
+          "title": "Flow Model Post-Training as Representation Distribution Matching",
+          "summary": "FlowRDM formulates flow-model post-training as representation distribution matching: it aligns samples to their reward-weighted distribution in feature space, letting high-reward samples guide updates without reward gradients. Across diverse tasks and base models in visual generation and embodied control, it matches or surpasses state-of-the-art methods. On SD3.5-Medium and FLUX.1-dev, it raises total reward by 59.7% and 14.1% over the respective base models, and outperforms DiffusionART and DiffusionNFT on total reward and on two reward models excluded from training. Post-trained on simulated videos alone, Cosmos3-Super and Cosmos3-Nano score 67.8 and 63.7 on Physics-IQ Verified. In closed-loop driving, it improves the base policy's distance per at-fault event by 45.5%. In humanoid motion tracking from scratch, it surpasses FPO++ and Gaussian PPO on all seven motions with 33% fewer environment steps.",
+          "lede": "FlowRDM turns flow-model post-training into reward-weighted distribution matching in feature space, reporting gains in visual generation, closed-loop driving, and humanoid motion tracking.",
+          "tags": [
+            "flow-model post-training",
+            "representation distribution matching",
+            "embodied control"
+          ],
+          "sections": {
+            "background": "Flow models, a class of generative models that produce samples by iterative denoising or flow-field integration, are often post-trained with non-differentiable rewards. Most methods either weight samples independently or move a group along one mean direction, ignoring relations among samples. This is especially problematic in embodied control, where action quality depends on comparisons among actions sampled at the same visited state.",
+            "conclusion": "FlowRDM matches or surpasses state-of-the-art methods across diverse tasks and base models in visual generation and embodied control. On SD3.5-Medium and FLUX.1-dev it raises total reward by 59.7% and 14.1% over the respective base models, and outperforms DiffusionART and DiffusionNFT on total reward and on two reward models excluded from training. Post-trained on simulated videos alone, Cosmos3-Super and Cosmos3-Nano score 67.8 and 63.7 on Physics-IQ Verified. In closed-loop driving it improves the base policy's distance per at-fault event by 45.5%. In humanoid motion tracking from scratch it surpasses FPO++ and Gaussian PPO on all seven motions with 33% fewer environment steps. These results are limited to the settings reported in the material.",
+            "method": "The input is samples generated by a flow model together with their non-differentiable rewards; in embodied control it also includes actions sampled at the same visited state. The core step matches samples to their reward-weighted distribution in feature space, so high-reward samples guide updates without reward gradients. The design motivation is to preserve relations among samples rather than weighting them independently or moving them along a single mean direction. The verified gains come from this representation distribution matching objective, but the material provides no ablation evidence isolating each design choice.",
+            "takeaways": "Using FlowRDM for robot policy post-training requires a reward function that can score sampled actions, plus a data pipeline that groups action samples by visited state in embodied control. The humanoid motion-tracking results suggest that training from scratch may reach better tracking with fewer environment steps, but this is limited to the seven motions and simulated setting reported. The 45.5% closed-loop driving gain comes from a specific base policy and evaluation protocol; real-vehicle or high-fidelity closed-loop validation is still needed before deployment. Reward gains in visual generation do not directly transfer to robot tasks, and alignment between reward models and real task objectives still needs verification before deployment."
+          }
+        }
+      },
+      "id": "2612.16508",
+      "original_title": "Flow Model Post-Training as Representation Distribution Matching",
+      "original_summary": "Flow models are often post-trained with non-differentiable rewards. Most methods weight samples independently or move a group along one mean direction, ignoring the relations among samples. We propose FlowRDM, a unified framework that formulates flow-model post-training as representation distribution matching (RDM). It matches samples to their reward-weighted distribution in feature space, letting high-reward samples guide updates without reward gradients. In embodied control, it compares actions sampled at the same visited state. Across diverse tasks and base models in visual generation and embodied control, it matches or surpasses state-of-the-art methods. On SD3.5-Medium and FLUX.1-dev, it raises total reward by 59.7% and 14.1% over the respective base models, outperforming DiffusionART and DiffusionNFT on total reward and two reward models excluded from training. Post-trained on simulated videos alone, Cosmos3-Super and Cosmos3-Nano score 67.8 and 63.7 on Physics-IQ Verified. In closed-loop driving, it improves the base policy's distance per at-fault event by 45.5%. In humanoid motion tracking from scratch, it surpasses FPO++ and Gaussian PPO on all seven motions with 33% fewer environment steps.",
+      "url": "https://arxiv.org/abs/2612.16508v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-10T10:33:43+00:00",
+      "authors": [
+        "Lan Feng",
+        "Peter Karkus",
+        "Maximilian Igl",
+        "Yuxiao Chen",
+        "Daniel Dauner",
+        "Alexander Naumann",
+        "Jef Packer",
+        "Wenhao Ding",
+        "Xiangyu Chen",
+        "Alexandre Alahi",
+        "Boris Ivanovic",
+        "Marco Pavone"
+      ],
+      "score": 4,
+      "versioned_id": "2612.16508v1",
+      "figure": {
+        "path": "./data/2026-12-14/figures/2612.16508.webp",
+        "caption": "Figure 3: Visual generation. Left: four rewards, the same prompt and evaluation sample for every method; top: SD3.5-Medium (base without CFG) after 500 updates (more in Fig. 7); bottom: FLUX.1-dev at the evaluations of Tab. 2. Right: Wan2.2 with VideoReward on 100 held-out prompts; the dashed line marks where FlowRDM first reaches DiffusionART’s final reward."
+      },
+      "attention": {
+        "hf_upvotes": 2,
+        "hf_comments": 2,
+        "github_stars": 1,
+        "github_url": "https://github.com/vita-epfl/flowrdm"
+      },
+      "code_url": null,
+      "project_url": "https://alan-lanfeng.github.io/FlowRDM-website/",
+      "pdf_url": "https://arxiv.org/pdf/2612.16508"
+    },
+    {
+      "title": "CanonMimic：面向未见人形机器人的零样本运动跟踪规范接口",
+      "summary": "CanonMimic 把人形机器人的观测、动作和身体描述统一映射到具有一致物理含义的规范接口，从而把接口约定差异与真实动力学差异分开，再结合程序化身体生成和形态条件策略，在 16 个未见人形机器人上实现 94.4% 的零样本运动跟踪成功率，而同样训练身体上的形态条件基线为 69.9%。",
+      "lede": "CanonMimic 用规范接口对齐不同人形机器人的观测、动作和身体描述，在 16 个未见人形机器人上取得 94.4% 零样本跟踪成功率，基线为 69.9%。",
+      "tags": [
+        "人形机器人",
+        "零样本运动跟踪",
+        "跨具身泛化"
+      ],
+      "sections": {
+        "background": "全身运动跟踪是人形机器人运动技能与控制的基础能力。但人形硬件快速多样化，现有跟踪器仍需要针对每台机器人单独训练，因此研究目标是让一个策略跨形态泛化，并零样本迁移到未见人形机器人。已有跨具身方法通常在真实或生成身体上训练一个条件策略来吸收所有机器人差异，但人形机器人不仅物理属性不同，动作缩放、参考坐标系和默认姿态等任意接口约定也不同；这些约定若未对齐，就会与真实动力学纠缠，阻碍零样本迁移。",
+        "conclusion": "论文报告，在 16 个未见人形机器人上，CanonMimic 达到 94.4% 的零样本跟踪成功率；在相同身体上训练的形态条件基线为 69.9%。这说明把接口约定统一到规范空间、只保留真实物理差异，有助于零样本迁移到未见人形机器人。该结论限定在论文报告的 16 个未见人形机器人及其实验设定内。",
+        "method": "输入包括人形机器人的观测、动作和身体描述，CanonMimic 将它们映射到一个规范接口，使每个量在不同人形机器人上具有一致的物理含义，从而把动作缩放、参考坐标系和默认姿态等接口约定差异与真实动力学差异分开。在此基础上，方法用程序化身体生成覆盖物理属性和关节布局的变化，并训练一个以形态为条件的策略，训练过程借助可微分世界模型。已验证的改进来自规范接口与上述训练组合：在 16 个未见人形机器人上，零样本跟踪成功率为 94.4%，而相同身体上训练的形态条件基线为 69.9%。",
+        "takeaways": "如果要把这类方法用于人形机器人全身运动跟踪，例如让新机型直接执行动作捕捉或遥操作参考动作，前提是能获得该机型的身体描述，并把观测、动作和参考坐标系接入规范接口。训练侧需要程序化生成覆盖物理属性与关节布局的身体，以及可微分世界模型支持的条件策略训练。距离真机部署仍缺少在真实硬件上的验证，包括传感器噪声、执行器限制和实时性；现有 94.4% 的零样本成功率仅适用于论文报告的 16 个未见人形机器人和实验设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "CanonMimic：面向未见人形机器人的零样本运动跟踪规范接口",
+          "summary": "CanonMimic 把人形机器人的观测、动作和身体描述统一映射到具有一致物理含义的规范接口，从而把接口约定差异与真实动力学差异分开，再结合程序化身体生成和形态条件策略，在 16 个未见人形机器人上实现 94.4% 的零样本运动跟踪成功率，而同样训练身体上的形态条件基线为 69.9%。",
+          "lede": "CanonMimic 用规范接口对齐不同人形机器人的观测、动作和身体描述，在 16 个未见人形机器人上取得 94.4% 零样本跟踪成功率，基线为 69.9%。",
+          "tags": [
+            "人形机器人",
+            "零样本运动跟踪",
+            "跨具身泛化"
+          ],
+          "sections": {
+            "background": "全身运动跟踪是人形机器人运动技能与控制的基础能力。但人形硬件快速多样化，现有跟踪器仍需要针对每台机器人单独训练，因此研究目标是让一个策略跨形态泛化，并零样本迁移到未见人形机器人。已有跨具身方法通常在真实或生成身体上训练一个条件策略来吸收所有机器人差异，但人形机器人不仅物理属性不同，动作缩放、参考坐标系和默认姿态等任意接口约定也不同；这些约定若未对齐，就会与真实动力学纠缠，阻碍零样本迁移。",
+            "conclusion": "论文报告，在 16 个未见人形机器人上，CanonMimic 达到 94.4% 的零样本跟踪成功率；在相同身体上训练的形态条件基线为 69.9%。这说明把接口约定统一到规范空间、只保留真实物理差异，有助于零样本迁移到未见人形机器人。该结论限定在论文报告的 16 个未见人形机器人及其实验设定内。",
+            "method": "输入包括人形机器人的观测、动作和身体描述，CanonMimic 将它们映射到一个规范接口，使每个量在不同人形机器人上具有一致的物理含义，从而把动作缩放、参考坐标系和默认姿态等接口约定差异与真实动力学差异分开。在此基础上，方法用程序化身体生成覆盖物理属性和关节布局的变化，并训练一个以形态为条件的策略，训练过程借助可微分世界模型。已验证的改进来自规范接口与上述训练组合：在 16 个未见人形机器人上，零样本跟踪成功率为 94.4%，而相同身体上训练的形态条件基线为 69.9%。",
+            "takeaways": "如果要把这类方法用于人形机器人全身运动跟踪，例如让新机型直接执行动作捕捉或遥操作参考动作，前提是能获得该机型的身体描述，并把观测、动作和参考坐标系接入规范接口。训练侧需要程序化生成覆盖物理属性与关节布局的身体，以及可微分世界模型支持的条件策略训练。距离真机部署仍缺少在真实硬件上的验证，包括传感器噪声、执行器限制和实时性；现有 94.4% 的零样本成功率仅适用于论文报告的 16 个未见人形机器人和实验设定。"
+          }
+        },
+        "en": {
+          "title": "CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids",
+          "summary": "CanonMimic maps observations, actions, and body descriptions of humanoid robots into a canonical interface with consistent physical meaning, separating interface-convention differences from genuine dynamics. Combined with procedural body generation and a morphology-conditioned policy, it achieves 94.4% zero-shot motion-tracking success on 16 unseen humanoids, compared with 69.9% for a morphology-conditioned baseline trained on the same bodies.",
+          "lede": "CanonMimic aligns observations, actions, and body descriptions across humanoids through a canonical interface, achieving 94.4% zero-shot tracking success on 16 unseen humanoids versus 69.9% for the baseline.",
+          "tags": [
+            "humanoid robots",
+            "zero-shot motion tracking",
+            "cross-embodiment generalization"
+          ],
+          "sections": {
+            "background": "Whole-body motion tracking is a core foundation for humanoid motor skills and control. As humanoid hardware diversifies rapidly, existing trackers still require per-robot training, motivating a single policy that generalizes across morphologies and transfers zero-shot to unseen humanoids. Prior cross-embodiment methods train one conditioned policy on real or generated bodies to absorb all variation across robots. However, humanoids differ not only in physical properties that govern motion but also in arbitrary interface conventions such as action scaling, reference frames, and default poses. When left unaligned, these conventions become entangled with real dynamics and impede zero-shot transfer to unseen humanoids.",
+            "conclusion": "The paper reports that CanonMimic reaches 94.4% zero-shot tracking success on 16 unseen humanoids, compared with 69.9% for a morphology-conditioned baseline trained on the same bodies. This indicates that unifying interface conventions in a canonical space, while isolating genuine physical differences, helps zero-shot transfer to unseen humanoids. The conclusion is limited to the 16 unseen humanoids and the experimental setting reported in the paper.",
+            "method": "The inputs are humanoid observations, actions, and body descriptions. CanonMimic maps them into a canonical interface so that every quantity carries consistent physical meaning across humanoids, separating interface-convention differences such as action scaling, reference frames, and default poses from genuine dynamics. On this interface, the method combines procedural body generation across physical properties and joint layouts with a morphology-conditioned policy trained through a differentiable world model. The verified improvement comes from this combination: on 16 unseen humanoids, zero-shot tracking success is 94.4%, versus 69.9% for a morphology-conditioned baseline trained on the same bodies.",
+            "takeaways": "For humanoid whole-body motion tracking, such as letting a new model directly execute motion-capture or teleoperation reference motions, a precondition is access to the robot's body description and the ability to connect observations, actions, and reference frames to the canonical interface. Training requires procedurally generated bodies covering physical properties and joint layouts, plus a differentiable world model for the conditioned policy. Real-robot deployment still lacks validation on physical hardware, including sensor noise, actuator limits, and real-time behavior; the reported 94.4% zero-shot success applies only to the 16 unseen humanoids and experimental setting in the paper."
+          }
+        }
+      },
+      "id": "2612.17317",
+      "original_title": "CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids",
+      "original_summary": "Whole-body motion tracking serves as a core foundation for humanoid motor skills and control. Yet as humanoid hardware diversifies rapidly, existing trackers still require per-robot training, motivating a single policy that generalizes across morphologies and transfers zero-shot to unseen humanoids. Prior cross-embodiment methods train one conditioned policy on real or generated bodies to absorb all variation across robots. However, humanoids differ not only in the physical properties that govern motion, but also in arbitrary interface conventions such as action scaling, reference frames, and default poses. When left unaligned, these conventions become entangled with real dynamics, impeding zero-shot transfer to unseen humanoids. We present CanonMimic, which maps observations, actions, and body descriptions into a canonical interface where every quantity carries a consistent physical meaning across humanoids, isolating genuine physical differences. Built on this canonical interface, we combine procedural body generation across physical properties and joint layouts with a morphology-conditioned policy trained through a differentiable world model. On 16 unseen humanoids, CanonMimic reaches 94.4% zero-shot tracking success, compared with 69.9% for a morphology-conditioned baseline trained on the same bodies.",
+      "url": "https://arxiv.org/abs/2612.17317v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-10T18:57:20+00:00",
+      "authors": [
+        "Gaoxiang Zhao",
+        "Geng Chen",
+        "Lingjie Liu"
+      ],
+      "score": 4,
+      "versioned_id": "2612.17317v1",
+      "figure": {
+        "path": "./data/2026-12-14/figures/2612.17317.webp",
+        "caption": "Fig. 1: Overview of CanonMimic. (a) Humanoids differ in physical properties, kept as a description d, and in conventions, each replaced by one rule. Under the action-scale rule that most motion trackers use, the same output turns the wrist-roll joint by 0.06 rad on one of our template robots and by 1.54 rad on another. (b) A body generator built from the template robots only covers a region of body space (a schematic in which large dots are template robots and small dots generated bodies). (c) One policy and one world model are trained on all bodies together, and each is told the body."
+      },
+      "code_url": null,
+      "project_url": "https://canonmimic.github.io",
+      "pdf_url": "https://arxiv.org/pdf/2612.17317"
+    },
+    {
+      "title": "PhAIL：从第一性原理出发的真机策略基准测试",
+      "summary": "PhAIL 是一个闭环真机基准测试框架，用共享桌面平台上的多策略批量试验，把策略能力、任务复杂度和场次波动分开估计，并给出带 95% 置信区间的完成率。它在 289 个 DROID 任务上完成 3,800 次物理试验，将八种机器人策略、四种零样本大语言模型和人类遥操作（95.6%）放到同一完成率尺度上比较：视频与世界动作模型为 61–68%，标准视觉-语言-动作策略为 37–52%，零样本 OpenAI GPT-6.2 Astra 以 81.1% 领先自主模型，但所有自主范式在多步任务上都不超过 37%。",
+      "lede": "PhAIL 用统计模型和主动调度，把不同策略、语言模型与人类遥操作放到同一真机完成率尺度上比较。",
+      "tags": [
+        "真机基准测试",
+        "机器人策略评测",
+        "主动实验调度"
+      ],
+      "sections": {
+        "background": "真机策略评测面临三重困难：固定任务集在新增任务时需要重跑所有旧模型；两两对战式评测会丢弃平局，并输出会漂移的 Elo 分数而非任务完成率；直接取平均又会把策略能力与任务或场次的运气混在一起。随着快速反应策略、慢思考语言模型和人类遥操作都需要比较，缺少一种可累积、可校准且节省实验时间的真机评测方式。",
+        "conclusion": "在 10,000 次模拟运行库上验证后，PhAIL 在 289 个 DROID 任务上完成 3,800 次物理试验。结果显示视频与世界动作模型（61–68%）在每个技能类别上都高于标准视觉-语言-动作策略（37–52%）；零样本 OpenAI GPT-6.2 Astra 以 81.1% 领先所有自主模型，但所有自主范式在多步任务上均不超过 37%；人类遥操作达到 95.6%。公开模拟器排行榜与真机排名的相关性较弱（Kendall τ=0.42–0.50），说明持续真机评测不可替代。",
+        "method": "输入是多个策略在共享桌面平台上执行同一批任务的成功或失败记录，允许各策略试验次数不等且稀疏。核心是一个 L2 正则化的加性对数几率模型，把每次试验的结果拆成策略能力、任务复杂度和场次波动三部分，从而在数据不均衡时仍给出校准后的完成率与 95% 置信区间。基于这些不确定性估计，主动调度器按每单位实验时间能获得的最大期望信息量选择下一批任务与策略组合，并自动把新模型和新任务与快速校准的参考策略（锚点）配对。已验证的改进来自该统计模型对稀疏、不等量数据的处理，以及调度器减少无效试验；材料未提供与旧评测方法的直接对照。",
+        "takeaways": "若实验室已有共享桌面操作平台和可重复的任务配置，PhAIL 可用于持续累积新模型与新任务的完成率，而不必重跑全部历史策略。它需要足够多的物理试验来支撑置信区间，并需要一组校准良好的快速参考策略作为锚点。要走向日常真机部署，还需验证主动调度在真实实验预算下是否稳定节省时间，以及跨实验室、跨硬件迁移时校准是否保持。当前结论限于材料报告的 DROID 任务与平台设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "PhAIL：从第一性原理出发的真机策略基准测试",
+          "summary": "PhAIL 是一个闭环真机基准测试框架，用共享桌面平台上的多策略批量试验，把策略能力、任务复杂度和场次波动分开估计，并给出带 95% 置信区间的完成率。它在 289 个 DROID 任务上完成 3,800 次物理试验，将八种机器人策略、四种零样本大语言模型和人类遥操作（95.6%）放到同一完成率尺度上比较：视频与世界动作模型为 61–68%，标准视觉-语言-动作策略为 37–52%，零样本 OpenAI GPT-6.2 Astra 以 81.1% 领先自主模型，但所有自主范式在多步任务上都不超过 37%。",
+          "lede": "PhAIL 用统计模型和主动调度，把不同策略、语言模型与人类遥操作放到同一真机完成率尺度上比较。",
+          "tags": [
+            "真机基准测试",
+            "机器人策略评测",
+            "主动实验调度"
+          ],
+          "sections": {
+            "background": "真机策略评测面临三重困难：固定任务集在新增任务时需要重跑所有旧模型；两两对战式评测会丢弃平局，并输出会漂移的 Elo 分数而非任务完成率；直接取平均又会把策略能力与任务或场次的运气混在一起。随着快速反应策略、慢思考语言模型和人类遥操作都需要比较，缺少一种可累积、可校准且节省实验时间的真机评测方式。",
+            "conclusion": "在 10,000 次模拟运行库上验证后，PhAIL 在 289 个 DROID 任务上完成 3,800 次物理试验。结果显示视频与世界动作模型（61–68%）在每个技能类别上都高于标准视觉-语言-动作策略（37–52%）；零样本 OpenAI GPT-6.2 Astra 以 81.1% 领先所有自主模型，但所有自主范式在多步任务上均不超过 37%；人类遥操作达到 95.6%。公开模拟器排行榜与真机排名的相关性较弱（Kendall τ=0.42–0.50），说明持续真机评测不可替代。",
+            "method": "输入是多个策略在共享桌面平台上执行同一批任务的成功或失败记录，允许各策略试验次数不等且稀疏。核心是一个 L2 正则化的加性对数几率模型，把每次试验的结果拆成策略能力、任务复杂度和场次波动三部分，从而在数据不均衡时仍给出校准后的完成率与 95% 置信区间。基于这些不确定性估计，主动调度器按每单位实验时间能获得的最大期望信息量选择下一批任务与策略组合，并自动把新模型和新任务与快速校准的参考策略（锚点）配对。已验证的改进来自该统计模型对稀疏、不等量数据的处理，以及调度器减少无效试验；材料未提供与旧评测方法的直接对照。",
+            "takeaways": "若实验室已有共享桌面操作平台和可重复的任务配置，PhAIL 可用于持续累积新模型与新任务的完成率，而不必重跑全部历史策略。它需要足够多的物理试验来支撑置信区间，并需要一组校准良好的快速参考策略作为锚点。要走向日常真机部署，还需验证主动调度在真实实验预算下是否稳定节省时间，以及跨实验室、跨硬件迁移时校准是否保持。当前结论限于材料报告的 DROID 任务与平台设定。"
+          }
+        },
+        "en": {
+          "title": "PhAIL: Real-Robot Policy Benchmarking from First Principles",
+          "summary": "PhAIL is a closed-loop real-robot benchmarking framework that runs multi-policy batches on shared tabletop setups and separates policy capability, task complexity, and session variation, reporting calibrated completion rates with 95% confidence intervals. Across 3,800 physical trials on 289 DROID tasks, it places eight robot policies, four zero-shot large language models, and human teleoperation (95.6%) on one completion scale: video and world-action models reach 61–68%, standard vision-language-action policies 37–52%, and zero-shot OpenAI GPT-6.2 Astra leads autonomous models at 81.1%, while every autonomous paradigm stays at or below 37% on multi-step tasks.",
+          "lede": "PhAIL uses a statistical model and active scheduling to compare policies, language models, and human teleoperation on one real-robot completion scale.",
+          "tags": [
+            "real-robot benchmarking",
+            "robot policy evaluation",
+            "active experiment scheduling"
+          ],
+          "sections": {
+            "background": "Real-robot policy evaluation faces a trilemma: fixed task suites require re-running every prior model when tasks are added; pairwise arenas discard tied runs and output shifting Elo scores instead of task completion rates; and raw averages confound policy skill with lucky task or session draws. As fast reactive policies, slow-thinking language models, and human teleoperators all need comparison, there is no cumulative, calibrated, and lab-time-efficient way to benchmark them on physical robots.",
+            "conclusion": "Validated on a 10,000-run simulation bank and deployed across 3,800 physical trials on 289 DROID tasks, PhAIL shows video and world-action models (61–68%) outperform standard vision-language-action policies (37–52%) across every skill family. Zero-shot OpenAI GPT-6.2 Astra leads autonomous models at 81.1%, yet every autonomous paradigm stays at or below 37% on multi-step tasks; human teleoperation reaches 95.6%. Public simulator leaderboards correlate weakly with physical rankings (Kendall τ=0.42–0.50), underscoring why continuous real-robot evaluation is essential.",
+            "method": "The input is a set of success or failure records from multiple policies executing shared tasks on common tabletop setups, with sparse and unequal run counts allowed. An L2-regularized additive log-odds model decomposes each trial outcome into policy capability, task complexity, and session variation, yielding calibrated completion rates and 95% confidence intervals even under sparse, unequal runs. Using those uncertainty estimates, an active scheduler selects the next task and policy subset by maximizing expected information gained per minute of lab time, automatically pairing new models and unseen tasks with fast calibrated reference policies (anchors). The validated improvement comes from handling sparse, unequal data and reducing wasted trials; the material provides no direct comparison against prior benchmarking methods.",
+            "takeaways": "Where a lab already has a shared tabletop manipulation platform and repeatable task configurations, PhAIL can accumulate completion rates for new models and tasks without re-running all historical policies. It requires enough physical trials to support confidence intervals and a set of well-calibrated fast reference policies as anchors. Before routine real-robot deployment, it still needs validation that active scheduling reliably saves lab time under real budgets and that calibration holds across labs and hardware. The reported conclusions are limited to the DROID tasks and platform settings in the material."
+          }
+        }
+      },
+      "id": "2612.16633",
+      "original_title": "PhAIL: Real-Robot Policy Benchmarking from First Principles",
+      "original_summary": "Benchmarking physical AI across fast reactive policies, slow-thinking language models, and human teleoperators faces a practical trilemma: fixed task suites require re-running every prior model when tasks are added, pairwise arenas discard tied runs and output shifting Elo scores instead of task completion rates, and raw averages confound policy skill with lucky task or session draws. We address this from first principles with a closed-loop real-robot benchmarking framework, deployed as PhAIL (https://phail.ai). By running multi-policy batches on shared tabletop setups, an $L_2$-regularized additive log-odds model separates policy capability from task complexity and session variation, producing calibrated completion rates and 95% confidence intervals across sparse, unequal runs -- even when policies specialize across skills. Using those uncertainty estimates, an active scheduler selects which task and policy subset to run next by maximizing expected information gained per minute of lab time, automatically pairing new models and unseen tasks with fast calibrated reference policies (anchors). Validated on a 10,000-run simulation bank and deployed across 3,800 physical trials on 289 DROID tasks, PhAIL places eight robot policies, four zero-shot large language models, and human teleoperation (95.6%) on one completion scale. Video- and world-action models (61-68%) outperform standard vision-language-action policies (37-52%) across every skill family, and zero-shot OpenAI GPT-6.2 Astra leads autonomous models at 81.1%, yet every autonomous paradigm stays at or below 37% on multi-step tasks. Meanwhile, public simulator leaderboards correlate weakly with physical rankings (Kendall $τ= 0.42$-$0.50$), underscoring why continuous real-robot evaluation is essential.",
+      "url": "https://arxiv.org/abs/2612.16633v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-10T12:16:22+00:00",
+      "authors": [
+        "Sergey Arkhangelskiy",
+        "Dmitry Matov",
+        "Vladimir Yakunin",
+        "Alexander Sobol"
+      ],
+      "score": 4,
+      "versioned_id": "2612.16633v1",
+      "figure": {
+        "path": "./data/2026-12-14/figures/2612.16633.webp",
+        "caption": "Fig. 1: Closed-loop physical benchmark and DROID leaderboard. (a) Operators prepare tabletop scenes from the DROID catalog across cloth, articulated joints, and object manipulation while the orchestrator runs randomized policy subsets blind to identity. (b) Multi-policy scene batches populate a sparse partial grid, keeping tied passes and fails without requiring a full matrix. An L2 additive log-odds (Rasch) fit (Eq. 1) separates policy skill, task difficulty, and setup offsets. Active scheduling (Eq. 2) then selects the next task and policy subset (t∗,B∗) maximizing information per minute, pairing new models with fast calibrated reference policies (anchors). (c) Calibrated completion rates within 240 s across 266 tested live DROID tasks (289 in catalog) on PhAIL (phail.ai)."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.16633"
+    },
+    {
+      "title": "DexReach：GPU加速、任务驱动的全身抓取与接触感知运动生成，带在线安全过滤",
+      "summary": "DexReach 面向多指操作中的全身抓取与运动生成，把抓取筛选、接触力可行性、轨迹优化和在线安全过滤放在同一套 GPU 加速流程中。它在 177 个物体、四种本体上比解耦的浮动手选择多完成 24% 到 182% 的搬运，并在真机 26 自由度双臂平台上完成深度感知、触觉门控和移动障碍物下的闭环搬运。",
+      "lede": "DexReach 把抓取筛选、接触力验证、运动优化和在线安全过滤串成一条 GPU 流水线，试图解决浮动手检查通过、手臂到位后却失效的问题。",
+      "tags": [
+        "全身抓取",
+        "接触感知运动规划",
+        "GPU加速优化"
+      ],
+      "sections": {
+        "background": "任务驱动的多指操作不仅要求抓得住，还要求接触力在摩擦锥和力矩上限内持续支撑指定任务力旋量，同时避开碰撞、完成搬运、放置、释放和撤出。问题在于接触雅可比和重力力矩会随整条运动链变化，若先在浮动手模型下检查负载，再做手臂逆运动学，原本可行的接触可能在到达姿态后失效，下游约束要等轨迹和反馈屏障算完才能验证。",
+        "conclusion": "在 177 个物体和四种本体上，DexReach 比解耦的浮动手选择多完成 24% 到 182% 的搬运（提升 10.9% 到 14.6%），比静态容量排序高 2.6% 到 9.4%，比 BODex/FRoGGeR 高 12.5% 到 45.8%。约束运动查询求解率为 99.2%，对比 CAMP 的 87.5%；HOPE 试验抓取成功率为 88%，对比 GraspGen-X 的 56%；扰动下并发双臂完成率从 49.4% 提升到 65.4%。真机 26 自由度双臂机器人上，8 GB Jetson Orin NX 板载深度融合耗时 1.51 s，触觉反馈可拦截位移后的抓取；闭环移动障碍物搬运在 RTX 5070 Ti 上求解 4.3 ms、往返 24.3 ms，在 8 GB Orin NX 上求解 36.0 ms、往返 54.2 ms。",
+        "method": "输入是任务力旋量、物体与场景几何、机器人模型和候选抓取。DexReach 先用批量 GPU 符号距离闭合、手臂逆运动学和姿态再闭合，把浮动手候选落到实际到达姿态，再用批量 GPU 内点线性规划验证多面体任务力旋量集合，在 3,584 个线性规划上比 C++ HiGHS 快 3.01 倍。抓取排序按字典序结合容器过滤后的 GPU 迁移和并行扰动 rollout，绕行计算快 15 倍、每查询 0.72 ms。运动与力通过带状 GPU 高斯-牛顿求解器在 T 个配对节点块上联合优化，计算量为 O(Tn_b^3)；同一套 GPU 原语还复用于在线倾覆、屏障和力旋量安全过滤。已验证的改进来自把到达姿态后的接触可行性纳入筛选，并用批量并行替代逐候选串行检查。",
+        "takeaways": "在双臂搬运、容器放置和杂乱环境抓取等场景，DexReach 适合作为抓取筛选与运动生成的联合前端，前提是已有物体几何、机器人模型、任务力旋量定义和可用的 GPU。真机部署需要板载深度感知、触觉反馈和低延迟控制回路；材料只在 26 自由度双臂平台、8 GB Jetson Orin NX 和 RTX 5070 Ti 上报告了 1.51 s 感知、4.3 到 36.0 ms 求解和 24.3 到 54.2 ms 往返。若要扩展到更多本体或动态任务，还需验证在线安全过滤在更复杂接触和更高更新频率下的表现；现有搬运增益仅在报告的 177 个物体和四种本体设定内成立。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "DexReach：GPU加速、任务驱动的全身抓取与接触感知运动生成，带在线安全过滤",
+          "summary": "DexReach 面向多指操作中的全身抓取与运动生成，把抓取筛选、接触力可行性、轨迹优化和在线安全过滤放在同一套 GPU 加速流程中。它在 177 个物体、四种本体上比解耦的浮动手选择多完成 24% 到 182% 的搬运，并在真机 26 自由度双臂平台上完成深度感知、触觉门控和移动障碍物下的闭环搬运。",
+          "lede": "DexReach 把抓取筛选、接触力验证、运动优化和在线安全过滤串成一条 GPU 流水线，试图解决浮动手检查通过、手臂到位后却失效的问题。",
+          "tags": [
+            "全身抓取",
+            "接触感知运动规划",
+            "GPU加速优化"
+          ],
+          "sections": {
+            "background": "任务驱动的多指操作不仅要求抓得住，还要求接触力在摩擦锥和力矩上限内持续支撑指定任务力旋量，同时避开碰撞、完成搬运、放置、释放和撤出。问题在于接触雅可比和重力力矩会随整条运动链变化，若先在浮动手模型下检查负载，再做手臂逆运动学，原本可行的接触可能在到达姿态后失效，下游约束要等轨迹和反馈屏障算完才能验证。",
+            "conclusion": "在 177 个物体和四种本体上，DexReach 比解耦的浮动手选择多完成 24% 到 182% 的搬运（提升 10.9% 到 14.6%），比静态容量排序高 2.6% 到 9.4%，比 BODex/FRoGGeR 高 12.5% 到 45.8%。约束运动查询求解率为 99.2%，对比 CAMP 的 87.5%；HOPE 试验抓取成功率为 88%，对比 GraspGen-X 的 56%；扰动下并发双臂完成率从 49.4% 提升到 65.4%。真机 26 自由度双臂机器人上，8 GB Jetson Orin NX 板载深度融合耗时 1.51 s，触觉反馈可拦截位移后的抓取；闭环移动障碍物搬运在 RTX 5070 Ti 上求解 4.3 ms、往返 24.3 ms，在 8 GB Orin NX 上求解 36.0 ms、往返 54.2 ms。",
+            "method": "输入是任务力旋量、物体与场景几何、机器人模型和候选抓取。DexReach 先用批量 GPU 符号距离闭合、手臂逆运动学和姿态再闭合，把浮动手候选落到实际到达姿态，再用批量 GPU 内点线性规划验证多面体任务力旋量集合，在 3,584 个线性规划上比 C++ HiGHS 快 3.01 倍。抓取排序按字典序结合容器过滤后的 GPU 迁移和并行扰动 rollout，绕行计算快 15 倍、每查询 0.72 ms。运动与力通过带状 GPU 高斯-牛顿求解器在 T 个配对节点块上联合优化，计算量为 O(Tn_b^3)；同一套 GPU 原语还复用于在线倾覆、屏障和力旋量安全过滤。已验证的改进来自把到达姿态后的接触可行性纳入筛选，并用批量并行替代逐候选串行检查。",
+            "takeaways": "在双臂搬运、容器放置和杂乱环境抓取等场景，DexReach 适合作为抓取筛选与运动生成的联合前端，前提是已有物体几何、机器人模型、任务力旋量定义和可用的 GPU。真机部署需要板载深度感知、触觉反馈和低延迟控制回路；材料只在 26 自由度双臂平台、8 GB Jetson Orin NX 和 RTX 5070 Ti 上报告了 1.51 s 感知、4.3 到 36.0 ms 求解和 24.3 到 54.2 ms 往返。若要扩展到更多本体或动态任务，还需验证在线安全过滤在更复杂接触和更高更新频率下的表现；现有搬运增益仅在报告的 177 个物体和四种本体设定内成立。"
+          }
+        },
+        "en": {
+          "title": "DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering",
+          "summary": "DexReach combines grasp ranking, contact-force feasibility, trajectory optimization, and online safety filtering in one GPU-accelerated pipeline for whole-body multifingered manipulation. Across 177 objects and four embodiments it completed 24% to 182% more transfers than decoupled floating-hand selection, and on a physical 26-DoF bimanual robot it performed onboard depth fusion, tactile gating, and closed-loop relocation around moving obstacles.",
+          "lede": "DexReach links grasp ranking, contact-force certification, motion optimization, and online safety filtering into one GPU pipeline to address floating-hand checks that pass but fail once the arm reaches the grasp.",
+          "tags": [
+            "whole-body grasping",
+            "contact-aware motion planning",
+            "GPU-accelerated optimization"
+          ],
+          "sections": {
+            "background": "Task-driven multifingered manipulation requires contacts that sustain prescribed task wrenches within friction cones and effort bounds at the reached posture, while also avoiding collisions and completing acquisition, transport, placement, release, and withdrawal. The difficulty is that contact Jacobians and gravity torques vary along the kinematic chain: a load check on a floating hand can pass, but after arm inverse kinematics the same contact may fail, leaving downstream constraints unverified until trajectories and feedback barriers are evaluated.",
+            "conclusion": "Across 177 objects and four embodiments, DexReach completed 24% to 182% more transfers than decoupled floating-hand selection (a 10.9% to 14.6% gain), exceeded static capacity ranking by 2.6% to 9.4% and BODex/FRoGGeR by 12.5% to 45.8%. It solved 99.2% of constrained motion queries versus 87.5% for CAMP, lifted 88% of HOPE trials versus 56% for GraspGen-X, and raised perturbed concurrent bimanual completion from 49.4% to 65.4%. On a physical 26-DoF bimanual robot, onboard depth fusion on an 8 GB Jetson Orin NX took 1.51 s, tactile feedback gated displaced grasps, and closed-loop relocation around moving obstacles ran at 4.3 ms solve and 24.3 ms RTT on an RTX 5070 Ti, and 36.0 ms solve and 54.2 ms RTT on an 8 GB Orin NX.",
+            "method": "The inputs are task wrenches, object and scene geometry, the robot model, and candidate grasps. DexReach first runs batched GPU signed-distance closure, arm inverse kinematics, and posture re-closure so floating-hand candidates are evaluated at the posture the arm can actually reach, then certifies polyhedral task-wrench sets with a batched GPU interior-point linear program that is 3.01 times faster than C++ HiGHS on 3,584 LPs. Grasps are ranked lexicographically over receptacle-filtered GPU transfers and parallel perturbed rollouts, with 15 times faster detours at 0.72 ms per query. Motion and forces are co-optimized by a banded GPU Gauss-Newton solver over T paired-knot blocks of dimension n_b in O(Tn_b^3) work, and the same GPU primitives are reused in an online tilt, barrier, and wrench safety filter. The verified improvement comes from checking contact feasibility after reaching the posture and from replacing serial per-candidate checks with batched parallelism.",
+            "takeaways": "DexReach is suited as a joint grasp-selection and motion-generation front end for bimanual transport, receptacle placement, and grasping in clutter, provided object geometry, a robot model, task-wrench definitions, and a GPU are available. Physical deployment needs onboard depth sensing, tactile feedback, and a low-latency control loop; the reported figures are 1.51 s perception, 4.3 to 36.0 ms solve, and 24.3 to 54.2 ms RTT on a 26-DoF bimanual platform with an 8 GB Jetson Orin NX and an RTX 5070 Ti. Extending to more embodiments or dynamic tasks would still require validating the online safety filter under richer contacts and higher update rates; the reported transfer gains hold only within the 177-object, four-embodiment setting."
+          }
+        }
+      },
+      "id": "2612.17331",
+      "original_title": "DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering",
+      "original_summary": "Task-driven multifingered manipulation requires contacts sustaining prescribed task wrenches within friction cones and effort bounds at the reached posture, alongside collision-free acquisition, waypoint transport, receptacle placement, release, and withdrawal. Because contact Jacobians and gravity torques vary across the chain, floating-hand load checks can fail after arm inverse kinematics (IK), leaving downstream constraints unverified until trajectories and feedback barriers are evaluated. We present DexReach, a GPU-accelerated, task-driven whole-body grasp, contact-aware motion, and online safety formulation. DexReach runs batched GPU signed-distance closure, arm IK, posture re-closure, and a batched GPU interior-point LP to certify polyhedral task-wrench sets ($3.01\\times$ faster than C++ HiGHS at 3,584 LPs), ranks grasps lexicographically over receptacle-filtered GPU transfers ($15\\times$ faster detours, 0.72 ms/query) and parallel perturbed rollouts, co-optimizes motion and forces in $O(Tn_b^3)$ work via a banded GPU Gauss-Newton solver over $T$ paired-knot blocks of dimension $n_b$, and reuses the shared GPU primitives in an online tilt, barrier, and wrench safety filter. Across 177 objects and four embodiments, DexReach completed 24% to 182% more transfers than decoupled floating-hand selection (10.9% to 14.6% gain), exceeded static capacity ranking by 2.6% to 9.4% and BODex/FRoGGeR by 12.5% to 45.8%, solved 99.2% vs. 87.5% of constrained motion queries (CAMP), lifted 88% vs. 56% of HOPE trials (GraspGen-X), and raised perturbed concurrent bimanual completion from 49.4% to 65.4%. On a physical 26-DoF bimanual robot, DexReach fused depth onboard an 8 GB Jetson Orin NX in 1.51 s, gated displaced grasps via tactile feedback, and completed closed-loop relocation around moving obstacles on an RTX 5070 Ti (4.3 ms solve, 24.3 ms RTT) and 8 GB Orin NX (36.0 ms solve, 54.2 ms RTT).",
+      "url": "https://arxiv.org/abs/2612.17331v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-10T18:59:12+00:00",
+      "authors": [
+        "Clinton Enwerem",
+        "John S. Baras",
+        "Calin Belta"
+      ],
+      "score": 4,
+      "versioned_id": "2612.17331v1",
+      "figure": {
+        "path": "./data/2026-12-14/figures/2612.17331.webp",
+        "caption": "Fig. 2: GPU-Accelerated Task-Driven Whole-Body Grasp, Contact-Aware Motion, and Online Safety Architecture. Top: Three parallelized synthesis stages share GPU full-chain contact Jacobians Ji​(q), gravity torques τg​(q), swept-sphere signed-distance geometry, and the polyhedral task-wrench LP with the closed-loop runtime safety filter (bottom). Stage 1 executes batched GPU SDF contact closure on coupled finger transmissions, solves batched arm IK, and certifies reached-posture task-wrench capacity λT​(qg,𝒲T)≥1 within actuator effort limits via a batched GPU interior-point LP. Stage 2 enforces task receptacle release clearance zrel and path-wide waypoint wrench capacity (λpath≥1), generates coupled GPU arm–hand trajectories, and orders candidates lexicographically over parallel GPU perturbed rollouts by (πtraj,πroll,χfeas,FM). Stage 3 co-optimizes whole-body motion, object dynamics, and unilateral contact forces in O⁡(T​nb3) work via a banded GPU paired-knot block-Cholesky solver. Bottom panels (a)–(c): Posture-certified whole-body grasps on xArm7–L6, Franka–LEAP, and Franka–Ability."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.17331"
+    },
+    {
+      "title": "PhysHow：将程序性知识落地为物理经验",
+      "summary": "在线指南能告诉机器人“冲洗试管”，却无法说明水只在出水口下方流入、装满的试管倾斜会洒出等细节，这些只能通过实际尝试获得。PhysHow 让编码智能体把书面流程转化为可仿真的物理环境：从指南生成场景、带安全约束的子目标与物理交互规则，并依据仿真诊断反复修改，直到环境通过“物理失败-通过”检查——机器人静止时目标必须无法达成，而闭环专家在每一个采样场景中都必须达成目标，从而实现无需人工检查的环境验证。PhysHow 的物理有效率达到 90% 以上，并构建了包含 500 个环境的 PhysHow-Studio。前沿智能体策略在评测集上成功率最高仅 28.9%；在两个模型上，于 PhysHow-Studio 中练习可将未见任务的平均成功率从 25.0% 提升到 37.5%；专家示范可在无人工遥操作的情况下把 π_{0.5} 策略的成功率从 0% 提升到 14.5%。在真机试管插入任务上，两个智能体模型各在五次试验中全部成功，而人工引导基线为五次中三次成功，同时平均单次试验时长缩短一半以上。",
+      "lede": "一份指南写着“冲洗试管”，但水从哪流入、倾斜会不会洒，文字不会告诉你。PhysHow 让编码智能体把书面流程改写成可自动验证的物理仿真环境，再让机器人在其中练习，并把经验带回真机。",
+      "tags": [
+        "程序性知识落地",
+        "机器人仿真环境生成",
+        "智能体策略学习"
+      ],
+      "sections": {
+        "background": "软件任务可以通过运行测试自动判定对错，因此编码智能体迭代很快；物理操作流程却缺少这样的自动检查。指南中大量隐含的物理细节——例如水只在出水口下方流入试管、装满的试管倾斜会洒出——无法从文字直接读出，机器人只能通过尝试来学习。如何把海量书面流程低成本地转成可验证、可交互的物理经验，是当前机器人学习面临的关键瓶颈。",
+        "conclusion": "PhysHow 生成的仿真环境物理有效率达到 90% 以上，并形成含 500 个环境的 PhysHow-Studio。前沿智能体策略在该评测集上成功率最高仅 28.9%，说明多样物理任务仍具挑战。在两个模型上，于 PhysHow-Studio 中练习使未见任务的平均成功率从 25.0% 升至 37.5%；专家示范使 π_{0.5} 策略从 0% 提升到 14.5%，且无需人工遥操作。真机试管插入任务中，两个智能体模型各五次全部成功，人工引导基线为五次中三次成功，平均单次试验时长缩短一半以上。",
+        "method": "输入是一份书面操作指南，编码智能体据此编写仿真场景、带安全约束的子目标以及物理交互规则。随后系统运行仿真并读取诊断信息，智能体据此修改场景与规则，直到环境通过“物理失败-通过”检查：机器人保持静止时目标不可达成，而闭环专家在每一个采样场景中都能达成目标。这一检查把“环境是否真实可操作”转化为可自动执行的判据，因此无需人工逐场检查即可批量验证环境。已验证的改进来自在生成环境中练习或采集专家示范，而非对旧方法的直接替换；材料未提供与既有环境生成方法的对照，其设计动机是让书面流程中的隐含物理细节变成可试错的体验。",
+        "takeaways": "在具备仿真与自动诊断管线的条件下，PhysHow 可把大量书面流程批量转成可训练环境，适合试管冲洗、插入等精细操作的数据生产。要用于真机部署，需要先确认生成环境与目标硬件在接触动力学、摩擦和液体行为上的一致性，目前仅在试管插入任务上报告了真机结果。练习带来的提升（25.0% 到 37.5%）和示范带来的提升（0% 到 14.5%）均限于材料报告的模型与任务设定，尚不能外推到任意机器人平台。真机结果中智能体模型五次全部成功、基线五次中三次成功，样本量较小，仍需更大规模与更多任务类型的验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "PhysHow：将程序性知识落地为物理经验",
+          "summary": "在线指南能告诉机器人“冲洗试管”，却无法说明水只在出水口下方流入、装满的试管倾斜会洒出等细节，这些只能通过实际尝试获得。PhysHow 让编码智能体把书面流程转化为可仿真的物理环境：从指南生成场景、带安全约束的子目标与物理交互规则，并依据仿真诊断反复修改，直到环境通过“物理失败-通过”检查——机器人静止时目标必须无法达成，而闭环专家在每一个采样场景中都必须达成目标，从而实现无需人工检查的环境验证。PhysHow 的物理有效率达到 90% 以上，并构建了包含 500 个环境的 PhysHow-Studio。前沿智能体策略在评测集上成功率最高仅 28.9%；在两个模型上，于 PhysHow-Studio 中练习可将未见任务的平均成功率从 25.0% 提升到 37.5%；专家示范可在无人工遥操作的情况下把 π_{0.5} 策略的成功率从 0% 提升到 14.5%。在真机试管插入任务上，两个智能体模型各在五次试验中全部成功，而人工引导基线为五次中三次成功，同时平均单次试验时长缩短一半以上。",
+          "lede": "一份指南写着“冲洗试管”，但水从哪流入、倾斜会不会洒，文字不会告诉你。PhysHow 让编码智能体把书面流程改写成可自动验证的物理仿真环境，再让机器人在其中练习，并把经验带回真机。",
+          "tags": [
+            "程序性知识落地",
+            "机器人仿真环境生成",
+            "智能体策略学习"
+          ],
+          "sections": {
+            "background": "软件任务可以通过运行测试自动判定对错，因此编码智能体迭代很快；物理操作流程却缺少这样的自动检查。指南中大量隐含的物理细节——例如水只在出水口下方流入试管、装满的试管倾斜会洒出——无法从文字直接读出，机器人只能通过尝试来学习。如何把海量书面流程低成本地转成可验证、可交互的物理经验，是当前机器人学习面临的关键瓶颈。",
+            "conclusion": "PhysHow 生成的仿真环境物理有效率达到 90% 以上，并形成含 500 个环境的 PhysHow-Studio。前沿智能体策略在该评测集上成功率最高仅 28.9%，说明多样物理任务仍具挑战。在两个模型上，于 PhysHow-Studio 中练习使未见任务的平均成功率从 25.0% 升至 37.5%；专家示范使 π_{0.5} 策略从 0% 提升到 14.5%，且无需人工遥操作。真机试管插入任务中，两个智能体模型各五次全部成功，人工引导基线为五次中三次成功，平均单次试验时长缩短一半以上。",
+            "method": "输入是一份书面操作指南，编码智能体据此编写仿真场景、带安全约束的子目标以及物理交互规则。随后系统运行仿真并读取诊断信息，智能体据此修改场景与规则，直到环境通过“物理失败-通过”检查：机器人保持静止时目标不可达成，而闭环专家在每一个采样场景中都能达成目标。这一检查把“环境是否真实可操作”转化为可自动执行的判据，因此无需人工逐场检查即可批量验证环境。已验证的改进来自在生成环境中练习或采集专家示范，而非对旧方法的直接替换；材料未提供与既有环境生成方法的对照，其设计动机是让书面流程中的隐含物理细节变成可试错的体验。",
+            "takeaways": "在具备仿真与自动诊断管线的条件下，PhysHow 可把大量书面流程批量转成可训练环境，适合试管冲洗、插入等精细操作的数据生产。要用于真机部署，需要先确认生成环境与目标硬件在接触动力学、摩擦和液体行为上的一致性，目前仅在试管插入任务上报告了真机结果。练习带来的提升（25.0% 到 37.5%）和示范带来的提升（0% 到 14.5%）均限于材料报告的模型与任务设定，尚不能外推到任意机器人平台。真机结果中智能体模型五次全部成功、基线五次中三次成功，样本量较小，仍需更大规模与更多任务类型的验证。"
+          }
+        },
+        "en": {
+          "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
+          "summary": "Online guides can tell a robot to \"rinse the test tube,\" but not that water enters only beneath the running spout or that a filled tube spills when tilted; such details can only be learned by trying. PhysHow has a coding agent turn written procedures into simulatable physical environments: from a guide it writes the scene, subgoals with safety constraints, and physical interaction rules, then revises them from simulation diagnostics until the environment passes a physical fail-to-pass check. The goal must stay unmet when the robot stays still, and a closed-loop expert must reach it in every sampled scene, so environments are verified without human inspection. PhysHow achieves over 90% physical validity and yields PhysHow-Studio, a collection of 500 environments. Frontier agentic policies reach at most 28.9% success on the evaluation set. Practice in PhysHow-Studio raises average success across two models on unseen tasks from 25.0% to 37.5%, and expert demonstrations improve a π_{0.5} policy from 0% to 14.5% without human teleoperation. On real-world tube insertion, two agentic models each succeed in all five trials versus three of five for a human-guided baseline, while more than halving mean trial duration.",
+          "lede": "A guide says \"rinse the test tube,\" but not where the water flows or whether tilting spills it. PhysHow has a coding agent rewrite written procedures into automatically verifiable physical simulations, lets robots practice inside them, and carries the experience back to real hardware.",
+          "tags": [
+            "procedural knowledge grounding",
+            "robot simulation environment generation",
+            "agentic policy learning"
+          ],
+          "sections": {
+            "background": "Software tasks can be checked automatically by running tests, which lets coding agents iterate quickly; physical procedures have no such check. Guides leave many physical details implicit—for example, water enters a test tube only beneath the running spout, and a filled tube spills when tilted—so a robot can learn them only by trying. Turning large volumes of written procedures into verifiable, interactive physical experience at low cost is a key bottleneck for robot learning.",
+            "conclusion": "PhysHow-generated environments reach over 90% physical validity and form PhysHow-Studio, a collection of 500 environments. Frontier agentic policies reach at most 28.9% success on this evaluation set, showing that diverse physical tasks remain challenging. Practice in PhysHow-Studio raises average success across two models on unseen tasks from 25.0% to 37.5%, and expert demonstrations improve a π_{0.5} policy from 0% to 14.5% without human teleoperation. On real-world tube insertion, two agentic models each succeed in all five trials versus three of five for a human-guided baseline, while mean trial duration is more than halved.",
+            "method": "The input is a written procedure guide, from which a coding agent writes the simulation scene, subgoals with safety constraints, and physical interaction rules. The system then runs the simulation and reads diagnostics, and the agent revises the scene and rules until the environment passes a physical fail-to-pass check: the goal must remain unmet when the robot stays still, while a closed-loop expert must reach it in every sampled scene. This check turns \"is the environment physically operable\" into an automatically executable criterion, so environments can be validated in bulk without human inspection. The verified gains come from practicing in the generated environments or from expert demonstrations rather than from a direct comparison against prior methods; the material reports no such comparison, and the design motivation is to turn implicit physical details in written procedures into trial-and-error experience.",
+            "takeaways": "Given a simulation and automatic diagnostics pipeline, PhysHow can convert many written procedures into trainable environments, suited to data production for fine manipulation such as tube rinsing and insertion. Before real-robot deployment, the generated environments' contact dynamics, friction, and fluid behavior must be checked against the target hardware; real-world results are reported only for tube insertion. The reported gains (25.0% to 37.5% from practice and 0% to 14.5% from demonstrations) are limited to the models and task settings in the material and do not yet generalize to arbitrary robot platforms. The real-world result of five of five successes versus three of five for the baseline rests on a small sample and still needs validation at larger scale and across more task types."
+          }
+        }
+      },
+      "id": "2612.17324",
+      "original_title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
+      "original_summary": "Coding agents improve quickly because every software task can be checked by running its tests. Physical procedures, however, have no such check. Over 200,000 online guides tell a person to \"rinse the test tube,\" but not that water enters only beneath the running spout or that a filled tube spills when tilted, details a robot can learn only by trying. We present PhysHow, which grounds written procedures into simulation environments where such details become physical experience. From a guide, a coding agent writes the scene, subgoals with safety constraints, and physical interaction rules, and revises them from simulation diagnostics until the environment passes a physical fail-to-pass check. The goal must stay unmet when the robot stays still, and a closed-loop expert must reach it in every sampled scene, so environments are verified without human inspection. PhysHow achieves over 90% physical validity and produces PhysHow-Studio, a collection of 500 environments. Frontier agentic policies achieve at most 28.9% success on the evaluation set, revealing their limited ability to handle the diverse physical tasks. Practice in PhysHow-Studio raises average success across two models on unseen tasks from 25.0% to 37.5%, while expert demonstrations improve a $π_{0.5}$ policy from 0% to 14.5% without human teleoperation. Surprisingly, PhysHow-derived experience also improves real-world robot execution without live human guidance: on tube insertion, two agentic models each succeed in all five trials, compared with three of five for a human-guided baseline, while more than halving mean trial duration. PhysHow paves a way for robots to turn written procedures into physical experience at scale.",
+      "url": "https://arxiv.org/abs/2612.17324v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-10T18:58:45+00:00",
+      "authors": [
+        "Jieneng Chen",
+        "Ruihong Shen",
+        "Chengxin Qian",
+        "Evans Han",
+        "Haowen Zhou",
+        "Sean Wu",
+        "Joshua B. Tenenbaum",
+        "Zhanpeng He",
+        "James Zou",
+        "Jiajun Wu"
+      ],
+      "score": 4,
+      "versioned_id": "2612.17324v1",
+      "figure": {
+        "path": "./data/2026-12-14/figures/2612.17324.webp",
+        "caption": "Figure 7: Simulation-derived experience for real-world manipulation.(a,b) Matched simulation and real-world rollouts for orienting a held tube and regripping a box-supported slide. Green cards highlight PhysHow experience queried by Astra; insets show zero-shot failures and human-guided corrections. Right: tube insertion success and slide step completion across five trials per condition (dashes denote unreached steps). (c) Trial durations and means; filled and hollow markers denote complete and incomplete trials, respectively."
+      },
+      "code_url": null,
+      "project_url": "https://physhow.github.io",
+      "pdf_url": "https://arxiv.org/pdf/2612.17324"
+    },
+    {
+      "title": "我的机器人能做什么？通过引导扩散揭示策略模式以实现共享自主",
+      "summary": "共享自主中的扩散策略让操作者通过运动引导表达操作意图，但信息只从人流向机器人，引导信号可能无效甚至把机器人带出分布。本文提出 COMPASS，先由机器人向用户展示当前情境下可执行的不同行为模式，再由用户选择以表达意图。COMPASS 以行为的结果（近期将到达的任务相关构型）表示行为，并通过让连续去噪样本相互排斥来发现已有模式，全程不改变策略权重。在 Unitree G1 机器人的三个长时程双臂任务上，COMPASS 在超过 80% 的回合中遵循操作者意图；相比策略引导基线，成功率翻倍，操作者输入从 8–14 次降至 2–6 次，分布外比率从 8–34% 降至 0–2%；相比其他采样与聚类方法，它能发现更多真实且稀有的模式，且不虚构虚假模式。",
+      "lede": "机器人先展示自己能做什么，再让人选择要做什么：COMPASS 用引导扩散揭示策略的多种行为模式，在 Unitree G1 双臂任务上把操作者输入降到 2–6 次。",
+      "tags": [
+        "共享自主",
+        "扩散策略",
+        "双臂机器人"
+      ],
+      "sections": {
+        "background": "共享自主通常让操作者用运动引导去操控扩散策略，但信息是单向的：人给机器人发信号，机器人不告诉人自己能做什么。操作者的引导可能无效，甚至意外把机器人推出训练分布，导致失败。作者希望反转信息流，让机器人先说明当前可执行的行为，再由人选择意图。",
+        "conclusion": "在 Unitree G1 的三个长时程双臂任务上，COMPASS 在超过 80% 的回合中遵循操作者意图。与策略引导基线相比，成功率翻倍，操作者输入从 8–14 次降到 2–6 次，分布外比率从 8–34% 降到 0–2%。与其他采样和聚类方法相比，它发现更多真实且稀有的模式，且不虚构虚假模式。这些结果限于材料报告的设定。",
+        "method": "输入是当前情境下的扩散策略及其去噪过程；系统要回答的是机器人此刻能走向哪些不同结果。COMPASS 用行为的结果，即近期将到达的任务相关构型，来表示一个行为模式。它通过让后续去噪样本排斥已找到的样本，逐个发现不同的行为模式，全程不修改策略权重。操作者随后从预览的模式中选择一个来表达意图，而不是持续施加引导信号。已验证的改进来自这种先展示后选择的信息流，而非对策略本身的再训练。",
+        "takeaways": "在双臂长时程操作中，若已有训练好的扩散策略和可预览的界面，COMPASS 可让操作者用少量选择代替持续引导，适合遥操作与共享控制场景。它需要能多次采样去噪过程并计算任务相关构型的硬件与数据条件，且模式发现依赖策略本身覆盖的行为。距离真机部署还需验证更多任务、更多操作者以及模式预览的实时性。材料中的成功率与输入次数结论仅适用于所报告的三个 Unitree G1 任务设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "我的机器人能做什么？通过引导扩散揭示策略模式以实现共享自主",
+          "summary": "共享自主中的扩散策略让操作者通过运动引导表达操作意图，但信息只从人流向机器人，引导信号可能无效甚至把机器人带出分布。本文提出 COMPASS，先由机器人向用户展示当前情境下可执行的不同行为模式，再由用户选择以表达意图。COMPASS 以行为的结果（近期将到达的任务相关构型）表示行为，并通过让连续去噪样本相互排斥来发现已有模式，全程不改变策略权重。在 Unitree G1 机器人的三个长时程双臂任务上，COMPASS 在超过 80% 的回合中遵循操作者意图；相比策略引导基线，成功率翻倍，操作者输入从 8–14 次降至 2–6 次，分布外比率从 8–34% 降至 0–2%；相比其他采样与聚类方法，它能发现更多真实且稀有的模式，且不虚构虚假模式。",
+          "lede": "机器人先展示自己能做什么，再让人选择要做什么：COMPASS 用引导扩散揭示策略的多种行为模式，在 Unitree G1 双臂任务上把操作者输入降到 2–6 次。",
+          "tags": [
+            "共享自主",
+            "扩散策略",
+            "双臂机器人"
+          ],
+          "sections": {
+            "background": "共享自主通常让操作者用运动引导去操控扩散策略，但信息是单向的：人给机器人发信号，机器人不告诉人自己能做什么。操作者的引导可能无效，甚至意外把机器人推出训练分布，导致失败。作者希望反转信息流，让机器人先说明当前可执行的行为，再由人选择意图。",
+            "conclusion": "在 Unitree G1 的三个长时程双臂任务上，COMPASS 在超过 80% 的回合中遵循操作者意图。与策略引导基线相比，成功率翻倍，操作者输入从 8–14 次降到 2–6 次，分布外比率从 8–34% 降到 0–2%。与其他采样和聚类方法相比，它发现更多真实且稀有的模式，且不虚构虚假模式。这些结果限于材料报告的设定。",
+            "method": "输入是当前情境下的扩散策略及其去噪过程；系统要回答的是机器人此刻能走向哪些不同结果。COMPASS 用行为的结果，即近期将到达的任务相关构型，来表示一个行为模式。它通过让后续去噪样本排斥已找到的样本，逐个发现不同的行为模式，全程不修改策略权重。操作者随后从预览的模式中选择一个来表达意图，而不是持续施加引导信号。已验证的改进来自这种先展示后选择的信息流，而非对策略本身的再训练。",
+            "takeaways": "在双臂长时程操作中，若已有训练好的扩散策略和可预览的界面，COMPASS 可让操作者用少量选择代替持续引导，适合遥操作与共享控制场景。它需要能多次采样去噪过程并计算任务相关构型的硬件与数据条件，且模式发现依赖策略本身覆盖的行为。距离真机部署还需验证更多任务、更多操作者以及模式预览的实时性。材料中的成功率与输入次数结论仅适用于所报告的三个 Unitree G1 任务设定。"
+          }
+        },
+        "en": {
+          "title": "What Can My Robot Do? Revealing Policy Modes through Guided Diffusion for Shared Autonomy",
+          "summary": "Diffusion policies for shared autonomy let operators express manipulation intent through motion guidance, but information flows only from the operator to the robot, so steering signals can be ineffective or push the robot out of distribution. This paper proposes COMPASS, a shared-autonomy system that first shows the operator the distinct behaviors the robot can perform in the current context and then lets the operator select among them to express intent. COMPASS represents a behavior by its outcome, the task-relevant configuration it will reach in the near future, and uncovers available behavior modes by repelling successive denoising samples from those already found, without changing the policy weights. On three long-horizon bimanual tasks with a Unitree G1 robot, COMPASS follows the operator's intent in more than 80% of episodes; compared with policy steering baselines, it doubles success rate, cuts operator inputs from 8–14 to 2–6, and reduces the out-of-distribution rate from 8–34% to 0–2%; compared with alternative sampling and clustering techniques, it uncovers more true and rare modes without fabricating spurious ones.",
+          "lede": "The robot first shows what it can do, then the human chooses what it should do: COMPASS reveals policy modes through guided diffusion, cutting operator inputs to 2–6 on Unitree G1 bimanual tasks.",
+          "tags": [
+            "shared autonomy",
+            "diffusion policy",
+            "bimanual robots"
+          ],
+          "sections": {
+            "background": "Shared autonomy typically lets an operator steer a diffusion policy through motion guidance, but the information is one-way: the human signals the robot and the robot does not say what it can do. Steering can be ineffective or accidentally push the robot out of its training distribution, causing failure. The authors aim to invert this flow so the robot first communicates the behaviors available in the current context and the human then selects an intent.",
+            "conclusion": "On three long-horizon bimanual tasks with a Unitree G1 robot, COMPASS follows the operator's intent in more than 80% of episodes. Compared with policy steering baselines, it doubles success rate, cuts operator inputs from 8–14 to 2–6, and reduces the out-of-distribution rate from 8–34% to 0–2%. Compared with alternative sampling and clustering techniques, it uncovers more true and rare modes without fabricating spurious ones. These results are limited to the settings reported in the material.",
+            "method": "The input is a diffusion policy and its denoising process in the current context; the system must answer which distinct outcomes the robot can reach now. COMPASS represents a behavior mode by its outcome, the task-relevant configuration it will reach in the near future. It uncovers modes one by one by repelling successive denoising samples from those already found, leaving the policy weights unchanged throughout. The operator then selects one previewed mode to express intent instead of continuously applying a steering signal. The verified improvement comes from this show-then-select information flow rather than from retraining the policy.",
+            "takeaways": "For long-horizon bimanual manipulation, given a trained diffusion policy and a preview interface, COMPASS can replace continuous steering with a few selections, suiting teleoperation and shared-control scenarios. It requires hardware and data conditions that allow repeated sampling of the denoising process and computation of task-relevant configurations, and mode discovery depends on the behaviors the policy already covers. Deployment on real robots still needs validation on more tasks, more operators, and the real-time behavior of mode previews. The reported success and input-count results apply only to the three Unitree G1 task settings described in the material."
+          }
+        }
+      },
+      "id": "2612.17166",
+      "original_title": "What Can My Robot Do? Revealing Policy Modes through Guided Diffusion for Shared Autonomy",
+      "original_summary": "Diffusion policies for shared autonomy enable robot operators to communicate their manipulation intent with motion guidance. However, in this established paradigm, information flows only in one direction: from the operator to the robotic system. The operator's steering signal can be ineffective or accidentally steer the robot out of distribution. In this paper, we aim to invert the flow of information such that the robot communicates its action capabilities to the user first. To this end, we propose COMPASS, a shared-autonomy system which provides previews of distinct behaviors the robot can perform in the current context, and subsequently enables the operator to select among them to express intent. COMPASS represents a behavior by its outcome, the task-relevant configuration it will reach in the near future. COMPASS uncovers the available behavior modes by repelling successive denoising samples from those already found. Throughout, the policy's weights remain unchanged. On three long-horizon bimanual tasks with a Unitree G1 robot, we show that COMPASS follows the operator's intent in more than 80% of episodes. Compared with policy steering baselines, it doubles success rate while cutting operator interactions from 8-14 to 2-6 inputs and the out-of-distribution rate from 8-34% to 0-2%. Compared with alternative sampling and clustering techniques, it uncovers more true and rare modes from the policy, without fabricating spurious ones. These results suggest that shared autonomy benefits from showing the operator what the robot can do before asking what it should do. Project page: https://compass-hri.github.io/",
+      "url": "https://arxiv.org/abs/2612.17166v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-10T17:32:30+00:00",
+      "authors": [
+        "Y. Isabel Liu",
+        "Abraham George",
+        "Dong-Ki Kim",
+        "Rumi Loghmani",
+        "Shayegan Omidshafiei",
+        "Tom Silver",
+        "Mohamed Kari"
+      ],
+      "score": 4,
+      "versioned_id": "2612.17166v1",
+      "figure": {
+        "path": "./data/2026-12-14/figures/2612.17166.webp",
+        "caption": "Fig. 4: Two ways steering fails. Bimanual green/red dots indicate when the guidance is active/expired. (a) The guidance is satisfied and the intent is not: the policy passes through the operator’s point and continues to the wrong outcome. (b) The drawn motion matches no learned behavior. Following it carries the robot into states the policy was not trained on, where its predicted actions collapse toward zero and the arm stalls, jittering in place."
+      },
+      "code_url": null,
+      "project_url": "https://compass-hri.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.17166"
+    },
+    {
+      "title": "TouchMeter：将机器人奖励模型锚定于物理交互事件",
+      "summary": "TouchMeter 是一个事件感知的机器人奖励模型，把指令条件下的任务进度估计锚定到物理交互事件上。研究构建了 384 万条带结构化视频描述的操作记录、150 万条事件索引记录和 530 万多模态预训练窗口，并在有触觉信号时从光学触觉变化中提取交互关键帧，否则使用归一化的夹爪状态转换。基于 4B 多模态骨干，TouchMeter 融合冻结的触觉桥接编码器（TBE）令牌与视觉历史，联合预测任务进度、交互关键帧和下一事件倒计时。在仅 RGB 推理下，RBM-EVAL 上取得 0.95 的 OOD VOC-last 和 0.74 的 OOD Kendall's τ_a，语言-视频匹配 Top-1 准确率为 90.77%；引入光学触觉线索后，低运动抓取增益提升 3.0–3.8 倍，并在 LIBERO 和 UniVTAC 上带来一致的离线与在线策略改进。",
+      "lede": "TouchMeter 用物理交互事件为机器人奖励模型提供锚点，让任务进度估计不再只依赖手臂运动，并在仅 RGB 与带触觉两种设定下给出量化结果。",
+      "tags": [
+        "机器人奖励模型",
+        "触觉感知",
+        "多模态预训练"
+      ],
+      "sections": {
+        "background": "机器人奖励模型用观测估计操作进度，为强化学习、轨迹排序、示范筛选和失败检测提供稠密反馈，从而替代任务特定的手工奖励。但现有视觉-语言奖励模型通常只用粗粒度时间标签或终局标签训练，中间物理交互缺乏监督，导致仅 RGB 的估计器把手臂运动时间误当作真实目标进度，并漏掉低运动的接触里程碑。",
+        "conclusion": "TouchMeter 在仅 RGB 推理下于 RBM-EVAL 取得 0.95 的 OOD VOC-last 和 0.74 的 OOD Kendall's τ_a，语言-视频匹配 Top-1 准确率为 90.77%。冻结的 TBE 在五项触觉感知指标和 UniVTAC 策略迁移上均领先；光学触觉线索带来 3.0–3.8 倍更强的低运动抓取增益，并在 LIBERO 与 UniVTAC 上取得一致的离线与在线策略改进。这些结果限于材料报告的设定与基准。",
+        "method": "输入是视觉历史、指令文本，以及可用的光学触觉信号和夹爪状态流。模型先从光学触觉变化中提取交互关键帧，没有触觉时改用归一化夹爪状态转换，把任务进度锚定到接触事件。触觉桥接编码器（TBE）在视觉、触觉和夹爪状态子集上做多模态预训练，学习细粒度接触物理，同时保留可在仅 RGB 推理时使用的交互锚定视觉分支。在 4B 多模态骨干上，冻结的 TBE 令牌与视觉历史融合，联合预测任务进度、交互关键帧和下一事件倒计时。已验证的改进来自事件索引监督与触觉预训练带来的接触感知能力，而非与旧方法的直接对照。",
+        "takeaways": "在需要稠密奖励的桌面操作场景，如抓取、插拔和接触装配，TouchMeter 可作为强化学习奖励、轨迹排序或示范筛选的进度评分器。部署需要带夹爪状态记录的 RGB 数据；若要用触觉增益，还需光学触觉传感器及对应标定。仅 RGB 模式已有 RBM-EVAL 与语言-视频匹配结果，但真实机器人闭环部署仍缺跨本体、跨传感器和长时任务的验证。触觉带来的低运动抓取增益目前限于材料报告的 LIBERO 与 UniVTAC 设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "TouchMeter：将机器人奖励模型锚定于物理交互事件",
+          "summary": "TouchMeter 是一个事件感知的机器人奖励模型，把指令条件下的任务进度估计锚定到物理交互事件上。研究构建了 384 万条带结构化视频描述的操作记录、150 万条事件索引记录和 530 万多模态预训练窗口，并在有触觉信号时从光学触觉变化中提取交互关键帧，否则使用归一化的夹爪状态转换。基于 4B 多模态骨干，TouchMeter 融合冻结的触觉桥接编码器（TBE）令牌与视觉历史，联合预测任务进度、交互关键帧和下一事件倒计时。在仅 RGB 推理下，RBM-EVAL 上取得 0.95 的 OOD VOC-last 和 0.74 的 OOD Kendall's τ_a，语言-视频匹配 Top-1 准确率为 90.77%；引入光学触觉线索后，低运动抓取增益提升 3.0–3.8 倍，并在 LIBERO 和 UniVTAC 上带来一致的离线与在线策略改进。",
+          "lede": "TouchMeter 用物理交互事件为机器人奖励模型提供锚点，让任务进度估计不再只依赖手臂运动，并在仅 RGB 与带触觉两种设定下给出量化结果。",
+          "tags": [
+            "机器人奖励模型",
+            "触觉感知",
+            "多模态预训练"
+          ],
+          "sections": {
+            "background": "机器人奖励模型用观测估计操作进度，为强化学习、轨迹排序、示范筛选和失败检测提供稠密反馈，从而替代任务特定的手工奖励。但现有视觉-语言奖励模型通常只用粗粒度时间标签或终局标签训练，中间物理交互缺乏监督，导致仅 RGB 的估计器把手臂运动时间误当作真实目标进度，并漏掉低运动的接触里程碑。",
+            "conclusion": "TouchMeter 在仅 RGB 推理下于 RBM-EVAL 取得 0.95 的 OOD VOC-last 和 0.74 的 OOD Kendall's τ_a，语言-视频匹配 Top-1 准确率为 90.77%。冻结的 TBE 在五项触觉感知指标和 UniVTAC 策略迁移上均领先；光学触觉线索带来 3.0–3.8 倍更强的低运动抓取增益，并在 LIBERO 与 UniVTAC 上取得一致的离线与在线策略改进。这些结果限于材料报告的设定与基准。",
+            "method": "输入是视觉历史、指令文本，以及可用的光学触觉信号和夹爪状态流。模型先从光学触觉变化中提取交互关键帧，没有触觉时改用归一化夹爪状态转换，把任务进度锚定到接触事件。触觉桥接编码器（TBE）在视觉、触觉和夹爪状态子集上做多模态预训练，学习细粒度接触物理，同时保留可在仅 RGB 推理时使用的交互锚定视觉分支。在 4B 多模态骨干上，冻结的 TBE 令牌与视觉历史融合，联合预测任务进度、交互关键帧和下一事件倒计时。已验证的改进来自事件索引监督与触觉预训练带来的接触感知能力，而非与旧方法的直接对照。",
+            "takeaways": "在需要稠密奖励的桌面操作场景，如抓取、插拔和接触装配，TouchMeter 可作为强化学习奖励、轨迹排序或示范筛选的进度评分器。部署需要带夹爪状态记录的 RGB 数据；若要用触觉增益，还需光学触觉传感器及对应标定。仅 RGB 模式已有 RBM-EVAL 与语言-视频匹配结果，但真实机器人闭环部署仍缺跨本体、跨传感器和长时任务的验证。触觉带来的低运动抓取增益目前限于材料报告的 LIBERO 与 UniVTAC 设定。"
+          }
+        },
+        "en": {
+          "title": "TouchMeter: Grounding Robotic Reward Models in Physical Interaction Events",
+          "summary": "TouchMeter is an event-aware robotic reward model that grounds instruction-conditioned task progress in physical interaction events. The work curates 3.84M manipulation records with structured video descriptions, 1.50M event-indexed records, and 5.3M multimodal pretraining windows, extracting interaction keyframes from optical tactile changes when available and from normalized gripper transitions otherwise. Built on a 4B multimodal backbone, TouchMeter fuses frozen Tactile Bridge Encoder (TBE) tokens with visual history to jointly predict task progress, interaction keyframes, and next-event countdowns. Under RGB-only inference, it attains 0.95 OOD VOC-last and 0.74 OOD Kendall's τ_a on RBM-EVAL and 90.77% Top-1 accuracy on language-video matching; optical tactile cues yield 3.0–3.8x stronger low-motion grasp gains and consistent offline and online policy improvements on LIBERO and UniVTAC.",
+          "lede": "TouchMeter anchors robotic reward models to physical interaction events, so task progress estimation no longer relies on arm motion alone, with quantified results under both RGB-only and tactile settings.",
+          "tags": [
+            "robotic reward models",
+            "tactile perception",
+            "multimodal pretraining"
+          ],
+          "sections": {
+            "background": "Robotic reward models estimate manipulation progress from observations to provide dense feedback for reinforcement learning, trajectory ranking, demonstration filtering, and failure detection, replacing task-specific hand-crafted rewards. However, existing vision-language reward models typically train on coarse temporal or terminal labels, leaving intermediate physical interactions unsupervised. As a result, RGB-only estimators conflate elapsed arm motion with genuine goal progress and miss low-motion contact milestones.",
+            "conclusion": "Under RGB-only inference, TouchMeter attains 0.95 OOD VOC-last and 0.74 OOD Kendall's τ_a on RBM-EVAL and 90.77% Top-1 accuracy on language-video matching. The frozen TBE leads all five tactile perception metrics and UniVTAC policy transfer; optical tactile cues yield 3.0–3.8x stronger low-motion grasp gains and consistent offline and online policy improvements on LIBERO and UniVTAC. These results are limited to the settings and benchmarks reported in the material.",
+            "method": "The inputs are visual history, instruction text, and, when available, optical tactile signals and gripper-state streams. The model extracts interaction keyframes from optical tactile changes, or from normalized gripper transitions when touch is unavailable, anchoring task progress to contact events. The Tactile Bridge Encoder (TBE) is pretrained over modality subsets of vision, touch, and gripper state to capture fine contact physics while preserving an interaction-grounded visual branch usable for RGB-only inference. On a 4B multimodal backbone, frozen TBE tokens are fused with visual history to jointly predict task progress, interaction keyframes, and next-event countdowns. The verified gains come from event-indexed supervision and tactile pretraining rather than a direct comparison against prior methods.",
+            "takeaways": "In tabletop manipulation scenarios that need dense rewards, such as grasping, insertion, and contact-rich assembly, TouchMeter can serve as a progress scorer for reinforcement learning rewards, trajectory ranking, or demonstration filtering. Deployment requires RGB data with recorded gripper states; tactile gains additionally require optical tactile sensors and their calibration. RGB-only results exist on RBM-EVAL and language-video matching, but real-robot closed-loop deployment still lacks validation across embodiments, sensors, and long-horizon tasks. The low-motion grasp gains from touch are currently limited to the LIBERO and UniVTAC settings reported in the material."
+          }
+        }
+      },
+      "id": "2612.17163",
+      "original_title": "TouchMeter: Grounding Robotic Reward Models in Physical Interaction Events",
+      "original_summary": "Robotic reward models replace task-specific hand-crafted rewards by estimating manipulation progress from observations, providing dense feedback for reinforcement learning, trajectory ranking, demonstration filtering, and failure detection. However, existing vision-language reward models typically train on coarse temporal or terminal labels that leave intermediate physical interactions unsupervised, causing RGB-only estimators to conflate elapsed arm motion with genuine goal progress and miss low-motion contact milestones. We present TouchMeter, an event-aware reward model that grounds instruction-conditioned task progress in physical interaction events. We curate 3.84M manipulation records with structured video descriptions, 1.50M event-indexed records, and 5.3M multimodal pretraining windows, extracting interaction keyframes from optical tactile changes when available and normalized gripper transitions otherwise. Through modality-subset pretraining over visual, tactile, and gripper-state streams, our Tactile Bridge Encoder (TBE) captures fine contact physics with touch while preserving an interaction-grounded visual branch for RGB-only inference. Built on a 4B multimodal backbone, TouchMeter fuses frozen TBE tokens with visual history to jointly predict task progress, interaction keyframes, and next-event countdowns. Frozen TBE leads all five tactile perception metrics and UniVTAC policy transfer; under RGB-only inference, TouchMeter attains 0.95 OOD VOC-last and 0.74 OOD Kendall's $τ_a$ on RBM-EVAL and 90.77% Top-1 accuracy on language-video matching, while optical tactile cues yield 3.0-3.8x stronger low-motion grasp gains and consistent offline and online policy improvements on LIBERO and UniVTAC. We will release our models, code, and datasets to support future contact-aware robotic reward modeling.",
+      "url": "https://arxiv.org/abs/2612.17163v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-10T17:31:21+00:00",
+      "authors": [
+        "Zijian Wu",
+        "Mazeyu Ji",
+        "Yuelei Li",
+        "Xinglei Yu",
+        "Qiming Qiu",
+        "Zhongyuan Bao",
+        "Shengzhe Gan",
+        "Haowen Gong",
+        "Xun Cao",
+        "Hao Zhu",
+        "Fangneng Zhan"
+      ],
+      "score": 4,
+      "versioned_id": "2612.17163v1",
+      "figure": {
+        "path": "./data/2026-12-14/figures/2612.17163.webp",
+        "caption": "Figure 3: TouchMeter data sources. (a) Twenty manipulation video corpora in the progress index spanning real-robot, simulated, visuo-tactile, and EgoDex egocentric human demonstrations (titled “Robot data” in the panel header). (b) Twelve optical tactile sources used for Tactile Bridge Encoder (TBE) pretraining across diverse sensor hardware."
+      },
+      "code_url": null,
+      "project_url": "https://zijian-wu.github.io/TouchMeter/",
+      "pdf_url": "https://arxiv.org/pdf/2612.17163"
+    }
+  ]
+}
