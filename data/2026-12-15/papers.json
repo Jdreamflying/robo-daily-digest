@@ -1,0 +1,640 @@
+{
+  "date": "2026-12-15",
+  "total_scanned": 71,
+  "total_new": 71,
+  "total_unique": 71,
+  "paper_target_date": "2026-12-12",
+  "paper_source_date": "2026-12-11",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 71,
+  "qualified_count": 71,
+  "mode": "api",
+  "items": [
+    {
+      "title": "SHADOW：通过地形与接触梯度引导通用人形机器人控制",
+      "summary": "SHADOW 提出一种单一控制器，利用平地参考动作和可微地形世界模型，让通用人形机器人适应不平地形。模型通过平面落脚点梯度引导双脚远离台阶边缘，并用接触头估计每只脚承重概率，为步态奖励提供平滑信号。在固定模型下，阻断从接触奖励回传到早期动作的梯度后，预测与仿真步态奖励变化的余弦相似度从 0.48 降至 0.12；缺少该梯度的教师模型跟踪成功率最低，为 84.3%，其他变体至少为 88.0%。与 P-BFM 相比，SHADOW 在 LaFAN 的七类地形上将根相对 MPJPE 降低 29%；在 LaFAN 与 BONES-SEED 的楼梯下行中，跨高度变化台阶的全脚掌支撑率从 55.2% 升至 78.3%；在 LaFAN 上，五秒推倒恢复率从 40.2% 升至 66.4%，执行器随机化下领先 31.8 个百分点。控制器在覆盖 9,016 条留出 BONES-SEED 片段的 77,098 次跟踪试验中成功率为 98.1%。深度图像学生模型在实体 Unitree G1 上运行，利用机载深度感知地形并完成行走、翻滚和翻转。",
+      "lede": "SHADOW 用可微地形世界模型把地形几何与脚部接触变成梯度信号，让单一控制器仅凭平地参考动作适应不平地形，并在实体 Unitree G1 上以机载深度完成行走、翻滚和翻转。",
+      "tags": [
+        "人形机器人",
+        "全身运动控制",
+        "地形适应"
+      ],
+      "sections": {
+        "background": "人形机器人通过模仿人类动作学习多样全身技能，但多数参考动作录制于平地，而台阶、斜坡等不平地形要求机器人调整落脚位置与动作时机。仅依赖平地参考时，控制器难以判断脚应落在哪里、何时承重，也容易在跌倒后无法恢复。SHADOW 关注如何把地形几何和接触信息转化为可学习的梯度信号，使单一控制器在独立采样的地形上完成这些调整。",
+        "conclusion": "在材料报告的设定内，SHADOW 用 44 条平地参考片段训练，并在七类地形上相对 P-BFM 将根相对 MPJPE 降低 29%。楼梯下行时，跨高度变化台阶的全脚掌支撑率由 55.2% 提高到 78.3%；LaFAN 上五秒推倒恢复率由 40.2% 提高到 66.4%，执行器随机化条件下领先 31.8 个百分点。控制器在 77,098 次跟踪试验中成功率为 98.1%，试验覆盖 9,016 条留出的 BONES-SEED 片段。消融显示，阻断接触奖励到早期动作的梯度后，预测与仿真步态奖励变化的余弦相似度从 0.48 降至 0.12；缺少该梯度的教师模型跟踪成功率最低，为 84.3%，其他变体至少为 88.0%。这些结果支持地形与接触梯度对平地参考迁移到不平地形的作用，但不代表已覆盖所有真实地形或硬件条件。",
+        "method": "输入是平地参考动作、独立采样的地形以及机器人当前状态，控制器据此输出全身动作。核心是一个以地形为约束的可微世界模型：每一步用预测姿态做正向运动学，计算地形几何，并保留接触奖励回传到早期动作的梯度；平面落脚点梯度则引导双脚远离台阶边缘。接触头估计每只脚承重的概率，为步态奖励提供平滑信号；训练在跌倒后继续，并用密集的起身恢复代价帮助机器人重新站起。已验证的改进来自保留这条接触梯度：固定模型后阻断它，预测与仿真步态奖励变化的余弦相似度从 0.48 降至 0.12，缺少该梯度的教师模型跟踪成功率也最低。深度图像学生模型在实体 Unitree G1 上使用机载深度感知地形，完成行走、翻滚和翻转。",
+        "takeaways": "若机器人需要在楼梯、斜坡或碎石等不平地面执行全身动作，SHADOW 的思路是把地形几何和脚部承重概率直接变成训练信号，而不是只增加平地动作数据。部署到实体平台需要机载深度感知、可执行全身动作的硬件，以及能覆盖目标地形的训练与评估数据；材料中的实体验证限于 Unitree G1 上的深度图像学生模型。距离更广泛的真机部署，仍需验证不同机器人平台、传感器噪声、执行器磨损和真实接触条件下的跟踪与恢复表现。现有结论主要来自仿真中的七类地形、LaFAN 与 BONES-SEED 片段及指定随机化设定，不能直接外推到未测试场景。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "SHADOW：通过地形与接触梯度引导通用人形机器人控制",
+          "summary": "SHADOW 提出一种单一控制器，利用平地参考动作和可微地形世界模型，让通用人形机器人适应不平地形。模型通过平面落脚点梯度引导双脚远离台阶边缘，并用接触头估计每只脚承重概率，为步态奖励提供平滑信号。在固定模型下，阻断从接触奖励回传到早期动作的梯度后，预测与仿真步态奖励变化的余弦相似度从 0.48 降至 0.12；缺少该梯度的教师模型跟踪成功率最低，为 84.3%，其他变体至少为 88.0%。与 P-BFM 相比，SHADOW 在 LaFAN 的七类地形上将根相对 MPJPE 降低 29%；在 LaFAN 与 BONES-SEED 的楼梯下行中，跨高度变化台阶的全脚掌支撑率从 55.2% 升至 78.3%；在 LaFAN 上，五秒推倒恢复率从 40.2% 升至 66.4%，执行器随机化下领先 31.8 个百分点。控制器在覆盖 9,016 条留出 BONES-SEED 片段的 77,098 次跟踪试验中成功率为 98.1%。深度图像学生模型在实体 Unitree G1 上运行，利用机载深度感知地形并完成行走、翻滚和翻转。",
+          "lede": "SHADOW 用可微地形世界模型把地形几何与脚部接触变成梯度信号，让单一控制器仅凭平地参考动作适应不平地形，并在实体 Unitree G1 上以机载深度完成行走、翻滚和翻转。",
+          "tags": [
+            "人形机器人",
+            "全身运动控制",
+            "地形适应"
+          ],
+          "sections": {
+            "background": "人形机器人通过模仿人类动作学习多样全身技能，但多数参考动作录制于平地，而台阶、斜坡等不平地形要求机器人调整落脚位置与动作时机。仅依赖平地参考时，控制器难以判断脚应落在哪里、何时承重，也容易在跌倒后无法恢复。SHADOW 关注如何把地形几何和接触信息转化为可学习的梯度信号，使单一控制器在独立采样的地形上完成这些调整。",
+            "conclusion": "在材料报告的设定内，SHADOW 用 44 条平地参考片段训练，并在七类地形上相对 P-BFM 将根相对 MPJPE 降低 29%。楼梯下行时，跨高度变化台阶的全脚掌支撑率由 55.2% 提高到 78.3%；LaFAN 上五秒推倒恢复率由 40.2% 提高到 66.4%，执行器随机化条件下领先 31.8 个百分点。控制器在 77,098 次跟踪试验中成功率为 98.1%，试验覆盖 9,016 条留出的 BONES-SEED 片段。消融显示，阻断接触奖励到早期动作的梯度后，预测与仿真步态奖励变化的余弦相似度从 0.48 降至 0.12；缺少该梯度的教师模型跟踪成功率最低，为 84.3%，其他变体至少为 88.0%。这些结果支持地形与接触梯度对平地参考迁移到不平地形的作用，但不代表已覆盖所有真实地形或硬件条件。",
+            "method": "输入是平地参考动作、独立采样的地形以及机器人当前状态，控制器据此输出全身动作。核心是一个以地形为约束的可微世界模型：每一步用预测姿态做正向运动学，计算地形几何，并保留接触奖励回传到早期动作的梯度；平面落脚点梯度则引导双脚远离台阶边缘。接触头估计每只脚承重的概率，为步态奖励提供平滑信号；训练在跌倒后继续，并用密集的起身恢复代价帮助机器人重新站起。已验证的改进来自保留这条接触梯度：固定模型后阻断它，预测与仿真步态奖励变化的余弦相似度从 0.48 降至 0.12，缺少该梯度的教师模型跟踪成功率也最低。深度图像学生模型在实体 Unitree G1 上使用机载深度感知地形，完成行走、翻滚和翻转。",
+            "takeaways": "若机器人需要在楼梯、斜坡或碎石等不平地面执行全身动作，SHADOW 的思路是把地形几何和脚部承重概率直接变成训练信号，而不是只增加平地动作数据。部署到实体平台需要机载深度感知、可执行全身动作的硬件，以及能覆盖目标地形的训练与评估数据；材料中的实体验证限于 Unitree G1 上的深度图像学生模型。距离更广泛的真机部署，仍需验证不同机器人平台、传感器噪声、执行器磨损和真实接触条件下的跟踪与恢复表现。现有结论主要来自仿真中的七类地形、LaFAN 与 BONES-SEED 片段及指定随机化设定，不能直接外推到未测试场景。"
+          }
+        },
+        "en": {
+          "title": "SHADOW: Steering Generalist Humanoid Control through Terrain and Contact Gradients",
+          "summary": "SHADOW presents a single controller that adapts a generalist humanoid robot to uneven terrain using flat-ground reference motions and a differentiable terrain-grounded world model. A planar foothold gradient steers the feet away from stair edges, while a contact head estimates the probability that each foot bears load and provides a smooth signal for gait rewards. With the model fixed, blocking the gradient from contact rewards back to earlier actions reduced the cosine similarity between predicted and simulated changes in gait reward from 0.48 to 0.12. Among separately trained height-map teachers, the variant without this gradient had the lowest tracking success at 84.3%, compared with at least 88.0% for the other variants. Compared with P-BFM, SHADOW reduces root-relative MPJPE by 29% across seven terrain families on LaFAN. During stair descent, whole-sole support on steps across height changes rises from 55.2% to 78.3% across LaFAN and BONES-SEED. On LaFAN, five-second push recovery rises from 40.2% to 66.4%, with a lead of 31.8 percentage points under actuator randomization. The controller succeeds in 98.1% of 77,098 tracking trials covering 9,016 held-out BONES-SEED clips. A depth-image student runs on a physical Unitree G1, using onboard depth to sense the terrain as it walks, rolls, and flips.",
+          "lede": "SHADOW uses a differentiable terrain-grounded world model to turn terrain geometry and foot contact into gradient signals, enabling a single controller to adapt to uneven terrain from flat-ground references alone and to run a depth-image student on a physical Unitree G1 for walking, rolling, and flipping.",
+          "tags": [
+            "humanoid robots",
+            "whole-body motion control",
+            "terrain adaptation"
+          ],
+          "sections": {
+            "background": "Humanoid robots learn diverse whole-body skills by imitating human motion, but most reference motions are recorded on flat ground, whereas uneven terrain requires adjustments to foot placement and timing. With flat-ground references alone, a controller has difficulty deciding where to place a foot and when to load it, and may fail to recover after a fall. SHADOW focuses on turning terrain geometry and contact information into learnable gradient signals so that a single controller can make these adjustments on independently sampled terrains.",
+            "conclusion": "Within the settings reported in the material, SHADOW is trained with 44 flat-ground reference clips and reduces root-relative MPJPE by 29% relative to P-BFM across seven terrain families. During stair descent, whole-sole support on steps across height changes increases from 55.2% to 78.3%, and five-second push recovery on LaFAN increases from 40.2% to 66.4%, with a lead of 31.8 percentage points under actuator randomization. The controller succeeds in 98.1% of 77,098 tracking trials covering 9,016 held-out BONES-SEED clips. Ablations show that blocking the gradient from contact rewards to earlier actions reduces the cosine similarity between predicted and simulated changes in gait reward from 0.48 to 0.12; the teacher without this gradient has the lowest tracking success at 84.3%, compared with at least 88.0% for the other variants. These results support the role of terrain and contact gradients in transferring flat-ground references to uneven terrain, but they do not establish coverage of all real terrains or hardware conditions.",
+            "method": "The inputs are flat-ground reference motions, independently sampled terrain, and the robot's current state, from which the controller outputs whole-body actions. The core is a differentiable world model grounded in terrain: at each step, forward kinematics computes terrain geometry from the predicted pose while preserving the gradient from contact rewards back to earlier actions, and a planar foothold gradient steers the feet away from stair edges. A contact head estimates the probability that each foot bears load, giving gait rewards a smooth signal; training continues after falls, and a dense stand-up recovery cost helps the robot get back up. The verified improvement comes from preserving this contact gradient: with the model fixed, blocking it reduced the cosine similarity between predicted and simulated changes in gait reward from 0.48 to 0.12, and the teacher without this gradient also had the lowest tracking success. A depth-image student runs on a physical Unitree G1, using onboard depth to sense the terrain as it walks, rolls, and flips.",
+            "takeaways": "If a robot must perform whole-body motions on stairs, slopes, or rubble, SHADOW's approach is to turn terrain geometry and foot-load probabilities directly into training signals rather than only adding flat-ground motion data. Deployment on a physical platform requires onboard depth sensing, hardware capable of executing whole-body actions, and training and evaluation data covering the target terrain; the physical validation in the material is limited to the depth-image student on a Unitree G1. Broader real-world deployment still requires validation of tracking and recovery across different robot platforms, sensor noise, actuator wear, and real contact conditions. The reported conclusions mainly come from seven terrain families in simulation, LaFAN and BONES-SEED clips, and the specified randomization settings, and cannot be directly extrapolated to untested scenarios."
+          }
+        }
+      },
+      "id": "2612.18505",
+      "original_title": "SHADOW: Steering Generalist Humanoid Control through Terrain and Contact Gradients",
+      "original_summary": "Imitating human motion helps humanoid robots learn diverse whole-body skills. Most reference motions are recorded on flat ground, but uneven terrain requires adjustments to foot placement and timing. We hypothesize that terrain- and contact-related gradients help the robot make these adjustments. We present SHADOW, a single controller trained through a terrain-grounded differentiable world model using flat-ground references on independently sampled terrains. A planar foothold gradient guides the feet away from stair edges. At each rollout step, forward kinematics computes terrain geometry from the predicted pose, preserving the link gradient from contact rewards back to earlier actions. A contact head estimates the probability that each foot bears load, giving gait rewards a smooth signal. Training continues after falls, and a dense stand-up recovery cost helps the robot get back up. With the model fixed, blocking the link gradient reduced the cosine similarity between predicted and simulated changes in gait reward from 0.48 to 0.12 over 16 steps. Among separately trained height-map teachers, the teacher without this gradient had the lowest tracking success (84.3%, against 88.0% or more for the other variants). Our controller was trained using 44 flat-ground reference clips. Compared with P-BFM, it reduces root-relative MPJPE by 29% across seven terrain families on LaFAN. During stair descent, whole-sole support on steps across height changes rises from 55.2% to 78.3% across LaFAN and BONES-SEED. On LaFAN, five-second push recovery rises from 40.2% to 66.4%, with a lead of 31.8 percentage points under actuator randomization. The controller succeeds in 98.1% of 77,098 tracking trials covering 9,016 held-out BONES-SEED clips. A depth-image student runs on a physical Unitree G1, using onboard depth to sense the terrain as it walks, rolls, and flips.",
+      "url": "https://arxiv.org/abs/2612.18505v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-11T13:37:23+00:00",
+      "authors": [
+        "Haitong He",
+        "Hairuo Wei",
+        "Xinrong Yang",
+        "Zikang Zhu",
+        "Yangsheng Ye",
+        "Qun Wang",
+        "Kecheng Qin",
+        "Zike Yan",
+        "Zhongyu Li"
+      ],
+      "score": 5,
+      "versioned_id": "2612.18505v1",
+      "figure": {
+        "path": "./data/2026-12-15/figures/2612.18505.webp",
+        "caption": "Fig. 6: Real-world sequences on the Unitree G1, each composited from a single video. Solid robots are selected instants, and translucent robots are other instants of the same sequence, colored from blue to orange in time order. (a)–(e) Motion tracking. In (d), the dance poses are spread from left to right. (f), (g) Teleoperation. In (f), the operator is shown closer to the robot than in the video. In (g), each panel shows the operator and the robot at the same instant, with the preceding pose translucent. The room background is blurred, with some bystanders and objects removed."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.18505"
+    },
+    {
+      "title": "手势在环：基于视觉-语言-动作策略的连续与组合式人机交互",
+      "summary": "本文提出“手势在环”（Gesture-in-the-Loop，GiL）范式，让自然手势在执行过程中持续为视觉-语言-动作（VLA）策略提供视觉引导，从而在语义变化时在线切换交互、在物理变化时动态匹配交互。研究通过“原子到组合”学习，使仅在独立原子演示上微调的统一 VLA 策略能够泛化到微调时未见过的交互序列和执行中途切换，无需显式手势分类器或符号化技能路由；异步推理与受约束的前馈-PD 动作块拼接支持响应式、连续执行。作者建立 GiL-Bench，包含 2,608 个真机评估单元、4 个 VLA 骨干网络和 3 个交互套件，并由 3,074 条录制演示支持。实验揭示了“能力—适应性差距”：两个静态抓取成功率同为 82.3% 的骨干网络，在伸手途中改变目标时的成功率相差 28.3 个百分点；各骨干网络执行中途手势切换的平均成功率为 81.3% 至 95.3%，无重置四手势组合在全部 24 种测试排列上达到 70.8% 至 87.5% 的成功率。结果还展示了对移动手部的适应、方向相关的接触切换，以及异步执行带来的任务完成率提升。",
+      "lede": "手势在环让自然手势在执行过程中持续引导 VLA 策略，在真机基准上检验连续交互切换与组合能力。",
+      "tags": [
+        "人机交互",
+        "视觉-语言-动作模型",
+        "机器人操作"
+      ],
+      "sections": {
+        "background": "为人类执行预设任务，与和人类持续交互，本质上是两类不同的问题。尽管 VLA 模型已有进展，但学习到的行为如何随人类意图和物理条件在执行中变化而被组合与调整，仍缺乏充分研究。现有评估多关注固定目标下的任务成功率，难以刻画执行中途改变目标、连续切换交互方式等能力。",
+        "conclusion": "GiL 表明，自然手势可以作为执行过程中的持续视觉引导，使统一 VLA 策略在无需显式手势分类器或符号化技能路由的情况下完成交互切换与组合。在 GiL-Bench 的 2,608 个真机评估单元中，两个静态抓取成功率同为 82.3% 的骨干网络在伸手途中改变目标时相差 28.3 个百分点，说明固定目标成功率不能代表连续交互适应能力。各骨干网络执行中途手势切换的平均成功率为 81.3% 至 95.3%，无重置四手势组合在全部 24 种测试排列上达到 70.8% 至 87.5%。实验还验证了对移动手部的适应、方向相关的接触切换，以及异步执行对任务完成率的改善；这些结论限于材料报告的真机设定与测试范围。",
+        "method": "输入是机器人视觉观测、自然手势以及当前执行状态，输出是连续的机器人动作。核心做法是“原子到组合”学习：先在独立原子演示上微调统一的 VLA 策略，再让该策略直接处理交互序列和执行中途切换，而不依赖显式手势分类器或符号化技能路由。执行层面采用异步推理，并用受约束的前馈-PD 动作块拼接保持动作连续，从而支持响应式切换。已验证的改进来自这种统一策略对未见序列与中途切换的泛化，以及异步执行带来的任务完成率提升；材料未提供与旧方法的直接对照，因此不宣称优于既有方法。",
+        "takeaways": "在需要人机协作的装配、分拣或服务机器人场景中，如果操作员能通过手势在执行中持续指示目标或改变意图，GiL 这类方法有望减少重新下发任务和重置流程的需要。落地需要机器人具备可实时采集视觉与手势的感知硬件，并准备覆盖原子动作及交互切换的演示数据；材料中的结果依赖 3,074 条录制演示和 4 个 VLA 骨干网络。距离真机部署仍需验证更复杂环境、不同操作者与光照条件下的鲁棒性，以及长时间连续运行中的安全与失败恢复。当前结论仅适用于 GiL-Bench 报告的真机设定，不能直接外推到未测试的任务和硬件平台。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "手势在环：基于视觉-语言-动作策略的连续与组合式人机交互",
+          "summary": "本文提出“手势在环”（Gesture-in-the-Loop，GiL）范式，让自然手势在执行过程中持续为视觉-语言-动作（VLA）策略提供视觉引导，从而在语义变化时在线切换交互、在物理变化时动态匹配交互。研究通过“原子到组合”学习，使仅在独立原子演示上微调的统一 VLA 策略能够泛化到微调时未见过的交互序列和执行中途切换，无需显式手势分类器或符号化技能路由；异步推理与受约束的前馈-PD 动作块拼接支持响应式、连续执行。作者建立 GiL-Bench，包含 2,608 个真机评估单元、4 个 VLA 骨干网络和 3 个交互套件，并由 3,074 条录制演示支持。实验揭示了“能力—适应性差距”：两个静态抓取成功率同为 82.3% 的骨干网络，在伸手途中改变目标时的成功率相差 28.3 个百分点；各骨干网络执行中途手势切换的平均成功率为 81.3% 至 95.3%，无重置四手势组合在全部 24 种测试排列上达到 70.8% 至 87.5% 的成功率。结果还展示了对移动手部的适应、方向相关的接触切换，以及异步执行带来的任务完成率提升。",
+          "lede": "手势在环让自然手势在执行过程中持续引导 VLA 策略，在真机基准上检验连续交互切换与组合能力。",
+          "tags": [
+            "人机交互",
+            "视觉-语言-动作模型",
+            "机器人操作"
+          ],
+          "sections": {
+            "background": "为人类执行预设任务，与和人类持续交互，本质上是两类不同的问题。尽管 VLA 模型已有进展，但学习到的行为如何随人类意图和物理条件在执行中变化而被组合与调整，仍缺乏充分研究。现有评估多关注固定目标下的任务成功率，难以刻画执行中途改变目标、连续切换交互方式等能力。",
+            "conclusion": "GiL 表明，自然手势可以作为执行过程中的持续视觉引导，使统一 VLA 策略在无需显式手势分类器或符号化技能路由的情况下完成交互切换与组合。在 GiL-Bench 的 2,608 个真机评估单元中，两个静态抓取成功率同为 82.3% 的骨干网络在伸手途中改变目标时相差 28.3 个百分点，说明固定目标成功率不能代表连续交互适应能力。各骨干网络执行中途手势切换的平均成功率为 81.3% 至 95.3%，无重置四手势组合在全部 24 种测试排列上达到 70.8% 至 87.5%。实验还验证了对移动手部的适应、方向相关的接触切换，以及异步执行对任务完成率的改善；这些结论限于材料报告的真机设定与测试范围。",
+            "method": "输入是机器人视觉观测、自然手势以及当前执行状态，输出是连续的机器人动作。核心做法是“原子到组合”学习：先在独立原子演示上微调统一的 VLA 策略，再让该策略直接处理交互序列和执行中途切换，而不依赖显式手势分类器或符号化技能路由。执行层面采用异步推理，并用受约束的前馈-PD 动作块拼接保持动作连续，从而支持响应式切换。已验证的改进来自这种统一策略对未见序列与中途切换的泛化，以及异步执行带来的任务完成率提升；材料未提供与旧方法的直接对照，因此不宣称优于既有方法。",
+            "takeaways": "在需要人机协作的装配、分拣或服务机器人场景中，如果操作员能通过手势在执行中持续指示目标或改变意图，GiL 这类方法有望减少重新下发任务和重置流程的需要。落地需要机器人具备可实时采集视觉与手势的感知硬件，并准备覆盖原子动作及交互切换的演示数据；材料中的结果依赖 3,074 条录制演示和 4 个 VLA 骨干网络。距离真机部署仍需验证更复杂环境、不同操作者与光照条件下的鲁棒性，以及长时间连续运行中的安全与失败恢复。当前结论仅适用于 GiL-Bench 报告的真机设定，不能直接外推到未测试的任务和硬件平台。"
+          }
+        },
+        "en": {
+          "title": "Gesture-in-the-Loop: Continuous and Compositional Human-Robot Interaction with Vision-Language-Action Policies",
+          "summary": "This paper introduces Gesture-in-the-Loop (GiL), a paradigm in which natural human gestures provide ongoing visual guidance to vision-language-action (VLA) policies, enabling online interaction switching under semantic dynamics and dynamic interaction matching under physical dynamics. Through atomic-to-compositional learning, unified VLA policies fine-tuned solely on independent atomic demonstrations generalize to interaction sequences and mid-execution switches unseen during fine-tuning, without explicit gesture classifiers or symbolic skill routing. Asynchronous inference and constrained feedforward-PD action-chunk stitching support responsive and continuous execution. The authors establish GiL-Bench, comprising 2,608 real-robot evaluation units across four VLA backbones and three interaction suites, supported by 3,074 recorded demonstrations. Experiments reveal a competence-adaptability gap: two backbones with identical static grasp success (82.3%) differ by 28.3 percentage points in mid-reach redirection. Across backbones, mean mid-execution gesture-switching success ranges from 81.3% to 95.3%, while reset-free four-gesture composition achieves 70.8%-87.5% success across all 24 tested permutations. Further results demonstrate adaptation to moving hands, direction-dependent contact switching, and improved task completion with asynchronous execution.",
+          "lede": "Gesture-in-the-Loop uses natural gestures as ongoing guidance for VLA policies and evaluates continuous interaction switching and composition on a real-robot benchmark.",
+          "tags": [
+            "human-robot interaction",
+            "vision-language-action models",
+            "robot manipulation"
+          ],
+          "sections": {
+            "background": "Executing a predefined task for a human is fundamentally different from interacting continuously with one. Despite advances in VLA models, how learned behaviors can be composed and adapted as human intentions and physical conditions evolve during execution remains underexplored. Existing evaluations mostly focus on task success under fixed goals and do not capture mid-execution goal changes or continuous switching between interaction modes.",
+            "conclusion": "GiL shows that natural gestures can serve as ongoing visual guidance during execution, allowing a unified VLA policy to switch and compose interactions without explicit gesture classifiers or symbolic skill routing. Across 2,608 real-robot evaluation units in GiL-Bench, two backbones with identical static grasp success (82.3%) differ by 28.3 percentage points in mid-reach redirection, indicating that fixed-goal success does not represent continuous interactive adaptability. Mean mid-execution gesture-switching success ranges from 81.3% to 95.3% across backbones, and reset-free four-gesture composition achieves 70.8%-87.5% success across all 24 tested permutations. The experiments also demonstrate adaptation to moving hands, direction-dependent contact switching, and improved task completion with asynchronous execution; these conclusions are limited to the real-robot settings and test scope reported in the material.",
+            "method": "The input consists of robot visual observations, natural human gestures, and the current execution state, and the output is a continuous robot action stream. The core approach is atomic-to-compositional learning: a unified VLA policy is first fine-tuned on independent atomic demonstrations and then directly handles interaction sequences and mid-execution switches without explicit gesture classifiers or symbolic skill routing. At execution time, asynchronous inference and constrained feedforward-PD action-chunk stitching maintain continuous motion and support responsive switching. The verified improvements come from the unified policy's generalization to unseen sequences and mid-execution switches, and from improved task completion with asynchronous execution; the material provides no direct comparison with prior methods, so no claim of superiority over existing methods is made.",
+            "takeaways": "In collaborative assembly, sorting, or service-robot scenarios where an operator can continuously indicate targets or change intent through gestures, a method like GiL could reduce the need to reissue tasks and reset the workflow. Deployment requires perception hardware that captures vision and gestures in real time, together with demonstration data covering atomic actions and interaction switches; the reported results rely on 3,074 recorded demonstrations and four VLA backbones. Real-world deployment still requires validation of robustness across more complex environments, different operators, and lighting conditions, as well as safety and failure recovery during long continuous runs. The current conclusions apply only to the real-robot settings reported in GiL-Bench and cannot be directly extrapolated to untested tasks or hardware platforms."
+          }
+        }
+      },
+      "id": "2612.17870",
+      "original_title": "Gesture-in-the-Loop: Continuous and Compositional Human-Robot Interaction with Vision-Language-Action Policies",
+      "original_summary": "Executing a predefined task for a human is fundamentally different from interacting continuously with one. Despite advances in vision-language-action (VLA) models, how learned behaviors can be composed and adapted as human intentions and physical conditions evolve during execution remains underexplored. We introduce Gesture-in-the-Loop (GiL), a paradigm in which natural human gestures provide ongoing visual guidance to VLA policies, enabling online interaction switching under semantic dynamics and dynamic interaction matching under physical dynamics. Through atomic-to-compositional learning, unified VLA policies fine-tuned solely on independent atomic demonstrations generalize to interaction sequences and mid-execution switches unseen during fine-tuning, without explicit gesture classifiers or symbolic skill routing. Asynchronous inference and constrained feedforward-PD action-chunk stitching support responsive and continuous execution. We establish GiL-Bench, comprising 2,608 real-robot evaluation units across four VLA backbones and three interaction suites, supported by 3,074 recorded demonstrations. Experiments reveal a competence-adaptability gap: two backbones with identical static grasp success (82.3%) differ by 28.3 percentage points in mid-reach redirection. Across backbones, mean mid-execution gesture-switching success ranges from 81.3% to 95.3%, while reset-free four-gesture composition achieves 70.8%-87.5% success across all 24 tested permutations. Further results demonstrate adaptation to moving hands, direction-dependent contact switching, and improved task completion with asynchronous execution. Together, these findings highlight continuous interactive adaptation as a distinct dimension of VLA competence beyond fixed-goal task success.",
+      "url": "https://arxiv.org/abs/2612.17870v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-11T02:22:56+00:00",
+      "authors": [
+        "Deng Liang",
+        "Jiayin Deng",
+        "Gongxin Yao",
+        "Ji Ge",
+        "Yongsheng Zhao",
+        "Ziyi Yang",
+        "Han Gao",
+        "Lei Zhao",
+        "Baoping Cheng"
+      ],
+      "score": 5,
+      "versioned_id": "2612.17870v1",
+      "figure": {
+        "path": "./data/2026-12-15/figures/2612.17870.webp",
+        "caption": "Figure 5: GiL-Bench protocols and success criteria. Check marks indicate success criteria. E1 evaluates static grasp, dynamic re-pointing, adaptive handover (grouping hand following and on-demand handover; the handover task is pictured), and user-directed continuous manipulation. In the illustrated re-pointing trial, the participant switches from the blue can to the red can during the reach, and the robot grasps the red can. E2 evaluates four atomic gestures, one ordered switching pair per category, and all 24 four-step permutations. E3 varies contact type and hand location. In the contact-switching example, the partner lowers their hand from a high-five to a handshake. Dashed arrows indicate head orientation."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.17870"
+    },
+    {
+      "title": "基于权重空间编程的仿真到真实策略修复",
+      "summary": "针对强化学习机器人策略从仿真迁移到真实环境后失效的问题，本文提出用大语言模型（LLM）根据少量训练与部署轨迹推断变化，并直接编辑策略权重进行修复，无需梯度更新。该方法在16种仿真操作偏移设定下均优于同等轨迹预算的微调策略，并在波士顿动力Spot机器人上最多将真实任务成功率提高79%。",
+      "lede": "当仿真中可靠的机器人策略在真实环境失效时，本文尝试让大语言模型根据少量轨迹直接修改策略权重，而不是重新训练或真机微调。",
+      "tags": [
+        "仿真到真实迁移",
+        "策略修复",
+        "权重空间编程"
+      ],
+      "sections": {
+        "background": "强化学习策略在仿真中表现可靠，但部署到真实机器人时常因动力学差异而失败。常见做法是修改仿真物理参数后重新训练，或直接在真机上微调；前者工程成本高，后者往往不现实或不安全。本文假设这种失败并非随机，而是仿真到真实的差距系统性地改变了策略的观测和动作效果，使网络以结构化、局部化的方式失效。",
+        "conclusion": "在仅使用少量已记录的训练与部署轨迹的条件下，由大语言模型推断变化并直接编辑权重的策略，在全部16种仿真操作偏移设定中均优于相同轨迹预算下的微调策略。在波士顿动力Spot机器人上，该方法将真实任务成功率最多提高79%。此外，编辑结果还能定位在动力学变化下失效的策略权重和输入输出通路，为调试已部署策略提供可解释工具。",
+        "method": "方法输入是一小组已记录的训练轨迹和部署轨迹，用来对比策略在仿真与真实环境中的行为差异。大语言模型被提示推断仿真到真实差距改变了哪些观测和动作效果，并据此直接编辑策略网络权重，整个过程不进行梯度更新，这一范式称为权重空间编程（WSP）。修复后的策略不仅恢复任务成功，其权重改动还指示了哪些权重和输入输出通路在动力学变化下失效。已验证的改进来自这种基于轨迹证据的定向权重编辑：在相同轨迹预算下，它在16种仿真偏移设定中均优于微调，并在Spot真机上取得最高79%的成功率提升。",
+        "takeaways": "该方法适合已部署策略出现可复现失败、且能采集少量训练与部署轨迹的机器人场景，例如操作任务在更换负载或地面条件后的修复。应用需要可记录策略输入输出与任务结果的日志系统，以及能够安全执行部署轨迹的真机平台；波士顿动力Spot上的结果仅限本文报告的设定。若要推广到更多机器人，还需验证轨迹数量、偏移类型和任务复杂度变化时的效果。当前证据主要来自仿真偏移设定和Spot上的任务成功率，距离通用真机部署仍缺少跨平台、长期运行和安全边界方面的验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "基于权重空间编程的仿真到真实策略修复",
+          "summary": "针对强化学习机器人策略从仿真迁移到真实环境后失效的问题，本文提出用大语言模型（LLM）根据少量训练与部署轨迹推断变化，并直接编辑策略权重进行修复，无需梯度更新。该方法在16种仿真操作偏移设定下均优于同等轨迹预算的微调策略，并在波士顿动力Spot机器人上最多将真实任务成功率提高79%。",
+          "lede": "当仿真中可靠的机器人策略在真实环境失效时，本文尝试让大语言模型根据少量轨迹直接修改策略权重，而不是重新训练或真机微调。",
+          "tags": [
+            "仿真到真实迁移",
+            "策略修复",
+            "权重空间编程"
+          ],
+          "sections": {
+            "background": "强化学习策略在仿真中表现可靠，但部署到真实机器人时常因动力学差异而失败。常见做法是修改仿真物理参数后重新训练，或直接在真机上微调；前者工程成本高，后者往往不现实或不安全。本文假设这种失败并非随机，而是仿真到真实的差距系统性地改变了策略的观测和动作效果，使网络以结构化、局部化的方式失效。",
+            "conclusion": "在仅使用少量已记录的训练与部署轨迹的条件下，由大语言模型推断变化并直接编辑权重的策略，在全部16种仿真操作偏移设定中均优于相同轨迹预算下的微调策略。在波士顿动力Spot机器人上，该方法将真实任务成功率最多提高79%。此外，编辑结果还能定位在动力学变化下失效的策略权重和输入输出通路，为调试已部署策略提供可解释工具。",
+            "method": "方法输入是一小组已记录的训练轨迹和部署轨迹，用来对比策略在仿真与真实环境中的行为差异。大语言模型被提示推断仿真到真实差距改变了哪些观测和动作效果，并据此直接编辑策略网络权重，整个过程不进行梯度更新，这一范式称为权重空间编程（WSP）。修复后的策略不仅恢复任务成功，其权重改动还指示了哪些权重和输入输出通路在动力学变化下失效。已验证的改进来自这种基于轨迹证据的定向权重编辑：在相同轨迹预算下，它在16种仿真偏移设定中均优于微调，并在Spot真机上取得最高79%的成功率提升。",
+            "takeaways": "该方法适合已部署策略出现可复现失败、且能采集少量训练与部署轨迹的机器人场景，例如操作任务在更换负载或地面条件后的修复。应用需要可记录策略输入输出与任务结果的日志系统，以及能够安全执行部署轨迹的真机平台；波士顿动力Spot上的结果仅限本文报告的设定。若要推广到更多机器人，还需验证轨迹数量、偏移类型和任务复杂度变化时的效果。当前证据主要来自仿真偏移设定和Spot上的任务成功率，距离通用真机部署仍缺少跨平台、长期运行和安全边界方面的验证。"
+          }
+        },
+        "en": {
+          "title": "Sim-to-Real Policy Repair Using Weight-Space Programming",
+          "summary": "To address reinforcement learning robot policies that fail after transfer from simulation to the real world, this work uses a large language model (LLM) to infer what changed from a small set of training and deployment rollouts and repair the policy by directly editing its weights without gradient updates. The approach outperforms finetuned policies under the same rollout budget across all 16 simulated manipulation shift settings and increases real-world task success on a Boston Dynamics Spot by up to 79%.",
+          "lede": "When a robot policy that works reliably in simulation fails in the real world, this work lets a large language model directly edit the policy weights from a few rollouts instead of retraining or finetuning on the robot.",
+          "tags": [
+            "sim-to-real transfer",
+            "policy repair",
+            "weight-space programming"
+          ],
+          "sections": {
+            "background": "Reinforcement learning policies that perform reliably in simulation often fail when deployed on real robots because of dynamics differences. Practitioners typically retrain with modified simulator physics or finetune directly on the robot; the former requires heavy engineering effort, and the latter is often impractical or unsafe. This work hypothesizes that such failures are not random: the sim-to-real gap systematically alters policy observations and action effects, causing the network to fail in structured, localized ways.",
+            "conclusion": "Given only a small set of logged training and deployment rollouts, policies repaired by an LLM through direct weight editing outperform finetuned policies under the same rollout budget across all 16 simulated manipulation shift settings. On a Boston Dynamics Spot, the method increases real-world task success by up to 79%. The resulting edits also localize which policy weights and input-output pathways broke under the dynamics shift, offering an interpretable tool for debugging deployed policies.",
+            "method": "The input is a small set of logged training and deployment rollouts used to compare policy behavior in simulation and the real world. An LLM is prompted to infer which observations and action effects changed under the sim-to-real gap and to repair the policy by directly editing its weights without gradient updates, a paradigm called Weight-Space Programming (WSP). Beyond restoring task success, the edits indicate which weights and input-output pathways failed under the dynamics shift. The validated improvement comes from this targeted, rollout-informed weight editing: under the same rollout budget, it outperforms finetuning across all 16 simulated shift settings and raises real-world success on Spot by up to 79%.",
+            "takeaways": "The method is applicable when a deployed policy shows reproducible failures and a small set of training and deployment rollouts can be collected, for example when a manipulation task must be repaired after changes in payload or ground conditions. It requires logging of policy inputs, outputs, and task outcomes, plus a real robot platform on which deployment rollouts can be executed safely; the Spot results are limited to the settings reported in this work. Broader use would require validating performance as rollout counts, shift types, and task complexity vary. Current evidence centers on simulated shift settings and task success on Spot, so general real-world deployment still lacks validation across platforms, long-duration operation, and safety boundaries."
+          }
+        }
+      },
+      "id": "2612.17806",
+      "original_title": "Sim-to-Real Policy Repair using Weight-Space Programming",
+      "original_summary": "Sim-to-real transfer remains a critical challenge in reinforcement learning for robotics. When policies that perform reliably in simulation fail in the real world, practitioners typically must retrain with modified simulator physics or finetune directly on the robot. Both paths demand heavy engineering effort, and real-world finetuning is often impractical or unsafe. Our hypothesis is that these deployment failures are not random: the sim-to-real gap systematically alters policy observations and action effects, causing the network to fail in structured, localized ways. Given only a small set of logged training and deployment rollouts, we prompt Large Language Models (LLMs) to infer what changed and repair the policy by directly editing its weights without gradient updates, a paradigm known as Weight-Space Programming (WSP). Beyond restoring task success, the resulting edits localize which policy weights and input-output pathways broke under the dynamics shift, offering an interpretable tool for debugging deployed policies. LLM-edited policies outperform finetuned policies under the same rollout budget across all 16 simulated manipulation shift settings and increase real-world task success on a Boston Dynamics Spot by up to 79%.",
+      "url": "https://arxiv.org/abs/2612.17806v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-11T00:37:31+00:00",
+      "authors": [
+        "Minahil Raza",
+        "Yunsen Xing",
+        "Muhammed Gohar Javed",
+        "Joni Pajarinen"
+      ],
+      "score": 4,
+      "versioned_id": "2612.17806v1",
+      "figure": {
+        "path": "./data/2026-12-15/figures/2612.17806.webp",
+        "caption": "Fig. 1: Overview of sim-to-real policy repair. An LLM repairs the policy by editing weights without gradient updates or additional environment rollouts. In each turn: (1) the LLM states a hypothesis and writes a Python code block; (2) the harness checks the reply to verify that the reasoning is physically grounded and prevents disallowed operations; and (3) the Python code inspects rollouts, analyzes weights, or applies weight edits. Steps (1)–(3) are repeated until the LLM gives a final answer. (4) The LLM outputs the repaired policy, which is then evaluated in the deployment environment. The illustrated example shows Opus 5.5 on Lift under an actuation perturbation (3-step execution delay and joint stiffness reduced to 0.75 times the training value), one of the shift-severity settings in Section IV-C."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.17806"
+    },
+    {
+      "title": "DexAnchor：面向灵巧人形机器人身体参照几何的关系空间重定向",
+      "summary": "人形机器人动作重定向通常独立跟踪映射后的身体关键点，难以表达依赖身体部位空间关系的动作，例如手语中手放在下巴还是胸前会改变词义。DexAnchor 提出以关系空间为核心的单目视频到机器人系统：将语义表面锚点从参数化人体模型迁移到机器人自身表面几何，再对锚点对之间的距离进行映射，使接触得以保留、较大间距随可达范围缩放；随后用稀疏的全轨迹优化生成满足关节限制和自碰撞约束的平滑动作。系统结合融合身体与手部的单目视频重建，以及覆盖 5,348 个手语词条的词义条件策略，并在实体人形机器人上演示。与先前基线相比，DexAnchor 达到 77% 的标注身体接触，基线为 50%；各类关系类别的接触误差降低 41% 至 60%，同时在标准全身指标上与基线持平。同一重定向形式还被用于对话伴随手势和另外两种人形机器人平台。",
+      "lede": "DexAnchor 用关系空间重定向保留手与身体部位之间的接触和相对位置，让单目视频驱动的人形机器人动作更贴近手语等身体参照动作的语义。",
+      "tags": [
+        "人形机器人",
+        "动作重定向",
+        "手语生成"
+      ],
+      "sections": {
+        "background": "人形机器人动作重定向常把人体关键点逐一映射到机器人并独立跟踪，但手语、对话手势等动作的意义往往取决于手与下巴、胸部等身体部位之间的相对位置，而不是单个关键点的绝对位置。独立跟踪容易丢失这些身体参照关系，导致接触错位或语义改变；同时，不同机器人平台的表面几何和可达范围不同，直接复制人体轨迹也难以保持接触与动作含义。",
+        "conclusion": "在材料报告的设定中，DexAnchor 在实体人形机器人上完成了单目视频到手语动作的执行演示。与先前基线相比，它达到 77% 的标注身体接触，基线为 50%；每个关系类别的接触误差降低 41% 至 60%，而标准全身指标与基线持平。系统覆盖 5,348 个手语词条，并展示了同一重定向形式在对话伴随手势和另外两种人形机器人平台上的适用性。上述结果限定于材料报告的动作、平台和评测设定，不能据此推断所有动作或机器人平台上的泛化性能。",
+        "method": "输入是单目视频，系统先融合重建人体身体与手部动作，并在参数化人体模型上选取具有语义的表面锚点。重定向器把这些锚点迁移到机器人自身的表面几何，再对锚点对之间的距离进行映射：需要接触的锚点对保持接触，较大间距则按机器人可达范围缩放。随后，稀疏的全轨迹优化以这些关系目标为约束，同时考虑关节限制和自碰撞，生成平滑的机器人动作。词义条件策略覆盖 5,348 个手语词条，用于从词义条件生成相应动作。材料报告的性能改进来自关系空间目标对接触和身体参照关系的保留，但未提供逐模块消融，因此不能把改进单独归因于某一模块。",
+        "takeaways": "若机器人需要执行手语、对话伴随手势等依赖身体参照关系的动作，DexAnchor 的关系空间重定向提供了可迁移到不同机器人表面几何的思路，前提是具备单目视频输入、身体与手部重建能力以及可用的机器人表面模型。在产业场景中，这类方法可用于人形机器人的交互演示或辅助沟通，但材料只验证了报告中的手语词条、手势和平台，实际部署前仍需在目标机器人上验证接触精度、动作平滑性、自碰撞安全性和长时运行稳定性。由于缺少逐模块消融，工程落地时还需评估关系目标、全轨迹优化和词义条件策略各自的贡献与计算开销。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "DexAnchor：面向灵巧人形机器人身体参照几何的关系空间重定向",
+          "summary": "人形机器人动作重定向通常独立跟踪映射后的身体关键点，难以表达依赖身体部位空间关系的动作，例如手语中手放在下巴还是胸前会改变词义。DexAnchor 提出以关系空间为核心的单目视频到机器人系统：将语义表面锚点从参数化人体模型迁移到机器人自身表面几何，再对锚点对之间的距离进行映射，使接触得以保留、较大间距随可达范围缩放；随后用稀疏的全轨迹优化生成满足关节限制和自碰撞约束的平滑动作。系统结合融合身体与手部的单目视频重建，以及覆盖 5,348 个手语词条的词义条件策略，并在实体人形机器人上演示。与先前基线相比，DexAnchor 达到 77% 的标注身体接触，基线为 50%；各类关系类别的接触误差降低 41% 至 60%，同时在标准全身指标上与基线持平。同一重定向形式还被用于对话伴随手势和另外两种人形机器人平台。",
+          "lede": "DexAnchor 用关系空间重定向保留手与身体部位之间的接触和相对位置，让单目视频驱动的人形机器人动作更贴近手语等身体参照动作的语义。",
+          "tags": [
+            "人形机器人",
+            "动作重定向",
+            "手语生成"
+          ],
+          "sections": {
+            "background": "人形机器人动作重定向常把人体关键点逐一映射到机器人并独立跟踪，但手语、对话手势等动作的意义往往取决于手与下巴、胸部等身体部位之间的相对位置，而不是单个关键点的绝对位置。独立跟踪容易丢失这些身体参照关系，导致接触错位或语义改变；同时，不同机器人平台的表面几何和可达范围不同，直接复制人体轨迹也难以保持接触与动作含义。",
+            "conclusion": "在材料报告的设定中，DexAnchor 在实体人形机器人上完成了单目视频到手语动作的执行演示。与先前基线相比，它达到 77% 的标注身体接触，基线为 50%；每个关系类别的接触误差降低 41% 至 60%，而标准全身指标与基线持平。系统覆盖 5,348 个手语词条，并展示了同一重定向形式在对话伴随手势和另外两种人形机器人平台上的适用性。上述结果限定于材料报告的动作、平台和评测设定，不能据此推断所有动作或机器人平台上的泛化性能。",
+            "method": "输入是单目视频，系统先融合重建人体身体与手部动作，并在参数化人体模型上选取具有语义的表面锚点。重定向器把这些锚点迁移到机器人自身的表面几何，再对锚点对之间的距离进行映射：需要接触的锚点对保持接触，较大间距则按机器人可达范围缩放。随后，稀疏的全轨迹优化以这些关系目标为约束，同时考虑关节限制和自碰撞，生成平滑的机器人动作。词义条件策略覆盖 5,348 个手语词条，用于从词义条件生成相应动作。材料报告的性能改进来自关系空间目标对接触和身体参照关系的保留，但未提供逐模块消融，因此不能把改进单独归因于某一模块。",
+            "takeaways": "若机器人需要执行手语、对话伴随手势等依赖身体参照关系的动作，DexAnchor 的关系空间重定向提供了可迁移到不同机器人表面几何的思路，前提是具备单目视频输入、身体与手部重建能力以及可用的机器人表面模型。在产业场景中，这类方法可用于人形机器人的交互演示或辅助沟通，但材料只验证了报告中的手语词条、手势和平台，实际部署前仍需在目标机器人上验证接触精度、动作平滑性、自碰撞安全性和长时运行稳定性。由于缺少逐模块消融，工程落地时还需评估关系目标、全轨迹优化和词义条件策略各自的贡献与计算开销。"
+          }
+        },
+        "en": {
+          "title": "DexAnchor: Relation-Space Retargeting for Body-Referenced Geometry on Dexterous Humanoids",
+          "summary": "Humanoid motion retargeting often tracks independently mapped body landmarks, which is poorly suited to motions whose meaning depends on spatial relationships between body parts, such as sign language where placing a hand at the chin rather than the chest changes lexical meaning. DexAnchor presents a monocular-video-to-robot system built around a relation-space retargeter: it transfers semantic surface anchors from a parametric human model to the robot's own surface geometry, then maps distances between anchor pairs so that contact is preserved while larger separations scale with reach. A sparse whole-trajectory optimization uses these relational targets to generate smooth motions while accounting for joint limits and self-collision. The system combines fused body and hand reconstruction from monocular video with a gloss-conditioned policy covering 5,348 signs, and it is demonstrated on a physical humanoid. Compared with prior baselines, DexAnchor reaches 77% of labeled body contacts versus 50%, with contact error 41% to 60% lower in every relation class, while matching them on standard whole-body metrics. The same retargeting formulation is also demonstrated on conversational co-speech gestures and two additional humanoid embodiments.",
+          "lede": "DexAnchor uses relation-space retargeting to preserve contact and relative positions between hands and body parts, making monocular-video-driven humanoid motion better aligned with the semantics of body-referenced actions such as sign language.",
+          "tags": [
+            "Humanoid Robots",
+            "Motion Retargeting",
+            "Sign Language Generation"
+          ],
+          "sections": {
+            "background": "Humanoid motion retargeting commonly maps body landmarks independently and tracks them one by one, but the meaning of motions such as sign language and conversational gestures often depends on the relative positions between body parts, such as a hand at the chin versus the chest, rather than on absolute landmark positions. Independent tracking can lose these body-referenced relations, causing contact misalignment or changes in meaning. Because robot platforms differ in surface geometry and reach, directly copying human trajectories also makes it difficult to preserve contact and motion semantics.",
+            "conclusion": "In the setting reported by the material, DexAnchor demonstrates execution of sign-language motions from monocular video on a physical humanoid. Compared with prior baselines, it reaches 77% of labeled body contacts versus 50%, reduces contact error by 41% to 60% in every relation class, and matches the baselines on standard whole-body metrics. The system covers 5,348 signs and demonstrates the same retargeting formulation on conversational co-speech gestures and two additional humanoid embodiments. These results are limited to the motions, platforms, and evaluation settings reported in the material and do not establish generalization to all motions or robot platforms.",
+            "method": "The input is monocular video; the system first reconstructs fused body and hand motion and selects semantic surface anchors on a parametric human model. The retargeter transfers these anchors to the robot's own surface geometry and maps distances between anchor pairs so that required contacts are preserved while larger separations scale with the robot's reach. A sparse whole-trajectory optimization then uses these relational targets as constraints, accounts for joint limits and self-collision, and generates smooth robot motion. A gloss-conditioned policy covers 5,348 signs and generates corresponding motions from gloss conditions. The reported performance improvement comes from preserving contact and body-referenced relations through relational targets, but no per-module ablation is provided, so the improvement cannot be attributed to a single module.",
+            "takeaways": "If a robot must perform motions that depend on body-referenced relations, such as sign language or conversational co-speech gestures, DexAnchor's relation-space retargeting offers an approach that can transfer across different robot surface geometries, provided there is monocular video input, body and hand reconstruction, and a usable robot surface model. In industrial settings, such a method could support humanoid interaction demonstrations or assisted communication, but the material validates only the reported signs, gestures, and platforms; deployment still requires validation of contact accuracy, motion smoothness, self-collision safety, and long-duration stability on the target robot. Because per-module ablations are absent, engineering deployment should also assess the individual contributions and computational costs of relational targets, whole-trajectory optimization, and the gloss-conditioned policy."
+          }
+        }
+      },
+      "id": "2612.18819",
+      "original_title": "DexAnchor: Relation-Space Retargeting for Body-Referenced Geometry on Dexterous Humanoids",
+      "original_summary": "Humanoid motion retargeting often tracks independently mapped body landmarks. This representation is poorly suited to motions where meaning depends on spatial relationships between body parts rather than on individual landmark positions. For instance, in sign language, placing a hand at the chin rather than the chest changes the lexical meaning. We present DexAnchor, a video-to-robot system built around a relation-space retargeter that preserves these interactions across embodiments. The retargeter transfers semantic surface anchors from a parametric human model to the robot's own surface geometry. It then maps distances between anchor pairs so that contact is preserved while larger separations scale with reach. A sparse whole-trajectory optimization uses these relational targets to generate smooth motions while accounting for joint limits and self-collision. DexAnchor combines this with fused body and hand reconstruction from monocular video and a gloss-conditioned policy covering 5,348 signs, and we demonstrate execution on a physical humanoid. Compared to prior baselines, DexAnchor reaches 77% of the labeled body contacts against 50%, with contact error 41 to 60% lower in every relation class, while matching them on standard whole-body metrics. We further demonstrate the applicability of the same retargeting formulation to conversational co-speech gestures and two additional humanoid embodiments. Additional material can be found at: https://leggedrobotics.github.io/dexanchor/",
+      "url": "https://arxiv.org/abs/2612.18819v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-11T16:57:15+00:00",
+      "authors": [
+        "Gilbert Tanner",
+        "Matthias Heyrman",
+        "Mayank Mittal",
+        "Shengzhi Wang",
+        "Marco Hutter"
+      ],
+      "score": 4,
+      "versioned_id": "2612.18819v1",
+      "figure": null,
+      "attention": {
+        "github_stars": 4461,
+        "github_url": "https://github.com/nerfies/nerfies.github.io"
+      },
+      "code_url": null,
+      "project_url": "https://leggedrobotics.github.io/dexanchor/",
+      "pdf_url": "https://arxiv.org/pdf/2612.18819"
+    },
+    {
+      "title": "EmbodiChain：面向物理人工智能的生成式仿真与模型学习",
+      "summary": "物理人工智能需要同时学习物理世界如何演化，以及具身智能体如何在其中行动。要扩展这些能力，需要多样且具有物理依据的经验，以及支持预测、交互和决策的计算模型。我们提出 EmbodiChain，一个将生成式仿真与神经策略及动力学模型学习连接起来的统一平台。EmbodiChain 统一 Real2Sim 与 Gen2Sim，以构建可直接仿真的世界，并通过资产、场景和机器人运动的结构化变化扩展仿真交互范围。DexSim 提供高性能多物理场仿真和高保真、高吞吐的多模态批量渲染，包括可微三维高斯泼溅和可重光照的高斯-网格渲染。DexUni Solver 通过组合式与耦合式隐式后端支持刚体、关节体、可变形体和流体动力学。共享任务执行层将声明式机器人任务规范绑定到机器人和场景，组合可复用技能，并评估物理结果。由此产生的经验支持模仿学习、强化学习和监督式动力学建模。通过将数值仿真与学习得到的动力学相结合，EmbodiChain 支持基于模型的预测、规划以及可微策略优化。基准测试和应用研究考察了仿真性能与保真度、跨具身任务执行、经验生成，以及面向操作和运动的模型学习。我们设想一种仿真世界与具身智能共同演化的范式，使物理人工智能系统能够通过仿真、学习与真实世界交互的融合，持续获取物理知识并发展可迁移技能。",
+      "lede": "EmbodiChain 把 Real2Sim、Gen2Sim、多物理场仿真与策略和动力学模型学习整合到一个平台，目标是让仿真世界与具身智能共同演化。",
+      "tags": [
+        "生成式仿真",
+        "具身智能",
+        "机器人学习"
+      ],
+      "sections": {
+        "background": "物理人工智能要同时掌握两件事：物理世界如何演化，以及具身智能体如何在其中行动。扩展这两类能力需要大量多样、具有物理依据的经验，也需要能支撑预测、交互和决策的计算模型。现有仿真、数据生成与模型学习往往彼此割裂，难以形成可持续扩展的经验闭环。",
+        "conclusion": "EmbodiChain 将生成式仿真与神经策略、动力学模型学习连接为统一平台，并通过基准测试和应用研究考察仿真性能与保真度、跨具身任务执行、经验生成，以及面向操作和运动的模型学习。材料未给出具体数值结果，因此这些考察的量化结论尚不能从摘要中确定。",
+        "method": "平台以机器人任务规范、资产、场景和机器人运动为输入，先通过 Real2Sim 与 Gen2Sim 构建可直接仿真的世界，并对资产、场景和运动做结构化变化以扩展交互范围。DexSim 负责多物理场仿真与多模态批量渲染，DexUni Solver 通过组合式与耦合式隐式后端处理刚体、关节体、可变形体和流体动力学。共享任务执行层把声明式任务规范绑定到机器人和场景，组合可复用技能并评估物理结果。生成的仿真经验用于模仿学习、强化学习和监督式动力学建模，数值仿真与学习得到的动力学结合后支持基于模型的预测、规划和可微策略优化。材料未报告与旧方法的对照结果，因此改进来源只能理解为上述模块整合的设计动机。",
+        "takeaways": "若具备可用的资产与场景数据，该平台可用于生成操作和运动任务的仿真经验，服务于模仿学习、强化学习和动力学建模。其多物理场仿真与批量渲染能力，适合需要刚体、关节体、可变形体或流体交互的机器人研发场景。距离真机部署仍需验证仿真到现实的迁移效果、跨具身任务执行在真实硬件上的表现，以及生成经验对真实策略学习的实际增益；材料未提供这些验证的量化结果。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "EmbodiChain：面向物理人工智能的生成式仿真与模型学习",
+          "summary": "物理人工智能需要同时学习物理世界如何演化，以及具身智能体如何在其中行动。要扩展这些能力，需要多样且具有物理依据的经验，以及支持预测、交互和决策的计算模型。我们提出 EmbodiChain，一个将生成式仿真与神经策略及动力学模型学习连接起来的统一平台。EmbodiChain 统一 Real2Sim 与 Gen2Sim，以构建可直接仿真的世界，并通过资产、场景和机器人运动的结构化变化扩展仿真交互范围。DexSim 提供高性能多物理场仿真和高保真、高吞吐的多模态批量渲染，包括可微三维高斯泼溅和可重光照的高斯-网格渲染。DexUni Solver 通过组合式与耦合式隐式后端支持刚体、关节体、可变形体和流体动力学。共享任务执行层将声明式机器人任务规范绑定到机器人和场景，组合可复用技能，并评估物理结果。由此产生的经验支持模仿学习、强化学习和监督式动力学建模。通过将数值仿真与学习得到的动力学相结合，EmbodiChain 支持基于模型的预测、规划以及可微策略优化。基准测试和应用研究考察了仿真性能与保真度、跨具身任务执行、经验生成，以及面向操作和运动的模型学习。我们设想一种仿真世界与具身智能共同演化的范式，使物理人工智能系统能够通过仿真、学习与真实世界交互的融合，持续获取物理知识并发展可迁移技能。",
+          "lede": "EmbodiChain 把 Real2Sim、Gen2Sim、多物理场仿真与策略和动力学模型学习整合到一个平台，目标是让仿真世界与具身智能共同演化。",
+          "tags": [
+            "生成式仿真",
+            "具身智能",
+            "机器人学习"
+          ],
+          "sections": {
+            "background": "物理人工智能要同时掌握两件事：物理世界如何演化，以及具身智能体如何在其中行动。扩展这两类能力需要大量多样、具有物理依据的经验，也需要能支撑预测、交互和决策的计算模型。现有仿真、数据生成与模型学习往往彼此割裂，难以形成可持续扩展的经验闭环。",
+            "conclusion": "EmbodiChain 将生成式仿真与神经策略、动力学模型学习连接为统一平台，并通过基准测试和应用研究考察仿真性能与保真度、跨具身任务执行、经验生成，以及面向操作和运动的模型学习。材料未给出具体数值结果，因此这些考察的量化结论尚不能从摘要中确定。",
+            "method": "平台以机器人任务规范、资产、场景和机器人运动为输入，先通过 Real2Sim 与 Gen2Sim 构建可直接仿真的世界，并对资产、场景和运动做结构化变化以扩展交互范围。DexSim 负责多物理场仿真与多模态批量渲染，DexUni Solver 通过组合式与耦合式隐式后端处理刚体、关节体、可变形体和流体动力学。共享任务执行层把声明式任务规范绑定到机器人和场景，组合可复用技能并评估物理结果。生成的仿真经验用于模仿学习、强化学习和监督式动力学建模，数值仿真与学习得到的动力学结合后支持基于模型的预测、规划和可微策略优化。材料未报告与旧方法的对照结果，因此改进来源只能理解为上述模块整合的设计动机。",
+            "takeaways": "若具备可用的资产与场景数据，该平台可用于生成操作和运动任务的仿真经验，服务于模仿学习、强化学习和动力学建模。其多物理场仿真与批量渲染能力，适合需要刚体、关节体、可变形体或流体交互的机器人研发场景。距离真机部署仍需验证仿真到现实的迁移效果、跨具身任务执行在真实硬件上的表现，以及生成经验对真实策略学习的实际增益；材料未提供这些验证的量化结果。"
+          }
+        },
+        "en": {
+          "title": "EmbodiChain: Generative Simulation and Model Learning for Physical AI",
+          "summary": "Physical AI requires learning both how the physical world evolves and how embodied agents can act within it. Scaling these capabilities calls for diverse, physically grounded experience and computational models that support prediction, interaction, and decision-making. We present EmbodiChain, a unified platform that connects Generative Simulation with neural policy and dynamics model learning. EmbodiChain unifies Real2Sim and Gen2Sim to construct simulation-ready worlds and expand the range of simulated interactions through structured variations in assets, scenes, and robot motions. DexSim provides high-performance multiphysics simulation and high-fidelity, high-throughput multimodal batch rendering, including differentiable 3D Gaussian Splatting and relightable Gaussian-mesh rendering. The DexUni Solver supports rigid, articulated, deformable, and fluid dynamics through compositional and coupled implicit backends. A shared task execution layer binds declarative robot task specifications to robots and scenes, composes reusable skills, and evaluates physical outcomes. The resulting experience supports imitation learning, reinforcement learning, and supervised dynamics modeling. By combining numerical simulation with learned dynamics, EmbodiChain enables model-based prediction, planning, and differentiable policy optimization. Benchmarks and application studies examine simulation performance and fidelity, cross-embodiment task execution, experience generation, and model learning for manipulation and locomotion. We envision a paradigm in which simulated worlds and embodied intelligence evolve together, enabling Physical AI systems to continually acquire physical knowledge and develop transferable skills through the integration of simulation, learning, and real-world interaction.",
+          "lede": "EmbodiChain integrates Real2Sim, Gen2Sim, multiphysics simulation, and policy and dynamics model learning into one platform, aiming for simulated worlds and embodied intelligence to evolve together.",
+          "tags": [
+            "generative simulation",
+            "embodied intelligence",
+            "robot learning"
+          ],
+          "sections": {
+            "background": "Physical AI must learn both how the physical world evolves and how embodied agents can act within it. Scaling these capabilities requires diverse, physically grounded experience and computational models that support prediction, interaction, and decision-making. Simulation, data generation, and model learning are often disconnected, making it difficult to form a sustainable loop of experience.",
+            "conclusion": "EmbodiChain connects generative simulation with neural policy and dynamics model learning in a unified platform, and its benchmarks and application studies examine simulation performance and fidelity, cross-embodiment task execution, experience generation, and model learning for manipulation and locomotion. The material reports no specific numerical results, so quantitative conclusions from these studies cannot be determined from the summary.",
+            "method": "The platform takes robot task specifications, assets, scenes, and robot motions as input, first using Real2Sim and Gen2Sim to construct simulation-ready worlds and applying structured variations to assets, scenes, and motions to expand the range of interactions. DexSim handles multiphysics simulation and multimodal batch rendering, while the DexUni Solver supports rigid, articulated, deformable, and fluid dynamics through compositional and coupled implicit backends. A shared task execution layer binds declarative task specifications to robots and scenes, composes reusable skills, and evaluates physical outcomes. The resulting simulation experience supports imitation learning, reinforcement learning, and supervised dynamics modeling, and combining numerical simulation with learned dynamics enables model-based prediction, planning, and differentiable policy optimization. The material reports no comparison against prior methods, so the improvement can only be understood as the design motivation behind integrating these modules.",
+            "takeaways": "Given usable asset and scene data, the platform could generate simulation experience for manipulation and locomotion tasks to support imitation learning, reinforcement learning, and dynamics modeling. Its multiphysics simulation and batch rendering capabilities suit robot development scenarios that involve rigid, articulated, deformable, or fluid interactions. Deployment on real robots still requires validation of sim-to-real transfer, cross-embodiment task execution on real hardware, and the actual benefit of generated experience for real policy learning; the material provides no quantitative results for these validations."
+          }
+        }
+      },
+      "id": "2612.18550",
+      "original_title": "EmbodiChain: Generative Simulation and Model Learning for Physical AI",
+      "original_summary": "Physical AI requires learning both how the physical world evolves and how embodied agents can act within it. Scaling these capabilities calls for diverse, physically grounded experience and computational models that support prediction, interaction, and decision-making. We present EmbodiChain, a unified platform that connects Generative Simulation with neural policy and dynamics model learning. EmbodiChain unifies Real2Sim and Gen2Sim to construct simulation-ready worlds and expand the range of simulated interactions through structured variations in assets, scenes, and robot motions. DexSim provides high-performance multiphysics simulation and high-fidelity, high-throughput multimodal batch rendering, including differentiable 3D Gaussian Splatting and relightable Gaussian-mesh rendering. The DexUni Solver supports rigid, articulated, deformable, and fluid dynamics through compositional and coupled implicit backends. A shared task execution layer binds declarative robot task specifications to robots and scenes, composes reusable skills, and evaluates physical outcomes. The resulting experience supports imitation learning, reinforcement learning, and supervised dynamics modeling. By combining numerical simulation with learned dynamics, EmbodiChain enables model-based prediction, planning, and differentiable policy optimization. Benchmarks and application studies examine simulation performance and fidelity, cross-embodiment task execution, experience generation, and model learning for manipulation and locomotion. We envision a paradigm in which simulated worlds and embodied intelligence evolve together, enabling Physical AI systems to continually acquire physical knowledge and develop transferable skills through the integration of simulation, learning, and real-world interaction.",
+      "url": "https://arxiv.org/abs/2612.18550v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-11T14:13:04+00:00",
+      "authors": [
+        "Yueci Deng",
+        "Junhui Chen",
+        "Yulong Wu",
+        "Menghong Xie",
+        "Yang Ju",
+        "Tao Wang",
+        "Siyuan Chen",
+        "Chen Ma",
+        "Keqi Ye",
+        "Zihao Yang",
+        "LiZhe Chen",
+        "Jian Chen",
+        "Jietao Chen",
+        "Lihao Zheng",
+        "Yunxin Tai",
+        "Yanjun Wei",
+        "Sheng Xu",
+        "Muzi Wang",
+        "Jiadong Lin",
+        "Wenda Shi",
+        "Xudong Han",
+        "Chen Yang",
+        "Chunhui Wen",
+        "Ruiyi Zhao",
+        "Ruixiang Wang",
+        "Zhen Yang",
+        "Ruixin Wu",
+        "Fengkai Liu",
+        "Chengkun Li",
+        "Kecheng Li",
+        "Ruixin Jin",
+        "Guiliang Liu",
+        "Kui Jia"
+      ],
+      "score": 4,
+      "versioned_id": "2612.18550v1",
+      "figure": {
+        "path": "./data/2026-12-15/figures/2612.18550.webp",
+        "caption": "Figure 34: RoboSynChallenge tasks on hardware and in simulation, reproduced from Zhao et al. [114, Fig. 3]. For image credits, see Appendix D."
+      },
+      "code_url": "https://github.com/DexForce/EmbodiChain",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.18550"
+    },
+    {
+      "title": "Σ-0：从任意演示中学习人形机器人灵巧全身操作",
+      "summary": "人形机器人演示数据来源多样，但现有接口往往把演示与采集方式绑定，导致跨系统数据难以直接汇总。Σ-0 改为学习由前向运动学或人体动作追踪得到的“已实现几何”，即头部、根部和腕部位姿以及十个指尖位置，并用统一全身控制器执行。在三个本地 G1 任务上，加入人体演示和第二种遥操作来源后，分布内平均成功率从 53.3% 提升到 83.3%，对初始遥操作数据池中未见物体的成功率从 8.3% 提升到 61.7%；完全用公开演示训练的策略在五个评估任务上达到 65%–100% 成功率。",
+      "lede": "Σ-0 用统一的几何标签和全身控制器，把人形机器人遥操作、人体动作捕捉与公开演示汇集起来，并在 G1 任务上验证了跨来源复用。",
+      "tags": [
+        "人形机器人",
+        "灵巧操作",
+        "演示学习"
+      ],
+      "sections": {
+        "background": "人形机器人演示可来自不同全身控制器下的遥操作、可穿戴人体动作捕捉和公开在线数据集。现有接口把每条演示绑定到采集方式：UMI 这类硬件匹配的几何接口要求机器人复现采集夹爪和腕部相机，SONIC 的运动令牌则绑定源机器人—控制器配置，配置变化后需反复适配。这限制了跨系统直接汇集演示，也增加了数据复用成本。",
+        "conclusion": "Σ-0 表明，灵巧全身演示可以在不匹配硬件或控制器的情况下跨采集系统复用。在三个本地 G1 任务上，加入人体演示和第二种遥操作来源后，分布内平均成功率由 53.3% 升至 83.3%，对初始遥操作数据池中未见物体的成功率由 8.3% 升至 61.7%。完全用公开演示训练的策略在五个评估任务上达到 65%–100% 成功率，其中包括一个更长分拣序列的第一阶段。这些结果限于材料报告的 G1 任务和评估设定。",
+        "method": "输入是从实测状态经前向运动学计算，或由人体动作追踪得到的已实现几何标签，包括头部、根部和腕部位姿以及十个指尖位置。每个数据源只需提供这些标签，无需匹配硬件，也不必把数据转换到某个控制器的动作空间。为弥补这类标签的信息损失，Σ-0 在指尖实际作用于场景的位置施加监督，并在推理和追踪延迟下连续执行预测的动作块。所有任务和来源共用同一个全身控制器。已验证的改进来自加入人体演示和第二种遥操作来源后，分布内及未见物体上的成功率提升。",
+        "takeaways": "若机器人团队拥有多种来源的演示，例如遥操作、人体动作捕捉和公开数据，Σ-0 的几何标签接口可降低跨系统汇集数据的门槛。部署需要能提供头部、根部和腕部位姿及十个指尖位置的机器人状态或人体追踪数据，并配合统一的全身控制器。材料尚未验证跨不同机器人平台、更多任务和真实长期运行的泛化，距离真机部署仍需补充这些条件下的测试。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Σ-0：从任意演示中学习人形机器人灵巧全身操作",
+          "summary": "人形机器人演示数据来源多样，但现有接口往往把演示与采集方式绑定，导致跨系统数据难以直接汇总。Σ-0 改为学习由前向运动学或人体动作追踪得到的“已实现几何”，即头部、根部和腕部位姿以及十个指尖位置，并用统一全身控制器执行。在三个本地 G1 任务上，加入人体演示和第二种遥操作来源后，分布内平均成功率从 53.3% 提升到 83.3%，对初始遥操作数据池中未见物体的成功率从 8.3% 提升到 61.7%；完全用公开演示训练的策略在五个评估任务上达到 65%–100% 成功率。",
+          "lede": "Σ-0 用统一的几何标签和全身控制器，把人形机器人遥操作、人体动作捕捉与公开演示汇集起来，并在 G1 任务上验证了跨来源复用。",
+          "tags": [
+            "人形机器人",
+            "灵巧操作",
+            "演示学习"
+          ],
+          "sections": {
+            "background": "人形机器人演示可来自不同全身控制器下的遥操作、可穿戴人体动作捕捉和公开在线数据集。现有接口把每条演示绑定到采集方式：UMI 这类硬件匹配的几何接口要求机器人复现采集夹爪和腕部相机，SONIC 的运动令牌则绑定源机器人—控制器配置，配置变化后需反复适配。这限制了跨系统直接汇集演示，也增加了数据复用成本。",
+            "conclusion": "Σ-0 表明，灵巧全身演示可以在不匹配硬件或控制器的情况下跨采集系统复用。在三个本地 G1 任务上，加入人体演示和第二种遥操作来源后，分布内平均成功率由 53.3% 升至 83.3%，对初始遥操作数据池中未见物体的成功率由 8.3% 升至 61.7%。完全用公开演示训练的策略在五个评估任务上达到 65%–100% 成功率，其中包括一个更长分拣序列的第一阶段。这些结果限于材料报告的 G1 任务和评估设定。",
+            "method": "输入是从实测状态经前向运动学计算，或由人体动作追踪得到的已实现几何标签，包括头部、根部和腕部位姿以及十个指尖位置。每个数据源只需提供这些标签，无需匹配硬件，也不必把数据转换到某个控制器的动作空间。为弥补这类标签的信息损失，Σ-0 在指尖实际作用于场景的位置施加监督，并在推理和追踪延迟下连续执行预测的动作块。所有任务和来源共用同一个全身控制器。已验证的改进来自加入人体演示和第二种遥操作来源后，分布内及未见物体上的成功率提升。",
+            "takeaways": "若机器人团队拥有多种来源的演示，例如遥操作、人体动作捕捉和公开数据，Σ-0 的几何标签接口可降低跨系统汇集数据的门槛。部署需要能提供头部、根部和腕部位姿及十个指尖位置的机器人状态或人体追踪数据，并配合统一的全身控制器。材料尚未验证跨不同机器人平台、更多任务和真实长期运行的泛化，距离真机部署仍需补充这些条件下的测试。"
+          }
+        },
+        "en": {
+          "title": "Σ-0: Learning Humanoid Dexterous Whole-Body Manipulation from Any Demonstration",
+          "summary": "Humanoid demonstrations come from diverse sources, but existing interfaces often tie each demonstration to how it was collected, limiting direct pooling across systems. Σ-0 instead learns from achieved geometry—head, root, and wrist poses plus ten fingertip positions—computed by forward kinematics or human motion tracking, and executes with one whole-body controller. On three local G1 tasks, adding human demonstrations and a second teleoperation source raised mean success from 53.3% to 83.3% in distribution and from 8.3% to 61.7% on objects unseen in the initial teleoperation pool. Policies trained entirely on public demonstrations achieved 65–100% success across five evaluated tasks.",
+          "lede": "Σ-0 pools humanoid teleoperation, human motion capture, and public demonstrations through a shared geometric-label interface and one whole-body controller, with validation on G1 tasks.",
+          "tags": [
+            "humanoid robots",
+            "dexterous manipulation",
+            "learning from demonstration"
+          ],
+          "sections": {
+            "background": "Humanoid demonstrations can come from teleoperation through different whole-body controllers, wearable human motion capture, and public online datasets. Existing interfaces tie each demonstration to its collection method: hardware-matched geometric interfaces such as UMI require the robot to replicate the capture gripper and wrist camera, while controller-native interfaces such as SONIC's motion tokens are tied to their source robot-controller configuration and require frequent re-adaptation when that configuration changes. This limits direct pooling of demonstrations across systems and raises the cost of reusing data.",
+            "conclusion": "Σ-0 shows that dexterous whole-body demonstrations can be reused across collection systems without matching hardware or controllers. On three local G1 tasks, adding human demonstrations and a second teleoperation source raised mean success from 53.3% to 83.3% in distribution and from 8.3% to 61.7% on objects unseen in the initial teleoperation pool. Policies trained entirely on public demonstrations achieved 65–100% success across five evaluated tasks, including the first stage of a longer sorting sequence. These results are limited to the G1 tasks and evaluation settings reported in the material.",
+            "method": "The input is achieved-geometry labels computed from measured states by forward kinematics or from human motion tracking, covering head, root, and wrist poses and ten fingertip positions. Each source provides these labels without matching hardware or converting data into a controller's action space. To compensate for the information loss in such labels, Σ-0 supervises fingertips where they act in the scene and executes predicted chunks continuously under inference and tracking delays. One whole-body controller is shared across all tasks and sources. The verified improvement comes from adding human demonstrations and a second teleoperation source, which raised success both in distribution and on unseen objects.",
+            "takeaways": "If a robot team has demonstrations from multiple sources, such as teleoperation, human motion capture, and public data, Σ-0's geometric-label interface can lower the barrier to pooling data across systems. Deployment requires robot state or human tracking data that provides head, root, and wrist poses plus ten fingertip positions, together with a unified whole-body controller. The material has not verified generalization across different robot platforms, more tasks, or long-term real-world operation, so these conditions still need testing before real-robot deployment."
+          }
+        }
+      },
+      "id": "2612.18396",
+      "original_title": "$Σ$-0: Learning Humanoid Dexterous Whole-Body Manipulation from Any Demonstration",
+      "original_summary": "Humanoid demonstrations now come from diverse sources, including teleoperation through different whole-body controllers, wearable human motion capture, and public online datasets. However, existing interfaces tie each demonstration to how it was collected: hardware-matched geometric interfaces such as UMI transfer across robots only when the capture gripper and wrist camera are replicated on the robot, while controller-native interfaces such as SONIC's motion tokens are tied to their source robot-controller configuration and require frequent re-adaptation as that configuration changes. This limits direct pooling of demonstrations across systems. To address this limitation, we present $Σ$-0, which learns from achieved geometry: head, root, and wrist poses and ten fingertip positions, computed from measured states by forward kinematics or from human motion tracking. Each source provides these labels without matching hardware or converting data into a controller's action space. To make such lossy labels sufficient, $Σ$-0 supervises fingertips where they act in the scene and executes predicted chunks continuously under inference and tracking delays, using one whole-body controller fixed across all tasks and sources. On three local G1 tasks, adding human demonstrations and a second teleoperation source raises mean success from 53.3% to 83.3% in distribution and from 8.3% to 61.7% on objects unseen in the initial teleoperation pool. Policies trained entirely on public demonstrations achieve 65-100% success across five evaluated tasks, including the first stage of a longer sorting sequence. These results show that dexterous whole-body demonstrations can be reused across collection systems without matching hardware or controllers.",
+      "url": "https://arxiv.org/abs/2612.18396v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-11T12:01:04+00:00",
+      "authors": [
+        "Sheng Yin",
+        "Rui Li",
+        "Jiabao Tang",
+        "Yingzhu Wang",
+        "Hanfang Liang",
+        "Qingyao Xu",
+        "Zibo Zhou",
+        "Jiayue Du",
+        "Weixin Li",
+        "Yue Hu",
+        "Yunhong Wang",
+        "Siheng Chen"
+      ],
+      "score": 4,
+      "versioned_id": "2612.18396v1",
+      "figure": {
+        "path": "./data/2026-12-15/figures/2612.18396.webp",
+        "caption": "Figure 2: Overview of Σ-0. Stage 1: every source is converted to achieved geometry 𝐫t (head, root, and wrist poses with wrist-local fingertips) by forward kinematics of measured states or by human tracking; images from external robot setups are aligned to our head-camera view. Stage 2: an ACT-style policy with a frozen V-JEPA encoder predicts a 100-step geometric chunk from the current head image and geometric state. Scene-space fingertip supervision couples wrist and hand predictions, with fivefold weighting around grasp and release transitions. Stage 3: one fixed fine-tuned ScaleBFM controller tracks the body references and hand IK tracks the fingertips; progress-aware chunk execution maintains chunk continuity via delay-aware matching and blending, increasing the minimum execution fraction when progress stalls."
+      },
+      "code_url": null,
+      "project_url": "https://shengyin1224.github.io/sigma0-humanoid/",
+      "pdf_url": "https://arxiv.org/pdf/2612.18396"
+    },
+    {
+      "title": "从练习到恢复，从学习到练习：通过实到仿练习实现装配恢复的递归自我改进",
+      "summary": "精密装配中，即使视觉观察显示成功，零件仍可能倾斜或未完全就位。学习恢复需要能够捕捉这些物理失败并适应机器人能力变化的练习。我们提出 RePract，一个实到仿再到实的框架，将恢复技能学习与自适应练习生成相结合。从冻结的标称装配程序出发，RePract 使用激光检测识别几何偏差并收集部署失败记录。这些记录指导选择仿真模型，使其推演能够复现观察到的失败类别。在所选模型中从扰动布局执行标称程序可生成恢复状态，练习优先选择当前恢复程序无法解决的状态。独立的编码智能体改进候选恢复程序，并由留出的仿真状态选择下一轮程序。随后 RePract 更新练习生成器：仿真中的恢复增益与相应部署失败的减少共同指导仿真模型采样，而剩余失败频率决定练习分配。这一“练习以恢复、学习以练习”的循环将恢复改进与后续学习所用经验的适应连接起来。在六个精密装配任务上，RePract 在从 Isaac Sim 到 MuJoCo 的仿到仿评估中达到 71.7% 的成功率，最强基线为 52.3%。在实体机器人上，一轮恢复练习在齿轮啮合插入任务上达到 8/10 成功，在双轴盖装配任务上达到 10/10 成功。",
+      "lede": "RePract 通过“练习以恢复、学习以练习”的递归循环，让机器人从真实失败中生成仿真练习，再改进恢复程序。",
+      "tags": [
+        "机器人装配",
+        "恢复学习",
+        "实到仿再到实"
+      ],
+      "sections": {
+        "background": "精密装配中，视觉上看似成功的操作仍可能留下倾斜或部分就位的零件，这类物理失败难以仅靠视觉发现。要让机器人学会恢复，需要能复现这些失败并随机器人能力变化而调整的练习环境，而现有方法往往缺少这种练习与恢复学习之间的闭环。",
+        "conclusion": "在六个精密装配任务上，RePract 在从 Isaac Sim 到 MuJoCo 的仿到仿评估中取得 71.7% 的成功率，最强基线为 52.3%。在实体机器人上，一轮恢复练习在齿轮啮合插入任务上达到 8/10 成功，在双轴盖装配任务上达到 10/10 成功。这些结果限于材料报告的六个任务与设定。",
+        "method": "RePract 以冻结的标称装配程序和激光检测得到的几何偏差、部署失败记录为输入。它根据这些记录选择能复现相应失败类别的仿真模型，并在扰动布局下执行标称程序以生成恢复状态。练习优先选择当前恢复程序无法解决的状态，由独立编码智能体改进候选恢复程序，再用留出的仿真状态选出下一轮程序。随后，仿真恢复增益与部署失败减少共同指导仿真模型采样，剩余失败频率决定练习分配，从而形成递归循环。",
+        "takeaways": "若精密装配场景中存在可被激光检测捕捉的几何偏差和可记录的部署失败，RePract 的实到仿再到实循环可用于生成针对性的恢复练习。部署需要激光检测、可复现失败类别的仿真模型以及能执行标称程序的机器人平台。材料只报告了六个任务上的仿到仿与实体机器人结果，尚需在更多装配任务、不同机器人和长期部署中验证其泛化与稳定性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "从练习到恢复，从学习到练习：通过实到仿练习实现装配恢复的递归自我改进",
+          "summary": "精密装配中，即使视觉观察显示成功，零件仍可能倾斜或未完全就位。学习恢复需要能够捕捉这些物理失败并适应机器人能力变化的练习。我们提出 RePract，一个实到仿再到实的框架，将恢复技能学习与自适应练习生成相结合。从冻结的标称装配程序出发，RePract 使用激光检测识别几何偏差并收集部署失败记录。这些记录指导选择仿真模型，使其推演能够复现观察到的失败类别。在所选模型中从扰动布局执行标称程序可生成恢复状态，练习优先选择当前恢复程序无法解决的状态。独立的编码智能体改进候选恢复程序，并由留出的仿真状态选择下一轮程序。随后 RePract 更新练习生成器：仿真中的恢复增益与相应部署失败的减少共同指导仿真模型采样，而剩余失败频率决定练习分配。这一“练习以恢复、学习以练习”的循环将恢复改进与后续学习所用经验的适应连接起来。在六个精密装配任务上，RePract 在从 Isaac Sim 到 MuJoCo 的仿到仿评估中达到 71.7% 的成功率，最强基线为 52.3%。在实体机器人上，一轮恢复练习在齿轮啮合插入任务上达到 8/10 成功，在双轴盖装配任务上达到 10/10 成功。",
+          "lede": "RePract 通过“练习以恢复、学习以练习”的递归循环，让机器人从真实失败中生成仿真练习，再改进恢复程序。",
+          "tags": [
+            "机器人装配",
+            "恢复学习",
+            "实到仿再到实"
+          ],
+          "sections": {
+            "background": "精密装配中，视觉上看似成功的操作仍可能留下倾斜或部分就位的零件，这类物理失败难以仅靠视觉发现。要让机器人学会恢复，需要能复现这些失败并随机器人能力变化而调整的练习环境，而现有方法往往缺少这种练习与恢复学习之间的闭环。",
+            "conclusion": "在六个精密装配任务上，RePract 在从 Isaac Sim 到 MuJoCo 的仿到仿评估中取得 71.7% 的成功率，最强基线为 52.3%。在实体机器人上，一轮恢复练习在齿轮啮合插入任务上达到 8/10 成功，在双轴盖装配任务上达到 10/10 成功。这些结果限于材料报告的六个任务与设定。",
+            "method": "RePract 以冻结的标称装配程序和激光检测得到的几何偏差、部署失败记录为输入。它根据这些记录选择能复现相应失败类别的仿真模型，并在扰动布局下执行标称程序以生成恢复状态。练习优先选择当前恢复程序无法解决的状态，由独立编码智能体改进候选恢复程序，再用留出的仿真状态选出下一轮程序。随后，仿真恢复增益与部署失败减少共同指导仿真模型采样，剩余失败频率决定练习分配，从而形成递归循环。",
+            "takeaways": "若精密装配场景中存在可被激光检测捕捉的几何偏差和可记录的部署失败，RePract 的实到仿再到实循环可用于生成针对性的恢复练习。部署需要激光检测、可复现失败类别的仿真模型以及能执行标称程序的机器人平台。材料只报告了六个任务上的仿到仿与实体机器人结果，尚需在更多装配任务、不同机器人和长期部署中验证其泛化与稳定性。"
+          }
+        },
+        "en": {
+          "title": "Practice to Recover, Learn to Practice: Recursive Self-Improvement of Assembly Recovery through Real-to-Sim Practice",
+          "summary": "In precision assembly, parts can remain tilted or partially seated even when visual observations suggest success. Learning to recover requires practice that captures these physical failures and adapts to the robot's changing capabilities. We present RePract, a real-to-sim-to-real framework that couples recovery skill learning with adaptive practice generation. Starting from a frozen nominal assembly program, RePract uses laser inspection to identify geometric deviations and collect deployment failure records. These records guide the selection of simulation models whose rollouts reproduce the observed failure classes. Executing the nominal program from perturbed layouts in the selected models generates recovery states, with practice prioritizing those the current recovery program cannot solve. Independent coding agents refine candidate recovery programs, and held-out simulation states select the program for the next round. RePract then updates the practice generator: recovery gains in simulation and reductions in corresponding deployment failures jointly guide simulation model sampling, while remaining failure frequencies determine practice allocation. This practice-to-recover, learn-to-practice loop connects recovery improvement with adaptation of the experience used for subsequent learning. Across six precision assembly tasks, RePract achieves 71.7% success in sim-to-sim evaluation from Isaac Sim to MuJoCo, compared with 52.3% for the strongest baseline. On physical robots, one round of recovery practice achieves 8/10 successes on Gear Mesh Insertion and 10/10 on Dual-Shaft Cover Assembly.",
+          "lede": "RePract uses a recursive practice-to-recover, learn-to-practice loop to turn real failures into simulation practice and improve recovery programs.",
+          "tags": [
+            "robotic assembly",
+            "recovery learning",
+            "real-to-sim-to-real"
+          ],
+          "sections": {
+            "background": "In precision assembly, operations that appear successful visually can still leave parts tilted or partially seated, and such physical failures are difficult to detect from vision alone. Learning recovery requires practice that reproduces these failures and adapts as the robot's capabilities change, but existing approaches often lack a closed loop between practice and recovery learning.",
+            "conclusion": "Across six precision assembly tasks, RePract achieves 71.7% success in sim-to-sim evaluation from Isaac Sim to MuJoCo, compared with 52.3% for the strongest baseline. On physical robots, one round of recovery practice achieves 8/10 successes on Gear Mesh Insertion and 10/10 on Dual-Shaft Cover Assembly. These results are limited to the six tasks and settings reported in the material.",
+            "method": "RePract takes a frozen nominal assembly program, geometric deviations from laser inspection, and deployment failure records as input. It selects simulation models that reproduce the observed failure classes and executes the nominal program from perturbed layouts to generate recovery states. Practice prioritizes states that the current recovery program cannot solve, independent coding agents refine candidate recovery programs, and held-out simulation states select the program for the next round. Recovery gains in simulation and reductions in deployment failures then jointly guide simulation model sampling, while remaining failure frequencies determine practice allocation, forming a recursive loop.",
+            "takeaways": "If a precision assembly setting provides geometric deviations detectable by laser inspection and recordable deployment failures, RePract's real-to-sim-to-real loop can be used to generate targeted recovery practice. Deployment requires laser inspection, simulation models that reproduce failure classes, and a robot platform able to execute the nominal program. The material reports results only on six tasks in sim-to-sim and physical robot settings, so generalization and stability across more assembly tasks, different robots, and long-term deployment still require validation."
+          }
+        }
+      },
+      "id": "2612.18043",
+      "original_title": "Practice to Recover, Learn to Practice: Recursive Self-Improvement of Assembly Recovery through Real-to-Sim Practice",
+      "original_summary": "Precision assembly can leave parts tilted or partially seated even when visual observations suggest success. Learning to recover requires practice that captures these physical failures and adapts to the robot's changing capabilities. We present RePract, a real-to-sim-to-real framework that couples recovery skill learning with adaptive practice generation. Starting from a frozen nominal assembly program, RePract uses laser inspection to identify geometric deviations and collect deployment failure records. These records guide the selection of simulation models whose rollouts reproduce the observed failure classes. Executing the nominal program from perturbed layouts in the selected models generates recovery states, with practice prioritizing those the current recovery program cannot solve. Independent coding agents refine candidate recovery programs, and held-out simulation states select the program for the next round. RePract then updates the practice generator: recovery gains in simulation and reductions in corresponding deployment failures jointly guide simulation model sampling, while remaining failure frequencies determine practice allocation. This practice to recover, learn to practice loop connects recovery improvement with adaptation of the experience used for subsequent learning. Across six precision assembly tasks, RePract achieves 71.7% success in sim-to-sim evaluation from Isaac Sim to MuJoCo, compared with 52.3% for the strongest baseline. On physical robots, one round of recovery practice achieves 8/10 successes on Gear Mesh Insertion and 10/10 on Dual-Shaft Cover Assembly.",
+      "url": "https://arxiv.org/abs/2612.18043v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-11T06:42:45+00:00",
+      "authors": [
+        "Zhiling Chen",
+        "Jingzhan Ge",
+        "Guanxiang Jing",
+        "Ruimin Chen",
+        "Mohsen Imani",
+        "Farhad Imani"
+      ],
+      "score": 4,
+      "versioned_id": "2612.18043v1",
+      "figure": {
+        "path": "./data/2026-12-15/figures/2612.18043.webp",
+        "caption": "Figure 2: Overview of RePract. (1) A coding agent develops an initial assembly program in simulation built from workstation calibration and task-specific CAD models. (2) Real-world deployment provides RGB-D observations, laser measurements, robot trajectories, and assembly failure records. (3) We sample simulation models with different physical and sensing parameters, select models that match real-world failure classes, and run the frozen initial program from varied layouts to generate recovery scenes. (4) Independent coding agents improve recovery programs on selected practice states, and held-out simulation states select the program for the next round. (5) Practice credit guides simulation model sampling, residual failure counts set practice allocation, and parameter ranges are expanded when needed."
+      },
+      "code_url": null,
+      "project_url": "https://repract.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.18043"
+    },
+    {
+      "title": "CoGrow：面向长时程任务的智能体协同进化框架",
+      "summary": "针对长时程任务中高层规划器与底层控制器能力不匹配的问题，CoGrow 提出一种自进化框架，让规划器与控制器通过闭环任务执行协同进化。规划器被形式化为可执行的技能编排程序，由大型预训练模型组织技能；控制器则是遵循技能指令的动作策略。框架利用执行反馈定位瓶颈阶段，并通过针对性的在线强化学习改进控制器；当局部学习停滞且失败持续时，再细化规划器的编排程序，让受影响的控制器学习新技能。在 Minecraft、Craftax 和 RoboCasa 的长时程任务上，CoGrow 相对最强基线分别取得 9.3%、76.9% 和 21.4% 的相对提升。",
+      "lede": "CoGrow 让高层规划器与底层控制器在闭环执行中相互适应，在 Minecraft、Craftax 和 RoboCasa 上相对最强基线分别提升 9.3%、76.9% 和 21.4%。",
+      "tags": [
+        "长时程任务",
+        "智能体协同进化",
+        "机器人操作"
+      ],
+      "sections": {
+        "background": "长时程任务通常由大型预训练模型驱动的高层规划器拆解为技能，再调用底层控制器执行，控制器可以是专用深度模型、代码程序或工具。痛点在于规划器的技能拆解未必匹配控制器能力：技能过粗难以学习，过细则增加规划难度，导致规划与执行脱节。",
+        "conclusion": "CoGrow 通过闭环执行反馈让规划器与控制器相互适应、协同进化。在 Minecraft、Craftax 和 RoboCasa 的长时程任务上，相对最强基线分别取得 9.3%、76.9% 和 21.4% 的相对提升，说明该协同进化机制在多种环境中有效。",
+        "method": "输入是长时程任务及执行过程中产生的反馈。规划器被形式化为可执行的技能编排程序，由大型预训练模型组织技能并生成技能指令；控制器作为动作策略，按指令执行动作。框架利用执行反馈识别瓶颈阶段，对相关控制器进行针对性的在线强化学习。当局部学习停滞且失败持续时，细化规划器的编排程序，并让受影响的控制器学习新技能，从而形成规划与控制的协同进化闭环。",
+        "takeaways": "在需要多阶段技能组合的机器人场景中，例如 RoboCasa 这类家居操作环境，若具备可执行的任务编排程序和可在线更新的动作策略，CoGrow 的闭环反馈机制可用于定位并改进瓶颈技能。该方法依赖执行反馈和在线强化学习所需的交互数据与训练条件，规划器细化也依赖大型预训练模型。材料中的结果限于 Minecraft、Craftax 和 RoboCasa 的设定，距离真实机器人部署仍需验证真实传感噪声、安全约束和在线学习成本。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "CoGrow：面向长时程任务的智能体协同进化框架",
+          "summary": "针对长时程任务中高层规划器与底层控制器能力不匹配的问题，CoGrow 提出一种自进化框架，让规划器与控制器通过闭环任务执行协同进化。规划器被形式化为可执行的技能编排程序，由大型预训练模型组织技能；控制器则是遵循技能指令的动作策略。框架利用执行反馈定位瓶颈阶段，并通过针对性的在线强化学习改进控制器；当局部学习停滞且失败持续时，再细化规划器的编排程序，让受影响的控制器学习新技能。在 Minecraft、Craftax 和 RoboCasa 的长时程任务上，CoGrow 相对最强基线分别取得 9.3%、76.9% 和 21.4% 的相对提升。",
+          "lede": "CoGrow 让高层规划器与底层控制器在闭环执行中相互适应，在 Minecraft、Craftax 和 RoboCasa 上相对最强基线分别提升 9.3%、76.9% 和 21.4%。",
+          "tags": [
+            "长时程任务",
+            "智能体协同进化",
+            "机器人操作"
+          ],
+          "sections": {
+            "background": "长时程任务通常由大型预训练模型驱动的高层规划器拆解为技能，再调用底层控制器执行，控制器可以是专用深度模型、代码程序或工具。痛点在于规划器的技能拆解未必匹配控制器能力：技能过粗难以学习，过细则增加规划难度，导致规划与执行脱节。",
+            "conclusion": "CoGrow 通过闭环执行反馈让规划器与控制器相互适应、协同进化。在 Minecraft、Craftax 和 RoboCasa 的长时程任务上，相对最强基线分别取得 9.3%、76.9% 和 21.4% 的相对提升，说明该协同进化机制在多种环境中有效。",
+            "method": "输入是长时程任务及执行过程中产生的反馈。规划器被形式化为可执行的技能编排程序，由大型预训练模型组织技能并生成技能指令；控制器作为动作策略，按指令执行动作。框架利用执行反馈识别瓶颈阶段，对相关控制器进行针对性的在线强化学习。当局部学习停滞且失败持续时，细化规划器的编排程序，并让受影响的控制器学习新技能，从而形成规划与控制的协同进化闭环。",
+            "takeaways": "在需要多阶段技能组合的机器人场景中，例如 RoboCasa 这类家居操作环境，若具备可执行的任务编排程序和可在线更新的动作策略，CoGrow 的闭环反馈机制可用于定位并改进瓶颈技能。该方法依赖执行反馈和在线强化学习所需的交互数据与训练条件，规划器细化也依赖大型预训练模型。材料中的结果限于 Minecraft、Craftax 和 RoboCasa 的设定，距离真实机器人部署仍需验证真实传感噪声、安全约束和在线学习成本。"
+          }
+        },
+        "en": {
+          "title": "CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks",
+          "summary": "To address the mismatch between high-level planners and low-level controllers in long-horizon tasks, CoGrow introduces a self-evolving framework in which the planner and controller co-evolve through closed-loop task execution. The planner is formulated as an executable harness that uses a large pretrained model to organize skills, while the controller is an action policy that follows skill instructions. CoGrow uses execution feedback to identify bottleneck stages and improves controllers through targeted online reinforcement learning; when local learning plateaus and failures persist, the planner's harness is refined and affected controllers learn the new skills. Across long-horizon tasks in Minecraft, Craftax, and RoboCasa, CoGrow achieves relative gains of 9.3%, 76.9%, and 21.4%, respectively, against the strongest baselines.",
+          "lede": "CoGrow lets a high-level planner and low-level controller adapt to each other through closed-loop execution, achieving relative gains of 9.3%, 76.9%, and 21.4% over the strongest baselines on Minecraft, Craftax, and RoboCasa.",
+          "tags": [
+            "long-horizon tasks",
+            "agentic co-evolution",
+            "robot manipulation"
+          ],
+          "sections": {
+            "background": "Long-horizon tasks are often handled by a high-level planner powered by a large pretrained model, which decomposes a task into skills and invokes low-level controllers that may be specialized deep models, code programs, or tools. The pain point is that the planner's skill decomposition may not match controller capabilities: coarse skills are hard to learn, while overly fine skills increase planning difficulty, leaving planning and execution misaligned.",
+            "conclusion": "CoGrow lets the planner and controller adapt to each other and co-evolve through closed-loop execution feedback. On long-horizon tasks in Minecraft, Craftax, and RoboCasa, it achieves relative gains of 9.3%, 76.9%, and 21.4%, respectively, against the strongest baselines, indicating that the co-evolution mechanism is effective across diverse environments.",
+            "method": "The input is a long-horizon task together with feedback generated during execution. The planner is formulated as an executable skill-orchestration harness in which a large pretrained model organizes skills and produces skill instructions; the controller acts as an action policy that executes those instructions. The framework uses execution feedback to identify bottleneck stages and applies targeted online reinforcement learning to the relevant controllers. When local learning plateaus and failures persist, the planner's harness is refined and the affected controllers learn the new skills, forming a closed loop of planner-controller co-evolution.",
+            "takeaways": "In robotic scenarios that require composing multiple skills, such as the RoboCasa household manipulation environment, CoGrow's closed-loop feedback mechanism can be used to locate and improve bottleneck skills if an executable task harness and an online-updatable action policy are available. The method depends on execution feedback and the interaction data and training conditions required for online reinforcement learning, while harness refinement relies on a large pretrained model. The reported results are limited to the Minecraft, Craftax, and RoboCasa settings; deployment on real robots still requires validation of real sensor noise, safety constraints, and online learning cost."
+          }
+        }
+      },
+      "id": "2612.18192",
+      "original_title": "CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks",
+      "original_summary": "To solve long-horizon tasks, agentic approaches often leverage a high-level planner powered by a large pretrained model. The planner decomposes a task into skills and invokes low-level controllers to execute them. These controllers can be specialized deep models, code programs, or tools. However, the planner's skill decomposition may not match the capabilities of its controllers. Coarse skills can be difficult to learn, while overly fine skills increase planning difficulty. To this end, we introduce CoGrow, a self-evolving framework that collaboratively evolves the planner and controller through closed-loop task execution. Specifically, the planner is formulated as an executable harness that uses a large pretrained model to organize skills, while the controller is an action policy that follows skill instructions generated by the planner. CoGrow leverages execution feedback to identify bottleneck stages and improves the controllers through targeted online reinforcement learning. When local learning plateaus and failures persist, the planner's harness is refined, and the affected controllers learn the new skills. This process allows the planner and the controller to adapt to each other and collaboratively evolve. Across long-horizon tasks on a wide spectrum of environments including Minecraft, Craftax, and RoboCasa, CoGrow achieves relative gains of 9.3%, 76.9%, and 21.4%, respectively, against the strongest baselines. We hope that our work can provide a solid step towards agentic solutions where coding agents evolve together with parametric network learning. The project page is available at https://github.com/PKU-VaLuE-Lab/CoGrow",
+      "url": "https://arxiv.org/abs/2612.18192v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-11T09:10:49+00:00",
+      "authors": [
+        "Kaichen He",
+        "Siyuan Cao",
+        "Zihao Wang",
+        "Yitao Liang",
+        "Zilong Zheng",
+        "Yiwu Zhong"
+      ],
+      "score": 4,
+      "versioned_id": "2612.18192v1",
+      "figure": {
+        "path": "./data/2026-12-15/figures/2612.18192.webp",
+        "caption": "Figure 3: Experimental environments. (a) Resource gathering in Minecraft (Fan et al., 2022). (b) Exploration in Full Craftax (Matthews et al., 2024). (c) Tabletop manipulation in Language Table (Lynch et al., 2022). (d) Kitchen manipulation in RoboCasa (Nasiriany et al., 2024)."
+      },
+      "attention": {
+        "github_stars": 4,
+        "github_url": "https://github.com/pku-value-lab/cogrow"
+      },
+      "code_url": "https://github.com/PKU-VaLuE-Lab/CoGrow",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.18192"
+    }
+  ]
+}

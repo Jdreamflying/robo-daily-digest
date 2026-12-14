@@ -1,0 +1,375 @@
+{
+  "date": "2026-12-15",
+  "total_scanned": 3146,
+  "total_unique": 37,
+  "window_count": 213,
+  "window_hours": 48,
+  "cutoff": "2026-12-12T23:02:37.039609+00:00",
+  "window_end": "2026-12-14T23:02:37.039609+00:00",
+  "scored_count": 37,
+  "qualified_count": 13,
+  "event_duplicate_count": 6,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Vay 将远程驾驶汽车共享业务从拉斯维加斯扩展到奥斯汀",
+      "summary": "这家初创公司正把其无人驾驶汽车共享业务从拉斯维加斯扩展到奥斯汀。",
+      "lede": "Vay 把远程驾驶汽车共享业务从拉斯维加斯扩展到奥斯汀。",
+      "tags": [
+        "交通",
+        "无人驾驶出租车",
+        "Vay"
+      ],
+      "analysis": [
+        "Vay 宣布将其远程驾驶汽车共享服务从拉斯维加斯扩展到奥斯汀。",
+        "该服务由远程操作员驾驶车辆，而非完全自动驾驶。",
+        "此次扩张让奥斯汀用户也能使用这种无人驾驶汽车共享服务。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Vay 将远程驾驶汽车共享业务从拉斯维加斯扩展到奥斯汀",
+          "summary": "这家初创公司正把其无人驾驶汽车共享业务从拉斯维加斯扩展到奥斯汀。",
+          "lede": "Vay 把远程驾驶汽车共享业务从拉斯维加斯扩展到奥斯汀。",
+          "tags": [
+            "交通",
+            "无人驾驶出租车",
+            "Vay"
+          ],
+          "analysis": [
+            "Vay 宣布将其远程驾驶汽车共享服务从拉斯维加斯扩展到奥斯汀。",
+            "该服务由远程操作员驾驶车辆，而非完全自动驾驶。",
+            "此次扩张让奥斯汀用户也能使用这种无人驾驶汽车共享服务。"
+          ]
+        },
+        "en": {
+          "title": "Vay expands remotely driven car-sharing from Las Vegas to Austin",
+          "summary": "The startup is expanding its driverless car-sharing business beyond Las Vegas to Austin.",
+          "lede": "Vay is expanding its remotely driven car-sharing business from Las Vegas to Austin.",
+          "tags": [
+            "Transportation",
+            "robotaxis",
+            "Vay"
+          ],
+          "analysis": [
+            "Vay announced it is expanding its remotely driven car-sharing service from Las Vegas to Austin.",
+            "The service uses remote operators to drive the cars rather than full self-driving.",
+            "The expansion brings the driverless car-sharing service to Austin users."
+          ]
+        }
+      },
+      "id": "c1d5bed6f849559f5c2e49ea",
+      "original_title": "Vay is bringing its remotely driven cars to robotaxi country",
+      "original_summary": "The startup is expanding its driverless car-sharing business beyond Las Vegas to Austin.",
+      "url": "https://techcrunch.com/2026/12/14/vay-is-bringing-its-remotely-driven-cars-to-robotaxi-country",
+      "source": "TechCrunch Transportation",
+      "published": "2026-12-14T16:42:43+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-15/news_images/c1d5bed6f849559f5c2e49ea.webp",
+        "width": 1200,
+        "height": 800,
+        "source_url": "https://techcrunch.com/2026/12/14/vay-is-bringing-its-remotely-driven-cars-to-robotaxi-country/",
+        "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/Vay-x-Austin_1.jpg?resize=1200,800",
+        "alt": ""
+      }
+    },
+    {
+      "title": "DeepSeek 发布 v4.1-Flash-1214 模型",
+      "summary": "DeepSeek 推出名为 v4.1-Flash-1214 的新模型，目前公开信息只有名称和发布日期。",
+      "lede": "DeepSeek 发布 v4.1-Flash-1214 模型，公开信息目前只有名称和发布日期。",
+      "tags": [
+        "DeepSeek",
+        "人工智能模型",
+        "科技快讯"
+      ],
+      "analysis": [
+        "DeepSeek 发布了名为 v4.1-Flash-1214 的模型。",
+        "现有材料没有给出参数、性能或价格等细节，因此还无法判断它相比此前版本有哪些变化。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "DeepSeek 发布 v4.1-Flash-1214 模型",
+          "summary": "DeepSeek 推出名为 v4.1-Flash-1214 的新模型，目前公开信息只有名称和发布日期。",
+          "lede": "DeepSeek 发布 v4.1-Flash-1214 模型，公开信息目前只有名称和发布日期。",
+          "tags": [
+            "DeepSeek",
+            "人工智能模型",
+            "科技快讯"
+          ],
+          "analysis": [
+            "DeepSeek 发布了名为 v4.1-Flash-1214 的模型。",
+            "现有材料没有给出参数、性能或价格等细节，因此还无法判断它相比此前版本有哪些变化。"
+          ]
+        },
+        "en": {
+          "title": "DeepSeek Releases the v4.1-Flash-1214 Model",
+          "summary": "DeepSeek has released a model called v4.1-Flash-1214; the only public information so far is its name and release date.",
+          "lede": "DeepSeek has released the v4.1-Flash-1214 model, with only its name and release date made public so far.",
+          "tags": [
+            "DeepSeek",
+            "AI models",
+            "Tech brief"
+          ],
+          "analysis": [
+            "DeepSeek released a model named v4.1-Flash-1214.",
+            "The available material gives no details on size, performance, or pricing, so it is not yet possible to say how it differs from earlier versions."
+          ]
+        }
+      },
+      "id": "f7e4c71be154cc589de0cac0",
+      "original_title": "DeepSeek-v4.1-Flash-1214",
+      "original_summary": "",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates",
+      "source": "Hacker News",
+      "published": "2026-12-14T12:40:17+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 1749,
+        "comments": 758
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50889013",
+      "image": {
+        "path": "./data/2026-12-15/news_images/f7e4c71be154cc589de0cac0.webp",
+        "width": 1200,
+        "height": 638,
+        "source_url": "https://api-docs.deepseek.com/zh-cn/updates/",
+        "image_url": "https://api-docs.deepseek.com/zh-cn/img/deepseek-social-card.jpeg",
+        "alt": ""
+      }
+    },
+    {
+      "title": "Skydive 让 ChatGPT 实时查看并操作 Mac",
+      "summary": "Skydive 让 ChatGPT 实时查看并操作你的 Mac。你可以用文字或语音下达指令，并在它工作时进行引导。",
+      "lede": "Skydive 让 ChatGPT 实时查看并操作 Mac，用户可用文字或语音下达指令，并在它工作时进行引导。",
+      "tags": [
+        "产品",
+        "Mac",
+        "AI 助手"
+      ],
+      "analysis": [
+        "Skydive 发布了一款工具，让 ChatGPT 能实时查看并操作 Mac。",
+        "用户可以用文字或语音下达指令，并在它执行任务时进行引导。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Skydive 让 ChatGPT 实时查看并操作 Mac",
+          "summary": "Skydive 让 ChatGPT 实时查看并操作你的 Mac。你可以用文字或语音下达指令，并在它工作时进行引导。",
+          "lede": "Skydive 让 ChatGPT 实时查看并操作 Mac，用户可用文字或语音下达指令，并在它工作时进行引导。",
+          "tags": [
+            "产品",
+            "Mac",
+            "AI 助手"
+          ],
+          "analysis": [
+            "Skydive 发布了一款工具，让 ChatGPT 能实时查看并操作 Mac。",
+            "用户可以用文字或语音下达指令，并在它执行任务时进行引导。"
+          ]
+        },
+        "en": {
+          "title": "Skydive lets ChatGPT see and operate your Mac in real time",
+          "summary": "Skydive lets ChatGPT see and operate your Mac in real time. You can give it typed or voice instructions and guide it while it works.",
+          "lede": "Skydive lets ChatGPT see and operate your Mac in real time, with typed or voice instructions and guidance while it works.",
+          "tags": [
+            "Product",
+            "Mac",
+            "AI assistant"
+          ],
+          "analysis": [
+            "Skydive released a tool that lets ChatGPT see and operate a Mac in real time.",
+            "Users can give typed or voice instructions and guide it while it works."
+          ]
+        }
+      },
+      "id": "db0dc8bb8f48915592025c28",
+      "original_title": "Meet Skydive",
+      "original_summary": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
+      "url": "https://openai.com/index/meet-skydive",
+      "source": "OpenAI News",
+      "published": "2026-12-14T18:00:00+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "ai_frontier",
+      "image": {
+        "path": "./data/2026-12-15/news_images/db0dc8bb8f48915592025c28.webp",
+        "width": 1200,
+        "height": 722,
+        "source_url": "https://openai.com/index/meet-skydive/",
+        "image_url": "https://images.ctfassets.net/kftzwdyauwt9/kelmdpx32kKDJ1PzZTPnX/9521875fc7cd549bdc03e5a3707488ec/meet-skydive-filmstrip-desktop-light.png?w=3840&q=90&fm=webp",
+        "alt": "Previous models request a screenshot, receive it, act, then get a new screenshot. Skydive streams live video and audio continuously across three model actions."
+      }
+    },
+    {
+      "title": "DeepSeek-v4.1-Flash-1214 模型权重已发布",
+      "summary": "DeepSeek 发布了 v4.1-Flash-1214 版本的模型权重，可供下载使用。",
+      "lede": "DeepSeek 发布了 v4.1-Flash-1214 的模型权重。",
+      "tags": [
+        "DeepSeek",
+        "大模型",
+        "模型权重"
+      ],
+      "analysis": [
+        "DeepSeek 发布了 v4.1-Flash-1214 的模型权重。",
+        "目前公开的信息只有版本号和发布时间，没有给出参数量、性能数据或使用条件。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "DeepSeek-v4.1-Flash-1214 模型权重已发布",
+          "summary": "DeepSeek 发布了 v4.1-Flash-1214 版本的模型权重，可供下载使用。",
+          "lede": "DeepSeek 发布了 v4.1-Flash-1214 的模型权重。",
+          "tags": [
+            "DeepSeek",
+            "大模型",
+            "模型权重"
+          ],
+          "analysis": [
+            "DeepSeek 发布了 v4.1-Flash-1214 的模型权重。",
+            "目前公开的信息只有版本号和发布时间，没有给出参数量、性能数据或使用条件。"
+          ]
+        },
+        "en": {
+          "title": "DeepSeek-v4.1-Flash-1214 model weights released",
+          "summary": "DeepSeek has released the model weights for its v4.1-Flash-1214 version, making them available for download.",
+          "lede": "DeepSeek has released the model weights for v4.1-Flash-1214.",
+          "tags": [
+            "DeepSeek",
+            "large language model",
+            "model weights"
+          ],
+          "analysis": [
+            "DeepSeek released the model weights for v4.1-Flash-1214.",
+            "The available information gives only the version name and release time, with no parameter count, performance figures, or usage conditions."
+          ]
+        }
+      },
+      "id": "050531955e6e3c091bb9e209",
+      "original_title": "DeepSeek-v4.1-Flash-1214 weights are out",
+      "original_summary": "",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source": "Hacker News",
+      "published": "2026-12-14T12:06:02+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 76,
+        "comments": 18
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50888693"
+    },
+    {
+      "title": "Perplexity 以 350 亿美元估值融资，英伟达参投",
+      "summary": "Perplexity 转向企业级 AI 的策略正在见效。",
+      "lede": "Perplexity 以 350 亿美元估值完成融资，英伟达参投；材料称其企业级 AI 转型正在见效。",
+      "tags": [
+        "人工智能",
+        "Perplexity",
+        "英伟达"
+      ],
+      "analysis": [
+        "Perplexity 完成新一轮融资，估值达到 350 亿美元，英伟达参与投资。",
+        "材料称其转向企业级 AI 的策略正在见效，但未给出具体收入或客户数字。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Perplexity 以 350 亿美元估值融资，英伟达参投",
+          "summary": "Perplexity 转向企业级 AI 的策略正在见效。",
+          "lede": "Perplexity 以 350 亿美元估值完成融资，英伟达参投；材料称其企业级 AI 转型正在见效。",
+          "tags": [
+            "人工智能",
+            "Perplexity",
+            "英伟达"
+          ],
+          "analysis": [
+            "Perplexity 完成新一轮融资，估值达到 350 亿美元，英伟达参与投资。",
+            "材料称其转向企业级 AI 的策略正在见效，但未给出具体收入或客户数字。"
+          ]
+        },
+        "en": {
+          "title": "Perplexity raises at $35 billion valuation with Nvidia participating",
+          "summary": "Perplexity's pivot to enterprise AI is working.",
+          "lede": "Perplexity raised funding at a $35 billion valuation with Nvidia participating; the material says its enterprise AI pivot is working.",
+          "tags": [
+            "AI",
+            "Perplexity",
+            "Nvidia"
+          ],
+          "analysis": [
+            "Perplexity has raised a new round at a $35 billion valuation, with Nvidia taking part.",
+            "The material says its pivot to enterprise AI is working, but gives no specific revenue or customer figures."
+          ]
+        }
+      },
+      "id": "3d2aa9220e1a9c062738eeb6",
+      "original_title": "Perplexity raises at $35 billion valuation with participation from Nvidia",
+      "original_summary": "Perplexity's pivot to enterprise AI is working.",
+      "url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia",
+      "source": "TechCrunch AI",
+      "published": "2026-12-14T20:41:52+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "AI Hulud：一场针对 AI 智能体的实时恶意攻击正在扩散",
+      "summary": "一场名为 AI Hulud 的恶意攻击正在针对 AI 智能体传播。",
+      "lede": "一场名为 AI Hulud 的恶意攻击正在针对 AI 智能体传播。",
+      "tags": [
+        "AI 安全",
+        "恶意攻击",
+        "AI 智能体"
+      ],
+      "analysis": [
+        "有报道称，一场名为 AI Hulud 的恶意攻击正在针对 AI 智能体扩散。",
+        "目前没有公开的关键数字或影响范围数据，材料也未说明攻击的具体手法和受影响对象。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "AI Hulud：一场针对 AI 智能体的实时恶意攻击正在扩散",
+          "summary": "一场名为 AI Hulud 的恶意攻击正在针对 AI 智能体传播。",
+          "lede": "一场名为 AI Hulud 的恶意攻击正在针对 AI 智能体传播。",
+          "tags": [
+            "AI 安全",
+            "恶意攻击",
+            "AI 智能体"
+          ],
+          "analysis": [
+            "有报道称，一场名为 AI Hulud 的恶意攻击正在针对 AI 智能体扩散。",
+            "目前没有公开的关键数字或影响范围数据，材料也未说明攻击的具体手法和受影响对象。"
+          ]
+        },
+        "en": {
+          "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
+          "summary": "A malicious campaign called AI Hulud is spreading and targeting AI agents.",
+          "lede": "A malicious campaign called AI Hulud is spreading and targeting AI agents.",
+          "tags": [
+            "AI security",
+            "malicious campaign",
+            "AI agents"
+          ],
+          "analysis": [
+            "A malicious campaign called AI Hulud is reported to be spreading and targeting AI agents.",
+            "No key figures or scope of impact have been published, and the material does not describe the attack method or affected targets."
+          ]
+        }
+      },
+      "id": "d5827ccf0e7b05c35956f070",
+      "original_title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
+      "original_summary": "",
+      "url": "https://www.air.security/blog-posts/ai-hulud",
+      "source": "Hacker News",
+      "published": "2026-12-13T18:47:49+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 105,
+        "comments": 75
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50879674"
+    }
+  ]
+}

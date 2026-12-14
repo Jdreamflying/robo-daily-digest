@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-15",
+      "papers": {
+        "path": "./data/2026-12-15/papers.json",
+        "count": 8,
+        "total_scanned": 71,
+        "lead": "SHADOW：通过地形与接触梯度引导通用人形机器人控制"
+      },
+      "news": {
+        "path": "./data/2026-12-15/news.json",
+        "count": 6,
+        "total_scanned": 213,
+        "lead": "Vay 将远程驾驶汽车共享业务从拉斯维加斯扩展到奥斯汀"
+      },
+      "infographic": "./data/2026-12-15/infographic.png",
+      "infographic_en": "./data/2026-12-15/infographic.en.png"
+    },
+    {
       "date": "2026-12-14",
       "papers": {
         "path": "./data/2026-12-14/papers.json",
