@@ -11,8 +11,8 @@
       "news": {
         "path": "./data/2026-12-16/news.json",
         "count": 9,
-        "total_scanned": 255,
-        "lead": "Genesis 发布 v1.6.0：GPU 大型接触岛求解不再陡降，凸碰撞检测提速最高 30%"
+        "total_scanned": 289,
+        "lead": "Genesis 发布 v1.6.0：GPU 和 CPU 刚体求解器提速，凸碰撞检测快至 30%"
       },
       "infographic": "./data/2026-12-16/infographic.png",
       "infographic_en": "./data/2026-12-16/infographic.en.png"

@@ -6,11 +6,11 @@
     <description>机器人行业资讯与 arXiv 论文精选</description>
     <language>zh-CN</language>
     <item>
-      <title>2026-12-16 机器人资讯 | Genesis 发布 v1.6.0：GPU 大型接触岛求解不再陡降，凸碰撞检测提速最高 30%</title>
+      <title>2026-12-16 机器人资讯 | Genesis 发布 v1.6.0：GPU 和 CPU 刚体求解器提速，凸碰撞检测快至 30%</title>
       <link>https://jdreamflying.github.io/robo-daily-digest/news.html?date=2026-12-16</link>
       <guid isPermaLink="false">robo-daily-digest:2026-12-16:news</guid>
       <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
-      <description>从 255 条来源中精选 9 条。</description>
+      <description>从 289 条来源中精选 9 条。</description>
     </item>
     <item>
       <title>2026-12-16 机器人论文 | Thinker-RSI：面向人形机器人的自改进智能体框架</title>

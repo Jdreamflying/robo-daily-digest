@@ -1,59 +1,59 @@
 {
   "date": "2026-12-16",
-  "total_scanned": 3170,
-  "total_unique": 53,
-  "window_count": 255,
+  "total_scanned": 3193,
+  "total_unique": 69,
+  "window_count": 289,
   "window_hours": 48,
-  "cutoff": "2026-12-13T17:00:44.650683+00:00",
-  "window_end": "2026-12-15T17:00:44.650683+00:00",
-  "scored_count": 53,
-  "qualified_count": 18,
-  "event_duplicate_count": 4,
+  "cutoff": "2026-12-13T23:03:47.341324+00:00",
+  "window_end": "2026-12-15T23:03:47.341324+00:00",
+  "scored_count": 69,
+  "qualified_count": 29,
+  "event_duplicate_count": 5,
   "mode": "api",
   "items": [
     {
-      "title": "Genesis 发布 v1.6.0：GPU 大型接触岛求解不再陡降，凸碰撞检测提速最高 30%",
-      "summary": "Genesis v1.6.0 在 GPU 和 CPU 上提升了 Rigid 求解器性能：GPU 上大型接触岛的 Newton 约束求解不再出现性能陡降，凸碰撞检测最高快 30% 且 GJK 内存减半，CPU 上多接触的分支运动学树扩展性更好。该版本还加快了交互式场景重载和轨迹记录，并修复了碰撞检测、可微仿真、休眠、重置和检查点中的可靠性问题。",
-      "lede": "Genesis v1.6.0 发布，重点提升 GPU 和 CPU 上的 Rigid 求解器性能，并修复多项仿真可靠性问题。",
+      "title": "Genesis 发布 v1.6.0：GPU 和 CPU 刚体求解器提速，凸碰撞检测快至 30%",
+      "summary": "Genesis v1.6.0 提升了 GPU 和 CPU 上的刚体求解器性能：GPU 上大型接触岛的 Newton 约束求解不再出现性能骤降，凸碰撞检测快至 30% 且 GJK 内存减半，CPU 上多接触的分支运动学树扩展性更好；同时加快交互式场景重载和轨迹记录，并修复碰撞检测、可微仿真、休眠、重置和检查点等问题。",
+      "lede": "Genesis v1.6.0 发布，GPU 和 CPU 刚体求解器提速，凸碰撞检测快至 30%。",
       "tags": [
         "Genesis",
         "物理仿真",
-        "GPU 加速"
+        "机器人"
       ],
       "analysis": [
-        "Genesis 发布 v1.6.0，相比此前报道，GPU 上大型接触岛的 Newton 约束求解不再出现性能陡降。",
-        "凸碰撞检测最高提速 30%，GPU 上 GJK 碰撞器内存减半，CPU 上多接触的分支运动学树扩展性更好。",
-        "这些改动让大规模接触场景的仿真更快，同时修复了可微仿真、重置和检查点等可靠性问题。"
+        "Genesis 发布了 v1.6.0，重点提升 GPU 和 CPU 上的刚体求解器性能。",
+        "GPU 上凸碰撞检测快至 30%，GJK 碰撞器内存减半；大型接触岛的 Newton 约束求解不再出现性能骤降。",
+        "这些改动让多接触场景的仿真和交互式场景重载更快，同时修复了碰撞检测、可微仿真和重置等可靠性问题。"
       ],
       "i18n": {
         "zh": {
-          "title": "Genesis 发布 v1.6.0：GPU 大型接触岛求解不再陡降，凸碰撞检测提速最高 30%",
-          "summary": "Genesis v1.6.0 在 GPU 和 CPU 上提升了 Rigid 求解器性能：GPU 上大型接触岛的 Newton 约束求解不再出现性能陡降，凸碰撞检测最高快 30% 且 GJK 内存减半，CPU 上多接触的分支运动学树扩展性更好。该版本还加快了交互式场景重载和轨迹记录，并修复了碰撞检测、可微仿真、休眠、重置和检查点中的可靠性问题。",
-          "lede": "Genesis v1.6.0 发布，重点提升 GPU 和 CPU 上的 Rigid 求解器性能，并修复多项仿真可靠性问题。",
+          "title": "Genesis 发布 v1.6.0：GPU 和 CPU 刚体求解器提速，凸碰撞检测快至 30%",
+          "summary": "Genesis v1.6.0 提升了 GPU 和 CPU 上的刚体求解器性能：GPU 上大型接触岛的 Newton 约束求解不再出现性能骤降，凸碰撞检测快至 30% 且 GJK 内存减半，CPU 上多接触的分支运动学树扩展性更好；同时加快交互式场景重载和轨迹记录，并修复碰撞检测、可微仿真、休眠、重置和检查点等问题。",
+          "lede": "Genesis v1.6.0 发布，GPU 和 CPU 刚体求解器提速，凸碰撞检测快至 30%。",
           "tags": [
             "Genesis",
             "物理仿真",
-            "GPU 加速"
+            "机器人"
           ],
           "analysis": [
-            "Genesis 发布 v1.6.0，相比此前报道，GPU 上大型接触岛的 Newton 约束求解不再出现性能陡降。",
-            "凸碰撞检测最高提速 30%，GPU 上 GJK 碰撞器内存减半，CPU 上多接触的分支运动学树扩展性更好。",
-            "这些改动让大规模接触场景的仿真更快，同时修复了可微仿真、重置和检查点等可靠性问题。"
+            "Genesis 发布了 v1.6.0，重点提升 GPU 和 CPU 上的刚体求解器性能。",
+            "GPU 上凸碰撞检测快至 30%，GJK 碰撞器内存减半；大型接触岛的 Newton 约束求解不再出现性能骤降。",
+            "这些改动让多接触场景的仿真和交互式场景重载更快，同时修复了碰撞检测、可微仿真和重置等可靠性问题。"
           ]
         },
         "en": {
-          "title": "Genesis v1.6.0: No More Performance Cliff for Large Contact Islands on GPU, Convex Collision Detection Up to 30% Faster",
-          "summary": "Genesis v1.6.0 improves Rigid solver performance on GPU and CPU: the Newton constraint solver no longer hits a steep performance cliff on large contact islands on GPU, convex collision detection is up to 30% faster with half the GJK memory on GPU, and branched kinematic trees with many contacts scale better on CPU. The release also speeds up interactive scene reloads and trajectory recording, and fixes reliability issues in collision detection, differentiable simulation, hibernation, resets, and checkpoints.",
-          "lede": "Genesis v1.6.0 is out, focusing on faster Rigid solver performance on GPU and CPU and fixing several simulation reliability issues.",
+          "title": "Genesis v1.6.0 speeds up GPU and CPU rigid-body solvers, convex collision detection up to 30% faster",
+          "summary": "Genesis v1.6.0 improves rigid-body solver performance on GPU and CPU: the Newton constraint solver no longer hits a steep slowdown on large contact islands on GPU, convex collision detection is up to 30% faster with half the GJK memory, and branched kinematic trees with many contacts scale better on CPU. It also speeds up interactive scene reloads and trajectory recording, and fixes reliability issues in collision detection, differentiable simulation, hibernation, resets, and checkpoints.",
+          "lede": "Genesis v1.6.0 is out, with faster GPU and CPU rigid-body solvers and convex collision detection up to 30% faster.",
           "tags": [
             "Genesis",
             "physics simulation",
-            "GPU acceleration"
+            "robotics"
           ],
           "analysis": [
-            "Genesis released v1.6.0; compared with earlier reports, the Newton constraint solver no longer hits a steep performance cliff on large contact islands on GPU.",
-            "Convex collision detection is up to 30% faster, GJK collider memory on GPU is halved, and branched kinematic trees with many contacts scale better on CPU.",
-            "These changes make large contact-heavy scenes simulate faster while fixing reliability issues in differentiable simulation, resets, and checkpoints."
+            "Genesis released v1.6.0, focused on faster rigid-body solvers on GPU and CPU.",
+            "Convex collision detection on GPU is up to 30% faster with half the GJK memory, and the Newton constraint solver no longer hits a steep slowdown on large contact islands.",
+            "These changes make multi-contact simulation and interactive scene reloads faster, while fixing reliability issues in collision detection, differentiable simulation, and resets."
           ]
         }
       },
@@ -67,9 +67,8 @@
       "score": 4,
       "category": "robotics",
       "engagement": {
-        "github_stars": 30437
-      },
-      "new_progress": "Genesis 发布 v1.6.0，GPU 上大型接触岛求解不再出现性能陡降，凸碰撞检测提速最高 30% 且 GJK 内存减半，并修复多项可微仿真与重置问题。"
+        "github_stars": 30439
+      }
     },
     {
       "title": "Ash 用 8 GB 的 Jetson 驱动真实机械臂，技能在仿真中学会",
@@ -305,8 +304,8 @@
       "score": 3,
       "category": "ai_frontier",
       "engagement": {
-        "points": 141,
-        "comments": 129
+        "points": 146,
+        "comments": 137
       },
       "discussion_url": "https://news.ycombinator.com/item?id=50899093"
     },
@@ -366,172 +365,175 @@
       "score": 3,
       "category": "ai_frontier",
       "engagement": {
-        "points": 108,
-        "comments": 54
+        "points": 123,
+        "comments": 59
       },
       "discussion_url": "https://news.ycombinator.com/item?id=50899739"
     },
     {
-      "title": "NVIDIA 发布 Nemotron 3.5 Decision，让 AI 智能体更快、更准地做判断",
-      "summary": "AI 智能体每走一步都要做小判断：该用哪个工具、这个操作是否安全、检索到的段落是否相关。NVIDIA 推出 Nemotron 3.5 Decision，专门处理这类决策。",
-      "lede": "NVIDIA 推出 Nemotron 3.5 Decision，瞄准 AI 智能体每步都要做的小判断。",
+      "title": "Lyria 4 将音乐生成推进到共同制作阶段",
+      "summary": "Lyria 4 把音乐生成从一次性出歌扩展到共同制作，让用户参与创作过程。",
+      "lede": "Lyria 4 发布，把音乐生成从一次性出歌推进到共同制作。",
       "tags": [
-        "AI 智能体",
+        "Lyria 4",
+        "音乐生成",
+        "共同制作"
+      ],
+      "analysis": [
+        "Lyria 4 发布，定位从音乐生成转向共同制作。",
+        "与以往一次性生成不同，它让用户参与创作过程。",
+        "材料未给出具体数字或实际影响依据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Lyria 4 将音乐生成推进到共同制作阶段",
+          "summary": "Lyria 4 把音乐生成从一次性出歌扩展到共同制作，让用户参与创作过程。",
+          "lede": "Lyria 4 发布，把音乐生成从一次性出歌推进到共同制作。",
+          "tags": [
+            "Lyria 4",
+            "音乐生成",
+            "共同制作"
+          ],
+          "analysis": [
+            "Lyria 4 发布，定位从音乐生成转向共同制作。",
+            "与以往一次性生成不同，它让用户参与创作过程。",
+            "材料未给出具体数字或实际影响依据。"
+          ]
+        },
+        "en": {
+          "title": "Lyria 4 moves music generation into co-production",
+          "summary": "Lyria 4 expands music generation from one-shot output to co-production, letting users take part in the creative process.",
+          "lede": "Lyria 4 has launched, moving music generation from one-shot output to co-production.",
+          "tags": [
+            "Lyria 4",
+            "music generation",
+            "co-production"
+          ],
+          "analysis": [
+            "Lyria 4 has launched, shifting its focus from music generation to co-production.",
+            "Unlike earlier one-shot generation, it lets users take part in the creative process.",
+            "The material gives no specific figures or evidence of real-world impact."
+          ]
+        }
+      },
+      "id": "f32437f6f03eec581593db01",
+      "original_title": "Lyria 4: Evolving music generation into co-production",
+      "original_summary": "",
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production",
+      "source": "Google DeepMind Blog",
+      "published": "2026-12-15T18:01:30+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "NVIDIA 发布 Kumo-Labs 表格语言预测模型，让大语言模型具备表格上下文学习能力",
+      "summary": "NVIDIA 推出 Kumo-Labs 表格语言预测模型，把表格上下文学习引入大语言模型。",
+      "lede": "NVIDIA 发布 Kumo-Labs 表格语言预测模型，让大语言模型具备表格上下文学习能力。",
+      "tags": [
         "NVIDIA",
-        "大语言模型"
+        "大语言模型",
+        "表格数据"
       ],
       "analysis": [
-        "NVIDIA 发布了 Nemotron 3.5 Decision，用于 AI 智能体在每一步中做工具选择、安全判断和检索内容核实等决策。",
-        "材料未给出速度、准确率等具体数字，也未说明该模型是已上线还是处于试验阶段。",
-        "按 NVIDIA 的说法，这类决策模型面向智能体运行中的小判断环节，但材料没有提供实际效果依据。"
+        "NVIDIA 发布了 Kumo-Labs 表格语言预测模型。",
+        "该模型让大语言模型能够进行表格上下文学习，即从表格示例中直接学习规律。",
+        "摘要未给出关键数字或实际影响依据。"
       ],
       "i18n": {
         "zh": {
-          "title": "NVIDIA 发布 Nemotron 3.5 Decision，让 AI 智能体更快、更准地做判断",
-          "summary": "AI 智能体每走一步都要做小判断：该用哪个工具、这个操作是否安全、检索到的段落是否相关。NVIDIA 推出 Nemotron 3.5 Decision，专门处理这类决策。",
-          "lede": "NVIDIA 推出 Nemotron 3.5 Decision，瞄准 AI 智能体每步都要做的小判断。",
+          "title": "NVIDIA 发布 Kumo-Labs 表格语言预测模型，让大语言模型具备表格上下文学习能力",
+          "summary": "NVIDIA 推出 Kumo-Labs 表格语言预测模型，把表格上下文学习引入大语言模型。",
+          "lede": "NVIDIA 发布 Kumo-Labs 表格语言预测模型，让大语言模型具备表格上下文学习能力。",
           "tags": [
-            "AI 智能体",
             "NVIDIA",
-            "大语言模型"
+            "大语言模型",
+            "表格数据"
           ],
           "analysis": [
-            "NVIDIA 发布了 Nemotron 3.5 Decision，用于 AI 智能体在每一步中做工具选择、安全判断和检索内容核实等决策。",
-            "材料未给出速度、准确率等具体数字，也未说明该模型是已上线还是处于试验阶段。",
-            "按 NVIDIA 的说法，这类决策模型面向智能体运行中的小判断环节，但材料没有提供实际效果依据。"
+            "NVIDIA 发布了 Kumo-Labs 表格语言预测模型。",
+            "该模型让大语言模型能够进行表格上下文学习，即从表格示例中直接学习规律。",
+            "摘要未给出关键数字或实际影响依据。"
           ]
         },
         "en": {
-          "title": "NVIDIA Releases Nemotron 3.5 Decision to Help AI Agents Make Faster, More Accurate Calls",
-          "summary": "Every step an AI agent takes involves small judgment calls: which tool to use, whether an action is safe, and whether a retrieved passage is relevant. NVIDIA's Nemotron 3.5 Decision is aimed at these decisions.",
-          "lede": "NVIDIA's Nemotron 3.5 Decision targets the small judgment calls AI agents make at every step.",
+          "title": "NVIDIA Releases Kumo-Labs Tabular Language Prediction Model, Bringing Tabular In-Context Learning to LLMs",
+          "summary": "NVIDIA has released the Kumo-Labs tabular language prediction model, bringing tabular in-context learning to large language models.",
+          "lede": "NVIDIA has released the Kumo-Labs tabular language prediction model, bringing tabular in-context learning to large language models.",
           "tags": [
-            "AI Agents",
             "NVIDIA",
-            "Large Language Models"
+            "large language models",
+            "tabular data"
           ],
           "analysis": [
-            "NVIDIA released Nemotron 3.5 Decision for AI agents to handle step-level decisions such as tool choice, safety checks and verifying retrieved passages.",
-            "The material gives no speed or accuracy figures and does not say whether the model is available or still in testing.",
-            "NVIDIA frames the model as targeting small judgment calls in agent workflows, but the material provides no evidence of its real-world impact."
+            "NVIDIA released the Kumo-Labs tabular language prediction model.",
+            "The model lets large language models perform tabular in-context learning, meaning they can learn patterns directly from table examples.",
+            "The summary gives no key figures or evidence of practical impact."
           ]
         }
       },
-      "id": "aaad0062b6c5af23aa951960",
-      "original_title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
-      "original_summary": "Every step an AI agent takes comes with small judgment calls. Which tool should this step use? Is this action safe to run? Is this retrieved passage actually...",
-      "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents",
-      "source": "NVIDIA Technical Blog",
-      "published": "2026-12-15T16:00:00+00:00",
+      "id": "470c3da240f30e89a18916ad",
+      "original_title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+      "original_summary": "",
+      "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-15T18:00:53+00:00",
       "authors": [],
       "score": 3,
       "category": "ai_frontier"
     },
     {
-      "title": "研究聚焦构建稳健且适应特定领域的表格基础模型",
-      "summary": "一篇论文探讨如何让表格基础模型更稳健，并能适应不同领域的数据。",
-      "lede": "一篇论文探讨如何让表格基础模型更稳健，并能适应不同领域的数据。",
+      "title": "OpenAI 用 GPT-6 Cyber 评估 NGINX HTTP/2 漏洞，部分缺陷或比此前认为的更容易被利用",
+      "summary": "OpenAI 使用 GPT-6 Cyber 和动态怪异机器编程（dynamic weird machine programming）评估了一个 NGINX HTTP/2 漏洞。部分缺陷可能比此前认为的更容易被可靠利用。",
+      "lede": "OpenAI 用 GPT-6 Cyber 和动态怪异机器编程评估 NGINX HTTP/2 漏洞，认为部分缺陷可能比此前认为的更容易被可靠利用。",
       "tags": [
-        "表格基础模型",
-        "机器学习",
-        "领域适应"
+        "研究",
+        "网络安全",
+        "人工智能"
       ],
       "analysis": [
-        "该研究提出构建稳健且适应特定领域的表格基础模型。",
-        "摘要未提供关键数字或实际影响依据。"
+        "OpenAI 使用 GPT-6 Cyber 和动态怪异机器编程评估了一个 NGINX HTTP/2 漏洞。",
+        "材料称，部分缺陷可能比此前认为的更容易被可靠利用。",
+        "这一评估提示，相关漏洞的实际风险可能被低估。"
       ],
       "i18n": {
         "zh": {
-          "title": "研究聚焦构建稳健且适应特定领域的表格基础模型",
-          "summary": "一篇论文探讨如何让表格基础模型更稳健，并能适应不同领域的数据。",
-          "lede": "一篇论文探讨如何让表格基础模型更稳健，并能适应不同领域的数据。",
+          "title": "OpenAI 用 GPT-6 Cyber 评估 NGINX HTTP/2 漏洞，部分缺陷或比此前认为的更容易被利用",
+          "summary": "OpenAI 使用 GPT-6 Cyber 和动态怪异机器编程（dynamic weird machine programming）评估了一个 NGINX HTTP/2 漏洞。部分缺陷可能比此前认为的更容易被可靠利用。",
+          "lede": "OpenAI 用 GPT-6 Cyber 和动态怪异机器编程评估 NGINX HTTP/2 漏洞，认为部分缺陷可能比此前认为的更容易被可靠利用。",
           "tags": [
-            "表格基础模型",
-            "机器学习",
-            "领域适应"
+            "研究",
+            "网络安全",
+            "人工智能"
           ],
           "analysis": [
-            "该研究提出构建稳健且适应特定领域的表格基础模型。",
-            "摘要未提供关键数字或实际影响依据。"
+            "OpenAI 使用 GPT-6 Cyber 和动态怪异机器编程评估了一个 NGINX HTTP/2 漏洞。",
+            "材料称，部分缺陷可能比此前认为的更容易被可靠利用。",
+            "这一评估提示，相关漏洞的实际风险可能被低估。"
           ]
         },
         "en": {
-          "title": "Research focuses on building robust, domain-adapted tabular foundation models",
-          "summary": "A paper explores how to make tabular foundation models more robust and adaptable to data from different domains.",
-          "lede": "A paper explores how to make tabular foundation models more robust and adaptable to data from different domains.",
+          "title": "OpenAI Uses GPT-6 Cyber to Assess NGINX HTTP/2 Vulnerability; Some Flaws May Be More Reliably Exploitable Than Thought",
+          "summary": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
+          "lede": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability, finding that some flaws may be more reliably exploitable than previously thought.",
           "tags": [
-            "tabular foundation models",
-            "machine learning",
-            "domain adaptation"
+            "Research",
+            "Cybersecurity",
+            "Artificial Intelligence"
           ],
           "analysis": [
-            "The research proposes building robust and domain-adapted tabular foundation models.",
-            "The summary provides no key figures or evidence of practical impact."
+            "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability.",
+            "The material says some flaws may be more reliably exploitable than previously thought.",
+            "The assessment suggests the real-world risk of these flaws may be underestimated."
           ]
         }
       },
-      "id": "a83e276b86e03943633c2af1",
-      "original_title": "Building Robust and Domain-Adapted Tabular Foundation Models",
-      "original_summary": "",
-      "url": "https://huggingface.co/blog/ibm-research/rad-tfm",
-      "source": "Hugging Face Blog",
-      "published": "2026-12-15T15:13:08+00:00",
-      "authors": [],
-      "score": 3,
-      "category": "ai_frontier"
-    },
-    {
-      "title": "Phonon 开源三款文本转语音模型，体积从 12 MB 到 22 MB",
-      "summary": "Phonon 开源了三款文本转语音模型，体积在 12 MB 到 22 MB 之间。",
-      "lede": "Phonon 开源三款文本转语音模型，体积在 12 MB 到 22 MB 之间。",
-      "tags": [
-        "文本转语音",
-        "开源模型",
-        "轻量级"
-      ],
-      "analysis": [
-        "Phonon 开源了三款文本转语音模型。",
-        "这些模型的体积在 12 MB 到 22 MB 之间。",
-        "模型体积较小，便于在资源有限的设备上运行。"
-      ],
-      "i18n": {
-        "zh": {
-          "title": "Phonon 开源三款文本转语音模型，体积从 12 MB 到 22 MB",
-          "summary": "Phonon 开源了三款文本转语音模型，体积在 12 MB 到 22 MB 之间。",
-          "lede": "Phonon 开源三款文本转语音模型，体积在 12 MB 到 22 MB 之间。",
-          "tags": [
-            "文本转语音",
-            "开源模型",
-            "轻量级"
-          ],
-          "analysis": [
-            "Phonon 开源了三款文本转语音模型。",
-            "这些模型的体积在 12 MB 到 22 MB 之间。",
-            "模型体积较小，便于在资源有限的设备上运行。"
-          ]
-        },
-        "en": {
-          "title": "Phonon open-sources three text-to-speech models ranging from 12 MB to 22 MB",
-          "summary": "Phonon has open-sourced three text-to-speech models with sizes between 12 MB and 22 MB.",
-          "lede": "Phonon has open-sourced three text-to-speech models ranging from 12 MB to 22 MB.",
-          "tags": [
-            "text-to-speech",
-            "open-source models",
-            "lightweight"
-          ],
-          "analysis": [
-            "Phonon has open-sourced three text-to-speech models.",
-            "The models range in size from 12 MB to 22 MB.",
-            "Their small size makes them easier to run on devices with limited resources."
-          ]
-        }
-      },
-      "id": "b8d15c129b8995d54fb4d67d",
-      "original_title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
-      "original_summary": "",
-      "url": "https://huggingface.co/blog/phonon-small",
-      "source": "Hugging Face Blog",
-      "published": "2026-12-15T00:00:00+00:00",
+      "id": "e86aae62215a24bc76a7862c",
+      "original_title": "Dynamic Weird Machine Programming",
+      "original_summary": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming",
+      "source": "OpenAI News",
+      "published": "2026-12-15T18:00:00+00:00",
       "authors": [],
       "score": 3,
       "category": "ai_frontier"
