@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-16",
+      "papers": {
+        "path": "./data/2026-12-16/papers.json",
+        "count": 8,
+        "total_scanned": 87,
+        "lead": "Thinker-RSI：面向人形机器人的自改进智能体框架"
+      },
+      "news": {
+        "path": "./data/2026-12-16/news.json",
+        "count": 9,
+        "total_scanned": 255,
+        "lead": "Genesis 发布 v1.6.0：GPU 大型接触岛求解不再陡降，凸碰撞检测提速最高 30%"
+      },
+      "infographic": "./data/2026-12-16/infographic.png",
+      "infographic_en": "./data/2026-12-16/infographic.en.png"
+    },
+    {
       "date": "2026-12-15",
       "papers": {
         "path": "./data/2026-12-15/papers.json",

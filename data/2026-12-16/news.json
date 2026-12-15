@@ -1,0 +1,540 @@
+{
+  "date": "2026-12-16",
+  "total_scanned": 3170,
+  "total_unique": 53,
+  "window_count": 255,
+  "window_hours": 48,
+  "cutoff": "2026-12-13T17:00:44.650683+00:00",
+  "window_end": "2026-12-15T17:00:44.650683+00:00",
+  "scored_count": 53,
+  "qualified_count": 18,
+  "event_duplicate_count": 4,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Genesis 发布 v1.6.0：GPU 大型接触岛求解不再陡降，凸碰撞检测提速最高 30%",
+      "summary": "Genesis v1.6.0 在 GPU 和 CPU 上提升了 Rigid 求解器性能：GPU 上大型接触岛的 Newton 约束求解不再出现性能陡降，凸碰撞检测最高快 30% 且 GJK 内存减半，CPU 上多接触的分支运动学树扩展性更好。该版本还加快了交互式场景重载和轨迹记录，并修复了碰撞检测、可微仿真、休眠、重置和检查点中的可靠性问题。",
+      "lede": "Genesis v1.6.0 发布，重点提升 GPU 和 CPU 上的 Rigid 求解器性能，并修复多项仿真可靠性问题。",
+      "tags": [
+        "Genesis",
+        "物理仿真",
+        "GPU 加速"
+      ],
+      "analysis": [
+        "Genesis 发布 v1.6.0，相比此前报道，GPU 上大型接触岛的 Newton 约束求解不再出现性能陡降。",
+        "凸碰撞检测最高提速 30%，GPU 上 GJK 碰撞器内存减半，CPU 上多接触的分支运动学树扩展性更好。",
+        "这些改动让大规模接触场景的仿真更快，同时修复了可微仿真、重置和检查点等可靠性问题。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Genesis 发布 v1.6.0：GPU 大型接触岛求解不再陡降，凸碰撞检测提速最高 30%",
+          "summary": "Genesis v1.6.0 在 GPU 和 CPU 上提升了 Rigid 求解器性能：GPU 上大型接触岛的 Newton 约束求解不再出现性能陡降，凸碰撞检测最高快 30% 且 GJK 内存减半，CPU 上多接触的分支运动学树扩展性更好。该版本还加快了交互式场景重载和轨迹记录，并修复了碰撞检测、可微仿真、休眠、重置和检查点中的可靠性问题。",
+          "lede": "Genesis v1.6.0 发布，重点提升 GPU 和 CPU 上的 Rigid 求解器性能，并修复多项仿真可靠性问题。",
+          "tags": [
+            "Genesis",
+            "物理仿真",
+            "GPU 加速"
+          ],
+          "analysis": [
+            "Genesis 发布 v1.6.0，相比此前报道，GPU 上大型接触岛的 Newton 约束求解不再出现性能陡降。",
+            "凸碰撞检测最高提速 30%，GPU 上 GJK 碰撞器内存减半，CPU 上多接触的分支运动学树扩展性更好。",
+            "这些改动让大规模接触场景的仿真更快，同时修复了可微仿真、重置和检查点等可靠性问题。"
+          ]
+        },
+        "en": {
+          "title": "Genesis v1.6.0: No More Performance Cliff for Large Contact Islands on GPU, Convex Collision Detection Up to 30% Faster",
+          "summary": "Genesis v1.6.0 improves Rigid solver performance on GPU and CPU: the Newton constraint solver no longer hits a steep performance cliff on large contact islands on GPU, convex collision detection is up to 30% faster with half the GJK memory on GPU, and branched kinematic trees with many contacts scale better on CPU. The release also speeds up interactive scene reloads and trajectory recording, and fixes reliability issues in collision detection, differentiable simulation, hibernation, resets, and checkpoints.",
+          "lede": "Genesis v1.6.0 is out, focusing on faster Rigid solver performance on GPU and CPU and fixing several simulation reliability issues.",
+          "tags": [
+            "Genesis",
+            "physics simulation",
+            "GPU acceleration"
+          ],
+          "analysis": [
+            "Genesis released v1.6.0; compared with earlier reports, the Newton constraint solver no longer hits a steep performance cliff on large contact islands on GPU.",
+            "Convex collision detection is up to 30% faster, GJK collider memory on GPU is halved, and branched kinematic trees with many contacts scale better on CPU.",
+            "These changes make large contact-heavy scenes simulate faster while fixing reliability issues in differentiable simulation, resets, and checkpoints."
+          ]
+        }
+      },
+      "id": "a0d24d1712c3b03224794412",
+      "original_title": "Genesis v1.6.0",
+      "original_summary": "This release brings significant performance gains for the Rigid solver on both GPU and CPU. The Newton constraint solver no longer hits a steep performance cliff on large contact islands on GPU, convex collision detection is up to 30% faster with half the GJK memory on GPU, and branched kinematic trees with many contacts scale much better on CPU. It also speeds up interactive scene reloads and trajectory recording, alongside reliability fixes across collision detection, differentiable simulation, hibernation, resets, and checkpoints. Breaking / Changing [FEATURE] Add DiffuseSurface with static opacity modes and dynamic texture opacity overrides. (@duburcqa) (#4097) New Features Support per-environment contact queries via 'envs_idx' in 'get_contacts'. (@duburcqa) (#4089) Bug Fixes Fix warm-started MPR staying trapped on non-minimal contact normals. (@duburcqa) (#4083) Fix spurious deep contacts on grazing offset geoms under GJK collision. (@duburcqa) (#4080) Fix contact gradients of geoms resting nearly flat on a plane. (@duburcqa) (#4084) Fix missing and inaccurate gradients in differentiable rigid and implicit FEM solvers. (@duburcqa) (#4086) Fix rigid getters returning stale state after setters modify hibernated entities. (@Milotrince) (#4072) Fix hibernated entities not waking when child links move. (@duburcqa) (#4100, #4102) Fix partial resets affecting unrelated environments. (@duburcqa) (#4091) Fix runtime weld and screw constraints mismatching across resets and checkpoints. (@duburcqa) (#4092) Fix solver error flags lost on state restore or hidden by per-step partial resets on GPU. (@duburcqa) (#4100) Fix unnecessary GPU sync after single-environment setter calls. (@duburcqa) (#4076) Fix missing source asset provenance for MJCF meshes specified with relative paths. (@alelievr) (#4101) Miscellaneous Speed up rigid Newton solver for large contact islands on GPU. (@duburcqa) (#4078, #4079) Speed up rigid solver for branched kinematic trees with many contacts on CPU. (@duburcqa) (#4090) Speed up rigid steps by computing link net contact forces lazily. (@duburcqa) (#4089) Speed up rigid convex collision detection and halve GJK collider memory on GPU. (@duburcqa) (#4080) Speed up rigid broadphase on GPU. (@duburcqa) (#4077) Speed up interactive scene reloads and neutral self-collision filtering. (@duburcqa) (#4071) Speed up trajectory recording and reduce file size when updating model parameters. (@duburcqa) (#4093)",
+      "url": "https://github.com/Genesis-Embodied-AI/genesis-world/releases/tag/v1.6.0",
+      "source": "Genesis Releases",
+      "published": "2026-12-15T10:07:20+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "robotics",
+      "engagement": {
+        "github_stars": 30437
+      },
+      "new_progress": "Genesis 发布 v1.6.0，GPU 上大型接触岛求解不再出现性能陡降，凸碰撞检测提速最高 30% 且 GJK 内存减半，并修复多项可微仿真与重置问题。"
+    },
+    {
+      "title": "Ash 用 8 GB 的 Jetson 驱动真实机械臂，技能在仿真中学会",
+      "summary": "Ash 展示了用 8 GB 的 Jetson 设备驱动真实机械臂，机械臂的技能是在仿真环境中学会的。",
+      "lede": "Ash 展示了用 8 GB 的 Jetson 设备驱动真实机械臂，技能在仿真中学会。",
+      "tags": [
+        "机器人",
+        "仿真训练",
+        "Jetson"
+      ],
+      "analysis": [
+        "Ash 展示了用 8 GB 的 Jetson 设备驱动真实机械臂。",
+        "机械臂的技能是在仿真环境中学会的，再用于真实设备。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Ash 用 8 GB 的 Jetson 驱动真实机械臂，技能在仿真中学会",
+          "summary": "Ash 展示了用 8 GB 的 Jetson 设备驱动真实机械臂，机械臂的技能是在仿真环境中学会的。",
+          "lede": "Ash 展示了用 8 GB 的 Jetson 设备驱动真实机械臂，技能在仿真中学会。",
+          "tags": [
+            "机器人",
+            "仿真训练",
+            "Jetson"
+          ],
+          "analysis": [
+            "Ash 展示了用 8 GB 的 Jetson 设备驱动真实机械臂。",
+            "机械臂的技能是在仿真环境中学会的，再用于真实设备。"
+          ]
+        },
+        "en": {
+          "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+          "summary": "Ash demonstrated driving a real robot arm from an 8 GB Jetson device, with the arm's skills learned in simulation.",
+          "lede": "Ash demonstrated driving a real robot arm from an 8 GB Jetson device, with skills learned in simulation.",
+          "tags": [
+            "robotics",
+            "simulation training",
+            "Jetson"
+          ],
+          "analysis": [
+            "Ash demonstrated driving a real robot arm from an 8 GB Jetson device.",
+            "The arm's skills were learned in simulation and then used on the real device."
+          ]
+        }
+      },
+      "id": "b0322f4778df8572a9539599",
+      "original_title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+      "original_summary": "",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-15T15:47:52+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-16/news_images/b0322f4778df8572a9539599.webp",
+        "width": 1200,
+        "height": 630,
+        "source_url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+        "image_url": "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/B6XIdSgjxasvDx-HgSSHe.png",
+        "alt": ""
+      }
+    },
+    {
+      "title": "特斯拉FSD获欧盟放行，欧洲推广迈过监管门槛",
+      "summary": "欧盟国家投票广泛批准特斯拉的辅助驾驶技术后，特斯拉在X上表示软件“已准备就绪”，将在正式程序完成后开始推广。",
+      "lede": "欧盟国家投票批准特斯拉辅助驾驶技术，特斯拉称软件已准备就绪，待正式程序完成后开始推广。",
+      "tags": [
+        "电动车",
+        "政策",
+        "监管"
+      ],
+      "analysis": [
+        "欧盟国家投票广泛批准特斯拉的辅助驾驶技术，特斯拉随后在X上宣布软件“已准备就绪”。",
+        "推广将在正式程序完成后开始，具体时间尚未公布。",
+        "这一批准清除了监管障碍，使特斯拉更接近在欧盟全境推出该系统。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "特斯拉FSD获欧盟放行，欧洲推广迈过监管门槛",
+          "summary": "欧盟国家投票广泛批准特斯拉的辅助驾驶技术后，特斯拉在X上表示软件“已准备就绪”，将在正式程序完成后开始推广。",
+          "lede": "欧盟国家投票批准特斯拉辅助驾驶技术，特斯拉称软件已准备就绪，待正式程序完成后开始推广。",
+          "tags": [
+            "电动车",
+            "政策",
+            "监管"
+          ],
+          "analysis": [
+            "欧盟国家投票广泛批准特斯拉的辅助驾驶技术，特斯拉随后在X上宣布软件“已准备就绪”。",
+            "推广将在正式程序完成后开始，具体时间尚未公布。",
+            "这一批准清除了监管障碍，使特斯拉更接近在欧盟全境推出该系统。"
+          ]
+        },
+        "en": {
+          "title": "Tesla Gets EU Green Light for FSD Rollout in Europe",
+          "summary": "After EU countries voted to broadly approve Tesla's assisted driving technology, Tesla said on X that the software is \"ready to go\" and rollout will begin once formal procedures are completed.",
+          "lede": "EU countries voted to approve Tesla's assisted driving technology, and Tesla says the software is ready to go once formal procedures are completed.",
+          "tags": [
+            "Electric Cars",
+            "Policy",
+            "Regulation"
+          ],
+          "analysis": [
+            "EU countries voted to broadly approve Tesla's assisted driving technology, and Tesla then said on X that the software is \"ready to go.\"",
+            "Rollout will begin once formal procedures are completed; no date has been announced.",
+            "The approval clears a regulatory hurdle and brings Tesla closer to rolling the system out across the EU."
+          ]
+        }
+      },
+      "id": "8623b4bc31deda0d6f7c7d9d",
+      "original_title": "Tesla gets the green light for FSD rollout in Europe",
+      "original_summary": "Tesla's Assisted Driving system has secured European Union backing, clearing a regulatory hurdle that brings the vehicle maker closer to rolling it out across the bloc. After EU countries voted to broadly approve the assistive driving tech, Tesla announced on X that the software is \"ready to go,\" and that rollout will begin once formal […]",
+      "url": "https://www.theverge.com/transportation/1056326/tesla-assisted-driving-fsd-eu-approval-rollout",
+      "source": "The Verge Transportation",
+      "published": "2026-12-15T14:57:35+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-16/news_images/8623b4bc31deda0d6f7c7d9d.webp",
+        "width": 512,
+        "height": 512,
+        "source_url": "https://www.theverge.com/transportation/1056326/tesla-assisted-driving-fsd-eu-approval-rollout",
+        "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/author_profile_images/195820/JESSICA_WEATHERBED.0.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400",
+        "alt": "Jess Weatherbed"
+      }
+    },
+    {
+      "title": "TARSBOT 与 Aptiv 合作，计划年底前部署 100 台工业具身智能机器人",
+      "summary": "TARSBOT 称其 AWE 具身智能基础模型面向真实物理交互训练，并与 Aptiv 合作在智能工厂部署 A-Series 工业机器人。首批已进入真实产线，协议计划年底前完成 100 台部署，覆盖 8 类制造工艺和 33 个应用场景。",
+      "lede": "TARSBOT 称其 AWE 模型面向物理世界训练，并与 Aptiv 合作把工业具身智能机器人部署到真实产线。",
+      "tags": [
+        "基础模型",
+        "工厂自动化",
+        "具身智能"
+      ],
+      "analysis": [
+        "TARSBOT 发布了面向具身智能的通用基础模型 AWE，并宣布与 Aptiv 合作在真实工业环境中部署其 A-Series 工业具身智能机器人。",
+        "按双方协议，Aptiv 预计今年年底前完成 100 台部署，覆盖 8 类制造工艺和 33 个应用场景，首批已进入其智能工厂的真实产线。",
+        "TARSBOT 还称已与多家工业客户达成合作，预计到 2027 年工业具身智能机器人部署规模接近 1 万台；这些是计划目标，并非已完成数量。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "TARSBOT 与 Aptiv 合作，计划年底前部署 100 台工业具身智能机器人",
+          "summary": "TARSBOT 称其 AWE 具身智能基础模型面向真实物理交互训练，并与 Aptiv 合作在智能工厂部署 A-Series 工业机器人。首批已进入真实产线，协议计划年底前完成 100 台部署，覆盖 8 类制造工艺和 33 个应用场景。",
+          "lede": "TARSBOT 称其 AWE 模型面向物理世界训练，并与 Aptiv 合作把工业具身智能机器人部署到真实产线。",
+          "tags": [
+            "基础模型",
+            "工厂自动化",
+            "具身智能"
+          ],
+          "analysis": [
+            "TARSBOT 发布了面向具身智能的通用基础模型 AWE，并宣布与 Aptiv 合作在真实工业环境中部署其 A-Series 工业具身智能机器人。",
+            "按双方协议，Aptiv 预计今年年底前完成 100 台部署，覆盖 8 类制造工艺和 33 个应用场景，首批已进入其智能工厂的真实产线。",
+            "TARSBOT 还称已与多家工业客户达成合作，预计到 2027 年工业具身智能机器人部署规模接近 1 万台；这些是计划目标，并非已完成数量。"
+          ]
+        },
+        "en": {
+          "title": "TARSBOT and Aptiv Plan to Deploy 100 Industrial Embodied AI Robots by Year-End",
+          "summary": "TARSBOT says its AWE foundation model is trained for physical interaction and is working with Aptiv to deploy A-Series industrial embodied AI robots in smart factories. The first batch is already running on real production lines, and the agreement calls for 100 units by the end of this year across 8 manufacturing process categories and 33 application scenarios.",
+          "lede": "TARSBOT says its AWE model is trained for the physical world and is working with Aptiv to put industrial embodied AI robots on real production lines.",
+          "tags": [
+            "Foundation models",
+            "Factory automation",
+            "Embodied AI"
+          ],
+          "analysis": [
+            "TARSBOT released AWE, a general-purpose foundation model for embodied AI, and announced a collaboration with Aptiv to deploy its A-Series industrial embodied AI robots in real industrial settings.",
+            "Under the agreement, Aptiv expects to complete deployment of 100 units by the end of this year, covering 8 manufacturing process categories and 33 application scenarios; the first batch is already operating on real production lines at an Aptiv smart factory.",
+            "TARSBOT also says it has cooperation agreements with several industrial customers and expects deployments approaching 10,000 units by 2027; these are planned targets, not completed deployments."
+          ]
+        }
+      },
+      "id": "8ba9e3582c13b8190e0457ec",
+      "original_title": "How TARSBOT Is Moving Embodied AI From Demonstrations to Factory Floors",
+      "original_summary": "This article is brought to you by TARSBOT. For the past few years, embodied AI has often been discussed through high-profile demonstrations: humanoid robots performing on the stage, dexterous hands manipulating objects, or an embodied AI model learning household tasks. However, a more consequential transition is now underway elsewhere: on real production lines. TARSBOT contends that embodied intelligence will not mature merely by attaching a large language model (LLM) to a robot. Industrial deployment requires a different kind of foundation model — one trained for the physical world, not only for the information world. Based on this conviction, the team led by Dr. Ding Wenchao, co-founder and Chief Scientist of TARSBOT, developed AWE, or AI World Engine, TARSBOT’s general-purpose foundation model for embodied AI. This transition is also becoming commercial. TARSBOT and Aptiv are collaborating to deploy embodied AI robots in real industrial environments. Under their agreement, Aptiv expects to complete the deployment of 100-unit TARSBOT A-Series industrial embodied AI robots by the end of this year. These robots will cover 8 manufacturing process categories and 33 application scenarios, including flexible assembly, coordinated inspection, and production management. The first batch has already entered operation in real production-line environments at an Aptiv smart factory.From Information Intelligence to Physical Intelligence For embodied AI, intelligence cannot be separated from interaction. A trustworthy robot must perceive, decide, move, touch, and recover from error within a continuous perception–decision–action loop. This makes physical intelligence fundamentally different from information intelligence: it must learn not only representations of the world, but also the consequences of acting within it. A physical-world foundation model must therefore be constructed differently. It should be trained on large-scale records of interactions among humans, robots, tools, materials, and environments. It must natively integrate multiple modalities: vision, language, touch, proprioception, action, and eventually audio and other sensory streams. In this sense, AWE is designed not merely to “understand” the world, but to model how actions change it. Physical intelligence is fundamentally different from information intelligence: it must learn not only representations of the world, but also the consequences of acting within it. The objective is to create a general-purpose physical agent: a model that can observe a situation, infer intent, reason about constraints, select actions, and continuously self-correct through feedback. That means training on the full loop of perception, decision-making, motion, contact, and outcome. It also requires moving beyond the common approach of adapting an existing language model into a robot controller. For embodied AI, the model architecture itself must reflect physical interaction. This is why TARSBOT believes native training is essential. With sufficient real-world interaction data, it becomes possible to rethink the model’s internal mechanisms rather than inherit all assumptions of models built primarily for text. Attention, memory, temporal abstraction, uncertainty estimation, and control interfaces all need to be reconsidered for closed-loop physical work.The Role of Factories: High-value Tasks, Structured Environments Factories are among the most suitable environments for developing this capability. They provide high-value tasks, structured but diverse environments, measurable outcomes, and repeatable processes. They also expose robots to the practical difficulties that simulations often miss: deformable materials, line-speed pressure, lighting changes, and human collaboration. China’s manufacturing ecosystem is especially important for this phase of embodied AI. It offers a dense array of real-world production scenarios, suppliers, engineering talent, and rapid iteration cycles. TARSBOT and Aptiv plan to leverage these manufacturing environments to connect robotic systems with operational applications and establish a scalable industrial reference for expanding embodied AI across additional scenarios. TARSBOT has also reached cooperation agreements with several industrial customers, and expects deployments of its industrial embodied AI robots approaching 10,000-unit scale by 2027.The Next Bottleneck: Evaluation “As data and pretraining improve, evaluation may become the central bottleneck for embodied AI,” said Dr. Ding Wenchao. For language models, evaluation is imperfect but relatively mature, with public and internal benchmarks, user-feedback loops, and large-scale A/B testing. For embodied AI, evaluation is considerably harder. Public benchmarks are often small, narrow, tied to specific setups, and vulnerable to overfitting. A robot may perform well on a benchmark object set yet fail when material properties, lighting, or task sequencing change. The field also needs gold-standard benchmarks for evaluating embodied foundation models. These standards should evaluate not only task success, but also robustness, recovery, safety, sample efficiency, generalization, and the ability to improve from feedback. “As data and pretraining improve, evaluation may become the central bottleneck for embodied AI.” —Dr. Ding Wenchao, co-founder and Chief Scientist of TARSBOT TARSBOT expects evaluation to mature in stages. The first stage involves richer real-world task testing across industrial scenarios, where success criteria are tied to production outcomes rather than demonstration performance. The second stage is self-generative evaluation. If an embodied model includes a world model capable of predicting physical interaction, that model may also help evaluate candidate policies, detect likely failures, and generate difficult test cases. Such an evaluator will not be perfect — it may hallucinate or miss rare events — but with appropriate data and training loops, it could become an increasingly objective tool for accelerating model iteration. The final stage is a physical sandbox: large-scale, safety-bounded evaluation directly on deployed machines across real production environments. In this stage, the model’s capabilities can be tested against live operational variation, with guardrails that prevent unsafe behavior. This will likely become possible only when robots are deployed at scale and the data, monitoring, and feedback infrastructure are mature. TARSBOT expects to launch a solution centered on evaluation and standards by the end of 2026, to support more systematic testing of embodied AI models in real-world industrial settings.Embodied AI’s Real Test The future of embodied AI will not be determined by a single impressive demo. It will be decided by whether robots can perform economically useful work, reliably, repeatedly, and safely, while improving through real-world deployment. Commercialization and model development must proceed together. Real factories generate the data that foundation models need. Better models expand the range of tasks robots can perform. Better evaluation converts deployment feedback into faster iteration. Embodied AI is beginning to cross from the information world into the physical world. The next generation of foundation models will not merely answer questions. They will perceive, act, adapt, and create value in the real economy. AWE represents TARSBOT’s effort to build that bridge—from real-world applications to global deployment.",
+      "url": "https://spectrum.ieee.org/tarsbot-embodied-ai-factory-robots",
+      "source": "IEEE Spectrum Robotics",
+      "published": "2026-12-15T09:00:02+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics"
+    },
+    {
+      "title": "Alpöge、匿名作者与 Claude 的 Lean 证明通过验证",
+      "summary": "一项验证工作确认，Alpöge、匿名作者与 Claude 共同完成的 Lean 形式化证明已通过检查。",
+      "lede": "Alpöge、匿名作者与 Claude 的 Lean 证明通过验证。",
+      "tags": [
+        "Lean",
+        "形式化证明",
+        "验证"
+      ],
+      "analysis": [
+        "Alpöge、匿名作者与 Claude 的 Lean 证明已通过验证。",
+        "Lean 是一种用计算机检查数学证明的工具，这次验证确认了这些证明的检查结果。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Alpöge、匿名作者与 Claude 的 Lean 证明通过验证",
+          "summary": "一项验证工作确认，Alpöge、匿名作者与 Claude 共同完成的 Lean 形式化证明已通过检查。",
+          "lede": "Alpöge、匿名作者与 Claude 的 Lean 证明通过验证。",
+          "tags": [
+            "Lean",
+            "形式化证明",
+            "验证"
+          ],
+          "analysis": [
+            "Alpöge、匿名作者与 Claude 的 Lean 证明已通过验证。",
+            "Lean 是一种用计算机检查数学证明的工具，这次验证确认了这些证明的检查结果。"
+          ]
+        },
+        "en": {
+          "title": "Lean Proofs by Alpöge, an Anonymous Author and Claude Pass Verification",
+          "summary": "A verification effort confirms that Lean proofs produced by Alpöge, an anonymous author and Claude have passed checking.",
+          "lede": "Lean proofs by Alpöge, an anonymous author and Claude have passed verification.",
+          "tags": [
+            "Lean",
+            "formal proof",
+            "verification"
+          ],
+          "analysis": [
+            "Lean proofs by Alpöge, an anonymous author and Claude have passed verification.",
+            "Lean is a tool that uses computers to check mathematical proofs, and this verification confirms the result of that check."
+          ]
+        }
+      },
+      "id": "d40b1de74d36b53135026036",
+      "original_title": "Verification of the Alpöge–Anonymous–Claude Lean Proofs",
+      "original_summary": "",
+      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
+      "source": "Hacker News",
+      "published": "2026-12-15T00:05:28+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 141,
+        "comments": 129
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50899093"
+    },
+    {
+      "title": "巴西 Nubank 将为 AI 智能体提供 MCP 服务器",
+      "summary": "巴西数字银行 Nubank 宣布将提供 MCP 服务器，让 AI 智能体能够接入其服务。",
+      "lede": "巴西数字银行 Nubank 宣布将提供 MCP 服务器，让 AI 智能体能够接入其服务。",
+      "tags": [
+        "Nubank",
+        "AI 智能体",
+        "MCP"
+      ],
+      "analysis": [
+        "巴西数字银行 Nubank 宣布将提供 MCP 服务器，供 AI 智能体使用。",
+        "MCP 是一种让 AI 智能体连接外部工具和数据的通用接口。",
+        "这意味着 AI 智能体有望直接调用 Nubank 的服务，但具体上线时间和可用功能尚未公布。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "巴西 Nubank 将为 AI 智能体提供 MCP 服务器",
+          "summary": "巴西数字银行 Nubank 宣布将提供 MCP 服务器，让 AI 智能体能够接入其服务。",
+          "lede": "巴西数字银行 Nubank 宣布将提供 MCP 服务器，让 AI 智能体能够接入其服务。",
+          "tags": [
+            "Nubank",
+            "AI 智能体",
+            "MCP"
+          ],
+          "analysis": [
+            "巴西数字银行 Nubank 宣布将提供 MCP 服务器，供 AI 智能体使用。",
+            "MCP 是一种让 AI 智能体连接外部工具和数据的通用接口。",
+            "这意味着 AI 智能体有望直接调用 Nubank 的服务，但具体上线时间和可用功能尚未公布。"
+          ]
+        },
+        "en": {
+          "title": "Brazil's Nubank to provide an MCP server for AI agents",
+          "summary": "Brazilian digital bank Nubank says it will offer an MCP server so AI agents can connect to its services.",
+          "lede": "Brazilian digital bank Nubank says it will offer an MCP server so AI agents can connect to its services.",
+          "tags": [
+            "Nubank",
+            "AI agents",
+            "MCP"
+          ],
+          "analysis": [
+            "Brazilian digital bank Nubank announced it will provide an MCP server for AI agents.",
+            "MCP is a common interface that lets AI agents connect to outside tools and data.",
+            "This could let AI agents call Nubank's services directly, but no launch date or specific features have been announced."
+          ]
+        }
+      },
+      "id": "15dd2ae9f3a29928f99ff1f9",
+      "original_title": "Brazil's Nubank will provide an MCP server for AI agents",
+      "original_summary": "",
+      "url": "https://nu-mcp.nubank.com.br/?lang=en",
+      "source": "Hacker News",
+      "published": "2026-12-15T01:24:02+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 108,
+        "comments": 54
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50899739"
+    },
+    {
+      "title": "NVIDIA 发布 Nemotron 3.5 Decision，让 AI 智能体更快、更准地做判断",
+      "summary": "AI 智能体每走一步都要做小判断：该用哪个工具、这个操作是否安全、检索到的段落是否相关。NVIDIA 推出 Nemotron 3.5 Decision，专门处理这类决策。",
+      "lede": "NVIDIA 推出 Nemotron 3.5 Decision，瞄准 AI 智能体每步都要做的小判断。",
+      "tags": [
+        "AI 智能体",
+        "NVIDIA",
+        "大语言模型"
+      ],
+      "analysis": [
+        "NVIDIA 发布了 Nemotron 3.5 Decision，用于 AI 智能体在每一步中做工具选择、安全判断和检索内容核实等决策。",
+        "材料未给出速度、准确率等具体数字，也未说明该模型是已上线还是处于试验阶段。",
+        "按 NVIDIA 的说法，这类决策模型面向智能体运行中的小判断环节，但材料没有提供实际效果依据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "NVIDIA 发布 Nemotron 3.5 Decision，让 AI 智能体更快、更准地做判断",
+          "summary": "AI 智能体每走一步都要做小判断：该用哪个工具、这个操作是否安全、检索到的段落是否相关。NVIDIA 推出 Nemotron 3.5 Decision，专门处理这类决策。",
+          "lede": "NVIDIA 推出 Nemotron 3.5 Decision，瞄准 AI 智能体每步都要做的小判断。",
+          "tags": [
+            "AI 智能体",
+            "NVIDIA",
+            "大语言模型"
+          ],
+          "analysis": [
+            "NVIDIA 发布了 Nemotron 3.5 Decision，用于 AI 智能体在每一步中做工具选择、安全判断和检索内容核实等决策。",
+            "材料未给出速度、准确率等具体数字，也未说明该模型是已上线还是处于试验阶段。",
+            "按 NVIDIA 的说法，这类决策模型面向智能体运行中的小判断环节，但材料没有提供实际效果依据。"
+          ]
+        },
+        "en": {
+          "title": "NVIDIA Releases Nemotron 3.5 Decision to Help AI Agents Make Faster, More Accurate Calls",
+          "summary": "Every step an AI agent takes involves small judgment calls: which tool to use, whether an action is safe, and whether a retrieved passage is relevant. NVIDIA's Nemotron 3.5 Decision is aimed at these decisions.",
+          "lede": "NVIDIA's Nemotron 3.5 Decision targets the small judgment calls AI agents make at every step.",
+          "tags": [
+            "AI Agents",
+            "NVIDIA",
+            "Large Language Models"
+          ],
+          "analysis": [
+            "NVIDIA released Nemotron 3.5 Decision for AI agents to handle step-level decisions such as tool choice, safety checks and verifying retrieved passages.",
+            "The material gives no speed or accuracy figures and does not say whether the model is available or still in testing.",
+            "NVIDIA frames the model as targeting small judgment calls in agent workflows, but the material provides no evidence of its real-world impact."
+          ]
+        }
+      },
+      "id": "aaad0062b6c5af23aa951960",
+      "original_title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
+      "original_summary": "Every step an AI agent takes comes with small judgment calls. Which tool should this step use? Is this action safe to run? Is this retrieved passage actually...",
+      "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-15T16:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "研究聚焦构建稳健且适应特定领域的表格基础模型",
+      "summary": "一篇论文探讨如何让表格基础模型更稳健，并能适应不同领域的数据。",
+      "lede": "一篇论文探讨如何让表格基础模型更稳健，并能适应不同领域的数据。",
+      "tags": [
+        "表格基础模型",
+        "机器学习",
+        "领域适应"
+      ],
+      "analysis": [
+        "该研究提出构建稳健且适应特定领域的表格基础模型。",
+        "摘要未提供关键数字或实际影响依据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "研究聚焦构建稳健且适应特定领域的表格基础模型",
+          "summary": "一篇论文探讨如何让表格基础模型更稳健，并能适应不同领域的数据。",
+          "lede": "一篇论文探讨如何让表格基础模型更稳健，并能适应不同领域的数据。",
+          "tags": [
+            "表格基础模型",
+            "机器学习",
+            "领域适应"
+          ],
+          "analysis": [
+            "该研究提出构建稳健且适应特定领域的表格基础模型。",
+            "摘要未提供关键数字或实际影响依据。"
+          ]
+        },
+        "en": {
+          "title": "Research focuses on building robust, domain-adapted tabular foundation models",
+          "summary": "A paper explores how to make tabular foundation models more robust and adaptable to data from different domains.",
+          "lede": "A paper explores how to make tabular foundation models more robust and adaptable to data from different domains.",
+          "tags": [
+            "tabular foundation models",
+            "machine learning",
+            "domain adaptation"
+          ],
+          "analysis": [
+            "The research proposes building robust and domain-adapted tabular foundation models.",
+            "The summary provides no key figures or evidence of practical impact."
+          ]
+        }
+      },
+      "id": "a83e276b86e03943633c2af1",
+      "original_title": "Building Robust and Domain-Adapted Tabular Foundation Models",
+      "original_summary": "",
+      "url": "https://huggingface.co/blog/ibm-research/rad-tfm",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-15T15:13:08+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "Phonon 开源三款文本转语音模型，体积从 12 MB 到 22 MB",
+      "summary": "Phonon 开源了三款文本转语音模型，体积在 12 MB 到 22 MB 之间。",
+      "lede": "Phonon 开源三款文本转语音模型，体积在 12 MB 到 22 MB 之间。",
+      "tags": [
+        "文本转语音",
+        "开源模型",
+        "轻量级"
+      ],
+      "analysis": [
+        "Phonon 开源了三款文本转语音模型。",
+        "这些模型的体积在 12 MB 到 22 MB 之间。",
+        "模型体积较小，便于在资源有限的设备上运行。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Phonon 开源三款文本转语音模型，体积从 12 MB 到 22 MB",
+          "summary": "Phonon 开源了三款文本转语音模型，体积在 12 MB 到 22 MB 之间。",
+          "lede": "Phonon 开源三款文本转语音模型，体积在 12 MB 到 22 MB 之间。",
+          "tags": [
+            "文本转语音",
+            "开源模型",
+            "轻量级"
+          ],
+          "analysis": [
+            "Phonon 开源了三款文本转语音模型。",
+            "这些模型的体积在 12 MB 到 22 MB 之间。",
+            "模型体积较小，便于在资源有限的设备上运行。"
+          ]
+        },
+        "en": {
+          "title": "Phonon open-sources three text-to-speech models ranging from 12 MB to 22 MB",
+          "summary": "Phonon has open-sourced three text-to-speech models with sizes between 12 MB and 22 MB.",
+          "lede": "Phonon has open-sourced three text-to-speech models ranging from 12 MB to 22 MB.",
+          "tags": [
+            "text-to-speech",
+            "open-source models",
+            "lightweight"
+          ],
+          "analysis": [
+            "Phonon has open-sourced three text-to-speech models.",
+            "The models range in size from 12 MB to 22 MB.",
+            "Their small size makes them easier to run on devices with limited resources."
+          ]
+        }
+      },
+      "id": "b8d15c129b8995d54fb4d67d",
+      "original_title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
+      "original_summary": "",
+      "url": "https://huggingface.co/blog/phonon-small",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-15T00:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    }
+  ]
+}

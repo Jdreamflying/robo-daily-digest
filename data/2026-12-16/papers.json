@@ -1,0 +1,614 @@
+{
+  "date": "2026-12-16",
+  "total_scanned": 87,
+  "total_new": 87,
+  "total_unique": 79,
+  "paper_target_date": "2026-12-13",
+  "paper_source_date": "2026-12-11",
+  "paper_category": "cs.RO",
+  "previously_published": 8,
+  "scored_count": 79,
+  "qualified_count": 79,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Thinker-RSI：面向人形机器人的自改进智能体框架",
+      "summary": "Thinker-RSI 是一个面向人形机器人的自改进智能体框架，将高层推理、技能编排与实时控制统一起来，用于桌面操作和全身移动操作。它采用推理智能体、异构技能库和实时控制系统组成的三层架构，结合视觉-语言-动作模型、世界-动作模型、几何条件运动生成与直接逆运动学，实现预测性动作审查、几何约束运动规划和闭环执行。其核心是双循环递归自改进机制：Harness RSI 通过积累经验优化任务策略、技能编排和恢复行为，Policy RSI 则利用执行反馈改进底层模型。研究在 RoboDojo、RoboColiseum 和 DexJoCo 等仿真基准以及 UBTECH 人形机器人真机任务上进行了评估，展示了该框架在技能编排、自适应执行和经验驱动改进方面的有效性。",
+      "lede": "Thinker-RSI 把人形机器人的高层推理、技能编排和实时控制放进一个可积累经验的自改进框架，并在仿真基准与 UBTECH 真机上进行了评估。",
+      "tags": [
+        "人形机器人",
+        "智能体框架",
+        "自改进"
+      ],
+      "sections": {
+        "background": "自主人形机器人不仅需要多样化的运动技能，还需要推理、协调以及从经验中持续改进的能力。现有系统往往把高层决策、技能调用和底层实时控制割裂开来，难以在桌面操作和全身移动操作中形成闭环，也缺少把执行反馈转化为策略与模型改进的机制。",
+        "conclusion": "材料报告，Thinker-RSI 在 RoboDojo、RoboColiseum 和 DexJoCo 等仿真基准以及 UBTECH 人形机器人真机任务上完成了评估，结果表明该框架在技能编排、自适应执行和经验驱动改进方面有效。材料未给出具体数值或百分点，因此这些结论应限定在已报告的仿真与真机设定内。",
+        "method": "系统接收视觉观测、任务指令和机器人状态作为输入，由推理智能体负责高层任务分解与策略选择，异构技能库提供视觉-语言-动作模型、世界-动作模型、几何条件运动生成和直接逆运动学等不同技能，实时控制系统负责闭环执行。推理智能体结合预测性动作审查和几何约束运动规划来编排技能，并在执行中处理恢复行为。双循环递归自改进机制中，Harness RSI 根据积累的经验改进任务策略、技能编排和恢复行为，Policy RSI 则利用执行反馈改进底层模型。材料将改进归因于这种经验驱动的双循环设计，但未提供与旧方法的对照数值，因此不能据此宣称优于既有方法。",
+        "takeaways": "若具备视觉感知、机器人状态反馈和可调用的技能库，该框架可设想用于桌面抓取放置、工具使用以及需要移动与操作协同的全身任务。产业场景中，它可能适合需要持续积累经验并调整技能编排的人形机器人工作站，但前提是具备可靠的实时控制接口和可记录执行反馈的数据链路。距离真机部署仍需验证长期运行中的自改进稳定性、恢复行为安全性以及跨任务泛化能力；材料中的真机结果仅覆盖 UBTECH 人形机器人上的已报告任务。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Thinker-RSI：面向人形机器人的自改进智能体框架",
+          "summary": "Thinker-RSI 是一个面向人形机器人的自改进智能体框架，将高层推理、技能编排与实时控制统一起来，用于桌面操作和全身移动操作。它采用推理智能体、异构技能库和实时控制系统组成的三层架构，结合视觉-语言-动作模型、世界-动作模型、几何条件运动生成与直接逆运动学，实现预测性动作审查、几何约束运动规划和闭环执行。其核心是双循环递归自改进机制：Harness RSI 通过积累经验优化任务策略、技能编排和恢复行为，Policy RSI 则利用执行反馈改进底层模型。研究在 RoboDojo、RoboColiseum 和 DexJoCo 等仿真基准以及 UBTECH 人形机器人真机任务上进行了评估，展示了该框架在技能编排、自适应执行和经验驱动改进方面的有效性。",
+          "lede": "Thinker-RSI 把人形机器人的高层推理、技能编排和实时控制放进一个可积累经验的自改进框架，并在仿真基准与 UBTECH 真机上进行了评估。",
+          "tags": [
+            "人形机器人",
+            "智能体框架",
+            "自改进"
+          ],
+          "sections": {
+            "background": "自主人形机器人不仅需要多样化的运动技能，还需要推理、协调以及从经验中持续改进的能力。现有系统往往把高层决策、技能调用和底层实时控制割裂开来，难以在桌面操作和全身移动操作中形成闭环，也缺少把执行反馈转化为策略与模型改进的机制。",
+            "conclusion": "材料报告，Thinker-RSI 在 RoboDojo、RoboColiseum 和 DexJoCo 等仿真基准以及 UBTECH 人形机器人真机任务上完成了评估，结果表明该框架在技能编排、自适应执行和经验驱动改进方面有效。材料未给出具体数值或百分点，因此这些结论应限定在已报告的仿真与真机设定内。",
+            "method": "系统接收视觉观测、任务指令和机器人状态作为输入，由推理智能体负责高层任务分解与策略选择，异构技能库提供视觉-语言-动作模型、世界-动作模型、几何条件运动生成和直接逆运动学等不同技能，实时控制系统负责闭环执行。推理智能体结合预测性动作审查和几何约束运动规划来编排技能，并在执行中处理恢复行为。双循环递归自改进机制中，Harness RSI 根据积累的经验改进任务策略、技能编排和恢复行为，Policy RSI 则利用执行反馈改进底层模型。材料将改进归因于这种经验驱动的双循环设计，但未提供与旧方法的对照数值，因此不能据此宣称优于既有方法。",
+            "takeaways": "若具备视觉感知、机器人状态反馈和可调用的技能库，该框架可设想用于桌面抓取放置、工具使用以及需要移动与操作协同的全身任务。产业场景中，它可能适合需要持续积累经验并调整技能编排的人形机器人工作站，但前提是具备可靠的实时控制接口和可记录执行反馈的数据链路。距离真机部署仍需验证长期运行中的自改进稳定性、恢复行为安全性以及跨任务泛化能力；材料中的真机结果仅覆盖 UBTECH 人形机器人上的已报告任务。"
+          }
+        },
+        "en": {
+          "title": "Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot",
+          "summary": "Thinker-RSI is a self-improving agentic framework for humanoid robots that unifies high-level reasoning, skill orchestration, and real-time control for tabletop manipulation and whole-body loco-manipulation. It uses a three-system architecture consisting of a reasoning agent, a heterogeneous skill library, and a real-time control system, combining vision-language-action models, world-action models, geometry-conditioned motion generation, and direct inverse kinematics to enable predictive action review, geometry-grounded motion planning, and closed-loop execution. Its core is a dual-loop recursive self-improvement mechanism: Harness RSI refines task strategies, skill orchestration, and recovery behaviors through accumulated experience, while Policy RSI improves the underlying models using execution feedback. The framework was evaluated on simulation benchmarks including RoboDojo, RoboColiseum, and DexJoCo, as well as real-world tasks on the UBTECH humanoid robot, demonstrating effectiveness in skill orchestration, adaptive execution, and experience-driven improvement.",
+          "lede": "Thinker-RSI places high-level reasoning, skill orchestration, and real-time control for humanoid robots into a self-improving framework that accumulates experience, and it was evaluated on simulation benchmarks and the UBTECH humanoid robot.",
+          "tags": [
+            "humanoid robot",
+            "agentic framework",
+            "self-improvement"
+          ],
+          "sections": {
+            "background": "Autonomous humanoid robots need not only diverse motor skills but also the ability to reason, coordinate, and improve through experience. Existing systems often separate high-level decision-making, skill invocation, and low-level real-time control, making it difficult to form a closed loop for tabletop manipulation and whole-body loco-manipulation, and they lack a mechanism for turning execution feedback into improvements in both strategies and models.",
+            "conclusion": "The material reports that Thinker-RSI was evaluated on simulation benchmarks including RoboDojo, RoboColiseum, and DexJoCo, as well as real-world tasks on the UBTECH humanoid robot, and that the framework is effective in skill orchestration, adaptive execution, and experience-driven improvement. No specific numerical results or percentage points are provided, so these conclusions should be limited to the reported simulation and real-robot settings.",
+            "method": "The system takes visual observations, task instructions, and robot state as input; a reasoning agent handles high-level task decomposition and strategy selection, a heterogeneous skill library provides vision-language-action models, world-action models, geometry-conditioned motion generation, and direct inverse kinematics, and a real-time control system handles closed-loop execution. The reasoning agent combines predictive action review with geometry-grounded motion planning to orchestrate skills and manage recovery behaviors during execution. In the dual-loop recursive self-improvement mechanism, Harness RSI improves task strategies, skill orchestration, and recovery behaviors from accumulated experience, while Policy RSI improves the underlying models using execution feedback. The material attributes the improvements to this experience-driven dual-loop design but provides no comparative numerical results against prior methods, so superiority over existing methods cannot be claimed.",
+            "takeaways": "Given visual perception, robot state feedback, and an invocable skill library, the framework could be considered for tabletop pick-and-place, tool use, and whole-body tasks that require coordinated locomotion and manipulation. In industrial settings, it may suit humanoid robot workstations that need to accumulate experience and adjust skill orchestration, provided there are reliable real-time control interfaces and data pipelines that record execution feedback. Deployment on real robots still requires validation of self-improvement stability during long-term operation, safety of recovery behaviors, and cross-task generalization; the reported real-robot results cover only the tasks evaluated on the UBTECH humanoid robot."
+          }
+        }
+      },
+      "id": "2612.18668",
+      "original_title": "Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot",
+      "original_summary": "Building autonomous humanoid robots requires not only diverse motor skills but also the ability to reason, coordinate, and improve through experience. We introduce Thinker-RSI, a self-improving agentic robot harness that unifies high-level reasoning, skill orchestration, and real-time control for tabletop manipulation and whole-body loco-manipulation. {Thinker-RSI adopts a three-system architecture, integrating a reasoning agent (S2), a heterogeneous skill library (S1), and a real-time control system (S0). By combining vision-language-action models, world-action models, geometry-conditioned motion generation, and direct inverse kinematics, Thinker-RSI enables predictive action review, geometry-grounded motion planning, and closed-loop execution. At its core is a dual-loop recursive self-improvement mechanism: Harness RSI refines task strategies, skill orchestration, and recovery behaviors through accumulated experience, while Policy RSI improves the underlying models through learning from execution feedback. We evaluate Thinker-RSI across multiple simulation benchmarks, including RoboDojo, RoboColiseum, and DexJoCo, as well as real-world tasks on the UBTECH humanoid robot. Our experiments demonstrate the effectiveness of the framework in skill orchestration, adaptive execution, and experience-driven improvement, paving the way toward general-purpose humanoid robots capable of continuous self-improvement.",
+      "url": "https://arxiv.org/abs/2612.18668v2",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-11T15:17:25+00:00",
+      "authors": [
+        "Thinker Team",
+        "Peng Gao",
+        "Jichao Jiao",
+        "Wenhao Li",
+        "Chen Liao",
+        "Daqin Luo",
+        "Baiyu Pan",
+        "Xiao Ren",
+        "Jiyuan Wang",
+        "Yiming Wang",
+        "Xiongwei Zhao",
+        "Yu Zheng"
+      ],
+      "score": 4,
+      "versioned_id": "2612.18668v2",
+      "figure": {
+        "path": "./data/2026-12-16/figures/2612.18668.webp",
+        "caption": "Figure 1: Thinker-RSI architecture and feedback loops. S2 invokes and reviews S1 skills, while S0 executes approved commands and returns measured feedback. Harness RSI updates reusable experience in HMR; Policy RSI uses execution data to train action-generation and world-prediction models."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.18668"
+    },
+    {
+      "title": "Bri4Dge：通过四维点引导将智能体推理与世界模型预测相衔接",
+      "summary": "视频世界模型能够预测机器人动作的后果，但仅凭像素难以检查和修正这些预测。本文提出一种世界模型，将预测的未来表示为随时间变化的度量三维点轨迹，即四维点，从而提供可编辑的几何规划。该模型使用预训练视频扩散 Transformer 联合生成视频和点轨迹，并仅从点潜变量解码机器人动作。视觉语言智能体结合当前观测检查生成的轨迹，识别预期任务失败并编辑相关点；世界模型随后根据编辑后的规划重新生成视频和点轨迹，并从重新生成的点潜变量解码动作。这使几何修正同时影响未来预测和动作生成。在仿真中，智能体引导将四个 FurnitureBench 装配任务的平均成功率从 20.8% 提升至 47.5%，将 RoboCasa365 复合任务的平均成功率从 7.7% 提升至 27.4%。结果表明，显式的度量规划使智能体推理能够在执行前修正预期失败，且在后继步骤依赖前序步骤的长任务上收益最大。",
+      "lede": "Bri4Dge 让视频世界模型输出可编辑的度量四维点规划，使视觉语言智能体能在执行前修正预期失败，并在仿真长任务上取得明显提升。",
+      "tags": [
+        "机器人操作",
+        "世界模型",
+        "四维点轨迹"
+      ],
+      "sections": {
+        "background": "视频世界模型可以预测机器人动作的后果，但预测结果以像素形式呈现，难以直接检查、定位和修正。对于装配和复合操作等长任务，早期步骤的偏差会累积并影响后续步骤，因此需要在执行前获得可解释、可编辑的未来规划。",
+        "conclusion": "在仿真中，智能体引导使四个 FurnitureBench 装配任务的平均成功率从 20.8% 提升至 47.5%，使 RoboCasa365 复合任务的平均成功率从 7.7% 提升至 27.4%。收益在后继步骤依赖前序步骤的长任务上最大，说明显式度量规划能让智能体推理在执行前修正预期失败。结论限于材料报告的仿真设定。",
+        "method": "模型以当前观测为条件，使用预训练视频扩散 Transformer 联合生成未来视频和随时间变化的度量三维点轨迹，即四维点。机器人动作仅从点潜变量解码，因此点轨迹既是可检查的几何规划，也是动作生成的依据。视觉语言智能体结合当前观测检查生成轨迹，识别预期任务失败并编辑相关点。世界模型根据编辑后的规划重新生成视频和点轨迹，再从新的点潜变量解码动作。已验证的改进来自这种将几何修正同时传递到未来预测和动作生成的机制。",
+        "takeaways": "在装配和复合操作等长任务中，若机器人具备视觉语言智能体、可编辑的四维点规划接口以及从点潜变量解码动作的世界模型，就可能在执行前修正预期失败。该方法需要能够生成度量点轨迹的预训练视频扩散模型，以及能检查轨迹并定位错误点的智能体。当前结果仅在仿真中验证，距离真机部署仍需验证真实传感器噪声、标定误差和接触动力学下的轨迹修正效果。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Bri4Dge：通过四维点引导将智能体推理与世界模型预测相衔接",
+          "summary": "视频世界模型能够预测机器人动作的后果，但仅凭像素难以检查和修正这些预测。本文提出一种世界模型，将预测的未来表示为随时间变化的度量三维点轨迹，即四维点，从而提供可编辑的几何规划。该模型使用预训练视频扩散 Transformer 联合生成视频和点轨迹，并仅从点潜变量解码机器人动作。视觉语言智能体结合当前观测检查生成的轨迹，识别预期任务失败并编辑相关点；世界模型随后根据编辑后的规划重新生成视频和点轨迹，并从重新生成的点潜变量解码动作。这使几何修正同时影响未来预测和动作生成。在仿真中，智能体引导将四个 FurnitureBench 装配任务的平均成功率从 20.8% 提升至 47.5%，将 RoboCasa365 复合任务的平均成功率从 7.7% 提升至 27.4%。结果表明，显式的度量规划使智能体推理能够在执行前修正预期失败，且在后继步骤依赖前序步骤的长任务上收益最大。",
+          "lede": "Bri4Dge 让视频世界模型输出可编辑的度量四维点规划，使视觉语言智能体能在执行前修正预期失败，并在仿真长任务上取得明显提升。",
+          "tags": [
+            "机器人操作",
+            "世界模型",
+            "四维点轨迹"
+          ],
+          "sections": {
+            "background": "视频世界模型可以预测机器人动作的后果，但预测结果以像素形式呈现，难以直接检查、定位和修正。对于装配和复合操作等长任务，早期步骤的偏差会累积并影响后续步骤，因此需要在执行前获得可解释、可编辑的未来规划。",
+            "conclusion": "在仿真中，智能体引导使四个 FurnitureBench 装配任务的平均成功率从 20.8% 提升至 47.5%，使 RoboCasa365 复合任务的平均成功率从 7.7% 提升至 27.4%。收益在后继步骤依赖前序步骤的长任务上最大，说明显式度量规划能让智能体推理在执行前修正预期失败。结论限于材料报告的仿真设定。",
+            "method": "模型以当前观测为条件，使用预训练视频扩散 Transformer 联合生成未来视频和随时间变化的度量三维点轨迹，即四维点。机器人动作仅从点潜变量解码，因此点轨迹既是可检查的几何规划，也是动作生成的依据。视觉语言智能体结合当前观测检查生成轨迹，识别预期任务失败并编辑相关点。世界模型根据编辑后的规划重新生成视频和点轨迹，再从新的点潜变量解码动作。已验证的改进来自这种将几何修正同时传递到未来预测和动作生成的机制。",
+            "takeaways": "在装配和复合操作等长任务中，若机器人具备视觉语言智能体、可编辑的四维点规划接口以及从点潜变量解码动作的世界模型，就可能在执行前修正预期失败。该方法需要能够生成度量点轨迹的预训练视频扩散模型，以及能检查轨迹并定位错误点的智能体。当前结果仅在仿真中验证，距离真机部署仍需验证真实传感器噪声、标定误差和接触动力学下的轨迹修正效果。"
+          }
+        },
+        "en": {
+          "title": "Bri4Dge: Bridging Agent Reasoning with World Model Prediction through 4D Point Steering",
+          "summary": "Video world models predict the consequences of robot actions, but their predictions are difficult to inspect and correct through pixels alone. We present a world model that exposes its predicted future as metric 3D point trajectories over time, i.e. 4D points, providing an editable geometric plan. The model jointly generates video and point trajectories using a pretrained video diffusion transformer and decodes robot actions solely from the point latent. A vision-language agent inspects the generated trajectories alongside current observations, identifies anticipated task failures, and edits the relevant points. The world model then regenerates video and point trajectories from the edited plan and decodes actions from the regenerated point latent. This connects geometric corrections to both future prediction and action generation. In simulation, agent steering increases average success from 20.8% to 47.5% on four FurnitureBench assembly tasks and from 7.7% to 27.4% on RoboCasa365 composite tasks. These results show that an explicit metric plan lets agent reasoning correct anticipated failures before execution, with the largest gains on long tasks whose later steps depend on earlier ones.",
+          "lede": "Bri4Dge lets a video world model output an editable metric 4D point plan, enabling a vision-language agent to correct anticipated failures before execution and yielding clear gains on simulated long-horizon tasks.",
+          "tags": [
+            "robot manipulation",
+            "world models",
+            "4D point trajectories"
+          ],
+          "sections": {
+            "background": "Video world models can predict the consequences of robot actions, but their predictions are presented as pixels and are difficult to inspect, localize, and correct. In long-horizon tasks such as assembly and composite manipulation, early-step errors accumulate and affect later steps, so an interpretable and editable future plan is needed before execution.",
+            "conclusion": "In simulation, agent steering increases average success from 20.8% to 47.5% on four FurnitureBench assembly tasks and from 7.7% to 27.4% on RoboCasa365 composite tasks. The largest gains occur on long tasks whose later steps depend on earlier ones, showing that an explicit metric plan lets agent reasoning correct anticipated failures before execution. The conclusion is limited to the simulation settings reported in the material.",
+            "method": "Conditioned on the current observation, the model uses a pretrained video diffusion transformer to jointly generate future video and metric 3D point trajectories over time, i.e. 4D points. Robot actions are decoded solely from the point latent, so the point trajectories serve as both an inspectable geometric plan and the basis for action generation. A vision-language agent inspects the generated trajectories alongside current observations, identifies anticipated task failures, and edits the relevant points. The world model then regenerates video and point trajectories from the edited plan and decodes actions from the regenerated point latent. The validated improvement comes from this mechanism, which propagates geometric corrections to both future prediction and action generation.",
+            "takeaways": "For long-horizon tasks such as assembly and composite manipulation, a robot with a vision-language agent, an editable 4D point planning interface, and a world model that decodes actions from point latents could correct anticipated failures before execution. The method requires a pretrained video diffusion model capable of generating metric point trajectories and an agent capable of inspecting trajectories and localizing erroneous points. The current results are validated only in simulation; deployment on real robots still requires validation of trajectory correction under real sensor noise, calibration error, and contact dynamics."
+          }
+        }
+      },
+      "id": "2612.19475",
+      "original_title": "Bri4Dge: Bridging Agent Reasoning with World Model Prediction through 4D Point Steering",
+      "original_summary": "Video world models predict the consequences of robot actions, but their predictions are difficult to inspect and correct through pixels alone. We present a world model that exposes its predicted future as metric 3D point trajectories over time, i.e. 4D points, providing an editable geometric plan. The model jointly generates video and point trajectories using a pretrained video diffusion transformer and decodes robot actions solely from the point latent. A vision-language agent inspects the generated trajectories alongside current observations, identifies anticipated task failures, and edits the relevant points. The world model then regenerates video and point trajectories from the edited plan and decodes actions from the regenerated point latent. This connects geometric corrections to both future prediction and action generation. In simulation, agent steering increases average success from 20.8% to 47.5% on four FurnitureBench assembly tasks and from 7.7% to 27.4% on RoboCasa365 composite tasks. These results show that an explicit metric plan lets agent reasoning correct anticipated failures before execution, with the largest gains on long tasks whose later steps depend on earlier ones.",
+      "url": "https://arxiv.org/abs/2612.19475v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-11T23:12:13+00:00",
+      "authors": [
+        "Howard Ji",
+        "Yang Zheng",
+        "Chongkai Gao",
+        "Boyang Deng",
+        "Yining Hong",
+        "Gordon Wetzstein",
+        "Leonidas Guibas"
+      ],
+      "score": 4,
+      "versioned_id": "2612.19475v1",
+      "figure": {
+        "path": "./data/2026-12-16/figures/2612.19475.webp",
+        "caption": "Figure 4: Predictions on held-out FurnitureBench, RoboCasa, and real-world windows. From one observation, the model generates the future video and the metric 3D motion of every point; the gripper and moving parts are shown at t0, t0+16 and t0+32. Real world: a held-out sweeping episode on a bimanual robot; the 3D points are seen from the side camera’s viewpoint."
+      },
+      "code_url": null,
+      "project_url": "https://lol-png.github.io/bri4dge/",
+      "pdf_url": "https://arxiv.org/pdf/2612.19475"
+    },
+    {
+      "title": "面向机器人运动规划的4D光学相干断层扫描中组织固有形变的实时体预测",
+      "summary": "在医疗机器人中，软组织在手术和介入过程中常因呼吸等原因发生固有形变，且大部分形变发生在表面以下。4D光学相干断层扫描（OCT，一种以微米级分辨率成像组织内部结构的光学成像技术）以时间序列体数据的形式捕捉这种体形变，但传感延迟会使机器人依据过时的组织状态行动。本文研究4D OCT中的固有体形变能否被足够快地预测，以支持在线机器人运动规划。我们提出一种AI引导的学习与规划框架：通过可变形配准从过去的OCT体数据中测量运动，预测该运动如何延续（匀速外推加小型学习校正），并将最新体数据变形为预测体数据，随后由基于GPU采样的规划器——模型预测路径积分（MPPI）控制——规划工具运动。在机器人OCT平台上，对离体鸡肉和猪肉组织施加周期性、模拟呼吸的载荷，我们仅用每个样本前两个加载周期进行自监督训练，模型预测一个体数据约需3.2 ms。在浅表组织层上，其预测的三维运动与真实未来运动的偏差为0.13–0.17 mm，其组织边界与真值的距离比延迟体数据近3.4–5.2倍。随后将训练好的模型部署到基于记录体数据的仿真运动规划中，与使用延迟体数据相比，基于预测进行规划将碰撞率从17.5%降至6.3%，任务成功率从50%提升至90%，接近使用真实组织时的95%。这些结果表明，依据预测而非延迟体数据行动，是补偿OCT引导机器人平台、图像引导介入以及面向形变组织的医疗AI感知系统中传感延迟的一种有前景的方法。",
+      "lede": "4D光学相干断层扫描能看清组织内部的形变，但传感延迟会让机器人依据过时状态行动；本文用毫秒级体预测加GPU采样规划，在离体组织上验证了补偿延迟的可行性。",
+      "tags": [
+        "医疗机器人",
+        "4D光学相干断层扫描",
+        "运动规划"
+      ],
+      "sections": {
+        "background": "医疗机器人在手术和介入中面对会因呼吸等生理过程发生固有形变的软组织，且形变多发生在表面以下，仅靠表面观测难以掌握。4D光学相干断层扫描（OCT）能以微米级分辨率记录组织内部的体形变，但其传感延迟会让机器人依据过时的组织状态做决策，从而增加碰撞风险、降低任务成功率。",
+        "conclusion": "在离体鸡肉和猪肉组织上施加周期性、模拟呼吸的载荷，仅用每个样本前两个加载周期自监督训练后，模型预测一个体数据约需3.2 ms；浅表组织层的预测三维运动与真实未来运动偏差为0.13–0.17 mm，组织边界与真值的距离比延迟体数据近3.4–5.2倍。在基于记录体数据的仿真规划中，使用预测而非延迟体数据使碰撞率从17.5%降至6.3%，任务成功率从50%升至90%，接近使用真实组织时的95%。",
+        "method": "输入是过去若干帧4D OCT体数据。框架先用可变形配准从这些体数据中测量组织运动，再以匀速外推加一个小型学习校正来预测运动如何延续，并将最新体数据变形为预测体数据。随后，基于GPU采样的模型预测路径积分（MPPI）控制在该预测体数据上规划工具运动。已验证的改进来自用预测体数据替代延迟体数据：在仿真规划中碰撞率下降、成功率上升，且预测体数据中的组织边界更接近真实未来状态。",
+        "takeaways": "若OCT引导的机器人平台需要补偿传感延迟，该框架提供了一条可行路径：用毫秒级体预测替代延迟体数据，再交给GPU采样规划器在线规划。其应用前提是具备4D OCT成像能力、可进行可变形配准的体数据序列，以及能运行MPPI的GPU计算资源。当前验证限于离体鸡肉和猪肉组织上的周期性加载与基于记录体数据的仿真规划，距离真机部署还需在活体组织、真实呼吸运动以及闭环机器人控制中验证预测精度与安全性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "面向机器人运动规划的4D光学相干断层扫描中组织固有形变的实时体预测",
+          "summary": "在医疗机器人中，软组织在手术和介入过程中常因呼吸等原因发生固有形变，且大部分形变发生在表面以下。4D光学相干断层扫描（OCT，一种以微米级分辨率成像组织内部结构的光学成像技术）以时间序列体数据的形式捕捉这种体形变，但传感延迟会使机器人依据过时的组织状态行动。本文研究4D OCT中的固有体形变能否被足够快地预测，以支持在线机器人运动规划。我们提出一种AI引导的学习与规划框架：通过可变形配准从过去的OCT体数据中测量运动，预测该运动如何延续（匀速外推加小型学习校正），并将最新体数据变形为预测体数据，随后由基于GPU采样的规划器——模型预测路径积分（MPPI）控制——规划工具运动。在机器人OCT平台上，对离体鸡肉和猪肉组织施加周期性、模拟呼吸的载荷，我们仅用每个样本前两个加载周期进行自监督训练，模型预测一个体数据约需3.2 ms。在浅表组织层上，其预测的三维运动与真实未来运动的偏差为0.13–0.17 mm，其组织边界与真值的距离比延迟体数据近3.4–5.2倍。随后将训练好的模型部署到基于记录体数据的仿真运动规划中，与使用延迟体数据相比，基于预测进行规划将碰撞率从17.5%降至6.3%，任务成功率从50%提升至90%，接近使用真实组织时的95%。这些结果表明，依据预测而非延迟体数据行动，是补偿OCT引导机器人平台、图像引导介入以及面向形变组织的医疗AI感知系统中传感延迟的一种有前景的方法。",
+          "lede": "4D光学相干断层扫描能看清组织内部的形变，但传感延迟会让机器人依据过时状态行动；本文用毫秒级体预测加GPU采样规划，在离体组织上验证了补偿延迟的可行性。",
+          "tags": [
+            "医疗机器人",
+            "4D光学相干断层扫描",
+            "运动规划"
+          ],
+          "sections": {
+            "background": "医疗机器人在手术和介入中面对会因呼吸等生理过程发生固有形变的软组织，且形变多发生在表面以下，仅靠表面观测难以掌握。4D光学相干断层扫描（OCT）能以微米级分辨率记录组织内部的体形变，但其传感延迟会让机器人依据过时的组织状态做决策，从而增加碰撞风险、降低任务成功率。",
+            "conclusion": "在离体鸡肉和猪肉组织上施加周期性、模拟呼吸的载荷，仅用每个样本前两个加载周期自监督训练后，模型预测一个体数据约需3.2 ms；浅表组织层的预测三维运动与真实未来运动偏差为0.13–0.17 mm，组织边界与真值的距离比延迟体数据近3.4–5.2倍。在基于记录体数据的仿真规划中，使用预测而非延迟体数据使碰撞率从17.5%降至6.3%，任务成功率从50%升至90%，接近使用真实组织时的95%。",
+            "method": "输入是过去若干帧4D OCT体数据。框架先用可变形配准从这些体数据中测量组织运动，再以匀速外推加一个小型学习校正来预测运动如何延续，并将最新体数据变形为预测体数据。随后，基于GPU采样的模型预测路径积分（MPPI）控制在该预测体数据上规划工具运动。已验证的改进来自用预测体数据替代延迟体数据：在仿真规划中碰撞率下降、成功率上升，且预测体数据中的组织边界更接近真实未来状态。",
+            "takeaways": "若OCT引导的机器人平台需要补偿传感延迟，该框架提供了一条可行路径：用毫秒级体预测替代延迟体数据，再交给GPU采样规划器在线规划。其应用前提是具备4D OCT成像能力、可进行可变形配准的体数据序列，以及能运行MPPI的GPU计算资源。当前验证限于离体鸡肉和猪肉组织上的周期性加载与基于记录体数据的仿真规划，距离真机部署还需在活体组织、真实呼吸运动以及闭环机器人控制中验证预测精度与安全性。"
+          }
+        },
+        "en": {
+          "title": "Real-Time Volumetric Prediction of Intrinsic Tissue Deformation in 4D Optical Coherence Tomography for Robot Motion Planning",
+          "summary": "In medical robotics, soft tissue commonly deforms intrinsically during surgery and interventions, for example through respiration, and much of this deformation occurs beneath the surface. 4D optical coherence tomography (OCT), a time series of OCT volumes, captures this volumetric deformation at micrometer resolution, but its sensing delay can make the robot act on an outdated tissue state. We address whether intrinsic volumetric deformation in 4D OCT can be predicted fast enough for online robot motion planning. We propose an AI-guided learning-and-planning framework that measures the motion from past OCT volumes by deformable registration, predicts how that motion continues (constant-velocity extrapolation with a small learned correction), and warps the newest volume into a predicted volume, in which a GPU sampling-based planner, model predictive path integral (MPPI) control, plans the tool motion. On a robotic OCT platform that applies periodic, respiration-inspired loading to ex vivo chicken and porcine tissue, we train the model by self-supervision on only the first two loading periods of each specimen, and it then predicts a volume in about 3.2 ms. Over the superficial tissue layer, its predicted 3D motion differs from the true future motion by 0.13-0.17 mm, and its tissue boundary is 3.4-5.2x closer to the truth than that of the delayed volume. The trained model is then deployed in simulated motion planning on the recorded volumes, where planning on its predictions instead of the delayed volume lowers collisions from 17.5 to 6.3% and raises task success from 50 to 90%, close to the 95% reached on the true tissue. These results suggest that acting on a predicted rather than a delayed volume is a promising way to compensate for sensing delay in OCT-guided robotic platforms, image-guided interventions and medical AI perception systems that operate on deforming tissue.",
+          "lede": "4D optical coherence tomography reveals deformation beneath the tissue surface, but sensing delay makes robots act on an outdated state; this work combines millisecond-scale volumetric prediction with GPU sampling-based planning and validates delay compensation on ex vivo tissue.",
+          "tags": [
+            "medical robotics",
+            "4D optical coherence tomography",
+            "motion planning"
+          ],
+          "sections": {
+            "background": "Medical robots operating during surgery and interventions face soft tissue that deforms intrinsically, for example through respiration, and much of this deformation occurs beneath the surface, so surface observations alone are insufficient. 4D optical coherence tomography (OCT) records this volumetric deformation at micrometer resolution, but its sensing delay can make the robot act on an outdated tissue state, increasing collision risk and reducing task success.",
+            "conclusion": "On ex vivo chicken and porcine tissue under periodic, respiration-inspired loading, the model trained by self-supervision on only the first two loading periods of each specimen predicts a volume in about 3.2 ms. Over the superficial tissue layer, its predicted 3D motion differs from the true future motion by 0.13-0.17 mm, and its tissue boundary is 3.4-5.2x closer to the truth than that of the delayed volume. In simulated planning on the recorded volumes, planning on predictions instead of the delayed volume lowers collisions from 17.5 to 6.3% and raises task success from 50 to 90%, close to the 95% reached on the true tissue.",
+            "method": "The input is a sequence of past 4D OCT volumes. The framework first measures tissue motion from these volumes by deformable registration, then predicts how that motion continues using constant-velocity extrapolation with a small learned correction, and warps the newest volume into a predicted volume. A GPU sampling-based planner, model predictive path integral (MPPI) control, then plans tool motion on that predicted volume. The validated improvement comes from using the predicted volume instead of the delayed volume: in simulated planning it reduces collisions and raises task success, and the tissue boundary in the predicted volume is closer to the true future state.",
+            "takeaways": "If an OCT-guided robotic platform needs to compensate for sensing delay, this framework offers a feasible route: replace the delayed volume with a millisecond-scale volumetric prediction and hand it to a GPU sampling planner for online planning. Its application requires 4D OCT imaging, volume sequences suitable for deformable registration, and GPU compute able to run MPPI. The current validation is limited to periodic loading on ex vivo chicken and porcine tissue and to simulated planning on recorded volumes; deployment on real robots still requires validating prediction accuracy and safety on living tissue, under real respiratory motion, and in closed-loop robot control."
+          }
+        }
+      },
+      "id": "2612.19458",
+      "original_title": "Real-Time Volumetric Prediction of Intrinsic Tissue Deformation in 4D Optical Coherence Tomography for Robot Motion Planning",
+      "original_summary": "In medical robotics, soft tissue commonly deforms intrinsically during surgery and interventions, for example through respiration, and much of this deformation occurs beneath the surface. 4D optical coherence tomography (OCT), a time series of OCT volumes, captures this volumetric deformation at micrometer resolution, but its sensing delay can make the robot act on an outdated tissue state. We address whether intrinsic volumetric deformation in 4D OCT can be predicted fast enough for online robot motion planning. We propose an AI-guided learning-and-planning framework that measures the motion from past OCT volumes by deformable registration, predicts how that motion continues (constant-velocity extrapolation with a small learned correction), and warps the newest volume into a predicted volume, in which a GPU sampling-based planner, model predictive path integral (MPPI) control, plans the tool motion. On a robotic OCT platform that applies periodic, respiration-inspired loading to ex vivo chicken and porcine tissue, we train the model by self-supervision on only the first two loading periods of each specimen, and it then predicts a volume in about 3.2 ms. Over the superficial tissue layer, its predicted 3D motion differs from the true future motion by 0.13-0.17 mm, and its tissue boundary is 3.4-5.2x closer to the truth than that of the delayed volume. The trained model is then deployed in simulated motion planning on the recorded volumes, where planning on its predictions instead of the delayed volume lowers collisions from 17.5 to 6.3% and raises task success from 50 to 90%, close to the 95% reached on the true tissue. These results suggest that acting on a predicted rather than a delayed volume is a promising way to compensate for sensing delay in OCT-guided robotic platforms, image-guided interventions and medical AI perception systems that operate on deforming tissue.",
+      "url": "https://arxiv.org/abs/2612.19458v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-11T22:40:08+00:00",
+      "authors": [
+        "Guangshen Ma",
+        "Weijia Zhao",
+        "Chaoyu Zhang",
+        "Mark Draelos"
+      ],
+      "score": 4,
+      "versioned_id": "2612.19458v1",
+      "figure": {
+        "path": "./data/2026-12-16/figures/2612.19458.webp",
+        "caption": "Fig. 1: Volumetric prediction and motion planning in 4D OCT under intrinsic tissue deformation. (A) Data collection: A UR5e robot deforms the specimen with a periodic, respiration-inspired motion while OCT acquires a volume sequence. Camera images show the Elastosil phantom setup and the ex vivo twisting and compression. Each volume shows the superficial tissue layer, colored by depth. (B) Prediction: Registration measures the motion between past volumes, and constant-velocity extrapolation with a small learned correction predicts how this motion continues. Each block is cut at one B-scan, with the tissue surface behind the slice colored by depth. Each slice compares the boundary at its own time (yellow) with the boundary at t (white, dashed); at t, the predicted boundary (blue, dashed) lies on the true one. (C) Planning: With model predictive path integral (MPPI) control, planning on the delayed volume drives the tool into the tissue, whereas planning on the predicted volume makes the same trial collision-free. Top, magnified region; bottom, 3D local view of the true tissue layer at the deepest point (1 mm depth bar)."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.19458"
+    },
+    {
+      "title": "面向实时自主无人机竞速的单目惯性多门状态估计",
+      "summary": "自主无人机竞速需要在无全球定位系统条件下高速穿越已知门序列，并依靠机载定位，微小误差会迅速导致失败。视觉惯性里程计（VIO）是常用方案，但在激进飞行中会累积漂移，并因运动模糊而退化。已知位置的门可提供绝对、无漂移的几何约束，每次检测都能消除漂移。近期若干系统仍保留VIO，因而承担其计算成本与模糊敏感性；仅依赖门的流程则受限于门检测精度和几何利用程度。本文提出仅使用单目卷帘快门相机与惯性测量单元（IMU）的实时门状态估计系统，包含三项贡献：主要用合成图像训练、通过域适应弥合仿真到现实差距并以关键点损失提升几何精度的门角点检测器；将全部可见门的角点融合为单一良态位姿的多门全局透视n点（PnP）公式；补偿感知延迟并保护飞控免受稀疏更新突变影响的双状态卡尔曼滤波器。在公开高速竞速数据集上，系统达到分米级精度，与最强先验单目方法相当，但无需VIO前端；而惯性及视觉惯性基线漂移达米级。鲁棒性研究表明，检测质量下降时性能平滑退化。系统在阿布扎比自主竞速联盟（A2RL）机载实时运行，并完成从资格赛到决赛的完整多圈比赛。",
+      "lede": "仅用单目相机和惯性测量单元，通过已知门角点实现实时定位，在公开高速竞速数据集上达到分米级精度，并在A2RL完成机载多圈比赛。",
+      "tags": [
+        "无人机竞速",
+        "状态估计",
+        "视觉惯性定位"
+      ],
+      "sections": {
+        "background": "自主无人机竞速要求无人机在无全球定位系统条件下高速穿越已知门序列，并依靠机载感知完成定位。常用视觉惯性里程计（VIO）会累积漂移，在激进飞行产生的运动模糊下性能下降，而微小定位误差会迅速导致撞门或失败。已知位置的门本可提供绝对、无漂移的几何约束，但近期系统仍保留VIO，承担其计算成本与模糊敏感性；仅依赖门的流程又受限于门检测精度和几何利用程度。",
+        "conclusion": "在公开高速竞速数据集上，该系统达到分米级精度，与最强先验单目方法相当，但无需VIO前端；惯性及视觉惯性基线漂移达米级。鲁棒性研究表明，检测质量下降时性能平滑退化。系统在阿布扎比自主竞速联盟（A2RL）机载实时运行，并完成从资格赛到决赛的完整多圈比赛。上述结论限于材料报告的公开数据集与A2RL设定。",
+        "method": "系统输入为单目卷帘快门相机图像与惯性测量单元（IMU）数据。门角点检测器主要用合成图像训练，通过域适应弥合仿真到现实差距，并以关键点损失提升几何精度。多门全局透视n点（PnP）公式将全部可见门的角点融合为单一、良态的位姿估计。双状态卡尔曼滤波器补偿感知延迟，并保护飞控免受稀疏更新带来的突变修正。已验证的改进来自去除VIO前端后仍保持分米级精度，以及检测质量下降时的平滑退化；材料未报告与旧方法的直接对照优势。",
+        "takeaways": "若在已知门布局的室内竞速场或训练场部署，该系统只需单目卷帘快门相机与IMU，可减少对VIO前端的依赖。其分米级精度与平滑退化结论来自公开高速竞速数据集，A2RL实测证明机载实时运行和完整多圈比赛可行。距离更广泛的真机部署，仍需验证不同光照、门外观变化和相机标定误差下的检测稳定性，以及感知延迟补偿在更高速度下的余量。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "面向实时自主无人机竞速的单目惯性多门状态估计",
+          "summary": "自主无人机竞速需要在无全球定位系统条件下高速穿越已知门序列，并依靠机载定位，微小误差会迅速导致失败。视觉惯性里程计（VIO）是常用方案，但在激进飞行中会累积漂移，并因运动模糊而退化。已知位置的门可提供绝对、无漂移的几何约束，每次检测都能消除漂移。近期若干系统仍保留VIO，因而承担其计算成本与模糊敏感性；仅依赖门的流程则受限于门检测精度和几何利用程度。本文提出仅使用单目卷帘快门相机与惯性测量单元（IMU）的实时门状态估计系统，包含三项贡献：主要用合成图像训练、通过域适应弥合仿真到现实差距并以关键点损失提升几何精度的门角点检测器；将全部可见门的角点融合为单一良态位姿的多门全局透视n点（PnP）公式；补偿感知延迟并保护飞控免受稀疏更新突变影响的双状态卡尔曼滤波器。在公开高速竞速数据集上，系统达到分米级精度，与最强先验单目方法相当，但无需VIO前端；而惯性及视觉惯性基线漂移达米级。鲁棒性研究表明，检测质量下降时性能平滑退化。系统在阿布扎比自主竞速联盟（A2RL）机载实时运行，并完成从资格赛到决赛的完整多圈比赛。",
+          "lede": "仅用单目相机和惯性测量单元，通过已知门角点实现实时定位，在公开高速竞速数据集上达到分米级精度，并在A2RL完成机载多圈比赛。",
+          "tags": [
+            "无人机竞速",
+            "状态估计",
+            "视觉惯性定位"
+          ],
+          "sections": {
+            "background": "自主无人机竞速要求无人机在无全球定位系统条件下高速穿越已知门序列，并依靠机载感知完成定位。常用视觉惯性里程计（VIO）会累积漂移，在激进飞行产生的运动模糊下性能下降，而微小定位误差会迅速导致撞门或失败。已知位置的门本可提供绝对、无漂移的几何约束，但近期系统仍保留VIO，承担其计算成本与模糊敏感性；仅依赖门的流程又受限于门检测精度和几何利用程度。",
+            "conclusion": "在公开高速竞速数据集上，该系统达到分米级精度，与最强先验单目方法相当，但无需VIO前端；惯性及视觉惯性基线漂移达米级。鲁棒性研究表明，检测质量下降时性能平滑退化。系统在阿布扎比自主竞速联盟（A2RL）机载实时运行，并完成从资格赛到决赛的完整多圈比赛。上述结论限于材料报告的公开数据集与A2RL设定。",
+            "method": "系统输入为单目卷帘快门相机图像与惯性测量单元（IMU）数据。门角点检测器主要用合成图像训练，通过域适应弥合仿真到现实差距，并以关键点损失提升几何精度。多门全局透视n点（PnP）公式将全部可见门的角点融合为单一、良态的位姿估计。双状态卡尔曼滤波器补偿感知延迟，并保护飞控免受稀疏更新带来的突变修正。已验证的改进来自去除VIO前端后仍保持分米级精度，以及检测质量下降时的平滑退化；材料未报告与旧方法的直接对照优势。",
+            "takeaways": "若在已知门布局的室内竞速场或训练场部署，该系统只需单目卷帘快门相机与IMU，可减少对VIO前端的依赖。其分米级精度与平滑退化结论来自公开高速竞速数据集，A2RL实测证明机载实时运行和完整多圈比赛可行。距离更广泛的真机部署，仍需验证不同光照、门外观变化和相机标定误差下的检测稳定性，以及感知延迟补偿在更高速度下的余量。"
+          }
+        },
+        "en": {
+          "title": "Monocular-Inertial Multi-Gate State Estimation for Real-Time Autonomous Drone Racing",
+          "summary": "Autonomous drone racing requires traversing a known sequence of gates at high speed while localizing onboard without GPS, where small errors rapidly lead to failure. Visual-inertial odometry (VIO), the standard solution, accumulates drift and degrades under motion blur in aggressive flight. Gates at known positions can remove this drift, as each detection provides an absolute, drift-free geometric constraint. Several recent systems still keep VIO alongside the gates, with its cost and blur sensitivity, while gate-only pipelines are limited by how precisely gates are detected and how fully their geometry is used. We present a gate-only real-time system using just a monocular rolling-shutter camera and an inertial measurement unit, with three contributions. First, we introduce a gate-corner detector trained predominantly on synthetic imagery, with domain adaptation to bridge the sim-to-real gap and a keypoint loss for geometric precision. Second, we propose a multi-gate global Perspective-n-Point formulation that fuses the corners of all visible gates into a single, well-conditioned pose. Third, we develop a dual-state Kalman filter that compensates for perception latency and shields the flight controller from the abrupt corrections of sparse updates. On a public high-speed racing dataset, the system achieves decimetre-level accuracy, comparable to the strongest prior monocular approach but without a VIO front-end, whereas inertial and visual-inertial baselines drift by metres. A robustness study shows graceful degradation as detections worsen. Deployed onboard at the Abu Dhabi Autonomous Racing League (A2RL), the system ran in real time and completed full multi-lap races from qualifying to the finals.",
+          "lede": "Using only a monocular camera and an inertial measurement unit, the system localizes in real time from known gate corners, reaching decimetre-level accuracy on a public high-speed racing dataset and completing onboard multi-lap races at A2RL.",
+          "tags": [
+            "drone racing",
+            "state estimation",
+            "visual-inertial localization"
+          ],
+          "sections": {
+            "background": "Autonomous drone racing requires high-speed traversal of a known gate sequence with onboard localization and no GPS. Visual-inertial odometry (VIO), the common solution, accumulates drift and degrades under motion blur from aggressive flight, while small localization errors quickly cause gate collisions or failure. Gates at known positions can provide absolute, drift-free geometric constraints, but recent systems still retain VIO and its cost and blur sensitivity, while gate-only pipelines are limited by gate detection precision and how fully gate geometry is used.",
+            "conclusion": "On a public high-speed racing dataset, the system achieves decimetre-level accuracy, comparable to the strongest prior monocular approach but without a VIO front-end, whereas inertial and visual-inertial baselines drift by metres. A robustness study shows graceful degradation as detections worsen. Deployed onboard at the Abu Dhabi Autonomous Racing League (A2RL), the system ran in real time and completed full multi-lap races from qualifying to the finals. These conclusions are limited to the public dataset and A2RL setting reported in the material.",
+            "method": "The system takes monocular rolling-shutter camera images and inertial measurement unit (IMU) data as input. A gate-corner detector is trained predominantly on synthetic imagery, uses domain adaptation to bridge the sim-to-real gap, and applies a keypoint loss for geometric precision. A multi-gate global Perspective-n-Point formulation fuses the corners of all visible gates into a single, well-conditioned pose estimate. A dual-state Kalman filter compensates for perception latency and shields the flight controller from abrupt corrections caused by sparse updates. The verified improvements come from maintaining decimetre-level accuracy without a VIO front-end and from graceful degradation as detection quality drops; the material reports no direct comparison showing superiority over prior methods.",
+            "takeaways": "If deployed in an indoor racing or training arena with a known gate layout, the system needs only a monocular rolling-shutter camera and an IMU, reducing reliance on a VIO front-end. Its decimetre-level accuracy and graceful-degradation findings come from a public high-speed racing dataset, and the A2RL deployment demonstrates onboard real-time operation and full multi-lap races. Broader real-world deployment still requires validation of detection stability under varying lighting, gate appearance, and camera calibration errors, as well as the margin of latency compensation at higher speeds."
+          }
+        }
+      },
+      "id": "2612.19001",
+      "original_title": "Monocular-Inertial Multi-Gate State Estimation for Real-Time Autonomous Drone Racing",
+      "original_summary": "Autonomous drone racing requires traversing a known sequence of gates at high speed while localizing onboard without GPS, where small errors rapidly lead to failure. Visual-inertial odometry (VIO), the standard solution, accumulates drift and degrades under motion blur in aggressive flight. Gates at known positions can remove this drift, as each detection provides an absolute, drift-free geometric constraint. Several recent systems still keep VIO alongside the gates, with its cost and blur sensitivity, while gate-only pipelines are limited by how precisely gates are detected and how fully their geometry is used. We present a gate-only real-time system using just a monocular rolling-shutter camera and an inertial measurement unit, with three contributions. First, we introduce a gate-corner detector trained predominantly on synthetic imagery, with domain adaptation to bridge the sim-to-real gap and a keypoint loss for geometric precision. Second, we propose a multi-gate global Perspective-n-Point formulation that fuses the corners of all visible gates into a single, well-conditioned pose. Third, we develop a dual-state Kalman filter that compensates for perception latency and shields the flight controller from the abrupt corrections of sparse updates. On a public high-speed racing dataset, the system achieves decimetre-level accuracy, comparable to the strongest prior monocular approach but without a VIO front-end, whereas inertial and visual-inertial baselines drift by metres. A robustness study shows graceful degradation as detections worsen. Deployed onboard at the Abu Dhabi Autonomous Racing League (A2RL), the system ran in real time and completed full multi-lap races from qualifying to the finals.",
+      "url": "https://arxiv.org/abs/2612.19001v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-11T18:50:37+00:00",
+      "authors": [
+        "Rodrigo Da-Silva-Gomez",
+        "Javier Melero-Deza",
+        "Rafael Perez-Segui",
+        "Miguel Fernandez-Cortizas",
+        "Martín Molina",
+        "Pascual Campoy"
+      ],
+      "score": 4,
+      "versioned_id": "2612.19001v1",
+      "figure": {
+        "path": "./data/2026-12-16/figures/2612.19001.webp",
+        "caption": "Figure 4: The A2RL racing platform. Left: the quadrotors used in the competition. Right: drones on their launch stands, lit in team colours, prepared to start a multi-drone race."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.19001"
+    },
+    {
+      "title": "在线强化学习必须赢得机器人的控制权",
+      "summary": "在线强化学习（RL）策略可以超越手工设计的控制器，但训练要么依赖为每台机器人和每项任务投入大量精力搭建的仿真器，要么直接在真机上练习，而真机上的碰撞会损坏硬件且学习缓慢。现有方法通过与经典控制器混合、按固定时间表或依据学习器自身的不确定性移交控制权来减少碰撞，但这些方式都不能反映机器人是否真正在完成任务。作者提出假设：当策略必须通过完成任务来赢得机器人控制权时，它学习超越控制器最快、硬件碰撞也最少。为此提出 EARN，一种根据任务结果把控制权从朴素控制器移交给策略的在线强化学习方法。策略的权限在每次完成任务时增加、每次失败时减少，且在权限较低时训练会让策略保持与控制器相似。在 Boston Dynamics Spot 上，EARN 经过 75 圈练习就把调优后的控制器速度提高一倍，且运行速度达到该控制器每圈都会碰撞的水平；与先前的在线强化学习方法相比，它既更快又碰撞更少。在仿真的四足机器人、四旋翼飞行器和机械臂上，EARN 是五种方法中最快的，达到控制器速度的 1.7 至 2.6 倍；把其基于结果的规则换成基于不确定性的规则后，每台机器人上都会得到更慢的策略或更多的训练碰撞。借助 EARN，机器人可以先用简单控制器投入服务，并在工作中学习超越它，因此已部署的机器人能够在线改进。",
+      "lede": "EARN 让策略通过完成任务来赢得机器人控制权，在 Spot 真机上用 75 圈练习把调优控制器速度提高一倍，并在仿真机器人上达到控制器速度的 1.7 至 2.6 倍。",
+      "tags": [
+        "在线强化学习",
+        "机器人控制",
+        "真机学习"
+      ],
+      "sections": {
+        "background": "强化学习策略有潜力超越手工设计的控制器，但训练成本高：为每台机器人和每项任务搭建仿真器需要大量工程投入，而直接在真机上练习又会因碰撞损坏硬件、学习速度缓慢。现有方法通过把策略与经典控制器混合，并按固定时间表或依据学习器自身的不确定性移交控制权来减少碰撞，但这些信号都不能反映机器人是否真的在完成任务，因此难以判断何时该把控制权交给策略。",
+        "conclusion": "在 Boston Dynamics Spot 上，EARN 经过 75 圈练习将调优后的控制器速度提高一倍，且运行速度达到该控制器每圈都会碰撞的水平；与先前的在线强化学习方法相比，它更快且碰撞更少。在仿真的四足机器人、四旋翼飞行器和机械臂上，EARN 是五种方法中最快的，达到控制器速度的 1.7 至 2.6 倍；把基于结果的规则替换为基于不确定性的规则后，每台机器人上都会出现更慢的策略或更多的训练碰撞。这些结果支持作者的假设：让策略通过完成任务来赢得控制权，能更快地超越控制器并减少硬件碰撞。",
+        "method": "EARN 的输入是机器人在线运行时的状态观测、朴素控制器的动作以及任务是否完成的反馈。其核心是一个按任务结果调整的策略权限：机器人每次完成任务，策略的控制权限就增加；每次失败，权限就减少。在权限较低时，训练目标会让策略保持与控制器相似，从而限制策略偏离安全行为。已验证的改进来自这种基于结果的权限规则：在 Spot 真机和三类仿真机器人上，它比固定时间表或基于不确定性的移交规则更快、碰撞更少。",
+        "takeaways": "如果机器人已部署且配有可用的简单控制器，EARN 提供了一条在岗学习路径：先由控制器保证基本运行，再让策略在完成任务的过程中逐步接管控制权。这适用于巡检、搬运等可重复执行且能明确判断任务成败的场景，但需要能在线获取任务完成信号，并具备碰撞保护等硬件安全条件。材料中的实测结论限于 Spot 真机和三类仿真机器人设定；要在更多真机平台部署，还需验证任务成功信号在噪声环境下的可靠性、权限调整的稳定性以及长期运行中的安全性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "在线强化学习必须赢得机器人的控制权",
+          "summary": "在线强化学习（RL）策略可以超越手工设计的控制器，但训练要么依赖为每台机器人和每项任务投入大量精力搭建的仿真器，要么直接在真机上练习，而真机上的碰撞会损坏硬件且学习缓慢。现有方法通过与经典控制器混合、按固定时间表或依据学习器自身的不确定性移交控制权来减少碰撞，但这些方式都不能反映机器人是否真正在完成任务。作者提出假设：当策略必须通过完成任务来赢得机器人控制权时，它学习超越控制器最快、硬件碰撞也最少。为此提出 EARN，一种根据任务结果把控制权从朴素控制器移交给策略的在线强化学习方法。策略的权限在每次完成任务时增加、每次失败时减少，且在权限较低时训练会让策略保持与控制器相似。在 Boston Dynamics Spot 上，EARN 经过 75 圈练习就把调优后的控制器速度提高一倍，且运行速度达到该控制器每圈都会碰撞的水平；与先前的在线强化学习方法相比，它既更快又碰撞更少。在仿真的四足机器人、四旋翼飞行器和机械臂上，EARN 是五种方法中最快的，达到控制器速度的 1.7 至 2.6 倍；把其基于结果的规则换成基于不确定性的规则后，每台机器人上都会得到更慢的策略或更多的训练碰撞。借助 EARN，机器人可以先用简单控制器投入服务，并在工作中学习超越它，因此已部署的机器人能够在线改进。",
+          "lede": "EARN 让策略通过完成任务来赢得机器人控制权，在 Spot 真机上用 75 圈练习把调优控制器速度提高一倍，并在仿真机器人上达到控制器速度的 1.7 至 2.6 倍。",
+          "tags": [
+            "在线强化学习",
+            "机器人控制",
+            "真机学习"
+          ],
+          "sections": {
+            "background": "强化学习策略有潜力超越手工设计的控制器，但训练成本高：为每台机器人和每项任务搭建仿真器需要大量工程投入，而直接在真机上练习又会因碰撞损坏硬件、学习速度缓慢。现有方法通过把策略与经典控制器混合，并按固定时间表或依据学习器自身的不确定性移交控制权来减少碰撞，但这些信号都不能反映机器人是否真的在完成任务，因此难以判断何时该把控制权交给策略。",
+            "conclusion": "在 Boston Dynamics Spot 上，EARN 经过 75 圈练习将调优后的控制器速度提高一倍，且运行速度达到该控制器每圈都会碰撞的水平；与先前的在线强化学习方法相比，它更快且碰撞更少。在仿真的四足机器人、四旋翼飞行器和机械臂上，EARN 是五种方法中最快的，达到控制器速度的 1.7 至 2.6 倍；把基于结果的规则替换为基于不确定性的规则后，每台机器人上都会出现更慢的策略或更多的训练碰撞。这些结果支持作者的假设：让策略通过完成任务来赢得控制权，能更快地超越控制器并减少硬件碰撞。",
+            "method": "EARN 的输入是机器人在线运行时的状态观测、朴素控制器的动作以及任务是否完成的反馈。其核心是一个按任务结果调整的策略权限：机器人每次完成任务，策略的控制权限就增加；每次失败，权限就减少。在权限较低时，训练目标会让策略保持与控制器相似，从而限制策略偏离安全行为。已验证的改进来自这种基于结果的权限规则：在 Spot 真机和三类仿真机器人上，它比固定时间表或基于不确定性的移交规则更快、碰撞更少。",
+            "takeaways": "如果机器人已部署且配有可用的简单控制器，EARN 提供了一条在岗学习路径：先由控制器保证基本运行，再让策略在完成任务的过程中逐步接管控制权。这适用于巡检、搬运等可重复执行且能明确判断任务成败的场景，但需要能在线获取任务完成信号，并具备碰撞保护等硬件安全条件。材料中的实测结论限于 Spot 真机和三类仿真机器人设定；要在更多真机平台部署，还需验证任务成功信号在噪声环境下的可靠性、权限调整的稳定性以及长期运行中的安全性。"
+          }
+        },
+        "en": {
+          "title": "Online RL Must Earn Control of the Robot",
+          "summary": "Reinforcement learning (RL) policies can outperform hand-designed controllers, but training them requires either a simulator, which takes substantial effort to build for each robot and task, or practice on the robot, where crashes damage hardware and learning is slow. Existing methods reduce these crashes by blending the policy with a classical controller and handing over control on a fixed schedule or by the learner's own uncertainty, neither of which reflects whether the robot is succeeding at its task. The authors hypothesize that a policy learns to outperform its controller fastest, and with the fewest hardware crashes, when it must earn control of the robot by completing the task. They introduce EARN, an online RL method that transfers control from the naive controller to the policy according to task outcomes. The policy's authority increases each time the robot completes the task and decreases each time it fails, and training keeps the policy similar to the controller while the authority is low. On a Boston Dynamics Spot, EARN doubles the speed of a tuned controller in 75 laps of practice, running at speeds where that controller crashes on every lap, and it is both faster and crashes less than prior online RL methods. On a simulated quadruped, quadrotor, and manipulator, EARN is the fastest of five methods at 1.7 to 2.6 times the controller's speed, and replacing its outcome-based rule with uncertainty-based rules yields a slower policy or more training crashes on every robot. With EARN, a robot can enter service with a simple controller and learn to surpass it on the job, so robots already deployed can improve online.",
+          "lede": "EARN lets a policy earn control of the robot by completing the task, doubling a tuned controller's speed on a Spot in 75 laps of practice and reaching 1.7 to 2.6 times the controller's speed on simulated robots.",
+          "tags": [
+            "online reinforcement learning",
+            "robot control",
+            "learning on hardware"
+          ],
+          "sections": {
+            "background": "RL policies can potentially outperform hand-designed controllers, but training is costly: building a simulator for each robot and task requires substantial engineering effort, while practicing directly on the robot risks hardware damage from crashes and learns slowly. Existing methods reduce crashes by blending the policy with a classical controller and handing over control on a fixed schedule or according to the learner's own uncertainty, but neither signal reflects whether the robot is actually succeeding at its task, making it hard to judge when control should be handed to the policy.",
+            "conclusion": "On a Boston Dynamics Spot, EARN doubles the speed of a tuned controller in 75 laps of practice, running at speeds where that controller crashes on every lap, and it is both faster and crashes less than prior online RL methods. On a simulated quadruped, quadrotor, and manipulator, EARN is the fastest of five methods at 1.7 to 2.6 times the controller's speed; replacing its outcome-based rule with uncertainty-based rules yields a slower policy or more training crashes on every robot. These results support the hypothesis that requiring a policy to earn control by completing the task lets it surpass the controller faster while reducing hardware crashes.",
+            "method": "EARN takes as input the robot's online state observations, the naive controller's actions, and feedback on whether the task was completed. Its core is a policy authority that is adjusted by task outcomes: each time the robot completes the task, the policy's control authority increases, and each time it fails, the authority decreases. While authority is low, the training objective keeps the policy similar to the controller, limiting how far it can deviate from safe behavior. The validated improvement comes from this outcome-based authority rule: on the Spot hardware and three simulated robots, it is faster and crashes less than fixed-schedule or uncertainty-based handover rules.",
+            "takeaways": "If a robot is already deployed with a usable simple controller, EARN offers an on-the-job learning path: the controller ensures basic operation first, and the policy gradually takes over control as it completes tasks. This suits repetitive tasks with clear success signals, such as inspection or transport, but requires online access to task-completion signals and hardware safety measures such as crash protection. The reported results are limited to the Spot hardware and three simulated robots; deployment on more physical platforms still requires validating the reliability of success signals under noise, the stability of authority adjustments, and safety over long-term operation."
+          }
+        }
+      },
+      "id": "2612.19296",
+      "original_title": "Online RL Must Earn Control of the Robot",
+      "original_summary": "Reinforcement learning (RL) policies can outperform hand-designed controllers, but training them requires either a simulator, which takes substantial effort to build for each robot and task, or practice on the robot, where crashes damage hardware and learning is slow. Existing methods reduce these crashes by blending the policy with a classical controller and handing over control on a fixed schedule or by the learner's own uncertainty, neither of which reflects whether the robot is succeeding at its task. We hypothesize that a policy learns to outperform its controller fastest, and with the fewest hardware crashes, when it must earn control of the robot by completing the task. We introduce EARN, an online RL method that transfers control from the naive controller to the policy according to task outcomes. The policy's authority increases each time the robot completes the task and decreases each time it fails, and training keeps the policy similar to the controller while the authority is low. On a Boston Dynamics Spot, EARN doubles the speed of a tuned controller in 75 laps of practice, running at speeds where that controller crashes on every lap, and it is both faster and crashes less than prior online RL methods. On a simulated quadruped, quadrotor, and manipulator, EARN is the fastest of five methods at 1.7 to 2.6 times the controller's speed, and replacing its outcome-based rule with uncertainty-based rules yields a slower policy or more training crashes on every robot. With EARN, a robot can enter service with a simple controller and learn to surpass it on the job, so robots already deployed can improve online. Code is available at https://github.com/ShayManor/EARN",
+      "url": "https://arxiv.org/abs/2612.19296v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-11T19:21:30+00:00",
+      "authors": [
+        "Shay Manor",
+        "Aniket Bera"
+      ],
+      "score": 4,
+      "versioned_id": "2612.19296v1",
+      "figure": null,
+      "attention": {
+        "github_stars": 3,
+        "github_url": "https://github.com/shaymanor/earn"
+      },
+      "code_url": "https://github.com/ShayManor/EARN",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.19296"
+    },
+    {
+      "title": "WorldMemory：在世界动作模型中统一回忆与预测",
+      "summary": "世界动作模型（WAM）在生成机器人动作的同时预测这些动作将如何改变场景。但几乎相同的场景可能因先前发生的事件而需要截然不同的动作。在长时程操作中，机器人可能需要把某个事件记住很多步之后才能做出正确决策。在中间的步骤里，WAM 可以准确预测场景变化并正确行动，却无法保留该决策所需的信息。为此，我们提出 WorldMemory，一种具有原生记忆的高效 WAM，其中单个视觉扩散 Transformer（World DiT）统一了历史回忆与未来预测。World DiT 根据当前观测循环更新其记忆。训练时，它用同一份记忆预测未来场景，并重建来自过去不同时间点的视频片段。因此，过去的观测为记忆更新提供了直接监督，有助于减少长交互中的遗忘。我们还使用约 3,500 小时多样化的机器人操作轨迹进行记忆预训练。推理时，模型读取固定数量的记忆 token 来预测未来场景并生成动作，无需回忆查询，因此每次决策处理历史的成本不随轨迹长度增长。WorldMemory 在 RMBench 上取得 86.67% 的任务成功率，在 RoboMemArena 上取得 82.46%，均超过各自基准上最强的基线。在四个真实世界操作任务上，它取得 70.83% 的平均成功率，比最强基线高出 30 个百分点。",
+      "lede": "WorldMemory 用单个视觉扩散 Transformer 统一历史回忆与未来预测，在长时程操作中保持关键事件记忆，并在两个基准和四个真实世界任务上取得领先结果。",
+      "tags": [
+        "世界动作模型",
+        "长时程操作",
+        "机器人记忆"
+      ],
+      "sections": {
+        "background": "世界动作模型（WAM）把动作生成与场景变化预测结合起来，但长时程操作中的决策往往依赖很久以前发生的事件。现有模型在中间步骤可以准确预测场景并正确行动，却可能丢失后续决策所需的历史信息，导致面对几乎相同的场景时无法区分应当采取的动作。",
+        "conclusion": "WorldMemory 在 RMBench 上达到 86.67% 的任务成功率，在 RoboMemArena 上达到 82.46%，均超过各自基准上最强的基线；在四个真实世界操作任务上平均成功率为 70.83%，比最强基线高出 30 个百分点。这些结果说明，把历史回忆与未来预测统一在同一记忆机制中，有助于长时程操作中的信息保持。",
+        "method": "模型以当前观测为输入，由单个视觉扩散 Transformer（World DiT）循环更新一份记忆，并用这份记忆同时预测未来场景和生成动作。训练时，同一份记忆还被要求重建来自过去不同时间点的视频片段，使过去的观测直接监督记忆更新，从而减少长交互中的遗忘。模型还使用约 3,500 小时多样化的机器人操作轨迹进行记忆预训练。推理时只需读取固定数量的记忆 token，无需回忆查询，因此每次决策处理历史的成本不随轨迹长度增长。",
+        "takeaways": "在需要记住早期事件的长时程操作场景中，例如多步骤装配或需要区分相似场景的任务，这种固定开销的记忆机制具有应用潜力。部署需要机器人具备视觉观测与动作执行能力，并需要与目标任务分布相近的操作轨迹数据用于预训练或微调。当前结果来自材料报告的基准与四个真实世界任务设定，距离更广泛真机部署仍需验证在更长轨迹、更多任务类型和不同硬件平台上的记忆保持能力。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "WorldMemory：在世界动作模型中统一回忆与预测",
+          "summary": "世界动作模型（WAM）在生成机器人动作的同时预测这些动作将如何改变场景。但几乎相同的场景可能因先前发生的事件而需要截然不同的动作。在长时程操作中，机器人可能需要把某个事件记住很多步之后才能做出正确决策。在中间的步骤里，WAM 可以准确预测场景变化并正确行动，却无法保留该决策所需的信息。为此，我们提出 WorldMemory，一种具有原生记忆的高效 WAM，其中单个视觉扩散 Transformer（World DiT）统一了历史回忆与未来预测。World DiT 根据当前观测循环更新其记忆。训练时，它用同一份记忆预测未来场景，并重建来自过去不同时间点的视频片段。因此，过去的观测为记忆更新提供了直接监督，有助于减少长交互中的遗忘。我们还使用约 3,500 小时多样化的机器人操作轨迹进行记忆预训练。推理时，模型读取固定数量的记忆 token 来预测未来场景并生成动作，无需回忆查询，因此每次决策处理历史的成本不随轨迹长度增长。WorldMemory 在 RMBench 上取得 86.67% 的任务成功率，在 RoboMemArena 上取得 82.46%，均超过各自基准上最强的基线。在四个真实世界操作任务上，它取得 70.83% 的平均成功率，比最强基线高出 30 个百分点。",
+          "lede": "WorldMemory 用单个视觉扩散 Transformer 统一历史回忆与未来预测，在长时程操作中保持关键事件记忆，并在两个基准和四个真实世界任务上取得领先结果。",
+          "tags": [
+            "世界动作模型",
+            "长时程操作",
+            "机器人记忆"
+          ],
+          "sections": {
+            "background": "世界动作模型（WAM）把动作生成与场景变化预测结合起来，但长时程操作中的决策往往依赖很久以前发生的事件。现有模型在中间步骤可以准确预测场景并正确行动，却可能丢失后续决策所需的历史信息，导致面对几乎相同的场景时无法区分应当采取的动作。",
+            "conclusion": "WorldMemory 在 RMBench 上达到 86.67% 的任务成功率，在 RoboMemArena 上达到 82.46%，均超过各自基准上最强的基线；在四个真实世界操作任务上平均成功率为 70.83%，比最强基线高出 30 个百分点。这些结果说明，把历史回忆与未来预测统一在同一记忆机制中，有助于长时程操作中的信息保持。",
+            "method": "模型以当前观测为输入，由单个视觉扩散 Transformer（World DiT）循环更新一份记忆，并用这份记忆同时预测未来场景和生成动作。训练时，同一份记忆还被要求重建来自过去不同时间点的视频片段，使过去的观测直接监督记忆更新，从而减少长交互中的遗忘。模型还使用约 3,500 小时多样化的机器人操作轨迹进行记忆预训练。推理时只需读取固定数量的记忆 token，无需回忆查询，因此每次决策处理历史的成本不随轨迹长度增长。",
+            "takeaways": "在需要记住早期事件的长时程操作场景中，例如多步骤装配或需要区分相似场景的任务，这种固定开销的记忆机制具有应用潜力。部署需要机器人具备视觉观测与动作执行能力，并需要与目标任务分布相近的操作轨迹数据用于预训练或微调。当前结果来自材料报告的基准与四个真实世界任务设定，距离更广泛真机部署仍需验证在更长轨迹、更多任务类型和不同硬件平台上的记忆保持能力。"
+          }
+        },
+        "en": {
+          "title": "WorldMemory: Unifying Recall and Prediction in World Action Models",
+          "summary": "World action models (WAMs) generate robot actions while predicting how those actions will change the scene. Nearly identical scenes may call for very different actions depending on what happened earlier. In long-horizon manipulation, a robot may need to keep an event in memory to choose the right action many steps later. During the intervening steps, a WAM can accurately predict scene changes and act correctly yet fail to retain the information needed for that decision. To address this problem, we introduce WorldMemory, an efficient WAM with native memory, in which a single visual diffusion transformer (World DiT) unifies historical recall and future prediction. The World DiT updates its memory recurrently based on the current observation. During training, it uses the same memory to predict future scenes and reconstruct video clips from different points in the past. Past observations thus provide direct supervision for memory updates, helping to reduce forgetting over long interactions. We also use roughly 3,500 hours of diverse robot manipulation trajectories for memory pretraining. At inference, the model reads a fixed number of memory tokens to predict future scenes and generate actions without recall queries, so the cost of processing history per decision does not grow with trajectory length. WorldMemory achieves task success rates of 86.67% on RMBench and 82.46% on RoboMemArena, surpassing the strongest baseline on each benchmark. Across four real-world manipulation tasks, it achieves a mean success rate of 70.83%, outperforming the strongest baseline by 30 percentage points.",
+          "lede": "WorldMemory uses a single visual diffusion transformer to unify historical recall and future prediction, preserving key event memory in long-horizon manipulation and leading on two benchmarks and four real-world tasks.",
+          "tags": [
+            "world action models",
+            "long-horizon manipulation",
+            "robot memory"
+          ],
+          "sections": {
+            "background": "World action models (WAMs) combine action generation with prediction of scene changes, but decisions in long-horizon manipulation often depend on events that occurred much earlier. Existing models can accurately predict scenes and act correctly during intermediate steps while losing the historical information needed for later decisions, so they cannot distinguish which action is appropriate when scenes look nearly identical.",
+            "conclusion": "WorldMemory reaches task success rates of 86.67% on RMBench and 82.46% on RoboMemArena, surpassing the strongest baseline on each benchmark. Across four real-world manipulation tasks, it achieves a mean success rate of 70.83%, outperforming the strongest baseline by 30 percentage points. These results indicate that unifying historical recall and future prediction in a single memory mechanism helps preserve information during long-horizon manipulation.",
+            "method": "The model takes the current observation as input, and a single visual diffusion transformer (World DiT) recurrently updates a memory that is used both to predict future scenes and to generate actions. During training, the same memory is also required to reconstruct video clips from different points in the past, so past observations directly supervise memory updates and help reduce forgetting over long interactions. The model is additionally pretrained on roughly 3,500 hours of diverse robot manipulation trajectories. At inference, it reads a fixed number of memory tokens without recall queries, so the cost of processing history per decision does not grow with trajectory length.",
+            "takeaways": "In long-horizon manipulation scenarios that require remembering early events, such as multi-step assembly or tasks that require distinguishing similar scenes, this fixed-cost memory mechanism has application potential. Deployment requires a robot with visual observation and action execution capabilities, together with manipulation trajectory data close to the target task distribution for pretraining or fine-tuning. The reported results are limited to the benchmarks and four real-world task settings in the material, and broader real-robot deployment still requires validation of memory retention over longer trajectories, more task types, and different hardware platforms."
+          }
+        }
+      },
+      "id": "2612.18403",
+      "original_title": "WorldMemory: Unifying Recall and Prediction in World Action Models",
+      "original_summary": "World action models (WAMs) generate robot actions while predicting how these actions will change the scene. Nearly identical scenes may call for very different actions depending on what happened earlier. In long-horizon manipulation, a robot may need to keep an event in memory to choose the right action many steps later. During the intervening steps, a WAM can accurately predict scene changes and act correctly yet fail to retain the information needed for that decision. To address this problem, we introduce WorldMemory, an efficient WAM with native memory, in which a single visual diffusion transformer (World DiT) unifies historical recall and future prediction. The World DiT updates its memory recurrently based on the current observation. During training, it uses the same memory to predict future scenes and reconstruct video clips from different points in the past. Past observations thus provide direct supervision for memory updates, helping to reduce forgetting over long interactions. We also use roughly 3,500 hours of diverse robot manipulation trajectories for memory pretraining. At inference, the model reads a fixed number of memory tokens to predict future scenes and generate actions without recall queries, so the cost of processing history per decision does not grow with trajectory length. WorldMemory achieves task success rates of 86.67% on RMBench and 82.46% on RoboMemArena, surpassing the strongest baseline on each benchmark. Across four real-world manipulation tasks, it achieves a mean success rate of 70.83%, outperforming the strongest baseline by 30 percentage points. Project page: https://liujiahao2077.github.io/WorldMemory.github.io/",
+      "url": "https://arxiv.org/abs/2612.18403v2",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-11T12:06:19+00:00",
+      "authors": [
+        "Jiahao Liu",
+        "Yupeng Zheng",
+        "Chaoyue Li",
+        "Yuhang Zheng",
+        "Zhongpu Xia",
+        "Haoran Li",
+        "Dongbin Zhao"
+      ],
+      "score": 4,
+      "versioned_id": "2612.18403v2",
+      "figure": {
+        "path": "./data/2026-12-16/figures/2612.18403.webp",
+        "caption": "Figure 6: WorldMemory on four real-world tasks."
+      },
+      "attention": {
+        "github_stars": 3,
+        "github_url": "https://github.com/liujiahao2077/worldmemory"
+      },
+      "code_url": null,
+      "project_url": "https://liujiahao2077.github.io/WorldMemory.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.18403"
+    },
+    {
+      "title": "通过抽象实现导航：在崎岖地形上学习精确的四足机器人导航",
+      "summary": "四足机器人在崎岖地形上的自主导航此前主要面向相对开阔的空间，而在高度受限环境中进行此类导航仍基本未被探索。现有方法通常假设机器人按指令运动，并用固定几何基元近似其形状，忽略了地形引起的运动偏差和腿部构型；这些偏差在开阔空间中尚可容忍，但在狭窄空间中会带来碰撞风险。为填补这一空白，我们提出“通过抽象实现导航”（Navigate By Abstraction，NBA），这是首个面向高度受限环境中崎岖地形精确四足导航的方法。NBA 在给定运动策略下学习机器人的全身抽象：动力学组件用受地形条件约束的循环图神经网络预测基座位姿和关节角，几何组件根据这些预测重建机器人形状，并将精细碰撞检查限制在风险最高的身体部位。由于学习到的抽象往往特定于底层运动策略，一个以预训练基础模型为条件的超网络能够以少样本或零样本方式为微调策略和未见策略生成抽象。我们假设，受地形条件约束的全身预测与选择性碰撞检查能够实现精确的实时导航，并且生成的抽象优于在目标策略全量数据上训练的基线。初步仿真中，NBA 相比最强基线将位置预测误差降低 32%、碰撞率降低 55%，并将导航得分提高 16%。在 Unitree Go2 上的真实世界实验进一步表明，NBA 将位置预测误差降低 21%，并取得更好的导航性能。",
+      "lede": "NBA 通过学习受地形条件约束的全身抽象，并只对高风险部位做精细碰撞检查，尝试解决四足机器人在狭窄崎岖地形中因运动偏差和形状近似而容易碰撞的问题。",
+      "tags": [
+        "四足机器人导航",
+        "崎岖地形",
+        "全身抽象"
+      ],
+      "sections": {
+        "background": "四足机器人在崎岖地形上的自主导航研究多集中在相对开阔的空间，高度受限环境中的同类导航仍缺乏系统研究。现有方法通常假设机器人会按指令精确运动，并用固定几何基元近似机器人形状，忽略了地形导致的运动偏差和腿部构型变化。这些误差在开阔空间中影响有限，但在狭窄空间中会显著增加碰撞风险，因此需要更准确的全身运动预测和更精细的碰撞检查。",
+        "conclusion": "在初步仿真中，NBA 相比最强基线将位置预测误差降低 32%、碰撞率降低 55%，导航得分提高 16%。在 Unitree Go2 真实机器人上的实验进一步显示，NBA 将位置预测误差降低 21%，并取得更好的导航性能。这些结果支持了受地形条件约束的全身预测与选择性碰撞检查有助于实现精确实时导航的假设，但结论限于材料所报告的仿真设定和 Unitree Go2 实验条件。",
+        "method": "NBA 的输入是给定运动策略下的机器人状态、地形信息以及策略相关条件，目标是预测机器人在崎岖地形上的全身运动并支持导航规划。其动力学组件使用受地形条件约束的循环图神经网络，预测基座位姿和关节角；几何组件根据这些预测重建机器人形状，并只对风险最高的身体部位执行精细碰撞检查，从而在保持精度的同时控制计算量。由于学习到的抽象通常与底层运动策略绑定，NBA 引入一个以预训练基础模型为条件的超网络，为微调策略和未见策略以少样本或零样本方式生成抽象。仿真中位置预测误差降低 32%、碰撞率降低 55%、导航得分提高 16%，以及 Unitree Go2 上位置预测误差降低 21%，共同验证了受地形条件约束的全身预测和选择性碰撞检查带来的改进。",
+        "takeaways": "在狭窄通道、废墟或工业设施等高度受限的崎岖地形中，若机器人需要精确通过，NBA 这类全身抽象与选择性碰撞检查方法具有应用潜力。部署时需要可靠的地形感知、与底层运动策略匹配的抽象模型，以及足够的机载计算能力来支持实时预测和碰撞检查。当前证据主要来自仿真和 Unitree Go2 实验，距离广泛真机部署仍需验证不同地形、不同运动策略和未见环境下的泛化能力、实时性以及长期运行稳定性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "通过抽象实现导航：在崎岖地形上学习精确的四足机器人导航",
+          "summary": "四足机器人在崎岖地形上的自主导航此前主要面向相对开阔的空间，而在高度受限环境中进行此类导航仍基本未被探索。现有方法通常假设机器人按指令运动，并用固定几何基元近似其形状，忽略了地形引起的运动偏差和腿部构型；这些偏差在开阔空间中尚可容忍，但在狭窄空间中会带来碰撞风险。为填补这一空白，我们提出“通过抽象实现导航”（Navigate By Abstraction，NBA），这是首个面向高度受限环境中崎岖地形精确四足导航的方法。NBA 在给定运动策略下学习机器人的全身抽象：动力学组件用受地形条件约束的循环图神经网络预测基座位姿和关节角，几何组件根据这些预测重建机器人形状，并将精细碰撞检查限制在风险最高的身体部位。由于学习到的抽象往往特定于底层运动策略，一个以预训练基础模型为条件的超网络能够以少样本或零样本方式为微调策略和未见策略生成抽象。我们假设，受地形条件约束的全身预测与选择性碰撞检查能够实现精确的实时导航，并且生成的抽象优于在目标策略全量数据上训练的基线。初步仿真中，NBA 相比最强基线将位置预测误差降低 32%、碰撞率降低 55%，并将导航得分提高 16%。在 Unitree Go2 上的真实世界实验进一步表明，NBA 将位置预测误差降低 21%，并取得更好的导航性能。",
+          "lede": "NBA 通过学习受地形条件约束的全身抽象，并只对高风险部位做精细碰撞检查，尝试解决四足机器人在狭窄崎岖地形中因运动偏差和形状近似而容易碰撞的问题。",
+          "tags": [
+            "四足机器人导航",
+            "崎岖地形",
+            "全身抽象"
+          ],
+          "sections": {
+            "background": "四足机器人在崎岖地形上的自主导航研究多集中在相对开阔的空间，高度受限环境中的同类导航仍缺乏系统研究。现有方法通常假设机器人会按指令精确运动，并用固定几何基元近似机器人形状，忽略了地形导致的运动偏差和腿部构型变化。这些误差在开阔空间中影响有限，但在狭窄空间中会显著增加碰撞风险，因此需要更准确的全身运动预测和更精细的碰撞检查。",
+            "conclusion": "在初步仿真中，NBA 相比最强基线将位置预测误差降低 32%、碰撞率降低 55%，导航得分提高 16%。在 Unitree Go2 真实机器人上的实验进一步显示，NBA 将位置预测误差降低 21%，并取得更好的导航性能。这些结果支持了受地形条件约束的全身预测与选择性碰撞检查有助于实现精确实时导航的假设，但结论限于材料所报告的仿真设定和 Unitree Go2 实验条件。",
+            "method": "NBA 的输入是给定运动策略下的机器人状态、地形信息以及策略相关条件，目标是预测机器人在崎岖地形上的全身运动并支持导航规划。其动力学组件使用受地形条件约束的循环图神经网络，预测基座位姿和关节角；几何组件根据这些预测重建机器人形状，并只对风险最高的身体部位执行精细碰撞检查，从而在保持精度的同时控制计算量。由于学习到的抽象通常与底层运动策略绑定，NBA 引入一个以预训练基础模型为条件的超网络，为微调策略和未见策略以少样本或零样本方式生成抽象。仿真中位置预测误差降低 32%、碰撞率降低 55%、导航得分提高 16%，以及 Unitree Go2 上位置预测误差降低 21%，共同验证了受地形条件约束的全身预测和选择性碰撞检查带来的改进。",
+            "takeaways": "在狭窄通道、废墟或工业设施等高度受限的崎岖地形中，若机器人需要精确通过，NBA 这类全身抽象与选择性碰撞检查方法具有应用潜力。部署时需要可靠的地形感知、与底层运动策略匹配的抽象模型，以及足够的机载计算能力来支持实时预测和碰撞检查。当前证据主要来自仿真和 Unitree Go2 实验，距离广泛真机部署仍需验证不同地形、不同运动策略和未见环境下的泛化能力、实时性以及长期运行稳定性。"
+          }
+        },
+        "en": {
+          "title": "Navigate By Abstraction: Learning Accurate Quadruped Navigation on Rough Terrain",
+          "summary": "Autonomous quadruped navigation over rough terrain has primarily focused on relatively open spaces, whereas navigation in such terrain within highly constrained environments remains largely unexplored. Existing methods typically assume the robot moves as commanded and approximate its shape with fixed geometric primitives, overlooking terrain-induced motion deviations and leg configurations, which are tolerable in open spaces but risk collisions in tight spaces. To fill this gap, we present Navigate By Abstraction (NBA), the first method for accurate quadruped navigation over rough terrain in highly constrained environments. NBA learns a whole-body abstraction of the robot under a given locomotion policy: a dynamics component predicts the base pose and joint angles with a terrain-conditioned recurrent graph neural network, and a geometric component reconstructs the robot's shape from these predictions and restricts fine collision checks to the highest-risk body parts. Since learned abstractions are often specific to the underlying locomotion policy, a hypernetwork conditioned on a pretrained foundation model generates them for fine-tuned and unseen policies in a few-shot or zero-shot manner. We hypothesize that terrain-conditioned whole-body prediction and selective collision checking enable accurate real-time navigation, and that generated abstractions outperform baselines trained on the target policy's full data. In preliminary simulations, NBA reduces position prediction error by 32% and the collision rate by 55%, and improves the navigation score by 16% over the strongest baseline. Real-world experiments on the Unitree Go2 further show that NBA reduces position prediction error by 21% and achieves better navigation performance.",
+          "lede": "NBA learns a terrain-conditioned whole-body abstraction and restricts fine collision checks to high-risk body parts, aiming to address collisions caused by motion deviations and shape approximations in tight rough-terrain settings.",
+          "tags": [
+            "quadruped robot navigation",
+            "rough terrain",
+            "whole-body abstraction"
+          ],
+          "sections": {
+            "background": "Autonomous quadruped navigation over rough terrain has mainly been studied in relatively open spaces, while navigation in highly constrained environments remains largely unexplored. Existing methods typically assume that the robot moves as commanded and approximate its shape with fixed geometric primitives, overlooking terrain-induced motion deviations and leg configurations. These errors are tolerable in open spaces but can substantially increase collision risk in tight spaces, creating a need for more accurate whole-body motion prediction and finer collision checking.",
+            "conclusion": "In preliminary simulations, NBA reduces position prediction error by 32%, lowers the collision rate by 55%, and improves the navigation score by 16% over the strongest baseline. Real-world experiments on the Unitree Go2 further show a 21% reduction in position prediction error and better navigation performance. These results support the hypothesis that terrain-conditioned whole-body prediction and selective collision checking enable accurate real-time navigation, but the conclusions are limited to the reported simulation settings and Unitree Go2 experiments.",
+            "method": "NBA takes the robot state, terrain information, and policy-related conditions under a given locomotion policy as input, aiming to predict whole-body motion over rough terrain and support navigation planning. Its dynamics component uses a terrain-conditioned recurrent graph neural network to predict the base pose and joint angles, while the geometric component reconstructs the robot's shape from these predictions and restricts fine collision checks to the highest-risk body parts, preserving accuracy while controlling computation. Because learned abstractions are often tied to the underlying locomotion policy, NBA introduces a hypernetwork conditioned on a pretrained foundation model to generate abstractions for fine-tuned and unseen policies in a few-shot or zero-shot manner. The reported 32% reduction in position prediction error, 55% reduction in collision rate, 16% improvement in navigation score in simulation, and 21% reduction in position prediction error on the Unitree Go2 jointly validate the improvements from terrain-conditioned whole-body prediction and selective collision checking.",
+            "takeaways": "NBA-style whole-body abstraction and selective collision checking could be useful in highly constrained rough-terrain settings such as narrow passages, rubble, or industrial facilities where precise traversal is required. Deployment would require reliable terrain perception, an abstraction model matched to the underlying locomotion policy, and sufficient onboard computation for real-time prediction and collision checking. The current evidence comes mainly from simulation and Unitree Go2 experiments; broader real-world deployment still requires validation of generalization across terrains, locomotion policies, and unseen environments, as well as real-time performance and long-term stability."
+          }
+        }
+      },
+      "id": "2612.19473",
+      "original_title": "Navigate By Abstraction: Learning Accurate Quadruped Navigation on Rough Terrain",
+      "original_summary": "Autonomous quadruped navigation over rough terrain has primarily focused on relatively open spaces, whereas navigation in such terrain within highly constrained environments remains largely unexplored. Existing methods typically assume the robot moves as commanded and approximate its shape with fixed geometric primitives, overlooking terrain-induced motion deviations and leg configurations, which are tolerable in open spaces but risk collisions in tight spaces. To fill this gap, we present Navigate By Abstraction (NBA), the first method for accurate quadruped navigation over rough terrain in highly constrained environments. NBA learns a whole-body abstraction of the robot under a given locomotion policy: a dynamics component predicts the base pose and joint angles with a terrain-conditioned recurrent graph neural network, and a geometric component reconstructs the robot's shape from these predictions and restricts fine collision checks to the highest-risk body parts. Since learned abstractions are often specific to the underlying locomotion policy, a hypernetwork conditioned on a pretrained foundation model generates them for fine-tuned and unseen policies in a few-shot or zero-shot manner. We hypothesize that terrain-conditioned whole-body prediction and selective collision checking enable accurate real-time navigation, and that generated abstractions outperform baselines trained on the target policy's full data. In preliminary simulations, NBA reduces position prediction error by 32% and the collision rate by 55%, and improves the navigation score by 16% over the strongest baseline. Real-world experiments on the Unitree Go2 further show that NBA reduces position prediction error by 21% and achieves better navigation performance.",
+      "url": "https://arxiv.org/abs/2612.19473v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-11T23:04:44+00:00",
+      "authors": [
+        "Yuanjie Lu",
+        "Dongqi Han",
+        "Zhenyu Hou",
+        "Dongsheng Li",
+        "Chengzhi Mao",
+        "Xuesu Xiao"
+      ],
+      "score": 4,
+      "versioned_id": "2612.19473v1",
+      "figure": {
+        "path": "./data/2026-12-16/figures/2612.19473.webp",
+        "caption": "Fig. 1: Demonstration of NBA for quadruped navigation. NBA learns how the robot moves and which body parts may collide under a given locomotion policy, enabling standard planners to navigate a Unitree Go2 safely through rough, constrained terrain in simulation (left) and indoor real-world scenes (middle), and across outdoor real-world terrain (right). Project page: https://navigate-by-abstraction.github.io/nba-official-website/"
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.19473"
+    },
+    {
+      "title": "CoEgoGuide：从机器人与人类配对的第一人称视角学习面向牵引者的导盲机器人导航",
+      "summary": "导盲机器人需要与牵引者共享环境感知才能保障其安全，但现有导航与推理方法只依赖机器人自身观测，忽略了牵引者。为弥补机器人视角有限的缺陷，该工作利用大多数人已拥有的、传感器丰富的胸挂智能手机采集牵引者的第一人称视角，提出 CoEgoGuide——据作者所知，这是首个面向导盲机器人导航中牵引者安全支持的真实世界数据集。数据采集系统将四足机器人与胸挂智能手机配对，由视力正常的参与者模拟盲人牵引者的行走姿态，并通过手柄上的摇杆操控机器人。数据集包含 178 条轨迹，覆盖 9.79 小时、20.7 公里，横跨三座欧洲城市，提供同步的多模态记录以及在统一度量坐标系中对齐的相机轨迹。作者建立了两个互补的离线基准：面向低层点导航的 CoEgoNav，以及面向高层推理的 CoEgoQA，后者包含 2,041 道多项选择题，覆盖过去、现在与未来共十项任务。在两个点导航模型和七个专有及开源多模态大语言模型上的大量实验表明，与仅使用机器人视角的后训练相比，加入人类视角可将平均位移误差最多降低 12.9%，并使所有多模态大语言模型的平均问答准确率提升 7.3 至 13.6 个百分点。在外部城市导航数据集上的评估进一步展示了跨数据集迁移能力。",
+      "lede": "一项新工作让导盲机器人同时“看见”自己和牵引者：通过胸挂智能手机采集人类第一人称视角，构建真实世界数据集与离线基准，并显示联合视角可降低导航误差、提升问答准确率。",
+      "tags": [
+        "导盲机器人",
+        "第一人称视角",
+        "多模态大语言模型"
+      ],
+      "sections": {
+        "background": "导盲机器人不仅要自主行走，还要保障被牵引者的安全，因此需要理解牵引者所处的环境。然而现有导航与推理方法通常只使用机器人自身的相机和传感器，忽略了牵引者的视角，而机器人视角往往被自身机身遮挡、视野有限。该工作希望用低成本、易获得的设备补足这一信息缺口，并为此构建了真实世界数据与评测基准。",
+        "conclusion": "在 CoEgoGuide 数据集上，加入人类第一人称视角后，两个点导航模型的平均位移误差相对仅用机器人视角的后训练最多降低 12.9%；七个专有与开源多模态大语言模型的平均问答准确率提升 7.3 至 13.6 个百分点。在外部城市导航数据集上的评估也显示出跨数据集迁移。上述结论限于材料报告的离线基准设定，尚未在真实盲人用户或真实导盲任务中验证。",
+        "method": "输入是四足机器人自身的第一人称观测，以及由牵引者胸挂智能手机采集的人类第一人称视角，两者在统一度量坐标系中对齐。数据采集时，视力正常的参与者模拟盲人牵引者的行走姿态，通过手柄摇杆操控机器人，系统同步记录多模态数据与相机轨迹。在此基础上，CoEgoNav 用于低层点导航，CoEgoQA 用于高层推理，包含 2,041 道覆盖过去、现在与未来的多项选择题。已验证的改进来自将人类视角与机器人视角联合用于后训练和问答，而非依赖单一机器人观测。",
+        "takeaways": "若要在真实导盲场景中部署，机器人需要与牵引者胸挂的智能手机建立同步，并具备将两路视角对齐到统一坐标系的标定能力。该工作提示，利用用户已有的手机作为补充传感器，是提升牵引者安全感知的低成本路径。距离真机部署仍需验证：在真实盲人用户、动态人群与复杂城市环境中的在线导航表现，以及手机佩戴位置变化和通信延迟下的鲁棒性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "CoEgoGuide：从机器人与人类配对的第一人称视角学习面向牵引者的导盲机器人导航",
+          "summary": "导盲机器人需要与牵引者共享环境感知才能保障其安全，但现有导航与推理方法只依赖机器人自身观测，忽略了牵引者。为弥补机器人视角有限的缺陷，该工作利用大多数人已拥有的、传感器丰富的胸挂智能手机采集牵引者的第一人称视角，提出 CoEgoGuide——据作者所知，这是首个面向导盲机器人导航中牵引者安全支持的真实世界数据集。数据采集系统将四足机器人与胸挂智能手机配对，由视力正常的参与者模拟盲人牵引者的行走姿态，并通过手柄上的摇杆操控机器人。数据集包含 178 条轨迹，覆盖 9.79 小时、20.7 公里，横跨三座欧洲城市，提供同步的多模态记录以及在统一度量坐标系中对齐的相机轨迹。作者建立了两个互补的离线基准：面向低层点导航的 CoEgoNav，以及面向高层推理的 CoEgoQA，后者包含 2,041 道多项选择题，覆盖过去、现在与未来共十项任务。在两个点导航模型和七个专有及开源多模态大语言模型上的大量实验表明，与仅使用机器人视角的后训练相比，加入人类视角可将平均位移误差最多降低 12.9%，并使所有多模态大语言模型的平均问答准确率提升 7.3 至 13.6 个百分点。在外部城市导航数据集上的评估进一步展示了跨数据集迁移能力。",
+          "lede": "一项新工作让导盲机器人同时“看见”自己和牵引者：通过胸挂智能手机采集人类第一人称视角，构建真实世界数据集与离线基准，并显示联合视角可降低导航误差、提升问答准确率。",
+          "tags": [
+            "导盲机器人",
+            "第一人称视角",
+            "多模态大语言模型"
+          ],
+          "sections": {
+            "background": "导盲机器人不仅要自主行走，还要保障被牵引者的安全，因此需要理解牵引者所处的环境。然而现有导航与推理方法通常只使用机器人自身的相机和传感器，忽略了牵引者的视角，而机器人视角往往被自身机身遮挡、视野有限。该工作希望用低成本、易获得的设备补足这一信息缺口，并为此构建了真实世界数据与评测基准。",
+            "conclusion": "在 CoEgoGuide 数据集上，加入人类第一人称视角后，两个点导航模型的平均位移误差相对仅用机器人视角的后训练最多降低 12.9%；七个专有与开源多模态大语言模型的平均问答准确率提升 7.3 至 13.6 个百分点。在外部城市导航数据集上的评估也显示出跨数据集迁移。上述结论限于材料报告的离线基准设定，尚未在真实盲人用户或真实导盲任务中验证。",
+            "method": "输入是四足机器人自身的第一人称观测，以及由牵引者胸挂智能手机采集的人类第一人称视角，两者在统一度量坐标系中对齐。数据采集时，视力正常的参与者模拟盲人牵引者的行走姿态，通过手柄摇杆操控机器人，系统同步记录多模态数据与相机轨迹。在此基础上，CoEgoNav 用于低层点导航，CoEgoQA 用于高层推理，包含 2,041 道覆盖过去、现在与未来的多项选择题。已验证的改进来自将人类视角与机器人视角联合用于后训练和问答，而非依赖单一机器人观测。",
+            "takeaways": "若要在真实导盲场景中部署，机器人需要与牵引者胸挂的智能手机建立同步，并具备将两路视角对齐到统一坐标系的标定能力。该工作提示，利用用户已有的手机作为补充传感器，是提升牵引者安全感知的低成本路径。距离真机部署仍需验证：在真实盲人用户、动态人群与复杂城市环境中的在线导航表现，以及手机佩戴位置变化和通信延迟下的鲁棒性。"
+          }
+        },
+        "en": {
+          "title": "CoEgoGuide: Learning Handler-Aware Navigation for Robot Guide Dogs from Paired Robot and Human Egocentric Views",
+          "summary": "Robotic guide dogs should safeguard their handlers through shared environmental awareness, yet existing navigation and reasoning methods rely solely on robot observations and neglect the handler. To bridge this gap, the work compensates for the robot's limited perspective by using a chest-mounted smartphone, a sensor-rich device that most people already own, to capture the handler's egocentric view. It introduces CoEgoGuide, to the authors' knowledge the first real-world dataset dedicated to supporting handler safety in robotic guide dog navigation. To collect this data, a recording system pairs a quadruped robot with the chest-mounted smartphone; sighted participants emulate a blind handler's walking configuration and steer the robot with a handle-mounted joystick. The dataset comprises 178 trajectories covering 9.79 hours and 20.7 km across three European cities, with synchronized multimodal recordings and camera trajectories aligned in a shared metric frame. Two complementary offline benchmarks are established: CoEgoNav for low-level point navigation and CoEgoQA for high-level reasoning with 2,041 multiple-choice questions across ten tasks spanning past, present, and future. Extensive experiments with two point-navigation models and seven proprietary and open-weight multimodal large language models show that adding the human view reduces average displacement error by up to 12.9% relative to robot-only post-training and improves mean QA accuracy by 7.3 to 13.6 percentage points across all models. Evaluation on an external urban navigation dataset further demonstrates cross-dataset transfer.",
+          "lede": "A new work lets a guide robot see both itself and its handler: a chest-mounted smartphone captures the human egocentric view, enabling a real-world dataset and offline benchmarks that show joint views reduce navigation error and improve question-answering accuracy.",
+          "tags": [
+            "robot guide dog",
+            "egocentric vision",
+            "multimodal large language models"
+          ],
+          "sections": {
+            "background": "Robotic guide dogs must not only walk autonomously but also keep their handlers safe, which requires understanding the environment around the handler. Existing navigation and reasoning methods, however, typically use only the robot's own cameras and sensors and ignore the handler's viewpoint, while the robot's view is often occluded by its own body and limited in range. This work aims to close that information gap with a low-cost, widely available device and builds real-world data and benchmarks for the purpose.",
+            "conclusion": "On the CoEgoGuide dataset, adding the human egocentric view reduces the average displacement error of two point-navigation models by up to 12.9% relative to robot-only post-training, and raises mean QA accuracy by 7.3 to 13.6 percentage points across seven proprietary and open-weight multimodal large language models. Evaluation on an external urban navigation dataset also shows cross-dataset transfer. These conclusions are limited to the offline benchmark settings reported in the material and have not been validated with real blind users or in real guide-dog tasks.",
+            "method": "The input is the quadruped robot's own egocentric observation together with the human egocentric view captured by a chest-mounted smartphone worn by the handler, with both aligned in a shared metric frame. During data collection, sighted participants emulate a blind handler's walking configuration and steer the robot with a handle-mounted joystick, while the system synchronously records multimodal data and camera trajectories. On this basis, CoEgoNav targets low-level point navigation and CoEgoQA targets high-level reasoning with 2,041 multiple-choice questions spanning past, present, and future. The verified gains come from jointly using the human and robot views for post-training and question answering rather than relying on robot observations alone.",
+            "takeaways": "For deployment in real guide-dog scenarios, the robot would need to synchronize with the handler's chest-mounted smartphone and calibrate both views into a shared coordinate frame. The work suggests that using the user's existing phone as a supplementary sensor is a low-cost path to improving handler-safety perception. Before real-world deployment, online navigation performance with real blind users, dynamic crowds, and complex urban environments still needs validation, along with robustness to changes in phone placement and communication latency."
+          }
+        }
+      },
+      "id": "2612.19403",
+      "original_title": "CoEgoGuide: Learning Handler-Aware Navigation for Robot Guide Dogs from Paired Robot and Human Egocentric Views",
+      "original_summary": "Robotic guide dogs should safeguard their handlers through shared environmental awareness, yet existing navigation and reasoning methods rely solely on robot observations and neglect the handler. To bridge this gap, we consider compensating for the robot's limited perspective by using a chest-mounted smartphone, a sensor-rich device that most people already own, to capture the handler's egocentric view. We introduce CoEgoGuide, to our knowledge the first real-world dataset dedicated to supporting handler safety in robotic guide dog navigation. To collect this data, we built a recording system that pairs a quadruped robot with the chest-mounted smartphone. Sighted participants emulate a blind handler's walking configuration and steer the robot with a handle-mounted joystick. The dataset comprises 178 trajectories covering 9.79 hours and 20.7 km across three European cities, with synchronized multimodal recordings and camera trajectories aligned in a shared metric frame. We establish two complementary offline benchmarks, CoEgoNav for low-level point navigation and CoEgoQA for high-level reasoning with 2,041 multiple-choice questions across ten tasks spanning past, present, and future. Extensive experiments with two point-navigation models and seven proprietary and open-weight MLLMs show that adding the human view reduces average displacement error by up to 12.9% relative to robot-only post-training and improves mean QA accuracy by 7.3 to 13.6 percentage points across all MLLMs. Evaluation on an external urban navigation dataset further demonstrates cross-dataset transfer.",
+      "url": "https://arxiv.org/abs/2612.19403v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-11T21:21:47+00:00",
+      "authors": [
+        "Ruiping Liu",
+        "Wenjun Zhan",
+        "Moyang Li",
+        "Peter Seungjune Lee",
+        "Silas Gramlich",
+        "Qian Yin",
+        "Shaofang Quan",
+        "Shiyao Li",
+        "Junwei Zheng",
+        "Jieneng Chen",
+        "Kunyu Peng",
+        "Katja Mombaur",
+        "Daniel Barath",
+        "Rainer Stiefelhagen"
+      ],
+      "score": 4,
+      "versioned_id": "2612.19403v1",
+      "figure": {
+        "path": "./data/2026-12-16/figures/2612.19403.webp",
+        "caption": "Figure 6: Two qualitative examples from CoEgoNav and CoEgoQA. We compare Dog-only and Human + Dog inputs for (a) point navigation with CityWalker [33] model on CoEgoNav and (b) reasoning about whether the robot will proceed or wait with Qwen3-VL [71] on CoEgoQA."
+      },
+      "code_url": null,
+      "project_url": "https://ruipingl.github.io/CoEgoGuide/",
+      "pdf_url": "https://arxiv.org/pdf/2612.19403"
+    }
+  ]
+}
