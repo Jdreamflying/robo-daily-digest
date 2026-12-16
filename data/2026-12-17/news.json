@@ -1,0 +1,599 @@
+{
+  "date": "2026-12-17",
+  "total_scanned": 3182,
+  "total_unique": 83,
+  "window_count": 269,
+  "window_hours": 48,
+  "cutoff": "2026-12-14T23:03:40.544488+00:00",
+  "window_end": "2026-12-16T23:03:40.544488+00:00",
+  "scored_count": 83,
+  "qualified_count": 48,
+  "event_duplicate_count": 6,
+  "mode": "api",
+  "items": [
+    {
+      "title": "MuJoCo 4.2.0 发布：新增绞盘摩擦肌腱、IPC 柔性体接触与约 2 倍柔性体提速",
+      "summary": "MuJoCo 4.2.0 于 2026 年 12 月 16 日发布。肌腱新增绞盘摩擦，柔性体 IPC 接触扩展到插值网格、1D 杆缆和粘附，并退出实验状态；未改动的柔性体模型在 x86-64 上约快 2 倍。",
+      "lede": "MuJoCo 4.2.0 发布，肌腱可模拟绞盘摩擦，柔性体接触更完整，仿真速度提升。",
+      "tags": [
+        "MuJoCo",
+        "机器人仿真",
+        "柔性体"
+      ],
+      "analysis": [
+        "MuJoCo 团队发布了 4.2.0 版，肌腱新增绞盘摩擦，可让绕过物体或穿过站点的肌腱承受比另一端拉力更大的负载。",
+        "柔性体的 IPC 接触（一种避免物体互相穿透的接触算法）现在支持插值 2D/3D 网格、1D 杆缆、粘附和静态 SDF 障碍物，并已退出实验状态。",
+        "官方称未改动的柔性体模型在 x86-64 上约快 2 倍，普通模型约快 1.09 倍；新开关 primalnoslip 在示例模型上快 1.2 到 2.1 倍，但默认关闭。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "MuJoCo 4.2.0 发布：新增绞盘摩擦肌腱、IPC 柔性体接触与约 2 倍柔性体提速",
+          "summary": "MuJoCo 4.2.0 于 2026 年 12 月 16 日发布。肌腱新增绞盘摩擦，柔性体 IPC 接触扩展到插值网格、1D 杆缆和粘附，并退出实验状态；未改动的柔性体模型在 x86-64 上约快 2 倍。",
+          "lede": "MuJoCo 4.2.0 发布，肌腱可模拟绞盘摩擦，柔性体接触更完整，仿真速度提升。",
+          "tags": [
+            "MuJoCo",
+            "机器人仿真",
+            "柔性体"
+          ],
+          "analysis": [
+            "MuJoCo 团队发布了 4.2.0 版，肌腱新增绞盘摩擦，可让绕过物体或穿过站点的肌腱承受比另一端拉力更大的负载。",
+            "柔性体的 IPC 接触（一种避免物体互相穿透的接触算法）现在支持插值 2D/3D 网格、1D 杆缆、粘附和静态 SDF 障碍物，并已退出实验状态。",
+            "官方称未改动的柔性体模型在 x86-64 上约快 2 倍，普通模型约快 1.09 倍；新开关 primalnoslip 在示例模型上快 1.2 到 2.1 倍，但默认关闭。"
+          ]
+        },
+        "en": {
+          "title": "MuJoCo 4.2.0 adds capstan-friction tendons, broader IPC flex contact and about 2x faster deformables",
+          "summary": "MuJoCo 4.2.0 was released on December 16, 2026. Tendons gain capstan friction, IPC contact for flexes expands to interpolated meshes, 1D rods and cables, and adhesion, and leaves experimental status; unchanged deformable models run about 2x faster on x86-64.",
+          "lede": "MuJoCo 4.2.0 ships with capstan-friction tendons, fuller flex contact and faster simulation.",
+          "tags": [
+            "MuJoCo",
+            "robot simulation",
+            "deformables"
+          ],
+          "analysis": [
+            "The MuJoCo team released version 4.2.0, adding capstan friction to tendons so a tendon bent over a site or wrapped around a geom can hold a load heavier than the pull at its other end.",
+            "IPC contact for flexes (a contact method that prevents objects from passing through each other) now covers interpolated 2D/3D meshes, 1D rods and cables, adhesion and static SDF obstacles, and is no longer experimental.",
+            "The release reports about 2x faster simulation for unchanged deformable models on x86-64 and about 1.09x for general models; the new primalnoslip flag is 1.2x to 2.1x faster on example models but is off by default."
+          ]
+        }
+      },
+      "id": "8027d741c42794a42e60791c",
+      "original_title": "MuJoCo 4.2.0",
+      "original_summary": "Version 4.2.0 (December 16, 2026) Significant new features d42b35249 Spatial tendons now support capstan friction, friction at a bend that grows with the tension, so that a tendon over a site or around a geom can hold a load heavier than the pull on its other end. Set capstan on interior sites or capstan on wrapping geoms (spheres, cylinders, and wrapping-chain idlers), and select the reference tension that the force of the tendon sets with tensionref (mjtTendonRef). The frictional bends of a tendon form one constraint block (mjCNSTR_FRICTION_CAPSTAN) that keeps the tension ratio at every bend within the Euler–Eytelwein bound, without adding state. primalnoslip (see below) removes the creep of holding bends, which the default NoSlip does not. Also available in MJX (without primalnoslip) and MuJoCo Warp. In the visualizer, tendons with capstan friction and the default color are colored by tension. Example models are in model/tendon (#3005). Below, a frictional site (a), a wrapped cylinder (b), and the tensions on either side of two frictional bends (c). c571a981a Added the primalnoslip enable flag (mjENBL_PRIMALNOSLIP), which runs NoSlip inside the Newton and CG solvers instead of as a dual PGS post-processing pass. This is faster, by 1.2x to 2.1x on the house of cards and arch example models, solves normal forces together with friction, and under the discrete integrator uses the full metric, including coupled tendons, actuators and flexes. The flag is off by default, since the default NoSlip is better at holding torsional and rolling friction with small coefficients and soft frictionloss; see NoSlip for details. Also available in MuJoCo Warp, not in MJX. Expanded IPC contact for flexes and graduated it out of experimental status: Per-flex opt-in, flex defaults, and flag deprecation (8dbcdbb83, d72950c8e): Added per-flex ipc (false / true, default false, mjModel.flex_ipc, mjsFlex.ipc) on <flex><contact> and <flexcomp><contact> so IPC and standard constraint-solved flexes can coexist in the same model, plus default/flex support (with class inheritance on <flex> and <flexcomp>, mjs_addFlexDefault, mjs_makeFlexDefault, and Python MjsFlex.classname / default= on spec.add_flex and body.make_flex; body.make_flex now defaults radius/flatskin/elastic2d to None so radius inherits 0.005 from main and flatskin=0 disables auto flat shading on box/cylinder/3D grid). The model-wide <flag ipc=\"enable\"/> is now deprecated (emits a compile warning, overrides ipc=\"false\" for backward compatibility, and will be removed in a future release). Migration: Remove <flag ipc=\"enable\"/> from <option> and add <contact ipc=\"true\"/> to each IPC <flex> or <flexcomp>, or set it once for the model via <default><flex><contact ipc=\"true\"/></flex></default>. Interpolated 2D and 3D flexes (48eb5640): dof=\"trilinear\" (volume and shell) and dof=\"quadratic\" (volume) flexes now support intersection-free IPC contact and lagged Coulomb friction for concave geometries without convex decomposition or SDFs (lattice nodes may ride static or slide-only articulated bodies; e.g., model/flex/osfp.xml, usbc.xml, rj45.xml, below). 1D rods and cables (2348b17f): Positive-radius circular 1D flexes now support intersection-free IPC contact (self, 1D--1D, 1D--2D cloth, and static geoms), coupling sliding friction into 1D DER rod twist DOFs (model/flex/knot.xml). Adhesive contact (20a2a58c): Added adhesion (mjModel.flex_adhesion, peak stress in $\\text{N/m}^2$) and adhesionside (both, pos, neg; mjModel.flex_adhesionside), reusing gap as detachment range. Supports flex--static-geom and flex--flex adhesion with area-weighted fracture energy, shear cohesion, multiplier-gated latching in mjData.flexvert_lambda, and mixing with geom/adhesion (model/flex/tape_peel.xml, model/flex/tape_lift.xml, right). Static SDF geoms (a518318dd): Static mesh-octree and analytic plugin SDF geoms now participate in vertex-level IPC contact for dim >= 2 flexes, enabling penetration-free contact with smooth curved and concave obstacles (model/flex/bowl_sdf.xml; sharp ridges narrower than the flex mesh spacing still require mesh refinement or rigid=\"true\" flexes). Performance Deformables and IPC: ~2x faster across unchanged deformable models on x86-64 (~1.7x excluding flex_cloth_sdf's 7x unified-SDF gain), including plastic_clay (2.2x), flex_quadratic (1.9x), flex_bunny_trilinear (1.8x), flex_curved_rods (1.3x), and 2D discrete CG cloth (poncho 2.1x, poncho_edgeequality 2.3x, bag 1.5x): Discrete metric and solver: Unified per-step metric assembly and stretch/plasticity evaluation (525f07ba, b1ce75be, ddc49808, 2f101544), deferred 1D/2D effChol reservation (8b54e6e4), skipped redundant qacc_smooth solves (8f357dc3, aa1ce1fe, 64e3f331), and preconditioned constrained rigid-body trees alongside flex DOFs in CG (4ec3b859). Narrowphase, kinematics, and IPC: Added analytic narrowphase for 3D (box--tetrahedron, b1f9d221), 2D (triangle--triangle, 8e6784d76), and cross-flex 1D rod : 2D triangle / 3D tetrahedron (11f429446) collisions in MuJoCo and MuJoCo Warp (eliminating MuJoCo Warp CCD default-buffer overflows, colliding box-section 1D rods with their rectangular cross-section against 2D/3D flexes, and emitting multi-contact 1D--2D pairs); accelerated mju_mat2Rot with 3x3 Riemannian Newton steps (110501b5); and optimized flex kinematics, BVH refits, contact setup, and IPC pruning and caching (50b36b70, 5a2a0b9a, 13790da2, 7aef519d, 77deeae4, 64e8cf61, 73a565f6, 9febe7c1). General CPU simulation and release builds: ~1.09x faster across non-deformable models on x86-64, with larger gains on raycasting (2x--8x), sleeping scenes (1.7x on sleep_100_humanoids), noslip (1.4x on boxpile_noslip4), and musculoskeletal tendons (1.4x on ms_human_700_full), plus an additional ~6% on pre-built Linux and ~8% on macOS releases from Clang IR PGO: Release builds and toolchain: Enabled Clang IR PGO on Linux and macOS releases with optional CMake PGO flags (0b8a6c94), linked libmujoco.so with -Wl,-Bsymbolic-functions (e7e04d00) and GCC -fno-semantic-interposition (f68ca00a, 95adb65a) while stripping unneeded local symbols, propagated math/AVX flags to ccd/qhull/plugins (fac9a2e4), and added Bazel AVX/LTO presets (0868839f). Solver and SIMD: Vectorized primal Hessian (e1df55ed), PrimalUpdateGrad/CG (8456d7b4), and PGS Nesterov loops (dc610028, af385ac5); widened tiled dense BLAS to nc <= 256 (019de362); sped up sparse Cholesky (5fb37f52) and fluid-drag $LDL^T$ (ef27a4ab); and removed implicit double promotions in mjUSESINGLE (90ac26d4). Collision, raycasting, tendons, and sleep: Added 4-wide SoA convex hull edge blocks to mjModel (nmeshhullvert, nmeshhullblk, mesh_hullvertadr, mesh_hullblk, mesh_hulledge_vert, mesh_hulledge_id, meshes >= 10 vertices; 6c84be2e); sped up capsule/sphere--box colliders (4c778612); accelerated mj_multiRay (5196158d), mj_rayHfield (d90f22c5), and mj_rayMesh (e8683c72); computed tendon Jacobians via direct sparse walks (ce07c881, 44a439fc); skipped sleeping bodies in broadphase and inlined sleep-state paths (7ad0d75d, c2975e2f); pruned dead plane/SDF flex BVH traversals (176fe909); and gated island thread dispatch by work size (5d0a3cc1). General 6974a4e75 Dropped Intel (x86_64) and universal2 support from pre-built macOS releases and nightly Python wheels; macOS binaries now target Apple Silicon (arm64) only (mujoco-<version>-macos-arm64.dmg). Improved CMake and release packaging: shipped relocatable lib/cmake/mujoco/ (Linux/Windows) and lib/pkgconfig/mujoco.pc (Linux) in binary releases (ef47d9ff); removed mujoco::libmujoco_simulate from the mujoco CMake export and guarded mujocoConfig.cmake on mujoco::mujoco (2673548a); and decoupled standalone sample/ and simulate/ CMake builds for out-of-tree use, removing sample/cmake and simulate/cmake (b1d10295). 15af03386 Added cmake/populate_dep_cache.py to populate a local MUJOCO_CMAKE_DEP_CACHE archive for offline CMake builds, and documented offline builds and CLI dependency overrides. Engine Warning Breaking API changes 8f357dc3f Under the discrete integrator with Newton or CG, mj_forward and mj_step now zero mjData.qacc_smooth and mjData.efc_b on constrained steps when Warmstart conditions hold (previously always computed). Migration: Call mj_fwdAcceleration after mj_forward if qacc_smooth is needed; compute efc_b as J * qacc_smooth - efc_aref (e.g., via mj_mulJacVec). 8d5d3859c Unified SDF, Mesh-SDF, and (in C) Flex-SDF narrowphase into a two-phase surface-seeded algorithm in MuJoCo and MuJoCo Warp, with optional polish via opt.sdf_iterations (0 skips polish), BVH-backed closest points for meshes, and removal of the legacy SdfVisualizer. Deprecated opt.sdf_initpoints (now ignored; all SDF pairs cap at mjMAXCONPAIR), scheduled for future removal. Migration: Remove sdf_initpoints from <option>; no replacement is required. 6c95a0eae Added multiccd support for height field prisms in the native CCD pipeline (up to 4 contacts per prism for boxes, meshes, and cylinders; up to 2 for capsules). 4801ad526 Improved height field collision in the native CCD pipeline by projecting internal prism cut-wall and concave-seam hits onto exterior faces, filtering coplanar-seam leans, and deduplicating coincident contacts across adjacent prisms. This eliminates phantom internal-wall normals and duplicate seam contacts, and changes contact sets on existing heightfield models. f991b4324 Added site support (site1 / site2, mjOBJ_SITE) to the distance, normal, and fromto collision sensors. Compiler Improved compile diagnostics for tendon and actuator armature: cross-branch armature now warns that cross-branch inertia coupling is unmodeled, and nonzero actuator armature on a geom-wrapping spatial tendon now raises a named compile error (d6f805fc). 85634105d Added needhull to mjsMesh (mirroring needsdf) so mjSpec callers can request convex hull compilation (mjModel.mesh_graph) without a collision geom or changing inertia. 9feda8766 The compiler now warns about sliver triangles (below ~1 degree) in stretching 2D flexes, whose stiffness is ill-conditioned in single precision. Deformables Warning Breaking API changes 676e46d2e Removed the experimental passive flex contact option (<contact passive=\"true\"/>, mjsFlex.passive, mjModel.flex_passive, mjContact.exclude == 4, and MuJoCo Warp flex_passive / ContactType.PASSIVE). Migration: Remove passive from flex <contact> elements and references to flex_passive / mjsFlex.passive. Use constraint-solved contacts (tuning solref / solimp) or IPC. ebe34840e dof=\"quadratic\" and equality=\"strain\" (mjEQ_FLEXSTRAIN) are no longer supported with elastic2d on interpolated shell flexes, and mjMAXFLEXINTERPW was reduced from 98 to 27 (interpolated shells now use shrink-wrapped linear cages instead of Coons TFI). Migration: Use dof=\"trilinear\" with finer cellcount, and replace elastic2d=\"bend\" + <edge equality=\"strain\"/> with elastic2d=\"both\". 253333bb1 Changed mjModel.flex_bending for non-interpolated 2D flexes from 17 * flex_edgenum[f] (Cubic Shells) to flex_edgenum[f] + 6 * flex_elemnum[f]: one rest dihedral angle $\\theta_{0,e} \\in [-\\pi, \\pi]$ per edge followed by the upper triangle of the $3 \\times 3$ area-weighted $CR_1$ bending matrix per triangle (indexed by flex_elemedge). Bending plastic states in mjData.plastic now store wrapped dihedral-angle offsets in radians. Migration: Update direct mjModel.flex_bending access (dim == 2, flex_interp == 0) to the new layout and interpret 2D bending entries in mjData.plastic as radians. 525f07ba5 Removed compile-time constant bending factor fields from mjModel (nefm0dof, nefm0L, efm0_dofid, efm0_L_rownnz, efm0_L_rowadr, efm0_L_colind, efm0_L) and MuJoCo Warp; bending-only 2D flexes under discrete now assemble into efm_K under both Newton and CG. Migration: Replace reads of mjModel.efm0_* / nefm0* with mjData.efm_K_*. 253333bb1 2D flex bending now uses area-weighted Crouzeix-Raviart ($CR_1$) discretization instead of Cubic Shells in MuJoCo and MuJoCo Warp, fixing diagonal anisotropy (up to 2.8x), missing Poisson anticlastic coupling, nonzero rest forces and indefinite stiffness on curved meshes, rigid-rotation damping, and plasticity clipping near $\\pm 1.3$ rad. Existing 2D flex models will change behavior. ebe34840e Replaced box-lattice TFI for interpolated shells (dof=\"trilinear\" with elastic2d != none) with a shrink-wrapped triangulated shell cage in MuJoCo and MuJoCo Warp (adding nflexcagevert, flex_cagevertadr, flex_cagediag, flex_vertnode, flex_vertweight on mjModel), sharing dof=\"full\" membrane, $CR_1$ bending, and yield plasticity (1.1x--1.5x faster and eliminating 10x--1000x+ curved-shell compliance errors). Existing interpolated shell models can change behavior. 0fd1b03cd Added elasto-plastic bending and torsion for 1D flexes via yield in MuJoCo and MuJoCo Warp: von Mises radial return across principal curvatures and Saint-Venant torsion for circular and section=\"box\" open DER chains, plus curvature and dihedral torsion plasticity for non-DER rods, stored in mjData.plastic. 2b73037f7 shear now sets the in-plane shear modulus of stretching 2D flexes (including interpolated ones), making membranes orthotropic along texture coordinates or the interpolation grid. Previously ignored; existing models setting shear can change behavior or require texture coordinates. Deduplicated equivalent flex contacts in MuJoCo and MuJoCo Warp: post-narrowphase deduplication merges aligned adjacent-element contacts (including stacked coplanar cloths; 385bd8a5), and capsule--2D-flex collision assigns each shared interior edge to its first flex_edgeflap triangle to remove popping (779336de). Removing duplicates softens contacts toward solref / solimp, so tightly tuned flex models may change behavior. f0df624b0 mj_energyPos (and e_potential) now includes bending and twist elastic energy for 1D flexes in CPU MuJoCo and MuJoCo Warp (previously edge-stretch only). 4dcb7e937 Added rest-state surface quadrature weights mjModel.flexvert_weight0 and mjModel.flexelem_weight0 computed in mj_setConst. Rendering b44ca7de7 Added Kannala-Brandt fisheye camera projection distortion to the MuJoCo Warp batch renderer. Made mujoco_filament usable standalone: desktop CMake builds and releases now ship it as a shared library with MJRFAPI exports in mjrfilament.h (define MJRF_STATIC for static linking; 68004e2b), and mjrf_createContext auto-registers a built-in filament: resource provider when none is registered (f953e5ba). a10c1a5a0 Filament now renders each height field cell with the same two triangles used for collision (previously added a center vertex). 3e7fec80c Fixed Filament box mirrors reflecting and clipping at the box center instead of its front face, and hid geoms entirely behind the mirror. Studio f52d61408 Hot reload on model save now preserves simulation state when the state layout is unchanged (initial-value edits still apply at the initial state). Reload and ViewerHandle.reload() still reset unless keep_state=True. a9a70fe88 Added app-hosted GUI support (plugin.HostedGui, plugin.GuiShapeHint, submit_hosted_gui, messages.HostGuiEvent, viewer.gui_host) to the Python Studio plugin API; studio_app.App docks panels by shape hint, respects saved .ini layouts, and lists them in a Plugins menu. 417563a7c Expanded the Studio console UI with text/topic filtering, line wrapping, auto-scroll control, and warning/error navigation. d713558e4 Added messages.ReloadStatusEvent and ViewerHandle.request_stop for external tools running Studio in the background. Python bindings f1f21ffcb Decoupled mujoco._render_filament from mujoco.studio._studio into a standalone extension linked against libmujoco_filament, so importing mujoco.mjrf or mujoco.rendering.filament no longer loads Studio or SDL2. OpenUSD Added mjcPhysics MjcCameraAPI (resolution, output types, tracking, IPD, projection override, distortion; 19174080) and updated the USD decoder to import UsdGeomCamera prims with aperture offsets and MjcCameraAPI attributes (c7bcb9d5). a6a603c3b LayerSink now preserves authored body scales via xformOp:scale:mujoco and handles non-uniformly scaled or sheared ancestors via xformOp:transform:mujocoParentInv (previously dropped body scales and sheared rotating bodies). Models Added IPC deformable examples: 1:1 hardware-scale connectors (osfp.xml, usbc.xml, rj45.xml; f94a7088), 1D knot tying (knot.xml; 2348b17f), and adhesive tape (tape_peel.xml, tape_lift.xml; 20a2a58c) under model/flex/. Enabled primalnoslip in model/cards and model/arch (c571a981), and switched model/flex/poncho*.xml to CG (90953901). d42b35249 Added capstan-friction tendon examples in model/tendon (capstan_drum.xml, capstan_scales.xml, capstan_sites.xml, capstan_turns.xml, capstan_wrap.xml). Bug fixes 5a4880ce3 Fixed the implicit and implicitfast integrators integrating cross-branch tendon and actuator velocity forces partly implicitly, which created spurious inertia and instability; they are now integrated explicitly, as documented (models near the explicit stability limit may need more armature, a smaller timestep, or discrete; MJX is unchanged). 1721d8e87 Restored loading of models with per-geom or per-flex solmix (removed in 4.1.0); the attribute is accepted, ignored, not saved, and scheduled for future removal. 1392a6ad4 Fixed numerical inaccuracies and reversed EPA normals in nativeccd convex collision detection (#3914), especially in single precision (mjUSESINGLE). 1d0eae729 Fixed capsule edge recovery and edge--face alignment in nativeccd multicontact (also in MuJoCo Warp). Previously, deeply penetrating capsules could inherit lateral witness offsets producing spurious axial torque, and overhanging capsules or edges could snap to nearly perpendicular faces. dc73e1bab Fixed mesh collisions collapsing to one contact on convex hull vertices interior to merged nearly-coplanar faces (letting flat objects rock and drift): interior vertices now map to their merged polygon (mesh_polymap) and support queries substitute the deepest outline vertex (shrinking the collision hull by up to ~0.5% of face width; also in MuJoCo Warp). e96607583 Fixed the elliptic cone friction solver in PGS and noslip returning forces far outside the cone for badly scaled contacts (e.g., condim 6 with small rolling friction) via a better-conditioned Newton step and relative tolerance. 30ab43a63 Fixed contact override dropping per-geom/flex gap in SAP broadphase and body BVH midphase, falling back to per-geom margins when o_margin is 0, and leaving non-zero margin/gap on flex self-collision. d00092529 Fixed box collision against 2D flexes missing edge--edge contacts, flipping normals on piercing boxes, and emitting phantom vertex contacts near box edges; boxes now get a multi-point contact patch (existing models can change behavior). 1cd768ce6 Fixed contact stiffness spikes on quadratic interpolated flexes (flexcomp/dof \"quadratic\") and shrink-wrapped shell cages (mjModel.flex_interp < 0, including MuJoCo Warp) when positive-weight nodes are pinned. Approximate contact mjData.efc_diagA now squares shape weights instead of summing them linearly (previously negative weights could cancel efc_diagA near zero and spike efc_D). Existing dof=\"quadratic\" and shell-cage models can change behavior. 6c5d58cf9 Fixed NaN accelerations and a spurious ill-conditioning warning under discrete with tolerance set to 0. 39d2eb2a9 Fixed actuatorgravcomp being dropped in models without actuators. 39d2eb2a9 Fixed e_kinetic with <flag energy=\"enable\"/> returning the previous mj_forward / mj_inverse step's kinetic energy. aa8bd0379 Fixed sensor crashes: tactile on pluginless SDF geoms (now uses the mesh octree) or height fields (now skipped), and touch on mesh sites. Fixed raycasting misses and mismatches: mj_multiRay now matches mj_ray exactly, fixing pole singularities and offset visual-geom culling (5196158d); mj_rayHfield no longer misses grazing single-precision rays at z=0 / z=size[2] (d90f22c5); and mj_rayMesh no longer misses grazing rays when float-narrowed vertices protrude outside double-precision BVH bounds (e8683c72). 4421b7005 Fixed mesh asset cache key collisions across differing mesh attributes (scale, refpos, refquat, inertia, smoothnormal, maxhullvert, or inline overrides) and persisted SDF octrees computed on cache hits. Fixed spatial tendon edge cases: wrap-side flips when a side site of a wrapping chain or spool lies on the line through neighboring cylinder centers (now warned at compile time; d9d0b88b), and zero-length armature bias forces in dense mode, MJX, and MuJoCo Warp to match sparse mode (d6f805fc). Fixed flex compilation and scaling bugs: 1D shear now scales with young in a scaled frame (2b73037f), single-body interpolated flexes no longer crash on compile, and moving rigid flexes with edge stiffness/damping no longer fail with flexedge_J_rownnz too small (b965ed6c). 4871b52db Fixed a crash and wrong results in mju_QP when a constraint multiplier exceeded 1e30. 57f45c39a Fixed mujoco.sysid ignoring TimeSeries.signal_mapping for control signals during rollout; named control columns are now reordered to match the model's actuator order (raising ValueError on missing or invalid mappings). Previously, control columns were applied in raw array order regardless of their names. Contribution by @Afloat16.",
+      "url": "https://github.com/google-deepmind/mujoco/releases/tag/4.2.0",
+      "source": "MuJoCo Releases",
+      "published": "2026-12-16T19:45:53+00:00",
+      "authors": [],
+      "score": 5,
+      "category": "robotics",
+      "engagement": {
+        "github_stars": 19040
+      },
+      "image": {
+        "path": "./data/2026-12-17/news_images/8027d741c42794a42e60791c.webp",
+        "width": 480,
+        "height": 360,
+        "source_url": "https://github.com/google-deepmind/mujoco/releases/tag/4.2.0",
+        "image_url": "https://camo.githubusercontent.com/312aaa76345e734eaadc144349ac6f85956dce96579fd8f917def36212f03f55/68747470733a2f2f696d672e796f75747562652e636f6d2f76692f624f7a2d6235625362634d2f687164656661756c742e6a7067",
+        "alt": "Video"
+      }
+    },
+    {
+      "title": "香港大学与 Kinetix 推出 SMASH 人形机器人，仅靠机载摄像头打乒乓球",
+      "summary": "香港大学与具身智能公司 Kinetix 的团队开发出 SMASH 人形机器人系统，首次让人形机器人仅靠机载摄像头打乒乓球，无需昂贵的外部动作捕捉系统。该能力有望大幅降低人形机器人部署成本，并扩展其在灾害现场、仓库或家庭等环境中的任务范围。",
+      "lede": "香港大学与 Kinetix 的团队开发出 SMASH 人形机器人系统，首次让人形机器人仅靠机载摄像头打乒乓球，无需昂贵的外部动作捕捉系统。",
+      "tags": [
+        "乒乓球",
+        "机器人",
+        "人形机器人"
+      ],
+      "analysis": [
+        "香港大学与 Kinetix 的研究团队发布了 SMASH 人形机器人系统，首次实现仅靠机载摄像头打乒乓球。",
+        "此前同类机器人需要昂贵的外部动作捕捉系统，而 SMASH 的摄像头配置成本低于 2500 美元，感知到动作的端到端延迟低于 20 毫秒。",
+        "该演示被团队称为基础系统，有望让机器人仅凭机载设备与任意物体交互，从而降低部署成本并扩展应用场景。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "香港大学与 Kinetix 推出 SMASH 人形机器人，仅靠机载摄像头打乒乓球",
+          "summary": "香港大学与具身智能公司 Kinetix 的团队开发出 SMASH 人形机器人系统，首次让人形机器人仅靠机载摄像头打乒乓球，无需昂贵的外部动作捕捉系统。该能力有望大幅降低人形机器人部署成本，并扩展其在灾害现场、仓库或家庭等环境中的任务范围。",
+          "lede": "香港大学与 Kinetix 的团队开发出 SMASH 人形机器人系统，首次让人形机器人仅靠机载摄像头打乒乓球，无需昂贵的外部动作捕捉系统。",
+          "tags": [
+            "乒乓球",
+            "机器人",
+            "人形机器人"
+          ],
+          "analysis": [
+            "香港大学与 Kinetix 的研究团队发布了 SMASH 人形机器人系统，首次实现仅靠机载摄像头打乒乓球。",
+            "此前同类机器人需要昂贵的外部动作捕捉系统，而 SMASH 的摄像头配置成本低于 2500 美元，感知到动作的端到端延迟低于 20 毫秒。",
+            "该演示被团队称为基础系统，有望让机器人仅凭机载设备与任意物体交互，从而降低部署成本并扩展应用场景。"
+          ]
+        },
+        "en": {
+          "title": "HKU and Kinetix Unveil SMASH Humanoid Robot That Plays Table Tennis Using Only Onboard Cameras",
+          "summary": "A team from the University of Hong Kong and embodied AI company Kinetix has developed the SMASH humanoid robot system, the first humanoid robot to play table tennis relying solely on onboard cameras, without expensive external motion capture systems. The capability could sharply reduce deployment costs and expand the environments and tasks humanoids can handle, such as disaster zones, warehouses, or household help.",
+          "lede": "A team from the University of Hong Kong and Kinetix has developed the SMASH humanoid robot system, the first humanoid robot to play table tennis relying solely on onboard cameras, without expensive external motion capture systems.",
+          "tags": [
+            "Table Tennis",
+            "Robotics",
+            "Humanoid Robots"
+          ],
+          "analysis": [
+            "Researchers from the University of Hong Kong and Kinetix released the SMASH humanoid robot system, the first to play table tennis using only onboard cameras.",
+            "Earlier robotic ping-pong players required costly external motion capture systems, while SMASH's camera setup costs less than $2,500 and its perception-to-action loop runs with sub-20-millisecond end-to-end latency.",
+            "The team describes the demonstration as a foundation system that could let robots interact with any object using only onboard systems, cutting deployment costs and widening applications."
+          ]
+        }
+      },
+      "id": "c38f46698018d3173031d0cc",
+      "original_title": "Ping-Pong Robot Is a Breakthrough for Humanoids",
+      "original_summary": "The first humanoid robot that plays table tennis relying solely on onboard cameras in a breakthrough demonstration that could pave the way for massive cost reductions in humanoid robot deployments. The new capability could also vastly expand the range of environments and the scope of tasks humanoids could perform, enabling deployments in disaster zones, warehouses, or as household help. Developed by a team of researchers from the University of Hong Kong and the Chinese embodied AI company Kinetix, the SMASH humanoid system is one of many robots to have tried their hand at the world’s most popular indoor sport. But while the earlier robotic ping-pong champions required complex and expensive external motion capture systems to track the ping-pong ball, the robot itself, and the opponent, SMASH is ready to play anywhere and anytime, relying purely on the robot’s onboard cameras. “This is the first work that has achieved that,” Junli Ren, a Ph.D. student at the University of Hong Kong’s Multimedia Laboratory and project lead, told IEEE Spectrum. “Other teams that made humanoid robots play ping-pong had to put the robot into a motion capture room. But we managed to make the robot play in outdoor environments. Anywhere with just a ping-pong table.” The achievement is not just a technical curiosity. Ping-pong, Ren explains, offers a convenient benchmark to assess robotic ability. The ball is small and zooms across the table in a fraction of a second. Even an intermediate player can easily produce speeds of up to 70 kilometers per hour, challenging the AI algorithms that analyze the ball’s motion and guide the robot’s response in real time. “To react within that tight window, our entire perception-to-action loop runs with sub-20-millisecond end-to-end latency,” said Ren. “Ball detection and 3D localization run at 16.7 ms per frame, ego-localization runs at 8.3 ms, and our whole-body reinforcement learning control policy outputs joint commands every 20 ms.” Ren describes the demonstration as a “foundation system” that would enable any robot to interact with any object using just its onboard systems. The cost savings could be massive. Where a fully fitted motion capture room uses multiple high-speed infrared cameras typically costing tens of thousands of dollars, the camera setup used on the SMASH system costs less than $2,500. “Table tennis is the most difficult task and we have achieved this,” he says. Eyes on the Ball In the experiment, the researchers used the small Unitree G1 humanoid robot. A head-mounted stereo camera tracks the ball at a 60-hertz frequency, allowing an onboard Nvidia Jetson Orin computer module to triangulate the ball’s position after every frame. Just two or three consecutive ball detections suffice to assess the initial situation in 3D and generate a strike plan. “As the ball flies closer over the next 15 to 30 frames, the planner continuously refines the predicted contact point and adjusts the whole-body swing in real time,” said Ren. An additional stereo camera tracks tags on the table to determine the robot’s position with respect to the table in real time. To make the robot play like a human, the researchers hired a professional ping-pong player and recorded 20 hours of motion capture data. They collected 400 different motion samples, which they then used to train the algorithm. Reinforcement learning techniques were used to predict the ball’s trajectory, coordinate the response of the robot’s body, and bring the racket to the correct position in order to hit the ball at the right moment and at the right speed and angle. In a fraction of a second, the system must choose the correct response from a database of priors—preexisting rules based on human motions—and adjust it to the evolving situation above the ping pong table. “We were able to make the robot perform very precise interactions while obeying the rules of human motion,” said Ren. In addition to the constraints introduced by the requirement for the robot to play like a human, the researchers had to deal with a plethora of challenges that arise in the uncontrolled outdoor environment. “You have to overcome the lighting conditions, wind, noise, and all sorts of other situations the robot may encounter when playing table tennis outside,” Ren said. “We had to develop many filtering algorithms to make the perception system really work.”Learning the Spin There is still room for improvement. Although the robot is prepared to take on a casual opponent, it is not yet ready to face elite-level players. The team is now working on enabling the robot to better detect the spin of the incoming ball and teaching it to return the strike with an unpredictable spin of its own making. Donghyun Kim, an assistant professor in the Dynamic and Autonomous Robotic Systems Lab at the University of Massachusetts, said the SMASH system is an important step toward enabling fast robotic physical interactions such as catching, handovers, and manipulation during motion. “Table tennis provides a demanding test because errors in perception, balance, timing, and contact all become immediately apparent,” he said. A paper describing the system has been accepted for publication in the journal IEEE Transactions on Robotics.",
+      "url": "https://spectrum.ieee.org/ping-pong-humanoid-robot",
+      "source": "IEEE Spectrum Robotics",
+      "published": "2026-12-16T15:00:02+00:00",
+      "authors": [],
+      "score": 5,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-17/news_images/c38f46698018d3173031d0cc.webp",
+        "width": 1067,
+        "height": 800,
+        "source_url": "https://spectrum.ieee.org/ping-pong-humanoid-robot",
+        "image_url": "https://spectrum.ieee.org/media-library/a-humanoid-robot-with-several-head-mounted-cameras-holding-a-ping-pong-paddle-in-its-hand.jpg?id=68888098&width=1200&height=900",
+        "alt": "A humanoid robot with several head-mounted cameras holding a ping pong paddle in its hand."
+      }
+    },
+    {
+      "title": "Avride 配送机器人覆盖新泽西州泽西市全城，为美国首次全市部署",
+      "summary": "总部位于得克萨斯州奥斯汀的自动驾驶公司 Avride 将其配送机器人车队扩展到新泽西州泽西市全境，这是美国首次出现全市范围的配送机器人部署。此前多年，这类机器人只被限制在彼此隔离、设有电子围栏的社区区域内运行。",
+      "lede": "Avride 把配送机器人从局部社区扩展到泽西市全城，成为美国首个全市部署案例。",
+      "tags": [
+        "自动驾驶",
+        "配送机器人",
+        "美国"
+      ],
+      "analysis": [
+        "Avride 宣布其配送机器人已覆盖新泽西州泽西市全城。",
+        "这是美国首次全市范围的配送机器人部署，此前这类机器人只限于设有电子围栏的局部社区。",
+        "全市覆盖意味着居民可在更大范围内使用机器人配送，但材料未给出具体订单量或运营数据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Avride 配送机器人覆盖新泽西州泽西市全城，为美国首次全市部署",
+          "summary": "总部位于得克萨斯州奥斯汀的自动驾驶公司 Avride 将其配送机器人车队扩展到新泽西州泽西市全境，这是美国首次出现全市范围的配送机器人部署。此前多年，这类机器人只被限制在彼此隔离、设有电子围栏的社区区域内运行。",
+          "lede": "Avride 把配送机器人从局部社区扩展到泽西市全城，成为美国首个全市部署案例。",
+          "tags": [
+            "自动驾驶",
+            "配送机器人",
+            "美国"
+          ],
+          "analysis": [
+            "Avride 宣布其配送机器人已覆盖新泽西州泽西市全城。",
+            "这是美国首次全市范围的配送机器人部署，此前这类机器人只限于设有电子围栏的局部社区。",
+            "全市覆盖意味着居民可在更大范围内使用机器人配送，但材料未给出具体订单量或运营数据。"
+          ]
+        },
+        "en": {
+          "title": "Avride's delivery robots now cover all of Jersey City, the first citywide deployment in the US",
+          "summary": "Austin, Texas-based autonomous vehicle startup Avride, which traces its roots to Russian tech giant Yandex, has expanded its delivery robot fleet to cover the entirety of Jersey City, New Jersey, the first citywide deployment of its kind in the US. For years, delivery robots have been confined to isolated, geofenced neighborhood zones.",
+          "lede": "Avride has extended its delivery robots from isolated neighborhoods to all of Jersey City, the first citywide deployment of its kind in the US.",
+          "tags": [
+            "Autonomous Vehicles",
+            "Delivery Robots",
+            "United States"
+          ],
+          "analysis": [
+            "Avride announced that its delivery robots now cover the entire city of Jersey City, New Jersey.",
+            "This is the first citywide delivery robot deployment in the US; previously such robots were limited to isolated, geofenced neighborhood zones.",
+            "Citywide coverage means residents can use robot delivery across a larger area, though the material gives no order volumes or operating figures."
+          ]
+        }
+      },
+      "id": "0b934a3f3de3a25eb01a9f05",
+      "original_title": "Avride’s delivery robots are taking over Jersey City — your town could be next",
+      "original_summary": "Austin, Texas-based autonomous vehicle startup Avride, which traces its roots to Russian tech giant Yandex, has expanded its delivery robot fleet to cover the entirety of Jersey City, New Jersey - the first citywide deployment of its kind in the US. For several years, delivery robots have been confined to isolated, geofenced neighborhood zones and […]",
+      "url": "https://www.theverge.com/transportation/1056424/avride-jersey-city-delivery-robots-citywide-expansion",
+      "source": "The Verge Transportation",
+      "published": "2026-12-16T14:00:00+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-17/news_images/0b934a3f3de3a25eb01a9f05.webp",
+        "width": 512,
+        "height": 512,
+        "source_url": "https://www.theverge.com/transportation/1056424/avride-jersey-city-delivery-robots-citywide-expansion",
+        "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/author_profile_images/195793/ANDREW_HAWKINS.0.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400",
+        "alt": "Andrew J. Hawkins"
+      }
+    },
+    {
+      "title": "特斯拉申请加州无人驾驶测试许可，推进 robotaxi 服务",
+      "summary": "特斯拉已申请无人驾驶测试许可，这是在该州推出商业 robotaxi 服务漫长监管流程中的第二步。",
+      "lede": "特斯拉已申请加州无人驾驶测试许可，这是在该州推出商业 robotaxi 服务漫长监管流程中的第二步。",
+      "tags": [
+        "交通",
+        "特斯拉",
+        "robotaxi"
+      ],
+      "analysis": [
+        "特斯拉向加州监管机构提交了无人驾驶测试许可申请。",
+        "这是在该州推出商业 robotaxi 服务漫长流程中的第二步。",
+        "获得许可后，特斯拉可在加州道路上测试无人驾驶车辆，但距离商业运营仍需更多审批。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "特斯拉申请加州无人驾驶测试许可，推进 robotaxi 服务",
+          "summary": "特斯拉已申请无人驾驶测试许可，这是在该州推出商业 robotaxi 服务漫长监管流程中的第二步。",
+          "lede": "特斯拉已申请加州无人驾驶测试许可，这是在该州推出商业 robotaxi 服务漫长监管流程中的第二步。",
+          "tags": [
+            "交通",
+            "特斯拉",
+            "robotaxi"
+          ],
+          "analysis": [
+            "特斯拉向加州监管机构提交了无人驾驶测试许可申请。",
+            "这是在该州推出商业 robotaxi 服务漫长流程中的第二步。",
+            "获得许可后，特斯拉可在加州道路上测试无人驾驶车辆，但距离商业运营仍需更多审批。"
+          ]
+        },
+        "en": {
+          "title": "Tesla applies for California driverless testing permit in robotaxi push",
+          "summary": "Tesla has applied for a driverless testing permit, the second step in a lengthy regulatory process to launch a commercial robotaxi service in the state.",
+          "lede": "Tesla has applied for a California driverless testing permit, the second step in a lengthy regulatory process to launch a commercial robotaxi service in the state.",
+          "tags": [
+            "Transportation",
+            "Tesla",
+            "robotaxi"
+          ],
+          "analysis": [
+            "Tesla has applied to California regulators for a driverless testing permit.",
+            "It is the second step in a lengthy process to launch a commercial robotaxi service in the state.",
+            "If granted, the permit would let Tesla test driverless vehicles on California roads, though more approvals are still needed before commercial operation."
+          ]
+        }
+      },
+      "id": "9320e06b9b19d0ff696ae96c",
+      "original_title": "Tesla kicks off regulatory push to bring robotaxi service to California",
+      "original_summary": "Tesla has applied for a driverless testing permit, the second step in a lengthy regulatory process to launch a commercial robotaxi service in the state.",
+      "url": "https://techcrunch.com/2026/12/16/tesla-kicks-off-regulatory-push-to-bring-robotaxi-service-to-california",
+      "source": "TechCrunch Transportation",
+      "published": "2026-12-16T22:30:49+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics"
+    },
+    {
+      "title": "波士顿动力与 Veho 合作，让人类快递员引导 Spot 完成最后一公里配送",
+      "summary": "在首次配送试验近十年后，波士顿动力正与 Veho 合作，应对最后一公里配送的技术和经济难题。",
+      "lede": "波士顿动力与 Veho 合作，让人类快递员引导 Spot 参与最后一公里配送，重点解决技术和成本难题。",
+      "tags": [
+        "波士顿动力",
+        "最后一公里配送",
+        "四足机器人"
+      ],
+      "analysis": [
+        "波士顿动力正与物流公司 Veho 合作，让四足机器人 Spot 参与最后一公里配送。",
+        "这是 Spot 首次配送试验近十年后的新进展，重点转向解决实际配送中的技术和成本问题。",
+        "目前材料未给出配送量、成本或效率数据，也未说明该合作处于试验还是计划阶段。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "波士顿动力与 Veho 合作，让人类快递员引导 Spot 完成最后一公里配送",
+          "summary": "在首次配送试验近十年后，波士顿动力正与 Veho 合作，应对最后一公里配送的技术和经济难题。",
+          "lede": "波士顿动力与 Veho 合作，让人类快递员引导 Spot 参与最后一公里配送，重点解决技术和成本难题。",
+          "tags": [
+            "波士顿动力",
+            "最后一公里配送",
+            "四足机器人"
+          ],
+          "analysis": [
+            "波士顿动力正与物流公司 Veho 合作，让四足机器人 Spot 参与最后一公里配送。",
+            "这是 Spot 首次配送试验近十年后的新进展，重点转向解决实际配送中的技术和成本问题。",
+            "目前材料未给出配送量、成本或效率数据，也未说明该合作处于试验还是计划阶段。"
+          ]
+        },
+        "en": {
+          "title": "Boston Dynamics and Veho team up to have human couriers guide Spot on last-mile deliveries",
+          "summary": "Nearly a decade after its first delivery experiments, Boston Dynamics is working with Veho to tackle the technical and economic challenges of last-mile delivery.",
+          "lede": "Boston Dynamics and Veho are working together to have human couriers guide Spot on last-mile deliveries, focusing on technical and cost challenges.",
+          "tags": [
+            "Boston Dynamics",
+            "last-mile delivery",
+            "quadruped robot"
+          ],
+          "analysis": [
+            "Boston Dynamics is working with logistics company Veho to have its four-legged robot Spot take part in last-mile delivery.",
+            "The effort comes nearly a decade after Spot's first delivery experiments and focuses on the technical and cost problems of real-world delivery.",
+            "The material gives no delivery volume, cost or efficiency figures, and does not say whether the work is a trial or a plan."
+          ]
+        }
+      },
+      "id": "b726d1131780b4051d5cdaa8",
+      "original_title": "Human delivery drivers are showing Spot the way",
+      "original_summary": "Nearly a decade after its first delivery experiments, Boston Dynamics is working with Veho to tackle the technical and economic challenges of last-mile delivery.",
+      "url": "https://www.therobotreport.com/human-delivery-drivers-are-showing-spot-the-way",
+      "source": "The Robot Report",
+      "published": "2026-12-15T21:08:36+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics"
+    },
+    {
+      "title": "Pixmo 机器人在 Saddle Creek 同时承担卸车和码垛两项工作",
+      "summary": "在 Saddle Creek 的仓库里，同一批移动操作机器人既负责从拖车卸货，也负责把货物码上托盘，形成一支可灵活调配的机器人劳动力。",
+      "lede": "Anyware Robotics 的 Pixmo 机器人在 Saddle Creek 仓库里同时做卸车和码垛，同一批机器人可灵活调配。",
+      "tags": [
+        "物流",
+        "新闻",
+        "包装与码垛"
+      ],
+      "analysis": [
+        "Anyware Robotics 的 Pixmo 移动操作机器人在 Saddle Creek 的仓库中同时承担拖车卸货和托盘码垛两项任务。",
+        "这些机器人外形相同，可在两种工作之间切换，让仓库按需调配同一批机器人。",
+        "这种安排把原本分开的卸货和码垛环节交给同一支机器人队伍，为仓库提供更灵活的用工方式。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Pixmo 机器人在 Saddle Creek 同时承担卸车和码垛两项工作",
+          "summary": "在 Saddle Creek 的仓库里，同一批移动操作机器人既负责从拖车卸货，也负责把货物码上托盘，形成一支可灵活调配的机器人劳动力。",
+          "lede": "Anyware Robotics 的 Pixmo 机器人在 Saddle Creek 仓库里同时做卸车和码垛，同一批机器人可灵活调配。",
+          "tags": [
+            "物流",
+            "新闻",
+            "包装与码垛"
+          ],
+          "analysis": [
+            "Anyware Robotics 的 Pixmo 移动操作机器人在 Saddle Creek 的仓库中同时承担拖车卸货和托盘码垛两项任务。",
+            "这些机器人外形相同，可在两种工作之间切换，让仓库按需调配同一批机器人。",
+            "这种安排把原本分开的卸货和码垛环节交给同一支机器人队伍，为仓库提供更灵活的用工方式。"
+          ]
+        },
+        "en": {
+          "title": "Pixmo robots take on both trailer unloading and palletizing at Saddle Creek",
+          "summary": "At Saddle Creek's facility, the same mobile manipulator robots handle both trailer unloading and palletizing, giving the warehouse a flexible robotic labor pool.",
+          "lede": "Anyware Robotics' Pixmo robots unload trailers and palletize at Saddle Creek, with the same fleet covering both jobs.",
+          "tags": [
+            "Logistics",
+            "News",
+            "Packaging & Palletizing"
+          ],
+          "analysis": [
+            "Anyware Robotics' Pixmo mobile manipulators are handling both trailer unloading and palletizing at Saddle Creek's warehouse.",
+            "The robots are identical and can switch between the two jobs, letting the site deploy one pool of robots where needed.",
+            "Combining unloading and palletizing in one robot fleet gives the warehouse a more flexible way to staff both tasks."
+          ]
+        }
+      },
+      "id": "0cb56636b817ef0d458c8260",
+      "original_title": "From trailer to pallet, Pixmo robots pull double duty at Saddle Creek",
+      "original_summary": "At Saddle Creek’s facility, identical mobile manipulators are handling both trailer unloading and palletization—delivering a flexible robotic labor pool.",
+      "url": "https://www.therobotreport.com/from-trailer-to-pallet-pixmo-robots-pull-double-duty-at-saddle-creek",
+      "source": "The Robot Report",
+      "published": "2026-12-15T14:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics"
+    },
+    {
+      "title": "谷歌发布 Gemini Titanium，推进前沿网络防御",
+      "summary": "谷歌推出 Gemini Titanium，用于前沿网络防御。",
+      "lede": "谷歌发布 Gemini Titanium，推进前沿网络防御。",
+      "tags": [
+        "谷歌",
+        "Gemini Titanium",
+        "网络防御"
+      ],
+      "analysis": [
+        "谷歌发布了名为 Gemini Titanium 的前沿网络防御工具。",
+        "材料未给出关键数字或变化。",
+        "材料未说明实际影响依据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "谷歌发布 Gemini Titanium，推进前沿网络防御",
+          "summary": "谷歌推出 Gemini Titanium，用于前沿网络防御。",
+          "lede": "谷歌发布 Gemini Titanium，推进前沿网络防御。",
+          "tags": [
+            "谷歌",
+            "Gemini Titanium",
+            "网络防御"
+          ],
+          "analysis": [
+            "谷歌发布了名为 Gemini Titanium 的前沿网络防御工具。",
+            "材料未给出关键数字或变化。",
+            "材料未说明实际影响依据。"
+          ]
+        },
+        "en": {
+          "title": "Google releases Gemini Titanium to advance frontier cyber defense",
+          "summary": "Google has released Gemini Titanium for frontier cyber defense.",
+          "lede": "Google has released Gemini Titanium to advance frontier cyber defense.",
+          "tags": [
+            "Google",
+            "Gemini Titanium",
+            "cyber defense"
+          ],
+          "analysis": [
+            "Google released a frontier cyber defense tool called Gemini Titanium.",
+            "The material gives no key figures or changes.",
+            "The material gives no basis for its practical impact."
+          ]
+        }
+      },
+      "id": "4cebee8e00bfdb0d777c3d23",
+      "original_title": "Advancing frontier cyber defense with Gemini Titanium",
+      "original_summary": "",
+      "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium",
+      "source": "Google DeepMind Blog",
+      "published": "2026-12-16T16:00:35+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "tokenizers 发布 v1.0.0：更快、更准确、覆盖更多平台",
+      "summary": "tokenizers 推出 v1.0.0 正式版，主打速度提升、正确性改进和跨平台可用性。",
+      "lede": "tokenizers 发布 v1.0.0 正式版，强调速度、正确性和跨平台可用性。",
+      "tags": [
+        "tokenizers",
+        "开源软件",
+        "版本发布"
+      ],
+      "analysis": [
+        "tokenizers 项目发布了 v1.0.0 正式版。",
+        "官方称这一版本更快、更准确，并可在更多环境中使用。",
+        "摘要没有给出具体数字或测试依据，实际影响仍需看后续使用反馈。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "tokenizers 发布 v1.0.0：更快、更准确、覆盖更多平台",
+          "summary": "tokenizers 推出 v1.0.0 正式版，主打速度提升、正确性改进和跨平台可用性。",
+          "lede": "tokenizers 发布 v1.0.0 正式版，强调速度、正确性和跨平台可用性。",
+          "tags": [
+            "tokenizers",
+            "开源软件",
+            "版本发布"
+          ],
+          "analysis": [
+            "tokenizers 项目发布了 v1.0.0 正式版。",
+            "官方称这一版本更快、更准确，并可在更多环境中使用。",
+            "摘要没有给出具体数字或测试依据，实际影响仍需看后续使用反馈。"
+          ]
+        },
+        "en": {
+          "title": "tokenizers v1.0.0 released: faster, more accurate, and available everywhere",
+          "summary": "tokenizers has shipped its v1.0.0 release, highlighting speed, correctness, and cross-platform availability.",
+          "lede": "tokenizers has released v1.0.0, emphasizing speed, correctness, and cross-platform availability.",
+          "tags": [
+            "tokenizers",
+            "open-source software",
+            "release"
+          ],
+          "analysis": [
+            "The tokenizers project has released version 1.0.0.",
+            "The release is described as faster, more correct, and usable in more environments.",
+            "The summary gives no specific numbers or test evidence, so the practical impact will depend on user feedback."
+          ]
+        }
+      },
+      "id": "21f8014500f758da61894386",
+      "original_title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+      "original_summary": "",
+      "url": "https://huggingface.co/blog/tokenizers-v1-release",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-16T00:00:00+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "NVIDIA 发布 Nemotron 3.5 Decision，让 AI 智能体更快、更准地做判断",
+      "summary": "AI 智能体每走一步都要做小判断：该用哪个工具、这个操作是否安全、检索到的段落是否相关。NVIDIA 推出 Nemotron 3.5 Decision，专门处理这类决策。",
+      "lede": "NVIDIA 推出 Nemotron 3.5 Decision，瞄准 AI 智能体每步都要做的小判断。",
+      "tags": [
+        "AI 智能体",
+        "NVIDIA",
+        "大语言模型"
+      ],
+      "analysis": [
+        "NVIDIA 发布了 Nemotron 3.5 Decision，用于 AI 智能体在每一步中做工具选择、安全判断和检索内容核实等决策。",
+        "材料未给出速度、准确率等具体数字，也未说明该模型是已上线还是处于试验阶段。",
+        "按 NVIDIA 的说法，这类决策模型面向智能体运行中的小判断环节，但材料没有提供实际效果依据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "NVIDIA 发布 Nemotron 3.5 Decision，让 AI 智能体更快、更准地做判断",
+          "summary": "AI 智能体每走一步都要做小判断：该用哪个工具、这个操作是否安全、检索到的段落是否相关。NVIDIA 推出 Nemotron 3.5 Decision，专门处理这类决策。",
+          "lede": "NVIDIA 推出 Nemotron 3.5 Decision，瞄准 AI 智能体每步都要做的小判断。",
+          "tags": [
+            "AI 智能体",
+            "NVIDIA",
+            "大语言模型"
+          ],
+          "analysis": [
+            "NVIDIA 发布了 Nemotron 3.5 Decision，用于 AI 智能体在每一步中做工具选择、安全判断和检索内容核实等决策。",
+            "材料未给出速度、准确率等具体数字，也未说明该模型是已上线还是处于试验阶段。",
+            "按 NVIDIA 的说法，这类决策模型面向智能体运行中的小判断环节，但材料没有提供实际效果依据。"
+          ]
+        },
+        "en": {
+          "title": "NVIDIA Releases Nemotron 3.5 Decision to Help AI Agents Make Faster, More Accurate Calls",
+          "summary": "Every step an AI agent takes involves small judgment calls: which tool to use, whether an action is safe, and whether a retrieved passage is relevant. NVIDIA's Nemotron 3.5 Decision is aimed at these decisions.",
+          "lede": "NVIDIA's Nemotron 3.5 Decision targets the small judgment calls AI agents make at every step.",
+          "tags": [
+            "AI Agents",
+            "NVIDIA",
+            "Large Language Models"
+          ],
+          "analysis": [
+            "NVIDIA released Nemotron 3.5 Decision for AI agents to handle step-level decisions such as tool choice, safety checks and verifying retrieved passages.",
+            "The material gives no speed or accuracy figures and does not say whether the model is available or still in testing.",
+            "NVIDIA frames the model as targeting small judgment calls in agent workflows, but the material provides no evidence of its real-world impact."
+          ]
+        }
+      },
+      "id": "aaad0062b6c5af23aa951960",
+      "original_title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
+      "original_summary": "Every step an AI agent takes comes with small judgment calls. Which tool should this step use? Is this action safe to run? Is this retrieved passage actually...",
+      "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-15T16:00:00+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "Gemini Decision 2：一款前沿决策模型",
+      "summary": "谷歌发布 Gemini Decision 2，定位为前沿决策模型。",
+      "lede": "谷歌发布 Gemini Decision 2，定位为前沿决策模型。",
+      "tags": [
+        "Gemini",
+        "决策模型",
+        "人工智能"
+      ],
+      "analysis": [
+        "谷歌发布了 Gemini Decision 2，称其为前沿决策模型。",
+        "现有材料未给出性能数字或实际应用案例，具体能力与影响尚待更多信息。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Gemini Decision 2：一款前沿决策模型",
+          "summary": "谷歌发布 Gemini Decision 2，定位为前沿决策模型。",
+          "lede": "谷歌发布 Gemini Decision 2，定位为前沿决策模型。",
+          "tags": [
+            "Gemini",
+            "决策模型",
+            "人工智能"
+          ],
+          "analysis": [
+            "谷歌发布了 Gemini Decision 2，称其为前沿决策模型。",
+            "现有材料未给出性能数字或实际应用案例，具体能力与影响尚待更多信息。"
+          ]
+        },
+        "en": {
+          "title": "Gemini Decision 2: A frontier decision model",
+          "summary": "Google released Gemini Decision 2, positioned as a frontier decision model.",
+          "lede": "Google released Gemini Decision 2, positioned as a frontier decision model.",
+          "tags": [
+            "Gemini",
+            "decision model",
+            "artificial intelligence"
+          ],
+          "analysis": [
+            "Google released Gemini Decision 2, describing it as a frontier decision model.",
+            "The available material gives no performance figures or real-world use cases, so its capabilities and impact remain to be seen."
+          ]
+        }
+      },
+      "id": "33f75fa8623c51b024d4cc1c",
+      "original_title": "Gemini Decision 2: A frontier decision model",
+      "original_summary": "",
+      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
+      "source": "Google DeepMind Blog",
+      "published": "2026-12-15T09:55:26+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "ai_frontier"
+    }
+  ]
+}

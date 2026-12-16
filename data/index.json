@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-17",
+      "papers": {
+        "path": "./data/2026-12-17/papers.json",
+        "count": 8,
+        "total_scanned": 106,
+        "lead": "以运动扩散实现直接文本驱动的人形机器人控制"
+      },
+      "news": {
+        "path": "./data/2026-12-17/news.json",
+        "count": 10,
+        "total_scanned": 269,
+        "lead": "MuJoCo 4.2.0 发布：新增绞盘摩擦肌腱、IPC 柔性体接触与约 2 倍柔性体提速"
+      },
+      "infographic": "./data/2026-12-17/infographic.png",
+      "infographic_en": "./data/2026-12-17/infographic.en.png"
+    },
+    {
       "date": "2026-12-16",
       "papers": {
         "path": "./data/2026-12-16/papers.json",

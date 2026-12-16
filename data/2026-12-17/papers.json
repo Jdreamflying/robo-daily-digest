@@ -1,0 +1,664 @@
+{
+  "date": "2026-12-17",
+  "total_scanned": 106,
+  "total_new": 106,
+  "total_unique": 106,
+  "paper_target_date": "2026-12-14",
+  "paper_source_date": "2026-12-14",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 106,
+  "qualified_count": 106,
+  "mode": "api",
+  "items": [
+    {
+      "title": "以运动扩散实现直接文本驱动的人形机器人控制",
+      "summary": "DIRECT 将文本驱动的人形机器人控制直接建模为运动空间中的扩散模型，省去单独训练跟踪策略的环节。它把去噪 Transformer、闭环本体感知动作头和可微世界模型组合成一个复合去噪器，隐式学习闭环动作，无需跟踪教师或动作示范。在 BONES-SEED 上，一步 DIRECT 的 FID 为 156.6，优于 UniPhys，并在仅训练集评估中超过 KIMODO + SONIC（FID 205.4；全集 R@3 72.7% 对 58.5%）；在留出评估器上，全数据 R@3 为 92.0% 对 88.3%，仅测试集为 87.3% 对 86.2%。该方法在真实 Unitree G1 上零样本部署，并扩展到基于物理的 SOMA 角色；零噪声基础模型实现 99.3% 零样本跟踪成功率，局部姿态误差 MPJPE 为 21.0 mm，低于 SONIC 的 28.7 mm。",
+      "lede": "DIRECT 把文本驱动的人形机器人控制直接做成运动空间中的扩散模型，省去单独训练的跟踪策略，并在 BONES-SEED 与真实 Unitree G1 上验证。",
+      "tags": [
+        "人形机器人控制",
+        "运动扩散",
+        "文本驱动控制"
+      ],
+      "sections": {
+        "background": "文本驱动的人形机器人控制通常有两条路线：先用运动学模型生成动作，再由单独训练的跟踪策略执行；或者通过模仿教师训练直接输出动作的策略。两条路线都依赖单独训练的跟踪器，计算开销大；当规划动作无法被跟踪时会出现语义退化，而模仿误差也不能保证物理稳定或与文本一致。",
+        "conclusion": "DIRECT 省去独立跟踪策略，在运动空间直接训练文本驱动的人形机器人控制器。在 BONES-SEED 上，一步 DIRECT 的 FID 为 156.6，优于 UniPhys，并在仅训练集评估中超过 KIMODO + SONIC（FID 205.4；全集 R@3 72.7% 对 58.5%）；在留出评估器上，全数据 R@3 为 92.0% 对 88.3%，仅测试集为 87.3% 对 86.2%。训练计算量相对两阶段流程降低超过 1,000 倍。零噪声基础模型在真实 Unitree G1 上实现 99.3% 零样本跟踪成功率，局部姿态误差 MPJPE 为 21.0 mm，低于 SONIC 的 28.7 mm；方法也扩展到基于物理的 SOMA 角色。",
+        "method": "DIRECT 以文本指令和机器人本体感知状态为输入，在运动空间中直接生成闭环动作。其核心是把去噪 Transformer、闭环本体感知动作头和 SuperMimic 风格的可微世界模型组合成一个复合去噪器，使闭环动作能够被隐式学习，而无需跟踪教师或动作示范。训练和后续训练在预训练运动表示空间中进行：冻结的文本到运动检索（TMR）模型提供感知与文本对齐监督，使运动质量（FID）收敛加速 3 倍、文本对齐加速超过 5 倍。将表示分布匹配（RDM）扩展到运动域后，可进行无教师后训练，实现从文本直接一步生成。",
+        "takeaways": "若要在真实人形机器人上部署文本驱动控制，DIRECT 提供了一条省去独立跟踪器的路径，但材料中的真机验证仅限于 Unitree G1 的零样本部署设定。其训练依赖预训练运动表示和冻结的 TMR 监督，并需要可微世界模型；扩展到 SOMA 也表明方法可面向物理仿真角色。距离更广泛的真机部署，仍需验证不同硬件、任务分布和长期运行下的稳定性与文本一致性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "以运动扩散实现直接文本驱动的人形机器人控制",
+          "summary": "DIRECT 将文本驱动的人形机器人控制直接建模为运动空间中的扩散模型，省去单独训练跟踪策略的环节。它把去噪 Transformer、闭环本体感知动作头和可微世界模型组合成一个复合去噪器，隐式学习闭环动作，无需跟踪教师或动作示范。在 BONES-SEED 上，一步 DIRECT 的 FID 为 156.6，优于 UniPhys，并在仅训练集评估中超过 KIMODO + SONIC（FID 205.4；全集 R@3 72.7% 对 58.5%）；在留出评估器上，全数据 R@3 为 92.0% 对 88.3%，仅测试集为 87.3% 对 86.2%。该方法在真实 Unitree G1 上零样本部署，并扩展到基于物理的 SOMA 角色；零噪声基础模型实现 99.3% 零样本跟踪成功率，局部姿态误差 MPJPE 为 21.0 mm，低于 SONIC 的 28.7 mm。",
+          "lede": "DIRECT 把文本驱动的人形机器人控制直接做成运动空间中的扩散模型，省去单独训练的跟踪策略，并在 BONES-SEED 与真实 Unitree G1 上验证。",
+          "tags": [
+            "人形机器人控制",
+            "运动扩散",
+            "文本驱动控制"
+          ],
+          "sections": {
+            "background": "文本驱动的人形机器人控制通常有两条路线：先用运动学模型生成动作，再由单独训练的跟踪策略执行；或者通过模仿教师训练直接输出动作的策略。两条路线都依赖单独训练的跟踪器，计算开销大；当规划动作无法被跟踪时会出现语义退化，而模仿误差也不能保证物理稳定或与文本一致。",
+            "conclusion": "DIRECT 省去独立跟踪策略，在运动空间直接训练文本驱动的人形机器人控制器。在 BONES-SEED 上，一步 DIRECT 的 FID 为 156.6，优于 UniPhys，并在仅训练集评估中超过 KIMODO + SONIC（FID 205.4；全集 R@3 72.7% 对 58.5%）；在留出评估器上，全数据 R@3 为 92.0% 对 88.3%，仅测试集为 87.3% 对 86.2%。训练计算量相对两阶段流程降低超过 1,000 倍。零噪声基础模型在真实 Unitree G1 上实现 99.3% 零样本跟踪成功率，局部姿态误差 MPJPE 为 21.0 mm，低于 SONIC 的 28.7 mm；方法也扩展到基于物理的 SOMA 角色。",
+            "method": "DIRECT 以文本指令和机器人本体感知状态为输入，在运动空间中直接生成闭环动作。其核心是把去噪 Transformer、闭环本体感知动作头和 SuperMimic 风格的可微世界模型组合成一个复合去噪器，使闭环动作能够被隐式学习，而无需跟踪教师或动作示范。训练和后续训练在预训练运动表示空间中进行：冻结的文本到运动检索（TMR）模型提供感知与文本对齐监督，使运动质量（FID）收敛加速 3 倍、文本对齐加速超过 5 倍。将表示分布匹配（RDM）扩展到运动域后，可进行无教师后训练，实现从文本直接一步生成。",
+            "takeaways": "若要在真实人形机器人上部署文本驱动控制，DIRECT 提供了一条省去独立跟踪器的路径，但材料中的真机验证仅限于 Unitree G1 的零样本部署设定。其训练依赖预训练运动表示和冻结的 TMR 监督，并需要可微世界模型；扩展到 SOMA 也表明方法可面向物理仿真角色。距离更广泛的真机部署，仍需验证不同硬件、任务分布和长期运行下的稳定性与文本一致性。"
+          }
+        },
+        "en": {
+          "title": "Direct Text-Driven Humanoid Control as Motion Diffusion",
+          "summary": "DIRECT models text-driven humanoid control directly as a motion-space diffusion model, eliminating the separately trained tracking policy. It combines a denoising Transformer, a closed-loop proprioceptive action head, and a differentiable world model into one composite denoiser, implicitly learning closed-loop actions without tracking teachers or action demonstrations. On BONES-SEED, one-step DIRECT achieves an FID of 156.6, outperforming UniPhys and surpassing KIMODO + SONIC in train-only evaluation (FID 205.4; whole-set R@3 72.7% vs. 58.5%); on held-out evaluators, full-data R@3 is 92.0% vs. 88.3% and test-only R@3 is 87.3% vs. 86.2%. DIRECT deploys zero-shot on a real Unitree G1 and extends to the physics-based SOMA character; the zero-noise base model achieves 99.3% zero-shot tracking success with a local pose error of 21.0 mm MPJPE, lower than SONIC's 28.7 mm.",
+          "lede": "DIRECT turns text-driven humanoid control into a motion-space diffusion model, removing the separately trained tracking policy and validating the approach on BONES-SEED and a real Unitree G1.",
+          "tags": [
+            "Humanoid robot control",
+            "Motion diffusion",
+            "Text-driven control"
+          ],
+          "sections": {
+            "background": "Text-driven humanoid control typically follows one of two routes: pairing a kinematic motion generator with a separately trained tracking policy, or training a direct action-space policy by imitating a teacher. Both rely on a separately trained tracker, incurring heavy compute; semantic degradation occurs when plans cannot be tracked, and imitation errors guarantee neither physical stability nor text alignment.",
+            "conclusion": "DIRECT removes the separate tracking policy and trains a direct text-driven humanoid controller in motion space. On BONES-SEED, one-step DIRECT achieves an FID of 156.6, outperforming UniPhys and surpassing KIMODO + SONIC in train-only evaluation (FID 205.4; whole-set R@3 72.7% vs. 58.5%); on held-out evaluators, full-data R@3 is 92.0% vs. 88.3% and test-only R@3 is 87.3% vs. 86.2%. Training compute is cut by over 1,000x relative to two-stage pipelines. The zero-noise base model achieves 99.3% zero-shot tracking success on a real Unitree G1 with 21.0 mm MPJPE, lower than SONIC's 28.7 mm; the method also extends to the physics-based SOMA character.",
+            "method": "DIRECT takes text instructions and proprioceptive robot state as input and directly generates closed-loop actions in motion space. Its core is a composite denoiser combining a denoising Transformer, a closed-loop proprioceptive action head, and a SuperMimic-style differentiable world model, which implicitly learns closed-loop actions without tracking teachers or action demonstrations. Training and post-training operate in a pretrained motion representation space: a frozen text-to-motion retrieval (TMR) model provides perceptual and text-alignment supervision, accelerating convergence by 3x in motion quality (FID) and over 5x in text alignment. Extending Representation Distribution Matching (RDM) to the motion domain enables teacher-free post-training for direct one-step generation from text.",
+            "takeaways": "For deploying text-driven control on real humanoid robots, DIRECT offers a path that removes the separate tracker, though the reported real-robot validation is limited to zero-shot deployment on Unitree G1. Training relies on a pretrained motion representation, frozen TMR supervision, and a differentiable world model; the extension to SOMA shows applicability to physics-based simulated characters. Broader real-robot deployment still requires validation of stability and text alignment across different hardware, task distributions, and long-duration operation."
+          }
+        }
+      },
+      "id": "2612.22772",
+      "original_title": "Direct Text-Driven Humanoid Control as Motion Diffusion",
+      "original_summary": "Text-driven humanoid control either pairs a kinematic motion generator with a separate tracking policy or trains a direct action-space policy via teacher imitation. Both paradigms still rely on a separately trained tracker, incurring heavy compute and semantic degradation when plans cannot be tracked, or imitation errors that guarantee neither physical stability nor text alignment. We eliminate the separate tracking policy with DIRECT, training a direct text-driven humanoid controller in motion space as a motion diffusion model. Combining a denoising Transformer, a closed-loop proprioceptive action head, and a SuperMimic-style differentiable world model into one composite denoiser allows closed-loop actions to be learned implicitly without tracking teachers or action demonstrations. Operating in motion space further unlocks training and post-training in a pretrained motion representation space: frozen text-to-motion retrieval (TMR) perceptual and text-alignment supervision accelerates convergence by 3x in motion quality (FID) and over 5x in text alignment, while extending Representation Distribution Matching (RDM) to the motion domain enables teacher-free post-training for direct one-step generation from text. In practice, DIRECT cuts training compute by over 1,000x relative to two-stage pipelines while supporting both fast generation and zero-shot tracking. On BONES-SEED, one-step DIRECT substantially outperforms UniPhys and surpasses KIMODO + SONIC across train-only (156.6 vs. 205.4 FID; 72.7% vs. 58.5% whole-set R@3) and held-out evaluators (92.0% vs. 88.3% full-data and 87.3% vs. 86.2% test-only R@3). DIRECT also deploys zero-shot on a real Unitree G1 and extends to the physics-based SOMA character, while the zero-noise base model achieves 99.3% zero-shot tracking success with lower local pose error than SONIC (21.0 vs. 28.7 mm MPJPE).",
+      "url": "https://arxiv.org/abs/2612.22772v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-14T17:42:28+00:00",
+      "authors": [
+        "Zichong Meng",
+        "Zeyu Han",
+        "Huaizu Jiang"
+      ],
+      "score": 5,
+      "versioned_id": "2612.22772v1",
+      "figure": {
+        "path": "./data/2026-12-17/figures/2612.22772.webp",
+        "caption": "Figure 11: Zero-shot real-robot deployment on Unitree G1. Each panel shows six timestamped frames from a real-world rollout executed zero-shot by one-step DIRECT + Motion RDM at 50 Hz on a physical Unitree G1 humanoid, without real-world fine-tuning, motion capture, or a separate tracking controller. Across diverse motion types, DIRECT executes each text prompt smoothly while maintaining physical balance."
+      },
+      "attention": {
+        "hf_upvotes": 2,
+        "hf_comments": 1,
+        "github_stars": 6,
+        "github_url": "https://github.com/neu-3dvi/direct"
+      },
+      "code_url": null,
+      "project_url": "https://neu-3dvi.github.io/DIRECT/",
+      "pdf_url": "https://arxiv.org/pdf/2612.22772"
+    },
+    {
+      "title": "CoMaR：面向跨形态灵巧操作的接触图表示采集",
+      "summary": "人手与机器人手在形态上的差异，使以关节运动为中心的灵巧演示迁移失效：直接复制关节角会让接触位置错位，而只匹配指尖又忽略了手的其余部分。由于手只能通过表面接触作用于物体，本文提出 CoMaR（接触图表示），一种与手部形态无关的接口，在头部相机坐标系中编码带时间戳的三维接触位置、法向和力（t、p、n、f）。为同时实现高保真、广覆盖和高效采集，作者构建了一套可穿戴系统：每只手在 21 关节侧向外骨骼上刚性安装 241 个全指触觉单元，并统一时钟。在覆盖这三个维度的统一基准上，其接触点误差为 5.26 mm（第一人称视频为 19.82 mm），在 75 项任务上成功率为 98.5%（裸手为 99.6%），采集速度比遥操作快 4.4 倍（每 1,000 次成功分别需 4.6 与 20.5 小时）。作者开源了约 100 小时的 CoMaR 数据（104 项任务、约 18,000 条演示），其中非指尖负载占比（22%/35%）和抓握侧不对称性可为未来灵巧手设计提供参考。",
+      "lede": "CoMaR 用带时间戳的三维接触位置、法向和力描述手与物体的交互，试图绕开人手与机器人手形态不同带来的演示迁移难题，并配套一套全指触觉可穿戴采集系统。",
+      "tags": [
+        "灵巧操作",
+        "接触表示",
+        "触觉传感"
+      ],
+      "sections": {
+        "background": "灵巧操作演示通常以关节角或指尖轨迹记录，但人手与机器人手的尺寸、关节数和自由度不同，直接复制关节角会使接触位置偏离，只对齐指尖又会丢失手掌、指节等部位的接触信息。手对物体的作用本质上发生在表面接触处，因此需要一个不依赖具体手部形态、能完整描述接触的中间表示，并解决如何高保真、低成本地采集这种表示的问题。",
+        "conclusion": "在统一基准上，CoMaR 的接触点误差为 5.26 mm，明显低于第一人称视频的 19.82 mm；在 75 项任务上成功率为 98.5%，接近裸手的 99.6%；每 1,000 次成功的采集耗时为 4.6 小时，比遥操作的 20.5 小时快 4.4 倍。开源数据约 100 小时，覆盖 104 项任务、约 18,000 条演示，并显示非指尖负载占比为 22%/35%、抓握存在左右不对称。上述结果限于材料报告的基准与采集设定，尚不能直接等同于机器人真机上的迁移效果。",
+        "method": "输入是佩戴者手部与物体接触时产生的触觉信号，以及头部相机视角下的手部姿态与时钟信息。系统在每只手的 21 关节侧向外骨骼上刚性安装 241 个全指触觉单元，并用统一时钟同步，将触觉读数与手部几何对齐，从而估计接触位置、法向和力。随后这些量被转换到头部相机坐标系，形成带时间戳的接触图表示（t、p、n、f），作为与手部形态无关的接口。已验证的改进来自这种全指触觉覆盖与统一时钟采集：接触点误差降至 5.26 mm，任务成功率达到 98.5%，采集速度比遥操作快 4.4 倍。",
+        "takeaways": "若要在机器人上复现人手演示，可考虑先采集接触图表示，再将其映射到目标机器人手的接触能力，而不是直接复制关节角；这需要头部相机、全指触觉传感和统一时钟同步等硬件条件。该表示也可能用于灵巧手设计，例如根据非指尖负载占比和抓握不对称性决定传感器与驱动布局。当前材料只验证了采集保真度、任务成功率和采集效率，尚未报告在真实机器人手上的策略学习与部署结果，因此距离真机应用还缺少跨形态映射和闭环执行验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "CoMaR：面向跨形态灵巧操作的接触图表示采集",
+          "summary": "人手与机器人手在形态上的差异，使以关节运动为中心的灵巧演示迁移失效：直接复制关节角会让接触位置错位，而只匹配指尖又忽略了手的其余部分。由于手只能通过表面接触作用于物体，本文提出 CoMaR（接触图表示），一种与手部形态无关的接口，在头部相机坐标系中编码带时间戳的三维接触位置、法向和力（t、p、n、f）。为同时实现高保真、广覆盖和高效采集，作者构建了一套可穿戴系统：每只手在 21 关节侧向外骨骼上刚性安装 241 个全指触觉单元，并统一时钟。在覆盖这三个维度的统一基准上，其接触点误差为 5.26 mm（第一人称视频为 19.82 mm），在 75 项任务上成功率为 98.5%（裸手为 99.6%），采集速度比遥操作快 4.4 倍（每 1,000 次成功分别需 4.6 与 20.5 小时）。作者开源了约 100 小时的 CoMaR 数据（104 项任务、约 18,000 条演示），其中非指尖负载占比（22%/35%）和抓握侧不对称性可为未来灵巧手设计提供参考。",
+          "lede": "CoMaR 用带时间戳的三维接触位置、法向和力描述手与物体的交互，试图绕开人手与机器人手形态不同带来的演示迁移难题，并配套一套全指触觉可穿戴采集系统。",
+          "tags": [
+            "灵巧操作",
+            "接触表示",
+            "触觉传感"
+          ],
+          "sections": {
+            "background": "灵巧操作演示通常以关节角或指尖轨迹记录，但人手与机器人手的尺寸、关节数和自由度不同，直接复制关节角会使接触位置偏离，只对齐指尖又会丢失手掌、指节等部位的接触信息。手对物体的作用本质上发生在表面接触处，因此需要一个不依赖具体手部形态、能完整描述接触的中间表示，并解决如何高保真、低成本地采集这种表示的问题。",
+            "conclusion": "在统一基准上，CoMaR 的接触点误差为 5.26 mm，明显低于第一人称视频的 19.82 mm；在 75 项任务上成功率为 98.5%，接近裸手的 99.6%；每 1,000 次成功的采集耗时为 4.6 小时，比遥操作的 20.5 小时快 4.4 倍。开源数据约 100 小时，覆盖 104 项任务、约 18,000 条演示，并显示非指尖负载占比为 22%/35%、抓握存在左右不对称。上述结果限于材料报告的基准与采集设定，尚不能直接等同于机器人真机上的迁移效果。",
+            "method": "输入是佩戴者手部与物体接触时产生的触觉信号，以及头部相机视角下的手部姿态与时钟信息。系统在每只手的 21 关节侧向外骨骼上刚性安装 241 个全指触觉单元，并用统一时钟同步，将触觉读数与手部几何对齐，从而估计接触位置、法向和力。随后这些量被转换到头部相机坐标系，形成带时间戳的接触图表示（t、p、n、f），作为与手部形态无关的接口。已验证的改进来自这种全指触觉覆盖与统一时钟采集：接触点误差降至 5.26 mm，任务成功率达到 98.5%，采集速度比遥操作快 4.4 倍。",
+            "takeaways": "若要在机器人上复现人手演示，可考虑先采集接触图表示，再将其映射到目标机器人手的接触能力，而不是直接复制关节角；这需要头部相机、全指触觉传感和统一时钟同步等硬件条件。该表示也可能用于灵巧手设计，例如根据非指尖负载占比和抓握不对称性决定传感器与驱动布局。当前材料只验证了采集保真度、任务成功率和采集效率，尚未报告在真实机器人手上的策略学习与部署结果，因此距离真机应用还缺少跨形态映射和闭环执行验证。"
+          }
+        },
+        "en": {
+          "title": "CoMaR: Collecting Contact Map Representation for Cross-Embodiment Dexterous Manipulation",
+          "summary": "Morphological differences between human and robot hands break motion-centric transfer of dexterous demonstrations: copying joint angles misplaces contacts, while matching fingertips ignores the rest of the hand. Since hands act on objects only through surface contact, we introduce CoMaR (Contact Map Representation), a morphology-agnostic interface encoding timed 3D contact positions, normals, and forces (t, p, n, f) in the head-camera frame. To capture CoMaR with high fidelity, broad capability, and high efficiency simultaneously, we build a wearable system rigidly mounting 241 full-finger taxels per hand onto a 21-joint lateral exoskeleton on a single clock. On a unified benchmark across these three axes, it achieves 5.26 mm contact-point error (vs. 19.82 mm for egocentric video), 98.5% success over 75 tasks (vs. 99.6% bare-hand), and 4.4x faster collection than teleoperation (4.6 vs. 20.5 h per 1,000 successes). We open-source approximately 100 h of CoMaR data (104 tasks, approximately 18,000 demonstrations), whose non-fingertip load (22%/35%) and grasp-side asymmetry inform future dexterous hand design.",
+          "lede": "CoMaR describes hand-object interaction with timed 3D contact positions, normals, and forces, aiming to bypass demonstration transfer problems caused by morphological differences between human and robot hands, and pairs it with a full-finger tactile wearable collection system.",
+          "tags": [
+            "dexterous manipulation",
+            "contact representation",
+            "tactile sensing"
+          ],
+          "sections": {
+            "background": "Dexterous manipulation demonstrations are usually recorded as joint angles or fingertip trajectories, but human and robot hands differ in size, joint count, and degrees of freedom. Copying joint angles misplaces contacts, while aligning only fingertips discards contact information from the palm and finger segments. Because a hand acts on an object only through surface contact, a morphology-agnostic intermediate representation is needed that fully describes contact, together with a way to collect it with high fidelity and low cost.",
+            "conclusion": "On the unified benchmark, CoMaR achieves 5.26 mm contact-point error, well below the 19.82 mm of egocentric video; it reaches 98.5% success over 75 tasks, close to the 99.6% of bare-hand collection; and it collects 1,000 successes in 4.6 h, 4.4x faster than teleoperation at 20.5 h. The open-source data comprise approximately 100 h across 104 tasks and approximately 18,000 demonstrations, and show non-fingertip load shares of 22%/35% and grasp-side asymmetry. These results are limited to the benchmark and collection settings reported in the material and do not directly establish transfer performance on real robot hands.",
+            "method": "The input consists of tactile signals generated where the wearer's hand contacts an object, together with hand pose and clock information from the head-camera view. The system rigidly mounts 241 full-finger taxels per hand onto a 21-joint lateral exoskeleton and synchronizes them on a single clock, aligning tactile readings with hand geometry to estimate contact position, normal, and force. These quantities are then transformed into the head-camera frame to form a timed contact map representation (t, p, n, f) that serves as a morphology-agnostic interface. The validated gains come from full-finger tactile coverage and single-clock collection: contact-point error drops to 5.26 mm, task success reaches 98.5%, and collection is 4.4x faster than teleoperation.",
+            "takeaways": "To reproduce human demonstrations on a robot, one could first collect a contact map representation and then map it to the target robot hand's contact capabilities rather than copying joint angles; this requires a head camera, full-finger tactile sensing, and single-clock synchronization. The representation may also inform dexterous hand design, for example by using non-fingertip load shares and grasp asymmetry to guide sensor and actuator layout. The material validates collection fidelity, task success, and collection efficiency, but does not report policy learning or deployment on a real robot hand, so cross-embodiment mapping and closed-loop execution remain unverified."
+          }
+        }
+      },
+      "id": "2612.22294",
+      "original_title": "CoMaR: Collecting Contact Map Representation for Cross-Embodiment Dexterous Manipulation",
+      "original_summary": "Morphological differences across human and robot hands break motion-centric transfer of dexterous demonstrations: copying joint angles misplaces contacts, while matching fingertips ignores the rest of the hand. Since hands act on objects only through surface contact, we introduce CoMaR (Contact Map Representation), a morphology-agnostic interface encoding timed 3D contact positions, normals, and forces (t, p, n, f) in the head-camera frame. To capture CoMaR with high fidelity, broad capability, and high efficiency simultaneously, we build a wearable system rigidly mounting 241 full-finger taxels per hand onto a 21-joint lateral exoskeleton on a single clock. On a unified benchmark across these three axes, it achieves 5.26 mm contact-point error (vs. 19.82 mm for egocentric video), 98.5% success over 75 tasks (vs. 99.6% bare-hand), and 4.4$\\times$ faster collection than teleoperation (4.6 vs. 20.5 h per 1,000 successes). We open-source $\\approx$100 h of CoMaR data (104 tasks, $\\approx$18,000 demonstrations), whose non-fingertip load (22%/35%) and grasp-side asymmetry inform future dexterous hand design.",
+      "url": "https://arxiv.org/abs/2612.22294v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-14T13:58:48+00:00",
+      "authors": [
+        "Jia Zuo",
+        "Tianhao Long",
+        "Yuyang Cai",
+        "Shiqi Pan",
+        "Junyi Chen",
+        "Jitong Li",
+        "Bo Huang",
+        "Jiazheng Liao",
+        "Meiqiang Shi",
+        "Zhengpeng Zhai",
+        "Wenjun Chen",
+        "Wensheng Wang",
+        "Chuanyu Li",
+        "Shuyi Wu",
+        "Wenguang Wang"
+      ],
+      "score": 5,
+      "versioned_id": "2612.22294v1",
+      "figure": {
+        "path": "./data/2026-12-17/figures/2612.22294.webp",
+        "caption": "Fig. 2: Wrist tracker (a–d) and joint encoder (e, f) accuracy. (a–c) Bar test, device and mocap reference on a 500 mm bar: 1 marker cluster, 2 bar, 3 adapter, 4 Vive Tracker 3.0, 5 Quest 3, 6 optical ring, 7 mocap cameras, 8 cage, 9 workstation. (e) Shading, hysteresis."
+      },
+      "code_url": null,
+      "project_url": "https://zuozuojia.github.io/comar/",
+      "pdf_url": "https://arxiv.org/pdf/2612.22294"
+    },
+    {
+      "title": "WindowWorld0：视频预测与机器人控制之间的接口",
+      "summary": "WindowWorld0 是一个机器人基础模型：它用同一个 Transformer，在共享的流时间下，为每个相机去噪生成两个未来视频潜变量，并同时生成一个 32 步的动作块。其设计围绕三个接口决策展开：每个相机都通过共享的冻结自编码器单独编码，因此缺失视角不贡献任何词元，而不是用填充补齐；一个“2+2”窗口以每个视角四个潜变量保存 1.6 秒的视觉上下文，而状态和动作仍以 30 Hz 控制频率保持稠密，这使模型成为闭环反馈律而非开环视觉预测器（对状态历史加噪会使 rollout 误差上升 2.30）；动作是相对于当前法兰的末端执行器位姿，并在实测轨迹上监督，从构造上消除了依赖来源的两帧指令提前量。预训练将 31 个开放视频语料（25.75 TB，281,524 个片段）与约 7,000 小时双臂遥操作数据按一比一混合，在 88 块 B300 GPU 上覆盖 225.3 M 个窗口。在同一接口下，加入机器人视频的收益远小于修正接口本身：仅布局改动就把真机成功率从 39.7% 提升到 62.7%，而机器人预训练在此基础上再增加 2.4 个百分点。经过逐任务后训练，WindowWorld0 在七个任务上达到 65.1% 的平均成功率，而使用 2,100 小时域内预训练的 π0.5 为 56.6%；一个多任务检查点则损失 1.6 个百分点。32 步开环误差为 17.5 mm，是保持位姿的 54%，且其优势随运动增大，而静态窗口漂移约 5 mm。报告同时给出仍存在的失败模式：局限于动作头的预热边缘优化器不稳定、静态漂移，以及所有方法成功率均不超过 26% 的长时程分拣。",
+      "lede": "WindowWorld0 把视频预测与机器人控制放进同一个接口：用共享 Transformer 同时生成未来视频潜变量和动作块，并证明接口布局比单纯增加机器人视频预训练更能提升真机成功率。",
+      "tags": [
+        "机器人基础模型",
+        "视频预测",
+        "闭环控制"
+      ],
+      "sections": {
+        "background": "视频预测模型常被用来为机器人提供未来视觉信息，但预测视频与真正驱动机器人之间存在接口错位：缺失相机视角如何表示、视觉上下文与高频控制如何对齐、动作指令如何与当前机器人状态同步，都会影响闭环控制效果。现有做法往往通过填充缺失视角、稀疏化状态或依赖特定数据来源的指令时序来处理这些问题，导致模型更像开环视觉预测器，而不是可直接用于反馈控制的策略。",
+        "conclusion": "在材料报告的设定下，接口设计本身比增加机器人视频预训练更关键：仅布局改动就把真机成功率从 39.7% 提升到 62.7%，机器人预训练只在此基础上增加 2.4 个百分点。逐任务后训练后，WindowWorld0 在七个任务上的平均成功率为 65.1%，高于使用 2,100 小时域内预训练的 π0.5 的 56.6%；单个多任务检查点损失 1.6 个百分点。32 步开环误差为 17.5 mm，是保持位姿的 54%，优势随运动增大，静态窗口漂移约 5 mm。仍存在动作头预热边缘优化器不稳定、静态漂移，以及所有方法成功率均不超过 26% 的长时程分拣等失败模式。",
+        "method": "模型输入包括各相机的视觉上下文、机器人状态历史和动作条件，其中每个相机通过共享的冻结自编码器单独编码，缺失视角不产生词元。核心是一个 Transformer，在共享流时间下同时去噪每个相机的两个未来视频潜变量和一个 32 步动作块。视觉上下文采用“2+2”窗口，每个视角保留四个潜变量、覆盖 1.6 秒，而状态和动作保持 30 Hz 的稠密表示，使模型能够根据当前状态持续修正动作。动作定义为相对于当前法兰的末端执行器位姿，并在实测轨迹上监督，从而避免依赖数据来源的两帧指令提前量。已验证的改进主要来自接口布局：仅布局改动使真机成功率从 39.7% 升至 62.7%，而机器人预训练在此基础上增加 2.4 个百分点；对状态历史加噪会使 rollout 误差上升 2.30，说明稠密状态反馈是闭环行为的重要来源。",
+        "takeaways": "如果具备多相机视觉、30 Hz 机器人状态与末端位姿动作数据，这类接口设计可用于双臂遥操作采集后的抓取、装配或分拣策略训练，尤其适合需要持续根据状态修正动作的闭环场景。其预训练依赖大规模开放视频与双臂遥操作数据，并在 88 块 B300 GPU 上完成，因此复现需要相应算力与数据条件。距离真机部署仍需验证动作头预热阶段的优化稳定性、静态场景漂移控制，以及长时程分拣等任务上的表现；材料中所有方法在该类任务上的成功率均不超过 26%。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "WindowWorld0：视频预测与机器人控制之间的接口",
+          "summary": "WindowWorld0 是一个机器人基础模型：它用同一个 Transformer，在共享的流时间下，为每个相机去噪生成两个未来视频潜变量，并同时生成一个 32 步的动作块。其设计围绕三个接口决策展开：每个相机都通过共享的冻结自编码器单独编码，因此缺失视角不贡献任何词元，而不是用填充补齐；一个“2+2”窗口以每个视角四个潜变量保存 1.6 秒的视觉上下文，而状态和动作仍以 30 Hz 控制频率保持稠密，这使模型成为闭环反馈律而非开环视觉预测器（对状态历史加噪会使 rollout 误差上升 2.30）；动作是相对于当前法兰的末端执行器位姿，并在实测轨迹上监督，从构造上消除了依赖来源的两帧指令提前量。预训练将 31 个开放视频语料（25.75 TB，281,524 个片段）与约 7,000 小时双臂遥操作数据按一比一混合，在 88 块 B300 GPU 上覆盖 225.3 M 个窗口。在同一接口下，加入机器人视频的收益远小于修正接口本身：仅布局改动就把真机成功率从 39.7% 提升到 62.7%，而机器人预训练在此基础上再增加 2.4 个百分点。经过逐任务后训练，WindowWorld0 在七个任务上达到 65.1% 的平均成功率，而使用 2,100 小时域内预训练的 π0.5 为 56.6%；一个多任务检查点则损失 1.6 个百分点。32 步开环误差为 17.5 mm，是保持位姿的 54%，且其优势随运动增大，而静态窗口漂移约 5 mm。报告同时给出仍存在的失败模式：局限于动作头的预热边缘优化器不稳定、静态漂移，以及所有方法成功率均不超过 26% 的长时程分拣。",
+          "lede": "WindowWorld0 把视频预测与机器人控制放进同一个接口：用共享 Transformer 同时生成未来视频潜变量和动作块，并证明接口布局比单纯增加机器人视频预训练更能提升真机成功率。",
+          "tags": [
+            "机器人基础模型",
+            "视频预测",
+            "闭环控制"
+          ],
+          "sections": {
+            "background": "视频预测模型常被用来为机器人提供未来视觉信息，但预测视频与真正驱动机器人之间存在接口错位：缺失相机视角如何表示、视觉上下文与高频控制如何对齐、动作指令如何与当前机器人状态同步，都会影响闭环控制效果。现有做法往往通过填充缺失视角、稀疏化状态或依赖特定数据来源的指令时序来处理这些问题，导致模型更像开环视觉预测器，而不是可直接用于反馈控制的策略。",
+            "conclusion": "在材料报告的设定下，接口设计本身比增加机器人视频预训练更关键：仅布局改动就把真机成功率从 39.7% 提升到 62.7%，机器人预训练只在此基础上增加 2.4 个百分点。逐任务后训练后，WindowWorld0 在七个任务上的平均成功率为 65.1%，高于使用 2,100 小时域内预训练的 π0.5 的 56.6%；单个多任务检查点损失 1.6 个百分点。32 步开环误差为 17.5 mm，是保持位姿的 54%，优势随运动增大，静态窗口漂移约 5 mm。仍存在动作头预热边缘优化器不稳定、静态漂移，以及所有方法成功率均不超过 26% 的长时程分拣等失败模式。",
+            "method": "模型输入包括各相机的视觉上下文、机器人状态历史和动作条件，其中每个相机通过共享的冻结自编码器单独编码，缺失视角不产生词元。核心是一个 Transformer，在共享流时间下同时去噪每个相机的两个未来视频潜变量和一个 32 步动作块。视觉上下文采用“2+2”窗口，每个视角保留四个潜变量、覆盖 1.6 秒，而状态和动作保持 30 Hz 的稠密表示，使模型能够根据当前状态持续修正动作。动作定义为相对于当前法兰的末端执行器位姿，并在实测轨迹上监督，从而避免依赖数据来源的两帧指令提前量。已验证的改进主要来自接口布局：仅布局改动使真机成功率从 39.7% 升至 62.7%，而机器人预训练在此基础上增加 2.4 个百分点；对状态历史加噪会使 rollout 误差上升 2.30，说明稠密状态反馈是闭环行为的重要来源。",
+            "takeaways": "如果具备多相机视觉、30 Hz 机器人状态与末端位姿动作数据，这类接口设计可用于双臂遥操作采集后的抓取、装配或分拣策略训练，尤其适合需要持续根据状态修正动作的闭环场景。其预训练依赖大规模开放视频与双臂遥操作数据，并在 88 块 B300 GPU 上完成，因此复现需要相应算力与数据条件。距离真机部署仍需验证动作头预热阶段的优化稳定性、静态场景漂移控制，以及长时程分拣等任务上的表现；材料中所有方法在该类任务上的成功率均不超过 26%。"
+          }
+        },
+        "en": {
+          "title": "WindowWorld0: The Interface Between Video Prediction and Robot Control",
+          "summary": "WindowWorld0 is a robot foundation model that uses one transformer to denoise two future video latents per camera and a 32-step action chunk under a shared flow time. Its design is organized around three interface decisions: each camera is encoded by its own pass through a shared frozen autoencoder, so a missing view contributes no tokens instead of padding; a “2+2” window holds 1.6 s of visual context as four latents per view while state and action remain dense at the 30 Hz control rate, which makes the model a closed-loop feedback law rather than an open-loop visual predictor (noising the state history raises rollout error by 2.30); and actions are end-effector poses relative to the current flange, supervised on the measured trajectory, which removes a source-dependent two-frame command lead by construction. Pretraining mixes 31 open video corpora (25.75 TB, 281,524 episodes) one-to-one with about 7,000 h of dual-arm teleoperation across 225.3 M windows on 88 B300 GPUs. At the same interface, adding robot video helps far less than fixing the interface: the layout alone moves real-robot success from 39.7% to 62.7%, while robot pretraining adds 2.4 points on top of it. With per-task post-training, WindowWorld0 reaches 65.1% mean success over seven tasks, against 56.6% for π0.5 with 2,100 h of in-domain pretraining; one multi-task checkpoint gives up 1.6 points. Open-loop error over 32 steps is 17.5 mm, 54% of holding the pose, and its advantage grows with motion while static windows drift by about 5 mm. We report these findings together with the failure modes that remain: warmup-edge optimizer instability localized to the action head, static drift, and long-horizon sorting on which every method stays at or below 26%.",
+          "lede": "WindowWorld0 places video prediction and robot control in one interface: a shared transformer generates future video latents and action chunks together, and the results show that interface layout improves real-robot success more than adding robot-video pretraining alone.",
+          "tags": [
+            "robot foundation model",
+            "video prediction",
+            "closed-loop control"
+          ],
+          "sections": {
+            "background": "Video prediction models are often used to provide future visual information for robots, but there is an interface mismatch between predicted video and actual robot control: how missing camera views are represented, how visual context is aligned with high-frequency control, and how action commands are synchronized with the current robot state all affect closed-loop performance. Existing approaches often handle these issues through padding missing views, sparsifying state, or relying on source-specific command timing, which makes the model more like an open-loop visual predictor than a policy directly usable for feedback control.",
+            "conclusion": "Under the settings reported in the material, interface design itself matters more than adding robot-video pretraining: the layout alone moves real-robot success from 39.7% to 62.7%, while robot pretraining adds only 2.4 points on top of it. After per-task post-training, WindowWorld0 reaches 65.1% mean success over seven tasks, compared with 56.6% for π0.5 with 2,100 h of in-domain pretraining; a single multi-task checkpoint loses 1.6 points. Open-loop error over 32 steps is 17.5 mm, 54% of holding the pose, and its advantage grows with motion, while static windows drift by about 5 mm. Remaining failure modes include warmup-edge optimizer instability localized to the action head, static drift, and long-horizon sorting on which every method stays at or below 26%.",
+            "method": "The model takes visual context from each camera, robot state history, and action conditions as input, with each camera encoded by its own pass through a shared frozen autoencoder so that a missing view produces no tokens. A single transformer denoises two future video latents per camera and a 32-step action chunk under a shared flow time. Visual context uses a “2+2” window with four latents per view covering 1.6 s, while state and action remain dense at 30 Hz, allowing the model to continuously correct actions from the current state. Actions are defined as end-effector poses relative to the current flange and supervised on measured trajectories, avoiding a source-dependent two-frame command lead. The validated improvement comes mainly from the interface layout: the layout alone raises real-robot success from 39.7% to 62.7%, while robot pretraining adds 2.4 points on top of it; noising the state history raises rollout error by 2.30, indicating that dense state feedback is an important source of closed-loop behavior.",
+            "takeaways": "If multi-camera vision, 30 Hz robot state, and end-effector pose action data are available, this interface design can be used to train grasping, assembly, or sorting policies from dual-arm teleoperation data, especially in closed-loop settings that require continuous action correction from state. Pretraining relies on large-scale open video and dual-arm teleoperation data and was run on 88 B300 GPUs, so reproduction requires corresponding compute and data conditions. Before real-robot deployment, it is still necessary to validate optimizer stability during the action-head warmup phase, control of static-scene drift, and performance on tasks such as long-horizon sorting; in the material, every method stays at or below 26% success on such tasks."
+          }
+        }
+      },
+      "id": "2612.22650",
+      "original_title": "WindowWorld0: The Interface Between Video Prediction and Robot Control",
+      "original_summary": "WindowWorld0 is a robot foundation model that denoises, with one transformer, two future video latents per camera and a 32-step action chunk under a shared flow time, and its design is organized around three interface decisions: each camera is encoded by its own pass through a shared frozen autoencoder, so a missing view contributes no tokens instead of padding; a \"2+2\" window holds 1.6 s of visual context as four latents per view while state and action remain dense at the 30 Hz control rate, which makes the model a closed-loop feedback law rather than an open-loop visual predictor (noising the state history raises rollout error 2.30); and actions are end-effector poses relative to the current flange, supervised on the measured trajectory, which removes a source-dependent two-frame command lead by construction. Pretraining mixes 31 open video corpora (25.75 TB, 281,524 episodes) one-to-one with about 7,000 h of dual-arm teleoperation across 225.3 M windows on 88 B300 GPUs. At the same interface, adding robot video helps far less than fixing the interface: the layout alone moves real-robot success from 39.7% to 62.7%, while robot pretraining adds 2.4 points on top of it. With per-task post-training, WindowWorld0 reaches 65.1% mean success over seven tasks, against 56.6% for π0.5 with 2,100 h of in-domain pretraining; one multi-task checkpoint gives up 1.6 points. Open-loop error over 32 steps is 17.5 mm, 54% of holding the pose, and its advantage grows with motion while static windows drift by about 5 mm. We report these findings together with the failure modes that remain: warmup-edge optimizer instability localized to the action head, static drift, and long-horizon sorting on which every method stays at or below 26%.",
+      "url": "https://arxiv.org/abs/2612.22650v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-14T16:39:41+00:00",
+      "authors": [
+        "Bingye Chen",
+        "Hao Dong",
+        "Hongfei Niu",
+        "Houlong Xiong",
+        "Naiting Zhong",
+        "Peisen Jia",
+        "Qian Zhu",
+        "Ran Cheng",
+        "Travis Davies",
+        "Wenqun Wang",
+        "Xinyi Xie",
+        "Xiuxiu Zhang",
+        "Yiyu Ren",
+        "Youchao Zhang",
+        "Youzhang He",
+        "Zechen Wang",
+        "Zhenqi Qiu",
+        "Ziyang Liu"
+      ],
+      "score": 5,
+      "versioned_id": "2612.22650v1",
+      "figure": {
+        "path": "./data/2026-12-17/figures/2612.22650.webp",
+        "caption": "Figure 1: One sequence, three time scales. Each camera passes through the same frozen video autoencoder with its own camera index; the three latent grids are concatenated along width, so an absent view produces no tokens. Text, 17 measured states, four video latents per view and the noised action chunk form a single token sequence for a shared transformer. Two heads regress flow-matching velocities at one shared time τ: two future latents per view, and 32 end-effector poses (relative, with 6-D rotation and absolute gripper) for both arms. Open-video windows carry a zeroed state and no action loss. Widths and depths are omitted."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.22650"
+    },
+    {
+      "title": "AuxGeoWAM：面向世界动作模型的辅助几何去噪",
+      "summary": "世界动作模型（WAM）通过联合视觉预测与动作生成来学习机器人操作，但重建场景外观并不能显式约束夹爪、物体与放置目标之间的相对三维位置，几厘米的深度误差就可能导致抓取失败或放置错位。AuxGeoWAM 在主干视觉特征条件下，用辅助几何扩散 Transformer 对当前与未来 XYZ 点图去噪，并以固定非对称注意力让几何分支读取视觉特征、同时阻止策略读取几何 token，从而只通过几何梯度监督主干而不引入前向依赖；推理时移除该分支即可保持原始输入与架构。仿真中，该方法在 LIBERO 上达到 99.25% 成功率，在 RoboTwin 2.0 上达到 93.17%；LIBERO 训练的策略在 LIBERO-Plus 上无需适配即比 Fast-WAM-Joint 高 6.35 个百分点；RoboTwin 仅用 Clean 数据训练时，在 Random 和 Clean 上分别比同一基线高 6.80 和 6.46 个百分点；四个真实抓取放置任务平均成功率为 75.0%，比最强评估基线高 22.5 个百分点。",
+      "lede": "AuxGeoWAM 用训练期几何去噪监督世界动作模型，推理时移除辅助分支，在 LIBERO 和 RoboTwin 2.0 上分别达到 99.25% 和 93.17% 成功率。",
+      "tags": [
+        "机器人操作",
+        "世界动作模型",
+        "几何监督"
+      ],
+      "sections": {
+        "background": "世界动作模型把视觉预测和动作生成结合起来学习机器人操作，但仅重建场景外观并不能显式约束夹爪、物体和放置目标之间的相对三维位置。深度误差哪怕只有几厘米，也可能造成抓取落空或放置错位。几何信息可以提供互补监督，但若直接用估计出的几何目标来研究，监督本身的作用会与重建误差混在一起，难以判断收益来自哪里。",
+        "conclusion": "在仿真中，AuxGeoWAM 在 LIBERO 上取得 99.25% 成功率，在 RoboTwin 2.0 上取得 93.17%。LIBERO 训练的策略在 LIBERO-Plus 上无需适配，比 Fast-WAM-Joint 高 6.35 个百分点；RoboTwin 仅用 Clean 数据训练时，在 Random 和 Clean 上分别比同一基线高 6.80 和 6.46 个百分点。四个真实抓取放置任务平均成功率为 75.0%，比最强评估基线高 22.5 个百分点。消融实验比较了真值 XYZ 与教师特征，以及仅头部监督和三视角监督。",
+        "method": "输入是主干网络提取的视觉特征，以及由真值深度构造的当前与未来 XYZ 点图监督目标。辅助几何扩散 Transformer 以这些视觉特征为条件，对当前和未来点图进行去噪。固定非对称注意力允许几何分支读取视觉特征，但阻止策略读取几何 token，因此几何梯度可以监督主干，却不会形成策略对辅助分支的前向依赖。推理时移除辅助分支，原始输入和推理架构保持不变，部署时不需要额外提供精确几何观测。已验证的改进来自这种只做训练期监督的几何分支，消融实验进一步比较了真值 XYZ 与教师特征、仅头部监督与三视角监督。",
+        "takeaways": "如果机器人平台已有可靠的深度或点云数据用于构造训练期几何监督，这类辅助分支可用于抓取放置、装配等对相对三维位置敏感的操作任务，且部署时无需额外几何传感器。它依赖高质量几何监督来限制估计误差的影响，因此数据条件不足时收益是否成立仍需验证。当前结果覆盖 LIBERO、RoboTwin 2.0、LIBERO-Plus 和四个真实抓取放置任务；要走向更广泛的真机部署，还需在更多物体、场景和扰动条件下验证成功率与鲁棒性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "AuxGeoWAM：面向世界动作模型的辅助几何去噪",
+          "summary": "世界动作模型（WAM）通过联合视觉预测与动作生成来学习机器人操作，但重建场景外观并不能显式约束夹爪、物体与放置目标之间的相对三维位置，几厘米的深度误差就可能导致抓取失败或放置错位。AuxGeoWAM 在主干视觉特征条件下，用辅助几何扩散 Transformer 对当前与未来 XYZ 点图去噪，并以固定非对称注意力让几何分支读取视觉特征、同时阻止策略读取几何 token，从而只通过几何梯度监督主干而不引入前向依赖；推理时移除该分支即可保持原始输入与架构。仿真中，该方法在 LIBERO 上达到 99.25% 成功率，在 RoboTwin 2.0 上达到 93.17%；LIBERO 训练的策略在 LIBERO-Plus 上无需适配即比 Fast-WAM-Joint 高 6.35 个百分点；RoboTwin 仅用 Clean 数据训练时，在 Random 和 Clean 上分别比同一基线高 6.80 和 6.46 个百分点；四个真实抓取放置任务平均成功率为 75.0%，比最强评估基线高 22.5 个百分点。",
+          "lede": "AuxGeoWAM 用训练期几何去噪监督世界动作模型，推理时移除辅助分支，在 LIBERO 和 RoboTwin 2.0 上分别达到 99.25% 和 93.17% 成功率。",
+          "tags": [
+            "机器人操作",
+            "世界动作模型",
+            "几何监督"
+          ],
+          "sections": {
+            "background": "世界动作模型把视觉预测和动作生成结合起来学习机器人操作，但仅重建场景外观并不能显式约束夹爪、物体和放置目标之间的相对三维位置。深度误差哪怕只有几厘米，也可能造成抓取落空或放置错位。几何信息可以提供互补监督，但若直接用估计出的几何目标来研究，监督本身的作用会与重建误差混在一起，难以判断收益来自哪里。",
+            "conclusion": "在仿真中，AuxGeoWAM 在 LIBERO 上取得 99.25% 成功率，在 RoboTwin 2.0 上取得 93.17%。LIBERO 训练的策略在 LIBERO-Plus 上无需适配，比 Fast-WAM-Joint 高 6.35 个百分点；RoboTwin 仅用 Clean 数据训练时，在 Random 和 Clean 上分别比同一基线高 6.80 和 6.46 个百分点。四个真实抓取放置任务平均成功率为 75.0%，比最强评估基线高 22.5 个百分点。消融实验比较了真值 XYZ 与教师特征，以及仅头部监督和三视角监督。",
+            "method": "输入是主干网络提取的视觉特征，以及由真值深度构造的当前与未来 XYZ 点图监督目标。辅助几何扩散 Transformer 以这些视觉特征为条件，对当前和未来点图进行去噪。固定非对称注意力允许几何分支读取视觉特征，但阻止策略读取几何 token，因此几何梯度可以监督主干，却不会形成策略对辅助分支的前向依赖。推理时移除辅助分支，原始输入和推理架构保持不变，部署时不需要额外提供精确几何观测。已验证的改进来自这种只做训练期监督的几何分支，消融实验进一步比较了真值 XYZ 与教师特征、仅头部监督与三视角监督。",
+            "takeaways": "如果机器人平台已有可靠的深度或点云数据用于构造训练期几何监督，这类辅助分支可用于抓取放置、装配等对相对三维位置敏感的操作任务，且部署时无需额外几何传感器。它依赖高质量几何监督来限制估计误差的影响，因此数据条件不足时收益是否成立仍需验证。当前结果覆盖 LIBERO、RoboTwin 2.0、LIBERO-Plus 和四个真实抓取放置任务；要走向更广泛的真机部署，还需在更多物体、场景和扰动条件下验证成功率与鲁棒性。"
+          }
+        },
+        "en": {
+          "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
+          "summary": "World action models (WAMs) learn robotic manipulation through joint visual prediction and action generation, but reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, the object, and the placement target; a depth error of just a few centimeters can cause a missed grasp or a misplaced object. AuxGeoWAM adds an auxiliary geometry diffusion transformer that denoises current and future XYZ point maps conditioned on the backbone's visual features. Fixed asymmetric attention lets the geometry branch read visual features while preventing the policy from reading geometry tokens, so geometric gradients supervise the backbone without creating a forward dependency on the auxiliary branch; removing the branch at inference preserves the original inputs and architecture. In simulation, the method achieves 99.25% success on LIBERO and 93.17% on RoboTwin 2.0. On LIBERO-Plus, the LIBERO-trained policy outperforms Fast-WAM-Joint by 6.35 percentage points without adaptation. With Clean-only training on RoboTwin, gains over the same baseline are 6.80 points on Random and 6.46 on Clean. Across four real-world pick-and-place tasks, AuxGeoWAM achieves 75.0% success, 22.5 percentage points above the strongest evaluated baseline.",
+          "lede": "AuxGeoWAM supervises world action models with training-time geometry denoising and removes the auxiliary branch at inference, reaching 99.25% success on LIBERO and 93.17% on RoboTwin 2.0.",
+          "tags": [
+            "robotic manipulation",
+            "world action models",
+            "geometric supervision"
+          ],
+          "sections": {
+            "background": "World action models combine visual prediction with action generation to learn robotic manipulation, but reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, the object, and the placement target. A depth error of only a few centimeters can lead to a missed grasp or a misplaced object. Geometry can provide complementary supervision, but studying it through estimated targets conflates the effect of supervision with reconstruction errors, making it hard to tell where the benefit comes from.",
+            "conclusion": "In simulation, AuxGeoWAM achieves 99.25% success on LIBERO and 93.17% on RoboTwin 2.0. The LIBERO-trained policy outperforms Fast-WAM-Joint by 6.35 percentage points on LIBERO-Plus without adaptation. With Clean-only training on RoboTwin, gains over the same baseline are 6.80 points on Random and 6.46 on Clean. Across four real-world pick-and-place tasks, it achieves 75.0% success, 22.5 percentage points above the strongest evaluated baseline. Ablations compare ground-truth XYZ with teacher features and head-only with three-view supervision.",
+            "method": "The input is the backbone's visual features together with current and future XYZ point-map targets constructed from ground-truth depth. An auxiliary geometry diffusion transformer denoises the current and future point maps conditioned on those visual features. Fixed asymmetric attention allows the geometry branch to read visual features but prevents the policy from reading geometry tokens, so geometric gradients supervise the backbone without creating a forward dependency on the auxiliary branch. Removing the branch at inference preserves the original inputs and inference architecture, so deployment requires no additional accurate geometric observations. The verified improvement comes from this training-only geometric branch, and ablations further compare ground-truth XYZ with teacher features and head-only with three-view supervision.",
+            "takeaways": "If a robot platform has reliable depth or point-cloud data for constructing training-time geometric supervision, this auxiliary branch could support manipulation tasks sensitive to relative 3D position, such as pick-and-place and assembly, without requiring an extra geometric sensor at deployment. It relies on high-quality geometric supervision to limit the influence of estimation errors, so whether the gains hold under weaker data conditions still needs verification. The reported results cover LIBERO, RoboTwin 2.0, LIBERO-Plus, and four real-world pick-and-place tasks; broader real-world deployment still requires validating success rate and robustness across more objects, scenes, and perturbations."
+          }
+        }
+      },
+      "id": "2612.21728",
+      "original_title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
+      "original_summary": "World action models (WAMs) learn robotic manipulation through joint visual prediction and action generation. Yet reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, the object, and the placement target. A depth error of just a few centimeters can lead to a missed grasp or a misplaced object. Geometry can provide complementary supervision, but studying it through estimated targets can conflate the effect of supervision with reconstruction errors. We build on high-quality geometric supervision to study its contribution to policy learning while limiting the influence of estimation errors. In simulation, we construct these targets from ground-truth depth. Our method, AuxGeoWAM, adds an auxiliary geometry diffusion transformer that denoises current and future XYZ point maps conditioned on the backbone's visual features. Fixed asymmetric attention allows geometry to read visual features but prevents the policy from reading geometry tokens throughout training. Geometric gradients thereby supervise the backbone without creating a forward dependency on the auxiliary branch. Removing the branch at inference preserves the original inputs and inference architecture, avoiding additional requirements for accurate geometric observations at deployment. AuxGeoWAM achieves 99.25% success on LIBERO and 93.17% on RoboTwin 2.0. On LIBERO-Plus, the LIBERO-trained policy outperforms Fast-WAM-Joint by 6.35 percentage points without adaptation. With Clean-only training on RoboTwin, the gains over the same baseline are 6.80 points on Random and 6.46 on Clean. Across four real-world pick-and-place tasks, AuxGeoWAM achieves 75.0% success, 22.5 percentage points above the strongest evaluated baseline. Ablations compare ground-truth XYZ and teacher features under head-only and three-view supervision.",
+      "url": "https://arxiv.org/abs/2612.21728v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-14T08:15:50+00:00",
+      "authors": [
+        "ZhiYuan Feng",
+        "Zhenhua Liu",
+        "Yu Deng",
+        "Jianfeng Xiang",
+        "Sicheng Xu",
+        "Qixiu Li",
+        "Sen Ye",
+        "Chengbo Yuan",
+        "Zelong Lv",
+        "Lin Luo",
+        "Jiaolong Yang",
+        "Baining Guo"
+      ],
+      "score": 4,
+      "versioned_id": "2612.21728v1",
+      "figure": {
+        "path": "./data/2026-12-17/figures/2612.21728.webp",
+        "caption": "Figure 5: Real-world setup, tasks, and policy performance. (a) AGIBOT G1 workspace and the four target products. (b) Each column shows three frames from a single training demonstration, not an evaluation rollout. From top to bottom, the robot approaches the target (blue circle), picks it up, and places it in the felt bag. (c) Mean cumulative score (left, 0–3) and full-task success rate (right, %) for each policy, based on 20 trials per task. “Average” gives each of the four tasks equal weight."
+      },
+      "attention": {
+        "hf_upvotes": 48,
+        "hf_comments": 2
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.21728"
+    },
+    {
+      "title": "InSpatio-R2S2R：一个用于从仿真中学习机器人操作的开源真实到仿真再到真实系统",
+      "summary": "仿真可以依靠算力而非人力来扩展机器人操作数据。给定任务场景和具备特权状态的规划专家，就能并行生成演示，无需逐条轨迹遥操作。我们提出 InSpatio-R2S2R，一个开源的真实到仿真再到真实系统，用于在仿真中开发操作策略并零样本部署到实体机器人。该系统自动估计机械臂基座位姿和相机外参，构建经过标定的工作单元数字孪生，并能从少量照片把真实物体转换为经过物理校验的仿真资产；它还提供基于照片的工作单元重建替代方案。仿真演示用于训练视觉-语言-动作模型和世界动作模型，而编码智能体则在仿真中编写并验证免训练控制策略。我们在真实双臂机器人上，针对桌面抓取放置任务，在多种物体、摆放位置和光照条件下评估了这三种策略范式。三种范式都在没有任何真实世界演示的情况下部署到实体机器人，并能泛化到训练中排除的物体，凸显了真实到仿真再到真实作为可扩展机器人操作路径的潜力。为支持具身智能社区，我们发布系统代码库、仿真评估套件，以及包含 1,000 多个超市商品仿真资产的库。整个资产库由我们的专有引擎 Topos 生成，每个资产都经过碰撞保真度、跌落稳定性和抓取保持校验。另一条独立的编码智能体流水线使用户能够从照片创建新资产。这些开放工具和资产共同推动仿真成为训练下一代具身智能系统的可扩展范式。",
+      "lede": "InSpatio-R2S2R 用自动标定、物理校验资产和并行仿真演示，把三种操作策略范式零样本部署到真实双臂机器人。",
+      "tags": [
+        "真实到仿真再到真实",
+        "机器人操作",
+        "仿真资产"
+      ],
+      "sections": {
+        "background": "机器人操作策略通常依赖大量真实演示，而逐条遥操作采集成本高、难以扩展。仿真可以借助算力并行生成数据，但真实场景与仿真环境之间的标定、物体建模和物理一致性往往需要大量人工处理，限制了从仿真到真机的迁移。",
+        "conclusion": "在真实双臂机器人上的桌面抓取放置任务中，视觉-语言-动作模型、世界动作模型和免训练控制策略三种范式均在没有任何真实世界演示的情况下完成部署，并能泛化到训练中排除的物体。实验覆盖多种物体、摆放位置和光照条件，说明真实到仿真再到真实可以作为可扩展的机器人操作开发路径；结论限于材料报告的任务设定。",
+        "method": "系统以任务场景、机械臂和相机观测为输入，自动估计机械臂基座位姿与相机外参，构建经过标定的工作单元数字孪生，并提供基于照片的重建替代方案。真实物体通过少量照片转换为仿真资产，并经过碰撞保真度、跌落稳定性和抓取保持校验。随后，系统利用具备特权状态的规划专家并行生成仿真演示，用于训练视觉-语言-动作模型和世界动作模型；编码智能体则在仿真中编写并验证免训练控制策略。已验证的改进来自自动标定、物理校验资产和并行演示生成，使三种策略都能在无真实演示的条件下部署到实体机器人。",
+        "takeaways": "如果具备可标定的工作单元、经过物理校验的物体资产和可并行生成演示的规划专家，该系统可用于桌面抓取放置等操作任务的仿真训练与零样本真机部署。它需要机械臂基座位姿与相机外参估计、少量物体照片以及仿真评估环境；超市商品资产库可降低建模成本。当前实测结论限于材料报告的双臂机器人、桌面任务及物体、摆放和光照条件，距离更广泛真机部署仍需验证更多任务、场景和硬件条件下的迁移表现。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "InSpatio-R2S2R：一个用于从仿真中学习机器人操作的开源真实到仿真再到真实系统",
+          "summary": "仿真可以依靠算力而非人力来扩展机器人操作数据。给定任务场景和具备特权状态的规划专家，就能并行生成演示，无需逐条轨迹遥操作。我们提出 InSpatio-R2S2R，一个开源的真实到仿真再到真实系统，用于在仿真中开发操作策略并零样本部署到实体机器人。该系统自动估计机械臂基座位姿和相机外参，构建经过标定的工作单元数字孪生，并能从少量照片把真实物体转换为经过物理校验的仿真资产；它还提供基于照片的工作单元重建替代方案。仿真演示用于训练视觉-语言-动作模型和世界动作模型，而编码智能体则在仿真中编写并验证免训练控制策略。我们在真实双臂机器人上，针对桌面抓取放置任务，在多种物体、摆放位置和光照条件下评估了这三种策略范式。三种范式都在没有任何真实世界演示的情况下部署到实体机器人，并能泛化到训练中排除的物体，凸显了真实到仿真再到真实作为可扩展机器人操作路径的潜力。为支持具身智能社区，我们发布系统代码库、仿真评估套件，以及包含 1,000 多个超市商品仿真资产的库。整个资产库由我们的专有引擎 Topos 生成，每个资产都经过碰撞保真度、跌落稳定性和抓取保持校验。另一条独立的编码智能体流水线使用户能够从照片创建新资产。这些开放工具和资产共同推动仿真成为训练下一代具身智能系统的可扩展范式。",
+          "lede": "InSpatio-R2S2R 用自动标定、物理校验资产和并行仿真演示，把三种操作策略范式零样本部署到真实双臂机器人。",
+          "tags": [
+            "真实到仿真再到真实",
+            "机器人操作",
+            "仿真资产"
+          ],
+          "sections": {
+            "background": "机器人操作策略通常依赖大量真实演示，而逐条遥操作采集成本高、难以扩展。仿真可以借助算力并行生成数据，但真实场景与仿真环境之间的标定、物体建模和物理一致性往往需要大量人工处理，限制了从仿真到真机的迁移。",
+            "conclusion": "在真实双臂机器人上的桌面抓取放置任务中，视觉-语言-动作模型、世界动作模型和免训练控制策略三种范式均在没有任何真实世界演示的情况下完成部署，并能泛化到训练中排除的物体。实验覆盖多种物体、摆放位置和光照条件，说明真实到仿真再到真实可以作为可扩展的机器人操作开发路径；结论限于材料报告的任务设定。",
+            "method": "系统以任务场景、机械臂和相机观测为输入，自动估计机械臂基座位姿与相机外参，构建经过标定的工作单元数字孪生，并提供基于照片的重建替代方案。真实物体通过少量照片转换为仿真资产，并经过碰撞保真度、跌落稳定性和抓取保持校验。随后，系统利用具备特权状态的规划专家并行生成仿真演示，用于训练视觉-语言-动作模型和世界动作模型；编码智能体则在仿真中编写并验证免训练控制策略。已验证的改进来自自动标定、物理校验资产和并行演示生成，使三种策略都能在无真实演示的条件下部署到实体机器人。",
+            "takeaways": "如果具备可标定的工作单元、经过物理校验的物体资产和可并行生成演示的规划专家，该系统可用于桌面抓取放置等操作任务的仿真训练与零样本真机部署。它需要机械臂基座位姿与相机外参估计、少量物体照片以及仿真评估环境；超市商品资产库可降低建模成本。当前实测结论限于材料报告的双臂机器人、桌面任务及物体、摆放和光照条件，距离更广泛真机部署仍需验证更多任务、场景和硬件条件下的迁移表现。"
+          }
+        },
+        "en": {
+          "title": "InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation",
+          "summary": "Simulation can scale robot manipulation data with compute rather than human labor. Given a task scene and a privileged-state planning expert, demonstrations can be generated in parallel without per-trajectory teleoperation. We introduce InSpatio-R2S2R, an open-source real-to-sim-to-real system for developing manipulation policies in simulation and deploying them zero-shot on physical robots. The system automatically estimates arm base poses and camera extrinsics to build calibrated workcell twins, and converts real objects into physics-checked simulation assets from a few photos. It also offers a photo-based alternative for workcell reconstruction. Simulated demonstrations are used to train vision-language-action and world action models, while coding agents write and verify training-free control policies in simulation. We evaluate all three policy paradigms on a real dual-arm robot in tabletop pick-and-place tasks across a range of objects, placements, and lighting conditions. All three paradigms are deployed on the real robot without any real-world demonstrations and generalize to objects excluded from training, highlighting the potential of real-to-sim-to-real as a scalable path to robot manipulation. To support the embodied AI community, we release the system codebase, a simulation evaluation suite, and a library of over 1,000 simulation assets for supermarket products. We generated the entire library with Topos, our proprietary engine, and validated each asset for collision fidelity, drop stability, and grasp hold. A separate coding-agent pipeline enables users to create new assets from photographs. Together, these open tools and assets advance simulation as a scalable paradigm for training the next generation of embodied AI systems.",
+          "lede": "InSpatio-R2S2R combines automatic calibration, physics-checked assets, and parallel simulated demonstrations to deploy three manipulation policy paradigms zero-shot on a real dual-arm robot.",
+          "tags": [
+            "real-to-sim-to-real",
+            "robot manipulation",
+            "simulation assets"
+          ],
+          "sections": {
+            "background": "Robot manipulation policies usually depend on large amounts of real-world demonstrations, but collecting them through per-trajectory teleoperation is costly and difficult to scale. Simulation can generate data in parallel using compute, yet calibration between real scenes and simulated environments, object modeling, and physical consistency often require substantial manual work, limiting transfer from simulation to physical robots.",
+            "conclusion": "In tabletop pick-and-place tasks on a real dual-arm robot, three paradigms—vision-language-action models, world action models, and training-free control policies—were deployed without any real-world demonstrations and generalized to objects excluded from training. The experiments covered a range of objects, placements, and lighting conditions, indicating that real-to-sim-to-real can serve as a scalable path for developing robot manipulation policies; the conclusion is limited to the task settings reported in the material.",
+            "method": "The system takes a task scene, robot arm, and camera observations as input, automatically estimates arm base poses and camera extrinsics to build a calibrated workcell twin, and offers a photo-based alternative for workcell reconstruction. Real objects are converted into simulation assets from a few photos and validated for collision fidelity, drop stability, and grasp hold. A privileged-state planning expert then generates simulated demonstrations in parallel to train vision-language-action and world action models, while coding agents write and verify training-free control policies in simulation. The validated improvements come from automatic calibration, physics-checked assets, and parallel demonstration generation, enabling all three policy paradigms to be deployed on a physical robot without real-world demonstrations.",
+            "takeaways": "If a calibrated workcell, physics-checked object assets, and a planning expert capable of parallel demonstration generation are available, the system can support simulation training and zero-shot physical deployment for manipulation tasks such as tabletop pick-and-place. It requires estimates of arm base poses and camera extrinsics, a few object photos, and a simulation evaluation environment; the supermarket product asset library can reduce modeling costs. The current empirical conclusions are limited to the dual-arm robot, tabletop tasks, and object, placement, and lighting conditions reported in the material, and broader physical deployment still requires validation of transfer across more tasks, scenes, and hardware conditions."
+          }
+        }
+      },
+      "id": "2612.21930",
+      "original_title": "InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation",
+      "original_summary": "Simulation scales robot manipulation data with compute rather than human labor. Given a task scene and a privileged-state planning expert, demonstrations can be generated in parallel without per-trajectory teleoperation. We introduce InSpatio-R2S2R, an open-source real-to-sim-to-real system for developing manipulation policies in simulation and deploying them zero-shot on physical robots. The system automatically estimates arm base poses and camera extrinsics to build calibrated workcell twins, and converts real objects into physics-checked simulation assets from a few photos. It also offers a photo-based alternative for workcell reconstruction. Simulated demonstrations are used to train vision-language-action and world action models, while coding agents write and verify training-free control policies in simulation. We evaluate all three policy paradigms on a real dual-arm robot in tabletop pick-and-place tasks across a range of objects, placements, and lighting conditions. All three paradigms are deployed on the real robot without any real-world demonstrations and generalize to objects excluded from training, highlighting the potential of real-to-sim-to-real as a scalable path to robot manipulation. To support the embodied AI community, we release the system codebase, a simulation evaluation suite, and a library of over 1,000 simulation assets for supermarket products. We generated the entire library with Topos, our proprietary engine, and validated each asset for collision fidelity, drop stability, and grasp hold. A separate coding-agent pipeline enables users to create new assets from photographs. Together, these open tools and assets advance simulation as a scalable paradigm for training the next generation of embodied AI systems.",
+      "url": "https://arxiv.org/abs/2612.21930v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-14T10:32:50+00:00",
+      "authors": [
+        "InSpatio Team",
+        "Bo Xu",
+        "Buqing Nie",
+        "Chupeng Liu",
+        "Guofeng Zhang",
+        "Haomin Liu",
+        "Haoyang Li",
+        "Haoyu Ji",
+        "Heng Zhang",
+        "Jialin Liu",
+        "Miaoyue Wang",
+        "Nan Wang",
+        "Qianfan Shen",
+        "Shuang Chen",
+        "Weijian Xie",
+        "Yantong Hao",
+        "Yicheng Zhu",
+        "Yifu Wang",
+        "Yinchen Tian",
+        "Yuhang Chen",
+        "Zihao Yuan"
+      ],
+      "score": 4,
+      "versioned_id": "2612.21930v1",
+      "figure": {
+        "path": "./data/2026-12-17/figures/2612.21930.webp",
+        "caption": "Figure 2: Overview of InSpatio-R2S2R. (i) Real-to-Sim combines a calibrated twin of the real workcell W with simulation assets reconstructed from object photographs to build a physics-checked simulated world W^. (ii) Data Engine rolls out a privileged expert πE in a headless physics simulator and records states, actions, and success labels (x,a,s) before physically based rendering (PBR). Only validated demonstrations enter D. (iii) Policies include π0.5, a pretrained VLA fine-tuned on D, and INTACT, a world action model (WAM) trained on D. A coding agent writes and tests a training-free controller in a MuJoCo counterpart of W^. (iv) Deployment runs all three policies on W without real-world demonstrations of the target task. The two learned policies transfer zero-shot. Code as Policies allows supervised hardware measurements for simulator calibration. Dashed arrows indicate planned extensions (4D generative rendering with InSpatio-World and failure-driven repair)."
+      },
+      "code_url": "https://github.com/inspatio/InSpatio-R2S2R",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.21930"
+    },
+    {
+      "title": "SuperSafe：基于约束强化学习的安全人形机器人全身控制",
+      "summary": "SuperSafe 是一个人形机器人全身控制框架，同时学习安全跟踪策略及其候选前向不变集作为安全证书。该方法将人形运动跟踪建模为带安全约束的最优控制问题，并通过双层优化求解其上镜图形式：内层借助可微世界模型学习以预算为条件的跟踪策略，预算决定可为安全牺牲多少跟踪性能；外层搜索最优预算。实验表明，单一策略可在实体人形机器人上跟踪高敏捷人体动作，并在动态环境中保持安全。",
+      "lede": "SuperSafe 通过双层优化联合学习安全跟踪策略与安全证书，使单一策略在实体人形机器人上兼顾敏捷动作跟踪与动态环境安全。",
+      "tags": [
+        "人形机器人全身控制",
+        "约束强化学习",
+        "安全证书"
+      ],
+      "sections": {
+        "background": "人形机器人全身控制需要跟踪多样的人体动作，同时必须在真实物理世界中保持安全。现有方法往往难以兼顾高敏捷动作跟踪与动态环境下的安全约束，因此需要一种能够显式给出安全保证的全身控制框架。",
+        "conclusion": "实验表明，SuperSafe 使单一策略能够在实体人形机器人上跟踪高敏捷人体动作，并在动态环境中维持安全。该结论限定于材料所报告的人形机器人平台与动态环境设定，材料未给出与其他方法的定量对比结果。",
+        "method": "输入是人体运动跟踪任务与安全约束，目标是联合求取安全跟踪策略及其候选前向不变集作为安全证书。方法将人形运动跟踪表述为带安全约束的最优控制问题，并求解其上镜图形式。内层通过可微世界模型学习以预算为条件的跟踪策略，预算规定可为安全牺牲多少跟踪性能；外层则搜索最优预算。已验证的改进来自这种双层优化结构，使单一策略在跟踪敏捷动作的同时满足安全要求。",
+        "takeaways": "若具备可微世界模型与足够的人体动作数据，该框架可设想用于人形机器人在动态环境中执行敏捷全身动作的场景。部署需要实体人形机器人平台以及能支撑策略训练与预算搜索的计算资源。距离真机部署仍需补充安全证书在真实扰动下的有效性验证，以及与其他方法的定量对比。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "SuperSafe：基于约束强化学习的安全人形机器人全身控制",
+          "summary": "SuperSafe 是一个人形机器人全身控制框架，同时学习安全跟踪策略及其候选前向不变集作为安全证书。该方法将人形运动跟踪建模为带安全约束的最优控制问题，并通过双层优化求解其上镜图形式：内层借助可微世界模型学习以预算为条件的跟踪策略，预算决定可为安全牺牲多少跟踪性能；外层搜索最优预算。实验表明，单一策略可在实体人形机器人上跟踪高敏捷人体动作，并在动态环境中保持安全。",
+          "lede": "SuperSafe 通过双层优化联合学习安全跟踪策略与安全证书，使单一策略在实体人形机器人上兼顾敏捷动作跟踪与动态环境安全。",
+          "tags": [
+            "人形机器人全身控制",
+            "约束强化学习",
+            "安全证书"
+          ],
+          "sections": {
+            "background": "人形机器人全身控制需要跟踪多样的人体动作，同时必须在真实物理世界中保持安全。现有方法往往难以兼顾高敏捷动作跟踪与动态环境下的安全约束，因此需要一种能够显式给出安全保证的全身控制框架。",
+            "conclusion": "实验表明，SuperSafe 使单一策略能够在实体人形机器人上跟踪高敏捷人体动作，并在动态环境中维持安全。该结论限定于材料所报告的人形机器人平台与动态环境设定，材料未给出与其他方法的定量对比结果。",
+            "method": "输入是人体运动跟踪任务与安全约束，目标是联合求取安全跟踪策略及其候选前向不变集作为安全证书。方法将人形运动跟踪表述为带安全约束的最优控制问题，并求解其上镜图形式。内层通过可微世界模型学习以预算为条件的跟踪策略，预算规定可为安全牺牲多少跟踪性能；外层则搜索最优预算。已验证的改进来自这种双层优化结构，使单一策略在跟踪敏捷动作的同时满足安全要求。",
+            "takeaways": "若具备可微世界模型与足够的人体动作数据，该框架可设想用于人形机器人在动态环境中执行敏捷全身动作的场景。部署需要实体人形机器人平台以及能支撑策略训练与预算搜索的计算资源。距离真机部署仍需补充安全证书在真实扰动下的有效性验证，以及与其他方法的定量对比。"
+          }
+        },
+        "en": {
+          "title": "SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning",
+          "summary": "SuperSafe is a whole-body humanoid control framework that jointly learns a safe tracking policy and its candidate forward invariant set as a safety certificate. It formulates humanoid motion tracking as a safety-constrained optimal control problem and solves its epigraph form via bilevel optimization: an inner problem learns a budget-conditioned tracking policy through a differentiable world model, where the budget specifies how much tracking performance may be sacrificed for safety, and an outer problem searches for the optimal budget. Experiments show that a single policy can track highly agile human motions on a physical humanoid robot while maintaining safety in dynamic environments.",
+          "lede": "SuperSafe jointly learns a safe tracking policy and a safety certificate via bilevel optimization, enabling a single policy to balance agile motion tracking and safety in dynamic environments on a physical humanoid robot.",
+          "tags": [
+            "humanoid whole-body control",
+            "constrained reinforcement learning",
+            "safety certificate"
+          ],
+          "sections": {
+            "background": "Humanoid whole-body control must track diverse human motions while remaining safe in the physical world. Existing approaches struggle to reconcile highly agile motion tracking with safety constraints in dynamic environments, motivating a framework that explicitly provides a safety guarantee.",
+            "conclusion": "Experiments show that SuperSafe enables a single policy to track highly agile human motions on a physical humanoid robot while maintaining safety in dynamic environments. This conclusion is limited to the humanoid platform and dynamic-environment settings reported in the material, which provides no quantitative comparison against other methods.",
+            "method": "The input is a human motion tracking task with safety constraints, and the goal is to jointly obtain a safe tracking policy and its candidate forward invariant set as a safety certificate. The method formulates humanoid motion tracking as a safety-constrained optimal control problem and solves its epigraph form. In the inner problem, a budget-conditioned tracking policy is learned through a differentiable world model, where the budget specifies how much tracking performance may be sacrificed for safety; the outer problem searches for the optimal budget. The validated improvement comes from this bilevel structure, which lets a single policy satisfy safety requirements while tracking agile motions.",
+            "takeaways": "Given a differentiable world model and sufficient human motion data, the framework could be envisioned for humanoid robots performing agile whole-body motions in dynamic environments. Deployment requires a physical humanoid platform and compute resources for policy training and budget search. Before real-world deployment, the validity of the safety certificate under real disturbances and quantitative comparisons with other methods still need to be verified."
+          }
+        }
+      },
+      "id": "2612.22962",
+      "original_title": "SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning",
+      "original_summary": "General and expressive humanoid whole-body control requires tracking diverse human motions while maintaining safety in the physical world. In this work, we present SuperSafe, a whole-body humanoid control framework that jointly synthesizes a safe tracking policy and its candidate forward invariant set as the safety certificate. SuperSafe formulates humanoid motion tracking as a safety-constrained optimal control problem and solves its epigraph form via bilevel optimization. In the inner problem, we learn a budget-conditioned tracking policy through a differentiable world model. The budget specifies how much tracking performance may be sacrificed to ensure safety. In the outer problem, we search for the optimal budget. Our experiments show that the proposed method enables a single policy to track highly agile human motions on a physical humanoid robot while maintaining safety in dynamic environments. The demos are at https://supersafe-humanoid.github.io/",
+      "url": "https://arxiv.org/abs/2612.22962v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-14T18:59:51+00:00",
+      "authors": [
+        "Sangli Teng",
+        "Huixuan Cheng",
+        "Andy Yat Ho Liu",
+        "Qiayuan Liao",
+        "Koushil Sreenath"
+      ],
+      "score": 4,
+      "versioned_id": "2612.22962v1",
+      "figure": {
+        "path": "./data/2026-12-17/figures/2612.22962.webp",
+        "caption": "Fig. 5: Real-world ball and ground stick dodging experiment. Top: the humanoid crouches to dodge the hockey stick. Bottom: the humanoid jumps over the yellow pole. The budget zt is shown at the snapshot times, where a brighter color indicates more effort toward safety; zt rises as an obstacle approaches, allowing larger deviation from the reference motion to avoid collision. The ball-to-robot distance is the Euclidean distance from the ball to the torso with the closest distance 0.74 m; the stick-to-robot distance is measured in the x​y-plane and reaches zero as the stick passes under the robot (t=33.488 s)."
+      },
+      "attention": {
+        "github_stars": 4464,
+        "github_url": "https://github.com/nerfies/nerfies.github.io"
+      },
+      "code_url": null,
+      "project_url": "https://supersafe-humanoid.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.22962"
+    },
+    {
+      "title": "ReWAM：面向世界-动作建模的表征中心分析统一框架",
+      "summary": "世界-动作模型（WAM）在自动驾驶中同时学习未来场景动态与动作，但世界表征如何影响规划仍不清楚。我们提出 ReWAM，一个用于研究世界表征如何塑造规划的统一框架。在统一架构下，ReWAM 实例化了逆动力学模型、世界模型和世界-动作模型，覆盖九种表征，包括 VAE 潜变量、视觉基础特征和驾驶专用 BEV 特征，并让原本隐式的视觉基础潜变量也能以视频形式被直观检查。我们通过动作恢复、外观无关的世界-动作一致性和规划三个层次逐步评估这些模型，揭示了表征趋势的一致性以及视觉基础表征的优势。在同一框架内，我们进一步比较了世界-动作交互范式，并提出一种新方法：训练时将世界预测监督导向动作生成，同时保留仅依赖动作的推理。ReWAM 取得了较强的规划性能，在 navtest 上达到 91.6 PDMS，在 navhard 上达到 39.3 EPDMS。其高效变体在 navtest 上保持 91.6 PDMS，耗时 59 ms，比带未来世界生成的推理快 3.6 倍。",
+      "lede": "ReWAM 用统一架构系统比较九种世界表征对自动驾驶规划的影响，并给出一种训练时利用世界预测监督、推理时只输出动作的高效方案。",
+      "tags": [
+        "自动驾驶",
+        "世界模型",
+        "表征学习"
+      ],
+      "sections": {
+        "background": "世界-动作模型（WAM）试图让自动驾驶系统同时预测未来场景动态并输出动作，但世界表征的选择如何影响下游规划，目前缺乏系统研究。不同表征（如 VAE 潜变量、视觉基础特征、驾驶专用 BEV 特征）往往在各自独立的架构和评测流程中被比较，导致结论难以归因于表征本身。",
+        "conclusion": "在统一架构下，九种表征呈现出与规划性能一致的趋势，视觉基础表征表现更优。ReWAM 在 navtest 上达到 91.6 PDMS，在 navhard 上达到 39.3 EPDMS；其高效变体在 navtest 上保持 91.6 PDMS，推理耗时 59 ms，比带未来世界生成的推理快 3.6 倍。这些结果限定在材料报告的设定与基准内。",
+        "method": "输入是驾驶场景的观测序列，框架在统一架构下分别实例化逆动力学模型、世界模型和世界-动作模型，并接入九种世界表征。核心步骤包括将隐式视觉基础潜变量解码为可检查的视频，以及按动作恢复、外观无关的世界-动作一致性和规划三个层次逐步评估。改进来自将世界预测监督在训练时导向动作生成，同时推理阶段只依赖动作，从而省去未来世界生成。",
+        "takeaways": "若要在自动驾驶规划中采用视觉基础表征，需要具备相应视觉基础模型的特征提取能力，并在目标数据集上完成动作恢复与规划验证。高效变体适合对推理时延敏感的车载场景，但材料仅报告了 navtest 与 navhard 上的结果，仍需在真实道路和不同传感器配置下验证。将世界预测监督导向动作生成的训练方式可迁移到其他世界-动作模型，但其收益是否依赖特定表征与数据规模尚待检验。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "ReWAM：面向世界-动作建模的表征中心分析统一框架",
+          "summary": "世界-动作模型（WAM）在自动驾驶中同时学习未来场景动态与动作，但世界表征如何影响规划仍不清楚。我们提出 ReWAM，一个用于研究世界表征如何塑造规划的统一框架。在统一架构下，ReWAM 实例化了逆动力学模型、世界模型和世界-动作模型，覆盖九种表征，包括 VAE 潜变量、视觉基础特征和驾驶专用 BEV 特征，并让原本隐式的视觉基础潜变量也能以视频形式被直观检查。我们通过动作恢复、外观无关的世界-动作一致性和规划三个层次逐步评估这些模型，揭示了表征趋势的一致性以及视觉基础表征的优势。在同一框架内，我们进一步比较了世界-动作交互范式，并提出一种新方法：训练时将世界预测监督导向动作生成，同时保留仅依赖动作的推理。ReWAM 取得了较强的规划性能，在 navtest 上达到 91.6 PDMS，在 navhard 上达到 39.3 EPDMS。其高效变体在 navtest 上保持 91.6 PDMS，耗时 59 ms，比带未来世界生成的推理快 3.6 倍。",
+          "lede": "ReWAM 用统一架构系统比较九种世界表征对自动驾驶规划的影响，并给出一种训练时利用世界预测监督、推理时只输出动作的高效方案。",
+          "tags": [
+            "自动驾驶",
+            "世界模型",
+            "表征学习"
+          ],
+          "sections": {
+            "background": "世界-动作模型（WAM）试图让自动驾驶系统同时预测未来场景动态并输出动作，但世界表征的选择如何影响下游规划，目前缺乏系统研究。不同表征（如 VAE 潜变量、视觉基础特征、驾驶专用 BEV 特征）往往在各自独立的架构和评测流程中被比较，导致结论难以归因于表征本身。",
+            "conclusion": "在统一架构下，九种表征呈现出与规划性能一致的趋势，视觉基础表征表现更优。ReWAM 在 navtest 上达到 91.6 PDMS，在 navhard 上达到 39.3 EPDMS；其高效变体在 navtest 上保持 91.6 PDMS，推理耗时 59 ms，比带未来世界生成的推理快 3.6 倍。这些结果限定在材料报告的设定与基准内。",
+            "method": "输入是驾驶场景的观测序列，框架在统一架构下分别实例化逆动力学模型、世界模型和世界-动作模型，并接入九种世界表征。核心步骤包括将隐式视觉基础潜变量解码为可检查的视频，以及按动作恢复、外观无关的世界-动作一致性和规划三个层次逐步评估。改进来自将世界预测监督在训练时导向动作生成，同时推理阶段只依赖动作，从而省去未来世界生成。",
+            "takeaways": "若要在自动驾驶规划中采用视觉基础表征，需要具备相应视觉基础模型的特征提取能力，并在目标数据集上完成动作恢复与规划验证。高效变体适合对推理时延敏感的车载场景，但材料仅报告了 navtest 与 navhard 上的结果，仍需在真实道路和不同传感器配置下验证。将世界预测监督导向动作生成的训练方式可迁移到其他世界-动作模型，但其收益是否依赖特定表征与数据规模尚待检验。"
+          }
+        },
+        "en": {
+          "title": "ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling",
+          "summary": "World-action models (WAMs) learn future scene dynamics alongside actions for autonomous driving, yet how world representations affect planning remains unclear. We propose ReWAM, a unified framework for studying how world representations shape planning. Under a common architecture, ReWAM instantiates inverse dynamics models, world models, and world-action models across nine representations spanning VAE latents, visual foundation features, and driving-specific BEV features, while making even implicit foundation latents visually inspectable as videos. We evaluate these models progressively through action recovery, appearance-agnostic world-action consistency, and planning, revealing aligned representation trends and an advantage for visual foundation representations. Within the same framework, we further compare world-action interaction paradigms and introduce a new method that directs world-prediction supervision to action generation during training while retaining action-only inference. ReWAM achieves strong planning performance, reaching 91.6 PDMS on navtest and 39.3 EPDMS on navhard. Its efficient variant retains 91.6 PDMS on navtest at 59 ms, 3.6x faster than inference with future-world generation.",
+          "lede": "ReWAM systematically compares nine world representations for autonomous driving planning under a unified architecture and offers an efficient scheme that uses world-prediction supervision during training but outputs only actions at inference.",
+          "tags": [
+            "autonomous driving",
+            "world models",
+            "representation learning"
+          ],
+          "sections": {
+            "background": "World-action models (WAMs) aim to let autonomous driving systems predict future scene dynamics and output actions together, but how the choice of world representation affects downstream planning lacks systematic study. Different representations, such as VAE latents, visual foundation features, and driving-specific BEV features, are often compared within separate architectures and evaluation pipelines, making it hard to attribute conclusions to the representation itself.",
+            "conclusion": "Under a common architecture, the nine representations show trends consistent with planning performance, with visual foundation representations performing better. ReWAM reaches 91.6 PDMS on navtest and 39.3 EPDMS on navhard; its efficient variant retains 91.6 PDMS on navtest at 59 ms, 3.6x faster than inference with future-world generation. These results are limited to the settings and benchmarks reported in the material.",
+            "method": "The input is a sequence of driving-scene observations, and the framework instantiates inverse dynamics models, world models, and world-action models under a common architecture across nine world representations. Core steps include decoding implicit visual foundation latents into inspectable videos and evaluating progressively through action recovery, appearance-agnostic world-action consistency, and planning. The improvement comes from directing world-prediction supervision to action generation during training while relying only on actions at inference, thereby omitting future-world generation.",
+            "takeaways": "Adopting visual foundation representations for autonomous driving planning requires feature extraction from the corresponding visual foundation model and validation of action recovery and planning on the target dataset. The efficient variant suits in-vehicle scenarios sensitive to inference latency, but the material reports results only on navtest and navhard, so validation on real roads and across sensor configurations is still needed. Training that directs world-prediction supervision to action generation can transfer to other world-action models, but whether its gains depend on specific representations and data scale remains to be tested."
+          }
+        }
+      },
+      "id": "2612.22746",
+      "original_title": "ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling",
+      "original_summary": "World-action models (WAMs) learn future scene dynamics alongside actions for autonomous driving, yet how world representations affect planning remains unclear. We propose ReWAM, a unified framework for studying how world representations shape planning. Under a common architecture, ReWAM instantiates inverse dynamics model, world model, and world-action model across nine representations spanning VAE latents, visual foundation features, and driving-specific BEV features, while making even implicit foundation latents visually inspectable as videos. We evaluate these models progressively through action recovery, appearance-agnostic world-action consistency, and planning, revealing aligned representation trends and an advantage for visual foundation representations. Within the same framework, we further compare world-action interaction paradigms and introduce a new method that directs world-prediction supervision to action generation during training while retaining action-only inference. ReWAM achieves strong planning performance, reaching 91.6 PDMS on navtest and 39.3 EPDMS on navhard. Its efficient variant retains 91.6 PDMS on navtest at 59 ms, 3.6x faster than inference with future-world generation.",
+      "url": "https://arxiv.org/abs/2612.22746v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-14T17:29:26+00:00",
+      "authors": [
+        "Dongxu Wei",
+        "Minqing Huang",
+        "Tingguang Zhou",
+        "Hangning Zhou",
+        "Feiyang Tan",
+        "Mu Yang",
+        "Peidong Liu"
+      ],
+      "score": 4,
+      "versioned_id": "2612.22746v1",
+      "figure": {
+        "path": "./data/2026-12-17/figures/2612.22746.webp",
+        "caption": "Figure 1: Overview of ReWAM. ReWAM provides a unified framework for analyzing how world representations and world-action interaction shape planning. (a) A shared architecture instantiates inverse dynamics model (IDM), world model (WM), and world-action model (WAM) across diverse representations, with video decoding for even implicit latents and appearance-agnostic WM evaluation. (b) Cross-representation analysis reveals aligned trends in action recovery (IDM), world-action consistency (WM), and planning (WAM). (c) Controlled interaction comparisons motivate a new method to direct world supervision to action generation and retain fast action-only inference."
+      },
+      "attention": {
+        "hf_upvotes": 8,
+        "hf_comments": 1,
+        "github_stars": 7,
+        "github_url": "https://github.com/afari-research/rewam"
+      },
+      "code_url": null,
+      "project_url": "https://wswdx.github.io/ReWAM/",
+      "pdf_url": "https://arxiv.org/pdf/2612.22746"
+    },
+    {
+      "title": "ScaleMore：面向机器人操作的可扩展物体运动表征",
+      "summary": "世界动作模型往往把精力花在合成冗余像素上，而不是建模物体的物理动力学。为此，我们提出 ScaleMore，一个把重点从像素生成转向以物体为中心的时空运动生成的新框架。该方法包含三个关键部分：1）一种与具体机器人形态无关的时空运动表征，可直接从三维基础模型中提取物体动力学，无需跨形态对齐；2）一种在无标注、多来源视频上进行的大规模运动预训练范式，并呈现出可预测的经验缩放规律；3）一种联合运动-动作后训练，通过双向注意力把运动先验融入下游机器人策略。通过让预期的物体动力学引导动作生成，ScaleMore 显著提升了物理推理与控制能力。在多种仿真和真实世界操作基准上的大量实验表明，以可扩展的物体运动表征为基础来构建机器人策略，能够带来更好的泛化性和执行性能。",
+      "lede": "ScaleMore 把世界动作模型的建模重点从像素生成转向以物体为中心的时空运动，并通过大规模视频预训练和运动-动作联合后训练，让物体动力学先验引导机器人策略。",
+      "tags": [
+        "机器人操作",
+        "物体运动表征",
+        "世界动作模型"
+      ],
+      "sections": {
+        "background": "世界动作模型通常把大量建模能力用于合成冗余像素，而不是刻画物体如何运动、如何相互作用，这使机器人策略难以获得可靠的物理推理能力。同时，不同机器人形态之间的数据难以直接对齐，也限制了运动知识的大规模利用。",
+        "conclusion": "ScaleMore 在多种仿真和真实世界操作基准上取得了更好的泛化性与执行表现，说明以可扩展的物体运动表征为基础来构建机器人策略是有效的。材料未给出具体数值结果，因此这些结论应限定在其报告的实验设定内。",
+        "method": "输入是多来源、无标注的视频，以及下游机器人操作任务中的观测与动作数据。方法首先利用三维基础模型提取以物体为中心的时空运动表征，该表征与具体机器人形态无关，因此不需要跨形态对齐。随后在大规模视频上进行运动预训练，并观察到可预测的经验缩放规律。最后通过双向注意力把运动先验与动作生成联合起来，进行运动-动作后训练，让预期的物体动力学引导策略输出动作。",
+        "takeaways": "在需要预测物体运动并据此规划抓取、推拉或装配的机器人场景中，这类以物体为中心的运动表征有望作为通用先验，减少对大量带标注机器人数据的依赖。其落地需要多来源视频、三维基础模型以及下游操作任务的观测与动作数据，并需要与具体机器人平台的控制接口对接。材料尚未报告跨形态迁移、长时任务和真实部署中的失败模式等验证，因此距离真机部署仍需补充这些方面的评估。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "ScaleMore：面向机器人操作的可扩展物体运动表征",
+          "summary": "世界动作模型往往把精力花在合成冗余像素上，而不是建模物体的物理动力学。为此，我们提出 ScaleMore，一个把重点从像素生成转向以物体为中心的时空运动生成的新框架。该方法包含三个关键部分：1）一种与具体机器人形态无关的时空运动表征，可直接从三维基础模型中提取物体动力学，无需跨形态对齐；2）一种在无标注、多来源视频上进行的大规模运动预训练范式，并呈现出可预测的经验缩放规律；3）一种联合运动-动作后训练，通过双向注意力把运动先验融入下游机器人策略。通过让预期的物体动力学引导动作生成，ScaleMore 显著提升了物理推理与控制能力。在多种仿真和真实世界操作基准上的大量实验表明，以可扩展的物体运动表征为基础来构建机器人策略，能够带来更好的泛化性和执行性能。",
+          "lede": "ScaleMore 把世界动作模型的建模重点从像素生成转向以物体为中心的时空运动，并通过大规模视频预训练和运动-动作联合后训练，让物体动力学先验引导机器人策略。",
+          "tags": [
+            "机器人操作",
+            "物体运动表征",
+            "世界动作模型"
+          ],
+          "sections": {
+            "background": "世界动作模型通常把大量建模能力用于合成冗余像素，而不是刻画物体如何运动、如何相互作用，这使机器人策略难以获得可靠的物理推理能力。同时，不同机器人形态之间的数据难以直接对齐，也限制了运动知识的大规模利用。",
+            "conclusion": "ScaleMore 在多种仿真和真实世界操作基准上取得了更好的泛化性与执行表现，说明以可扩展的物体运动表征为基础来构建机器人策略是有效的。材料未给出具体数值结果，因此这些结论应限定在其报告的实验设定内。",
+            "method": "输入是多来源、无标注的视频，以及下游机器人操作任务中的观测与动作数据。方法首先利用三维基础模型提取以物体为中心的时空运动表征，该表征与具体机器人形态无关，因此不需要跨形态对齐。随后在大规模视频上进行运动预训练，并观察到可预测的经验缩放规律。最后通过双向注意力把运动先验与动作生成联合起来，进行运动-动作后训练，让预期的物体动力学引导策略输出动作。",
+            "takeaways": "在需要预测物体运动并据此规划抓取、推拉或装配的机器人场景中，这类以物体为中心的运动表征有望作为通用先验，减少对大量带标注机器人数据的依赖。其落地需要多来源视频、三维基础模型以及下游操作任务的观测与动作数据，并需要与具体机器人平台的控制接口对接。材料尚未报告跨形态迁移、长时任务和真实部署中的失败模式等验证，因此距离真机部署仍需补充这些方面的评估。"
+          }
+        },
+        "en": {
+          "title": "ScaleMore: Scaling Object Motion Representations for Robotic Manipulation",
+          "summary": "World action models often spend effort synthesizing redundant pixels rather than modeling object physical dynamics. To address this, we introduce ScaleMore, a new framework that shifts the focus from pixel generation to spatiotemporal, object-centric motion generation. Our approach comprises three key components: 1) an embodiment-agnostic spatiotemporal motion representation that extracts object dynamics from 3D foundation models without cross-embodiment alignment; 2) a large-scale motion pretraining paradigm on unannotated, multi-source videos that exhibits predictable empirical scaling laws; and 3) a joint motion-action post-training that integrates motion priors into downstream robot policies via bidirectional attention. By enabling anticipated object dynamics to guide action generation, ScaleMore significantly improves physical reasoning and control. Extensive experiments across diverse simulated and real-world manipulation benchmarks demonstrate that grounding robot policies in scalable object motion representations yields superior generalization and execution performance.",
+          "lede": "ScaleMore shifts the focus of world action models from pixel generation to object-centric spatiotemporal motion, using large-scale video pretraining and joint motion-action post-training so that object dynamics priors guide robot policies.",
+          "tags": [
+            "robotic manipulation",
+            "object motion representation",
+            "world action models"
+          ],
+          "sections": {
+            "background": "World action models often devote much of their modeling capacity to synthesizing redundant pixels rather than characterizing how objects move and interact, which limits the physical reasoning available to robot policies. In addition, data from different robot embodiments are difficult to align directly, restricting the large-scale use of motion knowledge.",
+            "conclusion": "ScaleMore achieves better generalization and execution performance across diverse simulated and real-world manipulation benchmarks, indicating that grounding robot policies in scalable object motion representations is effective. The material does not report specific numerical results, so these conclusions should be limited to the experimental settings it describes.",
+            "method": "The inputs are unannotated videos from multiple sources, together with observations and action data from downstream robot manipulation tasks. The method first uses 3D foundation models to extract an object-centric spatiotemporal motion representation that is agnostic to the robot embodiment and therefore requires no cross-embodiment alignment. It then performs motion pretraining on large-scale videos and observes predictable empirical scaling laws. Finally, bidirectional attention jointly couples motion priors with action generation during motion-action post-training, allowing anticipated object dynamics to guide the policy's actions.",
+            "takeaways": "In robot scenarios that require predicting object motion to plan grasping, pushing, pulling, or assembly, such object-centric motion representations could serve as a general prior and reduce reliance on large amounts of annotated robot data. Deployment would require multi-source videos, 3D foundation models, and observation and action data from downstream manipulation tasks, as well as integration with the control interface of a specific robot platform. The material does not yet report validation of cross-embodiment transfer, long-horizon tasks, or failure modes in real deployment, so these evaluations remain necessary before real-world deployment."
+          }
+        }
+      },
+      "id": "2612.22658",
+      "original_title": "ScaleMore: Scaling Object Motion Representations for Robotic Manipulation",
+      "original_summary": "World action models often struggle with synthesizing redundant pixels rather than modeling object physical dynamics. To address this, we introduce ScaleMore, a new framework that shifts the focus from pixel generation to spatiotemporal, object-centric motion generation. Our approach comprises three key components: 1) an embodiment-agnostic spatiotemporal motion representation extracting object dynamics from 3D foundation models without cross-embodiment alignment; 2) a large-scale motion pretraining paradigm on unannotated, multi-source videos that exhibits predictable empirical scaling laws; and 3) a joint motion-action post-training integrating motion priors into downstream robot policies via bidirectional attention. By enabling anticipated object dynamics to guide action generation, ScaleMore significantly improves physical reasoning and control. Extensive experiments across diverse simulated and real-world manipulation benchmarks demonstrate that grounding robot policies in scalable object motion representations yields superior generalization and execution performance.",
+      "url": "https://arxiv.org/abs/2612.22658v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-14T16:44:34+00:00",
+      "authors": [
+        "Shouwang Huang",
+        "Zihui Zhang",
+        "Jinxi Li",
+        "Hao Li",
+        "Yafei Yang",
+        "Peng Yun",
+        "Jianan Wang",
+        "Bo Yang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.22658v1",
+      "figure": {
+        "path": "./data/2026-12-17/figures/2612.22658.webp",
+        "caption": "Figure 5: An illustration of real-world experiments."
+      },
+      "attention": {
+        "hf_upvotes": 7,
+        "hf_comments": 1
+      },
+      "code_url": null,
+      "project_url": "https://vlar-group.github.io/ScaleMore.html",
+      "pdf_url": "https://arxiv.org/pdf/2612.22658"
+    }
+  ]
+}
