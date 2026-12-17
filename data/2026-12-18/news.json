@@ -1,0 +1,446 @@
+{
+  "date": "2026-12-18",
+  "total_scanned": 3179,
+  "total_unique": 74,
+  "window_count": 268,
+  "window_hours": 48,
+  "cutoff": "2026-12-15T23:02:45.344979+00:00",
+  "window_end": "2026-12-17T23:02:45.344979+00:00",
+  "scored_count": 74,
+  "qualified_count": 30,
+  "event_duplicate_count": 2,
+  "mode": "api",
+  "items": [
+    {
+      "title": "MIT Media Lab 用机器人静电纺丝把海藻纳米纤维“长”成建筑膜材",
+      "summary": "MIT Media Lab 研究人员用机器人静电纺丝，将藻类来源的纳米纤维制成超轻建筑膜材。",
+      "lede": "MIT Media Lab 研究人员用机器人静电纺丝，将藻类来源的纳米纤维制成超轻建筑膜材。",
+      "tags": [
+        "建筑",
+        "机器人",
+        "可持续材料"
+      ],
+      "analysis": [
+        "MIT Media Lab 研究人员用机器人静电纺丝，把藻类来源的纳米纤维制成超轻建筑膜材。",
+        "静电纺丝是一种用高压电把材料拉成极细纤维的工艺，这里用来把海藻纤维铺成膜。",
+        "材料来自藻类，目标是让建筑膜材更轻，并利用废弃生物质。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "MIT Media Lab 用机器人静电纺丝把海藻纳米纤维“长”成建筑膜材",
+          "summary": "MIT Media Lab 研究人员用机器人静电纺丝，将藻类来源的纳米纤维制成超轻建筑膜材。",
+          "lede": "MIT Media Lab 研究人员用机器人静电纺丝，将藻类来源的纳米纤维制成超轻建筑膜材。",
+          "tags": [
+            "建筑",
+            "机器人",
+            "可持续材料"
+          ],
+          "analysis": [
+            "MIT Media Lab 研究人员用机器人静电纺丝，把藻类来源的纳米纤维制成超轻建筑膜材。",
+            "静电纺丝是一种用高压电把材料拉成极细纤维的工艺，这里用来把海藻纤维铺成膜。",
+            "材料来自藻类，目标是让建筑膜材更轻，并利用废弃生物质。"
+          ]
+        },
+        "en": {
+          "title": "MIT Media Lab uses robotic electrospinning to grow building membranes from seaweed nanofibers",
+          "summary": "MIT Media Lab researchers use robotic electrospinning to turn algae-derived nanofibers into ultralight building membranes.",
+          "lede": "MIT Media Lab researchers used robotic electrospinning to turn algae-derived nanofibers into ultralight building membranes.",
+          "tags": [
+            "Architecture",
+            "Robotics",
+            "Sustainable Materials"
+          ],
+          "analysis": [
+            "MIT Media Lab researchers used robotic electrospinning to turn algae-derived nanofibers into ultralight building membranes.",
+            "Electrospinning uses high voltage to pull material into very fine fibers; here it lays seaweed fibers into a membrane.",
+            "The material comes from algae, aiming to make building membranes lighter while using waste biomass."
+          ]
+        }
+      },
+      "id": "7a76077e391f5d92cd584e4e",
+      "original_title": "From waste to walls: Growing buildings out of seaweed",
+      "original_summary": "MIT Media Lab researchers use robotic electrospinning to turn algae-derived nanofibers into ultralight building membranes.",
+      "url": "https://news.mit.edu/2026/waste-walls-growing-buildings-out-seaweed-1217",
+      "source": "MIT News Robotics",
+      "published": "2026-12-17T05:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-18/news_images/7a76077e391f5d92cd584e4e.webp",
+        "width": 900,
+        "height": 600,
+        "source_url": "https://news.mit.edu/2026/waste-walls-growing-buildings-out-seaweed-1217",
+        "image_url": "https://news.mit.edu/sites/default/files/styles/news_article__image_gallery/public/images/202611/Image%202%20Pavilion%20Full.jpg.1400x1400.jpg?itok=VYFZoT4P",
+        "alt": "A robotic arm and a researcher work inside a translucent dome of web-like fibers on curved ribs."
+      }
+    },
+    {
+      "title": "特斯拉 Cybercab 在得州发生事故，正值 robotaxi 服务扩张",
+      "summary": "这起单车事故没有造成人员受伤，发生在最近扩大的服务区域内。",
+      "lede": "特斯拉 Cybercab 在得州发生单车事故，无人员受伤，地点在最近扩大的 robotaxi 服务区域内。",
+      "tags": [
+        "交通",
+        "Cybercab",
+        "特斯拉"
+      ],
+      "analysis": [
+        "特斯拉的一辆 Cybercab 在得克萨斯州发生单车事故，没有人员受伤。",
+        "事故地点位于最近扩大的 robotaxi 服务区域内，目前正值特斯拉扩大无人驾驶出租车服务。",
+        "材料未说明事故原因或对服务的影响。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "特斯拉 Cybercab 在得州发生事故，正值 robotaxi 服务扩张",
+          "summary": "这起单车事故没有造成人员受伤，发生在最近扩大的服务区域内。",
+          "lede": "特斯拉 Cybercab 在得州发生单车事故，无人员受伤，地点在最近扩大的 robotaxi 服务区域内。",
+          "tags": [
+            "交通",
+            "Cybercab",
+            "特斯拉"
+          ],
+          "analysis": [
+            "特斯拉的一辆 Cybercab 在得克萨斯州发生单车事故，没有人员受伤。",
+            "事故地点位于最近扩大的 robotaxi 服务区域内，目前正值特斯拉扩大无人驾驶出租车服务。",
+            "材料未说明事故原因或对服务的影响。"
+          ]
+        },
+        "en": {
+          "title": "Tesla Cybercab crashes in Texas amid robotaxi expansion",
+          "summary": "The single-vehicle crash caused no injuries and occurred in a recently expanded service area.",
+          "lede": "A Tesla Cybercab crashed in Texas with no injuries, in a recently expanded robotaxi service area.",
+          "tags": [
+            "Transportation",
+            "Cybercab",
+            "Tesla"
+          ],
+          "analysis": [
+            "A Tesla Cybercab was involved in a single-vehicle crash in Texas, with no injuries reported.",
+            "The crash happened in a recently expanded robotaxi service area as Tesla expands its driverless taxi service.",
+            "The material does not say what caused the crash or how it affected the service."
+          ]
+        }
+      },
+      "id": "80cc93c197182272a2f4afde",
+      "original_title": "Tesla Cybercab crash in Texas comes amid robotaxi expansion",
+      "original_summary": "The single-vehicle crash, which did not result in any injuries, occurred in a recently expanded service area.",
+      "url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion",
+      "source": "TechCrunch Transportation",
+      "published": "2026-12-17T22:55:45+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-18/news_images/80cc93c197182272a2f4afde.webp",
+        "width": 1193,
+        "height": 800,
+        "source_url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/",
+        "image_url": "https://techcrunch.com/wp-content/uploads/2026/09/tesla-cybercab-austin-giga-getty.jpg?resize=1200,805",
+        "alt": ""
+      }
+    },
+    {
+      "title": "Claude 提出数学猜想",
+      "summary": "Anthropic 的 AI 模型 Claude 被报道提出了数学猜想。",
+      "lede": "Anthropic 的 AI 模型 Claude 被报道提出了数学猜想。",
+      "tags": [
+        "Claude",
+        "数学猜想",
+        "人工智能"
+      ],
+      "analysis": [
+        "Anthropic 的 Claude 被报道提出了数学猜想。",
+        "目前没有公开的验证结果或具体数字，因此还无法判断这些猜想的实际价值。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Claude 提出数学猜想",
+          "summary": "Anthropic 的 AI 模型 Claude 被报道提出了数学猜想。",
+          "lede": "Anthropic 的 AI 模型 Claude 被报道提出了数学猜想。",
+          "tags": [
+            "Claude",
+            "数学猜想",
+            "人工智能"
+          ],
+          "analysis": [
+            "Anthropic 的 Claude 被报道提出了数学猜想。",
+            "目前没有公开的验证结果或具体数字，因此还无法判断这些猜想的实际价值。"
+          ]
+        },
+        "en": {
+          "title": "Claude Proposes Mathematical Conjectures",
+          "summary": "Anthropic's AI model Claude has been reported to propose mathematical conjectures.",
+          "lede": "Anthropic's AI model Claude has been reported to propose mathematical conjectures.",
+          "tags": [
+            "Claude",
+            "mathematical conjectures",
+            "artificial intelligence"
+          ],
+          "analysis": [
+            "Anthropic's Claude has been reported to propose mathematical conjectures.",
+            "No public verification results or specific figures are available, so the practical value of these conjectures cannot yet be judged."
+          ]
+        }
+      },
+      "id": "699859a80f98f8df18d0871c",
+      "original_title": "Claude Conjectures",
+      "original_summary": "",
+      "url": "https://www.anthropic.com/conjectures",
+      "source": "Hacker News",
+      "published": "2026-12-17T17:05:34+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 416,
+        "comments": 238
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50938868",
+      "image": {
+        "path": "./data/2026-12-18/news_images/699859a80f98f8df18d0871c.webp",
+        "width": 1200,
+        "height": 579,
+        "source_url": "https://www.anthropic.com/conjectures",
+        "image_url": "https://assets.claude.com/1e970e9b11b61773ce2b1f6fadcffebda63dfd14.png?w=2560&q=70&fm=webp&fit=max",
+        "alt": "Diagram titled “A bacterium’s eukaryote-like tubulins may fold without CCT”. In a eukaryote, α- and β-tubulin pass through the chaperonin CCT and five cofactors to form a folded dimer. In the Opitutales bacterium, both tubulin genes are transcribed but genes for CCT and the cofactors were not found, so its tubulins, 91% identical, are proposed to fold into a dimer without them."
+      }
+    },
+    {
+      "title": "放射科医生会失业吗？我测试了8个AI模型",
+      "summary": "一名测试者用8个AI模型检验它们能否替代放射科医生的工作，目前没有给出结论。",
+      "lede": "一名测试者用8个AI模型检验它们能否替代放射科医生的工作。",
+      "tags": [
+        "AI",
+        "放射科",
+        "医疗"
+      ],
+      "analysis": [
+        "一名测试者用8个AI模型检验它们能否替代放射科医生的工作。",
+        "材料没有给出测试结果或数字，因此无法判断这些模型的实际表现。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "放射科医生会失业吗？我测试了8个AI模型",
+          "summary": "一名测试者用8个AI模型检验它们能否替代放射科医生的工作，目前没有给出结论。",
+          "lede": "一名测试者用8个AI模型检验它们能否替代放射科医生的工作。",
+          "tags": [
+            "AI",
+            "放射科",
+            "医疗"
+          ],
+          "analysis": [
+            "一名测试者用8个AI模型检验它们能否替代放射科医生的工作。",
+            "材料没有给出测试结果或数字，因此无法判断这些模型的实际表现。"
+          ]
+        },
+        "en": {
+          "title": "Are radiologists out of a job? I tested 8 AI models to find out",
+          "summary": "A tester put 8 AI models through a check of whether they can replace radiologists, with no conclusion given yet.",
+          "lede": "A tester put 8 AI models through a check of whether they can replace radiologists.",
+          "tags": [
+            "AI",
+            "radiology",
+            "healthcare"
+          ],
+          "analysis": [
+            "A tester put 8 AI models through a check of whether they can replace radiologists.",
+            "The material gives no results or numbers, so the models' actual performance cannot be judged."
+          ]
+        }
+      },
+      "id": "b81c1160125b8f8f57a0c1f9",
+      "original_title": "Are radiologists out of a job? I tested 8 AI models to find out",
+      "original_summary": "",
+      "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports",
+      "source": "Hacker News",
+      "published": "2026-12-16T11:02:32+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 576,
+        "comments": 347
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50917761"
+    },
+    {
+      "title": "研究称用大语言模型可实现更快的无损压缩",
+      "summary": "一项新研究提出用大语言模型做无损压缩，并称速度明显更快。",
+      "lede": "一项新研究称，用大语言模型做无损压缩可以明显提速。",
+      "tags": [
+        "大语言模型",
+        "无损压缩",
+        "研究进展"
+      ],
+      "analysis": [
+        "该研究提出用大语言模型进行无损压缩，并称速度明显更快。",
+        "材料未给出压缩率、速度倍数或测试条件，因此无法核实提升幅度。",
+        "若结果成立，这类方法可能用于需要快速压缩且不能丢失数据的场景。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "研究称用大语言模型可实现更快的无损压缩",
+          "summary": "一项新研究提出用大语言模型做无损压缩，并称速度明显更快。",
+          "lede": "一项新研究称，用大语言模型做无损压缩可以明显提速。",
+          "tags": [
+            "大语言模型",
+            "无损压缩",
+            "研究进展"
+          ],
+          "analysis": [
+            "该研究提出用大语言模型进行无损压缩，并称速度明显更快。",
+            "材料未给出压缩率、速度倍数或测试条件，因此无法核实提升幅度。",
+            "若结果成立，这类方法可能用于需要快速压缩且不能丢失数据的场景。"
+          ]
+        },
+        "en": {
+          "title": "Study claims much faster lossless compression with large language models",
+          "summary": "A new study proposes using large language models for lossless compression and says it is much faster.",
+          "lede": "A new study says large language models can make lossless compression much faster.",
+          "tags": [
+            "large language models",
+            "lossless compression",
+            "research progress"
+          ],
+          "analysis": [
+            "The study proposes using large language models for lossless compression and claims a much faster speed.",
+            "The material gives no compression ratio, speed multiple, or test conditions, so the size of the gain cannot be verified.",
+            "If the result holds, the method could be useful where data must be compressed quickly without any loss."
+          ]
+        }
+      },
+      "id": "b15104217f6b82aae8d32605",
+      "original_title": "Way faster lossless compression with LLMs",
+      "original_summary": "",
+      "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms",
+      "source": "Hacker News",
+      "published": "2026-12-16T01:42:12+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 200,
+        "comments": 104
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50913660"
+    },
+    {
+      "title": "Alpöge–Anon–Claude 在已通过验证的 41 个 Lean 证明之外又给出更多定理",
+      "summary": "在 Alpöge–Anon–Claude 已通过验证的 41 个 Lean 证明之外，又给出了进一步定理。",
+      "lede": "Alpöge–Anon–Claude 在 41 个已通过验证的 Lean 证明之外，又给出了进一步定理。",
+      "tags": [
+        "Lean",
+        "数学证明",
+        "形式化验证"
+      ],
+      "analysis": [
+        "Alpöge–Anon–Claude 此前已有 41 个通过验证的 Lean 证明，这次在此基础上又给出了更多定理。",
+        "Lean 是用于机器检查数学证明的工具，通过验证意味着证明可由程序逐步核对。",
+        "材料没有说明新增定理的数量和具体内容，也没有给出这些定理的实际影响。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Alpöge–Anon–Claude 在已通过验证的 41 个 Lean 证明之外又给出更多定理",
+          "summary": "在 Alpöge–Anon–Claude 已通过验证的 41 个 Lean 证明之外，又给出了进一步定理。",
+          "lede": "Alpöge–Anon–Claude 在 41 个已通过验证的 Lean 证明之外，又给出了进一步定理。",
+          "tags": [
+            "Lean",
+            "数学证明",
+            "形式化验证"
+          ],
+          "analysis": [
+            "Alpöge–Anon–Claude 此前已有 41 个通过验证的 Lean 证明，这次在此基础上又给出了更多定理。",
+            "Lean 是用于机器检查数学证明的工具，通过验证意味着证明可由程序逐步核对。",
+            "材料没有说明新增定理的数量和具体内容，也没有给出这些定理的实际影响。"
+          ]
+        },
+        "en": {
+          "title": "Alpöge–Anon–Claude add more theorems beyond their 41 verified Lean proofs",
+          "summary": "Beyond the 41 Lean proofs already verified by Alpöge–Anon–Claude, further theorems have now been given.",
+          "lede": "Alpöge–Anon–Claude have given further theorems beyond the 41 Lean proofs already verified.",
+          "tags": [
+            "Lean",
+            "mathematical proofs",
+            "formal verification"
+          ],
+          "analysis": [
+            "Alpöge–Anon–Claude had already produced 41 Lean proofs that passed verification, and they have now given further theorems on top of those.",
+            "Lean is a tool that lets a computer check a mathematical proof step by step, so a verified proof can be machine-checked.",
+            "The material does not say how many new theorems there are, what they state, or what practical impact they have."
+          ]
+        }
+      },
+      "id": "75ff4be922ef894497f859d3",
+      "original_title": "Further theorems beyond the 41 dropped by Alpöge–Anon–Claude",
+      "original_summary": "",
+      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html",
+      "source": "Hacker News",
+      "published": "2026-12-16T19:15:05+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 173,
+        "comments": 127
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50924467",
+      "new_progress": "在 Alpöge–Anon–Claude 已通过验证的 41 个 Lean 证明之外，又给出了进一步定理。"
+    },
+    {
+      "title": "NVIDIA 发布 Nemotron 3.5 Decision 微调方案，用于智能体模型交接",
+      "summary": "NVIDIA 发布 Nemotron 3.5 Decision 的微调方案，目标是让智能体在任务中途把工作交给另一个模型。",
+      "lede": "NVIDIA 发布 Nemotron 3.5 Decision 微调方案，让智能体判断何时把任务交给另一个模型。",
+      "tags": [
+        "NVIDIA",
+        "智能体",
+        "模型微调"
+      ],
+      "analysis": [
+        "NVIDIA 发布了 Nemotron 3.5 Decision 的微调方案，用于智能体之间的模型交接。",
+        "该方案让智能体判断何时把任务转交给另一个模型，材料未给出效果数字。",
+        "这一能力可用于多模型协作的智能体流程，但材料未说明实际测试结果。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "NVIDIA 发布 Nemotron 3.5 Decision 微调方案，用于智能体模型交接",
+          "summary": "NVIDIA 发布 Nemotron 3.5 Decision 的微调方案，目标是让智能体在任务中途把工作交给另一个模型。",
+          "lede": "NVIDIA 发布 Nemotron 3.5 Decision 微调方案，让智能体判断何时把任务交给另一个模型。",
+          "tags": [
+            "NVIDIA",
+            "智能体",
+            "模型微调"
+          ],
+          "analysis": [
+            "NVIDIA 发布了 Nemotron 3.5 Decision 的微调方案，用于智能体之间的模型交接。",
+            "该方案让智能体判断何时把任务转交给另一个模型，材料未给出效果数字。",
+            "这一能力可用于多模型协作的智能体流程，但材料未说明实际测试结果。"
+          ]
+        },
+        "en": {
+          "title": "NVIDIA Releases Fine-Tuning Recipe for Nemotron 3.5 Decision to Handle Model Handoff in Agents",
+          "summary": "NVIDIA released a fine-tuning recipe for Nemotron 3.5 Decision aimed at letting agents hand off work to another model mid-task.",
+          "lede": "NVIDIA released a fine-tuning recipe for Nemotron 3.5 Decision that lets agents decide when to hand a task to another model.",
+          "tags": [
+            "NVIDIA",
+            "agents",
+            "model fine-tuning"
+          ],
+          "analysis": [
+            "NVIDIA released a fine-tuning recipe for Nemotron 3.5 Decision to handle model handoff between agents.",
+            "The recipe lets an agent decide when to pass a task to another model; the material gives no performance numbers.",
+            "This could support multi-model agent workflows, but the material does not describe test results."
+          ]
+        }
+      },
+      "id": "2a314de7e8671607f3d5be0a",
+      "original_title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+      "original_summary": "",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-17T22:51:03+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    }
+  ]
+}

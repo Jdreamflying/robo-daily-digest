@@ -1,0 +1,648 @@
+{
+  "date": "2026-12-18",
+  "total_scanned": 100,
+  "total_new": 100,
+  "total_unique": 100,
+  "paper_target_date": "2026-12-15",
+  "paper_source_date": "2026-12-15",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 100,
+  "qualified_count": 100,
+  "mode": "api",
+  "items": [
+    {
+      "title": "将灵巧世界动作模型锚定在物理表征上",
+      "summary": "世界动作模型（WAM）借助视频生成器的物理先验，通过联合预测未来视频与动作来学习机器人策略，但视频与动作之间的对应关系只能被隐式学习。这对平行夹爪尚可，因为其动作几乎直接对应可见运动；但对灵巧手则失效，因为像素只能通过手-物交互和手指关节运动部分反映动作。本文的关键洞见是：灵巧操作中的视频-动作对应关系可以沿这两类过程进行物理分解，而不必从欠定的像素观测中推断。我们提出 Sage-DexMan，一种面向灵巧操作的物理锚定世界动作模型，联合预测串联这一对应关系的链条：视频、手-物交互的三维点流、运动学定义的手部拓扑以及机器人动作。相机投影、局部三维运动和正运动学分别约束相邻的三个环节，使每条关节指令都对其产生的手部与物体运动负责。在 22 个仿真和 6 个真实世界灵巧操作任务上，Sage-DexMan 优于最先进的 VLA 和 WAM，平均成功率相对最强基线的绝对提升在仿真中为 5.6 个百分点，在真实世界实验中为 16.7 个百分点。",
+      "lede": "Sage-DexMan 将灵巧操作中的视频-动作对应关系沿手-物交互和手指关节运动进行物理分解，在 22 个仿真和 6 个真实世界任务上取得平均成功率提升。",
+      "tags": [
+        "灵巧操作",
+        "世界动作模型",
+        "机器人学习"
+      ],
+      "sections": {
+        "background": "世界动作模型通过联合预测未来视频和动作，从视频生成器的物理先验中学习机器人策略，但视频与动作之间的对应关系只能被隐式学习。对于平行夹爪，动作几乎直接转化为可见运动，这种隐式学习尚可奏效；但对于灵巧手，像素只能通过手-物交互和手指关节运动部分反映动作，隐式对应关系难以从欠定的像素观测中可靠推断。",
+        "conclusion": "Sage-DexMan 在 22 个仿真和 6 个真实世界灵巧操作任务上优于最先进的 VLA 和 WAM。相对最强基线，平均成功率的绝对提升在仿真中为 5.6 个百分点，在真实世界实验中为 16.7 个百分点。这些结果支持将灵巧视频-动作对应关系沿手-物交互和手指关节运动进行物理分解的有效性，结论限定于材料报告的仿真与真实世界设定。",
+        "method": "模型输入包括观测视频、手部与物体的三维信息以及机器人动作。核心做法是联合预测一条物理链条：视频、手-物交互的三维点流、运动学定义的手部拓扑和机器人动作。相机投影约束视频与三维点流之间的对应，局部三维运动约束点流与手部拓扑之间的对应，正运动学约束手部拓扑与关节指令之间的对应。由此，每条关节指令都对其产生的手部与物体运动负责，而不是仅依赖像素观测隐式推断。已验证的改进来自这种物理分解与相邻环节约束，而非额外宣称的模块。",
+        "takeaways": "在需要多指灵巧操作的场景中，例如精细抓取、手内操作或工具使用，该方法提供了将视频预测与关节指令显式对齐的思路。落地需要可获取手部与物体的三维信息、手部运动学模型以及相机标定，并需要与目标灵巧手匹配的关节指令数据。当前证据来自 22 个仿真任务和 6 个真实世界任务，距离更广泛真机部署仍需验证跨物体、跨手型和跨环境的泛化能力，以及三维感知与标定误差下的鲁棒性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "将灵巧世界动作模型锚定在物理表征上",
+          "summary": "世界动作模型（WAM）借助视频生成器的物理先验，通过联合预测未来视频与动作来学习机器人策略，但视频与动作之间的对应关系只能被隐式学习。这对平行夹爪尚可，因为其动作几乎直接对应可见运动；但对灵巧手则失效，因为像素只能通过手-物交互和手指关节运动部分反映动作。本文的关键洞见是：灵巧操作中的视频-动作对应关系可以沿这两类过程进行物理分解，而不必从欠定的像素观测中推断。我们提出 Sage-DexMan，一种面向灵巧操作的物理锚定世界动作模型，联合预测串联这一对应关系的链条：视频、手-物交互的三维点流、运动学定义的手部拓扑以及机器人动作。相机投影、局部三维运动和正运动学分别约束相邻的三个环节，使每条关节指令都对其产生的手部与物体运动负责。在 22 个仿真和 6 个真实世界灵巧操作任务上，Sage-DexMan 优于最先进的 VLA 和 WAM，平均成功率相对最强基线的绝对提升在仿真中为 5.6 个百分点，在真实世界实验中为 16.7 个百分点。",
+          "lede": "Sage-DexMan 将灵巧操作中的视频-动作对应关系沿手-物交互和手指关节运动进行物理分解，在 22 个仿真和 6 个真实世界任务上取得平均成功率提升。",
+          "tags": [
+            "灵巧操作",
+            "世界动作模型",
+            "机器人学习"
+          ],
+          "sections": {
+            "background": "世界动作模型通过联合预测未来视频和动作，从视频生成器的物理先验中学习机器人策略，但视频与动作之间的对应关系只能被隐式学习。对于平行夹爪，动作几乎直接转化为可见运动，这种隐式学习尚可奏效；但对于灵巧手，像素只能通过手-物交互和手指关节运动部分反映动作，隐式对应关系难以从欠定的像素观测中可靠推断。",
+            "conclusion": "Sage-DexMan 在 22 个仿真和 6 个真实世界灵巧操作任务上优于最先进的 VLA 和 WAM。相对最强基线，平均成功率的绝对提升在仿真中为 5.6 个百分点，在真实世界实验中为 16.7 个百分点。这些结果支持将灵巧视频-动作对应关系沿手-物交互和手指关节运动进行物理分解的有效性，结论限定于材料报告的仿真与真实世界设定。",
+            "method": "模型输入包括观测视频、手部与物体的三维信息以及机器人动作。核心做法是联合预测一条物理链条：视频、手-物交互的三维点流、运动学定义的手部拓扑和机器人动作。相机投影约束视频与三维点流之间的对应，局部三维运动约束点流与手部拓扑之间的对应，正运动学约束手部拓扑与关节指令之间的对应。由此，每条关节指令都对其产生的手部与物体运动负责，而不是仅依赖像素观测隐式推断。已验证的改进来自这种物理分解与相邻环节约束，而非额外宣称的模块。",
+            "takeaways": "在需要多指灵巧操作的场景中，例如精细抓取、手内操作或工具使用，该方法提供了将视频预测与关节指令显式对齐的思路。落地需要可获取手部与物体的三维信息、手部运动学模型以及相机标定，并需要与目标灵巧手匹配的关节指令数据。当前证据来自 22 个仿真任务和 6 个真实世界任务，距离更广泛真机部署仍需验证跨物体、跨手型和跨环境的泛化能力，以及三维感知与标定误差下的鲁棒性。"
+          }
+        },
+        "en": {
+          "title": "Grounding Dexterous World Action Models in Physical Representations",
+          "summary": "World action models (WAMs) learn robot policies from the physical priors of video generators by jointly predicting future videos and actions, yet leave the correspondence between the two to be learned implicitly. This suffices for parallel grippers, whose actions translate almost directly into visible motion, but breaks down for dexterous hands, where pixels reflect an action only through hand-object interaction and finger articulation, two processes that images expose only partially. Our key insight is that dexterous video-action correspondence can be physically factorized along these two processes, rather than inferred from underdetermined pixel observations. We present Sage-DexMan, a physically grounded world action model for dexterous manipulation that jointly predicts the chain mediating this correspondence: video, 3D point flow of hand-object interaction, kinematically defined hand topology, and robot actions. Camera projection, local 3D motion, and forward kinematics constrain the three adjacent links, respectively, holding every joint command accountable for the hand and object motion it produces. On 22 simulated and six real-world dexterous manipulation tasks, Sage-DexMan outperforms state-of-the-art VLAs and WAMs, with absolute gains in average success rate over the strongest baseline of 5.6 percentage points in simulation and 16.7 percentage points in real-world experiments.",
+          "lede": "Sage-DexMan physically factorizes dexterous video-action correspondence along hand-object interaction and finger articulation, improving average success rate across 22 simulated and six real-world tasks.",
+          "tags": [
+            "dexterous manipulation",
+            "world action models",
+            "robot learning"
+          ],
+          "sections": {
+            "background": "World action models learn robot policies from the physical priors of video generators by jointly predicting future videos and actions, but the correspondence between video and action is learned only implicitly. This works for parallel grippers, whose actions translate almost directly into visible motion, but breaks down for dexterous hands, where pixels reflect an action only through hand-object interaction and finger articulation, two processes that images expose only partially.",
+            "conclusion": "Sage-DexMan outperforms state-of-the-art VLAs and WAMs on 22 simulated and six real-world dexterous manipulation tasks. Relative to the strongest baseline, average success rate improves by an absolute 5.6 percentage points in simulation and 16.7 percentage points in real-world experiments. These results support physically factorizing dexterous video-action correspondence along hand-object interaction and finger articulation, within the simulation and real-world settings reported in the material.",
+            "method": "The model takes observed video, 3D information about the hand and object, and robot actions as input. Its core step is to jointly predict a physical chain: video, 3D point flow of hand-object interaction, kinematically defined hand topology, and robot actions. Camera projection constrains the link between video and 3D point flow, local 3D motion constrains the link between point flow and hand topology, and forward kinematics constrains the link between hand topology and joint commands. In this way, every joint command is held accountable for the hand and object motion it produces rather than relying on implicit inference from pixels. The validated improvement comes from this physical factorization and the constraints between adjacent links, not from an additional claimed module.",
+            "takeaways": "For scenarios requiring multi-finger dexterous manipulation, such as fine grasping, in-hand manipulation, or tool use, this approach offers a way to explicitly align video prediction with joint commands. Deployment requires access to 3D information about the hand and object, a hand kinematic model, camera calibration, and joint-command data matched to the target dexterous hand. The current evidence covers 22 simulated tasks and six real-world tasks; broader real-robot deployment still requires validation of generalization across objects, hand types, and environments, as well as robustness to 3D perception and calibration errors."
+          }
+        }
+      },
+      "id": "2612.24998",
+      "original_title": "Grounding Dexterous World Action Models in Physical Representations",
+      "original_summary": "World action models (WAMs) learn robot policies from the physical priors of video generators by jointly predicting future videos and actions, yet leave the correspondence between the two to be learned implicitly. This suffices for parallel grippers, whose actions translate almost directly into visible motion, but breaks down for dexterous hands, where pixels reflect an action only through hand-object interaction and finger articulation, two processes that images expose only partially. Our key insight is that dexterous video-action correspondence can be physically factorized along these two processes, rather than inferred from underdetermined pixel observations. We present Sage-DexMan, a physically grounded world action model for dexterous manipulation that jointly predicts the chain mediating this correspondence: video, 3D point flow of hand-object interaction, kinematically defined hand topology, and robot actions. Camera projection, local 3D motion, and forward kinematics constrain the three adjacent links, respectively, holding every joint command accountable for the hand and object motion it produces. On 22 simulated and six real-world dexterous manipulation tasks, Sage-DexMan outperforms state-of-the-art VLAs and WAMs, with absolute gains in average success rate over the strongest baseline of 5.6 percentage points in simulation and 16.7 percentage points in real-world experiments.",
+      "url": "https://arxiv.org/abs/2612.24998v2",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-15T18:01:01+00:00",
+      "authors": [
+        "Chaojian Shi",
+        "Xulan Qiu",
+        "Hangxu Liu",
+        "Kaipeng Fang",
+        "Xuekun Jiang",
+        "Jinghao Yan",
+        "Jiafei Cao",
+        "Zhaoyang Lyu",
+        "Jiarong Xu",
+        "Yunsong Zhou"
+      ],
+      "score": 5,
+      "versioned_id": "2612.24998v2",
+      "figure": {
+        "path": "./data/2026-12-18/figures/2612.24998.webp",
+        "caption": "Figure S1: Real-world task procedures. The six tasks are illustrated through the ordered stages used to compute LSCR, with parenthesized numbers matching the stage definitions in Section C.2."
+      },
+      "code_url": "https://github.com/Sage-PhysicalAI/Sage-DexMan",
+      "project_url": "https://sage-physicalai.github.io/sage-dexman.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.24998"
+    },
+    {
+      "title": "HWM-0 技术报告：通过统一世界建模扩展机器人学习",
+      "summary": "构建通用机器人需要从机器人示范之外的多样化世界经验中学习。我们提出 HWM-0（Horizon 世界模型），一个统一世界模型，整合具身理解、世界预测与动作预测。通过联合建模任务语义、视觉动态与共享任务空间动作，HWM-0 从超过 10 万小时的人类、机器人与仿真经验中学习。单一检查点无需针对特定基准的后训练，即可在五个机器人基准上取得有竞争力的性能。扩展第一人称视角经验可提升动作预测与闭环机器人执行。HWM-0 在多个机器人基准上取得领先性能，并在理解、预测与执行中展现出强指令遵循能力。真实世界实验进一步展示了通用操作、灵巧适应与智能体引导执行。这些结果支持将统一世界建模作为机器人学习的可扩展基础。",
+      "lede": "HWM-0 用单一世界模型统一具身理解、世界预测与动作预测，从超过 10 万小时的人类、机器人与仿真经验中学习，并在五个机器人基准与真实世界实验中展示通用操作能力。",
+      "tags": [
+        "机器人学习",
+        "世界模型",
+        "通用操作"
+      ],
+      "sections": {
+        "background": "通用机器人学习长期依赖机器人示范数据，但这类数据规模有限、采集成本高，且难以覆盖真实世界的多样性。人类第一人称视频与仿真经验虽然数量庞大，却缺少与机器人动作的直接对应，如何把它们转化为可用的动作知识是核心痛点。HWM-0 试图回答：能否用一个统一模型同时吸收这些异构经验，并直接支撑机器人理解、预测与执行。",
+        "conclusion": "HWM-0 在超过 10 万小时的人类、机器人与仿真经验上训练，单一检查点无需基准专属后训练，就在五个机器人基准上取得有竞争力的结果，并在多个基准上达到领先水平。扩展第一人称视角经验被证明能提升动作预测与闭环执行。真实世界实验展示了通用操作、灵巧适应与智能体引导执行，说明统一世界建模具备作为机器人学习可扩展基础的潜力。",
+        "method": "输入包括任务指令、视觉观测以及来自人类、机器人与仿真数据的共享任务空间动作。模型将具身理解、世界预测与动作预测统一在同一框架中，联合建模任务语义、视觉动态与动作，从而让不同来源的经验在同一表示下互相补充。已验证的改进主要来自两方面：一是用单一检查点覆盖多个基准而无需基准专属后训练，二是扩展第一人称视角经验带来的动作预测与闭环执行提升。材料未给出与旧方法的逐项对照，因此这些收益应理解为在所报告设定下的实测结果。",
+        "takeaways": "若具备大规模人类第一人称视频、机器人示范与仿真数据，统一世界模型有望用于通用操作、灵巧操作与智能体引导的任务执行等场景。落地需要相应的数据采集与训练基础设施，以及能接入模型输出的机器人控制栈。当前结果主要来自基准评测与有限真实世界实验，距离大规模真机部署仍需验证长时任务稳定性、跨本体泛化与安全约束下的闭环可靠性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "HWM-0 技术报告：通过统一世界建模扩展机器人学习",
+          "summary": "构建通用机器人需要从机器人示范之外的多样化世界经验中学习。我们提出 HWM-0（Horizon 世界模型），一个统一世界模型，整合具身理解、世界预测与动作预测。通过联合建模任务语义、视觉动态与共享任务空间动作，HWM-0 从超过 10 万小时的人类、机器人与仿真经验中学习。单一检查点无需针对特定基准的后训练，即可在五个机器人基准上取得有竞争力的性能。扩展第一人称视角经验可提升动作预测与闭环机器人执行。HWM-0 在多个机器人基准上取得领先性能，并在理解、预测与执行中展现出强指令遵循能力。真实世界实验进一步展示了通用操作、灵巧适应与智能体引导执行。这些结果支持将统一世界建模作为机器人学习的可扩展基础。",
+          "lede": "HWM-0 用单一世界模型统一具身理解、世界预测与动作预测，从超过 10 万小时的人类、机器人与仿真经验中学习，并在五个机器人基准与真实世界实验中展示通用操作能力。",
+          "tags": [
+            "机器人学习",
+            "世界模型",
+            "通用操作"
+          ],
+          "sections": {
+            "background": "通用机器人学习长期依赖机器人示范数据，但这类数据规模有限、采集成本高，且难以覆盖真实世界的多样性。人类第一人称视频与仿真经验虽然数量庞大，却缺少与机器人动作的直接对应，如何把它们转化为可用的动作知识是核心痛点。HWM-0 试图回答：能否用一个统一模型同时吸收这些异构经验，并直接支撑机器人理解、预测与执行。",
+            "conclusion": "HWM-0 在超过 10 万小时的人类、机器人与仿真经验上训练，单一检查点无需基准专属后训练，就在五个机器人基准上取得有竞争力的结果，并在多个基准上达到领先水平。扩展第一人称视角经验被证明能提升动作预测与闭环执行。真实世界实验展示了通用操作、灵巧适应与智能体引导执行，说明统一世界建模具备作为机器人学习可扩展基础的潜力。",
+            "method": "输入包括任务指令、视觉观测以及来自人类、机器人与仿真数据的共享任务空间动作。模型将具身理解、世界预测与动作预测统一在同一框架中，联合建模任务语义、视觉动态与动作，从而让不同来源的经验在同一表示下互相补充。已验证的改进主要来自两方面：一是用单一检查点覆盖多个基准而无需基准专属后训练，二是扩展第一人称视角经验带来的动作预测与闭环执行提升。材料未给出与旧方法的逐项对照，因此这些收益应理解为在所报告设定下的实测结果。",
+            "takeaways": "若具备大规模人类第一人称视频、机器人示范与仿真数据，统一世界模型有望用于通用操作、灵巧操作与智能体引导的任务执行等场景。落地需要相应的数据采集与训练基础设施，以及能接入模型输出的机器人控制栈。当前结果主要来自基准评测与有限真实世界实验，距离大规模真机部署仍需验证长时任务稳定性、跨本体泛化与安全约束下的闭环可靠性。"
+          }
+        },
+        "en": {
+          "title": "HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling",
+          "summary": "Building generalist robots requires learning from diverse world experience beyond robot demonstrations. We introduce HWM-0 (Horizon World Model), a unified world model that integrates embodied understanding, world prediction, and action prediction. By jointly modeling task semantics, visual dynamics, and shared task-space actions, HWM-0 learns from over 100,000 hours of human, robot, and simulated experience. A single checkpoint achieves competitive performance across five robot benchmarks without benchmark-specific post-training. Scaling egocentric experience improves action prediction and closed-loop robot execution. HWM-0 achieves leading performance across multiple robot benchmarks and demonstrates strong instruction following in understanding, prediction, and execution. Real-world experiments further demonstrate generalist manipulation, dexterous adaptation, and agent-guided execution. These results support unified world modeling as a scalable foundation for robot learning.",
+          "lede": "HWM-0 unifies embodied understanding, world prediction, and action prediction in a single world model trained on over 100,000 hours of human, robot, and simulated experience, showing generalist manipulation across five robot benchmarks and real-world experiments.",
+          "tags": [
+            "robot learning",
+            "world model",
+            "generalist manipulation"
+          ],
+          "sections": {
+            "background": "Generalist robot learning has long relied on robot demonstrations, but such data is limited in scale, costly to collect, and hard to cover real-world diversity. Human egocentric video and simulated experience are abundant yet lack direct correspondence to robot actions, so converting them into usable action knowledge is the central pain point. HWM-0 asks whether a single unified model can absorb these heterogeneous experiences and directly support robot understanding, prediction, and execution.",
+            "conclusion": "Trained on over 100,000 hours of human, robot, and simulated experience, HWM-0 reaches competitive results on five robot benchmarks with a single checkpoint and no benchmark-specific post-training, and achieves leading performance on multiple benchmarks. Scaling egocentric experience is shown to improve action prediction and closed-loop execution. Real-world experiments demonstrate generalist manipulation, dexterous adaptation, and agent-guided execution, supporting unified world modeling as a scalable foundation for robot learning.",
+            "method": "The inputs are task instructions, visual observations, and shared task-space actions drawn from human, robot, and simulated data. The model unifies embodied understanding, world prediction, and action prediction in one framework, jointly modeling task semantics, visual dynamics, and actions so that experiences from different sources complement each other in a shared representation. The validated gains come from two sources: a single checkpoint covering multiple benchmarks without benchmark-specific post-training, and improved action prediction and closed-loop execution from scaling egocentric experience. The material reports no item-by-item comparison against prior methods, so these gains should be read as measured results under the reported settings.",
+            "takeaways": "Given large-scale human egocentric video, robot demonstrations, and simulated data, a unified world model could be applied to generalist manipulation, dexterous manipulation, and agent-guided task execution. Deployment requires the corresponding data collection and training infrastructure, plus a robot control stack that can consume the model's outputs. Current results come mainly from benchmark evaluation and limited real-world experiments; large-scale deployment still needs validation of long-horizon stability, cross-embodiment generalization, and closed-loop reliability under safety constraints."
+          }
+        }
+      },
+      "id": "2612.24933",
+      "original_title": "HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling",
+      "original_summary": "Building generalist robots requires learning from diverse world experience beyond robot demonstrations. We introduce HWM-0 (Horizon World Model), a unified world model that integrates embodied understanding, world prediction, and action prediction. By jointly modeling task semantics, visual dynamics, and shared task-space actions, HWM-0 learns from over 100,000 hours of human, robot, and simulated experience. A single checkpoint achieves competitive performance across five robot benchmarks without benchmark-specific post-training. Scaling egocentric experience improves action prediction and closed-loop robot execution. HWM-0 achieves leading performance across multiple robot benchmarks and demonstrates strong instruction following in understanding, prediction, and execution. Real-world experiments further demonstrate generalist manipulation, dexterous adaptation, and agent-guided execution. These results support unified world modeling as a scalable foundation for robot learning.",
+      "url": "https://arxiv.org/abs/2612.24933v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-15T17:26:43+00:00",
+      "authors": [
+        "Xinjiang Wang",
+        "Xia Chen",
+        "Zhihao Sun",
+        "Taojun Ding",
+        "Wenhao Hu",
+        "Tingyang Xiao",
+        "Wei Feng",
+        "Yuhan Guo",
+        "Haoyi Jiang",
+        "Yu Zhong",
+        "Wenkang Hu",
+        "Jiawei Li",
+        "Yiwei Jin",
+        "Sicheng Yu",
+        "Mengao Zhao",
+        "Ziang Li",
+        "Chaodong Huang",
+        "Hongyu Xie",
+        "Xinjie Wang",
+        "Sen Wang",
+        "Mengchen Ma",
+        "Zihao Chen",
+        "Zhengmao Sun",
+        "Kun Wu",
+        "Haoran Wang",
+        "Jinchuan Zhang",
+        "Wei Xu",
+        "Ruigang Yang",
+        "Liu Liu",
+        "Zhizhong Su"
+      ],
+      "score": 5,
+      "versioned_id": "2612.24933v1",
+      "figure": {
+        "path": "./data/2026-12-18/figures/2612.24933.webp",
+        "caption": "Figure 1: HWM-0 overview. HWM-0 learns from diverse world experience at scale by integrating embodied understanding, world prediction, and action prediction within a unified world model. HWM-0 achieves leading performance across multiple robot benchmarks and exhibits improved action prediction as egocentric training data increases. Beyond benchmark performance, HWM-0 further demonstrates versatility in instruction following, agent-guided execution, and cross-embodiment deployment."
+      },
+      "code_url": "https://github.com/HorizonRobotics/HWM",
+      "project_url": "https://horizonrobotics.github.io/HWM",
+      "pdf_url": "https://arxiv.org/pdf/2612.24933"
+    },
+    {
+      "title": "INVAR：面向零样本仿真到现实迁移的随机化不变视觉表征",
+      "summary": "INVAR 提出一种与任务无关的视觉表征，通过自监督自蒸馏把多种仿真随机化压缩进一个不变的视觉编码器，使仅用标称仿真数据训练的策略能够零样本迁移到真实世界。在灵巧操作和平行夹爪操作中，其平均成功率分别达到 0.61 和 0.65，而基于标准域随机化预训练编码器的相同策略分别为 0.30 和 0.32。",
+      "lede": "INVAR 用自监督自蒸馏学习与任务无关的视觉不变性，让仅用标称仿真数据训练的策略零样本迁移到真实机器人，并在两类操作任务上把成功率提升近一倍。",
+      "tags": [
+        "仿真到现实迁移",
+        "视觉表征学习",
+        "机器人操作"
+      ],
+      "sections": {
+        "background": "传统仿真到现实迁移方法通常依赖针对具体任务设计的域随机化来训练视觉编码器和动作策略，视觉不变性因此与任务绑定，难以复用和扩展。机器人需要在真实与仿真环境中对同一任务保持一致行为，但外观差异会干扰策略，如何获得可跨环境泛化的视觉表征是核心痛点。",
+        "conclusion": "INVAR 将视觉不变性从任务策略中解耦出来，形成可复用的任务无关编码器。实验显示，在灵巧操作中平均成功率为 0.61，对比标准域随机化预训练编码器的 0.30；在平行夹爪操作中为 0.65，对比 0.32，成功率接近翻倍。该结论限于材料报告的仿真训练与零样本真机迁移设定。",
+        "method": "输入是未标注的仿真交互数据，包括仿真中的随机化场景和机器人执行轨迹，表征学习阶段不需要真实图像。核心做法是在这些数据上做自监督自蒸馏，让编码器对不同随机化下的同一场景学习一致的视觉表征，从而把外观变化抽象掉。随后冻结该编码器，仅用标称仿真数据训练动作策略，再直接部署到真实环境。已验证的改进来自不变编码器本身：相同策略在两种操作任务上的成功率均接近翻倍。",
+        "takeaways": "若机器人需要在光照、纹理和物体外观变化较大的场景中执行抓取或灵巧操作，这种任务无关的不变编码器可作为可复用的视觉前端。它需要大量未标注的仿真随机化数据和机器人轨迹，以及冻结编码器后训练策略的流程。距离真机部署仍需验证编码器在未见过的真实外观、传感器噪声和不同硬件平台上的泛化能力，以及策略在真实环境中的安全性与鲁棒性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "INVAR：面向零样本仿真到现实迁移的随机化不变视觉表征",
+          "summary": "INVAR 提出一种与任务无关的视觉表征，通过自监督自蒸馏把多种仿真随机化压缩进一个不变的视觉编码器，使仅用标称仿真数据训练的策略能够零样本迁移到真实世界。在灵巧操作和平行夹爪操作中，其平均成功率分别达到 0.61 和 0.65，而基于标准域随机化预训练编码器的相同策略分别为 0.30 和 0.32。",
+          "lede": "INVAR 用自监督自蒸馏学习与任务无关的视觉不变性，让仅用标称仿真数据训练的策略零样本迁移到真实机器人，并在两类操作任务上把成功率提升近一倍。",
+          "tags": [
+            "仿真到现实迁移",
+            "视觉表征学习",
+            "机器人操作"
+          ],
+          "sections": {
+            "background": "传统仿真到现实迁移方法通常依赖针对具体任务设计的域随机化来训练视觉编码器和动作策略，视觉不变性因此与任务绑定，难以复用和扩展。机器人需要在真实与仿真环境中对同一任务保持一致行为，但外观差异会干扰策略，如何获得可跨环境泛化的视觉表征是核心痛点。",
+            "conclusion": "INVAR 将视觉不变性从任务策略中解耦出来，形成可复用的任务无关编码器。实验显示，在灵巧操作中平均成功率为 0.61，对比标准域随机化预训练编码器的 0.30；在平行夹爪操作中为 0.65，对比 0.32，成功率接近翻倍。该结论限于材料报告的仿真训练与零样本真机迁移设定。",
+            "method": "输入是未标注的仿真交互数据，包括仿真中的随机化场景和机器人执行轨迹，表征学习阶段不需要真实图像。核心做法是在这些数据上做自监督自蒸馏，让编码器对不同随机化下的同一场景学习一致的视觉表征，从而把外观变化抽象掉。随后冻结该编码器，仅用标称仿真数据训练动作策略，再直接部署到真实环境。已验证的改进来自不变编码器本身：相同策略在两种操作任务上的成功率均接近翻倍。",
+            "takeaways": "若机器人需要在光照、纹理和物体外观变化较大的场景中执行抓取或灵巧操作，这种任务无关的不变编码器可作为可复用的视觉前端。它需要大量未标注的仿真随机化数据和机器人轨迹，以及冻结编码器后训练策略的流程。距离真机部署仍需验证编码器在未见过的真实外观、传感器噪声和不同硬件平台上的泛化能力，以及策略在真实环境中的安全性与鲁棒性。"
+          }
+        },
+        "en": {
+          "title": "INVAR: Randomization-Invariant Visual Representations for Zero-Shot Sim-to-Real",
+          "summary": "INVAR introduces a task-agnostic visual representation that distills diverse simulation randomizations into an invariant visual encoder through self-supervised self-distillation, enabling policies trained only on nominal simulation data to transfer zero-shot to the real world. It achieves mean success rates of 0.61 for dexterous manipulation and 0.65 for parallel-gripper manipulation, compared with 0.30 and 0.32 for identical policies built on state-of-the-art pretrained encoders trained with standard domain randomization.",
+          "lede": "INVAR learns task-agnostic visual invariance through self-supervised self-distillation, letting policies trained only on nominal simulation data transfer zero-shot to real robots and nearly doubling success on two manipulation tasks.",
+          "tags": [
+            "sim-to-real transfer",
+            "visual representation learning",
+            "robot manipulation"
+          ],
+          "sections": {
+            "background": "Classic sim-to-real methods rely on task-specific domain randomization to train visual encoders and action policies, so visual invariance remains tied to the task and is hard to reuse or scale. Robots need consistent behavior across real and simulated environments, but appearance differences interfere with policies; obtaining visual representations that generalize across environments is the central challenge.",
+            "conclusion": "INVAR decouples visual invariance from the task policy into a reusable, task-agnostic encoder. Experiments report a mean success rate of 0.61 for dexterous manipulation versus 0.30 for standard domain-randomization pretrained encoders, and 0.65 for parallel-gripper manipulation versus 0.32, nearly doubling success. These conclusions are limited to the simulation training and zero-shot real-robot transfer setting reported in the material.",
+            "method": "The input is an unlabeled corpus of simulated interaction data, including randomized simulation scenes and robot rollouts, with no real-world images required during representation learning. The core step is self-supervised self-distillation over this data, teaching the encoder to produce consistent visual representations of the same scene under different randomizations and thereby abstract away appearance variation. The encoder is then frozen, and an action policy is trained only on nominal simulation data before direct deployment to the real world. The validated improvement comes from the invariant encoder itself: identical policies nearly double their success rates on both manipulation tasks.",
+            "takeaways": "If a robot must perform grasping or dexterous manipulation under large changes in lighting, texture, and object appearance, this task-agnostic invariant encoder can serve as a reusable visual front end. It requires large amounts of unlabeled randomized simulation data and robot trajectories, plus a workflow that trains the policy with the encoder frozen. Deployment still requires validating generalization to unseen real-world appearances, sensor noise, and different hardware platforms, as well as policy safety and robustness in the real environment."
+          }
+        }
+      },
+      "id": "2612.23888",
+      "original_title": "INVAR: Randomization-Invariant Visual Representations for Zero-Shot Sim-to-Real",
+      "original_summary": "Humans know to act consistently across real and simulated environments because they can abstract away visual appearance to what matters for the task. Can robots achieve similar visual invariance? We present INVAR, a visual representation for zero-shot sim-to-real transfer. While classic sim-to-real methods rely on task-specific domain randomization (DR) to train visual encoders and action policies, INVAR distills diverse simulation randomizations into an invariant visual encoder that is self-supervised and scalable. It leverages self-distillation over an unlabeled corpus of simulated play data and robot rollouts without requiring real-world images during representation learning. A policy trained purely on nominal simulation data with a frozen INVAR encoder transfers zero-shot to the real world. INVAR nearly doubles the success rate of identical policies built on state-of-the-art pretrained encoders trained with standard DR, across both dexterous manipulation (0.61 vs. 0.30 mean success) and parallel-gripper manipulation (0.65 vs. 0.32). These results demonstrate that decoupling visual invariance into a task-agnostic encoder unlocks scalable, zero-shot sim-to-real transfer, similar to humans. Our website is available at https://xinyunsunshine.github.io/INVAR/.",
+      "url": "https://arxiv.org/abs/2612.23888v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-15T07:07:42+00:00",
+      "authors": [
+        "Sunshine Jiang",
+        "Shuo Cheng",
+        "Francois Robert Hogan",
+        "Matthew Chang",
+        "Tingfan Wu",
+        "Jitendra Malik",
+        "Karen Liu",
+        "Nur Muhammad Mahi Shafiullah",
+        "Akash Sharma"
+      ],
+      "score": 5,
+      "versioned_id": "2612.23888v1",
+      "figure": {
+        "path": "./data/2026-12-18/figures/2612.23888.webp",
+        "caption": "Figure 1: Prior sim-to-real approaches regenerate randomized simulation data and relearn visual invariance per new task. Invar instead learns a task-agnostic, randomization-invariant visual representation once, enabling policy training on clean (nominal) simulation data with a frozen encoder. The resulting policies converge faster and achieve 2× higher real-world success across our dexterous-hand and parallel-gripper evaluations, while maintaining task-relevant attention under sim-to-real appearance shift."
+      },
+      "code_url": null,
+      "project_url": "https://xinyunsunshine.github.io/INVAR/",
+      "pdf_url": "https://arxiv.org/pdf/2612.23888"
+    },
+    {
+      "title": "摄像头就够了：无需力传感器即可教会视觉-语言-动作模型完成富接触操作",
+      "summary": "视觉-语言-动作模型（VLA）在视觉引导的操作上已相当出色，但在插入、按压等富接触任务上仍显吃力，因为这类任务不仅取决于机器人往哪里动，还取决于它按得多重。常见做法是加装力/力矩传感器或触觉皮肤，并把读数输入策略，但这会增加成本与硬件。作者认为力信息其实已经蕴含在示教数据中：在柔顺机械臂上，按压意味着下达一个机械臂无法到达的位置指令，因此示教中会记录下指令位置与实际到达位置之间的微小接触偏移。论文提出 ExTra（外部力矩残差自适应），利用这一偏移把运动与接触解耦：一个在“实际到达位置”上训练的 VLA 根据图像和语言预测往哪里动，一个轻量残差模块则根据外部关节力矩预测接触偏移，而该力矩由机器人自身的关节运动与电机出力估计得到。ExTra 不需要力传感器、只需少量示教，且不改动 VLA 架构。在四个真机富接触任务上，它把 π0.5 的成功率从 40% 提升到 85%，提升超过一倍，对测试的三个 VLA 均有改进，并可迁移到采用不同柔顺控制器的第二台机器人。",
+      "lede": "不装力传感器，也能让视觉-语言-动作模型学会“按多重”：ExTra 从柔顺机械臂的示教数据中提取接触偏移，把运动与接触解耦，在四个真机富接触任务上把 π0.5 的成功率从 40% 提升到 85%。",
+      "tags": [
+        "富接触操作",
+        "视觉-语言-动作模型",
+        "无传感器力感知"
+      ],
+      "sections": {
+        "background": "视觉-语言-动作模型（VLA）擅长依据图像和语言指令完成视觉引导的操作，但在插入、按压等富接触任务上表现不佳，因为这类任务的成功同时取决于运动方向和接触力度。常规解决方案是加装力/力矩传感器或触觉皮肤，把力读数送入策略，但这带来额外成本、硬件改造和标定负担。作者提出一个观察：在柔顺机械臂上，按压本质上就是下达一个机械臂无法到达的位置指令，因此示教数据本身就隐含了接触力度信息。",
+        "conclusion": "在四个真机富接触任务上，ExTra 将 π0.5 的成功率从 40% 提升到 85%，提升超过一倍；对测试的三个 VLA 均有改进，并能迁移到采用不同柔顺控制器的第二台机器人。这些结果说明，在柔顺机械臂设定下，仅凭摄像头与机器人自身关节信息即可支撑富接触操作，无需额外力传感器。结论的适用范围限于材料所报告的真机任务与柔顺控制设定。",
+        "method": "输入是摄像头图像、语言指令以及机器人自身的关节运动与电机出力信息。ExTra 先把示教中的指令位置与实际到达位置分开：VLA 在“实际到达位置”上训练，负责根据图像和语言预测运动目标；一个轻量残差模块则根据由关节运动与电机出力估计出的外部关节力矩，预测指令位置与到达位置之间的接触偏移。这样运动与接触被解耦，VLA 架构无需改动，也不需要力传感器，且只需少量示教。已验证的改进来自这一解耦：在四个真机富接触任务上，π0.5 的成功率从 40% 提升到 85%，三个测试的 VLA 均有提升，并迁移到不同柔顺控制器的第二台机器人。",
+        "takeaways": "在装配插入、按键按压、插拔连接器等需要控制接触力度的机器人场景中，若机械臂具备柔顺控制能力，ExTra 提供了一条不增加力传感器、仅靠摄像头和关节信息的实现路径。落地所需条件是柔顺机械臂、可获取关节运动与电机出力数据，以及少量示教数据。距离真机部署仍需验证：在非柔顺或刚性控制平台上是否成立、接触偏移估计在更大任务与物体变化下的稳健性，以及长期运行中的可靠性。材料报告的结论仅限其真机任务与柔顺控制设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "摄像头就够了：无需力传感器即可教会视觉-语言-动作模型完成富接触操作",
+          "summary": "视觉-语言-动作模型（VLA）在视觉引导的操作上已相当出色，但在插入、按压等富接触任务上仍显吃力，因为这类任务不仅取决于机器人往哪里动，还取决于它按得多重。常见做法是加装力/力矩传感器或触觉皮肤，并把读数输入策略，但这会增加成本与硬件。作者认为力信息其实已经蕴含在示教数据中：在柔顺机械臂上，按压意味着下达一个机械臂无法到达的位置指令，因此示教中会记录下指令位置与实际到达位置之间的微小接触偏移。论文提出 ExTra（外部力矩残差自适应），利用这一偏移把运动与接触解耦：一个在“实际到达位置”上训练的 VLA 根据图像和语言预测往哪里动，一个轻量残差模块则根据外部关节力矩预测接触偏移，而该力矩由机器人自身的关节运动与电机出力估计得到。ExTra 不需要力传感器、只需少量示教，且不改动 VLA 架构。在四个真机富接触任务上，它把 π0.5 的成功率从 40% 提升到 85%，提升超过一倍，对测试的三个 VLA 均有改进，并可迁移到采用不同柔顺控制器的第二台机器人。",
+          "lede": "不装力传感器，也能让视觉-语言-动作模型学会“按多重”：ExTra 从柔顺机械臂的示教数据中提取接触偏移，把运动与接触解耦，在四个真机富接触任务上把 π0.5 的成功率从 40% 提升到 85%。",
+          "tags": [
+            "富接触操作",
+            "视觉-语言-动作模型",
+            "无传感器力感知"
+          ],
+          "sections": {
+            "background": "视觉-语言-动作模型（VLA）擅长依据图像和语言指令完成视觉引导的操作，但在插入、按压等富接触任务上表现不佳，因为这类任务的成功同时取决于运动方向和接触力度。常规解决方案是加装力/力矩传感器或触觉皮肤，把力读数送入策略，但这带来额外成本、硬件改造和标定负担。作者提出一个观察：在柔顺机械臂上，按压本质上就是下达一个机械臂无法到达的位置指令，因此示教数据本身就隐含了接触力度信息。",
+            "conclusion": "在四个真机富接触任务上，ExTra 将 π0.5 的成功率从 40% 提升到 85%，提升超过一倍；对测试的三个 VLA 均有改进，并能迁移到采用不同柔顺控制器的第二台机器人。这些结果说明，在柔顺机械臂设定下，仅凭摄像头与机器人自身关节信息即可支撑富接触操作，无需额外力传感器。结论的适用范围限于材料所报告的真机任务与柔顺控制设定。",
+            "method": "输入是摄像头图像、语言指令以及机器人自身的关节运动与电机出力信息。ExTra 先把示教中的指令位置与实际到达位置分开：VLA 在“实际到达位置”上训练，负责根据图像和语言预测运动目标；一个轻量残差模块则根据由关节运动与电机出力估计出的外部关节力矩，预测指令位置与到达位置之间的接触偏移。这样运动与接触被解耦，VLA 架构无需改动，也不需要力传感器，且只需少量示教。已验证的改进来自这一解耦：在四个真机富接触任务上，π0.5 的成功率从 40% 提升到 85%，三个测试的 VLA 均有提升，并迁移到不同柔顺控制器的第二台机器人。",
+            "takeaways": "在装配插入、按键按压、插拔连接器等需要控制接触力度的机器人场景中，若机械臂具备柔顺控制能力，ExTra 提供了一条不增加力传感器、仅靠摄像头和关节信息的实现路径。落地所需条件是柔顺机械臂、可获取关节运动与电机出力数据，以及少量示教数据。距离真机部署仍需验证：在非柔顺或刚性控制平台上是否成立、接触偏移估计在更大任务与物体变化下的稳健性，以及长期运行中的可靠性。材料报告的结论仅限其真机任务与柔顺控制设定。"
+          }
+        },
+        "en": {
+          "title": "Camera Is All You Need: Teaching VLA Contact-Rich Manipulation without Force Sensors",
+          "summary": "Vision-language-action models (VLAs) have become remarkably capable at visually guided manipulation, yet they still struggle with contact-rich tasks such as insertion and pressing, which depend on how hard the robot presses as well as where it moves. The usual remedy is to add force/torque sensors or tactile skins and feed their readings to the policy, adding cost and hardware. The authors argue that the force is already in the demonstrations: on a compliant arm, pressing means commanding a position the arm cannot reach, so the demonstrations record a small contact offset between the commanded and the reached position. They present ExTra (External-Torque Residual Adaptation), which uses this offset to decouple motion from contact: a VLA trained on reached positions predicts where to move from images and language, and a lightweight residual predicts the contact offset from external joint torque, estimated from the robot's own joint motion and motor effort. ExTra needs no force sensors, few demonstrations, and no change to the VLA architecture. On four real-robot contact-rich tasks, it more than doubles the success rate of π0.5, from 40% to 85%, improves all three VLAs tested, and carries over to a second robot with a different compliant controller.",
+          "lede": "No force sensor needed to teach a vision-language-action model how hard to press: ExTra extracts contact offsets from demonstrations on a compliant arm, decouples motion from contact, and raises π0.5's success rate from 40% to 85% on four real-robot contact-rich tasks.",
+          "tags": [
+            "contact-rich manipulation",
+            "vision-language-action models",
+            "sensorless force sensing"
+          ],
+          "sections": {
+            "background": "Vision-language-action models (VLAs) are strong at visually guided manipulation, but they underperform on contact-rich tasks such as insertion and pressing, where success depends on both motion direction and contact force. The standard fix is to add force/torque sensors or tactile skins and feed their readings to the policy, which brings extra cost, hardware modification, and calibration burden. The authors observe that on a compliant arm, pressing is essentially commanding a position the arm cannot reach, so the demonstrations themselves already encode contact force information.",
+            "conclusion": "On four real-robot contact-rich tasks, ExTra raises the success rate of π0.5 from 40% to 85%, more than doubling it; it improves all three VLAs tested and carries over to a second robot with a different compliant controller. These results indicate that, under the compliant-arm setting, cameras plus the robot's own joint information are sufficient for contact-rich manipulation without extra force sensors. The conclusions are limited to the real-robot tasks and compliant-control settings reported in the material.",
+            "method": "The inputs are camera images, language instructions, and the robot's own joint motion and motor effort. ExTra first separates the commanded position from the reached position in the demonstrations: the VLA is trained on reached positions and predicts the motion target from images and language, while a lightweight residual module predicts the contact offset between commanded and reached positions from external joint torque estimated from joint motion and motor effort. This decouples motion from contact without changing the VLA architecture, without force sensors, and with only a few demonstrations. The verified improvement comes from this decoupling: on four real-robot contact-rich tasks, π0.5 rises from 40% to 85%, all three tested VLAs improve, and the method transfers to a second robot with a different compliant controller.",
+            "takeaways": "In robot scenarios that require controlling contact force, such as assembly insertion, button pressing, and connector plugging, ExTra offers a path that adds no force sensors and relies only on cameras and joint information, provided the arm supports compliant control. Deployment requires a compliant arm, access to joint motion and motor effort data, and a small set of demonstrations. Before real-world deployment, it remains to be verified whether the approach holds on non-compliant or rigid control platforms, how robust the contact-offset estimate is under broader task and object variation, and how reliable it is over long runs. The reported conclusions are limited to the real-robot tasks and compliant-control settings in the material."
+          }
+        }
+      },
+      "id": "2612.24864",
+      "original_title": "Camera is All You Need: Teaching VLA Contact-rich Manipulation without Force Sensors",
+      "original_summary": "Vision-language-action models (VLAs) have become remarkably capable at visually guided manipulation, yet they still struggle with contact-rich tasks such as insertion and pressing, which depend on how hard the robot presses as well as where it moves. The usual remedy is to add force/torque sensors or tactile skins and feed their readings to the policy, adding cost and hardware. We argue that the force is already in the demonstrations. On a compliant arm, pressing means commanding a position the arm cannot reach, so the demonstrations record a small contact offset between the commanded and the reached position. We present ExTra (External-Torque Residual Adaptation), which uses this offset to decouple motion from contact: a VLA trained on reached positions predicts where to move from images and language, and a lightweight residual predicts the contact offset from external joint torque, estimated from the robot's own joint motion and motor effort. ExTra needs no force sensors, few demonstrations, and no change to the VLA architecture. On four real-robot contact-rich tasks, it more than doubles the success rate of $π_{0.5}$, from 40% to 85%, improves all three VLAs we tested, and carries over to a second robot with a different compliant controller.",
+      "url": "https://arxiv.org/abs/2612.24864v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-15T16:49:49+00:00",
+      "authors": [
+        "Wenrui Xie",
+        "Ziyu Wan",
+        "Jialong Li",
+        "Davide Tateo",
+        "Maj Stenmark",
+        "Lin Zhao",
+        "Volker Krueger"
+      ],
+      "score": 5,
+      "versioned_id": "2612.24864v1",
+      "figure": {
+        "path": "./data/2026-12-18/figures/2612.24864.webp",
+        "caption": "Figure 2: Overview of ExTra. The base VLA, fine-tuned on reached positions and then frozen, predicts a motion plan from images, language, and robot state. ExTra adds two components: a torque estimator that computes external joint torque from motor effort and joint motion at 100 Hz without a torque sensor, and a contact residual ρ that maps the motion plan, robot state, and estimated torque history to a contact offset. The offset is added to the plan, and the compliant controller executes the first ten commands before replanning. J is number of joints, with 7 on the iiwa, 6 on the UR5e, and 14 with both arms."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.24864"
+    },
+    {
+      "title": "CROSS 2：具备变化鲁棒重定位能力的多会话建图",
+      "summary": "CROSS 2 是一个多会话建图系统，在 CROSS 的基础上扩展而来。CROSS 是一种拓扑记忆，在 SE(3) 位姿空间中维护多个位姿假设并随时间进行筛选。CROSS 2 使用 VGGT-X 估计相对位姿；VGGT-X 是一个几何基础模型，作者针对跨会话配准和共视预测对其进行了微调。系统还从机载测量中恢复每次前向传播的度量尺度，并在每次配准进入地图前进行统计验证。该模型能在传统特征匹配失败的场景中提出配准，而时间验证只在配准与机器人运动及地图一致时才接受它，从而去除了感知混叠环境中大部分高置信度错误。在 ROVER 数据集上，跨越 14 个月并在夜间条件下，结合里程计的 CROSS 2 在 95-96% 的试验中成功重定位，而同一系统中使用特征匹配时为 76%，CROSS 为 53%，其他 SLAM 系统至多为 33%；在所有真实数据集上，其返回位姿中有 94-96% 是正确的。此外，CROSS 2 每次建图运行最终都得到一张地图，而 ORB-SLAM3 近一半的地图出现碎片化或失败。在一项真实机器人实验中，一台四足机器人建图了 1.5 公里的室内外路线，在 207 次试验中有 96-99.5% 成功重定位。",
+      "lede": "CROSS 2 通过微调几何基础模型提出跨会话配准，并用时间验证过滤错误假设，在光照、季节和布局变化下实现鲁棒重定位与地图复用。",
+      "tags": [
+        "多会话建图",
+        "重定位",
+        "几何基础模型"
+      ],
+      "sections": {
+        "background": "机器人需要在光照、季节和场景布局发生变化时仍能复用已有地图，并在传感器中断或无纹理环境导致跟踪失败后快速恢复。传统特征匹配在这些变化下容易失效，而仅依赖外观的配准又可能在感知混叠环境中产生高置信度错误，因此需要一种既能提出可靠配准、又能过滤错误假设的多会话建图方法。",
+        "conclusion": "在 ROVER 数据集上跨越 14 个月并在夜间条件下，结合里程计的 CROSS 2 在 95-96% 的试验中成功重定位，高于同一系统中特征匹配的 76%、CROSS 的 53% 以及其他 SLAM 系统至多 33% 的结果；在所有真实数据集上，其返回位姿的正确率为 94-96%。CROSS 2 每次建图运行最终都得到一张地图，而 ORB-SLAM3 近一半的地图出现碎片化或失败。在四足机器人建图 1.5 公里室内外路线的真实实验中，207 次试验的重定位成功率为 96-99.5%。",
+        "method": "系统输入是机器人跨会话采集的图像与机载测量，输出是用于重定位和建图的相对位姿与地图配准。CROSS 2 使用针对跨会话配准和共视预测微调过的几何基础模型 VGGT-X 估计相对位姿，并从机载测量中恢复每次前向传播的度量尺度。随后，系统在配准进入地图前进行统计验证，并利用时间验证检查配准是否与机器人运动及已有地图一致。已验证的改进来自两方面：VGGT-X 能在传统特征匹配失败的场景中提出配准，而时间验证能去除感知混叠环境中大部分高置信度错误。",
+        "takeaways": "如果机器人需要在光照、季节或布局变化后复用地图，或在跟踪失败后快速恢复，CROSS 2 提供了一种结合几何基础模型与时间验证的多会话建图思路。部署时需要机载图像、里程计等测量以及可维护的拓扑地图记忆，并需要针对目标场景进行跨会话配准微调。材料中的实测结论限于 ROVER 数据集和四足机器人 1.5 公里室内外路线实验；若要用于其他机器人平台或更大规模场景，仍需验证尺度恢复、统计验证阈值和时间验证在相应条件下的表现。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "CROSS 2：具备变化鲁棒重定位能力的多会话建图",
+          "summary": "CROSS 2 是一个多会话建图系统，在 CROSS 的基础上扩展而来。CROSS 是一种拓扑记忆，在 SE(3) 位姿空间中维护多个位姿假设并随时间进行筛选。CROSS 2 使用 VGGT-X 估计相对位姿；VGGT-X 是一个几何基础模型，作者针对跨会话配准和共视预测对其进行了微调。系统还从机载测量中恢复每次前向传播的度量尺度，并在每次配准进入地图前进行统计验证。该模型能在传统特征匹配失败的场景中提出配准，而时间验证只在配准与机器人运动及地图一致时才接受它，从而去除了感知混叠环境中大部分高置信度错误。在 ROVER 数据集上，跨越 14 个月并在夜间条件下，结合里程计的 CROSS 2 在 95-96% 的试验中成功重定位，而同一系统中使用特征匹配时为 76%，CROSS 为 53%，其他 SLAM 系统至多为 33%；在所有真实数据集上，其返回位姿中有 94-96% 是正确的。此外，CROSS 2 每次建图运行最终都得到一张地图，而 ORB-SLAM3 近一半的地图出现碎片化或失败。在一项真实机器人实验中，一台四足机器人建图了 1.5 公里的室内外路线，在 207 次试验中有 96-99.5% 成功重定位。",
+          "lede": "CROSS 2 通过微调几何基础模型提出跨会话配准，并用时间验证过滤错误假设，在光照、季节和布局变化下实现鲁棒重定位与地图复用。",
+          "tags": [
+            "多会话建图",
+            "重定位",
+            "几何基础模型"
+          ],
+          "sections": {
+            "background": "机器人需要在光照、季节和场景布局发生变化时仍能复用已有地图，并在传感器中断或无纹理环境导致跟踪失败后快速恢复。传统特征匹配在这些变化下容易失效，而仅依赖外观的配准又可能在感知混叠环境中产生高置信度错误，因此需要一种既能提出可靠配准、又能过滤错误假设的多会话建图方法。",
+            "conclusion": "在 ROVER 数据集上跨越 14 个月并在夜间条件下，结合里程计的 CROSS 2 在 95-96% 的试验中成功重定位，高于同一系统中特征匹配的 76%、CROSS 的 53% 以及其他 SLAM 系统至多 33% 的结果；在所有真实数据集上，其返回位姿的正确率为 94-96%。CROSS 2 每次建图运行最终都得到一张地图，而 ORB-SLAM3 近一半的地图出现碎片化或失败。在四足机器人建图 1.5 公里室内外路线的真实实验中，207 次试验的重定位成功率为 96-99.5%。",
+            "method": "系统输入是机器人跨会话采集的图像与机载测量，输出是用于重定位和建图的相对位姿与地图配准。CROSS 2 使用针对跨会话配准和共视预测微调过的几何基础模型 VGGT-X 估计相对位姿，并从机载测量中恢复每次前向传播的度量尺度。随后，系统在配准进入地图前进行统计验证，并利用时间验证检查配准是否与机器人运动及已有地图一致。已验证的改进来自两方面：VGGT-X 能在传统特征匹配失败的场景中提出配准，而时间验证能去除感知混叠环境中大部分高置信度错误。",
+            "takeaways": "如果机器人需要在光照、季节或布局变化后复用地图，或在跟踪失败后快速恢复，CROSS 2 提供了一种结合几何基础模型与时间验证的多会话建图思路。部署时需要机载图像、里程计等测量以及可维护的拓扑地图记忆，并需要针对目标场景进行跨会话配准微调。材料中的实测结论限于 ROVER 数据集和四足机器人 1.5 公里室内外路线实验；若要用于其他机器人平台或更大规模场景，仍需验证尺度恢复、统计验证阈值和时间验证在相应条件下的表现。"
+          }
+        },
+        "en": {
+          "title": "CROSS 2: Multi-Session Mapping with Change-Robust Relocalization",
+          "summary": "CROSS 2 is a multi-session mapping system that builds on CROSS, a topological memory that maintains multiple pose hypotheses in SE(3) and filters them over time. CROSS 2 estimates relative poses with VGGT-X, a geometric foundation model fine-tuned for cross-session registration and covisibility prediction, recovers the metric scale of each forward pass from onboard measurements, and verifies each registration statistically before it enters the map. The model proposes registrations where conventional feature matching fails, and temporal verification, which accepts a registration only after it is consistent with the robot's motion and the map, removes most of its confident errors in perceptually aliased environments. On ROVER, across 14 months and at night, CROSS 2 with odometry relocalizes in 95-96% of the trials, compared with 76% with feature matching in the same system, 53% for CROSS and at most 33% for other SLAM systems, and over all real datasets 94-96% of the poses it returns are correct. It also ends every mapping run with one map, whereas nearly half of the ORB-SLAM3 maps become fragmented or fail. In a real robot experiment with a quadruped that mapped 1.5 km of indoor and outdoor routes, it relocalizes in 96-99.5% of 207 trials.",
+          "lede": "CROSS 2 uses a fine-tuned geometric foundation model to propose cross-session registrations and temporal verification to filter incorrect hypotheses, enabling robust relocalization and map reuse under changes in illumination, season, and layout.",
+          "tags": [
+            "multi-session mapping",
+            "relocalization",
+            "geometric foundation model"
+          ],
+          "sections": {
+            "background": "Robots need to reuse existing maps despite changes in illumination, season, and scene layout, and to recover quickly after tracking failures caused by sensor outages or textureless environments. Conventional feature matching often fails under such changes, while appearance-only registration can produce confident errors in perceptually aliased environments. A multi-session mapping method is therefore needed that can both propose reliable registrations and filter out incorrect hypotheses.",
+            "conclusion": "On ROVER, across 14 months and at night, CROSS 2 with odometry relocalizes in 95-96% of the trials, compared with 76% for feature matching in the same system, 53% for CROSS, and at most 33% for other SLAM systems; over all real datasets, 94-96% of the poses it returns are correct. CROSS 2 ends every mapping run with one map, whereas nearly half of the ORB-SLAM3 maps become fragmented or fail. In a real quadruped robot experiment that mapped 1.5 km of indoor and outdoor routes, relocalization succeeded in 96-99.5% of 207 trials.",
+            "method": "The system takes images and onboard measurements collected by the robot across sessions as input and outputs relative poses and map registrations for relocalization and mapping. CROSS 2 estimates relative poses with VGGT-X, a geometric foundation model fine-tuned for cross-session registration and covisibility prediction, and recovers the metric scale of each forward pass from onboard measurements. Each registration is then statistically verified before entering the map, and temporal verification checks whether it is consistent with the robot's motion and the existing map. The validated improvements come from two sources: VGGT-X can propose registrations where conventional feature matching fails, and temporal verification removes most confident errors in perceptually aliased environments.",
+            "takeaways": "If a robot needs to reuse maps after changes in illumination, season, or layout, or to recover quickly from tracking failures, CROSS 2 offers a multi-session mapping approach that combines a geometric foundation model with temporal verification. Deployment requires onboard images, odometry or other measurements, and a maintainable topological map memory, as well as cross-session registration fine-tuning for the target scene. The reported results are limited to the ROVER dataset and the quadruped robot experiment on 1.5 km of indoor and outdoor routes; applying the system to other robot platforms or larger-scale scenes still requires validating scale recovery, statistical verification thresholds, and temporal verification under those conditions."
+          }
+        }
+      },
+      "id": "2612.23926",
+      "original_title": "CROSS 2: Multi-Session Mapping with Change-Robust Relocalization",
+      "original_summary": "Relocalization that is robust to changes in illumination, season and scene layout enables map reuse across sessions and rapid recovery from tracking failures, such as those caused by sensor outages or textureless environments. We present CROSS 2, a multi-session mapping system that builds on CROSS, a topological memory that maintains multiple pose hypotheses in $\\mathrm{SE}(3)$ and filters them over time. CROSS 2 estimates relative poses with VGGT-X, a geometric foundation model that we fine-tune for cross-session registration and covisibility prediction, recovers the metric scale of each forward pass from onboard measurements, and verifies each registration statistically before it enters the map. The model proposes registrations where conventional feature matching fails, and temporal verification, which accepts a registration only after it is consistent with the robot's motion and the map, removes most of its confident errors in perceptually aliased environments. On ROVER, across 14 months and at night, CROSS 2 with odometry relocalizes in 95-96% of the trials, compared with 76% with feature matching in the same system, 53% for CROSS and at most 33% for other SLAM systems, and over all real datasets 94-96% of the poses it returns are correct. It also ends every mapping run with one map, whereas nearly half of the ORB-SLAM3 maps become fragmented or fail. In a real robot experiment with a quadruped that mapped 1.5 km of indoor and outdoor routes, it relocalizes in 96-99.5% of 207 trials. Project website https://jiaming.im/CROSS/",
+      "url": "https://arxiv.org/abs/2612.23926v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-15T07:32:30+00:00",
+      "authors": [
+        "Jiaming Wang",
+        "Jizhuo Chen",
+        "Zhiwei Xue",
+        "Volodymyr Shcherbyna",
+        "Linh Kästner",
+        "Harold Soh"
+      ],
+      "score": 5,
+      "versioned_id": "2612.23926v1",
+      "figure": {
+        "path": "./data/2026-12-18/figures/2612.23926.webp",
+        "caption": "Fig. 10: In the real robot experiment, CROSS 2 relocalizes after the lights, the furniture and the parked cars have changed, and at night. Four of the 216 test sequences: the map frame nearest to the place (top), the last frame of the test sequence (bottom) and the outcome, which is the same in the three sensor modes of CROSS 2 with leg odometry and in both setups of RTAB-Map with leg odometry. In these four, RTAB-Map relocalizes where the illumination is unchanged."
+      },
+      "code_url": "https://github.com/jiaming-ai/CROSS",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.23926"
+    },
+    {
+      "title": "Cosmos-Latent-Policy：视频基础模型作为潜空间中的动作策略学习器",
+      "summary": "世界-动作模型（WAM）把未来预测与机器人控制结合起来，但依赖大型视频生成器，训练成本高，且迭代式未来合成拖慢推理。本文的关键洞察是：为视频世界模型生成器提供条件输入的潜状态，已经携带了来自提示的运动先验，因此策略可以直接利用这些状态而无需生成视频。为此提出 Cosmos-Latent-Policy，一个高效的两阶段框架：通过世界模型的生成器训练轻量级潜空间网关，并经由它学习动作，在节省训练资源的同时保持与 WAM 的竞争力。第一阶段，仅约 1M 参数的可学习查询构成冻结的视觉语言推理器与 Cosmos3-Nano 视频生成器之间唯一的条件接口；在精选的网页、第一人称视角和机器人视频上以生成器原生去噪目标训练后，该网关在视频质量和字幕遵循上与原始模型持平。第二阶段，轻量级动作专家从查询状态读取任务语义、从视觉状态读取空间细节，且不关注文本，仅用动作监督跨本体进行中期训练。结果，Cosmos-Latent-Policy 在 LIBERO-Plus 上对扰动初始状态最稳健（88.1%），在 SimplerEnv 上超过所有对比 WAM，在 LIBERO（99.1%）和 RoboTwin 2.0（90.8%）上与最佳方法持平；以 9B 参数超过其 16B 基础 WAM，在 SimplerEnv 成功率相同时后训练 FLOPs/GPU 小时分别减少 2.7 倍/1.9 倍，动作块延迟最高降低 5 倍。在五个真实世界任务上，平均成功率为 81.0%，最佳基线为 54.5%。",
+      "lede": "Cosmos-Latent-Policy 提出一种两阶段框架，直接利用视频世界模型的潜状态学习动作，无需生成视频，在多个仿真基准和五个真实任务上取得有竞争力的结果。",
+      "tags": [
+        "机器人策略学习",
+        "视频世界模型",
+        "潜空间控制"
+      ],
+      "sections": {
+        "background": "世界-动作模型（WAM）将未来视频预测与机器人控制耦合，但通常依赖大型视频生成器，训练开销大，推理时还需迭代合成未来帧，导致延迟高。核心痛点是：生成视频本身可能并非控制所必需，真正有用的是生成器条件输入中的潜状态所携带的运动先验。",
+        "conclusion": "在 LIBERO-Plus 上对扰动初始状态最稳健（88.1%），在 SimplerEnv 上超过所有对比 WAM，在 LIBERO（99.1%）和 RoboTwin 2.0（90.8%）上与最佳方法持平。以 9B 参数超过 16B 基础 WAM，在 SimplerEnv 成功率相同时后训练 FLOPs/GPU 小时分别减少 2.7 倍/1.9 倍，动作块延迟最高降低 5 倍。五个真实世界任务平均成功率 81.0%，最佳基线 54.5%。",
+        "method": "输入是任务提示与视觉观测，经冻结的视觉语言推理器和 Cosmos3-Nano 视频生成器处理。第一阶段用约 1M 参数的可学习查询作为两者之间唯一的条件接口，在精选的网页、第一人称视角和机器人视频上以生成器原生去噪目标训练，使网关在视频质量和字幕遵循上与原始模型持平。第二阶段，轻量级动作专家从查询状态读取任务语义、从视觉状态读取空间细节，不关注文本，仅用动作监督跨本体中期训练。已验证的改进来自：无需生成视频即可利用潜状态中的运动先验，从而降低后训练算力与动作块延迟。",
+        "takeaways": "若需在算力受限条件下训练跨本体机器人策略，可考虑复用视频世界模型的潜状态而非完整生成器，以降低后训练成本与推理延迟。该方法依赖冻结的视觉语言推理器与视频生成器，以及带动作标注的跨本体数据；真实部署还需在目标机器人上验证扰动初始状态、不同任务分布和硬件时延。材料中的真实世界结果仅覆盖五个任务，尚不足以证明在开放场景中的泛化能力。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Cosmos-Latent-Policy：视频基础模型作为潜空间中的动作策略学习器",
+          "summary": "世界-动作模型（WAM）把未来预测与机器人控制结合起来，但依赖大型视频生成器，训练成本高，且迭代式未来合成拖慢推理。本文的关键洞察是：为视频世界模型生成器提供条件输入的潜状态，已经携带了来自提示的运动先验，因此策略可以直接利用这些状态而无需生成视频。为此提出 Cosmos-Latent-Policy，一个高效的两阶段框架：通过世界模型的生成器训练轻量级潜空间网关，并经由它学习动作，在节省训练资源的同时保持与 WAM 的竞争力。第一阶段，仅约 1M 参数的可学习查询构成冻结的视觉语言推理器与 Cosmos3-Nano 视频生成器之间唯一的条件接口；在精选的网页、第一人称视角和机器人视频上以生成器原生去噪目标训练后，该网关在视频质量和字幕遵循上与原始模型持平。第二阶段，轻量级动作专家从查询状态读取任务语义、从视觉状态读取空间细节，且不关注文本，仅用动作监督跨本体进行中期训练。结果，Cosmos-Latent-Policy 在 LIBERO-Plus 上对扰动初始状态最稳健（88.1%），在 SimplerEnv 上超过所有对比 WAM，在 LIBERO（99.1%）和 RoboTwin 2.0（90.8%）上与最佳方法持平；以 9B 参数超过其 16B 基础 WAM，在 SimplerEnv 成功率相同时后训练 FLOPs/GPU 小时分别减少 2.7 倍/1.9 倍，动作块延迟最高降低 5 倍。在五个真实世界任务上，平均成功率为 81.0%，最佳基线为 54.5%。",
+          "lede": "Cosmos-Latent-Policy 提出一种两阶段框架，直接利用视频世界模型的潜状态学习动作，无需生成视频，在多个仿真基准和五个真实任务上取得有竞争力的结果。",
+          "tags": [
+            "机器人策略学习",
+            "视频世界模型",
+            "潜空间控制"
+          ],
+          "sections": {
+            "background": "世界-动作模型（WAM）将未来视频预测与机器人控制耦合，但通常依赖大型视频生成器，训练开销大，推理时还需迭代合成未来帧，导致延迟高。核心痛点是：生成视频本身可能并非控制所必需，真正有用的是生成器条件输入中的潜状态所携带的运动先验。",
+            "conclusion": "在 LIBERO-Plus 上对扰动初始状态最稳健（88.1%），在 SimplerEnv 上超过所有对比 WAM，在 LIBERO（99.1%）和 RoboTwin 2.0（90.8%）上与最佳方法持平。以 9B 参数超过 16B 基础 WAM，在 SimplerEnv 成功率相同时后训练 FLOPs/GPU 小时分别减少 2.7 倍/1.9 倍，动作块延迟最高降低 5 倍。五个真实世界任务平均成功率 81.0%，最佳基线 54.5%。",
+            "method": "输入是任务提示与视觉观测，经冻结的视觉语言推理器和 Cosmos3-Nano 视频生成器处理。第一阶段用约 1M 参数的可学习查询作为两者之间唯一的条件接口，在精选的网页、第一人称视角和机器人视频上以生成器原生去噪目标训练，使网关在视频质量和字幕遵循上与原始模型持平。第二阶段，轻量级动作专家从查询状态读取任务语义、从视觉状态读取空间细节，不关注文本，仅用动作监督跨本体中期训练。已验证的改进来自：无需生成视频即可利用潜状态中的运动先验，从而降低后训练算力与动作块延迟。",
+            "takeaways": "若需在算力受限条件下训练跨本体机器人策略，可考虑复用视频世界模型的潜状态而非完整生成器，以降低后训练成本与推理延迟。该方法依赖冻结的视觉语言推理器与视频生成器，以及带动作标注的跨本体数据；真实部署还需在目标机器人上验证扰动初始状态、不同任务分布和硬件时延。材料中的真实世界结果仅覆盖五个任务，尚不足以证明在开放场景中的泛化能力。"
+          }
+        },
+        "en": {
+          "title": "Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space",
+          "summary": "World-action models (WAMs) couple future forecasting with robotic control, but their reliance on large video generators makes training costly and slows inference through iterative future synthesis. The key insight is that the latent states conditioning the generator of a video world model already carry the motion priors needed from the prompt, so a policy can exploit these states without generating videos. We therefore present Cosmos-Latent-Policy, an efficient two-stage framework that trains a lightweight latent gateway through the generator of the world model and learns to act through it, saving training resources while remaining competitive with WAMs. First, learnable queries with only about 1M parameters form the sole conditioning interface between the frozen vision-language reasoner and video generator of Cosmos3-Nano. Trained with the generator's native denoising objective on curated web, egocentric, and robot videos, this gateway matches the original model in video quality and caption following. Second, a lightweight action expert reads task semantics from the query states and spatial details from the visual states without attending to the text, and is midtrained across embodiments with action supervision alone. As a result, Cosmos-Latent-Policy is the most robust to perturbed robot initial states on LIBERO-Plus (88.1%), surpasses all compared WAMs on SimplerEnv, and is on par with the best on LIBERO (99.1%) and RoboTwin 2.0 (90.8%). It also outperforms its 16B base WAM with 9B parameters, 2.7x/1.9x fewer post-training FLOPs/GPU-hours at matched SimplerEnv success, and up to 5x lower action-chunk latency. On five real-world tasks, it reaches 81.0% average success versus 54.5% for the best baseline.",
+          "lede": "Cosmos-Latent-Policy is a two-stage framework that learns actions directly from the latent states of a video world model without generating videos, achieving competitive results on multiple simulation benchmarks and five real-world tasks.",
+          "tags": [
+            "robot policy learning",
+            "video world models",
+            "latent-space control"
+          ],
+          "sections": {
+            "background": "World-action models (WAMs) couple future video forecasting with robotic control, but they typically rely on large video generators, making training expensive and inference slow due to iterative future synthesis. The core pain point is that generating videos may not be necessary for control; what matters is the motion prior carried by the latent states that condition the generator.",
+            "conclusion": "It is the most robust to perturbed robot initial states on LIBERO-Plus (88.1%), surpasses all compared WAMs on SimplerEnv, and is on par with the best on LIBERO (99.1%) and RoboTwin 2.0 (90.8%). It outperforms its 16B base WAM with 9B parameters, using 2.7x/1.9x fewer post-training FLOPs/GPU-hours at matched SimplerEnv success and up to 5x lower action-chunk latency. On five real-world tasks, it reaches 81.0% average success versus 54.5% for the best baseline.",
+            "method": "The input is a task prompt and visual observations processed by the frozen vision-language reasoner and the Cosmos3-Nano video generator. In the first stage, learnable queries with about 1M parameters form the sole conditioning interface between them and are trained with the generator's native denoising objective on curated web, egocentric, and robot videos, matching the original model in video quality and caption following. In the second stage, a lightweight action expert reads task semantics from the query states and spatial details from the visual states without attending to text, and is midtrained across embodiments with action supervision alone. The verified improvement comes from exploiting motion priors in latent states without generating videos, reducing post-training compute and action-chunk latency.",
+            "takeaways": "When training cross-embodiment robot policies under compute constraints, one can consider reusing the latent states of a video world model instead of the full generator to reduce post-training cost and inference latency. The method depends on a frozen vision-language reasoner, a video generator, and action-labeled cross-embodiment data; real deployment still requires validation on the target robot for perturbed initial states, task distribution shifts, and hardware latency. The reported real-world results cover only five tasks and are not sufficient to establish generalization in open-ended settings."
+          }
+        }
+      },
+      "id": "2612.23913",
+      "original_title": "Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space",
+      "original_summary": "World-action models (WAMs) couple future forecasting with robotic control, but their reliance on large video generators makes training costly and slows inference with iterative future synthesis. Our key insight is that the latent states that condition the generator of a video world model carry the motion priors it needs from the prompt, so a policy can exploit these states without generating videos. We therefore present Cosmos-Latent-Policy, an efficient two-stage framework that trains a lightweight latent gateway through the generator of the world model and learns to act through it, saving training resources while remaining competitive with WAMs. First, learnable queries with only about 1M parameters form the sole conditioning interface between the frozen vision-language reasoner and video generator of Cosmos3-Nano. Trained with the generator's native denoising objective on curated web, egocentric, and robot videos, this gateway matches the original model in video quality and caption following. Second, a lightweight action expert reads task semantics from the query states and spatial details from the visual states without attending to the text, and is midtrained across embodiments with action supervision alone. As a result, Cosmos-Latent-Policy is the most robust to perturbed robot initial states on LIBERO-Plus (88.1%), surpasses all compared WAMs on SimplerEnv, and is on par with the best on LIBERO (99.1%) and RoboTwin 2.0 (90.8%). It also outperforms its 16B base WAM with 9B parameters, 2.7x/1.9x fewer post-training FLOPs/GPU-hours at matched SimplerEnv success, and up to 5x lower action-chunk latency. On five real-world tasks, it reaches 81.0% average success versus 54.5% for the best baseline.",
+      "url": "https://arxiv.org/abs/2612.23913v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-15T07:23:44+00:00",
+      "authors": [
+        "Ziyu Shan",
+        "Xiao Ma",
+        "Gaoyuan Wu",
+        "Dikai Liu",
+        "Yatian Pang",
+        "Lu Shi",
+        "Daquan Zhou",
+        "Ruihua Zhang",
+        "Duomin Wang",
+        "Ming-Yu Liu",
+        "Ziwei Wang"
+      ],
+      "score": 5,
+      "versioned_id": "2612.23913v1",
+      "figure": null,
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.23913"
+    },
+    {
+      "title": "Anneal：用单一世界模型从第一人称视频中提取手部姿态、相机轨迹与动作语言",
+      "summary": "将人类第一人称视频转化为机器人灵巧操作训练数据，需要逐帧对齐的监督信号：双手与头戴相机的度量三维姿态，以及同一时间轴上的分手机器人动作语言。现有方案串联独立检测器、同步定位与建图（SLAM）、深度估计器和视觉语言模型（VLM），会叠加遮挡漏检、尺度漂移与跨模态不同步。Anneal 通过参数高效适配单个冻结的 Cosmos 3 混合 Transformer（MoT）世界模型，一次前向同时预测动作语言、双手三维姿态和度量头戴相机轨迹，支持单目与同步立体 RGB 输入。在 ARCTIC、HOT3D 和 EgoStandard 上，手部帧准确率为 1.000 / 0.992 / 1.000，惩罚三维姿态误差（MP-p）为 15.33 / 15.22 / 9.19 mm，并输出原生度量相机轨迹（弧长比 0.941 / 0.987；配合轻量 KLT 光束法平差后平移 RPE 为 14.4 和 13.3 mm）。新提出的 AnnealBench（49 段第一人称操作片段）上总体得分 69.33，比未适配的 Cosmos 3 高 7.47，接近 GPT-6.3 Astra 的 72.39，转换精度最高 0.820。训练数据扩至 20,000 小时时，腕部误差下降 61%（57.9 至 22.5 mm），手指误差下降 48%（12.7 至 6.6 mm），呈对数线性且未饱和。",
+      "lede": "Anneal 用单个冻结的 Cosmos 3 世界模型，一次前向从第一人称视频同时输出双手三维姿态、度量相机轨迹和分手机器人动作语言，替代多模型串联标注流程。",
+      "tags": [
+        "第一人称视频",
+        "灵巧操作数据标注",
+        "世界模型"
+      ],
+      "sections": {
+        "background": "从人类第一人称视频规模化获取灵巧操作数据，关键是把原始 RGB 转成逐帧对齐的监督：双手和头戴相机的度量三维姿态，以及同一时间轴上的分手机器人动作语言。现有流程把独立检测器、SLAM、深度估计器和视觉语言模型串起来，遮挡导致的漏检、尺度漂移和跨模态不同步会逐级累积，且多模型推理成本高。",
+        "conclusion": "Anneal 在 ARCTIC、HOT3D、EgoStandard 上分别取得 1.000 / 0.992 / 1.000 的手部帧准确率、15.33 / 15.22 / 9.19 mm 的 MP-p，以及原生度量相机轨迹（弧长比 0.941 / 0.987，配合轻量 KLT 光束法平差后平移 RPE 为 14.4 和 13.3 mm）。在 AnnealBench 上总体得分 69.33，比未适配的 Cosmos 3 高 7.47，与 GPT-6.3 Astra 的 72.39 接近，转换精度最高 0.820。训练数据扩至 20,000 小时时，腕部误差下降 61%（57.9 至 22.5 mm），手指误差下降 48%（12.7 至 6.6 mm），呈对数线性且未饱和。",
+        "method": "输入是单目或同步立体 RGB 视频片段，以及相机内参。Anneal 冻结 15.2B 参数的 Cosmos 3 混合 Transformer 世界模型，只做参数高效适配；生成塔在相机内参条件下回归连续三维手部骨架和度量相机运动，理解塔输出不带时间戳的宏观活动，并穿插双手各自的时间线。整个片段一次前向完成，借助确定性单次前向动作读出，单 GPU 上每 16 秒片段耗时 6.7 秒；双向时间上下文和预训练世界先验提供隐式补全，无需手部检测器即可应对遮挡。已验证的改进来自统一适配：相对未适配的 Cosmos 3，AnnealBench 总体得分提升 7.47，且训练数据从较小规模扩至 20,000 小时时误差持续对数线性下降。",
+        "takeaways": "若要把人类第一人称操作视频批量转成机器人训练数据，Anneal 这类统一标注器可减少多模型串联带来的漏检和不同步，适合数据采集流水线中的离线标注环节。它需要单目或同步立体 RGB 视频和相机内参，单 GPU 上每 16 秒片段约 6.7 秒，适合规模化处理。实测结论限于 ARCTIC、HOT3D、EgoStandard 和 AnnealBench 的设定；要用于真机部署，还需验证标注出的手部姿态与动作语言在真实机器人上能否稳定驱动灵巧操作，以及遮挡、快速运动和不同相机配置下的表现。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Anneal：用单一世界模型从第一人称视频中提取手部姿态、相机轨迹与动作语言",
+          "summary": "将人类第一人称视频转化为机器人灵巧操作训练数据，需要逐帧对齐的监督信号：双手与头戴相机的度量三维姿态，以及同一时间轴上的分手机器人动作语言。现有方案串联独立检测器、同步定位与建图（SLAM）、深度估计器和视觉语言模型（VLM），会叠加遮挡漏检、尺度漂移与跨模态不同步。Anneal 通过参数高效适配单个冻结的 Cosmos 3 混合 Transformer（MoT）世界模型，一次前向同时预测动作语言、双手三维姿态和度量头戴相机轨迹，支持单目与同步立体 RGB 输入。在 ARCTIC、HOT3D 和 EgoStandard 上，手部帧准确率为 1.000 / 0.992 / 1.000，惩罚三维姿态误差（MP-p）为 15.33 / 15.22 / 9.19 mm，并输出原生度量相机轨迹（弧长比 0.941 / 0.987；配合轻量 KLT 光束法平差后平移 RPE 为 14.4 和 13.3 mm）。新提出的 AnnealBench（49 段第一人称操作片段）上总体得分 69.33，比未适配的 Cosmos 3 高 7.47，接近 GPT-6.3 Astra 的 72.39，转换精度最高 0.820。训练数据扩至 20,000 小时时，腕部误差下降 61%（57.9 至 22.5 mm），手指误差下降 48%（12.7 至 6.6 mm），呈对数线性且未饱和。",
+          "lede": "Anneal 用单个冻结的 Cosmos 3 世界模型，一次前向从第一人称视频同时输出双手三维姿态、度量相机轨迹和分手机器人动作语言，替代多模型串联标注流程。",
+          "tags": [
+            "第一人称视频",
+            "灵巧操作数据标注",
+            "世界模型"
+          ],
+          "sections": {
+            "background": "从人类第一人称视频规模化获取灵巧操作数据，关键是把原始 RGB 转成逐帧对齐的监督：双手和头戴相机的度量三维姿态，以及同一时间轴上的分手机器人动作语言。现有流程把独立检测器、SLAM、深度估计器和视觉语言模型串起来，遮挡导致的漏检、尺度漂移和跨模态不同步会逐级累积，且多模型推理成本高。",
+            "conclusion": "Anneal 在 ARCTIC、HOT3D、EgoStandard 上分别取得 1.000 / 0.992 / 1.000 的手部帧准确率、15.33 / 15.22 / 9.19 mm 的 MP-p，以及原生度量相机轨迹（弧长比 0.941 / 0.987，配合轻量 KLT 光束法平差后平移 RPE 为 14.4 和 13.3 mm）。在 AnnealBench 上总体得分 69.33，比未适配的 Cosmos 3 高 7.47，与 GPT-6.3 Astra 的 72.39 接近，转换精度最高 0.820。训练数据扩至 20,000 小时时，腕部误差下降 61%（57.9 至 22.5 mm），手指误差下降 48%（12.7 至 6.6 mm），呈对数线性且未饱和。",
+            "method": "输入是单目或同步立体 RGB 视频片段，以及相机内参。Anneal 冻结 15.2B 参数的 Cosmos 3 混合 Transformer 世界模型，只做参数高效适配；生成塔在相机内参条件下回归连续三维手部骨架和度量相机运动，理解塔输出不带时间戳的宏观活动，并穿插双手各自的时间线。整个片段一次前向完成，借助确定性单次前向动作读出，单 GPU 上每 16 秒片段耗时 6.7 秒；双向时间上下文和预训练世界先验提供隐式补全，无需手部检测器即可应对遮挡。已验证的改进来自统一适配：相对未适配的 Cosmos 3，AnnealBench 总体得分提升 7.47，且训练数据从较小规模扩至 20,000 小时时误差持续对数线性下降。",
+            "takeaways": "若要把人类第一人称操作视频批量转成机器人训练数据，Anneal 这类统一标注器可减少多模型串联带来的漏检和不同步，适合数据采集流水线中的离线标注环节。它需要单目或同步立体 RGB 视频和相机内参，单 GPU 上每 16 秒片段约 6.7 秒，适合规模化处理。实测结论限于 ARCTIC、HOT3D、EgoStandard 和 AnnealBench 的设定；要用于真机部署，还需验证标注出的手部姿态与动作语言在真实机器人上能否稳定驱动灵巧操作，以及遮挡、快速运动和不同相机配置下的表现。"
+          }
+        },
+        "en": {
+          "title": "Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video",
+          "summary": "Scaling dexterous robot manipulation from human egocentric video requires converting raw RGB recordings into frame-aligned supervision: metric 3D poses for both hands and the head camera, paired with per-hand action language on the same timeline. Existing multi-model pipelines chain independent detectors, SLAM, depth estimators, and VLMs that compound occlusion dropouts, scale drift, and cross-modal desynchronization. Anneal adapts a single frozen Cosmos 3 Mixture-of-Transformers (MoT) world model with parameter-efficient tuning to predict action language, bimanual 3D hand pose, and metric head-camera trajectory at once across monocular and synchronized stereo RGB streams. Processing a clip in one pass amortizes the 15.2B backbone to 6.7 s per 16-second clip on one GPU via deterministic single-forward action readout, while bidirectional temporal context and pretrained world priors provide implicit infilling against occlusion without any hand detector. On ARCTIC, HOT3D, and EgoStandard, Anneal achieves 1.000 / 0.992 / 1.000 hand frame accuracy, 15.33 / 15.22 / 9.19 mm penalized 3D pose error (MP-p), and native metric camera trajectories (0.941 / 0.987 arc-length ratio; 14.4 and 13.3 mm translation RPE with lightweight KLT bundle adjustment). On the new AnnealBench (49 egocentric manipulation clips), Anneal scores 69.33 overall, +7.47 over unadapted Cosmos 3 and comparable to GPT-6.3 Astra at 72.39, with top transition precision of 0.820. Scaling training data to 20,000 hours cuts wrist error by 61% (57.9 to 22.5 mm) and finger error by 48% (12.7 to 6.6 mm) log-linearly without saturation.",
+          "lede": "Anneal uses a single frozen Cosmos 3 world model to output bimanual 3D hand pose, metric camera trajectory, and per-hand action language from egocentric video in one forward pass, replacing chained multi-model annotation pipelines.",
+          "tags": [
+            "egocentric video",
+            "dexterous manipulation data annotation",
+            "world model"
+          ],
+          "sections": {
+            "background": "Scaling dexterous manipulation data from human egocentric video requires turning raw RGB into frame-aligned supervision: metric 3D poses of both hands and the head camera, plus per-hand action language on the same timeline. Existing pipelines chain independent detectors, SLAM, depth estimators, and vision-language models, so occlusion dropouts, scale drift, and cross-modal desynchronization compound, and multi-model inference is costly.",
+            "conclusion": "On ARCTIC, HOT3D, and EgoStandard, Anneal reaches 1.000 / 0.992 / 1.000 hand frame accuracy, 15.33 / 15.22 / 9.19 mm MP-p, and native metric camera trajectories (0.941 / 0.987 arc-length ratio; 14.4 and 13.3 mm translation RPE with lightweight KLT bundle adjustment). On AnnealBench it scores 69.33 overall, +7.47 over unadapted Cosmos 3 and close to GPT-6.3 Astra at 72.39, with top transition precision of 0.820. Scaling training data to 20,000 hours cuts wrist error by 61% (57.9 to 22.5 mm) and finger error by 48% (12.7 to 6.6 mm) log-linearly without saturation.",
+            "method": "The input is a monocular or synchronized stereo RGB clip together with camera intrinsics. Anneal freezes the 15.2B-parameter Cosmos 3 Mixture-of-Transformers world model and applies parameter-efficient adaptation; the generation tower regresses continuous 3D hand skeletons and metric camera motion conditioned on intrinsics, while the understanding tower emits untimed macro activities interleaved with dual-slot per-hand timelines. A clip is processed in one pass, with deterministic single-forward action readout amortizing the backbone to 6.7 s per 16-second clip on one GPU; bidirectional temporal context and pretrained world priors provide implicit infilling against occlusion without a hand detector. The verified gains come from this unified adaptation: +7.47 overall on AnnealBench over unadapted Cosmos 3, and log-linear error reduction as training data scales to 20,000 hours.",
+            "takeaways": "For batch-converting human egocentric manipulation video into robot training data, a unified annotator like Anneal can reduce the dropouts and desynchronization of chained multi-model pipelines and fits an offline annotation stage. It requires monocular or synchronized stereo RGB video and camera intrinsics, and runs at about 6.7 s per 16-second clip on one GPU, which suits large-scale processing. The reported results are limited to the ARCTIC, HOT3D, EgoStandard, and AnnealBench settings; before real-robot deployment, one must verify that the annotated hand poses and action language reliably drive dexterous manipulation on actual hardware, and how the system behaves under occlusion, fast motion, and different camera configurations."
+          }
+        }
+      },
+      "id": "2612.24835",
+      "original_title": "Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video",
+      "original_summary": "Scaling dexterous robot manipulation from human egocentric video requires converting raw RGB recordings into frame-aligned supervision: metric 3D poses for both hands and the head camera, paired with per-hand action language on the same timeline. Existing multi-model pipelines chain independent detectors, SLAM, depth estimators, and VLMs that compound occlusion dropouts, scale drift, and cross-modal desynchronization. We present Anneal, a unified egocentric video annotator built by parameter-efficient adaptation of a single frozen Cosmos 3 Mixture-of-Transformers (MoT) world model to predict action language, bimanual 3D hand pose, and metric head-camera trajectory at once across monocular and synchronized stereo RGB streams. Processing a video clip at a time in one pass amortizes the 15.2B backbone into 6.7 s per 16-second clip on one GPU via deterministic single-forward action readout, while bidirectional temporal context and pretrained world priors provide implicit infilling against occlusion without any hand detector. The generation tower regresses continuous 3D hand skeletons and metric camera motion with camera-intrinsics conditioning; the understanding tower emits untimed macro activities interleaved with dual-slot per-hand timelines. Across ARCTIC, HOT3D, and EgoStandard, Anneal achieves 1.000 / 0.992 / 1.000 hand frame accuracy, 15.33 / 15.22 / 9.19 mm penalized 3D pose error (MP-p), and native metric camera trajectories (0.941 / 0.987 arc-length ratio; 14.4 and 13.3 mm translation RPE with lightweight KLT bundle adjustment). We introduce AnnealBench (49 egocentric manipulation clips), where Anneal scores 69.33 overall (+7.47 over unadapted Cosmos 3, comparable to GPT-6.3 Astra at 72.39, with top 0.820 transition precision). Scaling training data to 20,000 hours cuts wrist error by 61% (57.9 to 22.5 mm) and finger error by 48% (12.7 to 6.6 mm) log-linearly without saturation.",
+      "url": "https://arxiv.org/abs/2612.24835v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-15T16:37:56+00:00",
+      "authors": [
+        "Pingxin Ku",
+        "Runze Lv",
+        "Siyuan Chen",
+        "Jiahong Zhang",
+        "Irvine Lu",
+        "Xinlei Yi"
+      ],
+      "score": 4,
+      "versioned_id": "2612.24835v1",
+      "figure": {
+        "path": "./data/2026-12-18/figures/2612.24835.webp",
+        "caption": "Figure 4: Qualitative comparison on in-the-wild egocentric video (Anneal in red, baseline in white). Across uncontrolled factory, food-counter, and checkout footage, whole-clip world-model modeling avoids three signature failure modes of existing hand estimators: (a) missing an occluded wearer hand while hallucinating hands onto foreground fabric (vs. MINT), (b) hallucinating a spurious hand onto cluttered dark cookware (vs. WiLoR), and (c) latching onto a bystander’s hands across a counter (vs. WiLoR)."
+      },
+      "attention": {
+        "hf_upvotes": 13,
+        "hf_comments": 2
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.24835"
+    },
+    {
+      "title": "从状态到状态转移：重新审视世界-动作模型中的表征对齐",
+      "summary": "世界-动作模型（WAM）通过改造预训练视频生成器来支持机器人操作，但像素级未来预测会把动作引起的视觉变化与无关的场景外观纠缠在一起，使控制策略在视觉分布偏移下变得脆弱。将策略与未来静态表征（如语义或几何特征）对齐可提供另一种监督来源，但这些表征仍可能保留无关背景信息。我们提出 DRAWAM，通过动态表征对齐将物理动力学与视觉外观解耦。DRAWAM 使用可学习的动作查询来预测由预训练统一潜在动作模型（UniLAM）提供的潜在动作目标。UniLAM 将语义与几何状态转移整合到单一潜在动作空间中进行对齐，为策略提供全面且稳健的动态引导。实验表明，DRAWAM 在标准 LIBERO 基准上取得强分布内性能，并在 LIBERO-Plus 与真实机器人部署中展现出稳健的零样本分布外泛化能力。具体而言，DRAWAM 在 LIBERO-Plus 上达到 83.7% 的平均成功率，较 Fast-WAM-Joint 基线提升 9.7%。代码将发布。",
+      "lede": "DRAWAM 不再让策略预测未来像素画面，而是对齐动作引起的语义与几何状态转移，在 LIBERO-Plus 上达到 83.7% 平均成功率，较 Fast-WAM-Joint 提升 9.7 个百分点。",
+      "tags": [
+        "世界-动作模型",
+        "机器人操作",
+        "表征对齐"
+      ],
+      "sections": {
+        "background": "世界-动作模型（WAM）把预训练视频生成器改造成机器人操作策略，但这类方法通常以像素级未来画面作为监督。像素预测会把动作引起的视觉变化与光照、纹理、背景等与动作无关的场景外观混在一起，导致策略在视觉分布发生偏移时容易失效。用未来静态表征（如语义或几何特征）对齐策略是另一种监督思路，但这些表征本身仍可能携带无关背景信息，因此需要一种只关注动作所引起变化的监督信号。",
+        "conclusion": "DRAWAM 在标准 LIBERO 基准上取得强分布内性能，并在 LIBERO-Plus 与真实机器人部署中表现出稳健的零样本分布外泛化。在 LIBERO-Plus 上，DRAWAM 的平均成功率为 83.7%，比 Fast-WAM-Joint 基线高 9.7 个百分点。这些结果说明，以动作引起的状态转移而非静态画面作为对齐目标，有助于提升策略对视觉分布偏移的鲁棒性；结论限定在材料报告的 LIBERO、LIBERO-Plus 与真实机器人设定内。",
+        "method": "DRAWAM 的输入是当前观测与任务信息，输出是用于控制机器人的动作。它使用可学习的动作查询，预测由预训练统一潜在动作模型（UniLAM）提供的潜在动作目标，而不是直接预测未来像素画面。UniLAM 将语义与几何两类状态转移整合进同一个潜在动作空间，使对齐信号同时覆盖“发生了什么变化”和“变化在空间上如何发生”。已验证的改进来自这种动态表征对齐：策略学习的是动作引起的状态转移，而非与动作无关的场景外观，因此在视觉分布偏移下更稳健。",
+        "takeaways": "在需要跨光照、纹理或背景变化的机器人操作场景中，若已有预训练视频生成器与 UniLAM 这类潜在动作模型，DRAWAM 的动态表征对齐可作为提升策略鲁棒性的训练方案。落地需要机器人平台、操作任务数据以及可用的预训练模型，并需在目标场景中验证零样本分布外泛化。材料已在 LIBERO-Plus 与真实机器人部署中报告结果，但距离大规模真机部署仍需补充更多任务、硬件与安全约束下的验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "从状态到状态转移：重新审视世界-动作模型中的表征对齐",
+          "summary": "世界-动作模型（WAM）通过改造预训练视频生成器来支持机器人操作，但像素级未来预测会把动作引起的视觉变化与无关的场景外观纠缠在一起，使控制策略在视觉分布偏移下变得脆弱。将策略与未来静态表征（如语义或几何特征）对齐可提供另一种监督来源，但这些表征仍可能保留无关背景信息。我们提出 DRAWAM，通过动态表征对齐将物理动力学与视觉外观解耦。DRAWAM 使用可学习的动作查询来预测由预训练统一潜在动作模型（UniLAM）提供的潜在动作目标。UniLAM 将语义与几何状态转移整合到单一潜在动作空间中进行对齐，为策略提供全面且稳健的动态引导。实验表明，DRAWAM 在标准 LIBERO 基准上取得强分布内性能，并在 LIBERO-Plus 与真实机器人部署中展现出稳健的零样本分布外泛化能力。具体而言，DRAWAM 在 LIBERO-Plus 上达到 83.7% 的平均成功率，较 Fast-WAM-Joint 基线提升 9.7%。代码将发布。",
+          "lede": "DRAWAM 不再让策略预测未来像素画面，而是对齐动作引起的语义与几何状态转移，在 LIBERO-Plus 上达到 83.7% 平均成功率，较 Fast-WAM-Joint 提升 9.7 个百分点。",
+          "tags": [
+            "世界-动作模型",
+            "机器人操作",
+            "表征对齐"
+          ],
+          "sections": {
+            "background": "世界-动作模型（WAM）把预训练视频生成器改造成机器人操作策略，但这类方法通常以像素级未来画面作为监督。像素预测会把动作引起的视觉变化与光照、纹理、背景等与动作无关的场景外观混在一起，导致策略在视觉分布发生偏移时容易失效。用未来静态表征（如语义或几何特征）对齐策略是另一种监督思路，但这些表征本身仍可能携带无关背景信息，因此需要一种只关注动作所引起变化的监督信号。",
+            "conclusion": "DRAWAM 在标准 LIBERO 基准上取得强分布内性能，并在 LIBERO-Plus 与真实机器人部署中表现出稳健的零样本分布外泛化。在 LIBERO-Plus 上，DRAWAM 的平均成功率为 83.7%，比 Fast-WAM-Joint 基线高 9.7 个百分点。这些结果说明，以动作引起的状态转移而非静态画面作为对齐目标，有助于提升策略对视觉分布偏移的鲁棒性；结论限定在材料报告的 LIBERO、LIBERO-Plus 与真实机器人设定内。",
+            "method": "DRAWAM 的输入是当前观测与任务信息，输出是用于控制机器人的动作。它使用可学习的动作查询，预测由预训练统一潜在动作模型（UniLAM）提供的潜在动作目标，而不是直接预测未来像素画面。UniLAM 将语义与几何两类状态转移整合进同一个潜在动作空间，使对齐信号同时覆盖“发生了什么变化”和“变化在空间上如何发生”。已验证的改进来自这种动态表征对齐：策略学习的是动作引起的状态转移，而非与动作无关的场景外观，因此在视觉分布偏移下更稳健。",
+            "takeaways": "在需要跨光照、纹理或背景变化的机器人操作场景中，若已有预训练视频生成器与 UniLAM 这类潜在动作模型，DRAWAM 的动态表征对齐可作为提升策略鲁棒性的训练方案。落地需要机器人平台、操作任务数据以及可用的预训练模型，并需在目标场景中验证零样本分布外泛化。材料已在 LIBERO-Plus 与真实机器人部署中报告结果，但距离大规模真机部署仍需补充更多任务、硬件与安全约束下的验证。"
+          }
+        },
+        "en": {
+          "title": "From States to Transitions: Revisiting Representation Alignment in World-Action Models",
+          "summary": "World-Action Models (WAMs) adapt pretrained video generators for robot manipulation, but pixel-level future prediction entangles action-induced visual changes with scene appearances unrelated to the action, making control brittle under visual distribution shifts. Aligning policies with future static representations, such as semantic or geometric features, offers an alternative source of supervision, but these representations may still retain irrelevant background information. We propose DRAWAM, which disentangles physical dynamics from visual appearance through Dynamic Representation Alignment. DRAWAM uses learnable action queries to predict latent action targets provided by a pretrained Unified Latent Action Model (UniLAM). UniLAM integrates semantic and geometric transitions into a single latent action space for alignment, providing the policy with comprehensive and robust dynamic guidance. Experiments show that DRAWAM achieves strong in-distribution performance on the standard LIBERO benchmark and robust zero-shot OOD generalization on LIBERO-Plus and real-world robot deployments. In particular, DRAWAM attains an 83.7% average success rate on LIBERO-Plus, improving over the Fast-WAM-Joint baseline by 9.7%. Code will be released.",
+          "lede": "DRAWAM aligns policies to action-induced semantic and geometric state transitions instead of future pixel frames, reaching an 83.7% average success rate on LIBERO-Plus, 9.7 percentage points above Fast-WAM-Joint.",
+          "tags": [
+            "World-Action Models",
+            "Robot Manipulation",
+            "Representation Alignment"
+          ],
+          "sections": {
+            "background": "World-Action Models (WAMs) adapt pretrained video generators into robot manipulation policies, but these methods typically supervise policies with pixel-level future frames. Pixel prediction entangles action-induced visual changes with scene appearance unrelated to the action, such as lighting, texture, and background, so policies become brittle when the visual distribution shifts. Aligning policies with future static representations, such as semantic or geometric features, is an alternative supervision source, but these representations may still carry irrelevant background information. A supervision signal that focuses only on action-induced change is therefore needed.",
+            "conclusion": "DRAWAM achieves strong in-distribution performance on the standard LIBERO benchmark and robust zero-shot out-of-distribution generalization on LIBERO-Plus and real-world robot deployments. On LIBERO-Plus, DRAWAM attains an 83.7% average success rate, 9.7 percentage points above the Fast-WAM-Joint baseline. These results indicate that aligning to action-induced state transitions rather than static frames helps policies remain robust under visual distribution shifts; the conclusion is limited to the LIBERO, LIBERO-Plus, and real-robot settings reported in the material.",
+            "method": "DRAWAM takes the current observation and task information as input and outputs actions for controlling the robot. It uses learnable action queries to predict latent action targets provided by a pretrained Unified Latent Action Model (UniLAM), rather than directly predicting future pixel frames. UniLAM integrates semantic and geometric state transitions into a single latent action space, so the alignment signal covers both what changed and how the change unfolds spatially. The validated improvement comes from this dynamic representation alignment: the policy learns action-induced state transitions instead of scene appearance unrelated to the action, making it more robust under visual distribution shifts.",
+            "takeaways": "For robot manipulation scenarios that must tolerate changes in lighting, texture, or background, DRAWAM's dynamic representation alignment can serve as a training scheme to improve policy robustness when a pretrained video generator and a latent action model such as UniLAM are available. Deployment requires a robot platform, manipulation task data, and the pretrained models, plus validation of zero-shot out-of-distribution generalization in the target scene. The material reports results on LIBERO-Plus and real-world robot deployments, but broader real-robot deployment still needs validation across more tasks, hardware, and safety constraints."
+          }
+        }
+      },
+      "id": "2612.24271",
+      "original_title": "From States to Transitions: Revisiting Representation Alignment in World-Action Models",
+      "original_summary": "World-Action Models (WAMs) adapt pretrained video generators for robot manipulation, but pixel-level future prediction entangles action-induced visual changes with scene appearances unrelated to the action, making control brittle under visual distribution shifts. Aligning policies with future static representation, such as semantic or geometric features, offers an alternative source of supervision, but these representations may still retain irrelevant background information. We propose DRAWAM, which disentangles physical dynamics from visual appearance through Dynamic Representation Alignment. DRAWAM uses learnable action queries to predict latent action targets provided by a pretrained Unified Latent Action Model (UniLAM). UniLAM integrates semantic and geometric transitions into a single latent action space for alignment, providing the policy with comprehensive and robust dynamic guidance. Experiments show that DRAWAM achieves strong in-distribution performance on the standard LIBERO benchmark and robust zero-shot OOD generalization on LIBERO-Plus and real-world robot deployments. In particular, DRAWAM attains an 83.7% average success rate on LIBERO-Plus, improving over the Fast-WAM-Joint baseline by 9.7%. Code will be released.",
+      "url": "https://arxiv.org/abs/2612.24271v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-15T11:30:02+00:00",
+      "authors": [
+        "Zhihao Xie",
+        "Yuanhao Wang",
+        "Jingxin Wang",
+        "Yuxin Cheng",
+        "Ziyang Ye",
+        "Haobo Li",
+        "Yanzhe Wu",
+        "Boyao Han",
+        "Evelyn Zhang",
+        "Junchao Huang",
+        "Junfeng Wu",
+        "Xinting Hu",
+        "Li Jiang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.24271v1",
+      "figure": {
+        "path": "./data/2026-12-18/figures/2612.24271.webp",
+        "caption": "Figure 4: Real-world rollouts under lighting shifts and texture shifts."
+      },
+      "attention": {
+        "hf_upvotes": 9,
+        "hf_comments": 2
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.24271"
+    }
+  ]
+}
