@@ -1,0 +1,640 @@
+{
+  "date": "2026-12-19",
+  "total_scanned": 96,
+  "total_new": 96,
+  "total_unique": 96,
+  "paper_target_date": "2026-12-16",
+  "paper_source_date": "2026-12-16",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 96,
+  "qualified_count": 96,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Narcissus：面向仿真到现实智能体演化的任意视频、任意机器人真实到仿真框架",
+      "summary": "视觉上逼真的真实到仿真回放并不能保证控制器在物理硬件上存活。对具身智能体而言，数字孪生的价值在于服务“真实到仿真、再仿真到现实”的闭环：让智能体在接近真实硬件的特性下练习，部署到机器人上，再用真实日志改进孪生体。我们提出 Narcissus，一个面向仿真到现实智能体演化的开源框架，支持任意视频、任意机器人的真实到仿真。它从普通机器人视频和已知机器人几何出发（有联合或深度日志时一并使用），将快速物理与离线路径追踪相机光学解耦，在一个无焊接摩擦求解器中统一刚体与弹性毛绒、线缆和薄片，并将可配置的硬件压力测试套件、自主恢复与真实反馈校准相结合。在多种桌面、双臂、移动和人形机器人上，Narcissus 构建出忠实的孪生体：盲测视觉语言裁判区分真实帧与渲染帧的准确率接近随机水平，未经修改的 π0.5 策略可零样本运行，配备测试框架的编码智能体通过了基础模型单独无法通过的物理与视觉检查。在我们的双臂 YAM 工作站上，由失败驱动的规则演化在仿真中无需权重更新即可完成整板拼图装配；在单个物理马赛克上校准一次后，可原样迁移到五种未见布局，实现零安全停机、零人工重置，而零样本和单样本真实到仿真基线在硬件上失败。",
+      "lede": "Narcissus 是一个开源的真实到仿真框架，支持任意视频和任意机器人，目标是让具身智能体在仿真中练习、部署到真机，再用真实日志改进数字孪生。",
+      "tags": [
+        "机器人学",
+        "计算机视觉",
+        "真实到仿真"
+      ],
+      "sections": {
+        "background": "真实到仿真回放即使视觉上逼真，也不代表控制器能在物理硬件上稳定运行。具身智能体需要的是能反映真实硬件特性的数字孪生，并形成“真实到仿真、仿真到现实、再用真实日志改进孪生体”的闭环。现有方法往往只追求渲染相似度，缺少对硬件压力、失败恢复和真实反馈校准的系统支持。",
+        "conclusion": "Narcissus 在桌面、双臂、移动和人形机器人上构建了忠实孪生体：盲测视觉语言裁判区分真实帧与渲染帧的准确率接近随机水平，未经修改的 π0.5 策略可零样本运行，配备测试框架的编码智能体通过了基础模型单独无法通过的物理与视觉检查。在双臂 YAM 工作站上，失败驱动的规则演化在仿真中无需权重更新即可完成整板拼图装配；在单个物理马赛克上校准一次后，可原样迁移到五种未见布局，实现零安全停机、零人工重置，而零样本和单样本真实到仿真基线在硬件上失败。",
+        "method": "输入是普通机器人视频和已知机器人几何，有联合或深度日志时一并使用。框架将快速物理仿真与离线路径追踪相机光学解耦，使物理计算保持高效、视觉渲染保持逼真。核心求解器在一个无焊接摩擦求解器中统一刚体与弹性毛绒、线缆和薄片等可变形物体。框架还提供可配置的硬件压力测试套件、自主恢复机制和真实反馈校准，用于暴露硬件特性并修正孪生体。已验证的改进来自失败驱动的规则演化与单次物理校准后的跨布局迁移，而非权重更新。",
+        "takeaways": "若具备普通机器人视频、已知几何以及可选的联合或深度日志，Narcissus 可用于桌面装配、双臂操作、移动机器人和人形机器人的仿真训练与策略验证。在双臂 YAM 工作站这类场景中，单次物理校准后迁移到未见布局的实测结果，为减少真机调试和人工重置提供了条件性依据。距离更广泛的真机部署，仍需验证在更多机器人形态、更多硬件故障模式和更长运行时间下的校准稳定性与安全边界。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Narcissus：面向仿真到现实智能体演化的任意视频、任意机器人真实到仿真框架",
+          "summary": "视觉上逼真的真实到仿真回放并不能保证控制器在物理硬件上存活。对具身智能体而言，数字孪生的价值在于服务“真实到仿真、再仿真到现实”的闭环：让智能体在接近真实硬件的特性下练习，部署到机器人上，再用真实日志改进孪生体。我们提出 Narcissus，一个面向仿真到现实智能体演化的开源框架，支持任意视频、任意机器人的真实到仿真。它从普通机器人视频和已知机器人几何出发（有联合或深度日志时一并使用），将快速物理与离线路径追踪相机光学解耦，在一个无焊接摩擦求解器中统一刚体与弹性毛绒、线缆和薄片，并将可配置的硬件压力测试套件、自主恢复与真实反馈校准相结合。在多种桌面、双臂、移动和人形机器人上，Narcissus 构建出忠实的孪生体：盲测视觉语言裁判区分真实帧与渲染帧的准确率接近随机水平，未经修改的 π0.5 策略可零样本运行，配备测试框架的编码智能体通过了基础模型单独无法通过的物理与视觉检查。在我们的双臂 YAM 工作站上，由失败驱动的规则演化在仿真中无需权重更新即可完成整板拼图装配；在单个物理马赛克上校准一次后，可原样迁移到五种未见布局，实现零安全停机、零人工重置，而零样本和单样本真实到仿真基线在硬件上失败。",
+          "lede": "Narcissus 是一个开源的真实到仿真框架，支持任意视频和任意机器人，目标是让具身智能体在仿真中练习、部署到真机，再用真实日志改进数字孪生。",
+          "tags": [
+            "机器人学",
+            "计算机视觉",
+            "真实到仿真"
+          ],
+          "sections": {
+            "background": "真实到仿真回放即使视觉上逼真，也不代表控制器能在物理硬件上稳定运行。具身智能体需要的是能反映真实硬件特性的数字孪生，并形成“真实到仿真、仿真到现实、再用真实日志改进孪生体”的闭环。现有方法往往只追求渲染相似度，缺少对硬件压力、失败恢复和真实反馈校准的系统支持。",
+            "conclusion": "Narcissus 在桌面、双臂、移动和人形机器人上构建了忠实孪生体：盲测视觉语言裁判区分真实帧与渲染帧的准确率接近随机水平，未经修改的 π0.5 策略可零样本运行，配备测试框架的编码智能体通过了基础模型单独无法通过的物理与视觉检查。在双臂 YAM 工作站上，失败驱动的规则演化在仿真中无需权重更新即可完成整板拼图装配；在单个物理马赛克上校准一次后，可原样迁移到五种未见布局，实现零安全停机、零人工重置，而零样本和单样本真实到仿真基线在硬件上失败。",
+            "method": "输入是普通机器人视频和已知机器人几何，有联合或深度日志时一并使用。框架将快速物理仿真与离线路径追踪相机光学解耦，使物理计算保持高效、视觉渲染保持逼真。核心求解器在一个无焊接摩擦求解器中统一刚体与弹性毛绒、线缆和薄片等可变形物体。框架还提供可配置的硬件压力测试套件、自主恢复机制和真实反馈校准，用于暴露硬件特性并修正孪生体。已验证的改进来自失败驱动的规则演化与单次物理校准后的跨布局迁移，而非权重更新。",
+            "takeaways": "若具备普通机器人视频、已知几何以及可选的联合或深度日志，Narcissus 可用于桌面装配、双臂操作、移动机器人和人形机器人的仿真训练与策略验证。在双臂 YAM 工作站这类场景中，单次物理校准后迁移到未见布局的实测结果，为减少真机调试和人工重置提供了条件性依据。距离更广泛的真机部署，仍需验证在更多机器人形态、更多硬件故障模式和更长运行时间下的校准稳定性与安全边界。"
+          }
+        },
+        "en": {
+          "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+          "summary": "A visually convincing real-to-sim replay does not guarantee that a controller will survive on physical hardware. For embodied agents, a digital twin pays off when it serves real-to-sim for sim-to-real: letting agents practice under realistic hardware quirks, deploy to the robot, and use real logs to refine the twin. We present Narcissus, an open-source framework for any-video, any-robot real-to-sim built for sim-to-real agent evolution. From ordinary robot video and known robot geometry (with joint or depth logs when available), Narcissus decouples fast physics from offline path-traced camera optics, unifies rigid bodies with elastic plush, cables, and thin sheets in one weld-free friction solver, and pairs a configurable hardware stress suite and autonomous recovery with real-feedback calibration. Across diverse tabletop, bimanual, mobile, and humanoid robots, Narcissus builds faithful twins where blind vision-language judges classify real and rendered frames near chance, an unmodified π0.5 policy runs zero-shot, and a harness-equipped coding agent passes physics and visual checks that the base model fails unaided. On our bimanual YAM workstation, failure-driven rule evolution solves full-board tile assembly in simulation without weight updates, and calibrating once on a single physical mosaic transfers unmodified to five unseen layouts with zero safety halts or human resets, while zero-shot and one-shot real-to-sim baselines fail on hardware.",
+          "lede": "Narcissus is an open-source real-to-sim framework for any video and any robot, aimed at letting embodied agents practice in simulation, deploy to real hardware, and refine the digital twin with real logs.",
+          "tags": [
+            "Robotics",
+            "Computer Vision",
+            "Real-to-Sim"
+          ],
+          "sections": {
+            "background": "A visually convincing real-to-sim replay does not guarantee that a controller will survive on physical hardware. Embodied agents need a digital twin that reflects real hardware quirks and supports a closed loop of real-to-sim, sim-to-real, and refinement from real logs. Existing approaches often chase rendering similarity while lacking systematic support for hardware stress, failure recovery, and real-feedback calibration.",
+            "conclusion": "Narcissus builds faithful twins across tabletop, bimanual, mobile, and humanoid robots: blind vision-language judges classify real and rendered frames near chance, an unmodified π0.5 policy runs zero-shot, and a harness-equipped coding agent passes physics and visual checks that the base model fails unaided. On the bimanual YAM workstation, failure-driven rule evolution solves full-board tile assembly in simulation without weight updates; calibrating once on a single physical mosaic transfers unmodified to five unseen layouts with zero safety halts or human resets, while zero-shot and one-shot real-to-sim baselines fail on hardware.",
+            "method": "The input is ordinary robot video and known robot geometry, with joint or depth logs used when available. The framework decouples fast physics from offline path-traced camera optics so that physics stays efficient while rendering stays faithful. A core solver unifies rigid bodies with elastic plush, cables, and thin sheets in one weld-free friction solver. The framework also provides a configurable hardware stress suite, autonomous recovery, and real-feedback calibration to expose hardware quirks and refine the twin. The validated improvements come from failure-driven rule evolution and cross-layout transfer after a single physical calibration, rather than from weight updates.",
+            "takeaways": "Given ordinary robot video, known geometry, and optional joint or depth logs, Narcissus can support simulation training and policy validation for tabletop assembly, bimanual manipulation, mobile robots, and humanoids. In settings such as the bimanual YAM workstation, the measured transfer from a single physical calibration to unseen layouts provides conditional evidence for reducing real-robot debugging and manual resets. Broader real-world deployment still requires validation of calibration stability and safety boundaries across more robot morphologies, more hardware failure modes, and longer runtimes."
+          }
+        }
+      },
+      "id": "2612.26114",
+      "original_title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+      "original_summary": "A visually convincing real-to-sim replay does not guarantee a controller will survive on physical hardware. For embodied agents, a digital twin pays off when it serves real-to-sim for sim-to-real--letting agents practice under realistic hardware quirks, deploy to the robot, and use real logs to refine the twin. We present Narcissus, an open-source framework for any-video, any-robot real-to-sim built for sim-to-real agent evolution. From ordinary robot video and known robot geometry (with joint or depth logs when available), Narcissus decouples fast physics from offline path-traced camera optics, unifies rigid bodies with elastic plush, cables, and thin sheets in one weld-free friction solver, and pairs a configurable hardware stress suite and autonomous recovery with real-feedback calibration. Across diverse tabletop, bimanual, mobile, and humanoid robots, Narcissus builds faithful twins where blind vision-language judges classify real and rendered frames near chance, an unmodified $π_{0.5}$ policy runs zero-shot, and a harness-equipped coding agent passes physics and visual checks that the base model fails unaided. On our bimanual YAM workstation, failure-driven rule evolution solves full-board tile assembly in simulation without weight updates, and calibrating once on a single physical mosaic transfers unmodified to five unseen layouts with zero safety halts or human resets, while zero-shot and one-shot real-to-sim baselines fail on hardware.",
+      "url": "https://arxiv.org/abs/2612.26114v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-16T08:09:37+00:00",
+      "authors": [
+        "Jin Cao",
+        "Wenkun He",
+        "Shixun Huang",
+        "Haonan Ge",
+        "Yunze Liu",
+        "Jing Wang",
+        "Yunong Liu",
+        "Peter Yichen Chen",
+        "Zhen Dong",
+        "Yuke Zhu",
+        "Linxi \"Jim\" Fan",
+        "Song Han",
+        "Han Cai"
+      ],
+      "score": 5,
+      "versioned_id": "2612.26114v1",
+      "figure": null,
+      "code_url": null,
+      "project_url": "https://jin-cao-tma.github.io/narcissus/",
+      "pdf_url": "https://arxiv.org/pdf/2612.26114"
+    },
+    {
+      "title": "Web-VLA：在真实互联网视频上预训练通用视觉-语言-动作模型",
+      "summary": "通用视觉-语言-动作（VLA）模型受限于操作数据的规模与多样性。遥操作、手持设备和精选第一视角录像等机器人对齐数据便于域对齐，但采集成本高、场景覆盖有限；开放互联网视频包含丰富的物体、场景和技能，却多为不受控的第三人称画面，动作监督提取和跨视角、跨本体迁移都很困难。Web-VLA 系统研究以第三人称为主的真实互联网视频能否为 VLA 动作预训练提供有效且互补的监督。作者构建自动化筛选流程，结合由粗到细的操作片段提取、三维手部运动估计、质量过滤和分布重采样，从 150 万小时原始视频中提炼出 8.5 万小时带显式动作监督的预训练数据。在统一的状态-动作空间中，Web-VLA 采用三阶段训练：先在 8.5 万小时互联网语料上做动作预训练，再用开源第一视角人类、真实机器人和仿真轨迹做异构中期训练以衔接物理机器人控制，最后通过智能体引导的递归自我改进（RSI）根据任务反馈优化多源微调混合比例。消融实验表明，即使已有大规模第一视角人类和机器人数据，以第三人称为主的互联网预训练仍能在不同域差距上带来显著互补增益。Web-VLA 在 RoboTwin 2.0 C2R 上取得 76.22% 的平均成功率，在所评估的 VLA 方法中排名第一，并在桌面机械臂和灵巧手平台的真实世界分布外评估中持续优于 π0.5。",
+      "lede": "Web-VLA 从 150 万小时互联网视频中提炼 8.5 万小时带动作监督的数据，验证第三人称视频对 VLA 预训练的互补价值，并在 RoboTwin 2.0 C2R 上取得 76.22% 的平均成功率。",
+      "tags": [
+        "视觉-语言-动作模型",
+        "互联网视频预训练",
+        "机器人操作"
+      ],
+      "sections": {
+        "background": "通用 VLA 模型需要大量、多样的操作数据，但现有机器人对齐数据来源——遥操作、手持采集设备和精选第一视角录像——采集成本高、场景覆盖有限。开放互联网视频虽然包含丰富的物体、场景和技能，却大多是不受控的第三人称画面，从中提取动作监督并完成跨视角、跨本体迁移都很困难。因此，互联网视频能否成为 VLA 动作预训练的有效补充监督，仍是一个需要系统验证的问题。",
+        "conclusion": "Web-VLA 从 150 万小时原始视频中提炼出 8.5 万小时带显式动作监督的预训练数据，并证明以第三人称为主的互联网预训练具有互补价值：即使已有大规模第一视角人类和机器人数据，它仍能在不同域差距上带来显著增益。在 RoboTwin 2.0 C2R 上，Web-VLA 的平均成功率为 76.22%，在所评估的 VLA 方法中排名第一；在桌面机械臂和灵巧手平台的真实世界分布外评估中，它持续优于 π0.5。这些结果支持互联网视频作为 VLA 动作预训练补充监督的有效性，但结论限于材料报告的评测设定。",
+        "method": "输入是 150 万小时原始互联网视频，以及后续用于衔接的开源第一视角人类、真实机器人和仿真轨迹。筛选流程先用由粗到细的方式提取操作片段，再估计三维手部运动以生成动作监督，随后进行质量过滤和分布重采样，得到 8.5 万小时预训练语料。训练在统一的状态-动作空间中进行，分为三阶段：互联网语料上的动作预训练、异构轨迹上的中期训练，以及由智能体引导的递归自我改进（RSI）下游适配。RSI 根据任务反馈优化多源微调混合比例，使模型逐步适应目标任务。消融实验显示，已验证的改进来自第三人称互联网预训练带来的互补监督，而非单一数据源。",
+        "takeaways": "如果能够获得足够规模且经过筛选的互联网操作视频，这类预训练可为桌面机械臂、灵巧手等需要多样化物体和场景泛化的机器人操作任务提供补充监督。落地需要自动化视频筛选与三维手部运动估计流程，以及用于衔接的第一视角人类、真实机器人和仿真轨迹数据。材料已在 RoboTwin 2.0 C2R 和两类真实平台分布外评估中验证效果，但距离广泛真机部署仍需在更多机器人本体、任务和真实环境中验证迁移稳定性与安全性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Web-VLA：在真实互联网视频上预训练通用视觉-语言-动作模型",
+          "summary": "通用视觉-语言-动作（VLA）模型受限于操作数据的规模与多样性。遥操作、手持设备和精选第一视角录像等机器人对齐数据便于域对齐，但采集成本高、场景覆盖有限；开放互联网视频包含丰富的物体、场景和技能，却多为不受控的第三人称画面，动作监督提取和跨视角、跨本体迁移都很困难。Web-VLA 系统研究以第三人称为主的真实互联网视频能否为 VLA 动作预训练提供有效且互补的监督。作者构建自动化筛选流程，结合由粗到细的操作片段提取、三维手部运动估计、质量过滤和分布重采样，从 150 万小时原始视频中提炼出 8.5 万小时带显式动作监督的预训练数据。在统一的状态-动作空间中，Web-VLA 采用三阶段训练：先在 8.5 万小时互联网语料上做动作预训练，再用开源第一视角人类、真实机器人和仿真轨迹做异构中期训练以衔接物理机器人控制，最后通过智能体引导的递归自我改进（RSI）根据任务反馈优化多源微调混合比例。消融实验表明，即使已有大规模第一视角人类和机器人数据，以第三人称为主的互联网预训练仍能在不同域差距上带来显著互补增益。Web-VLA 在 RoboTwin 2.0 C2R 上取得 76.22% 的平均成功率，在所评估的 VLA 方法中排名第一，并在桌面机械臂和灵巧手平台的真实世界分布外评估中持续优于 π0.5。",
+          "lede": "Web-VLA 从 150 万小时互联网视频中提炼 8.5 万小时带动作监督的数据，验证第三人称视频对 VLA 预训练的互补价值，并在 RoboTwin 2.0 C2R 上取得 76.22% 的平均成功率。",
+          "tags": [
+            "视觉-语言-动作模型",
+            "互联网视频预训练",
+            "机器人操作"
+          ],
+          "sections": {
+            "background": "通用 VLA 模型需要大量、多样的操作数据，但现有机器人对齐数据来源——遥操作、手持采集设备和精选第一视角录像——采集成本高、场景覆盖有限。开放互联网视频虽然包含丰富的物体、场景和技能，却大多是不受控的第三人称画面，从中提取动作监督并完成跨视角、跨本体迁移都很困难。因此，互联网视频能否成为 VLA 动作预训练的有效补充监督，仍是一个需要系统验证的问题。",
+            "conclusion": "Web-VLA 从 150 万小时原始视频中提炼出 8.5 万小时带显式动作监督的预训练数据，并证明以第三人称为主的互联网预训练具有互补价值：即使已有大规模第一视角人类和机器人数据，它仍能在不同域差距上带来显著增益。在 RoboTwin 2.0 C2R 上，Web-VLA 的平均成功率为 76.22%，在所评估的 VLA 方法中排名第一；在桌面机械臂和灵巧手平台的真实世界分布外评估中，它持续优于 π0.5。这些结果支持互联网视频作为 VLA 动作预训练补充监督的有效性，但结论限于材料报告的评测设定。",
+            "method": "输入是 150 万小时原始互联网视频，以及后续用于衔接的开源第一视角人类、真实机器人和仿真轨迹。筛选流程先用由粗到细的方式提取操作片段，再估计三维手部运动以生成动作监督，随后进行质量过滤和分布重采样，得到 8.5 万小时预训练语料。训练在统一的状态-动作空间中进行，分为三阶段：互联网语料上的动作预训练、异构轨迹上的中期训练，以及由智能体引导的递归自我改进（RSI）下游适配。RSI 根据任务反馈优化多源微调混合比例，使模型逐步适应目标任务。消融实验显示，已验证的改进来自第三人称互联网预训练带来的互补监督，而非单一数据源。",
+            "takeaways": "如果能够获得足够规模且经过筛选的互联网操作视频，这类预训练可为桌面机械臂、灵巧手等需要多样化物体和场景泛化的机器人操作任务提供补充监督。落地需要自动化视频筛选与三维手部运动估计流程，以及用于衔接的第一视角人类、真实机器人和仿真轨迹数据。材料已在 RoboTwin 2.0 C2R 和两类真实平台分布外评估中验证效果，但距离广泛真机部署仍需在更多机器人本体、任务和真实环境中验证迁移稳定性与安全性。"
+          }
+        },
+        "en": {
+          "title": "Web-VLA: Pretraining Generalist Vision-Language-Action Models on In-the-Wild Internet Videos",
+          "summary": "Generalist Vision-Language-Action (VLA) models remain bottlenecked by the scale and diversity of manipulation data. Robot-aligned sources such as teleoperation, handheld interfaces, and curated egocentric recordings ease domain alignment but face high collection cost and limited scene coverage, whereas open Internet videos offer rich objects, scenes, and skills yet consist largely of uncontrolled third-person footage, challenging action supervision extraction and cross-viewpoint, cross-embodiment transfer. Web-VLA systematically investigates whether third-person-rich in-the-wild Internet videos provide effective, complementary supervision for VLA action pretraining. The authors build an automated curation pipeline integrating coarse-to-fine manipulation clip extraction, 3D hand motion estimation, quality filtering, and distribution resampling to distill 85K hours of pretraining data with explicit action supervision from 1.5M hours of raw videos. Within a unified state-action space, Web-VLA follows a three-stage training paradigm: action pretraining on the 85K-hour Internet corpus, heterogeneous mid-training on open-source egocentric human, real-robot, and simulation trajectories to bridge toward physical robot control, and downstream adaptation via agent-guided recursive self-improvement (RSI) that optimizes multi-source fine-tuning mixtures from task feedback. Ablations show that even atop large-scale egocentric human and robot data, third-person-dominated Internet pretraining yields substantial complementary gains across domain gaps. Web-VLA achieves a 76.22% mean success rate on RoboTwin 2.0 C2R, ranking first among evaluated VLA methods, and consistently outperforms π0.5 in real-world out-of-distribution evaluations across tabletop arm and dexterous hand platforms.",
+          "lede": "Web-VLA distills 85K hours of action-supervised data from 1.5M hours of Internet video, validates the complementary value of third-person video for VLA pretraining, and achieves a 76.22% mean success rate on RoboTwin 2.0 C2R.",
+          "tags": [
+            "vision-language-action models",
+            "Internet video pretraining",
+            "robot manipulation"
+          ],
+          "sections": {
+            "background": "Generalist VLA models require large, diverse manipulation data, but existing robot-aligned sources—teleoperation, handheld capture devices, and curated egocentric recordings—are costly to collect and cover limited scenes. Open Internet videos contain rich objects, scenes, and skills, yet are mostly uncontrolled third-person footage, making action supervision extraction and cross-viewpoint, cross-embodiment transfer difficult. Whether Internet videos can serve as effective complementary supervision for VLA action pretraining therefore remains a question requiring systematic validation.",
+            "conclusion": "Web-VLA distills 85K hours of pretraining data with explicit action supervision from 1.5M hours of raw videos and shows that third-person-dominated Internet pretraining has complementary value: even atop large-scale egocentric human and robot data, it yields substantial gains across domain gaps. On RoboTwin 2.0 C2R, Web-VLA achieves a 76.22% mean success rate, ranking first among evaluated VLA methods, and it consistently outperforms π0.5 in real-world out-of-distribution evaluations on tabletop arm and dexterous hand platforms. These results support Internet videos as complementary supervision for VLA action pretraining, within the evaluation settings reported in the material.",
+            "method": "The input is 1.5M hours of raw Internet video, together with open-source egocentric human, real-robot, and simulation trajectories used for later bridging. The curation pipeline first extracts manipulation clips in a coarse-to-fine manner, then estimates 3D hand motion to generate action supervision, and finally applies quality filtering and distribution resampling to obtain the 85K-hour pretraining corpus. Training operates in a unified state-action space in three stages: action pretraining on the Internet corpus, mid-training on heterogeneous trajectories, and downstream adaptation via agent-guided recursive self-improvement (RSI). RSI optimizes multi-source fine-tuning mixtures from task feedback so the model progressively adapts to target tasks. Ablations indicate that the validated improvement comes from the complementary supervision provided by third-person Internet pretraining rather than from a single data source.",
+            "takeaways": "If sufficiently large and curated Internet manipulation video is available, this pretraining can provide complementary supervision for robot manipulation tasks such as tabletop arms and dexterous hands that require generalization across diverse objects and scenes. Deployment requires an automated video curation and 3D hand motion estimation pipeline, plus egocentric human, real-robot, and simulation trajectory data for bridging. The material validates results on RoboTwin 2.0 C2R and out-of-distribution evaluations on two real platforms, but broad real-world deployment still requires validating transfer stability and safety across more robot embodiments, tasks, and environments."
+          }
+        }
+      },
+      "id": "2612.25745",
+      "original_title": "Web-VLA: Pretraining Generalist Vision-Language-Action Models on In-the-Wild Internet Videos",
+      "original_summary": "Generalist Vision-Language-Action (VLA) models remain bottlenecked by manipulation data scale and diversity: robot-aligned sources such as teleoperation, handheld interfaces, and curated egocentric recordings ease domain alignment but face high collection cost and limited scene coverage, whereas open Internet videos offer rich objects, scenes, and skills yet consist largely of uncontrolled third-person footage, challenging action supervision extraction and cross-viewpoint, cross-embodiment transfer. We present Web-VLA to systematically investigate whether third-person-rich in-the-wild Internet videos provide effective, complementary supervision for VLA action pretraining. We build an automated curation pipeline integrating coarse-to-fine manipulation clip extraction, 3D hand motion estimation, quality filtering, and distribution resampling to distill 85K hours of pretraining data with explicit action supervision from 1.5M hours of raw videos. Within a unified state-action space, Web-VLA follows a three-stage training paradigm: action pretraining on the 85K-hour Internet corpus, heterogeneous mid-training on open-source egocentric human, real-robot, and simulation trajectories to bridge toward physical robot control, and downstream adaptation via agent-guided recursive self-improvement (RSI) that optimizes multi-source fine-tuning mixtures from task feedback. Ablations show that even atop large-scale egocentric human and robot data, third-person-dominated Internet pretraining yields substantial complementary gains across domain gaps. Web-VLA achieves a 76.22% mean success rate on RoboTwin 2.0 C2R---ranking first among evaluated VLA methods---and consistently outperforms $π_{0.5}$ in real-world out-of-distribution evaluations across tabletop arm and dexterous hand platforms. Project page: https://fffstrong.github.io/Web-VLA/.",
+      "url": "https://arxiv.org/abs/2612.25745v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-16T02:02:16+00:00",
+      "authors": [
+        "Feng Jiang",
+        "YuAn Wang",
+        "Yuntian Wang",
+        "Yue Zhang",
+        "Shawn Xie",
+        "Yu Sun",
+        "Yifan Xie",
+        "Qian Li",
+        "Ruijun Zhang",
+        "Siyuan Ma",
+        "Xueyu Song",
+        "Yunpeng Mei",
+        "Yuanqi Yao",
+        "Jasper Lu",
+        "Zhenhao Shen",
+        "Haocheng Wang",
+        "Jinzhong Gu",
+        "Jiaqi Liang",
+        "Ruihai Wu"
+      ],
+      "score": 5,
+      "versioned_id": "2612.25745v1",
+      "figure": {
+        "path": "./data/2026-12-19/figures/2612.25745.webp",
+        "caption": "Figure 7: Real-world execution rollouts on the PiPER bimanual platform across five manipulation tasks, pairing an ID reference frame (left) with representative OOD rollouts (right)."
+      },
+      "code_url": null,
+      "project_url": "https://fffstrong.github.io/Web-VLA/",
+      "pdf_url": "https://arxiv.org/pdf/2612.25745"
+    },
+    {
+      "title": "基于世界模型的系统辨识与自适应人形机器人控制",
+      "summary": "本文提出 WMsysID，一种利用可微世界模型进行系统辨识的方法，可同时服务于基于模型和无模型的强化学习。它通过优化动力学参数输入，使硬件 rollout 上的多步预测误差最小，从而在不调用仿真器评估的情况下实现基于梯度的辨识。WMsysID 可泛化到人形机器人、四足机器人和机械臂等多种形态，在仿真中数秒内完成准确辨识；参数规模从 5 个扩展到 94 个域随机化参数时计算时间仅小幅增加，在联合估计 65 个人形机器人动力学参数时归一化辨识误差为 0.073。可辨识性分析表明，校准后的损失曲率可作为辨识不确定性的有效度量，并用于检测不可靠的参数估计。在人形机器人硬件上，不确定性感知的域随机化细化支持实到仿迭代，将非预期踏步从 24.9% 降至 5.9%；其计算效率还支持在线负载辨识，并将更新后的动力学参数估计作为特权观测输入动力学条件策略，使携带负载时停止后的踏步从 32.2% 降至 19.0%。",
+      "lede": "WMsysID 用可微世界模型做系统辨识，在仿真中数秒内估计多形态机器人动力学参数，并在人形机器人硬件上通过不确定性感知的域随机化细化和在线负载辨识减少非预期踏步。",
+      "tags": [
+        "机器人学",
+        "系统辨识",
+        "人形机器人控制"
+      ],
+      "sections": {
+        "background": "仿真到真实环境的迁移要求机器人能快速、可靠地辨识自身动力学参数，并在物理条件变化时调整策略。传统系统辨识往往依赖大量仿真器评估或难以扩展到高维参数空间，且缺少对参数估计可靠性的判断手段，导致辨识结果可能不可信。",
+        "conclusion": "WMsysID 在仿真中可在数秒内完成多形态机器人的准确辨识，65 个人形机器人动力学参数的归一化辨识误差为 0.073，参数从 5 个扩展到 94 个时计算时间仅小幅增加。校准后的损失曲率能够反映辨识不确定性并识别不可靠估计。在人形机器人硬件上，不确定性感知的域随机化细化将非预期踏步从 24.9% 降至 5.9%；在线负载辨识配合动力学条件策略，将携带负载时停止后的踏步从 32.2% 降至 19.0%。这些结果限于材料报告的设定。",
+        "method": "WMsysID 的输入是硬件 rollout 数据以及待辨识的动力学参数，核心是可微世界模型。它通过优化动力学参数输入，最小化多步预测误差，从而以梯度方式完成辨识，无需调用仿真器评估。方法可扩展到 5 至 94 个域随机化参数，并利用校准后的损失曲率度量辨识不确定性、检测不可靠参数估计。已验证的改进来自不确定性感知的域随机化细化，以及将在线更新的动力学参数作为特权观测输入动力学条件策略。",
+        "takeaways": "若机器人具备可微世界模型和硬件 rollout 数据，WMsysID 可用于人形机器人、四足机器人和机械臂的快速参数校准，并支持负载变化下的在线自适应。在人形机器人场景中，不确定性感知的域随机化细化可减少非预期踏步，动力学条件策略可降低携带负载时停止后的踏步。距离真机部署仍需验证更多硬件平台、不同负载与地形条件下的辨识稳定性，以及在线辨识与策略更新的实时性和安全性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "基于世界模型的系统辨识与自适应人形机器人控制",
+          "summary": "本文提出 WMsysID，一种利用可微世界模型进行系统辨识的方法，可同时服务于基于模型和无模型的强化学习。它通过优化动力学参数输入，使硬件 rollout 上的多步预测误差最小，从而在不调用仿真器评估的情况下实现基于梯度的辨识。WMsysID 可泛化到人形机器人、四足机器人和机械臂等多种形态，在仿真中数秒内完成准确辨识；参数规模从 5 个扩展到 94 个域随机化参数时计算时间仅小幅增加，在联合估计 65 个人形机器人动力学参数时归一化辨识误差为 0.073。可辨识性分析表明，校准后的损失曲率可作为辨识不确定性的有效度量，并用于检测不可靠的参数估计。在人形机器人硬件上，不确定性感知的域随机化细化支持实到仿迭代，将非预期踏步从 24.9% 降至 5.9%；其计算效率还支持在线负载辨识，并将更新后的动力学参数估计作为特权观测输入动力学条件策略，使携带负载时停止后的踏步从 32.2% 降至 19.0%。",
+          "lede": "WMsysID 用可微世界模型做系统辨识，在仿真中数秒内估计多形态机器人动力学参数，并在人形机器人硬件上通过不确定性感知的域随机化细化和在线负载辨识减少非预期踏步。",
+          "tags": [
+            "机器人学",
+            "系统辨识",
+            "人形机器人控制"
+          ],
+          "sections": {
+            "background": "仿真到真实环境的迁移要求机器人能快速、可靠地辨识自身动力学参数，并在物理条件变化时调整策略。传统系统辨识往往依赖大量仿真器评估或难以扩展到高维参数空间，且缺少对参数估计可靠性的判断手段，导致辨识结果可能不可信。",
+            "conclusion": "WMsysID 在仿真中可在数秒内完成多形态机器人的准确辨识，65 个人形机器人动力学参数的归一化辨识误差为 0.073，参数从 5 个扩展到 94 个时计算时间仅小幅增加。校准后的损失曲率能够反映辨识不确定性并识别不可靠估计。在人形机器人硬件上，不确定性感知的域随机化细化将非预期踏步从 24.9% 降至 5.9%；在线负载辨识配合动力学条件策略，将携带负载时停止后的踏步从 32.2% 降至 19.0%。这些结果限于材料报告的设定。",
+            "method": "WMsysID 的输入是硬件 rollout 数据以及待辨识的动力学参数，核心是可微世界模型。它通过优化动力学参数输入，最小化多步预测误差，从而以梯度方式完成辨识，无需调用仿真器评估。方法可扩展到 5 至 94 个域随机化参数，并利用校准后的损失曲率度量辨识不确定性、检测不可靠参数估计。已验证的改进来自不确定性感知的域随机化细化，以及将在线更新的动力学参数作为特权观测输入动力学条件策略。",
+            "takeaways": "若机器人具备可微世界模型和硬件 rollout 数据，WMsysID 可用于人形机器人、四足机器人和机械臂的快速参数校准，并支持负载变化下的在线自适应。在人形机器人场景中，不确定性感知的域随机化细化可减少非预期踏步，动力学条件策略可降低携带负载时停止后的踏步。距离真机部署仍需验证更多硬件平台、不同负载与地形条件下的辨识稳定性，以及在线辨识与策略更新的实时性和安全性。"
+          }
+        },
+        "en": {
+          "title": "World-Model-Based System Identification and Adaptive Humanoid Control",
+          "summary": "We present WMsysID, which uses differentiable world models for system identification in both model-based and model-free reinforcement learning. By optimizing dynamics parameter inputs to minimize multi-step prediction errors on hardware rollouts, WMsysID enables gradient-based identification without simulator evaluations. It generalizes across humanoids, quadrupeds, and robotic manipulators, achieving accurate identification within seconds in simulation. WMsysID scales from 5 to 94 domain randomization parameters with only a modest increase in computation time, reaching a normalized identification error of 0.073 when jointly estimating 65 humanoid dynamics parameters. An identifiability analysis shows that calibrated loss curvature provides a meaningful measure of identification uncertainty and enables detection of unreliable parameter estimates. On humanoid hardware, uncertainty-aware domain randomization refinement supports real-to-sim iteration, reducing unwanted stepping from 24.9% to 5.9%. Its computational efficiency also enables online payload identification and supplies updated dynamics parameter estimates as privileged observations to a dynamics-conditioned policy, reducing post-stop stepping from 32.2% to 19.0% when carrying a payload.",
+          "lede": "WMsysID uses differentiable world models for system identification, estimating dynamics parameters for multiple robot morphologies within seconds in simulation and reducing unwanted stepping on humanoid hardware through uncertainty-aware domain randomization refinement and online payload identification.",
+          "tags": [
+            "Robotics",
+            "System Identification",
+            "Humanoid Control"
+          ],
+          "sections": {
+            "background": "Sim-to-real transfer requires robots to identify their dynamics quickly and reliably and to adapt policies when physical conditions change. Conventional system identification often relies on many simulator evaluations or struggles to scale to high-dimensional parameter spaces, and it lacks a way to judge whether parameter estimates are trustworthy.",
+            "conclusion": "WMsysID achieves accurate identification of multiple robot morphologies within seconds in simulation, with a normalized identification error of 0.073 when jointly estimating 65 humanoid dynamics parameters, and only a modest increase in computation time when scaling from 5 to 94 parameters. Calibrated loss curvature reflects identification uncertainty and detects unreliable estimates. On humanoid hardware, uncertainty-aware domain randomization refinement reduces unwanted stepping from 24.9% to 5.9%, while online payload identification with a dynamics-conditioned policy reduces post-stop stepping from 32.2% to 19.0% when carrying a payload. These results are limited to the settings reported in the material.",
+            "method": "WMsysID takes hardware rollout data and candidate dynamics parameters as input, with a differentiable world model at its core. It optimizes the dynamics parameter inputs to minimize multi-step prediction errors, enabling gradient-based identification without simulator evaluations. The method scales from 5 to 94 domain randomization parameters and uses calibrated loss curvature to measure identification uncertainty and detect unreliable parameter estimates. The validated improvements come from uncertainty-aware domain randomization refinement and from feeding online-updated dynamics parameter estimates as privileged observations to a dynamics-conditioned policy.",
+            "takeaways": "If a robot has a differentiable world model and hardware rollout data, WMsysID can support rapid parameter calibration for humanoids, quadrupeds, and manipulators, as well as online adaptation under payload changes. In humanoid scenarios, uncertainty-aware domain randomization refinement can reduce unwanted stepping, and a dynamics-conditioned policy can reduce post-stop stepping while carrying a payload. Deployment on real hardware still requires validation across more platforms, payloads, and terrains, as well as verification of the real-time performance and safety of online identification and policy updates."
+          }
+        }
+      },
+      "id": "2612.25700",
+      "original_title": "World-Model-Based System Identification and Adaptive Humanoid Control",
+      "original_summary": "Efficient and reliable system identification is essential for bridging the sim-to-real gap and adapting robot policies to changing physical conditions. We present WMsysID, which leverages differentiable world models for system identification in both model-based and model-free reinforcement learning. By optimizing dynamics parameter inputs to minimize multi-step prediction errors on hardware rollouts, WMsysID enables gradient-based identification without requiring simulator evaluations. WMsysID generalizes across diverse robot morphologies, including humanoids, quadrupeds, and robotic manipulators, achieving accurate identification within seconds in simulation. WMsysID scales from 5 to 94 domain randomization (DR) parameters with only a modest increase in computation time, achieving a normalized identification error of 0.073 when jointly estimating 65 humanoid dynamics parameters. Through an extensive identifiability analysis, we demonstrate that calibrated loss curvature provides a meaningful measure of identification uncertainty and enables the detection of unreliable parameter estimates. On humanoid hardware, uncertainty-aware DR refinement facilitates real-to-sim iteration, reducing unwanted stepping from 24.9\\% to 5.9\\%. The computational efficiency of WMsysID further enables online payload identification and provides updated dynamics parameter estimates as privileged observations to a dynamics-conditioned policy, reducing post-stop stepping from 32.2\\% to 19.0\\% when carrying a payload.",
+      "url": "https://arxiv.org/abs/2612.25700v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-16T00:53:32+00:00",
+      "authors": [
+        "Wenxi Chen",
+        "Vittorio Pastore",
+        "Alessandro Roncone",
+        "Mac Schwager"
+      ],
+      "score": 5,
+      "versioned_id": "2612.25700v1",
+      "figure": {
+        "path": "./data/2026-12-19/figures/2612.25700.webp",
+        "caption": "Fig. 2: Overview of WMsysID and its applications. WMsysID uses a differentiable world model trained in simulation for system identification, optimizing dynamics parameters ζ through gradient descent to minimize multi-step prediction errors on hardware rollouts. Its scalability enables simultaneous identification of many dynamics parameters for real-to-sim DR refinement, while its computational efficiency enables online adaptive control by providing continuously updated parameter estimates as privileged observations to a dynamics-conditioned policy. We further quantify identification uncertainty from loss curvature to mitigate the influence of unreliable parameter estimates on DR refinement and policy adaptation."
+      },
+      "code_url": null,
+      "project_url": "https://wenxichen2746.github.io/WMsysID/",
+      "pdf_url": "https://arxiv.org/pdf/2612.25700"
+    },
+    {
+      "title": "在真实世界中扩展机器人使用智能体的无人值守演化",
+      "summary": "机器人使用智能体（RUAs）通过构建和精炼程序化工具、从经验中蒸馏技能来控制机器人，为无需重新训练的持续自我改进提供了一条路径。但在真实世界中，自我演化面临四个瓶颈：人工场景重置、单个智能体同时承担规划与执行而过载、推理延迟导致机器人停滞，以及同步反思在暂停执行的同时依赖行动智能体有限的记忆。我们提出 COHERE，其中执行器（Executor）与重置器（Resetter）各自配备专用规划器作为“系统2”，在流水线式低延迟运行时上向共享的“系统1”智能体下发匿名子目标。重置器通过同一个系统1来布置场景，从而消除人工重置，并把场景恢复转化为练习。此外，COHERE 通过后台异步的“写作者—审阅者”循环，将反思与操作分离。这些专用智能体分析完整回合轨迹——超出任何行动智能体在记忆中保留的内容——从而系统性地识别反复出现的失败模式与低效环节，产出有针对性的、经过验证的技能与复合工具。通过将操作策略与具体本体控制分离，COHERE 使不同机械臂设计的机器人能够共享并基于彼此的经验继续构建。COHERE 在零人工干预下运行了五台机器人，累计超过 200 机器人小时、311 个回合。其他本体上的智能体查阅了 51 项演化技能中的 44 项，并执行了 33 个演化工具中的 29 个。借助演化出的技能库，新智能体完成了接近双臂平行夹爪硬件极限的高难度任务。",
+      "lede": "COHERE 将执行、场景重置与后台反思拆分为不同角色，让五台机器人在零人工干预下累计运行超过 200 机器人小时，并让不同本体的智能体共享演化出的技能与工具。",
+      "tags": [
+        "机器人使用智能体",
+        "自我演化",
+        "无人值守运行"
+      ],
+      "sections": {
+        "background": "机器人使用智能体通过编写和迭代程序化工具、从经验中提炼技能来控制机器人，有望在不重新训练模型的情况下持续自我改进。然而在真实环境中，这种自我演化受到四重制约：场景需要人工重置；单个智能体同时负责规划与执行而负担过重；推理延迟会让机器人停滞；同步反思会暂停执行，且只能依赖行动智能体有限的记忆。这些瓶颈使长期无人值守的演化难以扩展。",
+        "conclusion": "COHERE 在零人工干预下运行了五台机器人，累计超过 200 机器人小时、311 个回合。其他本体上的智能体查阅了 51 项演化技能中的 44 项，并执行了 33 个演化工具中的 29 个。借助演化出的技能库，新智能体完成了接近双臂平行夹爪硬件极限的高难度任务。这些结果说明，在材料报告的设定内，场景重置、反思与操作分离以及跨本体共享经验能够支撑长期无人值守的演化。",
+        "method": "输入是机器人执行任务时产生的完整回合轨迹，以及共享系统1智能体所接收的匿名子目标。执行器与重置器各自配备专用规划器作为系统2，在流水线式低延迟运行时上向同一个系统1智能体下发子目标；重置器通过同一系统1布置场景，从而替代人工重置。后台异步的写作者—审阅者循环将反思与操作分离，分析超出行动智能体记忆范围的完整轨迹，识别反复出现的失败模式与低效环节。由此产出的技能与复合工具经过验证后进入技能库，而操作策略与具体本体控制的分离使不同机械臂设计的机器人能够共享经验。材料未提供与旧方法的对照实验，因此这些设计的作用应理解为针对上述瓶颈的动机性改进，而非已证实的相对优势。",
+        "takeaways": "若要在真实实验室或产线中实现长期无人值守的机器人任务演化，需要多台机器人、可自动布置的场景以及能记录完整回合轨迹的运行时，COHERE 的实测设定即为此类条件。跨本体共享经验意味着不同机械臂设计的机器人可以复用同一技能库，这对多机型混用的场景具有潜在价值。不过，材料未报告与旧方法的对照实验，也未验证在更复杂或更开放环境中的表现，距离真机部署仍需补充这些验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "在真实世界中扩展机器人使用智能体的无人值守演化",
+          "summary": "机器人使用智能体（RUAs）通过构建和精炼程序化工具、从经验中蒸馏技能来控制机器人，为无需重新训练的持续自我改进提供了一条路径。但在真实世界中，自我演化面临四个瓶颈：人工场景重置、单个智能体同时承担规划与执行而过载、推理延迟导致机器人停滞，以及同步反思在暂停执行的同时依赖行动智能体有限的记忆。我们提出 COHERE，其中执行器（Executor）与重置器（Resetter）各自配备专用规划器作为“系统2”，在流水线式低延迟运行时上向共享的“系统1”智能体下发匿名子目标。重置器通过同一个系统1来布置场景，从而消除人工重置，并把场景恢复转化为练习。此外，COHERE 通过后台异步的“写作者—审阅者”循环，将反思与操作分离。这些专用智能体分析完整回合轨迹——超出任何行动智能体在记忆中保留的内容——从而系统性地识别反复出现的失败模式与低效环节，产出有针对性的、经过验证的技能与复合工具。通过将操作策略与具体本体控制分离，COHERE 使不同机械臂设计的机器人能够共享并基于彼此的经验继续构建。COHERE 在零人工干预下运行了五台机器人，累计超过 200 机器人小时、311 个回合。其他本体上的智能体查阅了 51 项演化技能中的 44 项，并执行了 33 个演化工具中的 29 个。借助演化出的技能库，新智能体完成了接近双臂平行夹爪硬件极限的高难度任务。",
+          "lede": "COHERE 将执行、场景重置与后台反思拆分为不同角色，让五台机器人在零人工干预下累计运行超过 200 机器人小时，并让不同本体的智能体共享演化出的技能与工具。",
+          "tags": [
+            "机器人使用智能体",
+            "自我演化",
+            "无人值守运行"
+          ],
+          "sections": {
+            "background": "机器人使用智能体通过编写和迭代程序化工具、从经验中提炼技能来控制机器人，有望在不重新训练模型的情况下持续自我改进。然而在真实环境中，这种自我演化受到四重制约：场景需要人工重置；单个智能体同时负责规划与执行而负担过重；推理延迟会让机器人停滞；同步反思会暂停执行，且只能依赖行动智能体有限的记忆。这些瓶颈使长期无人值守的演化难以扩展。",
+            "conclusion": "COHERE 在零人工干预下运行了五台机器人，累计超过 200 机器人小时、311 个回合。其他本体上的智能体查阅了 51 项演化技能中的 44 项，并执行了 33 个演化工具中的 29 个。借助演化出的技能库，新智能体完成了接近双臂平行夹爪硬件极限的高难度任务。这些结果说明，在材料报告的设定内，场景重置、反思与操作分离以及跨本体共享经验能够支撑长期无人值守的演化。",
+            "method": "输入是机器人执行任务时产生的完整回合轨迹，以及共享系统1智能体所接收的匿名子目标。执行器与重置器各自配备专用规划器作为系统2，在流水线式低延迟运行时上向同一个系统1智能体下发子目标；重置器通过同一系统1布置场景，从而替代人工重置。后台异步的写作者—审阅者循环将反思与操作分离，分析超出行动智能体记忆范围的完整轨迹，识别反复出现的失败模式与低效环节。由此产出的技能与复合工具经过验证后进入技能库，而操作策略与具体本体控制的分离使不同机械臂设计的机器人能够共享经验。材料未提供与旧方法的对照实验，因此这些设计的作用应理解为针对上述瓶颈的动机性改进，而非已证实的相对优势。",
+            "takeaways": "若要在真实实验室或产线中实现长期无人值守的机器人任务演化，需要多台机器人、可自动布置的场景以及能记录完整回合轨迹的运行时，COHERE 的实测设定即为此类条件。跨本体共享经验意味着不同机械臂设计的机器人可以复用同一技能库，这对多机型混用的场景具有潜在价值。不过，材料未报告与旧方法的对照实验，也未验证在更复杂或更开放环境中的表现，距离真机部署仍需补充这些验证。"
+          }
+        },
+        "en": {
+          "title": "Scaling Unattended Evolution of Robot-Use Agents in the Real World",
+          "summary": "Robot-use agents (RUAs) control robots by building and refining programmatic tools and distilling skills from experience, offering a path to continual self-improvement without retraining. In the real world, however, self-evolution faces four bottlenecks: manual scene resets, a single agent overloaded with planning and execution, inference latency that stalls the robot, and synchronous reflection that pauses execution while relying on the acting agent's limited memory. We present COHERE, where an Executor and a Resetter, each with a dedicated planner as System 2, issue anonymized subgoals to a shared System 1 agent on a pipelined, low-latency runtime. Operating through the same System 1, the Resetter arranges scenes, removing human resets while turning restoration into practice. Additionally, COHERE separates reflection from manipulation through an asynchronous Writer-Reviewer loop in the background. By analyzing full episode traces beyond what any acting agent retains in memory, these dedicated agents systematically identify recurring failure modes and inefficiencies to produce targeted, validated skills and composite tools. By separating manipulation strategies from embodiment-specific control, COHERE allows robots with different arm designs to share and build on one another's experience. COHERE operated five robots for over 200 robot-hours and 311 episodes with zero human intervention. Agents on other embodiments consulted 44 of the 51 evolved skills and executed 29 of the 33 evolved tools. With the evolved library, fresh agents completed demanding tasks approaching the hardware limits of bimanual parallel-jaw grippers.",
+          "lede": "COHERE splits execution, scene resetting, and background reflection into separate roles, letting five robots run for over 200 robot-hours with zero human intervention and letting agents on different embodiments share evolved skills and tools.",
+          "tags": [
+            "robot-use agents",
+            "self-evolution",
+            "unattended operation"
+          ],
+          "sections": {
+            "background": "Robot-use agents control robots by writing and iterating programmatic tools and distilling skills from experience, offering a path to continual self-improvement without retraining. In real environments, however, such self-evolution is constrained in four ways: scenes require manual resets; a single agent is overloaded by planning and execution; inference latency stalls the robot; and synchronous reflection pauses execution while relying on the acting agent's limited memory. These bottlenecks make long-term unattended evolution hard to scale.",
+            "conclusion": "COHERE operated five robots for over 200 robot-hours and 311 episodes with zero human intervention. Agents on other embodiments consulted 44 of the 51 evolved skills and executed 29 of the 33 evolved tools. With the evolved library, fresh agents completed demanding tasks approaching the hardware limits of bimanual parallel-jaw grippers. Within the settings reported in the material, these results indicate that scene resetting, separating reflection from manipulation, and sharing experience across embodiments can support long-term unattended evolution.",
+            "method": "The inputs are full episode traces produced as robots execute tasks and the anonymized subgoals received by the shared System 1 agent. An Executor and a Resetter, each with a dedicated planner as System 2, issue subgoals to the same System 1 agent on a pipelined, low-latency runtime; the Resetter arranges scenes through that same System 1, replacing manual resets. An asynchronous Writer-Reviewer loop in the background separates reflection from manipulation and analyzes full traces beyond what the acting agent retains in memory, identifying recurring failure modes and inefficiencies. The resulting skills and composite tools are validated and added to the library, while separating manipulation strategies from embodiment-specific control lets robots with different arm designs share experience. The material provides no comparison against prior methods, so these design choices should be read as motivated responses to the stated bottlenecks rather than demonstrated advantages.",
+            "takeaways": "Long-term unattended evolution of robot tasks in a real lab or production line would require multiple robots, scenes that can be arranged automatically, and a runtime that records full episode traces, which are the conditions of the reported COHERE setup. Sharing experience across embodiments means robots with different arm designs can reuse one skill library, which is potentially valuable in mixed-fleet settings. However, the material reports no comparison against prior methods and does not validate behavior in more complex or open environments, so these checks remain necessary before real-world deployment."
+          }
+        }
+      },
+      "id": "2612.27471",
+      "original_title": "Scaling Unattended Evolution of Robot-Use Agents in the Real World",
+      "original_summary": "Robot-use agents (RUAs) control robots by building and refining programmatic tools and distilling skills from experience, offering a path to continual self-improvement without retraining. In the real world, however, self-evolution faces four bottlenecks: manual scene resets, a single agent overloaded with planning and execution, inference latency that stalls the robot, and synchronous reflection that pauses execution while relying on the acting agent's limited memory. We present COHERE, where an Executor and a Resetter, each with a dedicated planner as System 2, issue anonymized subgoals to a shared System 1 agent on a pipelined, low-latency runtime. Operating through the same System 1, the Resetter arranges scenes, removing human resets while turning restoration into practice. Additionally, COHERE separates reflection from manipulation through an asynchronous Writer-Reviewer loop in the background. By analyzing full episode traces beyond what any acting agent retains in memory, these dedicated agents systematically identify recurring failure modes and inefficiencies to produce targeted, validated skills and composite tools. By separating manipulation strategies from embodiment-specific control, COHERE allows robots with different arm designs to share and build on one another's experience. COHERE operated five robots for over 200 robot-hours and 311 episodes with zero human intervention. Agents on other embodiments consulted 44 of the 51 evolved skills and executed 29 of the 33 evolved tools. With the evolved library, fresh agents completed demanding tasks approaching the hardware limits of bimanual parallel-jaw grippers. Demonstrations are availale at https://hydrofoooil.github.io/COHERE/",
+      "url": "https://arxiv.org/abs/2612.27471v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-16T19:53:04+00:00",
+      "authors": [
+        "Ting Mao",
+        "Bin Qiu",
+        "Kai Cheng",
+        "Hao Shi",
+        "Yiming Meng",
+        "Yanming Shao",
+        "Yao Mu",
+        "Ping Luo"
+      ],
+      "score": 5,
+      "versioned_id": "2612.27471v1",
+      "figure": {
+        "path": "./data/2026-12-19/figures/2612.27471.webp",
+        "caption": "Fig. 1: COHERE in the real world. Bimanual robots with different embodiments evolve in parallel with no human resets. Their thoughts merge into one shared library of skills and tools, which keeps growing over hours of unattended operation (fainter clouds: earlier snapshots)."
+      },
+      "attention": {
+        "github_stars": 1,
+        "github_url": "https://github.com/physicalrsi/cohere"
+      },
+      "code_url": null,
+      "project_url": "https://hydrofoooil.github.io/COHERE/",
+      "pdf_url": "https://arxiv.org/pdf/2612.27471"
+    },
+    {
+      "title": "WAIM：用世界动作图像模型扩展跨本体操作学习",
+      "summary": "WAIM 将末端执行器位姿和夹爪状态渲染成动作图像序列，使不同机器人共享同一套运动目标，并让动作与未来观测处于同一视觉域。模型在联合训练的混合 Transformer 架构中同时预测动作图像和未来 RGB 观测，再由各本体专属的轻量解码器输出数值动作。在约 7000 小时跨本体演示上训练后，单一模型在 LIBERO、LIBERO-Plus、RoboTwin 2.0 和 RoboColiseum 上无需基准专属后训练即达到当时最佳性能；在 Franka 和 AgiBot G2 的三项真实任务上，联合训练的 WAIM 平均成功率比分别训练的 π0.5 高 10.84 个百分点。",
+      "lede": "WAIM 把机器人动作画成图像，让不同机器人共享同一套运动目标，并用约 7000 小时跨本体演示训练出单一模型。",
+      "tags": [
+        "跨本体操作",
+        "世界动作模型",
+        "视频扩散"
+      ],
+      "sections": {
+        "background": "机器人操作技能通常需要在每个平台上单独采集演示，成本高且难以复用。基于视频的世界动作模型试图通过联合预测观测和动作来共享跨机器人知识，但动作表示方式会直接影响知识迁移效果，以及能否利用预训练视频模型中的动态先验。",
+        "conclusion": "在目标本体带动作标签的数据量保持不变时，增加其他本体的演示仍能提升 WAIM 的表现，并能把仅由其他机器人演示过的技能迁移到目标机器人任务。约 7000 小时跨本体演示训练出的单一模型，在 LIBERO、LIBERO-Plus、RoboTwin 2.0 和 RoboColiseum 上无需基准专属后训练即达到当时最佳性能。在 Franka 和 AgiBot G2 的三项真实任务中，联合训练的 WAIM 平均成功率比分别训练的 π0.5 高 10.84 个百分点。",
+        "method": "输入是跨本体的操作演示，其中末端执行器位姿和夹爪状态被按统一渲染约定转成动作图像序列，并与未来 RGB 观测一起作为预测目标。核心模块是预训练视频扩散骨干，它联合预测动作图像和未来观测，从而把运动目标放进与视觉观测相同的域中。在联合训练的混合 Transformer 架构内，各本体专属的轻量解码器读取共享视觉特征并生成数值动作。已验证的改进来自跨本体演示的扩展：在目标本体动作标签数据固定时，加入其他本体的演示仍能提升性能，并支持仅由其他机器人演示过的技能迁移。",
+        "takeaways": "若目标机器人已有少量带动作标签的演示，WAIM 的跨本体训练方式可用于借助其他机器人的数据扩充技能覆盖，适合多平台产线或异构机器人集群。落地需要统一末端执行器位姿与夹爪状态的渲染约定、跨本体演示数据，以及能运行视频扩散骨干和本体专属解码器的计算资源。当前实测覆盖 LIBERO 等仿真基准及 Franka、AgiBot G2 上的三项真实任务，距离更广泛真机部署仍需验证更多任务、机器人和环境条件下的成功率与安全性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "WAIM：用世界动作图像模型扩展跨本体操作学习",
+          "summary": "WAIM 将末端执行器位姿和夹爪状态渲染成动作图像序列，使不同机器人共享同一套运动目标，并让动作与未来观测处于同一视觉域。模型在联合训练的混合 Transformer 架构中同时预测动作图像和未来 RGB 观测，再由各本体专属的轻量解码器输出数值动作。在约 7000 小时跨本体演示上训练后，单一模型在 LIBERO、LIBERO-Plus、RoboTwin 2.0 和 RoboColiseum 上无需基准专属后训练即达到当时最佳性能；在 Franka 和 AgiBot G2 的三项真实任务上，联合训练的 WAIM 平均成功率比分别训练的 π0.5 高 10.84 个百分点。",
+          "lede": "WAIM 把机器人动作画成图像，让不同机器人共享同一套运动目标，并用约 7000 小时跨本体演示训练出单一模型。",
+          "tags": [
+            "跨本体操作",
+            "世界动作模型",
+            "视频扩散"
+          ],
+          "sections": {
+            "background": "机器人操作技能通常需要在每个平台上单独采集演示，成本高且难以复用。基于视频的世界动作模型试图通过联合预测观测和动作来共享跨机器人知识，但动作表示方式会直接影响知识迁移效果，以及能否利用预训练视频模型中的动态先验。",
+            "conclusion": "在目标本体带动作标签的数据量保持不变时，增加其他本体的演示仍能提升 WAIM 的表现，并能把仅由其他机器人演示过的技能迁移到目标机器人任务。约 7000 小时跨本体演示训练出的单一模型，在 LIBERO、LIBERO-Plus、RoboTwin 2.0 和 RoboColiseum 上无需基准专属后训练即达到当时最佳性能。在 Franka 和 AgiBot G2 的三项真实任务中，联合训练的 WAIM 平均成功率比分别训练的 π0.5 高 10.84 个百分点。",
+            "method": "输入是跨本体的操作演示，其中末端执行器位姿和夹爪状态被按统一渲染约定转成动作图像序列，并与未来 RGB 观测一起作为预测目标。核心模块是预训练视频扩散骨干，它联合预测动作图像和未来观测，从而把运动目标放进与视觉观测相同的域中。在联合训练的混合 Transformer 架构内，各本体专属的轻量解码器读取共享视觉特征并生成数值动作。已验证的改进来自跨本体演示的扩展：在目标本体动作标签数据固定时，加入其他本体的演示仍能提升性能，并支持仅由其他机器人演示过的技能迁移。",
+            "takeaways": "若目标机器人已有少量带动作标签的演示，WAIM 的跨本体训练方式可用于借助其他机器人的数据扩充技能覆盖，适合多平台产线或异构机器人集群。落地需要统一末端执行器位姿与夹爪状态的渲染约定、跨本体演示数据，以及能运行视频扩散骨干和本体专属解码器的计算资源。当前实测覆盖 LIBERO 等仿真基准及 Franka、AgiBot G2 上的三项真实任务，距离更广泛真机部署仍需验证更多任务、机器人和环境条件下的成功率与安全性。"
+          }
+        },
+        "en": {
+          "title": "WAIM: Scaling Cross-Embodiment Manipulation with World Action Image Models",
+          "summary": "WAIM renders end-effector poses and gripper states as action-image sequences, giving different robots a common motion target and placing motion in the same visual domain as future observations. A pretrained video diffusion backbone jointly predicts action images and future RGB observations, while lightweight embodiment-specific decoders in a jointly trained Mixture-of-Transformers architecture output numerical actions. Trained on around 7,000 hours of cross-embodiment demonstrations, a single model achieves state-of-the-art performance on LIBERO, LIBERO-Plus, RoboTwin 2.0, and RoboColiseum without benchmark-specific post-training. Across three real-world tasks on Franka and AgiBot G2, one jointly trained WAIM model outperforms separately trained π0.5 by 10.84 percentage points in average success rate.",
+          "lede": "WAIM turns robot actions into images so different robots share one motion target, and trains a single model on around 7,000 hours of cross-embodiment demonstrations.",
+          "tags": [
+            "cross-embodiment manipulation",
+            "world action models",
+            "video diffusion"
+          ],
+          "sections": {
+            "background": "Robot manipulation skills usually require demonstrations collected separately on each platform, which is costly and hard to reuse. Video-based World Action Models aim to share cross-robot knowledge by jointly predicting observations and actions, but the action representation shapes both knowledge transfer and the ability to use pretrained video dynamics priors.",
+            "conclusion": "With target-embodiment action-labeled data held fixed, adding demonstrations from other embodiments still improves WAIM and enables transfer of skills demonstrated only by other robots. A single model trained on around 7,000 hours of cross-embodiment demonstrations achieves state-of-the-art performance on LIBERO, LIBERO-Plus, RoboTwin 2.0, and RoboColiseum without benchmark-specific post-training. Across three real-world tasks on Franka and AgiBot G2, one jointly trained WAIM model outperforms separately trained π0.5 by 10.84 percentage points in average success rate.",
+            "method": "The input is cross-embodiment manipulation demonstrations, in which end-effector poses and gripper states are rendered as action-image sequences under a consistent convention and paired with future RGB observations as prediction targets. A pretrained video diffusion backbone jointly predicts action images and future observations, placing motion in the same visual domain as observations. Within a jointly trained Mixture-of-Transformers architecture, lightweight embodiment-specific decoders read shared visual features and generate numerical actions. The validated improvement comes from scaling cross-embodiment demonstrations: with target-embodiment action-labeled data fixed, adding other embodiments improves performance and supports transfer of skills demonstrated only by other robots.",
+            "takeaways": "If a target robot has a small set of action-labeled demonstrations, WAIM's cross-embodiment training can expand skill coverage using data from other robots, which suits multi-platform production lines or heterogeneous robot fleets. Deployment requires a consistent rendering convention for end-effector poses and gripper states, cross-embodiment demonstration data, and compute capable of running the video diffusion backbone and embodiment-specific decoders. Reported results cover simulation benchmarks such as LIBERO and three real-world tasks on Franka and AgiBot G2; broader real-world deployment still requires validation of success rates and safety across more tasks, robots, and environments."
+          }
+        }
+      },
+      "id": "2612.26898",
+      "original_title": "WAIM: Scaling Cross-Embodiment Manipulation with World Action Image Models",
+      "original_summary": "Learning from experience collected across embodiments can improve manipulation capabilities and reduce the need to demonstrate every skill on each platform. Video-based World Action Models (WAMs) pursue this goal through joint observation and action prediction, with action representations shaping both cross-robot knowledge sharing and the use of pretrained video priors. We present World Action Image Models (WAIM), which render end-effector poses and gripper states as action-image sequences. A consistent rendering convention provides a common motion target across embodiments, while placing motion in the same visual domain as future observations provides a route for applying pretrained dynamics priors. WAIM jointly predicts action images and future RGB observations with a pretrained video diffusion backbone. Within a jointly trained Mixture-of-Transformers architecture, lightweight embodiment-specific decoders read shared visual features to generate numerical actions. WAIM benefits from additional cross-embodiment demonstrations with target-embodiment action-labeled data held fixed, and transfers skills to target-robot tasks demonstrated only by other robots. Trained on around 7,000 hours of cross-embodiment demonstrations, a single model achieves state-of-the-art performance on LIBERO, LIBERO-Plus, RoboTwin 2.0, and RoboColiseum without benchmark-specific post-training. Across three real-world tasks on Franka and AgiBot G2, one jointly trained WAIM model outperforms the separately trained $π_{0.5}$ by 10.84 percentage points in average success rate.",
+      "url": "https://arxiv.org/abs/2612.26898v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-16T16:26:41+00:00",
+      "authors": [
+        "Xuan Lv",
+        "Yuhang Huang",
+        "Junyan Xu",
+        "Yijie Tang",
+        "Zhiyuan Yu",
+        "Zhinan Yu",
+        "Shilong Zou",
+        "Jiazhao Zhang",
+        "Xinwang Liu",
+        "Wei Chen",
+        "Renjiao Yi",
+        "Chenyang Zhu",
+        "Ruizhen Hu",
+        "Kai Xu"
+      ],
+      "score": 5,
+      "versioned_id": "2612.26898v1",
+      "figure": {
+        "path": "./data/2026-12-19/figures/2612.26898.webp",
+        "caption": "Figure 2: Overview of WAIM. A shared video branch jointly predicts future RGB observation sequences and action-image sequences representing end-effector trajectories and gripper states. Each embodiment has its own action decoder that reads shared visual features together with language and proprioceptive conditions to predict embodiment-specific numerical actions."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.26898"
+    },
+    {
+      "title": "Cardea：学习机器人策略应在多大程度上依赖想象",
+      "summary": "联合视频-动作模型（即世界动作模型）会为每个动作块生成一个想象的未来，动作会关注这一未来。联合建模策略总是完全依赖它，而无视频策略从不依赖它，但两者并非在所有任务上都最优。我们提出 Cardea，它学习在每个状态下应多大程度依赖想象的未来。一个想象门控会缩放动作词元对想象未来的注意力，同时保持未来本身不变。门控的两个端点恰好恢复两种固定策略，而仅在这两个端点训练就能在中间任意门控值下产生合理的动作。随后，一个在冻结模型之上根据任务成功率学习的轻量门控策略，会在每个动作块之前设定门控值。在 RoboTwin 2.0 上，Cardea 在七个困难任务上达到 63.8% 的成功率，优于最佳端点策略（59.7%）和三个固定门控值中的最佳 oracle（61.3%）。在真机上，Cardea（45%）也优于两种固定策略（25.0% 和 30.0%）。此外，学到的门控揭示了依赖想象未来的程度如何随状态演化。代码和模型将在 https://orangesodahub.github.io/Cardea/ 发布。",
+      "lede": "Cardea 让机器人策略按状态决定在多大程度上依赖模型生成的想象未来，并在 RoboTwin 2.0 和真机上取得优于固定策略的结果。",
+      "tags": [
+        "机器人策略学习",
+        "世界动作模型",
+        "门控机制"
+      ],
+      "sections": {
+        "background": "联合视频-动作模型（世界动作模型）会为每个动作块生成一个想象的未来，并让动作关注这一未来。现有做法要么始终完全依赖想象，要么完全不使用想象，但材料指出两者并非在所有任务上都最优，因此需要一种能按状态调节依赖程度的方法。",
+        "conclusion": "在 RoboTwin 2.0 的七个困难任务上，Cardea 的成功率为 63.8%，高于最佳端点策略的 59.7% 和三个固定门控值中最佳 oracle 的 61.3%。在真机上，Cardea 达到 45%，高于两种固定策略的 25.0% 和 30.0%。学到的门控还显示，对想象未来的依赖程度会随状态演化而变化。",
+        "method": "输入是当前状态以及联合模型为每个动作块生成的想象未来。核心模块是一个想象门控，它缩放动作词元对想象未来的注意力，而不改变未来本身；门控的两个端点恰好对应完全依赖想象和完全不依赖想象两种固定策略。训练只在两个端点进行，就能在中间任意门控值下产生合理动作。随后，一个在冻结模型之上、根据任务成功率学习的轻量门控策略，在每个动作块之前设定门控值。已验证的改进来自这种按状态调节的依赖程度，而非改变想象内容。",
+        "takeaways": "在需要判断何时信任想象未来的操作任务中，例如 RoboTwin 2.0 的困难任务和材料所述真机设定，按状态调节依赖程度可能比固定策略更合适。部署需要联合视频-动作模型、冻结模型之上的轻量门控策略，以及用于学习门控的任务成功率数据。材料只在上述仿真和真机设定中验证了效果，距离更广泛真机部署仍需在更多任务、硬件和真实数据条件下验证门控策略的泛化能力。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Cardea：学习机器人策略应在多大程度上依赖想象",
+          "summary": "联合视频-动作模型（即世界动作模型）会为每个动作块生成一个想象的未来，动作会关注这一未来。联合建模策略总是完全依赖它，而无视频策略从不依赖它，但两者并非在所有任务上都最优。我们提出 Cardea，它学习在每个状态下应多大程度依赖想象的未来。一个想象门控会缩放动作词元对想象未来的注意力，同时保持未来本身不变。门控的两个端点恰好恢复两种固定策略，而仅在这两个端点训练就能在中间任意门控值下产生合理的动作。随后，一个在冻结模型之上根据任务成功率学习的轻量门控策略，会在每个动作块之前设定门控值。在 RoboTwin 2.0 上，Cardea 在七个困难任务上达到 63.8% 的成功率，优于最佳端点策略（59.7%）和三个固定门控值中的最佳 oracle（61.3%）。在真机上，Cardea（45%）也优于两种固定策略（25.0% 和 30.0%）。此外，学到的门控揭示了依赖想象未来的程度如何随状态演化。代码和模型将在 https://orangesodahub.github.io/Cardea/ 发布。",
+          "lede": "Cardea 让机器人策略按状态决定在多大程度上依赖模型生成的想象未来，并在 RoboTwin 2.0 和真机上取得优于固定策略的结果。",
+          "tags": [
+            "机器人策略学习",
+            "世界动作模型",
+            "门控机制"
+          ],
+          "sections": {
+            "background": "联合视频-动作模型（世界动作模型）会为每个动作块生成一个想象的未来，并让动作关注这一未来。现有做法要么始终完全依赖想象，要么完全不使用想象，但材料指出两者并非在所有任务上都最优，因此需要一种能按状态调节依赖程度的方法。",
+            "conclusion": "在 RoboTwin 2.0 的七个困难任务上，Cardea 的成功率为 63.8%，高于最佳端点策略的 59.7% 和三个固定门控值中最佳 oracle 的 61.3%。在真机上，Cardea 达到 45%，高于两种固定策略的 25.0% 和 30.0%。学到的门控还显示，对想象未来的依赖程度会随状态演化而变化。",
+            "method": "输入是当前状态以及联合模型为每个动作块生成的想象未来。核心模块是一个想象门控，它缩放动作词元对想象未来的注意力，而不改变未来本身；门控的两个端点恰好对应完全依赖想象和完全不依赖想象两种固定策略。训练只在两个端点进行，就能在中间任意门控值下产生合理动作。随后，一个在冻结模型之上、根据任务成功率学习的轻量门控策略，在每个动作块之前设定门控值。已验证的改进来自这种按状态调节的依赖程度，而非改变想象内容。",
+            "takeaways": "在需要判断何时信任想象未来的操作任务中，例如 RoboTwin 2.0 的困难任务和材料所述真机设定，按状态调节依赖程度可能比固定策略更合适。部署需要联合视频-动作模型、冻结模型之上的轻量门控策略，以及用于学习门控的任务成功率数据。材料只在上述仿真和真机设定中验证了效果，距离更广泛真机部署仍需在更多任务、硬件和真实数据条件下验证门控策略的泛化能力。"
+          }
+        },
+        "en": {
+          "title": "Cardea: Learning How Much Robot Policies Should Rely on Imagination",
+          "summary": "Joint video-action models, or world action models, generate an imagined future for each action chunk, which their actions attend to. The joint-modeling policy always fully relies on it and the video-free policy never does, yet neither is best on every task. We present Cardea, which learns how much to rely on the imagined future in each state. An imagination gate scales the attention from action tokens to the imagined future and leaves the future itself unchanged. Its two ends recover the two fixed policies exactly, and training only at these ends yields plausible actions at every gate in between. A lightweight gate policy, learned from task success on top of the frozen model, then sets the gate before each action chunk. On RoboTwin 2.0, Cardea reaches a success rate of 63.8% on seven hard tasks, outperforming the best endpoint policies (59.7%) and best-of-three fixed gate oracle (61.3%). On a real robot, Cardea (45%) also outperforms both fixed policies (25.0% and 30.0%). Moreover, the learned gates reveal how the reliance on the imagined future changes as the state evolves. Code and models will be released at https://orangesodahub.github.io/Cardea/.",
+          "lede": "Cardea lets a robot policy decide by state how much to rely on the imagined future generated by the model, achieving results above fixed policies on RoboTwin 2.0 and a real robot.",
+          "tags": [
+            "robot policy learning",
+            "world action models",
+            "gating mechanism"
+          ],
+          "sections": {
+            "background": "Joint video-action models, or world action models, generate an imagined future for each action chunk and let actions attend to it. Existing approaches either always fully rely on imagination or never use it, but the material states that neither is best on every task, motivating a method that adjusts reliance by state.",
+            "conclusion": "On seven hard tasks in RoboTwin 2.0, Cardea reaches a 63.8% success rate, above the best endpoint policy at 59.7% and the best-of-three fixed gate oracle at 61.3%. On a real robot, Cardea reaches 45%, above the two fixed policies at 25.0% and 30.0%. The learned gates also show that reliance on the imagined future changes as the state evolves.",
+            "method": "The input is the current state together with the imagined future generated by the joint model for each action chunk. The core module is an imagination gate that scales the attention from action tokens to the imagined future without changing the future itself; its two endpoints exactly recover the policies that fully rely on imagination and never rely on it. Training only at these two endpoints yields plausible actions at every gate value in between. A lightweight gate policy, learned from task success on top of the frozen model, then sets the gate before each action chunk. The validated improvement comes from state-dependent reliance rather than from changing the imagined content.",
+            "takeaways": "In manipulation tasks where the policy must judge when to trust an imagined future, such as the hard RoboTwin 2.0 tasks and the real-robot setting reported in the material, state-dependent reliance may be more suitable than a fixed policy. Deployment requires a joint video-action model, a lightweight gate policy on top of the frozen model, and task-success data for learning the gate. The material validates results only in the reported simulation and real-robot settings, so broader real-robot deployment still requires verification of gate-policy generalization across more tasks, hardware, and real data conditions."
+          }
+        }
+      },
+      "id": "2612.27229",
+      "original_title": "Cardea: Learning How Much Robot Policies Should Rely on Imagination",
+      "original_summary": "Joint video-action models, or world action models, generate an imagined future with each action chunk, which their actions attend to. The joint-modeling policy always fully relies on it and the video-free policy never does, yet neither is best on every task. We present Cardea, which learns how much to rely on the imagined future in each state. An imagination gate scales the attention from action tokens to the imagined future and leaves the future itself unchanged. Its two ends recover the two fixed policies exactly, and training only at these ends yields plausible actions at every gate in between. A lightweight gate policy, learned from task success on top of the frozen model, then sets the gate before each action chunk. On RoboTwin 2.0, Cardea reaches a success rate of 63.8% on seven hard tasks, outperforming the best endpoint policies (59.7%) and best-of-three fixed gate oracle (61.3%). On a real robot, Cardea (45%) also outperforms both fixed policies (25.0% and 30.0%). Moreover, the learned gates reveal how the reliance on the imagined future changes as the state evolves. Code and models will be released at https://orangesodahub.github.io/Cardea/",
+      "url": "https://arxiv.org/abs/2612.27229v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-16T18:59:53+00:00",
+      "authors": [
+        "Xiuyu Yang",
+        "Haoyu Zhen",
+        "Yuncong Yang",
+        "Junyi Cao",
+        "Xueyang Yu",
+        "Chuang Gan"
+      ],
+      "score": 4,
+      "versioned_id": "2612.27229v1",
+      "figure": {
+        "path": "./data/2026-12-19/figures/2612.27229.webp",
+        "caption": "Figure 3: Illustration of Cardea. The imagination gate adds log⁡γ to the attention logits from action tokens 𝒜 to future tokens ℱ, and thus its two ends recover exactly the joint-modeling and video-free policies. Endpoint training supervises only these ends, yet the gates in between also yield plausible in-distribution (ID) actions. The adaptive gate policy gϕ learns a two-level hierarchy of gates from task success to form the imagination gate of each action chunk."
+      },
+      "attention": {
+        "hf_upvotes": 2,
+        "hf_comments": 2,
+        "github_stars": 11,
+        "github_url": "https://github.com/umass-embodied-agi/cardea"
+      },
+      "code_url": null,
+      "project_url": "https://orangesodahub.github.io/Cardea/",
+      "pdf_url": "https://arxiv.org/pdf/2612.27229"
+    },
+    {
+      "title": "无需示范的VLA适配：从任务无关探测中推断动作",
+      "summary": "视觉-语言-动作（VLA）策略在部署配置变化时性能会下降，例如相机位置改变或机器人基座朝向变化，即使任务本身不变。适应新配置通常需要新的示范数据。一些无需示范的方法改为训练辅助预测器来调整策略表征，但任务动作专家保持不变。为此，我们提出ProBE（基于探测的环境适配），将基于策略的逆动力学学习与任务保持层正则化相结合：机器人在新配置下执行简单运动并记录动作与观测，策略使用与操作任务相同的动作专家，从观测对中推断已执行动作来学习逆动力学；同时允许可能编码操作与逆动力学共有知识的层更自由地适应，并抑制其他层。无需示范，ProBE在LIBERO的六种配置变化上将平均成功率从54.0%提升至87.7%，在真实UR10e机器人上从54.2%提升至92.4%。",
+      "lede": "ProBE提出一种无需示范的VLA适配方法：让机器人在新配置下做简单运动，用同一动作专家从观测对推断动作，从而恢复操作能力。",
+      "tags": [
+        "视觉-语言-动作策略",
+        "机器人操作适配",
+        "逆动力学学习"
+      ],
+      "sections": {
+        "background": "VLA策略把视觉、语言指令和动作输出结合起来，用于机器人操作。但部署环境一旦变化，例如相机重新摆放或机器人基座转向，策略性能就会明显下降，而任务本身并未改变。现有适配方法往往需要采集新示范，或者训练额外的辅助预测器来调整表征，却让负责操作的动作专家保持不变，难以真正适配动作输出。",
+        "conclusion": "在无需示范的条件下，ProBE在LIBERO的六种配置变化上把平均成功率从54.0%提升到87.7%，在真实UR10e机器人上从54.2%提升到92.4%。这些结果说明，利用新配置下简单运动产生的观测对学习逆动力学，并配合任务保持正则化，可以在不采集操作示范的情况下恢复操作能力。结论限于材料报告的配置变化与实验设定。",
+        "method": "输入是新配置下机器人执行简单运动时记录的动作与前后观测对，以及原有VLA策略。核心做法是让策略用与操作任务相同的动作专家，从观测对推断已执行的动作，从而学习逆动力学。为保留原有操作技能，方法对可能编码操作与逆动力学共有知识的层放宽适配，对其他层施加更强的约束。已验证的改进来自这种基于策略的逆动力学学习与任务保持层正则化的组合，而非额外示范数据。",
+        "takeaways": "当机器人更换相机位置、基座朝向等部署配置但任务不变时，这类方法可用于减少重新采集示范的成本，适用于需要快速重部署的操作场景。它需要机器人在新配置下执行简单运动并记录动作与观测，且策略本身具备可复用的动作专家。距离真机部署仍需验证更多配置变化、不同任务和长期运行下的稳定性；材料中的真机结果仅覆盖UR10e上的报告设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "无需示范的VLA适配：从任务无关探测中推断动作",
+          "summary": "视觉-语言-动作（VLA）策略在部署配置变化时性能会下降，例如相机位置改变或机器人基座朝向变化，即使任务本身不变。适应新配置通常需要新的示范数据。一些无需示范的方法改为训练辅助预测器来调整策略表征，但任务动作专家保持不变。为此，我们提出ProBE（基于探测的环境适配），将基于策略的逆动力学学习与任务保持层正则化相结合：机器人在新配置下执行简单运动并记录动作与观测，策略使用与操作任务相同的动作专家，从观测对中推断已执行动作来学习逆动力学；同时允许可能编码操作与逆动力学共有知识的层更自由地适应，并抑制其他层。无需示范，ProBE在LIBERO的六种配置变化上将平均成功率从54.0%提升至87.7%，在真实UR10e机器人上从54.2%提升至92.4%。",
+          "lede": "ProBE提出一种无需示范的VLA适配方法：让机器人在新配置下做简单运动，用同一动作专家从观测对推断动作，从而恢复操作能力。",
+          "tags": [
+            "视觉-语言-动作策略",
+            "机器人操作适配",
+            "逆动力学学习"
+          ],
+          "sections": {
+            "background": "VLA策略把视觉、语言指令和动作输出结合起来，用于机器人操作。但部署环境一旦变化，例如相机重新摆放或机器人基座转向，策略性能就会明显下降，而任务本身并未改变。现有适配方法往往需要采集新示范，或者训练额外的辅助预测器来调整表征，却让负责操作的动作专家保持不变，难以真正适配动作输出。",
+            "conclusion": "在无需示范的条件下，ProBE在LIBERO的六种配置变化上把平均成功率从54.0%提升到87.7%，在真实UR10e机器人上从54.2%提升到92.4%。这些结果说明，利用新配置下简单运动产生的观测对学习逆动力学，并配合任务保持正则化，可以在不采集操作示范的情况下恢复操作能力。结论限于材料报告的配置变化与实验设定。",
+            "method": "输入是新配置下机器人执行简单运动时记录的动作与前后观测对，以及原有VLA策略。核心做法是让策略用与操作任务相同的动作专家，从观测对推断已执行的动作，从而学习逆动力学。为保留原有操作技能，方法对可能编码操作与逆动力学共有知识的层放宽适配，对其他层施加更强的约束。已验证的改进来自这种基于策略的逆动力学学习与任务保持层正则化的组合，而非额外示范数据。",
+            "takeaways": "当机器人更换相机位置、基座朝向等部署配置但任务不变时，这类方法可用于减少重新采集示范的成本，适用于需要快速重部署的操作场景。它需要机器人在新配置下执行简单运动并记录动作与观测，且策略本身具备可复用的动作专家。距离真机部署仍需验证更多配置变化、不同任务和长期运行下的稳定性；材料中的真机结果仅覆盖UR10e上的报告设定。"
+          }
+        },
+        "en": {
+          "title": "Demonstration-Free VLA Adaptation by Inferring Actions from Task-Agnostic Probing",
+          "summary": "Vision-language-action (VLA) policies degrade when deployment configurations change, such as repositioned cameras or reoriented robot bases, even when the task remains unchanged. Adapting to new configurations often requires new demonstrations. Some demonstration-free methods instead train auxiliary predictors that adapt the policy's representations while leaving the task action expert unchanged. We propose Probing-Based Environment Adaptation for VLAs (ProBE), which combines policy-based inverse dynamics learning from task-agnostic probing with task-preserving layer regularization. A robot records its actions and resulting observations during simple motions in the new configuration. The policy then learns inverse dynamics by inferring executed actions from observation pairs using the same action expert used for manipulation. To retain manipulation skills, layers likely to encode knowledge common to manipulation and inverse dynamics are allowed to adapt more freely, while the others are tempered. Without demonstrations, ProBE improves average success rates from 54.0% to 87.7% across six configuration changes in LIBERO and from 54.2% to 92.4% on a real UR10e robot.",
+          "lede": "ProBE offers demonstration-free VLA adaptation: the robot performs simple motions in a new configuration, and the same action expert infers actions from observation pairs to restore manipulation capability.",
+          "tags": [
+            "vision-language-action policy",
+            "robot manipulation adaptation",
+            "inverse dynamics learning"
+          ],
+          "sections": {
+            "background": "VLA policies combine visual perception, language instructions, and action outputs for robot manipulation. When the deployment environment changes, such as a repositioned camera or a reoriented robot base, policy performance drops noticeably even though the task is unchanged. Existing adaptation methods often require collecting new demonstrations or training auxiliary predictors to adjust representations while leaving the action expert responsible for manipulation unchanged, which limits adaptation of the action output.",
+            "conclusion": "Without demonstrations, ProBE improves the average success rate from 54.0% to 87.7% across six configuration changes in LIBERO and from 54.2% to 92.4% on a real UR10e robot. These results show that learning inverse dynamics from observation pairs produced by simple motions in the new configuration, together with task-preserving regularization, can restore manipulation capability without collecting manipulation demonstrations. The conclusion is limited to the configuration changes and experimental settings reported in the material.",
+            "method": "The inputs are action and observation pairs recorded while the robot performs simple motions in the new configuration, together with the original VLA policy. The core step is to let the policy use the same action expert as the manipulation task to infer executed actions from observation pairs, thereby learning inverse dynamics. To retain existing manipulation skills, the method allows layers likely to encode knowledge shared by manipulation and inverse dynamics to adapt more freely while constraining the other layers more strongly. The validated improvement comes from combining this policy-based inverse dynamics learning with task-preserving layer regularization, rather than from additional demonstration data.",
+            "takeaways": "When a robot changes deployment configurations such as camera position or base orientation while the task remains unchanged, this approach could reduce the cost of collecting new demonstrations in scenarios requiring rapid redeployment. It requires the robot to perform simple motions in the new configuration and record actions and observations, and the policy must have a reusable action expert. Deployment still requires validation across more configuration changes, different tasks, and long-term operation; the reported real-robot results cover only the UR10e setting in the material."
+          }
+        }
+      },
+      "id": "2612.25949",
+      "original_title": "Demonstration-Free VLA Adaptation by Inferring Actions from Task-Agnostic Probing",
+      "original_summary": "Vision-language-action (VLA) policies degrade under different deployment configurations such as repositioned cameras or reoriented robot bases even when tasks remain unchanged. Adapting to new configurations often requires new demonstrations. Some demonstration-free methods instead train auxiliary predictors that adapt the policy's representations while leaving the task action expert unchanged. To address these, we propose Probing-Based Environment Adaptation for VLAs (ProBE), which combines policy-based inverse dynamics learning from task-agnostic probing with task-preserving layer regularization. A robot records its actions and resulting observations during simple motions in the new configuration. The policy then learns inverse dynamics by inferring executed actions from observation pairs with the same action expert used for manipulation. To retain manipulation skills, we allow layers likely to encode knowledge common to manipulation and inverse dynamics to adapt more freely, while tempering the others. Without demonstrations, ProBE improves average success rates of 54.0% -> 87.7% across six configuration changes in LIBERO and 54.2% -> 92.4% on a real UR10e robot. Project page: https://donghyun1228.github.io/projects/probe/",
+      "url": "https://arxiv.org/abs/2612.25949v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-16T05:52:45+00:00",
+      "authors": [
+        "Donghyun Shin",
+        "Jimin Ryu",
+        "Byeonghwi Kim",
+        "Yejun Kim",
+        "Seongwon Cho",
+        "Jonghyun Choi"
+      ],
+      "score": 4,
+      "versioned_id": "2612.25949v1",
+      "figure": {
+        "path": "./data/2026-12-19/figures/2612.25949.webp",
+        "caption": "Figure S3: Real-world setup. (a) UR10e arm with the third-person camera in the source and target configurations. (b) Third-person images from the two configurations at the same robot state, from a Stack demonstration and its replay in the target configuration. (c) Objects of the four tasks."
+      },
+      "attention": {
+        "github_stars": 4464,
+        "github_url": "https://github.com/nerfies/nerfies.github.io"
+      },
+      "code_url": null,
+      "project_url": "https://donghyun1228.github.io/projects/probe/",
+      "pdf_url": "https://arxiv.org/pdf/2612.25949"
+    },
+    {
+      "title": "AA-LIO：面向动态与几何退化公路隧道的轴感知激光雷达惯性里程计",
+      "summary": "在无卫星导航信号的公路隧道中，激光雷达惯性里程计（LIO）面临车速高、沿隧道延伸方向几何退化严重以及动态交通密集等问题，现有方法常出现显著漂移和高度发散。为此，本文提出 AA-LIO，一种面向动态且几何退化公路隧道的轴感知 LIO 系统。该方法以凸起图像增强的体素地图及其强度扩展为基础，采用轻量级在线隧道检测器，在进入隧道时激活轴感知分支。具体而言，首先利用由轨迹推导的斜率平面，从单帧扫描中估计局部圆弧形隧道轴；随后将每帧扫描沿该弯曲轴投影到隧道横截面上，以在单帧内滤除动态交通；在得到的静态点云上，将几何残差按相对于局部轴的轴向与非轴向子集分组，并在总权重守恒下归一化，从而增强稀疏的静态轴向约束；最后，将保持重力的四自由度投影集成到紧耦合因子图中，防止退化的激光雷达观测扰动横滚和俯仰，抑制长距离高度漂移。我们在来自 GEODE（3 条序列）和 HK-MEMS（14 条序列）的 17 条真实公路隧道序列上，将 AA-LIO 与九种最先进方法进行比较。AA-LIO 在所有序列上取得最高精度，在 GEODE 上的三维绝对位姿误差均方根为 20.27–70.70 米，在 HK-MEMS 上的二维绝对位姿误差均方根均值为 24.28 米，高度误差均方根为 4.35–21.98 米。消融实验和跨隧道实验进一步验证了各模块的有效性与泛化能力，完整流程仅用 CPU 即可实时运行，在 GEODE 上每帧耗时 9.25 毫秒，在 HK-MEMS 上每帧耗时 17.62 毫秒。",
+      "lede": "AA-LIO 针对无卫星导航信号的公路隧道，利用局部隧道轴、动态交通过滤和保持重力的四自由度投影，在 17 条真实序列上取得最高精度，并仅用 CPU 实时运行。",
+      "tags": [
+        "激光雷达惯性里程计",
+        "公路隧道定位",
+        "几何退化"
+      ],
+      "sections": {
+        "background": "公路隧道内卫星导航信号被遮挡，激光雷达惯性里程计需要依靠激光雷达和惯性测量单元完成定位。但隧道内车速高、沿隧道延伸方向缺乏几何约束，且车流密集，现有方法容易产生明显漂移和高度发散，影响长距离行驶中的定位可靠性。",
+        "conclusion": "在 GEODE 的 3 条序列和 HK-MEMS 的 14 条真实公路隧道序列上，AA-LIO 与九种最先进方法对比，在所有序列上取得最高精度。GEODE 上三维绝对位姿误差均方根为 20.27–70.70 米；HK-MEMS 上二维绝对位姿误差均方根均值为 24.28 米，高度误差均方根为 4.35–21.98 米。消融实验和跨隧道实验验证了各模块的有效性与泛化能力，完整流程仅用 CPU 即可实时运行，每帧耗时分别为 9.25 毫秒和 17.62 毫秒。",
+        "method": "输入是激光雷达单帧扫描、惯性测量数据以及由轨迹推导的斜率平面。系统先用轻量级在线隧道检测器判断是否进入隧道，并激活轴感知分支；随后从单帧扫描中估计局部圆弧形隧道轴，将扫描沿该弯曲轴投影到隧道横截面上，以在单帧内滤除动态交通。在得到的静态点云上，几何残差按相对于局部轴的轴向与非轴向子集分组，并在总权重守恒下归一化，以增强稀疏的静态轴向约束。最后，将保持重力的四自由度投影集成到紧耦合因子图中，防止退化的激光雷达观测扰动横滚和俯仰，从而抑制长距离高度漂移。",
+        "takeaways": "AA-LIO 适用于无卫星导航信号、车流密集且沿隧道方向几何约束不足的公路隧道定位场景，例如隧道内自动驾驶车辆或巡检车辆的连续定位。部署需要激光雷达、惯性测量单元和可实时运行的 CPU 计算平台，并依赖在线隧道检测与局部隧道轴估计。当前结果来自 GEODE 和 HK-MEMS 的 17 条真实序列，跨隧道实验支持一定泛化性，但距离真机部署仍需验证更多隧道结构、不同车速和交通密度下的稳定性，以及长期运行中的误差累积。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "AA-LIO：面向动态与几何退化公路隧道的轴感知激光雷达惯性里程计",
+          "summary": "在无卫星导航信号的公路隧道中，激光雷达惯性里程计（LIO）面临车速高、沿隧道延伸方向几何退化严重以及动态交通密集等问题，现有方法常出现显著漂移和高度发散。为此，本文提出 AA-LIO，一种面向动态且几何退化公路隧道的轴感知 LIO 系统。该方法以凸起图像增强的体素地图及其强度扩展为基础，采用轻量级在线隧道检测器，在进入隧道时激活轴感知分支。具体而言，首先利用由轨迹推导的斜率平面，从单帧扫描中估计局部圆弧形隧道轴；随后将每帧扫描沿该弯曲轴投影到隧道横截面上，以在单帧内滤除动态交通；在得到的静态点云上，将几何残差按相对于局部轴的轴向与非轴向子集分组，并在总权重守恒下归一化，从而增强稀疏的静态轴向约束；最后，将保持重力的四自由度投影集成到紧耦合因子图中，防止退化的激光雷达观测扰动横滚和俯仰，抑制长距离高度漂移。我们在来自 GEODE（3 条序列）和 HK-MEMS（14 条序列）的 17 条真实公路隧道序列上，将 AA-LIO 与九种最先进方法进行比较。AA-LIO 在所有序列上取得最高精度，在 GEODE 上的三维绝对位姿误差均方根为 20.27–70.70 米，在 HK-MEMS 上的二维绝对位姿误差均方根均值为 24.28 米，高度误差均方根为 4.35–21.98 米。消融实验和跨隧道实验进一步验证了各模块的有效性与泛化能力，完整流程仅用 CPU 即可实时运行，在 GEODE 上每帧耗时 9.25 毫秒，在 HK-MEMS 上每帧耗时 17.62 毫秒。",
+          "lede": "AA-LIO 针对无卫星导航信号的公路隧道，利用局部隧道轴、动态交通过滤和保持重力的四自由度投影，在 17 条真实序列上取得最高精度，并仅用 CPU 实时运行。",
+          "tags": [
+            "激光雷达惯性里程计",
+            "公路隧道定位",
+            "几何退化"
+          ],
+          "sections": {
+            "background": "公路隧道内卫星导航信号被遮挡，激光雷达惯性里程计需要依靠激光雷达和惯性测量单元完成定位。但隧道内车速高、沿隧道延伸方向缺乏几何约束，且车流密集，现有方法容易产生明显漂移和高度发散，影响长距离行驶中的定位可靠性。",
+            "conclusion": "在 GEODE 的 3 条序列和 HK-MEMS 的 14 条真实公路隧道序列上，AA-LIO 与九种最先进方法对比，在所有序列上取得最高精度。GEODE 上三维绝对位姿误差均方根为 20.27–70.70 米；HK-MEMS 上二维绝对位姿误差均方根均值为 24.28 米，高度误差均方根为 4.35–21.98 米。消融实验和跨隧道实验验证了各模块的有效性与泛化能力，完整流程仅用 CPU 即可实时运行，每帧耗时分别为 9.25 毫秒和 17.62 毫秒。",
+            "method": "输入是激光雷达单帧扫描、惯性测量数据以及由轨迹推导的斜率平面。系统先用轻量级在线隧道检测器判断是否进入隧道，并激活轴感知分支；随后从单帧扫描中估计局部圆弧形隧道轴，将扫描沿该弯曲轴投影到隧道横截面上，以在单帧内滤除动态交通。在得到的静态点云上，几何残差按相对于局部轴的轴向与非轴向子集分组，并在总权重守恒下归一化，以增强稀疏的静态轴向约束。最后，将保持重力的四自由度投影集成到紧耦合因子图中，防止退化的激光雷达观测扰动横滚和俯仰，从而抑制长距离高度漂移。",
+            "takeaways": "AA-LIO 适用于无卫星导航信号、车流密集且沿隧道方向几何约束不足的公路隧道定位场景，例如隧道内自动驾驶车辆或巡检车辆的连续定位。部署需要激光雷达、惯性测量单元和可实时运行的 CPU 计算平台，并依赖在线隧道检测与局部隧道轴估计。当前结果来自 GEODE 和 HK-MEMS 的 17 条真实序列，跨隧道实验支持一定泛化性，但距离真机部署仍需验证更多隧道结构、不同车速和交通密度下的稳定性，以及长期运行中的误差累积。"
+          }
+        },
+        "en": {
+          "title": "AA-LIO: Axis-Aware LiDAR-Inertial Odometry for Dynamic and Geometrically Degenerate Road Tunnels",
+          "summary": "In GNSS-denied road tunnels, LiDAR-Inertial Odometry (LIO) faces high vehicle speeds, severe geometric degeneracy along the tunnel extension direction, and dense dynamic traffic, which often cause significant drift and altitude divergence in existing methods. To address these challenges, we propose AA-LIO, an axis-aware LIO system for dynamic and geometrically degenerate road tunnels. Built upon a bump-image-enhanced voxel map and its intensity extension, AA-LIO employs a lightweight online tunnel detector to activate an axis-aware branch upon entering a tunnel. Specifically, it first estimates a local circular-arc tunnel axis from a single scan using a trajectory-derived slope plane. Each scan is then projected along this curved axis onto a tunnel cross-section to filter dynamic traffic within a single frame. On the resulting static point cloud, geometric residuals are grouped into axial and non-axial subsets relative to the local axis and normalized under total-weight conservation, strengthening sparse static axial constraints. Finally, a 4-DoF gravity-preserving projection is integrated into a tightly-coupled factor graph to prevent degenerate LiDAR observations from perturbing roll and pitch, suppressing long-range altitude drift. We evaluate AA-LIO against nine state-of-the-art methods on 17 real-world road tunnel sequences from GEODE (3 sequences) and HK-MEMS (14 sequences). AA-LIO achieves the highest accuracy on all sequences, with 20.27-70.70 m 3D APE RMSE on GEODE, and 24.28 m mean 2D APE RMSE with 4.35-21.98 m altitude RMSE on HK-MEMS. Ablation and cross-tunnel experiments further validate the effectiveness and generalization of each module, while the full pipeline runs in real time on a CPU alone at 9.25 ms (GEODE) and 17.62 ms (HK-MEMS) per frame.",
+          "lede": "AA-LIO targets GNSS-denied road tunnels by combining a local tunnel axis, dynamic-traffic filtering, and a gravity-preserving 4-DoF projection; it achieves the highest accuracy on 17 real sequences and runs in real time on a CPU alone.",
+          "tags": [
+            "LiDAR-Inertial Odometry",
+            "Road Tunnel Localization",
+            "Geometric Degeneracy"
+          ],
+          "sections": {
+            "background": "In road tunnels where satellite navigation signals are blocked, LiDAR-Inertial Odometry must localize using LiDAR and an inertial measurement unit. However, high vehicle speeds, weak geometric constraints along the tunnel extension direction, and dense traffic often cause substantial drift and altitude divergence in existing methods, undermining long-distance localization reliability.",
+            "conclusion": "On 3 GEODE sequences and 14 HK-MEMS real-world road tunnel sequences, AA-LIO is compared with nine state-of-the-art methods and achieves the highest accuracy on all sequences. On GEODE, 3D APE RMSE is 20.27-70.70 m; on HK-MEMS, mean 2D APE RMSE is 24.28 m and altitude RMSE is 4.35-21.98 m. Ablation and cross-tunnel experiments validate the effectiveness and generalization of each module, and the full pipeline runs in real time on a CPU alone at 9.25 ms and 17.62 ms per frame, respectively.",
+            "method": "The inputs are a single LiDAR scan, inertial measurements, and a trajectory-derived slope plane. A lightweight online tunnel detector first determines whether the vehicle has entered a tunnel and activates the axis-aware branch; the system then estimates a local circular-arc tunnel axis from the single scan and projects the scan along this curved axis onto a tunnel cross-section to filter dynamic traffic within one frame. On the resulting static point cloud, geometric residuals are grouped into axial and non-axial subsets relative to the local axis and normalized under total-weight conservation to strengthen sparse static axial constraints. Finally, a 4-DoF gravity-preserving projection is integrated into a tightly-coupled factor graph to prevent degenerate LiDAR observations from perturbing roll and pitch, thereby suppressing long-range altitude drift.",
+            "takeaways": "AA-LIO is applicable to GNSS-denied road tunnels with dense traffic and weak geometric constraints along the tunnel direction, such as continuous localization for autonomous or inspection vehicles inside tunnels. Deployment requires a LiDAR, an inertial measurement unit, and a CPU platform capable of real-time operation, and relies on online tunnel detection and local tunnel-axis estimation. The reported results come from 17 real sequences in GEODE and HK-MEMS, and cross-tunnel experiments support some generalization, but real-world deployment still requires validation across more tunnel structures, vehicle speeds, and traffic densities, as well as long-term error accumulation."
+          }
+        }
+      },
+      "id": "2612.26110",
+      "original_title": "AA-LIO: Axis-Aware LiDAR-Inertial Odometry for Dynamic and Geometrically Degenerate Road Tunnels",
+      "original_summary": "In GNSS-denied road tunnels, LiDAR-Inertial Odometry (LIO) faces high vehicle speeds, severe geometric degeneracy along the tunnel extension direction, and dense dynamic traffic, which often cause significant drift and altitude divergence in existing methods. To address these challenges, we propose AA-LIO, an axis-aware LIO system for dynamic and geometrically degenerate road tunnels. Built upon a bump-image-enhanced voxel map and its intensity extension, AA-LIO employs a lightweight online tunnel detector to activate an axis-aware branch upon entering a tunnel. Specifically, we first estimate a local circular-arc tunnel axis from a single scan using a trajectory-derived slope plane. Each scan is then projected along this curved axis onto a tunnel cross-section to filter dynamic traffic within a single frame. On the resulting static point cloud, geometric residuals are grouped into axial and non-axial subsets relative to the local axis and normalized under total-weight conservation, strengthening sparse static axial constraints. Finally, a 4-DoF gravity-preserving projection is integrated into a tightly-coupled factor graph to prevent degenerate LiDAR observations from perturbing roll and pitch, suppressing long-range altitude drift. We evaluate AA-LIO against nine state-of-the-art methods on 17 real-world road tunnel sequences from GEODE (3 sequences) and HK-MEMS (14 sequences). AA-LIO achieves the highest accuracy on all sequences, with 20.27-70.70 m 3D APE RMSE on GEODE, and 24.28 m mean 2D APE RMSE with 4.35-21.98 m altitude RMSE on HK-MEMS. Ablation and cross-tunnel experiments further validate the effectiveness and generalization of each module, while the full pipeline runs in real time on a CPU alone at 9.25 ms (GEODE) and 17.62 ms (HK-MEMS) per frame. The code is publicly available at https://github.com/yandanshu/AA-LIO.git.",
+      "url": "https://arxiv.org/abs/2612.26110v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-16T08:06:26+00:00",
+      "authors": [
+        "Danshu Yan",
+        "Zhiguo Zhao"
+      ],
+      "score": 4,
+      "versioned_id": "2612.26110v1",
+      "figure": {
+        "path": "./data/2026-12-19/figures/2612.26110.webp",
+        "caption": "Fig. 1: Qualitative illustration of AA-LIO on a curved, traffic-dense road tunnel frame. (a) Front-view camera image shown for visual reference only (not used as algorithm input). (b) Range-image inputs for tunnel determination outside and inside the tunnel (Sec. III-B). (c) Estimated local circular-arc axis, curved projection volume, projected cross-section plane, filtered dynamic vehicles, and axial/non-axial static points (Sec. III-C–III-E). (d) Cross-section grid input and semantic segmentation output (Sec. III-D). (e) Close-up highlighting sparse axial static features at a wall recess."
+      },
+      "attention": {
+        "hf_upvotes": 1,
+        "hf_comments": 1,
+        "github_stars": 13,
+        "github_url": "https://github.com/yandanshu/aa-lio"
+      },
+      "code_url": "https://github.com/yandanshu/AA-LIO.git",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.26110"
+    }
+  ]
+}

@@ -1,0 +1,540 @@
+{
+  "date": "2026-12-19",
+  "total_scanned": 2169,
+  "total_unique": 59,
+  "window_count": 76,
+  "window_hours": 48,
+  "cutoff": "2026-12-16T23:02:54.160849+00:00",
+  "window_end": "2026-12-18T23:02:54.160849+00:00",
+  "scored_count": 59,
+  "qualified_count": 25,
+  "event_duplicate_count": 0,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Atlas 试点后，波士顿动力瞄准速度翻倍",
+      "summary": "波士顿动力的 Atlas 在 Hyundai 佐治亚州工厂完成 98% 的零件排序任务，但速度慢了一倍，且需要人工协助。",
+      "lede": "波士顿动力在 Hyundai 佐治亚州工厂的 Atlas 试点中，机器人完成了 98% 的零件排序任务，但速度慢了一倍且需要人工协助；公司据此把下一步目标定为速度翻倍。",
+      "tags": [
+        "人形机器人",
+        "物流",
+        "波士顿动力"
+      ],
+      "analysis": [
+        "波士顿动力在 Hyundai 佐治亚州工厂的试点中，Atlas 完成了 98% 的零件排序任务。",
+        "机器人运行速度比目标慢一倍，并需要人工帮助。",
+        "公司据此把下一步目标定为将速度提高一倍。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Atlas 试点后，波士顿动力瞄准速度翻倍",
+          "summary": "波士顿动力的 Atlas 在 Hyundai 佐治亚州工厂完成 98% 的零件排序任务，但速度慢了一倍，且需要人工协助。",
+          "lede": "波士顿动力在 Hyundai 佐治亚州工厂的 Atlas 试点中，机器人完成了 98% 的零件排序任务，但速度慢了一倍且需要人工协助；公司据此把下一步目标定为速度翻倍。",
+          "tags": [
+            "人形机器人",
+            "物流",
+            "波士顿动力"
+          ],
+          "analysis": [
+            "波士顿动力在 Hyundai 佐治亚州工厂的试点中，Atlas 完成了 98% 的零件排序任务。",
+            "机器人运行速度比目标慢一倍，并需要人工帮助。",
+            "公司据此把下一步目标定为将速度提高一倍。"
+          ]
+        },
+        "en": {
+          "title": "Boston Dynamics targets 2x speed improvement after Atlas pilot",
+          "summary": "Boston Dynamics' Atlas completed 98% of parts-sequencing tasks at Hyundai's Georgia plant, but ran twice too slowly and needed human help.",
+          "lede": "Boston Dynamics' Atlas completed 98% of parts-sequencing tasks in a pilot at Hyundai's Georgia plant, but ran twice too slowly and needed human help; the company is now targeting a twofold speed improvement.",
+          "tags": [
+            "Humanoids",
+            "Logistics",
+            "Boston Dynamics"
+          ],
+          "analysis": [
+            "Boston Dynamics' Atlas completed 98% of parts-sequencing tasks during a pilot at Hyundai's Georgia plant.",
+            "The robot ran twice too slowly and needed human assistance.",
+            "The company is now targeting a twofold speed improvement."
+          ]
+        }
+      },
+      "id": "12b34254f5099d4e8f106a42",
+      "original_title": "Boston Dynamics targets 2x speed improvement after Atlas pilot",
+      "original_summary": "Boston Dynamics’ Atlas reached 98% parts-sequencing completion at Hyundai’s Georgia plant, though it ran twice too slowly and needed human help.",
+      "url": "https://www.therobotreport.com/boston-dynamics-targets-2x-speed-improvement-after-atlas-pilot",
+      "source": "The Robot Report",
+      "published": "2026-12-18T20:44:04+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-19/news_images/12b34254f5099d4e8f106a42.webp",
+        "width": 1024,
+        "height": 665,
+        "source_url": "https://www.therobotreport.com/boston-dynamics-targets-2x-speed-improvement-after-atlas-pilot/",
+        "image_url": "https://www.therobotreport.com/wp-content/uploads/2026/12/boston-dynamics-atlas-HMGMA-featured-1024x665.jpg",
+        "alt": ""
+      }
+    },
+    {
+      "title": "欧洲采购 Greyshark 无人机群，用类似海豚的通信方式隐藏军事通信并搜寻潜艇",
+      "summary": "欧洲采购 Greyshark 无人机，用于保护海底互联网电缆和测绘海军水雷。",
+      "lede": "欧洲采购 Greyshark 无人机，用于保护海底互联网电缆和测绘海军水雷；无人机群采用类似海豚的通信方式隐藏军事通信并搜寻潜艇。",
+      "tags": [
+        "AI",
+        "自主水下航行器",
+        "欧洲"
+      ],
+      "analysis": [
+        "欧洲采购 Greyshark 无人机，用于保护海底互联网电缆和测绘海军水雷。",
+        "这些无人机群采用类似海豚的通信方式，以隐藏军事通信并搜寻潜艇。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "欧洲采购 Greyshark 无人机群，用类似海豚的通信方式隐藏军事通信并搜寻潜艇",
+          "summary": "欧洲采购 Greyshark 无人机，用于保护海底互联网电缆和测绘海军水雷。",
+          "lede": "欧洲采购 Greyshark 无人机，用于保护海底互联网电缆和测绘海军水雷；无人机群采用类似海豚的通信方式隐藏军事通信并搜寻潜艇。",
+          "tags": [
+            "AI",
+            "自主水下航行器",
+            "欧洲"
+          ],
+          "analysis": [
+            "欧洲采购 Greyshark 无人机，用于保护海底互联网电缆和测绘海军水雷。",
+            "这些无人机群采用类似海豚的通信方式，以隐藏军事通信并搜寻潜艇。"
+          ]
+        },
+        "en": {
+          "title": "Europe buys Greyshark drone swarm that communicates like dolphins to hide military comms while hunting subs",
+          "summary": "Europe buys Greyshark drones to guard subsea Internet cables and map naval mines.",
+          "lede": "Europe buys Greyshark drones to guard subsea Internet cables and map naval mines; the swarm uses dolphin-like communication to hide military comms while hunting subs.",
+          "tags": [
+            "AI",
+            "autonomous underwater vehicles",
+            "Europe"
+          ],
+          "analysis": [
+            "Europe is buying Greyshark drones to guard subsea Internet cables and map naval mines.",
+            "The drone swarm uses dolphin-like communication to hide military communications while hunting submarines."
+          ]
+        }
+      },
+      "id": "e5289e3843955dea23896663",
+      "original_title": "Drone swarm talks like dolphins to hide military comms while hunting subs",
+      "original_summary": "Europe buys Greyshark drones to guard subsea Internet cables, map naval mines.",
+      "url": "https://arstechnica.com/ai/2026/12/drone-swarm-talks-like-dolphins-to-hide-military-comms-while-hunting-subs",
+      "source": "Ars Technica AI",
+      "published": "2026-12-18T17:59:32+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-19/news_images/e5289e3843955dea23896663.webp",
+        "width": 640,
+        "height": 360,
+        "source_url": "https://arstechnica.com/ai/2026/12/drone-swarm-talks-like-dolphins-to-hide-military-comms-while-hunting-subs/",
+        "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GREYSHARK-with-dolphins-640x360.jpg",
+        "alt": "Two dolphins seen swimming alongside a Greyshark autonomous underwater vehicle during NATO's annual ocean exercise called REPMUS held from August through September 2026."
+      }
+    },
+    {
+      "title": "CreateMe 想用机器人改变制衣方式，先从 T 恤做起",
+      "summary": "CreateMe 的机器人按模仿缝线的图案涂布胶粘剂，让衣服拥有与缝制服装相同的弹性和耐用性。",
+      "lede": "CreateMe 用机器人涂胶替代缝线，先从 T 恤开始改变制衣方式。",
+      "tags": [
+        "机器人",
+        "服装制造",
+        "胶粘剂"
+      ],
+      "analysis": [
+        "CreateMe 正在用机器人涂胶代替缝线来制作 T 恤。",
+        "胶粘剂按模仿缝线的图案涂布，目标是让衣服保持与缝制服装相同的弹性和耐用性。",
+        "这一做法意在改变服装制造方式，目前材料未给出量产规模或性能测试数据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "CreateMe 想用机器人改变制衣方式，先从 T 恤做起",
+          "summary": "CreateMe 的机器人按模仿缝线的图案涂布胶粘剂，让衣服拥有与缝制服装相同的弹性和耐用性。",
+          "lede": "CreateMe 用机器人涂胶替代缝线，先从 T 恤开始改变制衣方式。",
+          "tags": [
+            "机器人",
+            "服装制造",
+            "胶粘剂"
+          ],
+          "analysis": [
+            "CreateMe 正在用机器人涂胶代替缝线来制作 T 恤。",
+            "胶粘剂按模仿缝线的图案涂布，目标是让衣服保持与缝制服装相同的弹性和耐用性。",
+            "这一做法意在改变服装制造方式，目前材料未给出量产规模或性能测试数据。"
+          ]
+        },
+        "en": {
+          "title": "CreateMe wants to use robots to change how clothes are made, starting with T-shirts",
+          "summary": "CreateMe's robots apply adhesive in patterns that mimic stitches, giving its clothing the same stretch and durability as sewn clothing.",
+          "lede": "CreateMe is replacing stitches with robot-applied adhesive, starting with T-shirts.",
+          "tags": [
+            "Robots",
+            "Apparel Manufacturing",
+            "Adhesives"
+          ],
+          "analysis": [
+            "CreateMe is using robots to apply adhesive instead of stitching to make T-shirts.",
+            "The adhesive is laid down in patterns that mimic stitches, aiming to give the clothing the same stretch and durability as sewn garments.",
+            "The approach is meant to change how clothing is manufactured; the material gives no production scale or performance test data."
+          ]
+        }
+      },
+      "id": "dba19cacac09d5f1df3c5396",
+      "original_title": "CreateMe wants to use robots to change how we make clothes, starting with T-shirts",
+      "original_summary": "CreateMe's robots apply its adhesive in patterns that mimic stitches, giving its clothing the same stretch and durability as sewn clothing.",
+      "url": "https://www.therobotreport.com/createme-wants-to-use-robots-to-change-how-we-make-clothes-starting-with-t-shirts",
+      "source": "The Robot Report",
+      "published": "2026-12-17T19:18:33+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-19/news_images/dba19cacac09d5f1df3c5396.webp",
+        "width": 1024,
+        "height": 683,
+        "source_url": "https://www.therobotreport.com/createme-wants-to-use-robots-to-change-how-we-make-clothes-starting-with-t-shirts/",
+        "image_url": "https://www.therobotreport.com/wp-content/uploads/2026/12/MeRA-system-overview-1024x683.jpg",
+        "alt": "An image of CreateMe's MeRA system."
+      }
+    },
+    {
+      "title": "Agility Robotics 预计 2026 年支出 1.83 亿美元，收入“可忽略不计”",
+      "summary": "Agility Robotics 在 2026 年签下 8 个新的客户设施部署，其中 5 个是在 10 月投资者日之后签下的。",
+      "lede": "Agility Robotics 预计 2026 年支出 1.83 亿美元，收入“可忽略不计”；公司当年签下 8 个新的客户设施部署。",
+      "tags": [
+        "人形机器人",
+        "物流",
+        "财务"
+      ],
+      "analysis": [
+        "Agility Robotics 预计 2026 年支出 1.83 亿美元，同时收入“可忽略不计”。",
+        "该公司在 2026 年签下 8 个新的客户设施部署，其中 5 个是在 10 月投资者日之后签下的。",
+        "这些部署显示客户正在把其人形机器人用于实际设施，但公司目前仍处于高投入、低收入阶段。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Agility Robotics 预计 2026 年支出 1.83 亿美元，收入“可忽略不计”",
+          "summary": "Agility Robotics 在 2026 年签下 8 个新的客户设施部署，其中 5 个是在 10 月投资者日之后签下的。",
+          "lede": "Agility Robotics 预计 2026 年支出 1.83 亿美元，收入“可忽略不计”；公司当年签下 8 个新的客户设施部署。",
+          "tags": [
+            "人形机器人",
+            "物流",
+            "财务"
+          ],
+          "analysis": [
+            "Agility Robotics 预计 2026 年支出 1.83 亿美元，同时收入“可忽略不计”。",
+            "该公司在 2026 年签下 8 个新的客户设施部署，其中 5 个是在 10 月投资者日之后签下的。",
+            "这些部署显示客户正在把其人形机器人用于实际设施，但公司目前仍处于高投入、低收入阶段。"
+          ]
+        },
+        "en": {
+          "title": "Agility Robotics expects $183M in 2026 expenses with 'negligible' revenue",
+          "summary": "Agility Robotics signed eight new customer facility deployments in 2026, five of them after its October Investor Day.",
+          "lede": "Agility Robotics expects $183 million in 2026 expenses with 'negligible' revenue, while signing eight new customer facility deployments that year.",
+          "tags": [
+            "Humanoids",
+            "Logistics",
+            "Finance"
+          ],
+          "analysis": [
+            "Agility Robotics expects $183 million in expenses in 2026 while reporting 'negligible' revenue.",
+            "The company signed eight new customer facility deployments in 2026, five of them after its October Investor Day.",
+            "The deployments show customers are putting its humanoid robots into real facilities, but the company is still in a high-spend, low-revenue phase."
+          ]
+        }
+      },
+      "id": "ee438c4792ceeb99864d5142",
+      "original_title": "Agility Robotics expects $183M in expenses in 2026, with “negligible” revenue",
+      "original_summary": "Agility Robotics signed eight new customer facility deployments in 2026, five since its Investor Day in October.",
+      "url": "https://www.therobotreport.com/agility-robotics-expects-183m-in-expenses-in-2026-with-negligible-revenue",
+      "source": "The Robot Report",
+      "published": "2026-12-16T23:35:43+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics"
+    },
+    {
+      "title": "OpenAI 模型在 Etched 芯片上实现更快推理",
+      "summary": "OpenAI 模型在 Etched 芯片上加快了推理速度。团队用 28 小时构建并优化了 Kimi-K3 内核，达到其预估性能上限的 97%。",
+      "lede": "OpenAI 模型在 Etched 芯片上实现更快推理，团队用 28 小时优化 Kimi-K3 内核，达到预估性能上限的 97%。",
+      "tags": [
+        "AI 芯片",
+        "推理加速",
+        "OpenAI"
+      ],
+      "analysis": [
+        "OpenAI 模型在 Etched 芯片上实现了更快的推理。",
+        "团队用 28 小时构建并优化了 Kimi-K3 内核，达到其预估性能上限的 97%。",
+        "这表明该芯片在运行这类模型时，性能已接近预估上限。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "OpenAI 模型在 Etched 芯片上实现更快推理",
+          "summary": "OpenAI 模型在 Etched 芯片上加快了推理速度。团队用 28 小时构建并优化了 Kimi-K3 内核，达到其预估性能上限的 97%。",
+          "lede": "OpenAI 模型在 Etched 芯片上实现更快推理，团队用 28 小时优化 Kimi-K3 内核，达到预估性能上限的 97%。",
+          "tags": [
+            "AI 芯片",
+            "推理加速",
+            "OpenAI"
+          ],
+          "analysis": [
+            "OpenAI 模型在 Etched 芯片上实现了更快的推理。",
+            "团队用 28 小时构建并优化了 Kimi-K3 内核，达到其预估性能上限的 97%。",
+            "这表明该芯片在运行这类模型时，性能已接近预估上限。"
+          ]
+        },
+        "en": {
+          "title": "OpenAI models run faster inference on Etched chips",
+          "summary": "OpenAI models sped up inference on Etched chips. In 28 hours, the team built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
+          "lede": "OpenAI models run faster inference on Etched chips, with a Kimi-K3 kernel optimized in 28 hours to reach 97% of its estimated performance ceiling.",
+          "tags": [
+            "AI chips",
+            "inference acceleration",
+            "OpenAI"
+          ],
+          "analysis": [
+            "OpenAI models achieved faster inference on Etched chips.",
+            "The team built and optimized a Kimi-K3 kernel in 28 hours, reaching 97% of its estimated performance ceiling.",
+            "This shows the chip can run this kind of model close to its estimated performance limit."
+          ]
+        }
+      },
+      "id": "30bc467cf00aa22895aa281c",
+      "original_title": "From better models to faster inference with Etched",
+      "original_summary": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
+      "url": "https://openai.com/index/faster-inference-with-etched",
+      "source": "OpenAI News",
+      "published": "2026-12-18T00:00:00+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "Mistral 发布两款新模型，挑战中国开放 AI 的主导地位",
+      "summary": "法国 AI 初创公司 Mistral 发布了两款更小、能力很强的开放权重模型，在性能和效率上与中国竞争对手相当，并把目标定在引领 AI 前沿。",
+      "lede": "法国 AI 初创公司 Mistral 发布两款更小、能力很强的开放权重模型，称其性能与效率可与中国竞争对手相比。",
+      "tags": [
+        "AI",
+        "Mistral",
+        "开放权重"
+      ],
+      "analysis": [
+        "法国 AI 初创公司 Mistral 发布了两款更小、能力很强的开放权重模型。",
+        "公司称这两款模型在性能和效率上可与中国竞争对手相比。",
+        "开放权重意味着模型参数可公开下载，便于开发者自行部署和调整。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Mistral 发布两款新模型，挑战中国开放 AI 的主导地位",
+          "summary": "法国 AI 初创公司 Mistral 发布了两款更小、能力很强的开放权重模型，在性能和效率上与中国竞争对手相当，并把目标定在引领 AI 前沿。",
+          "lede": "法国 AI 初创公司 Mistral 发布两款更小、能力很强的开放权重模型，称其性能与效率可与中国竞争对手相比。",
+          "tags": [
+            "AI",
+            "Mistral",
+            "开放权重"
+          ],
+          "analysis": [
+            "法国 AI 初创公司 Mistral 发布了两款更小、能力很强的开放权重模型。",
+            "公司称这两款模型在性能和效率上可与中国竞争对手相比。",
+            "开放权重意味着模型参数可公开下载，便于开发者自行部署和调整。"
+          ]
+        },
+        "en": {
+          "title": "Mistral takes aim at China’s open AI dominance with 2 new models",
+          "summary": "French AI startup Mistral has released two smaller, highly capable open-weight models that rival Chinese competitors on performance and efficiency, as it sets its sights on leading the AI frontier.",
+          "lede": "French AI startup Mistral released two smaller, highly capable open-weight models that it says rival Chinese competitors on performance and efficiency.",
+          "tags": [
+            "AI",
+            "Mistral",
+            "open weight"
+          ],
+          "analysis": [
+            "French AI startup Mistral released two smaller, highly capable open-weight models.",
+            "The company says the models rival Chinese competitors on performance and efficiency.",
+            "Open-weight means the model parameters can be downloaded publicly, so developers can deploy and adjust them themselves."
+          ]
+        }
+      },
+      "id": "fa4fe6f1d0157298c467de28",
+      "original_title": "Mistral takes aim at China’s open AI dominance with 2 new models",
+      "original_summary": "French AI startup Mistral has released two smaller, highly capable open-weight models that rival Chinese competitors on performance and efficiency, as it sets its sights on leading the AI frontier.",
+      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models",
+      "source": "TechCrunch AI",
+      "published": "2026-12-17T18:29:37+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "NVIDIA Dynamo 更模块化，可在独立容器中运行任意推理引擎",
+      "summary": "NVIDIA 发布更模块化的 Dynamo，让 vLLM、SGLang 或 NVIDIA TensorRT-LLM 等推理引擎各自运行在独立容器中。",
+      "lede": "NVIDIA 发布更模块化的 Dynamo，让不同推理引擎可以各自运行在独立容器中。",
+      "tags": [
+        "生成式 AI",
+        "数据中心与云",
+        "开发者工具"
+      ],
+      "analysis": [
+        "NVIDIA 发布了更模块化的 Dynamo，使任意推理引擎都能运行在自己的容器里。",
+        "摘要指出，vLLM、SGLang 或 NVIDIA TensorRT-LLM 中的一项优化能让同一批 GPU 每秒生成更多 token（词元）。",
+        "这些收益有多少能到达用户，取决于具体部署方式。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "NVIDIA Dynamo 更模块化，可在独立容器中运行任意推理引擎",
+          "summary": "NVIDIA 发布更模块化的 Dynamo，让 vLLM、SGLang 或 NVIDIA TensorRT-LLM 等推理引擎各自运行在独立容器中。",
+          "lede": "NVIDIA 发布更模块化的 Dynamo，让不同推理引擎可以各自运行在独立容器中。",
+          "tags": [
+            "生成式 AI",
+            "数据中心与云",
+            "开发者工具"
+          ],
+          "analysis": [
+            "NVIDIA 发布了更模块化的 Dynamo，使任意推理引擎都能运行在自己的容器里。",
+            "摘要指出，vLLM、SGLang 或 NVIDIA TensorRT-LLM 中的一项优化能让同一批 GPU 每秒生成更多 token（词元）。",
+            "这些收益有多少能到达用户，取决于具体部署方式。"
+          ]
+        },
+        "en": {
+          "title": "NVIDIA Dynamo Becomes More Modular, Letting Any Inference Engine Run in Its Own Container",
+          "summary": "NVIDIA released a more modular Dynamo that lets inference engines such as vLLM, SGLang, or NVIDIA TensorRT-LLM each run in a separate container.",
+          "lede": "NVIDIA released a more modular Dynamo, allowing different inference engines to run in separate containers.",
+          "tags": [
+            "Generative AI",
+            "Data Center & Cloud",
+            "Developer Tools"
+          ],
+          "analysis": [
+            "NVIDIA released a more modular Dynamo that lets any inference engine run in its own container.",
+            "The summary notes that an optimization in vLLM, SGLang, or NVIDIA TensorRT-LLM can help the same GPUs generate more tokens per second.",
+            "How much of that gain reaches users depends on the deployment."
+          ]
+        }
+      },
+      "id": "01e93580bc305207fd6e8c10",
+      "original_title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+      "original_summary": "An optimization in vLLM, SGLang, or NVIDIA TensorRT-LLM can help the same GPUs generate more tokens per second. How much of that gain reaches users depends on...",
+      "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo",
+      "source": "NVIDIA Technical Blog",
+      "published": "2026-12-18T17:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "OpenAI 测量 AI 研究中的“人在回路”：追踪 Codex 的实验决策与研究者识别率",
+      "summary": "OpenAI 发布研究，测量 AI 研究过程中的人类监督情况，追踪 Codex 在设计实验时做出的决策，以及研究者能识别出这些决策的频率。",
+      "lede": "OpenAI 发布研究，测量 AI 研究过程中的人类监督情况，追踪 Codex 在设计实验时做出的决策，以及研究者能识别出这些决策的频率。",
+      "tags": [
+        "研究",
+        "AI 监督",
+        "Codex"
+      ],
+      "analysis": [
+        "OpenAI 发布了一项关于 AI 研究中人类监督的研究，追踪 Codex 在设计实验时做出的决策。",
+        "研究同时测量研究者能识别出这些决策的频率，以评估人类是否真正保持在回路中。",
+        "这项测量为判断 AI 代理参与科研时人类监督是否有效提供了依据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "OpenAI 测量 AI 研究中的“人在回路”：追踪 Codex 的实验决策与研究者识别率",
+          "summary": "OpenAI 发布研究，测量 AI 研究过程中的人类监督情况，追踪 Codex 在设计实验时做出的决策，以及研究者能识别出这些决策的频率。",
+          "lede": "OpenAI 发布研究，测量 AI 研究过程中的人类监督情况，追踪 Codex 在设计实验时做出的决策，以及研究者能识别出这些决策的频率。",
+          "tags": [
+            "研究",
+            "AI 监督",
+            "Codex"
+          ],
+          "analysis": [
+            "OpenAI 发布了一项关于 AI 研究中人类监督的研究，追踪 Codex 在设计实验时做出的决策。",
+            "研究同时测量研究者能识别出这些决策的频率，以评估人类是否真正保持在回路中。",
+            "这项测量为判断 AI 代理参与科研时人类监督是否有效提供了依据。"
+          ]
+        },
+        "en": {
+          "title": "OpenAI Measures Human Oversight in AI Research: Tracking Codex's Experiment Decisions and How Often Researchers Spot Them",
+          "summary": "OpenAI published a study measuring human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+          "lede": "OpenAI published a study measuring human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+          "tags": [
+            "Research",
+            "AI Oversight",
+            "Codex"
+          ],
+          "analysis": [
+            "OpenAI published a study on human oversight in AI research, tracking the decisions Codex makes when designing experiments.",
+            "The study also measures how often researchers can identify those decisions, to assess whether humans truly stay in the loop.",
+            "This measurement provides a basis for judging whether human oversight remains effective when AI agents take part in research."
+          ]
+        }
+      },
+      "id": "88f5bfc0a828ea1a25fbd3da",
+      "original_title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "original_summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "source": "OpenAI News",
+      "published": "2026-12-18T11:30:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "Qwen4 推出单一 LoRA 适配器，覆盖各推理强度的智能体编程",
+      "summary": "Qwen4 发布一套适配器，用一个 LoRA 适配器支持不同推理强度下的智能体编程。",
+      "lede": "Qwen4 发布单一 LoRA 适配器，用于各推理强度下的智能体编程。",
+      "tags": [
+        "Qwen4",
+        "LoRA",
+        "智能体编程"
+      ],
+      "analysis": [
+        "Qwen4 发布了面向智能体编程的 harness 适配器。",
+        "这套方案用一个 LoRA 适配器覆盖各个推理强度。",
+        "LoRA 是一种只训练少量附加参数的低成本微调方法，可减少为不同推理强度分别训练适配器的需要。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Qwen4 推出单一 LoRA 适配器，覆盖各推理强度的智能体编程",
+          "summary": "Qwen4 发布一套适配器，用一个 LoRA 适配器支持不同推理强度下的智能体编程。",
+          "lede": "Qwen4 发布单一 LoRA 适配器，用于各推理强度下的智能体编程。",
+          "tags": [
+            "Qwen4",
+            "LoRA",
+            "智能体编程"
+          ],
+          "analysis": [
+            "Qwen4 发布了面向智能体编程的 harness 适配器。",
+            "这套方案用一个 LoRA 适配器覆盖各个推理强度。",
+            "LoRA 是一种只训练少量附加参数的低成本微调方法，可减少为不同推理强度分别训练适配器的需要。"
+          ]
+        },
+        "en": {
+          "title": "Qwen4 releases a single LoRA adapter for agentic coding at every reasoning level",
+          "summary": "Qwen4 has released a harness adapter set that uses one LoRA adapter to support agentic coding across reasoning levels.",
+          "lede": "Qwen4 has released a single LoRA adapter for agentic coding at every reasoning level.",
+          "tags": [
+            "Qwen4",
+            "LoRA",
+            "agentic coding"
+          ],
+          "analysis": [
+            "Qwen4 released harness adapters for agentic coding.",
+            "The setup uses a single LoRA adapter to cover every reasoning level.",
+            "LoRA is a low-cost fine-tuning method that trains only a small set of extra parameters, which can reduce the need to train separate adapters for each reasoning level."
+          ]
+        }
+      },
+      "id": "69748ed582278ac19b50f77d",
+      "original_title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "original_summary": "",
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-18T00:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    }
+  ]
+}
