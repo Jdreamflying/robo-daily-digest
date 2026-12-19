@@ -1,0 +1,433 @@
+{
+  "date": "2026-12-20",
+  "total_scanned": 2335,
+  "total_unique": 35,
+  "window_count": 205,
+  "window_hours": 48,
+  "cutoff": "2026-12-17T23:02:48.675667+00:00",
+  "window_end": "2026-12-19T23:02:48.675667+00:00",
+  "scored_count": 35,
+  "qualified_count": 11,
+  "event_duplicate_count": 1,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Isaac Lab 3.1 发布：新增编译式任务执行与硬件加速相机渲染",
+      "summary": "Isaac Lab 3.1 在 3.0 基础上加入感知、控制和策略训练工具，带来更快的仿真、更丰富的传感器和更多样的机器人学习任务。",
+      "lede": "Isaac Lab 3.1 发布，新增编译式任务执行、硬件加速相机渲染和神经动力学模型，部分功能仍属实验性。",
+      "tags": [
+        "机器人仿真",
+        "Isaac Lab",
+        "强化学习"
+      ],
+      "analysis": [
+        "NVIDIA 发布 Isaac Lab 3.1，新增实验性的编译式 MDP2 任务执行、Newton OptiX 相机渲染和神经动力学模型。",
+        "官方演示中，MDP2 让任务逻辑执行快 3.9–13 倍、完整环境步快 1.3–3.3 倍；OptiX 在 64×64 RGB 输出下渲染吞吐量提高 7.3–14 倍。",
+        "这些功能目前多为实验性，且 OptiX 仅支持刚体仿真，Isaac Sim/Kit 执行路径和 Kit 可视化器已标记弃用，计划在 3.2 移除。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Isaac Lab 3.1 发布：新增编译式任务执行与硬件加速相机渲染",
+          "summary": "Isaac Lab 3.1 在 3.0 基础上加入感知、控制和策略训练工具，带来更快的仿真、更丰富的传感器和更多样的机器人学习任务。",
+          "lede": "Isaac Lab 3.1 发布，新增编译式任务执行、硬件加速相机渲染和神经动力学模型，部分功能仍属实验性。",
+          "tags": [
+            "机器人仿真",
+            "Isaac Lab",
+            "强化学习"
+          ],
+          "analysis": [
+            "NVIDIA 发布 Isaac Lab 3.1，新增实验性的编译式 MDP2 任务执行、Newton OptiX 相机渲染和神经动力学模型。",
+            "官方演示中，MDP2 让任务逻辑执行快 3.9–13 倍、完整环境步快 1.3–3.3 倍；OptiX 在 64×64 RGB 输出下渲染吞吐量提高 7.3–14 倍。",
+            "这些功能目前多为实验性，且 OptiX 仅支持刚体仿真，Isaac Sim/Kit 执行路径和 Kit 可视化器已标记弃用，计划在 3.2 移除。"
+          ]
+        },
+        "en": {
+          "title": "Isaac Lab 3.1 Adds Compiled Task Execution and Hardware-Accelerated Camera Rendering",
+          "summary": "Isaac Lab 3.1 builds on 3.0 with new tools for perception, control, and policy training, bringing faster simulation, richer sensors, and more diverse robot-learning tasks.",
+          "lede": "Isaac Lab 3.1 is out with compiled task execution, hardware-accelerated camera rendering, and neural dynamics models, some still experimental.",
+          "tags": [
+            "robot simulation",
+            "Isaac Lab",
+            "reinforcement learning"
+          ],
+          "analysis": [
+            "NVIDIA released Isaac Lab 3.1, adding experimental compiled MDP2 task execution, Newton OptiX camera rendering, and neural robot dynamics models.",
+            "In the reported demos, MDP2 speeds up task logic by 3.9–13× and full environment steps by 1.3–3.3×, while OptiX raises rendering throughput by 7.3–14× at 64×64 RGB output.",
+            "These features are largely experimental, OptiX currently covers rigid-body simulation only, and the Isaac Sim/Kit execution path and Kit visualizer are deprecated for removal in 3.2."
+          ]
+        }
+      },
+      "id": "ae735ec9dbda37ad13a6b4b9",
+      "original_title": "IsaacLab v3.1.0",
+      "original_summary": "Isaac Lab 3.1 Isaac Lab 3.1 builds on the 3.0 foundation with new tools for perception, control, and policy training, bringing faster simulation, richer sensors, and more diverse tasks to robot learning—from compiled task execution to policy deployment. This release introduces experimental compiled MDPs with up to 13× faster MDP execution, heterogeneous tasks and evaluation, neural dynamics model for simulation, and Newton OptiX camera rendering with up to 14× higher rendering throughput. It also adds foveated cameras, hydroelastic tactile sensing, standalone RTX lidar, and kit-less XR teleoperation. Expanded locomotion and manipulation environments, native RSL-RL SAC and SuperMimic support, and improved deployment workflows extend the path from task development through policy evaluation and deployment. This release targets Isaac Sim 6.3, Python 3.12, PyTorch 2.11 with CUDA 13.0, NVIDIA Warp 1.20.1, and Newton 1.9.0. Note The Isaac Sim / Kit execution path and the Kit and Rerun visualizers are deprecated in 3.1 and scheduled for removal in 3.2. Try Isaac Lab 3.1 Install uv, clone the release, and launch a Newton workflow: git clone --branch v3.1.0 --depth 1 https://github.com/isaac-sim/IsaacLab.git cd IsaacLab uv run isaaclab train \\ --rl_library rsl_rl \\ --task Isaac-Cartpole \\ --viz newton \\ physics=newton_mjwarp For standalone PhysX and RTX camera rendering: uv run --extra ov isaaclab train \\ --rl_library rsl_rl \\ --task Isaac-Cartpole-Camera \\ --viz newton \\ physics=ovphysx \\ renderer=ovrtx \\ presets=rgb See the installation guide and quickstart for complete setup instructions. Highlights Newton Steel for rigid-body simulation Isaac Lab 3.1 adds support for Newton Steel, an experimental rigid-body solver available on select locomotion and manipulation tasks. Steel uses Newton’s collision pipeline and point friction by default. In our benchmarks, Steel reached 2.5× the training throughput of Newton MJWarp on Franka drawer opening and 1.7× on flat-terrain ANYmal-D locomotion. Throughput can vary across tasks, see the environment benchmarks for more details. Try Steel on the Franka drawer task: uv run isaaclab train \\ --rl_library rsl_rl \\ --task Isaac-Open-Drawer-Franka \\ --num_envs 8192 \\ physics=newton_steel Faster task execution with experimental MDP2 MDP2 describes actions, observations, rewards, terminations, commands, events, and shared quantities as configuration, then compiles their execution into fused Warp kernels. With supported Newton configurations, the complete environment step, including physics, can replay as one CUDA graph. MDP2 environments preserve the Gym interface used by Isaac Lab’s RL wrappers. Across the demonstrated tasks, MDP2 delivers 3.9–13× faster MDP work and 1.3–3.3× faster complete environment steps: Task MDP work speedup Complete step speedup Cartpole 9.0× 3.3× ANYmal-D locomotion 13× 1.3× Unitree G1 locomotion 10× 1.3× Kuka–Allegro lift with camera 3.9× 1.3× MDP2 task composition supports reusable components and more complex objectives: Compose subtasks that run together, or sequence stages such as reaching, grasping, and placing. Assign different task configurations to different worlds within a supported scene. Sample a task per episode for multi-task learning. Tune reward weights and other declared parameters while the task runs. isaaclab_mdp2_speedup.mp4 To see all available MDP2 tasks, search for MDP2 in the Isaac Lab 3.1 Environment Browser. Heterogeneous tasks and policy evaluation Isaac Lab 3.1 expands support for heterogeneous scenes, where tasks and environments can vary across parallelized environments in simulation. Physics-engine support for swapping object meshes at reset allow parallel environments to use different object combinations and change them between episodes without rebuilding the simulation. The new IsaacContrib-TableTop-PickPlace-Franka environment demonstrates this capability with a Franka arm and Robotiq gripper. Each reset samples 2–8 objects from SimReady categories, selects compatible containers or trays, and generates a placement task. Support is available for both the Newton MJWarp and Steel solvers. Try this in action with an evaluation workflow: uv run --with 'msgpack>=1.2.4' --with websockets python scripts/large_models/pi05_evaluate.py \\ --task IsaacContrib-TableTop-PickPlace-Franka \\ --num_envs 8 \\ --trials 32 \\ --viz newton asset_generation_dispatch_v8_20s.1.mp4 Hardware-accelerated camera rendering with Newton OptiX The new Newton OptiX renderer uses RTX hardware ray tracing for camera rendering without launching Isaac Sim. OptiX replaces the Newton Warp renderer’s software traversal with hardware ray tracing while retaining its image outputs and settings. It also supports direct rendering of foveated camera rays. Across the demonstrated scenes with 64×64 RGB camera output, OptiX delivers 7.3–14× higher rendering throughput than Newton Warp: Scene Rendering throughput speedup Franka cabinet 7.3× Unitree G1 on terrain 7.9× Kuka–Allegro lift 10× Install the optix extra and select renderer=newton_optix on a task with a compatible camera configuration. For example: uv run --extra optix isaaclab train \\ --rl_library rsl_rl \\ --task Isaac-Cartpole-Camera \\ --num_envs 16 \\ physics=newton_mjwarp \\ renderer=newton_optix \\ presets=rgb OptiX is currently available for rigid-body simulation. Particles, deformable surfaces, and Gaussian splats support will be coming in future releases. See Rendering Backends. Neural robot dynamics Isaac Lab 3.1 expands physics simulation through the new isaaclab_neural integration, introducing neural simulation capabilities. Support includes recording robot trajectories, fitting neural robot dynamics models, and training policies on those models through Newton’s simulation lifecycle. Two modes are available: physics=newton_nerd uses a learned model in place of the robot’s dynamics solver. physics=newton_mjwarp_nerd predicts the robot’s free motion while MuJoCo-Warp continues to solve contacts and simulate other bodies. Install the optional integration with: uv sync --extra newton-neural See Training on neural robot dynamics. New sensing capabilities Isaac Lab 3.1 expands sensing across vision, lidar, and contact: Experimental foveated cameras through isaaclab_fovi, with dense sampling around the gaze center, sparse peripheral sampling, and active-gaze task examples. Physical, hybrid, dual, and binocular gaze configurations, plus viewer controls for gaze and foveation. Standalone OVRTX lidar, with configurable firing patterns, per-environment point clouds, and point visualization. Hydroelastic tactile sensing through Newton’s experimental tactile sensor, including normal surface deformation and optional pooled 2D tactile maps. Try the foveated-camera example: uv run --extra fovi isaaclab example foveated-camera spotlight_x.mp4 See Foveated Camera and OvRTX LiDAR. Kit-less teleoperation and XR Teleoperation now supports standalone workflows through Isaac Capture and OVXR: Kit-less teleoperation and replay, including SO-101 leader/follower support. Standalone XR support for G1 and GR1T2 tasks. Headset camera panels, robot feedback cameras, and a desktop mirror. Explicit GPU selection for XR rendering and scene updates. Keyboard input from the focused visualizer window. OVXR currently supports Linux x86 and one environment per session. See OVXR teleoperation and keyboard teleoperation. Expanded learning and deployment workflows This release adds: Native RSL-RL SAC support and tuned FlashSAC agent configurations. SuperMimic motion tracking, shared single- and multi-GPU training, published-checkpoint playback, and deployment workflows. Visual locomotion training, teacher/student distillation, and deployment guidance. NVIDIA Warp framework support for skrl. LEAPP export improvements for observation history, reference-motion inputs, and CUDA deployment. GR00T training examples for apple pick-and-place and AGX Orin packing. Try SuperMimic training: uv run isaaclab train \\ --rl_library rsl_rl \\ --task Isaac-Motion-Tracking-G1 \\ --agent rsl_rl_supermimic_cfg_entry_point \\ --num_envs 4096 \\ presets=state_obs supermimic_sim2real.mp4 Simulation tools and visualization Simulate conveyors and suction grippers. Adds new conveyor controller API for moving objects along a surface, together with extended support for surface grippers in Newton. The conveyor tutorial combines both in one scene. Model actuator latency and learned actuator behavior. Adds new delayed implicit actuators, which models a lag between commands and their application. Supported ONNX actuator networks can now run inside Newton’s CUDA graph. Delayed actuators · ONNX graph capture Find and spawn SimReady assets. Adds capability to search for assets by description, dimensions, mass, and simulation features, then spawn matching USD assets as object variants. Try presets=simready on Isaac-Lift-KukaAllegro to train with 100 props. Multi-asset spawning guide Switch between OpenGL and RTX in one window. Open the Newton viewer with --viz newton and switch renderers from the viewer, or use --viz newton_rtx to start in RTX mode. Visualization guide Export initialized environments to USD. Save a scene with its physics configuration and optionally download referenced remote assets alongside the export. USD export guide Breaking changes and migration guidance When upgrading an existing environment to Isaac Lab 3.1, older MuJoCo or RSL-RL installations can leave conflicting files. If imports fail after synchronization, recreate the environment using the installation instructions. uv sync removes packages outside the selected dependencies. Include the extras you need, such as --extra isaacsim or --extra ov. Actuator limits and neural actuator models The actuator-limit aliases deprecated in 3.0 were removed. Use: actuator_effort_limit and actuator_velocity_limit for actuator-model limits. joint_effort_limit and joint_velocity_limit for solver limits. For implicit configurations that previously supplied only effort_limit, set both actuator_effort_limit and joint_effort_limit to preserve both limits. A lone velocity_limit_sim similarly requires both joint_velocity_limit and actuator_velocity_limit to preserve the solver and soft limits. Neural actuator runtime selection now follows the model file format: .onnx uses Warp-NN; other model files use TorchScript through Torch. Automatic Torch fallback and automatic TorchScript-to-ONNX export were removed. MJWarp now represents kinematic roots as mocap bodies by default. Set MJWarpSolverCfg.kinematic_root_mode=\"weld\" when the previous behavior is required. Launching, visualization, and recording Launches without --viz run without a visualizer. Select a visualizer explicitly when needed. --device defaults to None, allowing the task’s SimulationCfg.device to select the device. Remove code that copies an omitted args_cli.device into the configuration. Shared visualizer settings and backend-specific options now use VisualizerCfg and its backend configuration. Native window settings use WindowCfg. Streaming camera views must reference cameras declared in the scene before cloning. Video recording uses the revised source syntax, including viz and viz:<type>. Review custom recorder configurations. Viser and Rerun listeners are restricted to loopback. Use secure port forwarding for remote access. Assets and rendering Referenced USD files are converted to the stage’s declared units, and UsdFileCfg.scale applies on top of that conversion. Remove scale factors that only compensated for unit mismatches in 3.0. Stages must declare their units when referencing files with different units. Newton camera rendering now applies camera exposure to scene-authored dome and distant lights. Review custom scenes that authored light intensities specifically for Newton’s previous behavior. Learning and task configurations Legacy RSL-RL policy configurations and automatic configuration migration were removed. Define current actor/critic or student/teacher model configurations directly. Replace isaaclab_rl.rsl_rl.export_policy_as_jit and export_policy_as_onnx with the runner methods export_policy_to_jit and export_policy_to_onnx. Review task-specific observation groups and agent registrations before loading existing checkpoints. The reset-selectable NIST assembly task is now IsaacContrib-NIST-Franka; the old contributed Factory task IDs are no longer registered. Task-space action clipping uses action-component names rather than joint names. Custom physics, cloning, rendering, recording, and visualizer integrations should review the updated interfaces and package changelogs. Deprecations and upcoming removals Prepare for Isaac Lab 3.2 The following paths and compatibility APIs are scheduled for removal in 3.2: Deprecated path or API Migration Isaac Sim / Kit execution, the Kit visualizer, and the isaacsim_physx and isaacsim_rtx selectors Use supported Newton or OVPhysX / OVRTX; use OVXR for supported standalone XR tasks. isaaclab_physx import name The package was renamed to isaaclab_isaacsim in 3.1. The renamed package is also part of the Kit path scheduled for removal; migrate to backend-neutral APIs and standalone backends where supported. Rerun visualizer Use Viser or the Newton visualizer. Legacy combined physics-property configuration classes Use composable schema fragments in the corresponding spawner fields. Legacy define_* and modify_* physics-schema writers Use the corresponding fragment-based apply_* writers. Legacy deformable-body configuration and writer APIs Use explicit surface or volume deformable configurations and writers. Legacy fixed- and spatial-tendon property configurations Use PhysxTendonAxisRootCfg and PhysxTendonAttachmentRootCfg fragments. IO descriptor APIs Use LEAPP export for supported RSL-RL/PyTorch deployments. Legacy wrench entry points in isaaclab.utils.warp.kernels Use WrenchComposer or isaaclab.utils.warp.wrench. Additional deprecations Isaac Lab Mimic is deprecated. Use AutoData for new data-generation workflows and consult its Mimic migration guide. Replace ObservationTermCfg.modifiers with tensor_processors, and imports from isaaclab.utils.modifiers with isaaclab.utils.tensor_processors. Replace CameraCfg.isp_cfg with PpispProcessorCfg in CameraCfg.tensor_processors. Replace the newton_renderer preset with newton_warp. Use KaminoSCCSolverCfg instead of the deprecated Kamino DVI solver configuration. The legacy --frontend warp path is deprecated in favor of MDP2 task variants. For migrations from 2.x, start with the Isaac Lab migration guide. Updated dependencies Component Isaac Lab 3.1 Isaac Sim 6.3 Python 3.12 PyTorch / torchvision 2.11.0 / 0.26.0 CUDA wheel stack 13.0 NVIDIA Warp 1.20.1 Newton 1.9.0 RSL-RL integration rsl-rl-lib-extras 6.0.0.2 OVRTX 0.7.0 OVPhysX 0.8.1 OVStage 0.4.0 LEAPP 0.9.0 Optional Newton Neural 0.1.0rc1 Known limitations MDP2, foveated cameras, neural robot dynamics, and hydroelastic tactile sensing include experimental APIs or upstream components. We welcome any feedback on these features as we solidify the APIs across future releases. OVRTX sensors with equal renderer configurations share an engine. Multiple sensors sharing that engine can produce missing lidar updates or incorrect motion vectors. The documented workaround assigns a distinct renderer log_file_path to each sensor, at additional memory and startup cost. RTX rendering retains limits on scene partitions and tiled output buffers. Windows on Arm is unsupported in this release. OVXR currently supports Linux x86_64 with one environment. See Known Issues for affected configurations and workarounds. Get help Report reproducible bugs through GitHub Issues, ask questions in GitHub Discussions, and join the NVIDIA Omniverse Discord. Thank you to everyone who contributed features, tested workflows, reported regressions, and improved the documentation for Isaac Lab 3.1. Full changes since Isaac Lab 3.0",
+      "url": "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.1.0",
+      "source": "IsaacLab Releases",
+      "published": "2026-12-19T17:10:15+00:00",
+      "authors": [],
+      "score": 5,
+      "category": "robotics",
+      "engagement": {
+        "github_stars": 8904
+      }
+    },
+    {
+      "title": "Genesis v1.7.0 发布：新增批量化 GPU 运动规划器，重构碰撞与传感器框架",
+      "summary": "Genesis v1.7.0 引入批量化、GPU 优先的运动规划器，支持关节空间和笛卡尔目标，并提供连续时间碰撞认证。非凸刚体碰撞从网格预处理到窄相检测全面重构，传感器框架也重新设计，CPU 和 GPU 步进更快。",
+      "lede": "Genesis v1.7.0 发布，新增批量化 GPU 运动规划器，并重构非凸刚体碰撞与传感器框架。",
+      "tags": [
+        "Genesis",
+        "机器人仿真",
+        "GPU 运动规划"
+      ],
+      "analysis": [
+        "Genesis 发布 v1.7.0，较 v1.6.0 新增批量化 GPU 运动规划器，并重构非凸刚体碰撞和传感器框架。",
+        "新规划器支持笛卡尔目标和保持实体，碰撞检测支持批量 torch 输出、填充模式和逐环境检测。",
+        "传感器状态和确定性噪声可在场景导出、检查点与轨迹中保留，IMU、接触、触觉、射线和热传感器步进在 CPU 与 GPU 上均提速。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Genesis v1.7.0 发布：新增批量化 GPU 运动规划器，重构碰撞与传感器框架",
+          "summary": "Genesis v1.7.0 引入批量化、GPU 优先的运动规划器，支持关节空间和笛卡尔目标，并提供连续时间碰撞认证。非凸刚体碰撞从网格预处理到窄相检测全面重构，传感器框架也重新设计，CPU 和 GPU 步进更快。",
+          "lede": "Genesis v1.7.0 发布，新增批量化 GPU 运动规划器，并重构非凸刚体碰撞与传感器框架。",
+          "tags": [
+            "Genesis",
+            "机器人仿真",
+            "GPU 运动规划"
+          ],
+          "analysis": [
+            "Genesis 发布 v1.7.0，较 v1.6.0 新增批量化 GPU 运动规划器，并重构非凸刚体碰撞和传感器框架。",
+            "新规划器支持笛卡尔目标和保持实体，碰撞检测支持批量 torch 输出、填充模式和逐环境检测。",
+            "传感器状态和确定性噪声可在场景导出、检查点与轨迹中保留，IMU、接触、触觉、射线和热传感器步进在 CPU 与 GPU 上均提速。"
+          ]
+        },
+        "en": {
+          "title": "Genesis v1.7.0 adds batched GPU motion planner and overhauls collision and sensor frameworks",
+          "summary": "Genesis v1.7.0 introduces a batched, GPU-first motion planner supporting joint-space and Cartesian goals with continuous-time collision certification. Non-convex rigid collision has been rebuilt end to end, and the sensor framework has been redesigned for faster CPU and GPU stepping.",
+          "lede": "Genesis v1.7.0 is out, adding a batched GPU motion planner and rebuilding non-convex rigid collision and the sensor framework.",
+          "tags": [
+            "Genesis",
+            "robot simulation",
+            "GPU motion planning"
+          ],
+          "analysis": [
+            "Genesis released v1.7.0, adding a batched GPU motion planner and rebuilding non-convex rigid collision and the sensor framework compared with v1.6.0.",
+            "The planner supports Cartesian goals and held entities, while collision detection adds batched torch outputs, padded mode, and per-environment detection.",
+            "Sensor state and deterministic noise are preserved across scene export, checkpoints, and trajectories, and IMU, contact, tactile, raycaster, and thermal sensor stepping is faster on CPU and GPU."
+          ]
+        }
+      },
+      "id": "5123748ebab7e36cc56f1a62",
+      "original_title": "Genesis v1.7.0",
+      "original_summary": "This release introduces a batched, GPU-first motion planner supporting joint-space and Cartesian goals with continuous-time collision certification. Non-convex rigid collision has been overhauled end to end with robust mesh preprocessing and a faster, more accurate narrowphase with a smaller memory footprint. The sensor framework has also been redesigned for much faster CPU and GPU stepping, with full support for preserving sensors across scene export, checkpoints, and trajectories. Batched GPU motion planning Non-convex rigid collision Breaking / Changing [FEATURE] Replace the path planner with a batched, GPU-first motion planner supporting Cartesian goals and held entities. (@duburcqa) (#3109, #4146) [FEATURE] Support batched torch outputs, padded mode, and per-environment detection in 'detect_collision'. (@duburcqa) (#4136) [MISC] Fuse and validate non-convex collision meshes as closed solids at build time. (@Milotrince, @duburcqa) (#4075, #4126) [MISC] Split sensors into handle and array with per-field typed aggregate storage. (@duburcqa) (#3478) New Features Preserve sensors, their state, and deterministic noise across scene export, pickling, checkpoints, and trajectories. (@duburcqa) (#4111, #4138, #4146) Support exact frictionless rigid contact ('friction=0.0'). (@duburcqa) (#4144) Bug Fixes Fix missed contacts in path planning, 'detect_collision', and tactile sensors under contact pruning. (@duburcqa) (#4134) Fix spatially disjoint collision geoms on the same link being fused together before convex decomposition. (@duburcqa) (#4144) Fix IMU and raycaster mount-frame orientation on rotated links. (@duburcqa) (#4141) Fix IMU accelerometer readings and link accelerations drifting on rotating links. (@duburcqa) (#4143) Fix step counters and solver error flags not restoring during partial-environment resets. (@duburcqa) (#4146) Miscellaneous Speed up non-convex rigid collision detection, improve contact robustness, and reduce SDF memory. (@duburcqa) (#4129, #4145, #4146) Speed up IMU, contact, tactile, raycaster, and thermal sensor stepping across CPU and GPU. (@duburcqa) (#4110, #4112) Speed up 'RigidSolver.get_links_acc' via zero-copy. (@duburcqa) (#4139) Automatically size SDF grid resolution to match curved mesh features. (@duburcqa) (#4145) Upgrade to Quadrants 1.6.0 and remove obsolete workarounds. (@hughperkins, @duburcqa) (#4114, #4125, #4133, #4135) Make the default ground plane surface a smooth dielectric for cleaner path tracing and reflections. (@duburcqa) (#4122)",
+      "url": "https://github.com/Genesis-Embodied-AI/genesis-world/releases/tag/v1.7.0",
+      "source": "Genesis Releases",
+      "published": "2026-12-19T01:41:15+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "robotics",
+      "engagement": {
+        "github_stars": 30474
+      },
+      "new_progress": "Genesis v1.7.0 新增批量化 GPU 运动规划器、重构非凸刚体碰撞并重设计传感器框架，较 v1.6.0 有新的功能与性能进展。",
+      "image": {
+        "path": "./data/2026-12-20/news_images/5123748ebab7e36cc56f1a62.webp",
+        "width": 1198,
+        "height": 800,
+        "source_url": "https://github.com/Genesis-Embodied-AI/genesis-world/releases/tag/v1.7.0",
+        "image_url": "https://private-user-images.githubusercontent.com/17752950/748653191-ac30c900-4fa6-4567-b108-ad50e57495c5.gif?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTc3MjE3OTcsIm5iZiI6MTc5NzcyMTQ5NywicGF0aCI6Ii8xNzc1Mjk1MC83NDg2NTMxOTEtYWMzMGM5MDAtNGZhNi00NTY3LWIxMDgtYWQ1MGU1NzQ5NWM1LmdpZj9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEyMTklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjE5VDIzMDQ1N1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTdiMDhkZjAyZDA0MzFlNDNlZmE1Mjg5NmRjZTJjNTU3NzYyN2Q5Y2FiZDRmZjg1ZTdiNmFiNTExNGRkZTBhYjAmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRmdpZiJ9.PIfRqlFZ7aDGx1VZkNdeUcCaumSbdFJ4OPfy22Q6C5Y",
+        "alt": "Batched GPU motion planning across 16 cluttered tasks"
+      }
+    },
+    {
+      "title": "谷歌发布开源工具，可减少编程智能体的 token 用量",
+      "summary": "谷歌推出了一款开源工具，用于降低编程智能体（能自动写代码的 AI 程序）的 token 消耗。",
+      "lede": "谷歌发布开源工具，可减少编程智能体的 token 用量。",
+      "tags": [
+        "谷歌",
+        "开源工具",
+        "编程智能体"
+      ],
+      "analysis": [
+        "谷歌发布了一款开源工具，用来减少编程智能体的 token 用量。",
+        "token 是 AI 模型处理文字时计费的基本单位，用量越少，调用成本越低。",
+        "材料没有给出具体节省比例或实测数据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "谷歌发布开源工具，可减少编程智能体的 token 用量",
+          "summary": "谷歌推出了一款开源工具，用于降低编程智能体（能自动写代码的 AI 程序）的 token 消耗。",
+          "lede": "谷歌发布开源工具，可减少编程智能体的 token 用量。",
+          "tags": [
+            "谷歌",
+            "开源工具",
+            "编程智能体"
+          ],
+          "analysis": [
+            "谷歌发布了一款开源工具，用来减少编程智能体的 token 用量。",
+            "token 是 AI 模型处理文字时计费的基本单位，用量越少，调用成本越低。",
+            "材料没有给出具体节省比例或实测数据。"
+          ]
+        },
+        "en": {
+          "title": "Google releases an open-source tool that reduces coding agent token usage",
+          "summary": "Google has released an open-source tool aimed at cutting the token consumption of coding agents, AI programs that write code automatically.",
+          "lede": "Google released an open-source tool that reduces token usage by coding agents.",
+          "tags": [
+            "Google",
+            "open-source tool",
+            "coding agents"
+          ],
+          "analysis": [
+            "Google released an open-source tool to reduce token usage by coding agents.",
+            "Tokens are the basic units AI models process and bill for, so lower usage means lower cost.",
+            "The material gives no specific savings figure or test data."
+          ]
+        }
+      },
+      "id": "54c0130a11713aee3750dc7b",
+      "original_title": "Google releases an open-source tool that reduces coding agent token usage",
+      "original_summary": "",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "source": "Hacker News",
+      "published": "2026-12-19T16:58:16+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 85,
+        "comments": 23
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50967147",
+      "image": {
+        "path": "./data/2026-12-20/news_images/54c0130a11713aee3750dc7b.webp",
+        "width": 1200,
+        "height": 675,
+        "source_url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+        "image_url": "https://storage.googleapis.com/gweb-cloudblog-publish/original_images/image1_QfCQ5MT.gif",
+        "alt": "https://storage.googleapis.com/gweb-cloudblog-publish/original_images/image1_QfCQ5MT.gif"
+      }
+    },
+    {
+      "title": "OpenAI 将 Skydive 语音控制带到 Windows 版 ChatGPT 桌面应用",
+      "summary": "OpenAI 宣布，Skydive 语音控制模式已从 macOS 扩展到 Windows 版 ChatGPT 桌面应用，并临时向更多低价套餐开放。该功能最初仅面向 Pro 套餐推出。",
+      "lede": "OpenAI 把 Skydive 语音控制从 macOS 扩展到 Windows 版 ChatGPT 桌面应用，并临时向更多低价套餐开放。",
+      "tags": [
+        "人工智能",
+        "新闻",
+        "OpenAI"
+      ],
+      "analysis": [
+        "OpenAI 宣布，Skydive 语音控制模式现已登陆 Windows 版 ChatGPT 桌面应用。",
+        "与本周早些时候仅限 macOS 的发布相比，这次新增了 Windows 支持，并临时向更多低价套餐开放。",
+        "该功能最初只面向 Pro 套餐，此次开放让更多用户有机会试用语音控制。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "OpenAI 将 Skydive 语音控制带到 Windows 版 ChatGPT 桌面应用",
+          "summary": "OpenAI 宣布，Skydive 语音控制模式已从 macOS 扩展到 Windows 版 ChatGPT 桌面应用，并临时向更多低价套餐开放。该功能最初仅面向 Pro 套餐推出。",
+          "lede": "OpenAI 把 Skydive 语音控制从 macOS 扩展到 Windows 版 ChatGPT 桌面应用，并临时向更多低价套餐开放。",
+          "tags": [
+            "人工智能",
+            "新闻",
+            "OpenAI"
+          ],
+          "analysis": [
+            "OpenAI 宣布，Skydive 语音控制模式现已登陆 Windows 版 ChatGPT 桌面应用。",
+            "与本周早些时候仅限 macOS 的发布相比，这次新增了 Windows 支持，并临时向更多低价套餐开放。",
+            "该功能最初只面向 Pro 套餐，此次开放让更多用户有机会试用语音控制。"
+          ]
+        },
+        "en": {
+          "title": "OpenAI brings Skydive voice control to the Windows ChatGPT desktop app",
+          "summary": "OpenAI announced that its Skydive voice control mode is now available in the ChatGPT desktop app for Windows, after launching on macOS earlier this week. The company is also temporarily opening Skydive access to more affordable ChatGPT plans; the feature initially launched for Pro plans.",
+          "lede": "OpenAI has expanded Skydive voice control from macOS to the Windows ChatGPT desktop app and is temporarily opening it to more affordable plans.",
+          "tags": [
+            "AI",
+            "News",
+            "OpenAI"
+          ],
+          "analysis": [
+            "OpenAI announced that Skydive voice control is now available in the ChatGPT desktop app for Windows.",
+            "Compared with the macOS launch earlier this week, this adds Windows support and temporarily opens the feature to more affordable plans.",
+            "Skydive initially launched for Pro plans, so the expanded access gives more users a chance to try voice control."
+          ]
+        }
+      },
+      "id": "a6e5a764e5dc6f4a235d5d4d",
+      "original_title": "ChatGPT’s Skydive voice control is now on Windows",
+      "original_summary": "OpenAI just launched its Skydive voice control mode for computers on macOS earlier this week, but it's now available on the ChatGPT desktop app for Windows, OpenAI announced today. The company is also opening up Skydive access to more affordable ChatGPT plans, at least temporarily; the feature initially launched for Pro plans (which start at […]",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+      "source": "The Verge AI",
+      "published": "2026-12-18T23:04:08+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "new_progress": "OpenAI 将 Skydive 语音控制模式从 macOS 扩展到 Windows 版 ChatGPT 桌面应用，并临时向更多低价套餐开放。"
+    },
+    {
+      "title": "FTC与DOJ：反向人才收购也须接受反垄断审查",
+      "summary": "美国联邦贸易委员会（FTC）和司法部（DOJ）发布政策声明，称企业收购另一家公司的人才和技术这类“反向人才收购”交易仍需申报并接受反垄断审查。",
+      "lede": "美国两家反垄断机构表示，科技公司通过“反向人才收购”吞并初创公司的交易，同样要申报并接受审查。",
+      "tags": [
+        "人工智能",
+        "新闻",
+        "政策"
+      ],
+      "analysis": [
+        "FTC和DOJ发布政策声明，明确反向人才收购交易仍需申报并接受反垄断审查。",
+        "这类交易指一家公司同时买下另一家公司的人才和技术，在AI时代已成为科技巨头吞并初创公司的常见方式。",
+        "声明意味着此类交易不能绕过申报程序，需按反垄断规则接受审查。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "FTC与DOJ：反向人才收购也须接受反垄断审查",
+          "summary": "美国联邦贸易委员会（FTC）和司法部（DOJ）发布政策声明，称企业收购另一家公司的人才和技术这类“反向人才收购”交易仍需申报并接受反垄断审查。",
+          "lede": "美国两家反垄断机构表示，科技公司通过“反向人才收购”吞并初创公司的交易，同样要申报并接受审查。",
+          "tags": [
+            "人工智能",
+            "新闻",
+            "政策"
+          ],
+          "analysis": [
+            "FTC和DOJ发布政策声明，明确反向人才收购交易仍需申报并接受反垄断审查。",
+            "这类交易指一家公司同时买下另一家公司的人才和技术，在AI时代已成为科技巨头吞并初创公司的常见方式。",
+            "声明意味着此类交易不能绕过申报程序，需按反垄断规则接受审查。"
+          ]
+        },
+        "en": {
+          "title": "FTC and DOJ say reverse acquihires must go through antitrust review",
+          "summary": "The Federal Trade Commission and the Department of Justice issued a policy statement saying that \"reverse acquihires\" — deals where one company acquires both talent and technology from another — still need to be reported and reviewed for antitrust concerns.",
+          "lede": "US antitrust agencies say tech companies' \"reverse acquihire\" deals to absorb startups must still be reported and reviewed.",
+          "tags": [
+            "AI",
+            "News",
+            "Policy"
+          ],
+          "analysis": [
+            "The FTC and DOJ issued a policy statement saying reverse acquihires still need to be reported and reviewed for antitrust concerns.",
+            "These deals, in which one company buys both the talent and technology of another, have become a common way for tech giants to absorb startups, especially in the AI era.",
+            "The statement means such deals cannot skip the reporting process and must face antitrust review."
+          ]
+        }
+      },
+      "id": "459b9f1e320ff2ad340c5eb6",
+      "original_title": "FTC and DOJ say that reverse acquihires need to go through antitrust review",
+      "original_summary": "Deals where one company acquires both talent and technology from another have become common for tech giants swallowing up startups, particularly in the age of AI. Now the Federal Trade Commission (FTC) and the Department of Justice (DOJ) issued a policy statement about these \"reverse acquihires\" saying that the deals still need to be reported […]",
+      "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
+      "source": "The Verge AI",
+      "published": "2026-12-18T22:37:33+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "Anthropic 推出最高1亿美元项目，邀请科学家验证 Claude 提出的生物学猜想",
+      "summary": "Anthropic 启动新项目，向科学家提供最高1亿美元，用于研究由 Claude 生成的生物学猜想。",
+      "lede": "Anthropic 启动新项目，向科学家提供最高1亿美元，用于研究由 Claude 生成的生物学猜想。",
+      "tags": [
+        "人工智能",
+        "科学",
+        "Anthropic Claude"
+      ],
+      "analysis": [
+        "Anthropic 推出新项目，邀请科学家研究 Claude 生成的生物学猜想。",
+        "项目提供最高1亿美元资金，用于推进这些猜想的研究。",
+        "科学家可据此检验 AI 提出的生物学假设，判断其是否值得进一步研究。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Anthropic 推出最高1亿美元项目，邀请科学家验证 Claude 提出的生物学猜想",
+          "summary": "Anthropic 启动新项目，向科学家提供最高1亿美元，用于研究由 Claude 生成的生物学猜想。",
+          "lede": "Anthropic 启动新项目，向科学家提供最高1亿美元，用于研究由 Claude 生成的生物学猜想。",
+          "tags": [
+            "人工智能",
+            "科学",
+            "Anthropic Claude"
+          ],
+          "analysis": [
+            "Anthropic 推出新项目，邀请科学家研究 Claude 生成的生物学猜想。",
+            "项目提供最高1亿美元资金，用于推进这些猜想的研究。",
+            "科学家可据此检验 AI 提出的生物学假设，判断其是否值得进一步研究。"
+          ]
+        },
+        "en": {
+          "title": "Anthropic launches program offering up to $100 million for scientists to test biology conjectures from Claude",
+          "summary": "Anthropic has started a new program that offers scientists up to $100 million to pursue biology conjectures generated by Claude.",
+          "lede": "Anthropic has started a new program that offers scientists up to $100 million to pursue biology conjectures generated by Claude.",
+          "tags": [
+            "AI",
+            "Science",
+            "Anthropic Claude"
+          ],
+          "analysis": [
+            "Anthropic launched a new program inviting scientists to pursue biology conjectures generated by Claude.",
+            "The program offers up to $100 million to support research on those conjectures.",
+            "Scientists can use the funding to test whether the AI-generated biology hypotheses merit further study."
+          ]
+        }
+      },
+      "id": "90732c7d18e0c6a65a97811e",
+      "original_title": "Anthropic wants to solve biology. It needs scientists’ help.",
+      "original_summary": "A new program offers up to $100 million to pursue biology conjectures generated by Claude.",
+      "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help",
+      "source": "Ars Technica AI",
+      "published": "2026-12-18T17:00:22+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "OpenAI 为 ChatGPT 加入实时视频聊天",
+      "summary": "用户可以通过手机摄像头让 ChatGPT 看到周围环境，并根据所见内容获得回答。",
+      "lede": "OpenAI 为 ChatGPT 加入了实时视频聊天功能，用户可通过手机摄像头让 ChatGPT 看到周围环境，并据此获得回答。",
+      "tags": [
+        "人工智能",
+        "ChatGPT",
+        "OpenAI"
+      ],
+      "analysis": [
+        "OpenAI 为 ChatGPT 加入了实时视频聊天功能。",
+        "用户可以用手机摄像头展示周围环境，ChatGPT 会结合画面内容给出回答。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "OpenAI 为 ChatGPT 加入实时视频聊天",
+          "summary": "用户可以通过手机摄像头让 ChatGPT 看到周围环境，并根据所见内容获得回答。",
+          "lede": "OpenAI 为 ChatGPT 加入了实时视频聊天功能，用户可通过手机摄像头让 ChatGPT 看到周围环境，并据此获得回答。",
+          "tags": [
+            "人工智能",
+            "ChatGPT",
+            "OpenAI"
+          ],
+          "analysis": [
+            "OpenAI 为 ChatGPT 加入了实时视频聊天功能。",
+            "用户可以用手机摄像头展示周围环境，ChatGPT 会结合画面内容给出回答。"
+          ]
+        },
+        "en": {
+          "title": "OpenAI adds live video chat to ChatGPT",
+          "summary": "Users can show ChatGPT what's around them through their phone camera and get answers based on what they're seeing.",
+          "lede": "OpenAI has added live video chat to ChatGPT, letting users show the chatbot their surroundings through a phone camera and get answers based on what it sees.",
+          "tags": [
+            "AI",
+            "ChatGPT",
+            "OpenAI"
+          ],
+          "analysis": [
+            "OpenAI has added a live video chat feature to ChatGPT.",
+            "Users can point their phone camera at their surroundings, and ChatGPT will answer based on what it sees."
+          ]
+        }
+      },
+      "id": "536ab1248283decb8eb597aa",
+      "original_title": "OpenAI adds live video chat to ChatGPT",
+      "original_summary": "This means users can show ChatGPT what's around them through their phone camera to get answers based on what they're seeing.",
+      "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt",
+      "source": "TechCrunch AI",
+      "published": "2026-12-18T16:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    }
+  ]
+}

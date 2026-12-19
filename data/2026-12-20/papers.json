@@ -1,0 +1,649 @@
+{
+  "date": "2026-12-20",
+  "total_scanned": 88,
+  "total_new": 88,
+  "total_unique": 88,
+  "paper_target_date": "2026-12-17",
+  "paper_source_date": "2026-12-17",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 88,
+  "qualified_count": 88,
+  "mode": "api",
+  "items": [
+    {
+      "title": "WAMology：世界动作建模中真正重要的因素",
+      "summary": "世界动作模型（WAM）联合预测未来视频与动作，通常以预训练的语言条件视频模型为基础，生成通用机器人策略。由于训练成本高，其大量设计选择长期缺乏系统研究，新模型往往沿用前作设定。本文开展大规模研究，训练超过200个策略，在LIBERO系列、RoboDojo、RoboLab和MolmoSpaces四个基准上运行超过300万次闭环试验。研究首先拆解定义WAM的三个组成部分：视频预训练、联合视频损失，以及动作对预测未来的条件化。结果显示：第一，去掉视频损失对LIBERO几乎无影响，但在DROID上训练时，RoboLab成功率从38%降至3%。第二，视频预训练在强视觉扰动和低数据条件下最重要，但随着数据规模扩大，其相对其他组成部分的重要性下降。第三，以未来观测为条件对泛化最重要。研究还发现，耦合视频与动作的架构选择对成功率影响很小，但影响计算成本；观测历史和冻结的视觉语言模型特征能显著提升成功率。视觉表征同样重要：视频编码器中过强的空间压缩会掩盖更大骨干网络的收益，而语义目标即使没有视频预训练也能产生强WAM。综合这些发现，仅用DROID训练的1.3B WAM在RoboLab达到49.9%，在MolmoSpaces达到53.6%，在两个基准上均排名第一，优于依赖机器人中期训练的更大型策略，且训练计算量比次优模型少15倍。在RoboDojo上，同一配方在不使用机器人预训练的策略中排名第一。作者希望这些发现和配方能帮助社区构建强大且高效的WAM。",
+      "lede": "一项覆盖四个基准、超过200个策略和300万次闭环试验的大规模研究，拆解了世界动作模型中哪些设计真正影响机器人策略的成功率与泛化。",
+      "tags": [
+        "世界动作模型",
+        "机器人策略",
+        "视频预训练"
+      ],
+      "sections": {
+        "background": "世界动作模型（WAM）把未来视频预测与动作预测放在一起训练，常借助预训练的语言条件视频模型来获得通用机器人策略。但这类模型训练昂贵，视频预训练、视频损失、动作如何利用预测未来等设计选择大多缺少系统对照，新工作往往直接继承前作设定，难以判断哪些因素真正决定性能。",
+        "conclusion": "研究在四个基准上训练超过200个策略并运行超过300万次闭环试验。去掉视频损失对LIBERO几乎无影响，但在DROID上训练时使RoboLab成功率从38%降到3%；视频预训练在强视觉扰动和低数据条件下最重要，数据规模扩大后相对重要性下降；以未来观测为条件对泛化最重要。仅用DROID训练的1.3B WAM在RoboLab达到49.9%、在MolmoSpaces达到53.6%，均排名第一，训练计算量比次优模型少15倍；在RoboDojo上，同一配方在不使用机器人预训练的策略中排名第一。",
+        "method": "输入是观测历史、语言指令以及训练数据中的未来视频与动作。研究把WAM拆成视频预训练、联合视频损失和动作对预测未来的条件化三个部分，逐一改变并比较闭环成功率。实验还考察视频与动作的耦合架构、观测历史、冻结的视觉语言模型特征以及视频编码器的空间压缩和语义目标。已验证的改进来自保留视频损失、使用未来观测条件化、加入观测历史与冻结视觉语言特征，以及避免过强空间压缩或采用语义目标；耦合架构本身对成功率影响很小，主要改变计算成本。",
+        "takeaways": "若要在视觉扰动强、数据有限且需要跨场景泛化的机器人任务中构建WAM，应优先保留视频损失、以预测未来观测为条件，并加入观测历史和冻结的视觉语言模型特征。若数据规模较大，可重新评估视频预训练的相对收益，并避免视频编码器过度空间压缩；语义目标可作为无视频预训练时的替代路线。上述结论来自LIBERO系列、RoboDojo、RoboLab和MolmoSpaces的仿真闭环试验，部署到真实机器人前仍需验证真实传感器噪声、延迟、安全约束和硬件适配。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "WAMology：世界动作建模中真正重要的因素",
+          "summary": "世界动作模型（WAM）联合预测未来视频与动作，通常以预训练的语言条件视频模型为基础，生成通用机器人策略。由于训练成本高，其大量设计选择长期缺乏系统研究，新模型往往沿用前作设定。本文开展大规模研究，训练超过200个策略，在LIBERO系列、RoboDojo、RoboLab和MolmoSpaces四个基准上运行超过300万次闭环试验。研究首先拆解定义WAM的三个组成部分：视频预训练、联合视频损失，以及动作对预测未来的条件化。结果显示：第一，去掉视频损失对LIBERO几乎无影响，但在DROID上训练时，RoboLab成功率从38%降至3%。第二，视频预训练在强视觉扰动和低数据条件下最重要，但随着数据规模扩大，其相对其他组成部分的重要性下降。第三，以未来观测为条件对泛化最重要。研究还发现，耦合视频与动作的架构选择对成功率影响很小，但影响计算成本；观测历史和冻结的视觉语言模型特征能显著提升成功率。视觉表征同样重要：视频编码器中过强的空间压缩会掩盖更大骨干网络的收益，而语义目标即使没有视频预训练也能产生强WAM。综合这些发现，仅用DROID训练的1.3B WAM在RoboLab达到49.9%，在MolmoSpaces达到53.6%，在两个基准上均排名第一，优于依赖机器人中期训练的更大型策略，且训练计算量比次优模型少15倍。在RoboDojo上，同一配方在不使用机器人预训练的策略中排名第一。作者希望这些发现和配方能帮助社区构建强大且高效的WAM。",
+          "lede": "一项覆盖四个基准、超过200个策略和300万次闭环试验的大规模研究，拆解了世界动作模型中哪些设计真正影响机器人策略的成功率与泛化。",
+          "tags": [
+            "世界动作模型",
+            "机器人策略",
+            "视频预训练"
+          ],
+          "sections": {
+            "background": "世界动作模型（WAM）把未来视频预测与动作预测放在一起训练，常借助预训练的语言条件视频模型来获得通用机器人策略。但这类模型训练昂贵，视频预训练、视频损失、动作如何利用预测未来等设计选择大多缺少系统对照，新工作往往直接继承前作设定，难以判断哪些因素真正决定性能。",
+            "conclusion": "研究在四个基准上训练超过200个策略并运行超过300万次闭环试验。去掉视频损失对LIBERO几乎无影响，但在DROID上训练时使RoboLab成功率从38%降到3%；视频预训练在强视觉扰动和低数据条件下最重要，数据规模扩大后相对重要性下降；以未来观测为条件对泛化最重要。仅用DROID训练的1.3B WAM在RoboLab达到49.9%、在MolmoSpaces达到53.6%，均排名第一，训练计算量比次优模型少15倍；在RoboDojo上，同一配方在不使用机器人预训练的策略中排名第一。",
+            "method": "输入是观测历史、语言指令以及训练数据中的未来视频与动作。研究把WAM拆成视频预训练、联合视频损失和动作对预测未来的条件化三个部分，逐一改变并比较闭环成功率。实验还考察视频与动作的耦合架构、观测历史、冻结的视觉语言模型特征以及视频编码器的空间压缩和语义目标。已验证的改进来自保留视频损失、使用未来观测条件化、加入观测历史与冻结视觉语言特征，以及避免过强空间压缩或采用语义目标；耦合架构本身对成功率影响很小，主要改变计算成本。",
+            "takeaways": "若要在视觉扰动强、数据有限且需要跨场景泛化的机器人任务中构建WAM，应优先保留视频损失、以预测未来观测为条件，并加入观测历史和冻结的视觉语言模型特征。若数据规模较大，可重新评估视频预训练的相对收益，并避免视频编码器过度空间压缩；语义目标可作为无视频预训练时的替代路线。上述结论来自LIBERO系列、RoboDojo、RoboLab和MolmoSpaces的仿真闭环试验，部署到真实机器人前仍需验证真实传感器噪声、延迟、安全约束和硬件适配。"
+          }
+        },
+        "en": {
+          "title": "WAMology: What Matters in World Action Modeling",
+          "summary": "World action models (WAMs) jointly predict future video and actions, typically building on pretrained language-conditioned video models to yield generalist robot policies. Because WAMs are expensive to train, their numerous design choices remain largely under-studied, and new models often inherit them from prior work. This work performs a large-scale study of WAMs, training over 200 policies and running over 3 million closed-loop trials on four benchmarks: LIBERO-based suites, RoboDojo, RoboLab, and MolmoSpaces. It first disentangles the three components that define WAMs: video pretraining, the joint video loss, and the conditioning of actions on the predicted future. The findings show that, first, removing the video loss barely affects LIBERO but reduces RoboLab success from 38% to 3% when training on DROID. Second, video pretraining matters most under strong visual perturbations in low-data regimes, but its importance relative to the other components diminishes as data scales. Third, conditioning on future observations matters most for generalization. The study also finds that the choice of architecture for coupling video and action barely affects success but affects computational cost, whereas observation history and frozen vision-language model features strongly improve success. Visual representations also matter: heavy spatial compression in the video encoder hides the benefit of larger backbones, and semantic targets yield strong WAMs even without video pretraining. Combining these findings, a 1.3B WAM trained only on DROID reaches 49.9% on RoboLab and 53.6% on MolmoSpaces, ranking first on both and outperforming larger policies that rely on robot mid-training, with 15x less training compute than the next-best model. On RoboDojo, the same recipe ranks first among policies without robot pretraining. The authors hope that these findings and recipe help the community build strong and efficient WAMs.",
+          "lede": "A large-scale study across four benchmarks, over 200 policies, and 3 million closed-loop trials disentangles which design choices in world action models truly affect robot policy success and generalization.",
+          "tags": [
+            "world action models",
+            "robot policies",
+            "video pretraining"
+          ],
+          "sections": {
+            "background": "World action models (WAMs) train future video prediction and action prediction together, often using pretrained language-conditioned video models to obtain generalist robot policies. However, these models are expensive to train, and design choices such as video pretraining, the video loss, and how actions use predicted futures are rarely compared systematically. New work often inherits settings from prior work, making it hard to tell which factors truly determine performance.",
+            "conclusion": "The study trains over 200 policies and runs over 3 million closed-loop trials across four benchmarks. Removing the video loss barely affects LIBERO but reduces RoboLab success from 38% to 3% when training on DROID. Video pretraining matters most under strong visual perturbations in low-data regimes, and its relative importance declines as data scales. Conditioning on future observations matters most for generalization. A 1.3B WAM trained only on DROID reaches 49.9% on RoboLab and 53.6% on MolmoSpaces, ranking first on both with 15x less training compute than the next-best model. On RoboDojo, the same recipe ranks first among policies without robot pretraining.",
+            "method": "The inputs are observation history, language instructions, and future video and actions from the training data. The study decomposes a WAM into video pretraining, the joint video loss, and conditioning of actions on predicted futures, varying each component and comparing closed-loop success. It also examines the architecture coupling video and action, observation history, frozen vision-language model features, spatial compression in the video encoder, and semantic targets. The verified improvements come from retaining the video loss, conditioning on future observations, adding observation history and frozen vision-language features, and avoiding excessive spatial compression or using semantic targets; the coupling architecture itself barely affects success and mainly changes computational cost.",
+            "takeaways": "For robot tasks with strong visual perturbations, limited data, and a need for cross-scene generalization, a WAM should prioritize retaining the video loss, conditioning on predicted future observations, and adding observation history and frozen vision-language model features. At larger data scales, the relative benefit of video pretraining should be reassessed, and excessive spatial compression in the video encoder should be avoided; semantic targets offer an alternative route without video pretraining. These conclusions come from closed-loop simulation trials on LIBERO-based suites, RoboDojo, RoboLab, and MolmoSpaces, so real-robot deployment still requires validation of sensor noise, latency, safety constraints, and hardware adaptation."
+          }
+        }
+      },
+      "id": "2612.29375",
+      "original_title": "WAMology: What Matters in World Action Modeling",
+      "original_summary": "World action models (WAMs) jointly predict future video and actions, typically building on pretrained language-conditioned video models to yield generalist robot policies. Because WAMs are expensive to train, their numerous design choices remain largely under-studied, and new models often inherit them from prior work. We perform a large-scale study of WAMs, training over 200 policies and running over 3 million closed-loop trials on four benchmarks: LIBERO-based suites, RoboDojo, RoboLab, and MolmoSpaces. We first disentangle the three components that define WAMs: video pretraining, the joint video loss, and the conditioning of actions on the predicted future. Our findings show that, first, removing the video loss barely affects LIBERO but reduces RoboLab success from 38% to 3% when training on DROID. Second, video pretraining matters most under strong visual perturbations in low-data regimes, but its importance relative to the other components diminishes as data scales. Third, conditioning on future observations matters most for generalization. We also find that the choice of architecture for coupling video and action barely affects success but affects computational cost, whereas observation history and frozen vision-language model features strongly improve success. Visual representations also matter: heavy spatial compression in the video encoder hides the benefit of larger backbones, and semantic targets yield strong WAMs even without video pretraining. Combining these findings, our 1.3B WAM trained only on DROID reaches 49.9% on RoboLab and 53.6% on MolmoSpaces, ranking first on both and outperforming larger policies that rely on robot mid-training, with 15x less training compute than the next-best model. On RoboDojo, the same recipe ranks first among policies without robot pretraining. We hope that our findings and recipe help the community build strong and efficient WAMs.",
+      "url": "https://arxiv.org/abs/2612.29375v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-17T18:47:30+00:00",
+      "authors": [
+        "Elie Aljalbout",
+        "Moritz Reuss",
+        "Alperen Degirmenci",
+        "Jenai Xuning Yang",
+        "Yashraj Narang",
+        "Fabio Ramos"
+      ],
+      "score": 5,
+      "versioned_id": "2612.29375v1",
+      "figure": {
+        "path": "./data/2026-12-20/figures/2612.29375.webp",
+        "caption": "Figure 1: Simulation benchmarks. Example scenes from the main static camera of each simulation benchmark: LIBERO (single-arm Franka; LIBERO-Long tasks shown, frames from the public demonstrations), RoboDojo (bimanual ARX-X5), RoboLab (Franka in the DROID setup, cluttered tabletop scenes) and MolmoSpaces (Franka in procedurally generated house scenes)."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.29375"
+    },
+    {
+      "title": "Pelican-Sim 2.0：面向开放世界具身交互的统一世界模型模拟器",
+      "summary": "Pelican-Sim 2.0 是一个统一的世界模型模拟器，能够根据指定动作或指令预测导航、自动驾驶、机器人操作和移动操作中的视觉后果。它把全局移动与局部操作表示为可组合的视觉动作视频，并用三流扩散 Transformer 建模二者的耦合影响；通过三阶段训练逐步适配通用与具身视频、学习分解式控制，并利用联合标注的移动操作轨迹建模耦合效应。其 Agentic Keyframe Memory（AKM，智能体关键帧记忆）模块可检索相关场景和物体的早期视图，以支持超出近期观测窗口的生成。在材料报告的对比中，该模型在 WorldOracle 的 Core、Policy、Long 三项 SV Score、WorldSimProbe 的 RoboTwin T2 与 T3 的 RMFA，以及 HTEWorld 的 EWMScore 上均排名第一；在 TriWorldBench 官方排名中，三视图一致性为 87.68、任务对齐为 87.65。其 SV Score 在五个 WorldOracle 设置中比所列最佳基线高 5.53 至 10.53 分，EWMScore 为 64.50，比 WEM（Wan2.2）高 3.02 分。作者表示将发布训练代码和模型权重。",
+      "lede": "Pelican-Sim 2.0 用可组合的视觉动作视频和三流扩散 Transformer，统一预测导航、驾驶、操作与移动操作的视觉后果，并在多项材料报告的基准中取得领先。",
+      "tags": [
+        "世界模型",
+        "具身智能",
+        "机器人仿真"
+      ],
+      "sections": {
+        "background": "扩展具身智能需要大量与物理世界交互，但在真实环境中收集机器人经验并反复执行候选行为成本很高。生成式世界模型提供了可扩展交互的补充路径，不过要从局部操作扩展到开放世界，仍需解决可组合控制、异构监督学习和持久场景上下文等问题。",
+        "conclusion": "材料报告的结果显示，Pelican-Sim 2.0 在所比较的模型中于 WorldOracle 的 Core、Policy、Long 三项 SV Score、WorldSimProbe 的 RoboTwin T2 与 T3 的 RMFA，以及 HTEWorld 的 EWMScore 上排名第一；在 TriWorldBench 官方排名中，三视图一致性为 87.68，任务对齐为 87.65。其 SV Score 在五个 WorldOracle 设置中比所列最佳基线高 5.53 至 10.53 分，EWMScore 为 64.50，比 WEM（Wan2.2）高 3.02 分。这些结论限于材料报告的基准与设定，尚不能据此推断真实机器人部署表现。",
+        "method": "输入是导航、自动驾驶、机器人操作或移动操作中的指定动作或指令，以及用于生成视觉后果的近期观测和可检索的历史场景信息。模型把全局移动和局部操作表示为可组合的视觉动作视频，并用三流扩散 Transformer 建模二者的耦合影响。三阶段训练先让视觉动态适配通用视频和具身视频，再通过跨域多任务监督学习分解式控制，最后用联合标注的移动操作轨迹学习控制的耦合效应。Agentic Keyframe Memory（AKM，智能体关键帧记忆）模块检索相关场景和物体的早期视图，为超出近期观测窗口的生成提供上下文。材料报告的改进来自这些设计，但未给出逐项消融结果，因此不能把各项增益分别归因于某个模块。",
+        "takeaways": "如果后续验证成立，这类模拟器可用于在仿真中预演导航与操作组合的候选行为，帮助机器人研发减少真实环境中的反复试错。它需要覆盖多类任务的动作或指令数据、具身视频以及联合标注的移动操作轨迹，并依赖关键帧记忆检索历史场景信息。距离真机部署，仍需验证生成画面与真实传感器观测的一致性、控制指令到真实执行的闭环效果，以及长时任务中的记忆可靠性；材料中的排名和分数只适用于其报告的基准设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Pelican-Sim 2.0：面向开放世界具身交互的统一世界模型模拟器",
+          "summary": "Pelican-Sim 2.0 是一个统一的世界模型模拟器，能够根据指定动作或指令预测导航、自动驾驶、机器人操作和移动操作中的视觉后果。它把全局移动与局部操作表示为可组合的视觉动作视频，并用三流扩散 Transformer 建模二者的耦合影响；通过三阶段训练逐步适配通用与具身视频、学习分解式控制，并利用联合标注的移动操作轨迹建模耦合效应。其 Agentic Keyframe Memory（AKM，智能体关键帧记忆）模块可检索相关场景和物体的早期视图，以支持超出近期观测窗口的生成。在材料报告的对比中，该模型在 WorldOracle 的 Core、Policy、Long 三项 SV Score、WorldSimProbe 的 RoboTwin T2 与 T3 的 RMFA，以及 HTEWorld 的 EWMScore 上均排名第一；在 TriWorldBench 官方排名中，三视图一致性为 87.68、任务对齐为 87.65。其 SV Score 在五个 WorldOracle 设置中比所列最佳基线高 5.53 至 10.53 分，EWMScore 为 64.50，比 WEM（Wan2.2）高 3.02 分。作者表示将发布训练代码和模型权重。",
+          "lede": "Pelican-Sim 2.0 用可组合的视觉动作视频和三流扩散 Transformer，统一预测导航、驾驶、操作与移动操作的视觉后果，并在多项材料报告的基准中取得领先。",
+          "tags": [
+            "世界模型",
+            "具身智能",
+            "机器人仿真"
+          ],
+          "sections": {
+            "background": "扩展具身智能需要大量与物理世界交互，但在真实环境中收集机器人经验并反复执行候选行为成本很高。生成式世界模型提供了可扩展交互的补充路径，不过要从局部操作扩展到开放世界，仍需解决可组合控制、异构监督学习和持久场景上下文等问题。",
+            "conclusion": "材料报告的结果显示，Pelican-Sim 2.0 在所比较的模型中于 WorldOracle 的 Core、Policy、Long 三项 SV Score、WorldSimProbe 的 RoboTwin T2 与 T3 的 RMFA，以及 HTEWorld 的 EWMScore 上排名第一；在 TriWorldBench 官方排名中，三视图一致性为 87.68，任务对齐为 87.65。其 SV Score 在五个 WorldOracle 设置中比所列最佳基线高 5.53 至 10.53 分，EWMScore 为 64.50，比 WEM（Wan2.2）高 3.02 分。这些结论限于材料报告的基准与设定，尚不能据此推断真实机器人部署表现。",
+            "method": "输入是导航、自动驾驶、机器人操作或移动操作中的指定动作或指令，以及用于生成视觉后果的近期观测和可检索的历史场景信息。模型把全局移动和局部操作表示为可组合的视觉动作视频，并用三流扩散 Transformer 建模二者的耦合影响。三阶段训练先让视觉动态适配通用视频和具身视频，再通过跨域多任务监督学习分解式控制，最后用联合标注的移动操作轨迹学习控制的耦合效应。Agentic Keyframe Memory（AKM，智能体关键帧记忆）模块检索相关场景和物体的早期视图，为超出近期观测窗口的生成提供上下文。材料报告的改进来自这些设计，但未给出逐项消融结果，因此不能把各项增益分别归因于某个模块。",
+            "takeaways": "如果后续验证成立，这类模拟器可用于在仿真中预演导航与操作组合的候选行为，帮助机器人研发减少真实环境中的反复试错。它需要覆盖多类任务的动作或指令数据、具身视频以及联合标注的移动操作轨迹，并依赖关键帧记忆检索历史场景信息。距离真机部署，仍需验证生成画面与真实传感器观测的一致性、控制指令到真实执行的闭环效果，以及长时任务中的记忆可靠性；材料中的排名和分数只适用于其报告的基准设定。"
+          }
+        },
+        "en": {
+          "title": "Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction",
+          "summary": "Pelican-Sim 2.0 is a unified world model simulator that predicts the visual consequences of specified actions or instructions across navigation, autonomous driving, robotic manipulation, and mobile manipulation. It represents global movement and local manipulation as composable visual action videos and models their coupled effects with a three-stream diffusion transformer. A three-stage training strategy progressively adapts visual dynamics to general and embodied videos, learns factorized controls through cross-domain multi-task supervision, and models their coupled effects using jointly annotated mobile-manipulation trajectories. Its Agentic Keyframe Memory (AKM) module retrieves earlier views of relevant scenes and objects to guide generation beyond the recent observation window. In the comparisons reported in the material, the model ranks first on the Core, Policy, and Long SV Score settings of WorldOracle, on RMFA for RoboTwin T2 and T3 in WorldSimProbe, and on EWMScore in HTEWorld; it also leads the official TriWorldBench rankings for tri-view consistency (87.68) and task alignment (87.65). Its SV Score exceeds that of the best listed baseline by 5.53 to 10.53 points across the five WorldOracle settings, and its EWMScore of 64.50 surpasses WEM (Wan2.2) by 3.02 points. The authors state that training code and model weights will be released.",
+          "lede": "Pelican-Sim 2.0 uses composable visual action videos and a three-stream diffusion transformer to jointly predict visual consequences for navigation, driving, manipulation, and mobile manipulation, leading several benchmarks reported in the material.",
+          "tags": [
+            "world models",
+            "embodied intelligence",
+            "robot simulation"
+          ],
+          "sections": {
+            "background": "Scaling embodied intelligence requires extensive interaction with the physical world, but collecting robot experience and repeatedly executing candidate behaviors in real environments remain costly. Generative world models offer a complementary route to scalable interaction, yet extending them from localized manipulation to open-world settings requires composable control, learning from heterogeneous supervision, and persistent scene context.",
+            "conclusion": "The results reported in the material show that Pelican-Sim 2.0 ranks first among the compared models on the Core, Policy, and Long SV Score settings of WorldOracle, on RMFA for RoboTwin T2 and T3 in WorldSimProbe, and on EWMScore in HTEWorld; it also leads the official TriWorldBench rankings for tri-view consistency (87.68) and task alignment (87.65). Its SV Score exceeds that of the best listed baseline by 5.53 to 10.53 points across the five WorldOracle settings, and its EWMScore of 64.50 surpasses WEM (Wan2.2) by 3.02 points. These conclusions are limited to the benchmarks and settings reported in the material and do not establish real-robot deployment performance.",
+            "method": "The inputs are specified actions or instructions for navigation, autonomous driving, robotic manipulation, or mobile manipulation, together with recent observations and retrievable historical scene information used to generate visual consequences. The model represents global movement and local manipulation as composable visual action videos and models their coupled effects with a three-stream diffusion transformer. Three-stage training first adapts visual dynamics to general and embodied videos, then learns factorized controls through cross-domain multi-task supervision, and finally models their coupled effects using jointly annotated mobile-manipulation trajectories. The Agentic Keyframe Memory (AKM) module retrieves earlier views of relevant scenes and objects to provide context for generation beyond the recent observation window. The material attributes the reported improvements to these designs but provides no per-component ablation results, so the gains cannot be assigned individually to a specific module.",
+            "takeaways": "If subsequent validation holds, this type of simulator could be used to rehearse candidate combinations of navigation and manipulation in simulation, helping robot development reduce repeated trial and error in real environments. It requires action or instruction data across multiple task types, embodied videos, jointly annotated mobile-manipulation trajectories, and keyframe-memory retrieval of historical scene information. Before real-robot deployment, it still needs validation of consistency between generated images and real sensor observations, closed-loop effects from control instructions to real execution, and memory reliability in long-horizon tasks; the reported rankings and scores apply only to the benchmark settings in the material."
+          }
+        }
+      },
+      "id": "2612.28983",
+      "original_title": "Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction",
+      "original_summary": "Scaling embodied intelligence requires extensive interaction with the physical world, yet collecting robot experiences and repeatedly executing candidate behaviors in real environments remain costly. Generative world models offer a complementary route to scalable interaction, but extending them from localized manipulation to open-world settings requires composable control, learning from heterogeneous supervision, and persistent scene context. We introduce Pelican-Sim 2.0, a unified world model simulator that predicts the visual consequences of specified actions or instructions across navigation, autonomous driving, robotic manipulation, and mobile manipulation. We represent global movement and local manipulation as composable visual action videos and model their coupled consequences with a three-stream diffusion transformer. A three-stage training strategy progressively adapts visual dynamics to general and embodied videos, learns factorized controls through cross-domain multi-task supervision, and models their coupled effects using jointly annotated mobile-manipulation trajectories. Our Agentic Keyframe Memory (AKM) module retrieves earlier views of relevant scenes and objects to guide generation beyond the recent observation window. Benefiting from these designs, Pelican-Sim 2.0 ranks first among the compared models on WorldOracle (SV Score on Core, Policy, and Long), WorldSimProbe (RMFA on RoboTwin T2 and T3), and HTEWorld (EWMScore), and leads the official TriWorldBench rankings for tri-view consistency (87.68) and task alignment (87.65). Its SV Score exceeds that of the best listed baseline by 5.53 to 10.53 points across the five WorldOracle settings. Its EWMScore of 64.50 surpasses WEM (Wan2.2) by 3.02 points. We will release our training code and model weights.",
+      "url": "https://arxiv.org/abs/2612.28983v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-17T15:52:42+00:00",
+      "authors": [
+        "Shilong Zou",
+        "Qinghua Xing",
+        "Guoze Sun",
+        "Shilin Zhang",
+        "Zeyuan Ding",
+        "Yi Zhang",
+        "Yuhang Huang",
+        "Lingfeng Tan",
+        "Junwei Liao",
+        "Zebin Huang",
+        "Wei Li",
+        "Ke Cheng",
+        "Han Dong",
+        "Yijie Tang",
+        "Yong Dai",
+        "Jian Tang",
+        "Xiaozhu Ju"
+      ],
+      "score": 4,
+      "versioned_id": "2612.28983v1",
+      "figure": {
+        "path": "./data/2026-12-20/figures/2612.28983.webp",
+        "caption": "Figure 1: Overview of Pelican-Sim 2.0. The left panel traces training from visual dynamics to individual and joint control of movement and manipulation. The right panels show the simulator’s capabilities and the Tri-stream DiT. Across WorldOracle, HTEWorld, WorldSimProbe, and TriWorldBench, Pelican-Sim 2.0 outperforms state-of-the-art baselines on all eight metrics in the radar chart."
+      },
+      "attention": {
+        "hf_upvotes": 14,
+        "hf_comments": 1,
+        "github_stars": 1,
+        "github_url": "https://github.com/open-x-humanoid/pelican-sim2.0"
+      },
+      "code_url": "https://github.com/Open-X-Humanoid/Pelican-Sim2.0",
+      "project_url": "https://zoushilong1024.github.io/Pelican-Sim2.0/",
+      "pdf_url": "https://arxiv.org/pdf/2612.28983"
+    },
+    {
+      "title": "ARC-AGI-3D：在模拟三维环境中从抽象目标执行任务的基准测试",
+      "summary": "该工作提出 ARC-AGI-3D，一个基于物理仿真的基准，覆盖 12 个场景、5 个领域和 48 项任务（L1–L4），沿指令抽象程度与机器人控制层级两条互补轴线组织。每项任务在匹配的初始状态和判定条件下配对标准提示与抽象提示，共 96 个变体，用于考察规则发现、规划、记忆和突发情况处理。高层级赛道结合双视角、离散导航和带能量预算的姿态条件交互，以隔离认知决策；原生赛道提供标准化开放接口，暴露底座、关节、夹爪和传感器控制，覆盖五台受接触丰富物理约束的模拟机器人。在十种配置和 20 名人类参与者的高层级评测中，最佳智能体解决 45.8% 的独立变体（44/96），人类为 88.1%（846/960）；视觉探索缩小了初始抽象差距，但更强智能体仍存在执行损失，跨测试框架的迁移表现不一，突发情况基本未解决（4/240）。原生赛道中，Quanta X1 Pro/G 上的特权状态回放确认 48/48 个固定起点任务可解、稳定且可变形网格健全，自主视觉运动基准测试仍为开放赛道。",
+      "lede": "ARC-AGI-3D 用 12 个场景、48 项任务和 96 个提示变体，检验智能体能否从抽象目标出发，在三维物理仿真中完成视觉交互任务。",
+      "tags": [
+        "机器人基准测试",
+        "三维物理仿真",
+        "视觉运动控制"
+      ],
+      "sections": {
+        "background": "现有智能体评测多聚焦于给定明确指令后的操作能力，较少检验智能体能否从抽象目标出发，通过视觉交互在三维物理环境中自行发现规则、规划步骤并处理突发情况。机器人控制层级与指令抽象程度往往混在一起，难以判断失败来自认知决策还是底层执行。该基准通过两条互补轴线拆分这些因素，为系统评估提供统一场景。",
+        "conclusion": "在高层级赛道的十种配置和 20 名人类参与者评测中，最佳智能体解决 45.8% 的独立变体（44/96），人类为 88.1%（846/960）。视觉探索缩小了初始抽象差距，但更强智能体仍出现执行损失，跨测试框架的迁移表现不一致，突发情况仅解决 4/240。原生赛道通过 Quanta X1 Pro/G 上的特权状态回放确认 48/48 个固定起点任务可解、稳定且可变形网格健全，但自主视觉运动评测尚未完成。",
+        "method": "输入是三维仿真场景中的视觉观测、抽象或标准任务提示，以及智能体可用的控制接口。高层级赛道提供双视角、离散导航和带能量预算的姿态条件交互，把认知决策与底层控制分离；原生赛道通过标准化开放接口暴露底座、关节、夹爪和传感器控制，覆盖五台受接触丰富物理约束的模拟机器人。每项任务在匹配的初始状态和判定条件下配对标准提示与抽象提示，共 96 个变体，用于考察规则发现、规划、记忆和突发情况处理。已验证的改进主要来自视觉探索对初始抽象差距的缩小；由于缺少与旧方法的直接对照，材料未宣称该方法整体优于既有方案。",
+        "takeaways": "该基准可用于评估家庭服务、仓储搬运等需要从模糊目标出发进行视觉探索和规划的机器人场景，但前提是具备可复现的三维物理仿真、双视角感知和标准化控制接口。高层级结果说明，即使智能体具备较强认知能力，执行损失和突发情况处理仍是部署瓶颈；原生赛道目前只验证了固定起点任务的可解性与仿真稳定性。距离真机部署仍需补充自主视觉运动评测、跨测试框架迁移验证以及真实接触环境中的鲁棒性测试。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "ARC-AGI-3D：在模拟三维环境中从抽象目标执行任务的基准测试",
+          "summary": "该工作提出 ARC-AGI-3D，一个基于物理仿真的基准，覆盖 12 个场景、5 个领域和 48 项任务（L1–L4），沿指令抽象程度与机器人控制层级两条互补轴线组织。每项任务在匹配的初始状态和判定条件下配对标准提示与抽象提示，共 96 个变体，用于考察规则发现、规划、记忆和突发情况处理。高层级赛道结合双视角、离散导航和带能量预算的姿态条件交互，以隔离认知决策；原生赛道提供标准化开放接口，暴露底座、关节、夹爪和传感器控制，覆盖五台受接触丰富物理约束的模拟机器人。在十种配置和 20 名人类参与者的高层级评测中，最佳智能体解决 45.8% 的独立变体（44/96），人类为 88.1%（846/960）；视觉探索缩小了初始抽象差距，但更强智能体仍存在执行损失，跨测试框架的迁移表现不一，突发情况基本未解决（4/240）。原生赛道中，Quanta X1 Pro/G 上的特权状态回放确认 48/48 个固定起点任务可解、稳定且可变形网格健全，自主视觉运动基准测试仍为开放赛道。",
+          "lede": "ARC-AGI-3D 用 12 个场景、48 项任务和 96 个提示变体，检验智能体能否从抽象目标出发，在三维物理仿真中完成视觉交互任务。",
+          "tags": [
+            "机器人基准测试",
+            "三维物理仿真",
+            "视觉运动控制"
+          ],
+          "sections": {
+            "background": "现有智能体评测多聚焦于给定明确指令后的操作能力，较少检验智能体能否从抽象目标出发，通过视觉交互在三维物理环境中自行发现规则、规划步骤并处理突发情况。机器人控制层级与指令抽象程度往往混在一起，难以判断失败来自认知决策还是底层执行。该基准通过两条互补轴线拆分这些因素，为系统评估提供统一场景。",
+            "conclusion": "在高层级赛道的十种配置和 20 名人类参与者评测中，最佳智能体解决 45.8% 的独立变体（44/96），人类为 88.1%（846/960）。视觉探索缩小了初始抽象差距，但更强智能体仍出现执行损失，跨测试框架的迁移表现不一致，突发情况仅解决 4/240。原生赛道通过 Quanta X1 Pro/G 上的特权状态回放确认 48/48 个固定起点任务可解、稳定且可变形网格健全，但自主视觉运动评测尚未完成。",
+            "method": "输入是三维仿真场景中的视觉观测、抽象或标准任务提示，以及智能体可用的控制接口。高层级赛道提供双视角、离散导航和带能量预算的姿态条件交互，把认知决策与底层控制分离；原生赛道通过标准化开放接口暴露底座、关节、夹爪和传感器控制，覆盖五台受接触丰富物理约束的模拟机器人。每项任务在匹配的初始状态和判定条件下配对标准提示与抽象提示，共 96 个变体，用于考察规则发现、规划、记忆和突发情况处理。已验证的改进主要来自视觉探索对初始抽象差距的缩小；由于缺少与旧方法的直接对照，材料未宣称该方法整体优于既有方案。",
+            "takeaways": "该基准可用于评估家庭服务、仓储搬运等需要从模糊目标出发进行视觉探索和规划的机器人场景，但前提是具备可复现的三维物理仿真、双视角感知和标准化控制接口。高层级结果说明，即使智能体具备较强认知能力，执行损失和突发情况处理仍是部署瓶颈；原生赛道目前只验证了固定起点任务的可解性与仿真稳定性。距离真机部署仍需补充自主视觉运动评测、跨测试框架迁移验证以及真实接触环境中的鲁棒性测试。"
+          }
+        },
+        "en": {
+          "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+          "summary": "This work introduces ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1–L4), organized along two complementary axes: instruction abstraction and robot control level. Each task pairs a standard prompt with an abstract prompt under matched starts and predicates, yielding 96 variants that probe rule discovery, planning, memory, and emergencies. The High-Level track combines dual views, discrete navigation, and pose-conditioned interaction under an energy budget to isolate cognitive decision-making, while the Native track provides a standardized open interface exposing base, joint, gripper, and sensor control across five simulated robots under contact-rich physics. Across ten configurations and 20 human participants in High-Level evaluation, the top agent solves 45.8% of independent variants (44/96) versus 88.1% for humans (846/960); visual exploration narrows the initial abstraction gap but leaves execution loss for stronger agents, transfer varies across harnesses, and emergencies remain largely unsolved (4/240). For the Native track, privileged-state replay on Quanta X1 Pro/G confirms 48/48 fixed-start task solvability, stability, and deformable-mesh soundness, leaving autonomous visuomotor benchmarking as an open track.",
+          "lede": "ARC-AGI-3D uses 12 scenes, 48 tasks, and 96 prompt variants to test whether agents can complete visual interaction tasks in 3D physics simulation starting from abstract goals.",
+          "tags": [
+            "robot benchmarking",
+            "3D physics simulation",
+            "visuomotor control"
+          ],
+          "sections": {
+            "background": "Existing agent evaluations mostly focus on manipulation after explicit instructions are given, and rarely test whether an agent can start from an abstract goal, discover rules through visual interaction in a 3D physical environment, plan steps, and handle emergencies. Robot control level and instruction abstraction are often entangled, making it hard to tell whether failures stem from cognitive decision-making or low-level execution. This benchmark separates these factors along two complementary axes to provide a unified evaluation setting.",
+            "conclusion": "Across ten configurations and 20 human participants in the High-Level track, the top agent solves 45.8% of independent variants (44/96), versus 88.1% for humans (846/960). Visual exploration narrows the initial abstraction gap, but stronger agents still show execution loss, transfer varies across harnesses, and emergencies are solved only 4/240. The Native track confirms 48/48 fixed-start task solvability, stability, and deformable-mesh soundness through privileged-state replay on Quanta X1 Pro/G, while autonomous visuomotor evaluation remains open.",
+            "method": "The input consists of visual observations in 3D simulated scenes, abstract or standard task prompts, and the control interface available to the agent. The High-Level track provides dual views, discrete navigation, and pose-conditioned interaction under an energy budget, separating cognitive decision-making from low-level control; the Native track exposes base, joint, gripper, and sensor control through a standardized open interface across five simulated robots under contact-rich physics. Each task pairs a standard prompt with an abstract prompt under matched starts and predicates, yielding 96 variants that probe rule discovery, planning, memory, and emergencies. The verified improvement comes mainly from visual exploration narrowing the initial abstraction gap; because there is no direct comparison with prior methods, the material does not claim overall superiority over existing approaches.",
+            "takeaways": "The benchmark can be used to evaluate robot scenarios such as home service and warehouse handling that require visual exploration and planning from vague goals, provided there is reproducible 3D physics simulation, dual-view perception, and standardized control interfaces. High-Level results show that even agents with strong cognitive ability still face execution loss and emergency handling as deployment bottlenecks; the Native track currently verifies only fixed-start task solvability and simulation stability. Real-robot deployment still requires autonomous visuomotor evaluation, cross-harness transfer validation, and robustness testing in real contact environments."
+          }
+        }
+      },
+      "id": "2612.28817",
+      "original_title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+      "original_summary": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control. Each task pairs a standard and an abstract prompt under matched starts and predicates (96 variants), probing rule discovery, planning, memory, and emergencies. Along the control axis, the High-Level track pairs dual views, discrete navigation, and pose-conditioned interact under an energy budget to isolate cognitive decision-making, whereas the Native track provides a standardized open interface exposing base, joint, gripper, and sensor control across five simulated robots under contact-rich physics. In High-Level evaluations across ten configurations and 20 humans, the top agent solves 45.8% of independent variants (44/96) versus 88.1% for humans (846/960); visual exploration narrows the initial abstraction gap yet leaves execution loss for stronger agents, transfer varies across harnesses, and emergencies remain largely unsolved (4/240). For the Native track, privileged-state replay on Quanta X1 Pro/G confirms 48/48 fixed-start task solvability, stability, and deformable-mesh soundness, leaving autonomous visuomotor benchmarking as an open track.",
+      "url": "https://arxiv.org/abs/2612.28817v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-17T14:40:56+00:00",
+      "authors": [
+        "Haoyuan Chen",
+        "Shuo Liang",
+        "Hexin Wang",
+        "Yixing Ma",
+        "Zhongjie Lao",
+        "Hongzhan Lin",
+        "Enqiao Lu",
+        "Guangyang Wu",
+        "Zeyu Liang",
+        "Meng Luo",
+        "Jinchang Zhang",
+        "Yanlin Li",
+        "Jixian Liu",
+        "Run Liu",
+        "Bolong Feng",
+        "Yi Zhang",
+        "Chongbin Yu",
+        "Wangbo Zhao",
+        "Lei Wang",
+        "Jun Cheng",
+        "Pengfei Zhou"
+      ],
+      "score": 4,
+      "versioned_id": "2612.28817v1",
+      "figure": {
+        "path": "./data/2026-12-20/figures/2612.28817.webp",
+        "caption": "Figure 10: Overview of the 12 ARC-AGI-3D Environments (RF-01–RF-12). Ceiling-off and roof-removed 3D dollhouse cutaways exposing interior layouts, interactive objects, and representative human trajectories across all five deployment domains: Industry & Logistics (RF-01, RF-12), Commercial Services (RF-02, RF-04, RF-07), Domestic Life (RF-03, RF-05, RF-08), Healthcare & Laboratories (RF-06, RF-09), and Outdoor & Sports (RF-10, RF-11). Green curves show successful first-attempt human reference routes."
+      },
+      "attention": {
+        "hf_upvotes": 82,
+        "hf_comments": 2,
+        "github_stars": 5,
+        "github_url": "https://github.com/tulirous/arc-agi-3d"
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.28817"
+    },
+    {
+      "title": "DirectAct：动作专家可以直接预测动作块，无需去噪",
+      "summary": "世界动作模型（WAM）和视觉-语言-动作模型（VLA）中的流匹配动作专家通常通过迭代去噪生成动作块。DirectAct 提出一种确定性方法，保留条件骨干网络和动作专家的架构，将投影后的动作内容嵌入置零，并用机器人演示直接监督完整动作块，只需一次前向传播，无需噪声采样、速度积分或教师蒸馏。在 Fast-WAM/RoboTwin 上，DirectAct 的平均成功率比十步基线低不到 0.25 个百分点，而单步流匹配和 MeanFlow 落后超过 12 个百分点；在 π 风格 VLA/LIBERO 上，DirectAct 比最佳方法低 0.5 个百分点；在四个真实 Franka 任务上，DirectAct 与十步流匹配的平均成功率相近。相对十步流匹配，DirectAct 将动作专家加速 7.74 至 9.47 倍，将完整策略加速 1.19 至 1.98 倍。",
+      "lede": "DirectAct 让流匹配动作专家跳过迭代去噪，直接预测完整动作块，在保持控制性能的同时将动作专家加速 7.74 至 9.47 倍。",
+      "tags": [
+        "机器人学",
+        "视觉-语言-动作模型",
+        "动作生成"
+      ],
+      "sections": {
+        "background": "流匹配动作专家已成为世界动作模型和视觉-语言-动作模型生成动作块的常见组件，但迭代去噪需要多次前向传播，带来较高的推理开销。已有加速方案如单步积分或 MeanFlow 在部分设定下会明显损失闭环控制成功率，因此需要一种在不改变模型架构的前提下减少计算、同时保持控制性能的动作生成方式。",
+        "conclusion": "在 Fast-WAM/RoboTwin 上，DirectAct 的平均成功率比十步流匹配基线低不到 0.25 个百分点，而单步流匹配和 MeanFlow 落后超过 12 个百分点；在 π 风格 VLA/LIBERO 上，DirectAct 比最佳方法低 0.5 个百分点。在四个真实 Franka 任务上，DirectAct 与十步流匹配的平均成功率相近；在 RoboTwin 上，DirectAct 在训练早期即可达到较高的闭环成功率。在每条场景仅有一条演示路线的受控多路线测试中，DirectAct 的闭环成功率与十步流匹配相当或更高。相对十步流匹配，DirectAct 将动作专家加速 7.74 至 9.47 倍，将完整策略加速 1.19 至 1.98 倍，且每次训练更新的成本相近。",
+        "method": "输入是条件骨干网络输出的特征以及机器人演示中的动作块。DirectAct 保留条件骨干网络和动作专家的原有架构，将投影后的动作内容嵌入置零，使动作专家不再依赖噪声输入，而是直接输出完整动作块。训练时用机器人演示对完整动作块进行直接监督，推理时只需一次前向传播，不需要噪声采样、速度积分或教师蒸馏。已验证的改进来自这种直接预测方式：在匹配训练数据和预算的设定下，它在 Fast-WAM 和 π 风格 VLA 两种混合 Transformer 架构中均保持了接近十步流匹配的控制性能，同时显著降低动作专家和完整策略的推理开销。",
+        "takeaways": "对于需要高频闭环控制的机器人操作场景，例如桌面抓取与装配，DirectAct 有望在保持控制性能的同时降低动作生成延迟，适合部署在算力受限的机载或边缘计算平台。应用前提是具备与目标任务匹配的机器人演示数据，并能沿用现有的条件骨干网络和动作专家架构。当前结果主要来自 RoboTwin、LIBERO 仿真和四个 Franka 真机任务，距离广泛真机部署仍需验证更多任务类型、不同机器人平台以及演示路线多样性较高时的闭环表现。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "DirectAct：动作专家可以直接预测动作块，无需去噪",
+          "summary": "世界动作模型（WAM）和视觉-语言-动作模型（VLA）中的流匹配动作专家通常通过迭代去噪生成动作块。DirectAct 提出一种确定性方法，保留条件骨干网络和动作专家的架构，将投影后的动作内容嵌入置零，并用机器人演示直接监督完整动作块，只需一次前向传播，无需噪声采样、速度积分或教师蒸馏。在 Fast-WAM/RoboTwin 上，DirectAct 的平均成功率比十步基线低不到 0.25 个百分点，而单步流匹配和 MeanFlow 落后超过 12 个百分点；在 π 风格 VLA/LIBERO 上，DirectAct 比最佳方法低 0.5 个百分点；在四个真实 Franka 任务上，DirectAct 与十步流匹配的平均成功率相近。相对十步流匹配，DirectAct 将动作专家加速 7.74 至 9.47 倍，将完整策略加速 1.19 至 1.98 倍。",
+          "lede": "DirectAct 让流匹配动作专家跳过迭代去噪，直接预测完整动作块，在保持控制性能的同时将动作专家加速 7.74 至 9.47 倍。",
+          "tags": [
+            "机器人学",
+            "视觉-语言-动作模型",
+            "动作生成"
+          ],
+          "sections": {
+            "background": "流匹配动作专家已成为世界动作模型和视觉-语言-动作模型生成动作块的常见组件，但迭代去噪需要多次前向传播，带来较高的推理开销。已有加速方案如单步积分或 MeanFlow 在部分设定下会明显损失闭环控制成功率，因此需要一种在不改变模型架构的前提下减少计算、同时保持控制性能的动作生成方式。",
+            "conclusion": "在 Fast-WAM/RoboTwin 上，DirectAct 的平均成功率比十步流匹配基线低不到 0.25 个百分点，而单步流匹配和 MeanFlow 落后超过 12 个百分点；在 π 风格 VLA/LIBERO 上，DirectAct 比最佳方法低 0.5 个百分点。在四个真实 Franka 任务上，DirectAct 与十步流匹配的平均成功率相近；在 RoboTwin 上，DirectAct 在训练早期即可达到较高的闭环成功率。在每条场景仅有一条演示路线的受控多路线测试中，DirectAct 的闭环成功率与十步流匹配相当或更高。相对十步流匹配，DirectAct 将动作专家加速 7.74 至 9.47 倍，将完整策略加速 1.19 至 1.98 倍，且每次训练更新的成本相近。",
+            "method": "输入是条件骨干网络输出的特征以及机器人演示中的动作块。DirectAct 保留条件骨干网络和动作专家的原有架构，将投影后的动作内容嵌入置零，使动作专家不再依赖噪声输入，而是直接输出完整动作块。训练时用机器人演示对完整动作块进行直接监督，推理时只需一次前向传播，不需要噪声采样、速度积分或教师蒸馏。已验证的改进来自这种直接预测方式：在匹配训练数据和预算的设定下，它在 Fast-WAM 和 π 风格 VLA 两种混合 Transformer 架构中均保持了接近十步流匹配的控制性能，同时显著降低动作专家和完整策略的推理开销。",
+            "takeaways": "对于需要高频闭环控制的机器人操作场景，例如桌面抓取与装配，DirectAct 有望在保持控制性能的同时降低动作生成延迟，适合部署在算力受限的机载或边缘计算平台。应用前提是具备与目标任务匹配的机器人演示数据，并能沿用现有的条件骨干网络和动作专家架构。当前结果主要来自 RoboTwin、LIBERO 仿真和四个 Franka 真机任务，距离广泛真机部署仍需验证更多任务类型、不同机器人平台以及演示路线多样性较高时的闭环表现。"
+          }
+        },
+        "en": {
+          "title": "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising",
+          "summary": "Flow-matching action experts in world action models (WAMs) and vision-language-action models (VLAs) typically generate action chunks through iterative denoising. DirectAct is a deterministic approach that preserves the architecture of both the conditioning backbone and the action expert, sets the projected action content embeddings to zero, and directly supervises the full action chunk using robot demonstrations. It requires a single forward pass, with no noise sampling, velocity integration, or teacher distillation. On Fast-WAM/RoboTwin, DirectAct trails the ten-step baseline by less than 0.25 percentage points in mean success rate, whereas one-step flow matching and MeanFlow trail by over 12 points; on a π-style VLA/LIBERO, DirectAct trails the best method by 0.5 points; across four real-world Franka tasks, DirectAct and ten-step flow matching achieve similar mean success rates. Relative to ten-step flow matching, DirectAct speeds up the action expert by 7.74 to 9.47× and the full policy by 1.19 to 1.98×.",
+          "lede": "DirectAct lets flow-matching action experts skip iterative denoising and directly predict full action chunks, speeding up the action expert by 7.74 to 9.47× while preserving control performance.",
+          "tags": [
+            "Robotics",
+            "Vision-Language-Action Models",
+            "Action Generation"
+          ],
+          "sections": {
+            "background": "Flow-matching action experts have become a common component for generating action chunks in world action models and vision-language-action models, but iterative denoising requires multiple forward passes and incurs high inference cost. Existing acceleration approaches such as one-step integration or MeanFlow can noticeably reduce closed-loop control success in some settings, so there is a need for an action generation method that reduces computation while preserving control performance without changing the model architecture.",
+            "conclusion": "On Fast-WAM/RoboTwin, DirectAct trails the ten-step flow-matching baseline by less than 0.25 percentage points in mean success rate, while one-step flow matching and MeanFlow trail by over 12 points. On a π-style VLA/LIBERO, DirectAct trails the best method by 0.5 points. Across four real-world Franka tasks, DirectAct and ten-step flow matching achieve similar mean success rates, and on RoboTwin DirectAct reaches high closed-loop success rates earlier in training. In controlled multi-route tests where each scene has one demonstrated route, DirectAct achieves comparable or higher closed-loop success than ten-step flow matching. Relative to ten-step flow matching, DirectAct speeds up the action expert by 7.74 to 9.47× and the full policy by 1.19 to 1.98×, at a similar cost per training update.",
+            "method": "The input consists of features from the conditioning backbone and action chunks from robot demonstrations. DirectAct keeps the original architecture of both the conditioning backbone and the action expert, sets the projected action content embeddings to zero so that the action expert no longer depends on noise input, and directly outputs the full action chunk. During training, the full action chunk is directly supervised by robot demonstrations; at inference, only a single forward pass is needed, with no noise sampling, velocity integration, or teacher distillation. The validated improvement comes from this direct prediction scheme: under matched training data and budgets, it maintains control performance close to ten-step flow matching in both the Fast-WAM and π-style VLA mixture-of-transformers architectures while substantially reducing the inference cost of the action expert and the full policy.",
+            "takeaways": "For robot manipulation scenarios that require high-frequency closed-loop control, such as tabletop grasping and assembly, DirectAct could reduce action generation latency while preserving control performance, making it suitable for onboard or edge computing platforms with limited compute. Application requires robot demonstration data matched to the target task and the ability to reuse the existing conditioning backbone and action expert architecture. Current results come mainly from RoboTwin and LIBERO simulation and four real-world Franka tasks; broad real-world deployment still requires validation across more task types, different robot platforms, and closed-loop performance when demonstration routes are highly diverse."
+          }
+        }
+      },
+      "id": "2612.29037",
+      "original_title": "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising",
+      "original_summary": "Flow-matching action experts in world action models (WAMs) and vision-language-action models (VLAs) typically generate action chunks through iterative denoising. Can direct prediction reduce computation while preserving control performance? We introduce DirectAct, a deterministic approach that preserves the architecture of both the conditioning backbone and the action expert. We set the projected action content embeddings to zero and directly supervise the full action chunk using robot demonstrations. DirectAct requires a single forward pass, with no noise sampling, velocity integration, or teacher distillation. We compare action generation methods in two Mixture-of-Transformers (MoT) models, Fast-WAM and a $π$-style VLA based on $π_{0.5}$. We match training data and budgets within each setting and retain the video prediction objective in Fast-WAM. On Fast-WAM/RoboTwin, both one-step integration of conventional flow matching and MeanFlow trail the ten-step baseline by over 12 percentage points in mean success rate, whereas DirectAct falls short by less than 0.25 points. On $π$-style VLA/LIBERO, DirectAct trails the best method by just 0.5 percentage points. With Fast-WAM, DirectAct and ten-step flow matching achieve similar mean success rates across four real-world Franka tasks. On RoboTwin, DirectAct also reaches high closed-loop success rates earlier in training than the ten-step baseline. In controlled multi-route tests, DirectAct achieves comparable or higher closed-loop success than ten-step flow matching when each scene has one demonstrated route. Relative to ten-step flow matching, DirectAct speeds up the action expert by $7.74$ to $9.47\\times$ and the full policy by $1.19$ to $1.98\\times$ at a similar cost per training update. In both architectures, direct prediction combines strong control performance with efficient learning and inference without iterative denoising.",
+      "url": "https://arxiv.org/abs/2612.29037v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-17T16:11:43+00:00",
+      "authors": [
+        "Yuanhao Guo",
+        "Junhao Tan",
+        "Hejun Zhang",
+        "Boxuan Dong",
+        "Bin Xiao",
+        "Junyi Hu",
+        "Zhenxiong Tan",
+        "Weihao Yu"
+      ],
+      "score": 4,
+      "versioned_id": "2612.29037v1",
+      "figure": {
+        "path": "./data/2026-12-20/figures/2612.29037.webp",
+        "caption": "Figure 3: Four manipulation tasks on a Franka robot. From left to right, the robot turns an inverted bracket upright, inserts a cylinder into a circular hole in a wooden base, places produce from the tabletop into a basket, and stacks a red block on a blue block. Arrows indicate the intended motion and translucent objects show the target poses."
+      },
+      "attention": {
+        "hf_upvotes": 19,
+        "hf_comments": 1,
+        "github_stars": 13,
+        "github_url": "https://github.com/ipplab/directact"
+      },
+      "code_url": "https://github.com/iPPLab/DirectAct",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.29037"
+    },
+    {
+      "title": "DangerWorld：为更安全的驾驶策略学习安全关键世界模型",
+      "summary": "现有驾驶世界模型主要在安全驾驶片段上训练，因此即便观测到的驾驶历史已显示危险行为，模型仍倾向于生成名义上安全的未来轨迹。DangerWorld 是一个可控的安全关键世界模型，以视觉历史、自车元动作和期望的安全标签为条件，生成安全或不安全的驾驶未来。作者先用少量真实不安全视频适配预训练世界模型，从正常驾驶历史生成危险续写以扩充安全关键训练数据，再将模拟的不安全视频与真实安全视频结合训练最终模型。基于生成的视频，作者构建了开环安全基准，并提取带自车恢复轨迹的安全关键训练集用于策略微调。实验显示，微调显著提升了现有驾驶策略在开环和闭环基准上的安全性，不安全驾驶行为减少近 80%。",
+      "lede": "DangerWorld 让驾驶世界模型按安全标签生成安全或不安全的未来，并用生成的危险场景微调策略，使不安全驾驶行为减少近 80%。",
+      "tags": [
+        "自动驾驶",
+        "世界模型",
+        "安全关键场景"
+      ],
+      "sections": {
+        "background": "世界模型可以规模化地生成自动驾驶场景，用于策略训练与评估。但当前世界模型大多只在安全驾驶片段上训练，存在安全偏差：即使输入的历史画面已经表现出危险行为，模型仍倾向于生成看似安全的未来，难以覆盖安全关键场景。",
+        "conclusion": "DangerWorld 能按指定的安全标签生成安全或不安全的驾驶未来。用其构建的安全关键数据微调现有驾驶策略后，策略在开环和闭环评估基准上的安全性均显著提升，不安全驾驶行为减少近 80%。该结论限于材料报告的数据与评估设定。",
+        "method": "输入是视觉驾驶历史、自车元动作（如转向、加减速等高层动作）以及期望的安全标签。首先，作者用少量真实不安全视频适配预训练世界模型，使其能从正常驾驶历史生成危险续写，从而扩充安全关键训练数据。随后，将模拟的不安全视频与真实安全视频结合，训练最终模型，实现按安全标签可控地生成安全或不安全的未来。生成的视频进一步用于构建开环安全基准，并提取带自车恢复轨迹的训练集来微调驾驶策略。已验证的改进来自这些安全关键数据对策略的微调，而非对世界模型本身的直接对比。",
+        "takeaways": "在自动驾驶仿真与策略训练中，若已有少量真实危险驾驶视频，可用此类方法扩充安全关键场景，并据此筛选或微调策略。应用需要视觉历史、自车动作与安全标签，以及用于微调的策略模型和评估基准。距离真机部署仍需验证生成视频与真实危险场景的一致性、闭环仿真到实车的迁移，以及微调策略在真实道路上的安全表现。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "DangerWorld：为更安全的驾驶策略学习安全关键世界模型",
+          "summary": "现有驾驶世界模型主要在安全驾驶片段上训练，因此即便观测到的驾驶历史已显示危险行为，模型仍倾向于生成名义上安全的未来轨迹。DangerWorld 是一个可控的安全关键世界模型，以视觉历史、自车元动作和期望的安全标签为条件，生成安全或不安全的驾驶未来。作者先用少量真实不安全视频适配预训练世界模型，从正常驾驶历史生成危险续写以扩充安全关键训练数据，再将模拟的不安全视频与真实安全视频结合训练最终模型。基于生成的视频，作者构建了开环安全基准，并提取带自车恢复轨迹的安全关键训练集用于策略微调。实验显示，微调显著提升了现有驾驶策略在开环和闭环基准上的安全性，不安全驾驶行为减少近 80%。",
+          "lede": "DangerWorld 让驾驶世界模型按安全标签生成安全或不安全的未来，并用生成的危险场景微调策略，使不安全驾驶行为减少近 80%。",
+          "tags": [
+            "自动驾驶",
+            "世界模型",
+            "安全关键场景"
+          ],
+          "sections": {
+            "background": "世界模型可以规模化地生成自动驾驶场景，用于策略训练与评估。但当前世界模型大多只在安全驾驶片段上训练，存在安全偏差：即使输入的历史画面已经表现出危险行为，模型仍倾向于生成看似安全的未来，难以覆盖安全关键场景。",
+            "conclusion": "DangerWorld 能按指定的安全标签生成安全或不安全的驾驶未来。用其构建的安全关键数据微调现有驾驶策略后，策略在开环和闭环评估基准上的安全性均显著提升，不安全驾驶行为减少近 80%。该结论限于材料报告的数据与评估设定。",
+            "method": "输入是视觉驾驶历史、自车元动作（如转向、加减速等高层动作）以及期望的安全标签。首先，作者用少量真实不安全视频适配预训练世界模型，使其能从正常驾驶历史生成危险续写，从而扩充安全关键训练数据。随后，将模拟的不安全视频与真实安全视频结合，训练最终模型，实现按安全标签可控地生成安全或不安全的未来。生成的视频进一步用于构建开环安全基准，并提取带自车恢复轨迹的训练集来微调驾驶策略。已验证的改进来自这些安全关键数据对策略的微调，而非对世界模型本身的直接对比。",
+            "takeaways": "在自动驾驶仿真与策略训练中，若已有少量真实危险驾驶视频，可用此类方法扩充安全关键场景，并据此筛选或微调策略。应用需要视觉历史、自车动作与安全标签，以及用于微调的策略模型和评估基准。距离真机部署仍需验证生成视频与真实危险场景的一致性、闭环仿真到实车的迁移，以及微调策略在真实道路上的安全表现。"
+          }
+        },
+        "en": {
+          "title": "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies",
+          "summary": "Existing driving world models are trained mainly on safe driving clips, so even when the observed driving history indicates unsafe behavior, they tend to generate nominally safe future rollouts. DangerWorld is a controllable safety-critical world model that generates safe or unsafe driving futures conditioned on visual history, ego meta-action, and a desired safety label. The authors first adapt a pretrained world model to a limited collection of real unsafe videos and use it to generate hazardous continuations from nominal driving histories, expanding safety-critical training data. They then combine simulated unsafe videos with real safe videos to train the final model for controllable generation. Using the generated videos, they curate an open-loop safety benchmark and derive a safety-critical training set with ego recovery trajectories for policy fine-tuning. Experiments show that fine-tuning existing driving policies on this data substantially improves safety on both open-loop and closed-loop benchmarks, with nearly 80% reduction in unsafe driving behaviors.",
+          "lede": "DangerWorld lets a driving world model generate safe or unsafe futures according to a safety label and uses the generated hazardous scenes to fine-tune policies, reducing unsafe driving behaviors by nearly 80%.",
+          "tags": [
+            "autonomous driving",
+            "world models",
+            "safety-critical scenarios"
+          ],
+          "sections": {
+            "background": "World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation. However, current world models are trained predominantly on safe driving clips and are therefore biased toward generating nominally safe futures, even when the observed driving history indicates unsafe behavior in safety-critical scenarios.",
+            "conclusion": "DangerWorld can generate safe or unsafe driving futures according to a specified safety label. Fine-tuning existing driving policies on its curated safety-critical data substantially improves safety on both open-loop and closed-loop evaluation benchmarks, reducing unsafe driving behaviors by nearly 80%. This conclusion is limited to the data and evaluation settings reported in the material.",
+            "method": "The input consists of visual driving history, ego meta-action (high-level actions such as steering and acceleration), and a desired safety label. First, the authors adapt a pretrained world model to a limited collection of real unsafe videos so that it can generate hazardous continuations from nominal driving histories, expanding safety-critical training data. They then combine simulated unsafe videos with real safe videos to train the final model for controllable generation of safe and unsafe futures. The generated videos are further used to build an open-loop safety benchmark and to derive a training set with ego recovery trajectories for policy fine-tuning. The validated improvement comes from fine-tuning policies on this safety-critical data rather than from a direct comparison of world models.",
+            "takeaways": "In autonomous driving simulation and policy training, if a small set of real dangerous driving videos is available, this approach can expand safety-critical scenarios and support policy screening or fine-tuning. Application requires visual history, ego actions, safety labels, a policy model to fine-tune, and evaluation benchmarks. Deployment on real vehicles still requires validating the consistency between generated and real hazardous scenes, closed-loop simulation-to-real transfer, and the safety of fine-tuned policies on real roads."
+          }
+        }
+      },
+      "id": "2612.29367",
+      "original_title": "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies",
+      "original_summary": "World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation. However, current world models are predominantly trained on safe driving clips and are therefore biased towards generating nominally safe future rollouts, even when the observed driving history indicates unsafe behavior in safety-critical scenarios. To address this, we present DangerWorld, a controllable safety-critical world model that can generate safe and unsafe driving futures conditioned on visual history, ego meta-action, and a desired safety label. Specifically, we first adapt a pretrained world model to a limited collection of real unsafe videos and use it to generate hazardous continuations from nominal driving histories, expanding the available safety-critical training data. We then combine the simulated unsafe videos with real safe videos to train the final model for controllable generation of safe and unsafe futures. Beyond simulating hazardous scenarios, DangerWorld provides a framework for evaluating and improving the safety of driving policies. Using our generated safety-critical driving videos, we curate an open-loop safety benchmark for evaluating the safety of driving policies, and derive a safety-critical training set with ego vehicle's recovery trajectories for policy fine-tuning. Comprehensive experiments demonstrate that fine-tuning on our curated safety-critical data substantially improves the safety of existing driving policies across both open-loop and closed-loop evaluation benchmarks, including a nearly 80% reduction in unsafe driving behaviors. Our project website is available at https://zsh2000.github.io/dangerworld/.",
+      "url": "https://arxiv.org/abs/2612.29367v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-17T18:44:06+00:00",
+      "authors": [
+        "Shuhong Zheng",
+        "Sushant Veer",
+        "Thomas Tian",
+        "Han Qi",
+        "Yulong Cao",
+        "Chaowei Xiao",
+        "Yan Wang",
+        "Igor Gilitschenski",
+        "Boris Ivanovic",
+        "Marco Pavone",
+        "Xinshuo Weng"
+      ],
+      "score": 4,
+      "versioned_id": "2612.29367v1",
+      "figure": {
+        "path": "./data/2026-12-20/figures/2612.29367.webp",
+        "caption": "Figure 5: Qualitative comparison of safety-critical video generation. DangerWorld achieves superior performance in generating dangerous scenarios, whereas other methods avoid the dangerous outcome or introduce distortions."
+      },
+      "attention": {
+        "hf_upvotes": 3,
+        "hf_comments": 1,
+        "github_stars": 5412,
+        "github_url": "https://github.com/eliahuhorwitz/academic-project-page-template"
+      },
+      "code_url": null,
+      "project_url": "https://zsh2000.github.io/dangerworld/",
+      "pdf_url": "https://arxiv.org/pdf/2612.29367"
+    },
+    {
+      "title": "Metamorphysics：面向真实—仿真—真实机器人流程的 GPU 物理引擎",
+      "summary": "Metamorphysics（MMP）是一个面向真实到仿真建模、仿真中策略训练和仿真到真实迁移的 GPU 物理引擎。它结合 Bullet 4 与 Tiny Differentiable Simulator 的关节动力学，支持解析求解器和神经求解器，并让校准后的数字孪生与真实机器人并行运行，在线比较观测运动与预测运动以暴露仿真—现实差距。在模拟遮挡下，主动选择视角将中位平移误差从 21.9 mm 降至 1.08 mm；在 AgileX Piper 与 NIST Task Board 1 的单帧快照上，可并行执行 4,096 次齿轮抬升策略推演，半速开环回放复现了预览中预测的重新抓取。通过用自定义 CUDA PPO 替代 PyTorch PPO，MMP 将 CUDA 物理引擎、CUDA 环境和 PPO 更新捕获到单个 CUDA 图中；在单张 RTX 5090 上，三个任务的训练吞吐至少提升一个数量级，其中 Unitree Go2 运动任务相对 MuJoCo Warp + PyTorch PPO 加速 15.0 倍，NVIDIA Dex 抬升任务相对 Isaac Lab + PyTorch PPO 加速 20.3 倍，Wuji Hand 2 方块重定向任务加速 10.2 倍。MMP 还允许训练和推理中的仿真沿成本—保真度连续谱变化，包括调整细节层级、求解器迭代次数、切换求解器以及组合解析与神经模型；单随机种子试验中，物理课程相比全程使用最终物理设置，将 MicroDuck 的训练循环时间缩短 35.4%，将 Wuji Hand 2 缩短 11.1%。",
+      "lede": "MMP 把校准数字孪生、并行策略推演和可调保真度物理放进一个 GPU 引擎，并报告了遮挡位姿估计、训练吞吐和物理课程方面的实测结果。",
+      "tags": [
+        "GPU 物理引擎",
+        "真实到仿真再到真实",
+        "机器人策略训练"
+      ],
+      "sections": {
+        "background": "机器人策略从仿真走向真实设备时，常受制于仿真与现实之间的动力学、接触和感知差距，以及高保真仿真训练成本高、难以快速迭代的问题。现有流程往往把建模、训练和迁移分开处理，缺少能在真实机器人旁持续校准、比较预测与观测并据此调整仿真的统一工具。MMP 针对这一痛点，将数字孪生、并行策略推演和可调保真度物理放在同一 GPU 引擎中。",
+        "conclusion": "材料报告的结果表明，MMP 能在模拟遮挡下通过主动视角选择显著降低遮挡部件的位姿估计误差，中位平移误差由 21.9 mm 降至 1.08 mm；在 AgileX Piper 与 NIST Task Board 1 的单帧快照上完成 4,096 次并行齿轮抬升推演，并在半速开环回放中复现了预览预测的重新抓取。训练方面，自定义 CUDA PPO 与单 CUDA 图捕获在单张 RTX 5090 上使三个任务的吞吐至少提升一个数量级，相对 MuJoCo Warp + PyTorch PPO 的 Unitree Go2 运动任务加速 15.0 倍，相对 Isaac Lab + PyTorch PPO 的 NVIDIA Dex 抬升和 Wuji Hand 2 方块重定向任务分别加速 20.3 倍和 10.2 倍。单随机种子试验中，物理课程将 MicroDuck 和 Wuji Hand 2 的训练循环时间分别缩短 35.4% 和 11.1%。这些结论限于材料报告的设定，尚不能据此推断所有机器人任务或真实部署场景都能获得同等收益。",
+        "method": "MMP 以真实机器人及其场景的校准数字孪生为输入，同时接收真实观测和仿真预测，用于在线比较运动差异。其核心是把 Bullet 4 与 Tiny Differentiable Simulator 的关节动力学结合，并允许解析求解器与神经求解器按需切换或组合。训练时，自定义 CUDA PPO 将 CUDA 物理引擎、CUDA 环境和策略更新捕获进单个 CUDA 图，以减少多次启动和同步开销。仿真还可沿成本—保真度连续谱变化，通过调整细节层级、求解器迭代次数或求解器类型形成物理课程。已验证的改进来自单 CUDA 图捕获带来的训练吞吐提升，以及物理课程在单随机种子试验中缩短的训练循环时间；主动视角选择则用于在遮挡条件下恢复部件位姿。",
+        "takeaways": "在需要快速评估抓取、重抓或遮挡下位姿估计的机器人场景中，MMP 的并行推演和主动视角选择具有应用潜力，但前提是具备校准的数字孪生、可同步的真实观测以及足够的 GPU 算力。若要在产线或实验室部署，还需验证数字孪生校准在真实接触、光照变化和传感器噪声下能否持续保持，并补充多随机种子、不同硬件和真实闭环任务的测试。材料中的加速结果基于单张 RTX 5090 和指定基线，不能直接外推到其他 GPU、网络规模或任务。当前证据主要覆盖仿真推演、开环回放和训练吞吐，距离完整真机部署仍缺少长期稳定性、安全性和跨场景泛化验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Metamorphysics：面向真实—仿真—真实机器人流程的 GPU 物理引擎",
+          "summary": "Metamorphysics（MMP）是一个面向真实到仿真建模、仿真中策略训练和仿真到真实迁移的 GPU 物理引擎。它结合 Bullet 4 与 Tiny Differentiable Simulator 的关节动力学，支持解析求解器和神经求解器，并让校准后的数字孪生与真实机器人并行运行，在线比较观测运动与预测运动以暴露仿真—现实差距。在模拟遮挡下，主动选择视角将中位平移误差从 21.9 mm 降至 1.08 mm；在 AgileX Piper 与 NIST Task Board 1 的单帧快照上，可并行执行 4,096 次齿轮抬升策略推演，半速开环回放复现了预览中预测的重新抓取。通过用自定义 CUDA PPO 替代 PyTorch PPO，MMP 将 CUDA 物理引擎、CUDA 环境和 PPO 更新捕获到单个 CUDA 图中；在单张 RTX 5090 上，三个任务的训练吞吐至少提升一个数量级，其中 Unitree Go2 运动任务相对 MuJoCo Warp + PyTorch PPO 加速 15.0 倍，NVIDIA Dex 抬升任务相对 Isaac Lab + PyTorch PPO 加速 20.3 倍，Wuji Hand 2 方块重定向任务加速 10.2 倍。MMP 还允许训练和推理中的仿真沿成本—保真度连续谱变化，包括调整细节层级、求解器迭代次数、切换求解器以及组合解析与神经模型；单随机种子试验中，物理课程相比全程使用最终物理设置，将 MicroDuck 的训练循环时间缩短 35.4%，将 Wuji Hand 2 缩短 11.1%。",
+          "lede": "MMP 把校准数字孪生、并行策略推演和可调保真度物理放进一个 GPU 引擎，并报告了遮挡位姿估计、训练吞吐和物理课程方面的实测结果。",
+          "tags": [
+            "GPU 物理引擎",
+            "真实到仿真再到真实",
+            "机器人策略训练"
+          ],
+          "sections": {
+            "background": "机器人策略从仿真走向真实设备时，常受制于仿真与现实之间的动力学、接触和感知差距，以及高保真仿真训练成本高、难以快速迭代的问题。现有流程往往把建模、训练和迁移分开处理，缺少能在真实机器人旁持续校准、比较预测与观测并据此调整仿真的统一工具。MMP 针对这一痛点，将数字孪生、并行策略推演和可调保真度物理放在同一 GPU 引擎中。",
+            "conclusion": "材料报告的结果表明，MMP 能在模拟遮挡下通过主动视角选择显著降低遮挡部件的位姿估计误差，中位平移误差由 21.9 mm 降至 1.08 mm；在 AgileX Piper 与 NIST Task Board 1 的单帧快照上完成 4,096 次并行齿轮抬升推演，并在半速开环回放中复现了预览预测的重新抓取。训练方面，自定义 CUDA PPO 与单 CUDA 图捕获在单张 RTX 5090 上使三个任务的吞吐至少提升一个数量级，相对 MuJoCo Warp + PyTorch PPO 的 Unitree Go2 运动任务加速 15.0 倍，相对 Isaac Lab + PyTorch PPO 的 NVIDIA Dex 抬升和 Wuji Hand 2 方块重定向任务分别加速 20.3 倍和 10.2 倍。单随机种子试验中，物理课程将 MicroDuck 和 Wuji Hand 2 的训练循环时间分别缩短 35.4% 和 11.1%。这些结论限于材料报告的设定，尚不能据此推断所有机器人任务或真实部署场景都能获得同等收益。",
+            "method": "MMP 以真实机器人及其场景的校准数字孪生为输入，同时接收真实观测和仿真预测，用于在线比较运动差异。其核心是把 Bullet 4 与 Tiny Differentiable Simulator 的关节动力学结合，并允许解析求解器与神经求解器按需切换或组合。训练时，自定义 CUDA PPO 将 CUDA 物理引擎、CUDA 环境和策略更新捕获进单个 CUDA 图，以减少多次启动和同步开销。仿真还可沿成本—保真度连续谱变化，通过调整细节层级、求解器迭代次数或求解器类型形成物理课程。已验证的改进来自单 CUDA 图捕获带来的训练吞吐提升，以及物理课程在单随机种子试验中缩短的训练循环时间；主动视角选择则用于在遮挡条件下恢复部件位姿。",
+            "takeaways": "在需要快速评估抓取、重抓或遮挡下位姿估计的机器人场景中，MMP 的并行推演和主动视角选择具有应用潜力，但前提是具备校准的数字孪生、可同步的真实观测以及足够的 GPU 算力。若要在产线或实验室部署，还需验证数字孪生校准在真实接触、光照变化和传感器噪声下能否持续保持，并补充多随机种子、不同硬件和真实闭环任务的测试。材料中的加速结果基于单张 RTX 5090 和指定基线，不能直接外推到其他 GPU、网络规模或任务。当前证据主要覆盖仿真推演、开环回放和训练吞吐，距离完整真机部署仍缺少长期稳定性、安全性和跨场景泛化验证。"
+          }
+        },
+        "en": {
+          "title": "Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics",
+          "summary": "Metamorphysics (MMP) is a GPU physics engine for real-to-sim modeling, policy training in simulation, and sim-to-real transfer. It combines Bullet 4 with articulated dynamics from the Tiny Differentiable Simulator, supports analytical and neural solvers, and runs a calibrated digital twin alongside a real robot to compare observed and predicted motion online and expose simulation-to-reality gaps. Under simulated occlusion, active viewing reduced median translation error from 21.9 mm to 1.08 mm. From one snapshot of an AgileX Piper cell with NIST Task Board 1, MMP ran 4,096 parallel rollouts of a gear-lifting policy, and a half-speed open-loop replay reproduced a regrasp predicted in an earlier preview. By replacing PyTorch PPO with custom CUDA PPO, MMP captures the CUDA physics engine, CUDA environment, and PPO updates in a single CUDA graph. On one RTX 5090, training throughput increased by at least an order of magnitude on three tasks: 15.0x over MuJoCo Warp + PyTorch PPO for Unitree Go2 locomotion, 20.3x over Isaac Lab + PyTorch PPO for NVIDIA Dex lifting with matched network widths, and 10.2x for Wuji Hand 2 cube reorientation. MMP also lets simulations morph along a cost-fidelity continuum during training and inference by varying level of detail, tuning solver iteration counts, switching solvers, or combining analytical and neural models. In single-seed trials, physics curricula cut training-loop time by 35.4% on MicroDuck and 11.1% on Wuji Hand 2 compared with using the final physics throughout.",
+          "lede": "MMP places a calibrated digital twin, parallel policy rollouts, and adjustable-fidelity physics in one GPU engine and reports measured results for occluded pose estimation, training throughput, and physics curricula.",
+          "tags": [
+            "GPU physics engine",
+            "real-to-sim-to-real",
+            "robot policy training"
+          ],
+          "sections": {
+            "background": "Moving robot policies from simulation to real hardware is limited by dynamics, contact, and perception gaps between simulation and reality, as well as by the high cost of training with high-fidelity physics. Existing workflows often separate modeling, training, and transfer, leaving no unified tool that can continuously calibrate beside a real robot, compare predictions with observations, and adjust the simulation accordingly. MMP addresses this by placing a digital twin, parallel policy rollouts, and adjustable-fidelity physics in one GPU engine.",
+            "conclusion": "The reported results show that MMP can substantially reduce pose-estimation error for an occluded part through active view selection under simulated occlusion, lowering median translation error from 21.9 mm to 1.08 mm. From one snapshot of an AgileX Piper cell with NIST Task Board 1, it ran 4,096 parallel gear-lifting rollouts, and a half-speed open-loop replay reproduced a regrasp predicted in an earlier preview. For training, custom CUDA PPO with single CUDA graph capture increased throughput by at least an order of magnitude on three tasks on one RTX 5090: 15.0x over MuJoCo Warp + PyTorch PPO for Unitree Go2 locomotion, and 20.3x and 10.2x over Isaac Lab + PyTorch PPO for NVIDIA Dex lifting and Wuji Hand 2 cube reorientation, respectively. In single-seed trials, physics curricula reduced training-loop time by 35.4% on MicroDuck and 11.1% on Wuji Hand 2. These conclusions are limited to the reported settings and do not establish equal gains for all robot tasks or real deployments.",
+            "method": "MMP takes a calibrated digital twin of a real robot and its scene as input, together with real observations and simulated predictions for online motion comparison. Its core combines Bullet 4 with articulated dynamics from the Tiny Differentiable Simulator and allows analytical and neural solvers to be switched or combined as needed. During training, custom CUDA PPO captures the CUDA physics engine, CUDA environment, and policy updates in a single CUDA graph to reduce repeated launch and synchronization overhead. The simulation can also morph along a cost-fidelity continuum by varying level of detail, solver iteration counts, or solver type to form a physics curriculum. The verified improvements come from the training-throughput gain of single CUDA graph capture and the training-loop time reductions of physics curricula in single-seed trials; active view selection is used to recover part poses under occlusion.",
+            "takeaways": "MMP's parallel rollouts and active view selection could be useful in robot scenarios that require rapid evaluation of grasping, regrasping, or pose estimation under occlusion, provided there is a calibrated digital twin, synchronized real observations, and sufficient GPU compute. Deployment in a production line or laboratory would still require validating whether digital-twin calibration remains accurate under real contact, lighting changes, and sensor noise, and adding multi-seed, multi-hardware, and real closed-loop task tests. The reported speedups are based on one RTX 5090 and specified baselines and should not be extrapolated directly to other GPUs, network sizes, or tasks. Current evidence mainly covers simulated rollouts, open-loop replay, and training throughput, so long-term stability, safety, and cross-scene generalization remain unverified for full real-robot deployment."
+          }
+        }
+      },
+      "id": "2612.29337",
+      "original_title": "Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics",
+      "original_summary": "Metamorphysics (MMP) is a GPU physics engine for real-to-sim modeling, policy training in simulation and sim-to-real transfer. It combines Bullet 4, the next generation of Bullet Physics, with articulated dynamics from the Tiny Differentiable Simulator and supports analytical and neural solvers. MMP runs a calibrated digital twin alongside a real robot. The twin tracks the robot and objects online, comparing observed and predicted motion to reveal gaps between simulation and reality. The robot can preview policies and select camera views to recover the pose of an occluded part. Under simulated occlusion, active viewing reduced median translation error from 21.9 to 1.08 mm. From one snapshot of an AgileX Piper cell with NIST Task Board 1, we ran 4,096 parallel rollouts of a gear-lifting policy. In a half-speed open-loop replay, the arm reproduced a regrasp predicted in an earlier preview. A prototype bridge connects the Piper simulation to RoboSimStudio. By replacing PyTorch PPO with custom CUDA PPO, we capture the CUDA physics engine, CUDA environment and PPO updates in a single CUDA graph. On one RTX 5090, training throughput increased by at least an order of magnitude on three tasks. The speedup over MuJoCo Warp + PyTorch PPO was 15.0x for Unitree Go2 locomotion. Against Isaac Lab + PyTorch PPO, speedups were 20.3x for NVIDIA Dex lifting with matched network widths and 10.2x for Wuji Hand 2 cube reorientation. In MMP, simulations can morph along a continuum of cost and fidelity during training and inference. A physics curriculum can vary the level of detail, tune solver iteration counts, switch solvers or combine analytical and neural models. In single-seed trials, our curricula cut training-loop time by 35.4% on MicroDuck and 11.1% on Wuji Hand 2 compared with using the final physics throughout. We also compare direct state prediction with iterative learned optimization using NeDO.",
+      "url": "https://arxiv.org/abs/2612.29337v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-17T18:32:06+00:00",
+      "authors": [
+        "Erwin Coumans",
+        "Eric Heiden",
+        "Stan Birchfield"
+      ],
+      "score": 4,
+      "versioned_id": "2612.29337v1",
+      "figure": {
+        "path": "./data/2026-12-20/figures/2612.29337.webp",
+        "caption": "Fig. 4: Unitree G1 with a Wuji Hand 2 at NIST Task Board 1, the setup for planned bimanual experiments."
+      },
+      "code_url": "https://github.com/google-deepmind/mujoco_warp/releases/tag/v4.2.0",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.29337"
+    },
+    {
+      "title": "MOTIF：带语言标注并整合手指动作的动作捕捉数据集",
+      "summary": "MOTIF 是一个面向计算机动画与人形机器人学习的动作捕捉数据集，包含 7,620 段动作片段、共 65.7 小时，并整合手指动作。数据以 BVH、SMPL-X 和 Unitree G1 三种格式发布，每段动作配有三条面向不同用途的语言描述。为支持格式转换与机器人重定向，作者提出旋转修复和 T 姿态延续两种方案：前者将每 10 万步的错误关节跳变从 7.65 次降至 2.71 次，后者将平均手腕朝向误差从 8.6 度降至 1.7 度。仅用 MOTIF 训练的动作跟踪器在未见过的 BONES-SEED 片段上完成 98.2% 的 rollout。",
+      "lede": "MOTIF 发布 7,620 段、65.7 小时带手指动作和语言标注的动作捕捉数据，并提供 BVH、SMPL-X 与 Unitree G1 三种格式，同时给出两项格式转换修复方案。",
+      "tags": [
+        "动作捕捉数据集",
+        "人形机器人学习",
+        "动作重定向"
+      ],
+      "sections": {
+        "background": "动作捕捉数据长期用于计算机图形学与动画制作，如今也成为人形机器人学习的重要资源：把人类动作重定向到机器人并训练其跟踪，可让机器人完成行走、运动和物体交互等自然动作。已有面向人形机器人学习的数据集多以全身动作为主，动作类别覆盖有限，且往往缺少手指动作；同时，从动画常用格式转换到机器人可用格式时，关节旋转错误和初始姿态不一致会直接影响重定向质量。",
+        "conclusion": "MOTIF 提供 7,620 段、65.7 小时的动作片段，包含手指数据，并以 BVH、SMPL-X 和 Unitree G1 三种格式发布，每段动作配有三条语言描述。作者报告其全身与手指动作质量与当前先进基线相当。在格式转换方面，旋转修复把每 10 万步的错误关节跳变从 7.65 次降到 2.71 次；T 姿态延续把平均手腕朝向误差从 8.6 度降到 1.7 度。仅用 MOTIF 训练的动作跟踪器在未见过的 BONES-SEED 片段上完成 98.2% 的 rollout，说明该数据集可用于人形机器人动作跟踪。",
+        "method": "输入是采集到的人体动作序列，包含全身与手指关节，并附带语言描述。作者将动作统一整理为 BVH、SMPL-X 和 Unitree G1 三种格式，并针对转换中的两类问题给出处理步骤：BVH 转 SMPL-X 时进行旋转修复，以减少关节旋转错误造成的跳变；重定向到机器人时采用 T 姿态延续，使初始姿态与目标机器人一致。每段动作配有三条面向不同用途的语言标注，便于按任务检索和训练。已验证的改进来自这两项转换处理：旋转修复降低了错误关节跳变，T 姿态延续降低了手腕朝向误差；材料未给出与旧方法在动作质量上的对照优势。",
+        "takeaways": "若需要训练人形机器人跟踪包含手指的全身动作，MOTIF 可作为带语言标注的动作来源，适用于行走、运动和物体交互等场景的动作跟踪训练。使用 Unitree G1 格式可直接对接该平台的重定向流程，但训练与部署仍需相应的机器人硬件和动作跟踪策略。材料只在未见过的 BONES-SEED 片段上验证了仿真 rollout 完成率，尚未报告真机部署结果，因此实际机器人上的稳定性、安全性和手指动作执行效果仍需真机验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "MOTIF：带语言标注并整合手指动作的动作捕捉数据集",
+          "summary": "MOTIF 是一个面向计算机动画与人形机器人学习的动作捕捉数据集，包含 7,620 段动作片段、共 65.7 小时，并整合手指动作。数据以 BVH、SMPL-X 和 Unitree G1 三种格式发布，每段动作配有三条面向不同用途的语言描述。为支持格式转换与机器人重定向，作者提出旋转修复和 T 姿态延续两种方案：前者将每 10 万步的错误关节跳变从 7.65 次降至 2.71 次，后者将平均手腕朝向误差从 8.6 度降至 1.7 度。仅用 MOTIF 训练的动作跟踪器在未见过的 BONES-SEED 片段上完成 98.2% 的 rollout。",
+          "lede": "MOTIF 发布 7,620 段、65.7 小时带手指动作和语言标注的动作捕捉数据，并提供 BVH、SMPL-X 与 Unitree G1 三种格式，同时给出两项格式转换修复方案。",
+          "tags": [
+            "动作捕捉数据集",
+            "人形机器人学习",
+            "动作重定向"
+          ],
+          "sections": {
+            "background": "动作捕捉数据长期用于计算机图形学与动画制作，如今也成为人形机器人学习的重要资源：把人类动作重定向到机器人并训练其跟踪，可让机器人完成行走、运动和物体交互等自然动作。已有面向人形机器人学习的数据集多以全身动作为主，动作类别覆盖有限，且往往缺少手指动作；同时，从动画常用格式转换到机器人可用格式时，关节旋转错误和初始姿态不一致会直接影响重定向质量。",
+            "conclusion": "MOTIF 提供 7,620 段、65.7 小时的动作片段，包含手指数据，并以 BVH、SMPL-X 和 Unitree G1 三种格式发布，每段动作配有三条语言描述。作者报告其全身与手指动作质量与当前先进基线相当。在格式转换方面，旋转修复把每 10 万步的错误关节跳变从 7.65 次降到 2.71 次；T 姿态延续把平均手腕朝向误差从 8.6 度降到 1.7 度。仅用 MOTIF 训练的动作跟踪器在未见过的 BONES-SEED 片段上完成 98.2% 的 rollout，说明该数据集可用于人形机器人动作跟踪。",
+            "method": "输入是采集到的人体动作序列，包含全身与手指关节，并附带语言描述。作者将动作统一整理为 BVH、SMPL-X 和 Unitree G1 三种格式，并针对转换中的两类问题给出处理步骤：BVH 转 SMPL-X 时进行旋转修复，以减少关节旋转错误造成的跳变；重定向到机器人时采用 T 姿态延续，使初始姿态与目标机器人一致。每段动作配有三条面向不同用途的语言标注，便于按任务检索和训练。已验证的改进来自这两项转换处理：旋转修复降低了错误关节跳变，T 姿态延续降低了手腕朝向误差；材料未给出与旧方法在动作质量上的对照优势。",
+            "takeaways": "若需要训练人形机器人跟踪包含手指的全身动作，MOTIF 可作为带语言标注的动作来源，适用于行走、运动和物体交互等场景的动作跟踪训练。使用 Unitree G1 格式可直接对接该平台的重定向流程，但训练与部署仍需相应的机器人硬件和动作跟踪策略。材料只在未见过的 BONES-SEED 片段上验证了仿真 rollout 完成率，尚未报告真机部署结果，因此实际机器人上的稳定性、安全性和手指动作执行效果仍需真机验证。"
+          }
+        },
+        "en": {
+          "title": "MOTIF: A Language-Annotated Motion Capture Dataset with Integrated Fingers",
+          "summary": "MOTIF is a motion capture dataset for computer animation and humanoid robot learning, containing 7,620 motion clips (65.7 hours) with integrated finger motion. Motions are released in BVH, SMPL-X, and Unitree G1 formats, and each clip carries three language captions for different use cases. To support format conversion and robot retargeting, the authors propose rotation repair and T-pose continuation: the former reduces incorrect joint jumps from 7.65 to 2.71 per 100,000 steps, and the latter reduces mean wrist orientation error from 8.6 degrees to 1.7 degrees. A motion tracker trained only on MOTIF completes 98.2 percent of rollouts on unseen BONES-SEED clips.",
+          "lede": "MOTIF releases 7,620 motion clips (65.7 hours) with finger motion and language annotations in BVH, SMPL-X, and Unitree G1 formats, along with two conversion fixes.",
+          "tags": [
+            "motion capture dataset",
+            "humanoid robot learning",
+            "motion retargeting"
+          ],
+          "sections": {
+            "background": "Motion capture data has long been used in computer graphics and animation and is now an essential resource for humanoid robot learning: retargeting human motions to robots and training them to track those motions enables natural movements such as locomotion, sports, and object interaction. Existing datasets for humanoid robot learning mainly focus on whole-body motion, cover a limited range of motion categories, and often lack finger motion. In addition, converting animation formats into robot-usable formats can introduce joint rotation errors and inconsistent initial poses that directly affect retargeting quality.",
+            "conclusion": "MOTIF provides 7,620 motion clips totaling 65.7 hours, including finger data, released in BVH, SMPL-X, and Unitree G1 formats, with three language captions per clip. The authors report motion quality comparable to state-of-the-art baselines for both whole-body and finger motion. For format conversion, rotation repair reduces incorrect joint jumps from 7.65 to 2.71 per 100,000 steps, and T-pose continuation reduces mean wrist orientation error from 8.6 degrees to 1.7 degrees. A motion tracker trained only on MOTIF completes 98.2 percent of rollouts on unseen BONES-SEED clips, showing the dataset's utility for humanoid motion tracking.",
+            "method": "The input is captured human motion sequences containing whole-body and finger joints, together with language captions. The authors organize the motions into BVH, SMPL-X, and Unitree G1 formats and address two conversion problems: rotation repair during BVH-to-SMPL-X conversion reduces jumps caused by incorrect joint rotations, and T-pose continuation during robot retargeting aligns the initial pose with the target robot. Each clip carries three language annotations intended for different use cases. The verified improvements come from these two conversion steps: rotation repair lowers incorrect joint jumps and T-pose continuation lowers wrist orientation error; the material does not report a motion-quality advantage over prior methods.",
+            "takeaways": "If a humanoid robot needs to learn to track whole-body motion including fingers, MOTIF can serve as a language-annotated motion source for tracking training in scenarios such as locomotion, sports, and object interaction. The Unitree G1 format can connect directly to that platform's retargeting pipeline, but training and deployment still require the corresponding robot hardware and a motion tracking policy. The material validates rollout completion only on unseen BONES-SEED clips in simulation and reports no real-robot deployment results, so stability, safety, and finger motion execution on physical robots still require real-robot validation."
+          }
+        }
+      },
+      "id": "2612.28923",
+      "original_title": "MOTIF: A Language-Annotated Motion Capture Dataset with Integrated Fingers",
+      "original_summary": "Human motion capture datasets, long used in computer graphics and animation, are now essential resources for humanoid robot learning. By retargeting human motions to robots and training them to track these motions, humanoid robots can perform diverse, natural human-like movements, including locomotion, sports, and object interaction. Motion capture datasets have recently also been released to support humanoid robot learning. However, existing human motion datasets primarily focus on whole-body motion and cover only a limited range of motion categories. We present MOTIF, a language-annotated motion capture dataset with integrated finger motion. MOTIF contains 7,620 motion clips (65.7 hours), including finger data. To support both computer animation and humanoid robot learning, we release the motions in BVH, SMPL-X, and Unitree G1 formats. We describe challenges in converting between these formats and present two solutions: rotation repair for BVH-to-SMPL-X conversion and T-pose continuation for robot retargeting. Each motion is annotated with three language captions designed for different use cases. MOTIF achieves motion quality comparable to state-of-the-art baselines for both whole-body and finger motion. Rotation repair reduces incorrect joint jumps from 7.65 to 2.71 per 100,000 steps, while T-pose continuation reduces mean wrist orientation error from 8.6 degrees to 1.7 degrees compared with the baseline. Finally, we demonstrate the dataset's utility for computer animation and humanoid motion tracking. A motion tracker trained only on MOTIF completes 98.2 percent of rollouts on unseen BONES-SEED clips.",
+      "url": "https://arxiv.org/abs/2612.28923v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-17T15:29:04+00:00",
+      "authors": [
+        "Jooyoung Bae",
+        "Kyung-Rok Rho",
+        "Chaeyoung Lee",
+        "Seong-Woo Kim"
+      ],
+      "score": 4,
+      "versioned_id": "2612.28923v1",
+      "figure": {
+        "path": "./data/2026-12-20/figures/2612.28923.webp",
+        "caption": "Figure 1: MOTIF on a Unitree G1 with dexterous hands. Motion alone, with an object, and in a scene."
+      },
+      "code_url": null,
+      "project_url": "https://motifdataset.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.28923"
+    },
+    {
+      "title": "WISP：通过权重空间编程从零构建灵巧操作策略",
+      "summary": "视觉语言模型（VLM）能否利用其对任务的理解来控制灵巧手，而无需在每个控制步骤都进行查询？我们提出 WISP（权重空间迭代策略合成），由 VLM 从零设计一个小型神经网络并直接写出其权重。每次 rollout 中，该网络利用关节与触觉反馈控制手部；两次 rollout 之间，VLM 查看相机图像和传感器轨迹来修订策略，全程不使用梯度、示范、奖励或成功标签。在仿真中，WISP 每个任务最多使用 32 次 rollout，在全部三个任务上的成功率与需要数万次 rollout 的近端策略优化（PPO）相差不超过 2.5 个百分点。在真机上，WISP 为六个任务分别在 2–13 次 rollout（3.3–20 分钟）内开发出策略，其中三个策略在全部 30 次评估运行中均成功。",
+      "lede": "WISP 让视觉语言模型直接写出小型控制网络的权重，在少量 rollout 内为灵巧手生成操作策略。",
+      "tags": [
+        "灵巧操作",
+        "视觉语言模型",
+        "权重空间编程"
+      ],
+      "sections": {
+        "background": "灵巧手操作通常依赖强化学习或模仿学习，需要大量 rollout、奖励设计或示范数据，而视觉语言模型虽具备任务常识，却难以直接输出可执行的控制策略。若在每个控制步骤都查询 VLM，延迟和成本都不可接受，因此需要一种让 VLM 只在策略层面介入、由轻量网络承担实时控制的方法。",
+        "conclusion": "在仿真中，WISP 每个任务最多用 32 次 rollout，在三个任务上的成功率与近端策略优化（PPO）相差不超过 2.5 个百分点，而 PPO 需要数万次 rollout。在真机上，WISP 用 2–13 次 rollout（3.3–20 分钟）为六个任务开发出策略，其中三个策略在全部 30 次评估运行中成功。这些结果限定在材料报告的仿真任务与真机设定内。",
+        "method": "输入是任务描述、相机图像以及关节与触觉传感器轨迹。核心步骤是让视觉语言模型（VLM）从零设计一个小型神经网络并直接写出其权重，该网络在每次 rollout 中依据关节和触觉反馈实时控制灵巧手。两次 rollout 之间，VLM 查看相机图像和传感器轨迹，在不使用梯度、示范、奖励或成功标签的情况下修订策略。已验证的改进来自这种权重空间迭代：仿真中最多 32 次 rollout 即接近 PPO 的成功率，真机上 2–13 次 rollout 即可得到可用策略。",
+        "takeaways": "若具备可读取关节与触觉反馈的灵巧手、相机以及可回放传感器轨迹的仿真或真机环境，WISP 可用于快速生成抓取、操作类策略，适合小批量、任务频繁变化的产线或实验室场景。其价值在于把 VLM 的介入限制在 rollout 之间，实时控制由小型网络完成，从而降低查询成本。距离更广泛部署仍需验证：材料只报告了有限任务与 30 次真机评估，尚缺跨物体、跨硬件和长期稳定性的证据。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "WISP：通过权重空间编程从零构建灵巧操作策略",
+          "summary": "视觉语言模型（VLM）能否利用其对任务的理解来控制灵巧手，而无需在每个控制步骤都进行查询？我们提出 WISP（权重空间迭代策略合成），由 VLM 从零设计一个小型神经网络并直接写出其权重。每次 rollout 中，该网络利用关节与触觉反馈控制手部；两次 rollout 之间，VLM 查看相机图像和传感器轨迹来修订策略，全程不使用梯度、示范、奖励或成功标签。在仿真中，WISP 每个任务最多使用 32 次 rollout，在全部三个任务上的成功率与需要数万次 rollout 的近端策略优化（PPO）相差不超过 2.5 个百分点。在真机上，WISP 为六个任务分别在 2–13 次 rollout（3.3–20 分钟）内开发出策略，其中三个策略在全部 30 次评估运行中均成功。",
+          "lede": "WISP 让视觉语言模型直接写出小型控制网络的权重，在少量 rollout 内为灵巧手生成操作策略。",
+          "tags": [
+            "灵巧操作",
+            "视觉语言模型",
+            "权重空间编程"
+          ],
+          "sections": {
+            "background": "灵巧手操作通常依赖强化学习或模仿学习，需要大量 rollout、奖励设计或示范数据，而视觉语言模型虽具备任务常识，却难以直接输出可执行的控制策略。若在每个控制步骤都查询 VLM，延迟和成本都不可接受，因此需要一种让 VLM 只在策略层面介入、由轻量网络承担实时控制的方法。",
+            "conclusion": "在仿真中，WISP 每个任务最多用 32 次 rollout，在三个任务上的成功率与近端策略优化（PPO）相差不超过 2.5 个百分点，而 PPO 需要数万次 rollout。在真机上，WISP 用 2–13 次 rollout（3.3–20 分钟）为六个任务开发出策略，其中三个策略在全部 30 次评估运行中成功。这些结果限定在材料报告的仿真任务与真机设定内。",
+            "method": "输入是任务描述、相机图像以及关节与触觉传感器轨迹。核心步骤是让视觉语言模型（VLM）从零设计一个小型神经网络并直接写出其权重，该网络在每次 rollout 中依据关节和触觉反馈实时控制灵巧手。两次 rollout 之间，VLM 查看相机图像和传感器轨迹，在不使用梯度、示范、奖励或成功标签的情况下修订策略。已验证的改进来自这种权重空间迭代：仿真中最多 32 次 rollout 即接近 PPO 的成功率，真机上 2–13 次 rollout 即可得到可用策略。",
+            "takeaways": "若具备可读取关节与触觉反馈的灵巧手、相机以及可回放传感器轨迹的仿真或真机环境，WISP 可用于快速生成抓取、操作类策略，适合小批量、任务频繁变化的产线或实验室场景。其价值在于把 VLM 的介入限制在 rollout 之间，实时控制由小型网络完成，从而降低查询成本。距离更广泛部署仍需验证：材料只报告了有限任务与 30 次真机评估，尚缺跨物体、跨硬件和长期稳定性的证据。"
+          }
+        },
+        "en": {
+          "title": "WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming",
+          "summary": "Can a vision-language model (VLM) use its knowledge of a task to control a dexterous hand without being queried at every control step? We introduce WISP (Weight-space Iterative Synthesis of Policies), in which a VLM designs a small neural network and writes its weights from scratch. During each rollout, the network controls the hand using joint and tactile feedback. Between rollouts, the VLM reviews camera images and sensor traces to revise the policy without gradients, demonstrations, rewards, or success labels. In simulation, WISP used at most 32 rollouts per task and achieved success rates within 2.5 percentage points of those of proximal policy optimization on all three tasks, which required tens of thousands of rollouts. On real hardware, WISP developed policies for six tasks in 2--13 rollouts (3.3--20 minutes) per task, with three policies succeeding in all 30 evaluation runs.",
+          "lede": "WISP lets a vision-language model write the weights of a small control network directly, generating dexterous-hand policies in a few rollouts.",
+          "tags": [
+            "dexterous manipulation",
+            "vision-language model",
+            "weight-space programming"
+          ],
+          "sections": {
+            "background": "Dexterous manipulation typically relies on reinforcement learning or imitation learning, which demand many rollouts, reward design, or demonstration data, while vision-language models (VLMs) hold task knowledge but cannot directly emit executable control policies. Querying a VLM at every control step would be too slow and costly, so a method is needed in which the VLM intervenes only at the policy level while a lightweight network handles real-time control.",
+            "conclusion": "In simulation, WISP used at most 32 rollouts per task and achieved success rates within 2.5 percentage points of proximal policy optimization (PPO) on all three tasks, whereas PPO required tens of thousands of rollouts. On real hardware, WISP developed policies for six tasks in 2--13 rollouts (3.3--20 minutes) per task, with three policies succeeding in all 30 evaluation runs. These results are limited to the simulated tasks and real-hardware settings reported in the material.",
+            "method": "The inputs are a task description, camera images, and joint and tactile sensor traces. The core step is to have a vision-language model (VLM) design a small neural network from scratch and write its weights directly, so the network controls the dexterous hand in real time from joint and tactile feedback during each rollout. Between rollouts, the VLM reviews camera images and sensor traces and revises the policy without gradients, demonstrations, rewards, or success labels. The verified improvement comes from this weight-space iteration: at most 32 rollouts in simulation approached PPO success rates, and 2--13 rollouts on real hardware produced usable policies.",
+            "takeaways": "Given a dexterous hand with readable joint and tactile feedback, a camera, and a simulation or real environment that can replay sensor traces, WISP could be used to generate grasping and manipulation policies quickly for small-batch production lines or laboratories with frequently changing tasks. Its value lies in limiting VLM involvement to between rollouts while a small network performs real-time control, reducing query cost. Broader deployment still needs validation: the material reports only a limited set of tasks and 30 real-hardware evaluations, and evidence on cross-object, cross-hardware, and long-term stability is missing."
+          }
+        }
+      },
+      "id": "2612.29333",
+      "original_title": "WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming",
+      "original_summary": "Can a vision-language model (VLM) use its knowledge of a task to control a dexterous hand without being queried at every control step? We introduce WISP (Weight-space Iterative Synthesis of Policies), in which a VLM designs a small neural network and writes its weights from scratch. During each rollout, the network controls the hand using joint and tactile feedback. Between rollouts, the VLM reviews camera images and sensor traces to revise the policy without gradients, demonstrations, rewards, or success labels. In simulation, WISP used at most 32 rollouts per task and achieved success rates within 2.5 percentage points of those of proximal policy optimization on all three tasks, which required tens of thousands of rollouts. On real hardware, WISP developed policies for six tasks in 2--13 rollouts (3.3--20 minutes) per task, with three policies succeeding in all 30 evaluation runs.",
+      "url": "https://arxiv.org/abs/2612.29333v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-17T18:31:24+00:00",
+      "authors": [
+        "Ziqian Wang",
+        "Haoyang Wu",
+        "Fan Yang",
+        "Dmitry Berenson"
+      ],
+      "score": 4,
+      "versioned_id": "2612.29333v1",
+      "figure": {
+        "path": "./data/2026-12-20/figures/2612.29333.webp",
+        "caption": "Fig. 1: Six tasks on a real dexterous hand. A VLM agent writes the weights of a neural policy that controls the hand. The agent developed each policy from scratch in 2–13 rollouts (3.3–20 minutes) on hardware, without simulation or demonstrations."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.29333"
+    }
+  ]
+}
