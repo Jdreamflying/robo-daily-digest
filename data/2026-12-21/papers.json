@@ -1,0 +1,632 @@
+{
+  "date": "2026-12-21",
+  "total_scanned": 88,
+  "total_new": 88,
+  "total_unique": 80,
+  "paper_target_date": "2026-12-18",
+  "paper_source_date": "2026-12-17",
+  "paper_category": "cs.RO",
+  "previously_published": 8,
+  "scored_count": 80,
+  "qualified_count": 80,
+  "mode": "api",
+  "items": [
+    {
+      "title": "PEAR-Go：学习高效地使用机器人",
+      "summary": "机器人使用智能体（RUAs）借助通用推理模型控制机器人。用二元成功奖励进行强化学习能有效训练它们，但成本很高。我们将这一成本追溯到二元奖励的两个局限：它无法区分接近成功的失败与毫无进展的失败，也无法区分推理简短的成 功与推理冗长的成功。为解决这两个局限，我们提出 PEAR-Go，一种高效的后训练方法，在提升 RUA 能力的同时大幅降低训练成本。具体而言，原子任务训练通过将演示拆分为简短且可验证的任务来解决第一个局限；思考额度奖励通过对超出每轮额度的思考进行成功折扣来解决第二个局限。在推理阶段，我们提出动作感知上下文丢弃，通过移除已完成子任务的推理和图像来保持上下文简短。在 LIBERO 上，PEAR-Go 将训练成本降低超过 80%，推理 token 成本降低 78%，同时将成功率从 73.4% 提升至 76.5%。在零样本 RoboLab 基准上，它将推理 token 成本降低 80%，同时将成功率从 20.4% 提升至 26.8%。",
+      "lede": "PEAR-Go 通过拆分可验证子任务、限制每轮思考额度并在推理时丢弃已完成子任务的上下文，在降低训练与推理成本的同时提升机器人使用智能体的成功率。",
+      "tags": [
+        "机器人使用智能体",
+        "强化学习后训练",
+        "推理成本优化"
+      ],
+      "sections": {
+        "background": "机器人使用智能体（RUAs）依靠通用推理模型来操控机器人，而用二元成功奖励做强化学习虽然能训练出不错的效果，代价却很高。问题出在二元奖励本身：它把“差一点成功”和“完全没进展”的失败混为一谈，也把推理简短的成功和推理冗长的成功同等对待，导致训练信号粗糙、推理开销居高不下。",
+        "conclusion": "在 LIBERO 上，PEAR-Go 将训练成本降低超过 80%、推理 token 成本降低 78%，成功率从 73.4% 提升至 76.5%；在零样本 RoboLab 基准上，推理 token 成本降低 80%，成功率从 20.4% 提升至 26.8%。这些结果说明，在材料报告的设定内，更细粒度的奖励与上下文管理能同时改善效果和成本。",
+        "method": "输入是机器人演示数据以及通用推理模型产生的动作与思考内容。原子任务训练把演示拆成简短、可验证的子任务，使奖励能区分接近成功与毫无进展的失败；思考额度奖励只对超出每轮额度的思考进行成功折扣，从而抑制冗长推理。推理时，动作感知上下文丢弃会移除已完成子任务的推理和图像，保持上下文简短。已验证的改进来自这两类奖励设计与上下文丢弃，它们分别对应训练信号粗糙和推理开销高这两个痛点。",
+        "takeaways": "若要在真实机器人上部署，这类方法需要可拆分为可验证子任务的演示数据，以及能记录每轮思考长度的推理模型。它适合长程操作任务，例如桌面抓取与放置、多步骤装配等需要连续子任务决策的场景。距离真机部署仍缺少在真实硬件上的验证，包括传感器噪声、动作延迟和任务失败恢复等条件下的表现。材料中的结论仅限 LIBERO 与 RoboLab 的设定，不能直接外推到其他平台。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "PEAR-Go：学习高效地使用机器人",
+          "summary": "机器人使用智能体（RUAs）借助通用推理模型控制机器人。用二元成功奖励进行强化学习能有效训练它们，但成本很高。我们将这一成本追溯到二元奖励的两个局限：它无法区分接近成功的失败与毫无进展的失败，也无法区分推理简短的成 功与推理冗长的成功。为解决这两个局限，我们提出 PEAR-Go，一种高效的后训练方法，在提升 RUA 能力的同时大幅降低训练成本。具体而言，原子任务训练通过将演示拆分为简短且可验证的任务来解决第一个局限；思考额度奖励通过对超出每轮额度的思考进行成功折扣来解决第二个局限。在推理阶段，我们提出动作感知上下文丢弃，通过移除已完成子任务的推理和图像来保持上下文简短。在 LIBERO 上，PEAR-Go 将训练成本降低超过 80%，推理 token 成本降低 78%，同时将成功率从 73.4% 提升至 76.5%。在零样本 RoboLab 基准上，它将推理 token 成本降低 80%，同时将成功率从 20.4% 提升至 26.8%。",
+          "lede": "PEAR-Go 通过拆分可验证子任务、限制每轮思考额度并在推理时丢弃已完成子任务的上下文，在降低训练与推理成本的同时提升机器人使用智能体的成功率。",
+          "tags": [
+            "机器人使用智能体",
+            "强化学习后训练",
+            "推理成本优化"
+          ],
+          "sections": {
+            "background": "机器人使用智能体（RUAs）依靠通用推理模型来操控机器人，而用二元成功奖励做强化学习虽然能训练出不错的效果，代价却很高。问题出在二元奖励本身：它把“差一点成功”和“完全没进展”的失败混为一谈，也把推理简短的成功和推理冗长的成功同等对待，导致训练信号粗糙、推理开销居高不下。",
+            "conclusion": "在 LIBERO 上，PEAR-Go 将训练成本降低超过 80%、推理 token 成本降低 78%，成功率从 73.4% 提升至 76.5%；在零样本 RoboLab 基准上，推理 token 成本降低 80%，成功率从 20.4% 提升至 26.8%。这些结果说明，在材料报告的设定内，更细粒度的奖励与上下文管理能同时改善效果和成本。",
+            "method": "输入是机器人演示数据以及通用推理模型产生的动作与思考内容。原子任务训练把演示拆成简短、可验证的子任务，使奖励能区分接近成功与毫无进展的失败；思考额度奖励只对超出每轮额度的思考进行成功折扣，从而抑制冗长推理。推理时，动作感知上下文丢弃会移除已完成子任务的推理和图像，保持上下文简短。已验证的改进来自这两类奖励设计与上下文丢弃，它们分别对应训练信号粗糙和推理开销高这两个痛点。",
+            "takeaways": "若要在真实机器人上部署，这类方法需要可拆分为可验证子任务的演示数据，以及能记录每轮思考长度的推理模型。它适合长程操作任务，例如桌面抓取与放置、多步骤装配等需要连续子任务决策的场景。距离真机部署仍缺少在真实硬件上的验证，包括传感器噪声、动作延迟和任务失败恢复等条件下的表现。材料中的结论仅限 LIBERO 与 RoboLab 的设定，不能直接外推到其他平台。"
+          }
+        },
+        "en": {
+          "title": "PEAR-Go: Learning to Use Robots Efficiently",
+          "summary": "Robot-use agents (RUAs) control robots with general-purpose reasoning models. Reinforcement learning with a binary success reward trains them well but at a high cost. We trace this cost to two limitations of the binary reward. It cannot separate failures that nearly succeed from those that make no progress. Nor can it separate successes with brief reasoning from those with long reasoning. To address both limitations, we propose PEAR-Go, an efficient post-training method that improves RUA capabilities while substantially reducing training costs. Specifically, Atomic-Task Training addresses the first limitation by splitting demonstrations into short and verifiable tasks. The Thinking Allowance Reward addresses the second by discounting a success only for thinking beyond a per-turn allowance. At inference, we propose Action-aware Context Dropping to keep the context short by removing the reasoning and images of finished subtasks. On LIBERO, PEAR-Go reduces training costs by over 80% and inference token costs by 78%, while improving success rates from 73.4% to 76.5%. On the zero-shot RoboLab benchmark, it reduces inference token costs by 80% while improving success rates from 20.4% to 26.8%.",
+          "lede": "PEAR-Go splits verifiable subtasks, caps per-turn thinking, and drops context from finished subtasks at inference, improving robot-use agent success rates while cutting training and inference costs.",
+          "tags": [
+            "robot-use agents",
+            "reinforcement learning post-training",
+            "inference cost optimization"
+          ],
+          "sections": {
+            "background": "Robot-use agents (RUAs) rely on general-purpose reasoning models to control robots, and reinforcement learning with a binary success reward can train them effectively but at a high cost. The problem lies in the binary reward itself: it conflates failures that nearly succeed with failures that make no progress, and it treats successes with brief reasoning the same as successes with long reasoning, producing coarse training signals and high inference overhead.",
+            "conclusion": "On LIBERO, PEAR-Go reduces training costs by over 80% and inference token costs by 78%, while improving success rates from 73.4% to 76.5%. On the zero-shot RoboLab benchmark, it reduces inference token costs by 80% while improving success rates from 20.4% to 26.8%. Within the settings reported in the material, these results show that finer-grained rewards and context management can improve both effectiveness and cost.",
+            "method": "The inputs are robot demonstrations and the actions and reasoning produced by a general-purpose reasoning model. Atomic-Task Training splits demonstrations into short, verifiable subtasks so the reward can distinguish near-success failures from no-progress failures; the Thinking Allowance Reward discounts a success only when thinking exceeds a per-turn allowance, discouraging verbose reasoning. At inference, Action-aware Context Dropping removes the reasoning and images of finished subtasks to keep the context short. The validated improvements come from these two reward designs and context dropping, which target coarse training signals and high inference overhead respectively.",
+            "takeaways": "Deployment on real robots would require demonstrations that can be split into verifiable subtasks and a reasoning model whose per-turn thinking length can be recorded. The method suits long-horizon manipulation tasks such as tabletop pick-and-place and multi-step assembly that require sequential subtask decisions. Validation on real hardware is still missing, including behavior under sensor noise, action latency, and task-failure recovery. The conclusions in the material are limited to the LIBERO and RoboLab settings and cannot be directly extrapolated to other platforms."
+          }
+        }
+      },
+      "id": "2612.29072",
+      "original_title": "PEAR-Go: Learning to Use Robots Efficiently",
+      "original_summary": "Robot-use agents (RUAs) control robots with general-purpose reasoning models. Reinforcement learning with a binary success reward trains them well but at a high cost. We trace this cost to two limitations of the binary reward. It cannot separate failures that nearly succeed from those that make no progress. Nor can it separate successes with brief reasoning from those with long reasoning. To address both limitations, we propose PEAR-Go, an efficient post-training method that improves RUA capabilities while substantially reducing training costs. Specifically, Atomic-Task Training addresses the first limitation by splitting demonstrations into short and verifiable tasks. The Thinking Allowance Reward addresses the second by discounting a success only for thinking beyond a per-turn allowance. At inference, we propose Action-aware Context Dropping to keep the context short by removing the reasoning and images of finished subtasks. On LIBERO, PEAR-Go reduces training costs by over 80% and inference token costs by 78%, while improving success rates from 73.4% to 76.5%. On the zero-shot RoboLab benchmark, it reduces inference token costs by 80% while improving success rates from 20.4% to 26.8%.",
+      "url": "https://arxiv.org/abs/2612.29072v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-17T16:26:37+00:00",
+      "authors": [
+        "Zigeng Chen",
+        "Zhenxiong Tan",
+        "Ruonan Yu",
+        "Xinchao Wang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.29072v1",
+      "figure": {
+        "path": "./data/2026-12-21/figures/2612.29072.webp",
+        "caption": "Figure 4: Thinking Allowance Reward (TAR) discounts a success only for thinking beyond a per-turn allowance. (a) The allowance is the median thinking length per turn in the base model’s successful attempts. (b) Thinking within it is free, so a short extra turn costs nothing; only thinking beyond it (teal) adds to the excess E. (c) A success earns less as its excess grows, but always more than a failure (unsolved or truncated at D tokens), which earns 0. Frames and actions are real; the lengths in (b) and the group in (c) are illustrative."
+      },
+      "attention": {
+        "hf_upvotes": 49,
+        "hf_comments": 3,
+        "github_stars": 66,
+        "github_url": "https://github.com/czg1225/pear-go"
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.29072"
+    },
+    {
+      "title": "Native-RUA：学习超越动作策略的机器人使用能力",
+      "summary": "机器人操作既需要精确运动，也需要在场景变化或动作失败时修正计划。视觉-语言-动作（VLA）模型和世界-动作模型（WAM）通常只学习短时域动作；机器人使用智能体则把预训练视觉-语言模型（VLM）扩展到多轮控制，但往往把感知和抓取交给外部模块，或只输出步骤级动作，难以利用经过标定的三维几何信息。本文提出 Native-RUA，一个开放权重的 VLM，经后训练后可根据 RGB 视图和机器人状态编写可执行的 Python 子目标。VLM 在二维图像中定位目标，标定相机几何把二维点提升为三维锚点，用于物体相对运动。受保护执行在子目标完成或运动异常时返回新观测和结构化回执；带状态版本的记忆会保留仍可用的三维锚点，并在场景变化后标记旧观测需要刷新。作者整理机器人轨迹，通过持续预训练、监督微调（SFT）和带巩固 SFT 的迭代在线强化学习，训练 VLM 使用通用机器人原语。Native-RUA-9B 在 RoboDojo 上达到 51.3% 成功率，在仅用干净数据训练后于随机化 RoboTwin 2.0 场景达到 55.6%，在 LIBERO、LIBERO-PRO 和 LIBERO-Plus 上平均成功率为 84.4%。双臂真机演示表明运行时可在标定硬件上运行。",
+      "lede": "Native-RUA 让视觉-语言模型直接编写可执行的 Python 子目标，并结合标定三维几何与受保护执行，实现可修正的多轮机器人操作。",
+      "tags": [
+        "机器人操作",
+        "视觉-语言模型",
+        "机器人使用智能体"
+      ],
+      "sections": {
+        "background": "机器人操作不仅要求精确运动，还要求在场景变化或动作失败时重新规划。现有 VLA 和 WAM 多聚焦短时域动作，而基于 VLM 的机器人使用智能体常依赖外部感知与抓取模块，或只生成步骤级动作，缺少对经过标定三维几何的直接利用，因此难以稳定完成需要物体相对运动和失败恢复的任务。",
+        "conclusion": "Native-RUA-9B 在 RoboDojo 上取得 51.3% 成功率，在仅用干净数据训练后于随机化 RoboTwin 2.0 场景取得 55.6%，在 LIBERO、LIBERO-PRO 和 LIBERO-Plus 上平均成功率为 84.4%。双臂真机演示验证了运行时可在标定硬件上运行。上述结果限定于材料报告的基准设定和训练条件，不能据此推断未测试场景或硬件上的表现。",
+        "method": "输入是 RGB 视图和机器人状态，模型输出可执行的 Python 子目标。VLM 先在二维图像中定位目标，标定相机几何再把二维点提升为三维锚点，用于物体相对运动。受保护执行在子目标完成或运动异常时返回新观测和结构化回执，带状态版本的记忆保留仍可用的三维锚点，并在场景变化后标记旧观测需要刷新。训练流程包括持续预训练、监督微调（SFT）以及带巩固 SFT 的迭代在线强化学习，使 VLM 学会调用通用机器人原语。材料未提供逐项消融对照，因此这些设计的作用应理解为方法动机与整体结果，而非已单独验证的增益。",
+        "takeaways": "若机器人具备经过标定的相机和可执行通用原语的运行时，这类方法可用于需要多轮修正的桌面操作、双臂协作或场景变化后的重新规划。部署前需要准备与目标机器人匹配的轨迹数据、标定参数和异常回执机制，并验证模型在真实硬件上的成功率与恢复能力。当前材料只报告了基准结果和双臂真机演示，尚缺少长期运行、不同硬件平台以及安全失败处理方面的验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Native-RUA：学习超越动作策略的机器人使用能力",
+          "summary": "机器人操作既需要精确运动，也需要在场景变化或动作失败时修正计划。视觉-语言-动作（VLA）模型和世界-动作模型（WAM）通常只学习短时域动作；机器人使用智能体则把预训练视觉-语言模型（VLM）扩展到多轮控制，但往往把感知和抓取交给外部模块，或只输出步骤级动作，难以利用经过标定的三维几何信息。本文提出 Native-RUA，一个开放权重的 VLM，经后训练后可根据 RGB 视图和机器人状态编写可执行的 Python 子目标。VLM 在二维图像中定位目标，标定相机几何把二维点提升为三维锚点，用于物体相对运动。受保护执行在子目标完成或运动异常时返回新观测和结构化回执；带状态版本的记忆会保留仍可用的三维锚点，并在场景变化后标记旧观测需要刷新。作者整理机器人轨迹，通过持续预训练、监督微调（SFT）和带巩固 SFT 的迭代在线强化学习，训练 VLM 使用通用机器人原语。Native-RUA-9B 在 RoboDojo 上达到 51.3% 成功率，在仅用干净数据训练后于随机化 RoboTwin 2.0 场景达到 55.6%，在 LIBERO、LIBERO-PRO 和 LIBERO-Plus 上平均成功率为 84.4%。双臂真机演示表明运行时可在标定硬件上运行。",
+          "lede": "Native-RUA 让视觉-语言模型直接编写可执行的 Python 子目标，并结合标定三维几何与受保护执行，实现可修正的多轮机器人操作。",
+          "tags": [
+            "机器人操作",
+            "视觉-语言模型",
+            "机器人使用智能体"
+          ],
+          "sections": {
+            "background": "机器人操作不仅要求精确运动，还要求在场景变化或动作失败时重新规划。现有 VLA 和 WAM 多聚焦短时域动作，而基于 VLM 的机器人使用智能体常依赖外部感知与抓取模块，或只生成步骤级动作，缺少对经过标定三维几何的直接利用，因此难以稳定完成需要物体相对运动和失败恢复的任务。",
+            "conclusion": "Native-RUA-9B 在 RoboDojo 上取得 51.3% 成功率，在仅用干净数据训练后于随机化 RoboTwin 2.0 场景取得 55.6%，在 LIBERO、LIBERO-PRO 和 LIBERO-Plus 上平均成功率为 84.4%。双臂真机演示验证了运行时可在标定硬件上运行。上述结果限定于材料报告的基准设定和训练条件，不能据此推断未测试场景或硬件上的表现。",
+            "method": "输入是 RGB 视图和机器人状态，模型输出可执行的 Python 子目标。VLM 先在二维图像中定位目标，标定相机几何再把二维点提升为三维锚点，用于物体相对运动。受保护执行在子目标完成或运动异常时返回新观测和结构化回执，带状态版本的记忆保留仍可用的三维锚点，并在场景变化后标记旧观测需要刷新。训练流程包括持续预训练、监督微调（SFT）以及带巩固 SFT 的迭代在线强化学习，使 VLM 学会调用通用机器人原语。材料未提供逐项消融对照，因此这些设计的作用应理解为方法动机与整体结果，而非已单独验证的增益。",
+            "takeaways": "若机器人具备经过标定的相机和可执行通用原语的运行时，这类方法可用于需要多轮修正的桌面操作、双臂协作或场景变化后的重新规划。部署前需要准备与目标机器人匹配的轨迹数据、标定参数和异常回执机制，并验证模型在真实硬件上的成功率与恢复能力。当前材料只报告了基准结果和双臂真机演示，尚缺少长期运行、不同硬件平台以及安全失败处理方面的验证。"
+          }
+        },
+        "en": {
+          "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
+          "summary": "Robot manipulation requires precise motion and the ability to revise a plan when the scene changes or a motion fails. Vision-language-action (VLA) models and world-action models (WAMs) learn short-horizon actions. Robot-use agents extend pretrained vision-language models (VLMs) to multi-turn control, often delegating perception and grasping to external modules or producing step-level actions with limited access to calibrated 3D geometry. We present Native-RUA, an open-weight VLM post-trained to write executable Python subgoals from RGB views and robot state. The VLM localizes targets in 2D, and calibrated camera geometry lifts those points to 3D anchors for object-relative motion. Guarded execution returns fresh observations and structured receipts at subgoal completion or motion anomalies. State-versioned memory carries forward usable 3D anchors and marks older observations for refresh after the scene changes. We curate robot trajectories and train the VLM to use general robot primitives through continual pre-training, supervised fine-tuning (SFT), and iterative online reinforcement learning with consolidation SFT. Native-RUA-9B achieves 51.3% success on RoboDojo, 55.6% on randomized RoboTwin 2.0 scenes after clean-only training, and 84.4% mean success across LIBERO, LIBERO-PRO, and LIBERO-Plus. Physical dual-arm demonstrations show the runtime operating on calibrated hardware.",
+          "lede": "Native-RUA enables a vision-language model to write executable Python subgoals directly, combining calibrated 3D geometry and guarded execution for correctable multi-turn robot manipulation.",
+          "tags": [
+            "robot manipulation",
+            "vision-language models",
+            "robot-use agents"
+          ],
+          "sections": {
+            "background": "Robot manipulation requires both precise motion and replanning when the scene changes or a motion fails. Existing VLA and WAM models focus on short-horizon actions, while VLM-based robot-use agents often rely on external perception and grasping modules or produce only step-level actions with limited use of calibrated 3D geometry. This makes it difficult to reliably handle tasks that require object-relative motion and recovery from failure.",
+            "conclusion": "Native-RUA-9B achieves 51.3% success on RoboDojo, 55.6% on randomized RoboTwin 2.0 scenes after clean-only training, and 84.4% mean success across LIBERO, LIBERO-PRO, and LIBERO-Plus. Physical dual-arm demonstrations show the runtime operating on calibrated hardware. These results are limited to the benchmark settings and training conditions reported in the material and do not establish performance on untested scenes or hardware.",
+            "method": "The input is RGB views and robot state, and the model outputs executable Python subgoals. The VLM localizes targets in 2D, and calibrated camera geometry lifts those points to 3D anchors for object-relative motion. Guarded execution returns fresh observations and structured receipts at subgoal completion or motion anomalies, while state-versioned memory carries forward usable 3D anchors and marks older observations for refresh after scene changes. Training includes continual pre-training, supervised fine-tuning (SFT), and iterative online reinforcement learning with consolidation SFT so the VLM learns to use general robot primitives. The material provides no per-component ablation evidence, so these designs should be understood as method motivations and overall results rather than individually verified gains.",
+            "takeaways": "If a robot has calibrated cameras and a runtime that can execute general primitives, this approach could support tabletop manipulation, dual-arm collaboration, or replanning after scene changes that require multiple corrections. Deployment would require trajectory data matched to the target robot, calibration parameters, and an anomaly-receipt mechanism, followed by validation of success and recovery on real hardware. The current material reports benchmark results and dual-arm demonstrations but lacks validation of long-term operation, different hardware platforms, and safe failure handling."
+          }
+        }
+      },
+      "id": "2612.28879",
+      "original_title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
+      "original_summary": "Robot manipulation requires precise motion and the ability to revise a plan when the scene changes or a motion fails. Vision-language-action (VLA) and world-action models (WAMs) learn short-horizon actions. Robot-use agents extend pretrained vision-language models (VLMs) to multi-turn control, often delegating perception and grasping to external modules or producing step-level actions with limited access to calibrated 3D geometry. We present \\textbf{Native-RUA}, an open-weight VLM post-trained to write executable Python subgoals from RGB views and robot state. The VLM localizes targets in 2D, and calibrated camera geometry lifts those points to 3D anchors for object-relative motion. Guarded execution returns fresh observations and structured receipts at subgoal completion or motion anomalies. State-versioned memory carries forward usable 3D anchors and marks older observations for refresh after the scene changes. We curate robot trajectories and train the VLM to use general robot primitives through continual pre-training, supervised fine-tuning (SFT), and iterative online reinforcement learning with consolidation SFT. Native-RUA-9B achieves 51.3\\% success on RoboDojo, 55.6\\% on randomized RoboTwin~2.0 scenes after clean-only training, and 84.4\\% mean success across LIBERO, LIBERO-PRO, and LIBERO-Plus. Physical dual-arm demonstrations show the runtime operating on calibrated hardware. Keywords: Robot-use-agent, Agentic embodied intelligence.",
+      "url": "https://arxiv.org/abs/2612.28879v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-17T15:07:48+00:00",
+      "authors": [
+        "Zidong Wang",
+        "Bolun Wang",
+        "Zile Wang",
+        "Runjia Qian",
+        "Guanjie Chen",
+        "Fan Xie",
+        "Xiaoyang Tang",
+        "Yaokun Li",
+        "Yuhan Zhou",
+        "Xingyu Lai",
+        "Zeyu Lu",
+        "Xiangyuan Xue",
+        "Fan Wu",
+        "Yunyi Li",
+        "Zexiang Liu",
+        "Fei Kang",
+        "Mengyin An",
+        "Yaohui Wang",
+        "Wanli Ouyang",
+        "Yang Liu",
+        "Yangguang Li"
+      ],
+      "score": 4,
+      "versioned_id": "2612.28879v1",
+      "figure": {
+        "path": "./data/2026-12-21/figures/2612.28879.webp",
+        "caption": "Figure 2: Overview of Native-RUA. (a) Closed-loop runtime (§3.1–3.2): the example Python cell triangulates a 3D anchor from matching head and wrist pixels, sets grasp and lift waypoints relative to that anchor, and lifts only after confirming the grasp. Guarded execution returns fresh RGB views and a receipt for the next turn. (b) Data curation and training (§3.3–3.4): curated trajectories feed continual pre-training, supervised fine-tuning, and recursive improvement that alternates guarded online RL with SFT on self-generated rollouts."
+      },
+      "code_url": "https://github.com/WZDTHU/NativeRUA",
+      "project_url": "https://huggingface.co/collections/Good-Fellow/nativerua",
+      "pdf_url": "https://arxiv.org/pdf/2612.28879"
+    },
+    {
+      "title": "MA-BPTT：用可微世界模型扩展多智能体强化学习",
+      "summary": "多智能体强化学习（MARL）在团队规模扩大时面临仿真变慢和信用分配困难两大瓶颈。MA-BPTT 学习单个智能体的可微世界模型，并将其复制组合成团队模型，再通过该模型的自回归推演进行时间反向传播（BPTT）来训练团队策略，从而绕开仿真并消除队友探索噪声对梯度估计的干扰。在三个类人机器人团队任务中，MA-BPTT 以更少训练时间取得优于 MAPPO 的结果：编队任务文字覆盖率为 93% 对 1%，逆流任务 60 个智能体在 45 秒内全部通过测试世界的比例为 73% 对 0%，足球任务每回合失球为 2.68 米对 8.19 米。",
+      "lede": "MA-BPTT 用可微世界模型替代仿真器，通过时间反向传播训练大规模机器人团队，在三个类人机器人任务中以更少训练时间超越 MAPPO。",
+      "tags": [
+        "多智能体强化学习",
+        "可微世界模型",
+        "类人机器人协作"
+      ],
+      "sections": {
+        "background": "无模型多智能体强化学习方法（如多智能体近端策略优化 MAPPO）依赖仿真器采样来估计每个智能体的策略梯度。团队规模增大以及智能体之间的接触会让仿真显著变慢；同时，在团队共享奖励下，每个智能体的梯度估计会被队友的探索噪声淹没，导致信用分配困难。这两个问题共同限制了多智能体强化学习向大规模团队扩展。",
+        "conclusion": "在三个类人机器人团队任务中，MA-BPTT 使用相同的团队奖励和更少的训练时间，均优于 MAPPO：编队任务中文字覆盖率为 93% 对 1%；逆流任务中 60 个智能体在 45 秒内全部通过的测试世界比例为 73% 对 0%；足球任务中每回合失球为 2.68 米对 8.19 米。三个任务中的合作行为都仅由团队奖励涌现，表明可微世界模型为多智能体强化学习中的涌现合作提供了新路径。",
+        "method": "MA-BPTT 的输入是单个智能体的局部观测与动作，先学习一个可微的单智能体世界模型，再将其复制组合成整个团队的模型。训练时，团队模型进行自回归推演，生成想象轨迹，并通过时间反向传播（BPTT）直接优化团队策略，而不依赖仿真器采样。由于模型可微，每个智能体都能获得团队回报对其自身动作的梯度，这一梯度不包含队友的探索噪声，且与团队规模无关。已验证的改进来自两点：想象推演比仿真更快地提供数据，以及可微信用分配在任意团队规模下都能给出干净的梯度。",
+        "takeaways": "若具备可微的单智能体世界模型和足够的团队交互数据，MA-BPTT 可应用于大规模类人机器人编队、狭窄通道中的群体通行以及多机器人足球等需要团队协作的场景。该方法需要为每个智能体学习世界模型，并依赖可微推演进行训练，因此对模型精度和计算资源有要求。目前结果均来自仿真中的类人机器人团队任务，距离真机部署仍需验证模型在真实动力学、传感器噪声和接触不确定性下的泛化能力，以及真机上的训练与推理效率。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "MA-BPTT：用可微世界模型扩展多智能体强化学习",
+          "summary": "多智能体强化学习（MARL）在团队规模扩大时面临仿真变慢和信用分配困难两大瓶颈。MA-BPTT 学习单个智能体的可微世界模型，并将其复制组合成团队模型，再通过该模型的自回归推演进行时间反向传播（BPTT）来训练团队策略，从而绕开仿真并消除队友探索噪声对梯度估计的干扰。在三个类人机器人团队任务中，MA-BPTT 以更少训练时间取得优于 MAPPO 的结果：编队任务文字覆盖率为 93% 对 1%，逆流任务 60 个智能体在 45 秒内全部通过测试世界的比例为 73% 对 0%，足球任务每回合失球为 2.68 米对 8.19 米。",
+          "lede": "MA-BPTT 用可微世界模型替代仿真器，通过时间反向传播训练大规模机器人团队，在三个类人机器人任务中以更少训练时间超越 MAPPO。",
+          "tags": [
+            "多智能体强化学习",
+            "可微世界模型",
+            "类人机器人协作"
+          ],
+          "sections": {
+            "background": "无模型多智能体强化学习方法（如多智能体近端策略优化 MAPPO）依赖仿真器采样来估计每个智能体的策略梯度。团队规模增大以及智能体之间的接触会让仿真显著变慢；同时，在团队共享奖励下，每个智能体的梯度估计会被队友的探索噪声淹没，导致信用分配困难。这两个问题共同限制了多智能体强化学习向大规模团队扩展。",
+            "conclusion": "在三个类人机器人团队任务中，MA-BPTT 使用相同的团队奖励和更少的训练时间，均优于 MAPPO：编队任务中文字覆盖率为 93% 对 1%；逆流任务中 60 个智能体在 45 秒内全部通过的测试世界比例为 73% 对 0%；足球任务中每回合失球为 2.68 米对 8.19 米。三个任务中的合作行为都仅由团队奖励涌现，表明可微世界模型为多智能体强化学习中的涌现合作提供了新路径。",
+            "method": "MA-BPTT 的输入是单个智能体的局部观测与动作，先学习一个可微的单智能体世界模型，再将其复制组合成整个团队的模型。训练时，团队模型进行自回归推演，生成想象轨迹，并通过时间反向传播（BPTT）直接优化团队策略，而不依赖仿真器采样。由于模型可微，每个智能体都能获得团队回报对其自身动作的梯度，这一梯度不包含队友的探索噪声，且与团队规模无关。已验证的改进来自两点：想象推演比仿真更快地提供数据，以及可微信用分配在任意团队规模下都能给出干净的梯度。",
+            "takeaways": "若具备可微的单智能体世界模型和足够的团队交互数据，MA-BPTT 可应用于大规模类人机器人编队、狭窄通道中的群体通行以及多机器人足球等需要团队协作的场景。该方法需要为每个智能体学习世界模型，并依赖可微推演进行训练，因此对模型精度和计算资源有要求。目前结果均来自仿真中的类人机器人团队任务，距离真机部署仍需验证模型在真实动力学、传感器噪声和接触不确定性下的泛化能力，以及真机上的训练与推理效率。"
+          }
+        },
+        "en": {
+          "title": "MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models",
+          "summary": "Multi-agent reinforcement learning (MARL) faces two bottlenecks as team size grows: simulation slows down and credit assignment becomes difficult. MA-BPTT learns a differentiable world model of a single agent, composes copies of it into a team model, and trains team policies by backpropagation through time (BPTT) over the model's autoregressive rollouts, bypassing simulation and removing teammates' exploration noise from gradient estimates. Across three humanoid robot team tasks, MA-BPTT outperforms MAPPO with less training time: 93% vs. 1% text coverage in Formation, 73% vs. 0% of test worlds with all 60 agents through within 45 s in Counterflow, and 2.68 vs. 8.19 m conceded per play in Football.",
+          "lede": "MA-BPTT replaces the simulator with a differentiable world model and trains large robot teams via backpropagation through time, outperforming MAPPO with less training time on three humanoid robot tasks.",
+          "tags": [
+            "multi-agent reinforcement learning",
+            "differentiable world models",
+            "humanoid robot coordination"
+          ],
+          "sections": {
+            "background": "Model-free multi-agent reinforcement learning methods such as multi-agent proximal policy optimization (MAPPO) rely on simulator rollouts to estimate each agent's policy gradient. Simulation slows down as team size grows and as agents make contact, and under a shared team reward each agent's gradient estimate is drowned out by teammates' exploration noise, making credit assignment difficult. Together these issues limit scaling MARL to large teams.",
+            "conclusion": "On three humanoid robot team tasks, MA-BPTT outperforms MAPPO with the same team reward and less training time: 93% vs. 1% text coverage in Formation, 73% vs. 0% of test worlds with all 60 agents through within 45 s in Counterflow, and 2.68 vs. 8.19 m conceded per play in Football. In all three tasks, cooperation emerges from the team reward alone, suggesting that differentiable world models offer a new route to emergent cooperation in MARL.",
+            "method": "MA-BPTT takes a single agent's local observations and actions as input, learns a differentiable single-agent world model, and composes copies of it into a model of the whole team. During training, the team model performs autoregressive rollouts to generate imagined trajectories, and team policies are optimized directly by backpropagation through time (BPTT) rather than through simulator sampling. Because the model is differentiable, each agent receives the gradient of the team return with respect to its own action, free of teammates' exploration noise and independent of team size. The validated gains come from two sources: imagination supplies data faster than simulation, and differentiable credit assignment yields clean gradients at any team size.",
+            "takeaways": "Given a differentiable single-agent world model and sufficient team interaction data, MA-BPTT could be applied to large-scale humanoid robot formation, group passage through narrow openings, and multi-robot football, where team coordination is required. The method requires learning a world model per agent and relies on differentiable rollouts for training, so it places demands on model accuracy and compute. All reported results come from simulated humanoid robot team tasks; deployment on real robots still requires validating generalization under real dynamics, sensor noise, and contact uncertainty, as well as training and inference efficiency on hardware."
+          }
+        }
+      },
+      "id": "2612.29267",
+      "original_title": "MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models",
+      "original_summary": "Model-free multi-agent reinforcement learning (MARL) methods, such as multi-agent proximal policy optimization (MAPPO), learn from simulator rollouts and estimate each agent's policy gradient from sampled returns. Multi-agent teams make both simulation and gradient estimation costly. Simulation slows down with more agents and with contact between them. Moreover, under team reward, each agent's gradient estimate drowns in its teammates' exploration noise. We present MA-BPTT, which learns a differentiable world model of one agent and composes copies of it into a model of the team. MA-BPTT then trains the team's policies by backpropagation through time (BPTT) through the model's autoregressive rollouts instead of through simulation. Imagination supplies data faster than simulation, and differentiation assigns credit: each agent receives the gradient of the team return with respect to its own action, free of its teammates' exploration noise at any team size. We apply MA-BPTT to three tasks for teams of humanoid robots: in Formation, 2,000 agents spell text from local views; in Counterflow, two groups of 30 agents pass each other in opposite directions through one narrow opening, in full-body contact; in Football, 13 defenders with separate policies divide the work by position without being told any roles. With the same team reward and less training time, MA-BPTT outperforms MAPPO on all three tasks: 93% vs. 1% of the text covered in Formation, 73% vs. 0% of test worlds with all 60 through within 45 s in Counterflow, and 2.68 vs. 8.19 m conceded per play in Football. In all three tasks, cooperation emerges from the team reward alone, suggesting that differentiable world models offer a new route to emergent cooperation in MARL.",
+      "url": "https://arxiv.org/abs/2612.29267v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-17T17:57:48+00:00",
+      "authors": [
+        "Chuye Hong",
+        "Qiayuan Liao",
+        "Koushil Sreenath"
+      ],
+      "score": 4,
+      "versioned_id": "2612.29267v1",
+      "figure": {
+        "path": "./data/2026-12-21/figures/2612.29267.webp",
+        "caption": "Fig. 1: Three humanoid teams, trained in imagination. MA-BPTT trains each agent’s policy in rollouts imagined by a learned model of the team, built from copies of a learned model of one agent, instead of in simulation, and backpropagates the team’s return through them, so each agent learns what its action did for the team. Top left: 2,000 agents fill SUPER|MIMIC from 10 m local views of the targets and neighbouring agents. Top right: 30 vs. 30 agents pass through a 1.6 m opening in full-body contact; trails show the rotating queues and lanes the team discovered; the bar chart gives the fraction of 85 test worlds (5 seeds × 17) in which all 60 agents made it through the opening within 45 s. Bottom: American-football defenders, each with its own separate policy, play in full physical contact: a cornerback intercepts a pass (left); the linebacker and a safety bring the ball carrier down (right); the images show the 7 vs. 7 game of App. H, the bar chart the 13 vs. 13 game. Bar charts: MA-BPTT against MAPPO with the same team reward, with each method’s hours of training under its bar; every run trains on one GPU, an RTX 4090 in Formation and an RTX 5090 in Counterflow and Football."
+      },
+      "code_url": null,
+      "project_url": "https://mabptt.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.29267"
+    },
+    {
+      "title": "GrimoDex：机器人使用智能体在跨本体灵巧操作中能走多远？",
+      "summary": "近期研究表明，机器人使用智能体（RUA，即通过在线探索与递归自我改进来编写并执行机器人策略的智能体）能够为夹爪式操作开发策略。然而，RUA 在跨本体的灵巧操作中能达到什么水平仍不清楚。核心难点在于：协调多根手指实现稳定操作需要了解每只灵巧手的物理特性，而这些特性因本体而异；同时，仅靠视觉无法可靠推断接触状态。为弥合这一差距，我们提出 GrimoDex，一个遵循“代码即策略”（CaP）范式的、具有物理基础的跨本体灵巧操作 RUA 框架。其核心思想是用物理知识引导跨本体探索，并利用触觉反馈来改进策略。GrimoDex 将这种知识与物体无关的手势和机器人无关的基元相结合，以发现以物体为中心的抓取，并在任务间积累可复用技能。测试时，所得策略作为独立程序运行，无需示范或调用语言模型。在 Bench2Dex 的全部 26 个接触密集型双手任务和 12 种臂—手配置上，GrimoDex 取得了 80.3% 的最先进成功率，优于排行榜上所有现有的视觉—语言—动作模型、世界动作模型和 RUA。不过，我们的主要目标是理解是什么决定了这一性能。通过追踪多次试验中的策略修订并进行针对性消融，我们得出了关于 RUA 在灵巧操作中能力来源与限制的四点洞见。在 RUA 研究的这一早期阶段，我们希望这些发现能指导以更少人类示范扩展智能体机器人灵巧操作的工作，并且我们的程序反过来可以为跨本体策略学习生成示范。",
+      "lede": "GrimoDex 用物理知识引导探索、用触觉反馈修订策略，在 Bench2Dex 的 26 个双手灵巧任务上取得 80.3% 成功率，并追问 RUA 的能力边界。",
+      "tags": [
+        "机器人使用智能体",
+        "灵巧操作",
+        "跨本体迁移"
+      ],
+      "sections": {
+        "background": "夹爪式操作已有 RUA 通过在线探索和递归自我改进取得进展，但灵巧操作要求多指协调，需要掌握每只灵巧手的物理特性，而这些特性随本体变化；同时，接触状态难以仅凭视觉可靠判断。因此，RUA 能否跨本体完成灵巧操作、其能力边界在哪里，仍是未解问题。",
+        "conclusion": "在 Bench2Dex 的 26 个接触密集型双手任务和 12 种臂—手配置上，GrimoDex 达到 80.3% 的成功率，为排行榜上现有视觉—语言—动作模型、世界动作模型和 RUA 中的最高水平。作者进一步通过追踪策略修订和消融实验，总结了决定 RUA 灵巧操作成败的四点洞见；这些结论限定在材料所报告的 Bench2Dex 设定内。",
+        "method": "输入是任务描述、物体信息以及各本体的物理知识，包括手部结构和触觉反馈。GrimoDex 遵循代码即策略范式，用物理知识引导跨本体探索，并把物体无关的手势与机器人无关的基元组合起来，生成以物体为中心的抓取程序。执行中，触觉反馈用于判断接触状态并修订策略，使技能可在任务间复用。测试时策略作为独立程序运行，不需要示范或语言模型调用。材料未提供与旧方法的逐项对照，因此改进来源仅能归因于上述设计动机与消融分析。",
+        "takeaways": "若具备可用的触觉传感和本体物理参数，这类方法可设想用于多指灵巧手的抓取与双手协作装配等接触密集型场景。其程序化策略无需在线调用语言模型，有利于在算力受限的机器人上部署。但当前验证限于 Bench2Dex 的仿真任务与 12 种臂—手配置，距离真机部署仍缺少真实触觉噪声、硬件延迟和跨本体迁移的实测验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "GrimoDex：机器人使用智能体在跨本体灵巧操作中能走多远？",
+          "summary": "近期研究表明，机器人使用智能体（RUA，即通过在线探索与递归自我改进来编写并执行机器人策略的智能体）能够为夹爪式操作开发策略。然而，RUA 在跨本体的灵巧操作中能达到什么水平仍不清楚。核心难点在于：协调多根手指实现稳定操作需要了解每只灵巧手的物理特性，而这些特性因本体而异；同时，仅靠视觉无法可靠推断接触状态。为弥合这一差距，我们提出 GrimoDex，一个遵循“代码即策略”（CaP）范式的、具有物理基础的跨本体灵巧操作 RUA 框架。其核心思想是用物理知识引导跨本体探索，并利用触觉反馈来改进策略。GrimoDex 将这种知识与物体无关的手势和机器人无关的基元相结合，以发现以物体为中心的抓取，并在任务间积累可复用技能。测试时，所得策略作为独立程序运行，无需示范或调用语言模型。在 Bench2Dex 的全部 26 个接触密集型双手任务和 12 种臂—手配置上，GrimoDex 取得了 80.3% 的最先进成功率，优于排行榜上所有现有的视觉—语言—动作模型、世界动作模型和 RUA。不过，我们的主要目标是理解是什么决定了这一性能。通过追踪多次试验中的策略修订并进行针对性消融，我们得出了关于 RUA 在灵巧操作中能力来源与限制的四点洞见。在 RUA 研究的这一早期阶段，我们希望这些发现能指导以更少人类示范扩展智能体机器人灵巧操作的工作，并且我们的程序反过来可以为跨本体策略学习生成示范。",
+          "lede": "GrimoDex 用物理知识引导探索、用触觉反馈修订策略，在 Bench2Dex 的 26 个双手灵巧任务上取得 80.3% 成功率，并追问 RUA 的能力边界。",
+          "tags": [
+            "机器人使用智能体",
+            "灵巧操作",
+            "跨本体迁移"
+          ],
+          "sections": {
+            "background": "夹爪式操作已有 RUA 通过在线探索和递归自我改进取得进展，但灵巧操作要求多指协调，需要掌握每只灵巧手的物理特性，而这些特性随本体变化；同时，接触状态难以仅凭视觉可靠判断。因此，RUA 能否跨本体完成灵巧操作、其能力边界在哪里，仍是未解问题。",
+            "conclusion": "在 Bench2Dex 的 26 个接触密集型双手任务和 12 种臂—手配置上，GrimoDex 达到 80.3% 的成功率，为排行榜上现有视觉—语言—动作模型、世界动作模型和 RUA 中的最高水平。作者进一步通过追踪策略修订和消融实验，总结了决定 RUA 灵巧操作成败的四点洞见；这些结论限定在材料所报告的 Bench2Dex 设定内。",
+            "method": "输入是任务描述、物体信息以及各本体的物理知识，包括手部结构和触觉反馈。GrimoDex 遵循代码即策略范式，用物理知识引导跨本体探索，并把物体无关的手势与机器人无关的基元组合起来，生成以物体为中心的抓取程序。执行中，触觉反馈用于判断接触状态并修订策略，使技能可在任务间复用。测试时策略作为独立程序运行，不需要示范或语言模型调用。材料未提供与旧方法的逐项对照，因此改进来源仅能归因于上述设计动机与消融分析。",
+            "takeaways": "若具备可用的触觉传感和本体物理参数，这类方法可设想用于多指灵巧手的抓取与双手协作装配等接触密集型场景。其程序化策略无需在线调用语言模型，有利于在算力受限的机器人上部署。但当前验证限于 Bench2Dex 的仿真任务与 12 种臂—手配置，距离真机部署仍缺少真实触觉噪声、硬件延迟和跨本体迁移的实测验证。"
+          }
+        },
+        "en": {
+          "title": "GrimoDex: How Far Can Robot-Use Agents Reach in Cross-Embodiment Dexterous Manipulation?",
+          "summary": "Recent work has shown that robot-use agents (RUAs), which develop robot policies through online exploration and recursive self-improvement, can build policies for gripper-based manipulation. Yet it remains unclear how far RUAs can reach in dexterous manipulation across embodiments. A central challenge is that coordinating multiple fingers for stable manipulation requires physical knowledge of each dexterous hand, which varies across embodiments, and inference of contact states that vision alone cannot reliably reveal. To bridge this gap, we present GrimoDex, a physically grounded RUA framework for cross-embodiment dexterous manipulation that follows the code-as-policy (CaP) paradigm. Our key idea is to guide exploration across embodiments with physical knowledge while leveraging tactile feedback to refine policies. GrimoDex combines this knowledge with object-agnostic gestures and robot-agnostic primitives to discover object-centric grasps and accumulate reusable skills across tasks. At test time, the resulting policies run as standalone programs without demonstrations or language model calls. Across all 26 contact-rich bimanual tasks and 12 arm--hand configurations in Bench2Dex, GrimoDex achieves the state-of-the-art success rate of 80.3%, outperforming all the existing vision-language-action models, world action models, and RUAs on the leaderboard. Our primary aim, however, is to understand what determines this performance. By tracing policy revisions across trials and conducting targeted ablations, we derive four insights into what enables and limits RUAs in dexterous manipulation. At this early stage of RUA research, we hope our findings guide efforts to scale dexterous manipulation for agentic robots with fewer human demonstrations and that our programs can in turn generate demonstrations for cross-embodiment policy learning.",
+          "lede": "GrimoDex guides exploration with physical knowledge and refines policies with tactile feedback, reaching an 80.3% success rate on 26 bimanual dexterous tasks in Bench2Dex while probing the limits of RUAs.",
+          "tags": [
+            "robot-use agents",
+            "dexterous manipulation",
+            "cross-embodiment transfer"
+          ],
+          "sections": {
+            "background": "RUAs have made progress on gripper-based manipulation through online exploration and recursive self-improvement, but dexterous manipulation requires coordinating multiple fingers, which demands physical knowledge of each dexterous hand that varies across embodiments; contact states are also hard to infer reliably from vision alone. Whether RUAs can perform dexterous manipulation across embodiments, and where their limits lie, therefore remains an open question.",
+            "conclusion": "Across all 26 contact-rich bimanual tasks and 12 arm--hand configurations in Bench2Dex, GrimoDex reaches an 80.3% success rate, the highest among the existing vision-language-action models, world action models, and RUAs on the leaderboard. The authors further derive four insights into what enables and limits RUAs in dexterous manipulation by tracing policy revisions and running targeted ablations; these conclusions are limited to the Bench2Dex setting reported in the material.",
+            "method": "The inputs are task descriptions, object information, and physical knowledge of each embodiment, including hand structure and tactile feedback. Following the code-as-policy paradigm, GrimoDex uses physical knowledge to guide cross-embodiment exploration and combines object-agnostic gestures with robot-agnostic primitives to generate object-centric grasp programs. During execution, tactile feedback is used to infer contact states and revise policies so that skills can be reused across tasks. At test time the policies run as standalone programs without demonstrations or language model calls. The material provides no item-by-item comparison against prior methods, so the sources of improvement can only be attributed to the stated design motivation and ablation analysis.",
+            "takeaways": "Given usable tactile sensing and embodiment physical parameters, such a method could be envisioned for contact-rich scenarios such as multi-finger grasping and bimanual assembly. Its programmatic policies require no online language model calls, which favors deployment on robots with limited compute. However, validation is currently limited to the simulated Bench2Dex tasks and 12 arm--hand configurations; real-robot deployment still lacks empirical verification of real tactile noise, hardware latency, and cross-embodiment transfer."
+          }
+        }
+      },
+      "id": "2612.28344",
+      "original_title": "GrimoDex: How Far Can Robot-Use Agents Reach in Cross-Embodiment Dexterous Manipulation?",
+      "original_summary": "Recent work has shown that robot-use agents (RUA) can develop policies for gripper-based manipulation through online exploration and recursive self-improvement (RSI). Yet it remains unclear how far RUA can reach in dexterous manipulation across embodiments. A central challenge is that coordinating multiple fingers for stable manipulation requires physical knowledge of each dexterous hand, which varies across embodiments, and inference of contact states that vision alone cannot reliably reveal. To bridge this gap, we present GrimoDex, a physically grounded RUA framework for cross-embodiment dexterous manipulation that follows the code-as-policy (CaP) paradigm. Our key idea is to guide exploration across embodiments with physical knowledge while leveraging tactile feedback to refine policies. GrimoDex combines this knowledge with object-agnostic gestures and robot-agnostic primitives to discover object-centric grasps and accumulate reusable skills across tasks. At test time, the resulting policies run as standalone programs without demonstrations or language model calls. Across all 26 contact-rich bimanual tasks and 12 arm--hand configurations in Bench2Dex, GrimoDex achieves the state-of-the-art success rate of 80.3%, outperforming all the existing vision-language-action models, world action models, and RUA on the leaderboard. Our primary aim, however, is to understand what determines this performance. By tracing policy revisions across trials and conducting targeted ablations, we derive four insights into what enables and limits RUA in dexterous manipulation. At this early stage of RUA research, we hope our findings guide efforts to scale dexterous manipulation for agentic robots with fewer human demonstrations and that our programs can in turn generate demonstrations for cross-embodiment policy learning.",
+      "url": "https://arxiv.org/abs/2612.28344v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-17T10:24:57+00:00",
+      "authors": [
+        "Wenhui Huang",
+        "Tianyu Li",
+        "Yuman Gao",
+        "Daoyuan Zhu",
+        "Jianfei Yang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.28344v1",
+      "figure": {
+        "path": "./data/2026-12-21/figures/2612.28344.webp",
+        "caption": "Figure 1: Overview of GrimoDex. We ask how far code-as-policy can reach for cross-embodiment dexterous manipulation, and what determines the reach. (a) The agent learns the physical facts of the embodiment and a handbook, finds object-centric grasps through exploration, distills general skills into the handbook and reusable code into a primitive library, and casts a frozen, standalone Python policy that runs without agents, demonstrations, or LLMs at test time. (b) The physical layer spans 6 arms and 12 hands, each described by its physical knowledge, together with a shared vocabulary of object-agnostic gestures. (c) On Bench2Dex, GrimoDex reaches SOTA performance with 80.3% success rate, 91.6% LSCR, and a score of 86.4. (d) Four key insights from the agent’s records. (e) Concrete instances evaluated on contact-rich tasks."
+      },
+      "code_url": null,
+      "project_url": "https://oscarhuangwind.github.io/GrimoDex/",
+      "pdf_url": "https://arxiv.org/pdf/2612.28344"
+    },
+    {
+      "title": "SuperServo：精确的系统0如何赋能系统2实现机器人控制？",
+      "summary": "Skydive 这类基础模型（系统2）可以仅凭视觉反馈规划机器人动作，无需单独训练视觉运动策略（系统1）。但模型下一步看到什么，取决于底层控制器（系统0）执行其规划有多精确。本文提出 SuperServo，将平滑轨迹规划与精确控制相结合，用于执行基础模型的决策。模型规划一系列三维路点，并可在场景变化时修订这些路点。在两次决策之间，控制器以 500 Hz 跟踪轨迹并补偿扰动。在仿真中，SuperServo 支持快速搬运、精密插入、长时程操作和扰动抑制，以及传送带抓取和动态避障。在插孔任务中，Skydive 仅用一次规划即可完成任务，耗时比方向控制减少 75%。在 10 N 侧向推力下，SuperServo 相比计算力矩控制将同一轨迹上的均方根跟踪误差降低 94%。这些结果表明，精确执行有助于基础模型在两次决策之间完成更长的动作序列。",
+      "lede": "SuperServo 将平滑轨迹规划与 500 Hz 精确控制结合，让基础模型（系统2）的规划在两次决策之间被更准确地执行。",
+      "tags": [
+        "机器人控制",
+        "基础模型",
+        "轨迹跟踪"
+      ],
+      "sections": {
+        "background": "基础模型（系统2）能够根据视觉反馈直接规划机器人动作，从而省去单独训练的视觉运动策略（系统1）。然而，模型下一步观察到的场景取决于底层控制器（系统0）执行规划指令的精度；执行误差会累积，使模型难以在两次决策之间维持长序列动作。",
+        "conclusion": "在仿真中，SuperServo 支持快速搬运、精密插入、长时程操作、扰动抑制、传送带抓取和动态避障。插孔任务中，Skydive 用一次规划完成任务，耗时比方向控制减少 75%；在 10 N 侧向推力下，同一轨迹上的均方根跟踪误差相比计算力矩控制降低 94%。这些结果说明，精确执行可帮助基础模型在两次决策之间完成更长的动作序列。",
+        "method": "输入是基础模型规划的三维路点序列，以及场景变化时修订后的路点。SuperServo 先对路点进行平滑轨迹规划，再由底层控制器以 500 Hz 跟踪该轨迹，并在两次模型决策之间补偿扰动。已验证的改进来自精确跟踪与扰动补偿：在 10 N 侧向推力下，同一轨迹的均方根跟踪误差相比计算力矩控制降低 94%；插孔任务中，Skydive 用一次规划完成任务，耗时比方向控制减少 75%。",
+        "takeaways": "在需要精密插入、传送带抓取或动态避障的工业场景中，若基础模型能输出三维路点且底层具备 500 Hz 控制能力，SuperServo 有望减少模型决策次数并提升执行精度。当前证据来自仿真，距离真机部署仍需验证真实传感器噪声、执行器延迟和接触动力学下的跟踪与扰动抑制表现。长时程操作和扰动抑制的结论也仅适用于材料报告的仿真设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "SuperServo：精确的系统0如何赋能系统2实现机器人控制？",
+          "summary": "Skydive 这类基础模型（系统2）可以仅凭视觉反馈规划机器人动作，无需单独训练视觉运动策略（系统1）。但模型下一步看到什么，取决于底层控制器（系统0）执行其规划有多精确。本文提出 SuperServo，将平滑轨迹规划与精确控制相结合，用于执行基础模型的决策。模型规划一系列三维路点，并可在场景变化时修订这些路点。在两次决策之间，控制器以 500 Hz 跟踪轨迹并补偿扰动。在仿真中，SuperServo 支持快速搬运、精密插入、长时程操作和扰动抑制，以及传送带抓取和动态避障。在插孔任务中，Skydive 仅用一次规划即可完成任务，耗时比方向控制减少 75%。在 10 N 侧向推力下，SuperServo 相比计算力矩控制将同一轨迹上的均方根跟踪误差降低 94%。这些结果表明，精确执行有助于基础模型在两次决策之间完成更长的动作序列。",
+          "lede": "SuperServo 将平滑轨迹规划与 500 Hz 精确控制结合，让基础模型（系统2）的规划在两次决策之间被更准确地执行。",
+          "tags": [
+            "机器人控制",
+            "基础模型",
+            "轨迹跟踪"
+          ],
+          "sections": {
+            "background": "基础模型（系统2）能够根据视觉反馈直接规划机器人动作，从而省去单独训练的视觉运动策略（系统1）。然而，模型下一步观察到的场景取决于底层控制器（系统0）执行规划指令的精度；执行误差会累积，使模型难以在两次决策之间维持长序列动作。",
+            "conclusion": "在仿真中，SuperServo 支持快速搬运、精密插入、长时程操作、扰动抑制、传送带抓取和动态避障。插孔任务中，Skydive 用一次规划完成任务，耗时比方向控制减少 75%；在 10 N 侧向推力下，同一轨迹上的均方根跟踪误差相比计算力矩控制降低 94%。这些结果说明，精确执行可帮助基础模型在两次决策之间完成更长的动作序列。",
+            "method": "输入是基础模型规划的三维路点序列，以及场景变化时修订后的路点。SuperServo 先对路点进行平滑轨迹规划，再由底层控制器以 500 Hz 跟踪该轨迹，并在两次模型决策之间补偿扰动。已验证的改进来自精确跟踪与扰动补偿：在 10 N 侧向推力下，同一轨迹的均方根跟踪误差相比计算力矩控制降低 94%；插孔任务中，Skydive 用一次规划完成任务，耗时比方向控制减少 75%。",
+            "takeaways": "在需要精密插入、传送带抓取或动态避障的工业场景中，若基础模型能输出三维路点且底层具备 500 Hz 控制能力，SuperServo 有望减少模型决策次数并提升执行精度。当前证据来自仿真，距离真机部署仍需验证真实传感器噪声、执行器延迟和接触动力学下的跟踪与扰动抑制表现。长时程操作和扰动抑制的结论也仅适用于材料报告的仿真设定。"
+          }
+        },
+        "en": {
+          "title": "SuperServo: How Can Precise System 0 Empower System 2 for Robotics?",
+          "summary": "A foundation model such as Skydive (System 2) can plan robot actions from visual feedback without a separately trained visuomotor policy (System 1). What the model sees next depends on how accurately the low-level controller (System 0) executes its plan. Here we introduce SuperServo, which combines smooth trajectory planning with precise control to execute the decisions of a foundation model. The model plans a sequence of three-dimensional waypoints and can revise them as the scene changes. Between decisions, the controller tracks the trajectory and compensates for disturbances at 500 Hz. In simulation, SuperServo enables fast transfers, precision insertion, long-horizon manipulation, and disturbance rejection, as well as conveyor picking and dynamic obstacle avoidance. In socket placement, Skydive completes the task with one plan and takes 75% less time than with directional control. Under a 10 N lateral push, SuperServo reduces RMS tracking error on the same trajectory by 94% relative to computed torque control. These results suggest that precise execution can help foundation models carry out longer sequences of actions between decisions.",
+          "lede": "SuperServo combines smooth trajectory planning with 500 Hz precise control so that a foundation model's (System 2) plans are executed more accurately between decisions.",
+          "tags": [
+            "robot control",
+            "foundation models",
+            "trajectory tracking"
+          ],
+          "sections": {
+            "background": "Foundation models (System 2) can plan robot actions directly from visual feedback, avoiding a separately trained visuomotor policy (System 1). However, what the model observes next depends on how accurately the low-level controller (System 0) executes its plan; execution errors accumulate and make it hard for the model to sustain long action sequences between decisions.",
+            "conclusion": "In simulation, SuperServo enables fast transfers, precision insertion, long-horizon manipulation, disturbance rejection, conveyor picking, and dynamic obstacle avoidance. In socket placement, Skydive completes the task with one plan and takes 75% less time than with directional control; under a 10 N lateral push, RMS tracking error on the same trajectory is reduced by 94% relative to computed torque control. These results suggest that precise execution can help foundation models carry out longer sequences of actions between decisions.",
+            "method": "The input is a sequence of three-dimensional waypoints planned by the foundation model, including revisions when the scene changes. SuperServo first performs smooth trajectory planning over the waypoints, then a low-level controller tracks the trajectory at 500 Hz and compensates for disturbances between model decisions. The validated improvement comes from precise tracking and disturbance compensation: under a 10 N lateral push, RMS tracking error on the same trajectory is reduced by 94% relative to computed torque control; in socket placement, Skydive completes the task with one plan and takes 75% less time than with directional control.",
+            "takeaways": "In industrial settings requiring precision insertion, conveyor picking, or dynamic obstacle avoidance, SuperServo could reduce the number of model decisions and improve execution accuracy if the foundation model outputs three-dimensional waypoints and the low-level system supports 500 Hz control. The current evidence comes from simulation; deployment on real robots still requires validation of tracking and disturbance rejection under real sensor noise, actuator latency, and contact dynamics. Conclusions about long-horizon manipulation and disturbance rejection apply only to the simulation settings reported in the material."
+          }
+        }
+      },
+      "id": "2612.28275",
+      "original_title": "SuperServo: How Can Precise System 0 Empower System 2 for Robotics?",
+      "original_summary": "A foundation model such as Skydive (System 2) can plan robot actions from visual feedback without a separately trained visuomotor policy (System 1). What the model sees next depends on how accurately the low-level controller (System 0) executes its plan. Here we introduce SuperServo, which combines smooth trajectory planning with precise control to execute the decisions of a foundation model. The model plans a sequence of three-dimensional waypoints and can revise them as the scene changes. Between decisions, the controller tracks the trajectory and compensates for disturbances at 500 Hz. In simulation, SuperServo enables fast transfers, precision insertion, long-horizon manipulation, and disturbance rejection, as well as conveyor picking and dynamic obstacle avoidance. In socket placement, Skydive completes the task with one plan and takes 75% less time than with directional control. Under a 10 N lateral push, SuperServo reduces RMS tracking error on the same trajectory by 94% relative to computed torque control. These results suggest that precise execution can help foundation models carry out longer sequences of actions between decisions.",
+      "url": "https://arxiv.org/abs/2612.28275v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-17T09:45:24+00:00",
+      "authors": [
+        "Jindou Jia",
+        "Tuo An",
+        "Kuangji Zuo",
+        "Zhuoyuan Yu",
+        "Jingliang Li",
+        "Bofan Lyu",
+        "Jiaqi Bai",
+        "Jiahua Dong",
+        "Jianfei Yang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.28275v1",
+      "figure": {
+        "path": "./data/2026-12-21/figures/2612.28275.webp",
+        "caption": "Figure 2: Manipulation tasks in MuJoCo. The Franka Panda performs seven single-arm tasks (a–g). Two X5 arms share a workspace for four bimanual tasks (h–k). Orange arrows show the rising gate and lateral push. Green curves show planned paths. Each panel describes the task goal."
+      },
+      "code_url": "https://github.com/JIAjindou/SuperServo",
+      "project_url": "https://jiajindou.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.28275"
+    },
+    {
+      "title": "Tail2Drive：面向长尾驾驶的协作式基准",
+      "summary": "现有驾驶策略在闭环基准上已接近特权专家水平，但这些分数难以反映其处理罕见情况的能力。罕见情况数量众多、往往关乎安全，共同构成驾驶的长尾，任何单一团队构建的固定场景集都无法覆盖。我们提出 Tail2Drive，一个可逐代扩展的协作式长尾闭环基准。其第一代在 CARLA 中包含 75 种在 Bench2Drive 中没有对应场景的罕见情况，其中许多需要新的资产与运动，例如吊篮被拖过道路的热气球、从卡车上脱落并滚入车道的车轮，以及吊着板材横跨街道的起重机。为共同扩展 Tail2Drive，我们发布了借助编码智能体编写新场景并自动检查的工具。尽管在现有基准上得分很高，六种最先进的策略在 Tail2Drive 场景中的成功率最高仅为 9.3%，远未达到安全处理罕见情况的要求。",
+      "lede": "Tail2Drive 是一个可逐代扩展的协作式长尾驾驶闭环基准，第一代在 CARLA 中收录 75 种罕见情况，六种先进策略的成功率最高仅 9.3%。",
+      "tags": [
+        "自动驾驶",
+        "长尾场景",
+        "闭环仿真基准"
+      ],
+      "sections": {
+        "background": "闭环驾驶基准上的高分已接近特权专家，但这类分数主要衡量常见场景下的表现，无法说明策略如何应对罕见情况。罕见情况数量庞大且常常关乎安全，构成驾驶的长尾；由单一团队构建的固定场景集难以覆盖，因此需要一个能够持续扩充、由社区共同建设的评测基准。",
+        "conclusion": "Tail2Drive 第一代在 CARLA 中覆盖 75 种 Bench2Drive 中没有对应场景的罕见情况，其中不少需要新的资产与运动设计。六种最先进的驾驶策略尽管在现有基准上得分很高，在 Tail2Drive 场景中的成功率最高仅为 9.3%，说明现有评测高分不能代表对长尾情况的安全处理能力。",
+        "method": "基准以 CARLA 仿真环境为输入平台，构建闭环驾驶场景，并刻意选取与 Bench2Drive 不重叠的罕见情况。第一代包含 75 种场景，部分场景需要新资产与新运动，例如被拖过道路的热气球吊篮、滚入车道的脱落车轮和横跨街道吊运板材的起重机。为支持协作扩展，作者发布了借助编码智能体编写新场景的工具，并配套自动检查机制以保证场景可用。评测时让策略在闭环中实际驾驶，统计其在各罕见场景中的成功率。",
+        "takeaways": "该基准适用于自动驾驶策略的安全性与鲁棒性评估，尤其适合检验模型在训练分布之外的罕见情况下的表现。使用它需要 CARLA 仿真环境以及能够编写和检查新场景的工具链，若要扩展到更多场景还需社区持续贡献资产与运动设计。当前结果仅说明六种策略在 Tail2Drive 第一代设定下表现不佳，尚不能推断其在真实道路上的长尾表现；距离真机部署仍需在真实传感器与实车条件下验证这些罕见情况的处理能力。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Tail2Drive：面向长尾驾驶的协作式基准",
+          "summary": "现有驾驶策略在闭环基准上已接近特权专家水平，但这些分数难以反映其处理罕见情况的能力。罕见情况数量众多、往往关乎安全，共同构成驾驶的长尾，任何单一团队构建的固定场景集都无法覆盖。我们提出 Tail2Drive，一个可逐代扩展的协作式长尾闭环基准。其第一代在 CARLA 中包含 75 种在 Bench2Drive 中没有对应场景的罕见情况，其中许多需要新的资产与运动，例如吊篮被拖过道路的热气球、从卡车上脱落并滚入车道的车轮，以及吊着板材横跨街道的起重机。为共同扩展 Tail2Drive，我们发布了借助编码智能体编写新场景并自动检查的工具。尽管在现有基准上得分很高，六种最先进的策略在 Tail2Drive 场景中的成功率最高仅为 9.3%，远未达到安全处理罕见情况的要求。",
+          "lede": "Tail2Drive 是一个可逐代扩展的协作式长尾驾驶闭环基准，第一代在 CARLA 中收录 75 种罕见情况，六种先进策略的成功率最高仅 9.3%。",
+          "tags": [
+            "自动驾驶",
+            "长尾场景",
+            "闭环仿真基准"
+          ],
+          "sections": {
+            "background": "闭环驾驶基准上的高分已接近特权专家，但这类分数主要衡量常见场景下的表现，无法说明策略如何应对罕见情况。罕见情况数量庞大且常常关乎安全，构成驾驶的长尾；由单一团队构建的固定场景集难以覆盖，因此需要一个能够持续扩充、由社区共同建设的评测基准。",
+            "conclusion": "Tail2Drive 第一代在 CARLA 中覆盖 75 种 Bench2Drive 中没有对应场景的罕见情况，其中不少需要新的资产与运动设计。六种最先进的驾驶策略尽管在现有基准上得分很高，在 Tail2Drive 场景中的成功率最高仅为 9.3%，说明现有评测高分不能代表对长尾情况的安全处理能力。",
+            "method": "基准以 CARLA 仿真环境为输入平台，构建闭环驾驶场景，并刻意选取与 Bench2Drive 不重叠的罕见情况。第一代包含 75 种场景，部分场景需要新资产与新运动，例如被拖过道路的热气球吊篮、滚入车道的脱落车轮和横跨街道吊运板材的起重机。为支持协作扩展，作者发布了借助编码智能体编写新场景的工具，并配套自动检查机制以保证场景可用。评测时让策略在闭环中实际驾驶，统计其在各罕见场景中的成功率。",
+            "takeaways": "该基准适用于自动驾驶策略的安全性与鲁棒性评估，尤其适合检验模型在训练分布之外的罕见情况下的表现。使用它需要 CARLA 仿真环境以及能够编写和检查新场景的工具链，若要扩展到更多场景还需社区持续贡献资产与运动设计。当前结果仅说明六种策略在 Tail2Drive 第一代设定下表现不佳，尚不能推断其在真实道路上的长尾表现；距离真机部署仍需在真实传感器与实车条件下验证这些罕见情况的处理能力。"
+          }
+        },
+        "en": {
+          "title": "Tail2Drive: A Collaborative Benchmark for Long-Tail Driving",
+          "summary": "Driving policies now score close to a privileged expert on closed-loop benchmarks, yet these scores say little about how they handle rare situations. Such situations are countless, often safety-critical, and together form the long tail of driving, which no fixed set of scenarios built by one team can cover. We introduce Tail2Drive, a collaborative closed-loop benchmark of the long tail, designed to grow generation after generation. Its first generation spans 75 distinct rare situations in CARLA with no counterpart in Bench2Drive. Many of them need new assets and motions, such as a hot-air balloon whose basket is dragged across the road, a wheel that comes off a truck and rolls into the lane, or a crane that lifts a slab across the street. To grow Tail2Drive together, we release tools to write new scenarios with coding agents and check them automatically. Despite their high scores on existing benchmarks, six state-of-the-art policies succeed in at most 9.3% of the scenarios of Tail2Drive, far from handling rare situations safely.",
+          "lede": "Tail2Drive is a collaborative, generation-by-generation closed-loop benchmark for long-tail driving, with 75 rare situations in CARLA in its first generation and a top success rate of only 9.3% among six state-of-the-art policies.",
+          "tags": [
+            "autonomous driving",
+            "long-tail scenarios",
+            "closed-loop simulation benchmark"
+          ],
+          "sections": {
+            "background": "High scores on closed-loop driving benchmarks now approach those of a privileged expert, but such scores mainly reflect performance in common situations and say little about how policies handle rare ones. Rare situations are countless and often safety-critical, and together they form the long tail of driving; a fixed scenario set built by a single team cannot cover them, so a benchmark that can keep growing through community collaboration is needed.",
+            "conclusion": "The first generation of Tail2Drive covers 75 distinct rare situations in CARLA with no counterpart in Bench2Drive, many of which require new assets and motions. Six state-of-the-art driving policies, despite scoring highly on existing benchmarks, succeed in at most 9.3% of Tail2Drive scenarios, showing that high scores on current benchmarks do not indicate safe handling of long-tail situations.",
+            "method": "The benchmark uses the CARLA simulator as its input platform to build closed-loop driving scenarios, deliberately selecting rare situations that do not overlap with Bench2Drive. The first generation contains 75 scenarios, some requiring new assets and motions such as a hot-air balloon basket dragged across the road, a wheel that comes off a truck and rolls into the lane, and a crane lifting a slab across the street. To support collaborative expansion, the authors release tools for writing new scenarios with coding agents, together with automatic checks that keep scenarios usable. Evaluation lets policies drive in closed loop and measures their success rate across the rare scenarios.",
+            "takeaways": "The benchmark is suited to evaluating the safety and robustness of autonomous driving policies, especially their behavior on rare situations outside the training distribution. Using it requires the CARLA simulator and a toolchain for writing and checking new scenarios, and expanding it further depends on continued community contributions of assets and motions. The current results only show that six policies perform poorly under the first-generation Tail2Drive setting and do not establish their long-tail behavior on real roads; real-vehicle deployment still requires validating these rare situations with real sensors and vehicles."
+          }
+        }
+      },
+      "id": "2612.29206",
+      "original_title": "Tail2Drive: A Collaborative Benchmark for Long-Tail Driving",
+      "original_summary": "Driving policies now score close to a privileged expert on closed-loop benchmarks, yet these scores say little about how they handle rare situations. Such situations are countless, often safety-critical, and together form the long tail of driving, which no fixed set of scenarios built by one team can cover. We introduce Tail2Drive, a collaborative closed-loop benchmark of the long tail, designed to grow generation after generation. Its first generation spans 75 distinct rare situations in CARLA with no counterpart in Bench2Drive. Many of them need new assets and motions, such as a hot-air balloon whose basket is dragged across the road, a wheel that comes off a truck and rolls into the lane, or a crane that lifts a slab across the street. To grow Tail2Drive together, we release tools to write new scenarios with coding agents and check them automatically. Despite their high scores on existing benchmarks, six state-of-the-art policies succeed in at most 9.3% of the scenarios of Tail2Drive, far from handling rare situations safely. The code is available at https://valeoai.github.io/tail2drive",
+      "url": "https://arxiv.org/abs/2612.29206v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-17T17:27:37+00:00",
+      "authors": [
+        "Éloi Zablocki",
+        "Elias Ramzi",
+        "Ellington Kirby",
+        "Amaia Cardiel",
+        "Monika Wysoczanska",
+        "Alexandre Boulch",
+        "Andrei Bursuc",
+        "Matthieu Cord"
+      ],
+      "score": 4,
+      "versioned_id": "2612.29206v1",
+      "figure": {
+        "path": "./data/2026-12-21/figures/2612.29206.webp",
+        "caption": "Figure 2: Tail2Drive scenario creation. (1) A situation, with its one correct behavior, comes from one of several sources (Sec. 3.1). (2) A contributor and a coding agent write a family of scenarios: the actors, the answer of the privileged expert, the oracle that encodes the correct behavior, and a generator whose seeded draws give concrete scenarios; new assets add what CARLA lacks (Sec. 3.1). (3) Automatic checks in CARLA and a review by hand decide which scenarios enter the benchmark (Sec. 3.3); a scenario that fails goes back to its family, to be revised or dropped. (4) In the benchmark, the oracle judges each run of a policy (Sec. 3.2). Anyone can add scenarios to the next generation (Sec. 3.4). Images show the fire-hose scenario."
+      },
+      "attention": {
+        "github_stars": 14,
+        "github_url": "https://github.com/valeoai/tail2drive"
+      },
+      "code_url": null,
+      "project_url": "https://valeoai.github.io/tail2drive",
+      "pdf_url": "https://arxiv.org/pdf/2612.29206"
+    },
+    {
+      "title": "可引导编辑的流策略优化",
+      "summary": "流策略能够建模多模态动作并扩展到通用机器人控制，但用在线强化学习优化它们时，交互数据和多步生成的开销都很高。已有方法要么把流推向高价值动作，要么编辑其采样结果，却忽略了一个低当前价值的动作经过编辑后仍可能进入高价值区域。本文提出可引导流编辑（SFEdit），从同一个近端策略改进目标中同时导出倾斜与编辑：经 Wasserstein 平滑的 KL 正则项给出精确的倾斜—传输分解，使流按“修正后可达到的价值减去移动代价”来偏好动作，并由近端映射执行修正。缩放后的近端位移提供演员学习信号，同一映射也决定交互与评论家备份所用的动作。作者通过伴随匹配实现该倾斜，并提出 iQAM 积分因子离散化，在不增加向量—雅可比积的情况下减少少步学习的退化。在覆盖十个领域的 50 个 OGBench 任务上，SFEdit 在在线训练和离线到在线训练中取得最高的最终聚合成功率，其中七个领域达到当前最优。在两个细粒度真机操作任务上，它在 45 分钟在线训练内将冻结的 π0.5 策略成功率提升近三倍。",
+      "lede": "SFEdit 把“先修正再评估”写进同一个近端策略改进目标，让流策略在在线强化学习中同时学会倾斜与编辑，并在 OGBench 与两个真机操作任务上验证。",
+      "tags": [
+        "流策略",
+        "在线强化学习",
+        "机器人操作"
+      ],
+      "sections": {
+        "background": "流策略能表达多模态动作分布，是通用机器人控制的重要工具，但用在线强化学习优化它代价很高：既需要大量交互数据，又要在每次决策时执行多步生成。已有方法通常把流整体推向高价值动作，或对采样动作做编辑，但没有把“当前价值低、但经修正后可进入高价值区域”的动作纳入优化目标，因此可能错过有价值的候选动作。",
+        "conclusion": "在覆盖十个领域的 50 个 OGBench 任务上，SFEdit 在在线训练和离线到在线训练中均取得最高的最终聚合成功率，并在七个领域达到当前最优。在两个细粒度真机操作任务上，它在 45 分钟在线训练内将冻结的 π0.5 策略成功率提升近三倍。这些结果限于材料报告的基准设定与真机任务，尚不能外推到其他机器人平台或更长的训练预算。",
+        "method": "输入是当前状态与流策略生成的动作候选，目标是让策略偏好“修正后可达到的价值减去移动代价”更高的动作。方法从同一个近端策略改进目标出发，用 Wasserstein 平滑的 KL 正则项得到精确的倾斜—传输分解：倾斜部分按修正后的价值重新加权动作，近端映射部分负责把动作移向高价值区域。缩放后的近端位移作为演员学习信号，同一映射也决定交互采样和评论家备份所用的动作。倾斜通过伴随匹配实现，iQAM 积分因子离散化在不增加向量—雅可比积的前提下减少少步学习的退化。已验证的改进来自这一统一分解与离散化，而非额外的网络或数据。",
+        "takeaways": "若机器人平台已有可微的流策略和可用的价值估计，SFEdit 可用于在线微调，尤其适合需要多模态动作的精细操作场景，例如抓取姿态选择或接触丰富的装配。它要求能进行在线交互并计算价值与评论家备份，且需要流策略支持伴随匹配所需的梯度通路。距离真机部署仍需验证：在更多机器人形态和更长训练预算下的稳定性、少步生成精度是否足以满足实时控制，以及价值估计误差较大时的安全性。材料中的真机结论仅覆盖两个细粒度操作任务和 45 分钟在线训练。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "可引导编辑的流策略优化",
+          "summary": "流策略能够建模多模态动作并扩展到通用机器人控制，但用在线强化学习优化它们时，交互数据和多步生成的开销都很高。已有方法要么把流推向高价值动作，要么编辑其采样结果，却忽略了一个低当前价值的动作经过编辑后仍可能进入高价值区域。本文提出可引导流编辑（SFEdit），从同一个近端策略改进目标中同时导出倾斜与编辑：经 Wasserstein 平滑的 KL 正则项给出精确的倾斜—传输分解，使流按“修正后可达到的价值减去移动代价”来偏好动作，并由近端映射执行修正。缩放后的近端位移提供演员学习信号，同一映射也决定交互与评论家备份所用的动作。作者通过伴随匹配实现该倾斜，并提出 iQAM 积分因子离散化，在不增加向量—雅可比积的情况下减少少步学习的退化。在覆盖十个领域的 50 个 OGBench 任务上，SFEdit 在在线训练和离线到在线训练中取得最高的最终聚合成功率，其中七个领域达到当前最优。在两个细粒度真机操作任务上，它在 45 分钟在线训练内将冻结的 π0.5 策略成功率提升近三倍。",
+          "lede": "SFEdit 把“先修正再评估”写进同一个近端策略改进目标，让流策略在在线强化学习中同时学会倾斜与编辑，并在 OGBench 与两个真机操作任务上验证。",
+          "tags": [
+            "流策略",
+            "在线强化学习",
+            "机器人操作"
+          ],
+          "sections": {
+            "background": "流策略能表达多模态动作分布，是通用机器人控制的重要工具，但用在线强化学习优化它代价很高：既需要大量交互数据，又要在每次决策时执行多步生成。已有方法通常把流整体推向高价值动作，或对采样动作做编辑，但没有把“当前价值低、但经修正后可进入高价值区域”的动作纳入优化目标，因此可能错过有价值的候选动作。",
+            "conclusion": "在覆盖十个领域的 50 个 OGBench 任务上，SFEdit 在在线训练和离线到在线训练中均取得最高的最终聚合成功率，并在七个领域达到当前最优。在两个细粒度真机操作任务上，它在 45 分钟在线训练内将冻结的 π0.5 策略成功率提升近三倍。这些结果限于材料报告的基准设定与真机任务，尚不能外推到其他机器人平台或更长的训练预算。",
+            "method": "输入是当前状态与流策略生成的动作候选，目标是让策略偏好“修正后可达到的价值减去移动代价”更高的动作。方法从同一个近端策略改进目标出发，用 Wasserstein 平滑的 KL 正则项得到精确的倾斜—传输分解：倾斜部分按修正后的价值重新加权动作，近端映射部分负责把动作移向高价值区域。缩放后的近端位移作为演员学习信号，同一映射也决定交互采样和评论家备份所用的动作。倾斜通过伴随匹配实现，iQAM 积分因子离散化在不增加向量—雅可比积的前提下减少少步学习的退化。已验证的改进来自这一统一分解与离散化，而非额外的网络或数据。",
+            "takeaways": "若机器人平台已有可微的流策略和可用的价值估计，SFEdit 可用于在线微调，尤其适合需要多模态动作的精细操作场景，例如抓取姿态选择或接触丰富的装配。它要求能进行在线交互并计算价值与评论家备份，且需要流策略支持伴随匹配所需的梯度通路。距离真机部署仍需验证：在更多机器人形态和更长训练预算下的稳定性、少步生成精度是否足以满足实时控制，以及价值估计误差较大时的安全性。材料中的真机结论仅覆盖两个细粒度操作任务和 45 分钟在线训练。"
+          }
+        },
+        "en": {
+          "title": "Flow Policy Optimization with Steerable Editing",
+          "summary": "Flow policies model multimodal actions and scale to generalist robot control, but optimizing them with online reinforcement learning remains costly in both interaction data and multi-step generation. Prior methods tilt the flow toward high-value actions or edit its samples, yet an action with low current value is still worth generating if an edit moves it into a high-value region. We introduce Steerable Flow Editing (SFEdit), which accounts for this by deriving both the tilt and the edit from a single proximal policy-improvement objective. A Wasserstein-smoothed KL regularizer yields an exact tilt-transport factorization: the flow favors actions by the value attainable after correction, net of the movement cost, and a proximal map performs the correction. The scaled proximal displacement provides the actor learning signal, and the same map determines the actions used for interaction and critic backups. We realize the resulting tilt through adjoint matching and introduce iQAM, an integrating-factor discretization that reduces the degradation of few-step learning without additional vector-Jacobian products. On 50 OGBench tasks across ten domains, SFEdit sets the state of the art with the highest final aggregate success online and in offline-to-online training on seven domains. On two fine-grained real-robot manipulation tasks, it nearly triples the success of a frozen π0.5 policy within 45 minutes of online training.",
+          "lede": "SFEdit writes “correct first, then evaluate” into a single proximal policy-improvement objective, letting a flow policy learn both tilt and editing during online reinforcement learning, validated on OGBench and two real-robot manipulation tasks.",
+          "tags": [
+            "flow policy",
+            "online reinforcement learning",
+            "robot manipulation"
+          ],
+          "sections": {
+            "background": "Flow policies can represent multimodal action distributions and are an important tool for generalist robot control, but optimizing them with online reinforcement learning is expensive: it requires large amounts of interaction data and multi-step generation at every decision. Prior methods either tilt the whole flow toward high-value actions or edit sampled actions, but they do not include actions that have low current value yet can enter a high-value region after correction, so valuable candidates may be missed.",
+            "conclusion": "On 50 OGBench tasks across ten domains, SFEdit achieves the highest final aggregate success in both online and offline-to-online training, reaching state-of-the-art results on seven domains. On two fine-grained real-robot manipulation tasks, it nearly triples the success of a frozen π0.5 policy within 45 minutes of online training. These results are limited to the reported benchmark settings and real-robot tasks and do not yet extend to other robot platforms or longer training budgets.",
+            "method": "The input is the current state together with action candidates generated by the flow policy, and the goal is to make the policy favor actions with higher value attainable after correction minus movement cost. From a single proximal policy-improvement objective, the method uses a Wasserstein-smoothed KL regularizer to obtain an exact tilt-transport factorization: the tilt reweights actions by their corrected value, and a proximal map moves actions toward high-value regions. The scaled proximal displacement serves as the actor learning signal, and the same map determines the actions used for interaction and critic backups. The tilt is realized through adjoint matching, and iQAM, an integrating-factor discretization, reduces the degradation of few-step learning without additional vector-Jacobian products. The validated improvement comes from this unified factorization and discretization rather than from extra networks or data.",
+            "takeaways": "If a robot platform already has a differentiable flow policy and a usable value estimate, SFEdit can be used for online fine-tuning, especially in fine manipulation scenarios that require multimodal actions, such as grasp-pose selection or contact-rich assembly. It requires online interaction and the ability to compute values and critic backups, and the flow policy must support the gradient path needed for adjoint matching. Deployment on real robots still requires validation of stability across more robot morphologies and longer training budgets, whether few-step generation accuracy is sufficient for real-time control, and safety when value estimates are inaccurate. The reported real-robot conclusions cover only two fine-grained manipulation tasks and 45 minutes of online training."
+          }
+        }
+      },
+      "id": "2612.29330",
+      "original_title": "Flow Policy Optimization with Steerable Editing",
+      "original_summary": "Flow policies model multimodal actions and scale to generalist robot control, but optimizing them with online reinforcement learning remains costly in both interaction data and multi-step generation. Prior methods tilt the flow toward high-value actions or edit its samples, yet an action with low current value is still worth generating if an edit moves it into a high-value region. We introduce Steerable Flow Editing (SFEdit), which accounts for this by deriving both the tilt and the edit from a single proximal policy-improvement objective. A Wasserstein-smoothed KL regularizer yields an exact tilt-transport factorization: the flow favors actions by the value attainable after correction, net of the movement cost, and a proximal map performs the correction. The scaled proximal displacement provides the actor learning signal, and the same map determines the actions used for interaction and critic backups. We realize the resulting tilt through adjoint matching and introduce iQAM, an integrating-factor discretization that reduces the degradation of few-step learning without additional vector-Jacobian products. On 50 OGBench tasks across ten domains, SFEdit sets the state of the art with the highest final aggregate success online and in offline-to-online training on seven domains. On two fine-grained real-robot manipulation tasks, it nearly triples the success of a frozen $π_{0.5}$ policy within 45 minutes of online training. Project page: https://wkguo.github.io/SFEdit",
+      "url": "https://arxiv.org/abs/2612.29330v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-17T18:29:03+00:00",
+      "authors": [
+        "Wenkai Guo",
+        "Ziwei Wang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.29330v1",
+      "figure": {
+        "path": "./data/2026-12-21/figures/2612.29330.webp",
+        "caption": "Figure 1: SFEdit edits an action only when the value it reaches pays for the move. Top: the critic tilt pulls the flow sample a into the broad mode of Q (rings), and a local edit corrects a within a fixed radius; SFEdit trains the flow on the proximal displacement and executes the edited action, which reaches higher from the steerable region (dashed). Bottom: final OGBench success against steps to first reach 50% success, and real-robot success of the frozen π0.5 teacher (left) and SFEdit (right)."
+      },
+      "attention": {
+        "github_stars": 1,
+        "github_url": "https://github.com/wkguo/sfedit_sim"
+      },
+      "code_url": null,
+      "project_url": "https://wkguo.github.io/SFEdit",
+      "pdf_url": "https://arxiv.org/pdf/2612.29330"
+    },
+    {
+      "title": "ForceLab：探索接触密集操作中力集成的基准",
+      "summary": "力/力矩反馈可补充视觉信息，帮助机器人在操作中调节接触。但不同研究的观测与控制设置各异，导致策略的力集成方式难以比较。我们提出 ForceLab，一个包含八项任务的仿真基准，覆盖稳定抓持、接触感知与调节、受限装配以及持续滑动接触。它统一了视觉、力/力矩和动作接口，并匹配演示数据、训练预算与评估方式。我们比较了力编码与融合架构，并研究了力历史的作用。在四项代表性任务上，力感知的混合专家融合取得最高平均成功率和最佳接触过程指标。在固定架构下，多步力输入相比单步将八项任务平均成功率提升 11.50 个百分点。对于 Diffusion Policy（扩散策略）、视觉-动作策略以及 GR00T N1.7（视觉-语言-动作模型），该设置相比无力基线分别将八项任务平均成功率提升 24.38 和 23.50 个百分点。我们的发现可为力感知策略设计提供指导，ForceLab 也提供了可复用的测试平台，用于在多样接触条件下探索和评估力集成。基准与代码已公开。",
+      "lede": "ForceLab 是一个包含八项任务的仿真基准，统一视觉、力/力矩与动作接口，用于比较接触密集操作中的力集成策略。",
+      "tags": [
+        "机器人操作",
+        "力/力矩反馈",
+        "仿真基准"
+      ],
+      "sections": {
+        "background": "视觉是机器人操作的主要感知来源，但在抓持、装配和滑动等接触密集场景中，仅靠视觉难以判断接触状态和调节接触力。力/力矩反馈能够补充这些信息，然而现有研究在观测形式、控制设置和评估协议上差异较大，使不同策略的力集成方式难以公平比较，也缺少统一测试平台。",
+        "conclusion": "ForceLab 在八项仿真任务上统一了视觉、力/力矩和动作接口，并匹配演示数据、训练预算与评估方式。在四项代表性任务上，力感知的混合专家融合取得最高平均成功率和最佳接触过程指标。固定架构下，多步力输入相比单步将八项任务平均成功率提升 11.50 个百分点；对 Diffusion Policy 和 GR00T N1.7，该设置相比无力基线分别提升 24.38 和 23.50 个百分点。这些结果说明，力的历史信息与合适的融合架构对接触密集操作有明确价值，但结论限于材料报告的仿真设定。",
+        "method": "策略的输入包括视觉观测、力/力矩信号以及动作接口，ForceLab 将这些接口统一，并在相同演示数据、训练预算和评估条件下比较不同方案。核心步骤是分别编码视觉与力信息，再通过混合专家等融合架构将二者结合，同时考察单步与多步力历史输入的影响。已验证的改进来自两方面：力感知融合在四项代表性任务上取得最高平均成功率和最佳接触过程指标；在固定架构下，多步力输入相比单步提升八项任务平均成功率 11.50 个百分点。对 Diffusion Policy 和 GR00T N1.7，加入力输入后相比无力基线分别提升 24.38 和 23.50 个百分点。",
+        "takeaways": "在装配、插接、抓持和持续滑动等接触密集场景中，若机器人具备力/力矩传感并能在仿真中采集匹配的演示数据，力感知策略有望改善接触调节。ForceLab 可作为可复用的仿真测试平台，用于比较力编码、融合架构和力历史长度，降低不同研究之间的评估差异。距离真机部署仍需验证仿真到现实的迁移、真实传感器的噪声与延迟，以及不同硬件平台上的泛化能力；材料中的成功率提升仅适用于所报告的仿真任务与设定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "ForceLab：探索接触密集操作中力集成的基准",
+          "summary": "力/力矩反馈可补充视觉信息，帮助机器人在操作中调节接触。但不同研究的观测与控制设置各异，导致策略的力集成方式难以比较。我们提出 ForceLab，一个包含八项任务的仿真基准，覆盖稳定抓持、接触感知与调节、受限装配以及持续滑动接触。它统一了视觉、力/力矩和动作接口，并匹配演示数据、训练预算与评估方式。我们比较了力编码与融合架构，并研究了力历史的作用。在四项代表性任务上，力感知的混合专家融合取得最高平均成功率和最佳接触过程指标。在固定架构下，多步力输入相比单步将八项任务平均成功率提升 11.50 个百分点。对于 Diffusion Policy（扩散策略）、视觉-动作策略以及 GR00T N1.7（视觉-语言-动作模型），该设置相比无力基线分别将八项任务平均成功率提升 24.38 和 23.50 个百分点。我们的发现可为力感知策略设计提供指导，ForceLab 也提供了可复用的测试平台，用于在多样接触条件下探索和评估力集成。基准与代码已公开。",
+          "lede": "ForceLab 是一个包含八项任务的仿真基准，统一视觉、力/力矩与动作接口，用于比较接触密集操作中的力集成策略。",
+          "tags": [
+            "机器人操作",
+            "力/力矩反馈",
+            "仿真基准"
+          ],
+          "sections": {
+            "background": "视觉是机器人操作的主要感知来源，但在抓持、装配和滑动等接触密集场景中，仅靠视觉难以判断接触状态和调节接触力。力/力矩反馈能够补充这些信息，然而现有研究在观测形式、控制设置和评估协议上差异较大，使不同策略的力集成方式难以公平比较，也缺少统一测试平台。",
+            "conclusion": "ForceLab 在八项仿真任务上统一了视觉、力/力矩和动作接口，并匹配演示数据、训练预算与评估方式。在四项代表性任务上，力感知的混合专家融合取得最高平均成功率和最佳接触过程指标。固定架构下，多步力输入相比单步将八项任务平均成功率提升 11.50 个百分点；对 Diffusion Policy 和 GR00T N1.7，该设置相比无力基线分别提升 24.38 和 23.50 个百分点。这些结果说明，力的历史信息与合适的融合架构对接触密集操作有明确价值，但结论限于材料报告的仿真设定。",
+            "method": "策略的输入包括视觉观测、力/力矩信号以及动作接口，ForceLab 将这些接口统一，并在相同演示数据、训练预算和评估条件下比较不同方案。核心步骤是分别编码视觉与力信息，再通过混合专家等融合架构将二者结合，同时考察单步与多步力历史输入的影响。已验证的改进来自两方面：力感知融合在四项代表性任务上取得最高平均成功率和最佳接触过程指标；在固定架构下，多步力输入相比单步提升八项任务平均成功率 11.50 个百分点。对 Diffusion Policy 和 GR00T N1.7，加入力输入后相比无力基线分别提升 24.38 和 23.50 个百分点。",
+            "takeaways": "在装配、插接、抓持和持续滑动等接触密集场景中，若机器人具备力/力矩传感并能在仿真中采集匹配的演示数据，力感知策略有望改善接触调节。ForceLab 可作为可复用的仿真测试平台，用于比较力编码、融合架构和力历史长度，降低不同研究之间的评估差异。距离真机部署仍需验证仿真到现实的迁移、真实传感器的噪声与延迟，以及不同硬件平台上的泛化能力；材料中的成功率提升仅适用于所报告的仿真任务与设定。"
+          }
+        },
+        "en": {
+          "title": "ForceLab: A Benchmark for Exploring Force Integration in Contact-Rich Manipulation",
+          "summary": "Force/torque feedback complements vision and helps robots regulate contact during manipulation. Yet varying observation and control settings across studies hinder comparison of policy force integration. We introduce ForceLab, an eight-task simulation benchmark spanning stable holding, contact sensing and regulation, constrained assembly, and sustained sliding contact. It unifies visual, force/torque, and action interfaces with matched demonstrations, training budgets, and evaluation. We compare force encoding and fusion architectures and study the role of force history. On four representative tasks, force-aware mixture-of-experts fusion yields the highest mean success and best contact-process metrics. With a fixed architecture, multi-step force inputs boost eight-task mean success by 11.50 percentage points (pp) over a single step. For Diffusion Policy, a vision-action policy, and GR00T N1.7, a vision-language-action model, this setup raises eight-task mean success by 24.38 and 23.50 pp over force-free baselines, respectively. Our findings guide force-aware policy design, and ForceLab offers a reusable testbed to explore and evaluate force integration under diverse contact conditions. The benchmark and code are publicly available.",
+          "lede": "ForceLab is an eight-task simulation benchmark that unifies visual, force/torque, and action interfaces to compare force integration strategies in contact-rich manipulation.",
+          "tags": [
+            "robot manipulation",
+            "force/torque feedback",
+            "simulation benchmark"
+          ],
+          "sections": {
+            "background": "Vision is the primary sensing modality for robot manipulation, but in contact-rich scenarios such as holding, assembly, and sliding, vision alone struggles to determine contact state and regulate contact force. Force/torque feedback can supply this information, yet existing studies differ in observation formats, control settings, and evaluation protocols, making force integration methods hard to compare fairly and leaving a lack of unified testbeds.",
+            "conclusion": "ForceLab unifies visual, force/torque, and action interfaces across eight simulation tasks with matched demonstrations, training budgets, and evaluation. On four representative tasks, force-aware mixture-of-experts fusion achieves the highest mean success and best contact-process metrics. With a fixed architecture, multi-step force inputs raise eight-task mean success by 11.50 percentage points over a single step; for Diffusion Policy and GR00T N1.7, this setup improves eight-task mean success by 24.38 and 23.50 percentage points over force-free baselines, respectively. These results show clear value from force history and suitable fusion architectures in contact-rich manipulation, though the conclusions are limited to the reported simulation settings.",
+            "method": "Policy inputs include visual observations, force/torque signals, and action interfaces, which ForceLab unifies while comparing methods under the same demonstrations, training budgets, and evaluation. The core steps encode vision and force information separately, then combine them through fusion architectures such as mixture-of-experts, while examining the effect of single-step versus multi-step force history. The validated improvements come from two sources: force-aware fusion achieves the highest mean success and best contact-process metrics on four representative tasks, and with a fixed architecture, multi-step force inputs raise eight-task mean success by 11.50 percentage points over a single step. For Diffusion Policy and GR00T N1.7, adding force inputs improves eight-task mean success by 24.38 and 23.50 percentage points over force-free baselines, respectively.",
+            "takeaways": "In contact-rich scenarios such as assembly, insertion, holding, and sustained sliding, force-aware policies may improve contact regulation if the robot has force/torque sensing and matched demonstrations can be collected in simulation. ForceLab can serve as a reusable simulation testbed for comparing force encoding, fusion architectures, and force-history length, reducing evaluation differences across studies. Deployment on real robots still requires validation of simulation-to-reality transfer, real sensor noise and latency, and generalization across hardware platforms; the reported success gains apply only to the simulation tasks and settings in the material."
+          }
+        }
+      },
+      "id": "2612.28978",
+      "original_title": "ForceLab: A Benchmark for Exploring Force Integration in Contact-Rich Manipulation",
+      "original_summary": "Force/torque feedback complements vision and helps robots regulate contact in manipulation. Yet varying observation and control settings across studies hinder comparing policy force integration. We introduce ForceLab, an eight-task simulation benchmark spanning stable holding, contact sensing and regulation, constrained assembly, and sustained sliding contact. It unifies visual, force/torque, and action interfaces with matched demonstrations, training budgets, and evaluation. We compare force encoding and fusion architectures and study the role of force history. On four representative tasks, force-aware mixture-of-experts fusion yields the highest mean success and best contact-process metrics. With a fixed architecture, multi-step force inputs boost eight-task mean success by 11.50 percentage points (pp) over a single step. For Diffusion Policy, a vision-action policy, and GR00T N1.7, a vision-language-action model, this setup raises eight-task mean success by 24.38 and 23.50 pp over force-free baselines, respectively. Our findings guide force-aware policy design, and ForceLab offers a reusable testbed to explore and evaluate force integration under diverse contact conditions. The benchmark and code are publicly available at https://github.com/Linqi-Han/ForceLab.",
+      "url": "https://arxiv.org/abs/2612.28978v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-17T15:51:15+00:00",
+      "authors": [
+        "Linqi Han",
+        "Yifu Yuan",
+        "Yaoting Huang",
+        "Shuoheng Zhang",
+        "Xianze Yao",
+        "Jiarui He",
+        "Chengwen Li",
+        "Pengyi Li",
+        "Hongyao Tang",
+        "Yan Zheng",
+        "Jianye Hao"
+      ],
+      "score": 4,
+      "versioned_id": "2612.28978v1",
+      "figure": {
+        "path": "./data/2026-12-21/figures/2612.28978.webp",
+        "caption": "Fig. 1: Overview of ForceLab. (a) Eight manipulation tasks spanning four interaction categories. (b) A consistent protocol with six-axis force/torque measurements, phase annotations, and task-specific contact-process diagnostics. (c) Design studies of force encoding and fusion, force history length, and cross-paradigm evaluation using DP and GR00T N1.7. V, S, and F denote visual, state, and force encoders, respectively. (d) Mean task success rates across force integration designs, force history lengths, and policy paradigms."
+      },
+      "attention": {
+        "github_stars": 1,
+        "github_url": "https://github.com/linqi-han/forcelab"
+      },
+      "code_url": "https://github.com/Linqi-Han/ForceLab",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.28978"
+    }
+  ]
+}

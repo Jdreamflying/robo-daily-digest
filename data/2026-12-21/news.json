@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-21",
+  "total_scanned": 2303,
+  "total_unique": 19,
+  "window_count": 150,
+  "window_hours": 48,
+  "cutoff": "2026-12-18T23:02:46.331624+00:00",
+  "window_end": "2026-12-20T23:02:46.331624+00:00",
+  "scored_count": 19,
+  "qualified_count": 2,
+  "event_duplicate_count": 1,
+  "mode": "api",
+  "items": [
+    {
+      "title": "美国参议院通过新的芯片出口管制法案",
+      "summary": "众议院可能于周一审议该法案。",
+      "lede": "美国参议院通过新的芯片出口管制法案，众议院可能于周一审议。",
+      "tags": [
+        "人工智能",
+        "政府与政策",
+        "伊丽莎白·沃伦"
+      ],
+      "analysis": [
+        "美国参议院通过了新的芯片出口管制法案。",
+        "众议院可能于周一审议该法案，目前尚未表决。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "美国参议院通过新的芯片出口管制法案",
+          "summary": "众议院可能于周一审议该法案。",
+          "lede": "美国参议院通过新的芯片出口管制法案，众议院可能于周一审议。",
+          "tags": [
+            "人工智能",
+            "政府与政策",
+            "伊丽莎白·沃伦"
+          ],
+          "analysis": [
+            "美国参议院通过了新的芯片出口管制法案。",
+            "众议院可能于周一审议该法案，目前尚未表决。"
+          ]
+        },
+        "en": {
+          "title": "US Senate passes new chip export controls bill",
+          "summary": "The House could take up the bill on Monday.",
+          "lede": "The US Senate passed a new chip export controls bill, and the House could take it up on Monday.",
+          "tags": [
+            "AI",
+            "Government & Policy",
+            "Elizabeth Warren"
+          ],
+          "analysis": [
+            "The US Senate passed a new bill on chip export controls.",
+            "The House could take up the bill on Monday; it has not yet voted."
+          ]
+        }
+      },
+      "id": "998e9911033b9622b49a75ba",
+      "original_title": "US Senate passes new chip export controls",
+      "original_summary": "The House could take up the bill on Monday.",
+      "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls",
+      "source": "TechCrunch AI",
+      "published": "2026-12-20T21:05:06+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "image": {
+        "path": "./data/2026-12-21/news_images/998e9911033b9622b49a75ba.webp",
+        "width": 1024,
+        "height": 682,
+        "source_url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+        "image_url": "https://techcrunch.com/wp-content/uploads/2026/11/GettyImages-2264644532.jpg?w=1024",
+        "alt": ""
+      }
+    },
+    {
+      "title": "OpenAI 称已解决又一个著名千禧年数学难题",
+      "summary": "OpenAI 表示已解决数学界最难的开放问题之一，这一难题困扰顶尖数学家数十年。若获验证，这将是 AI 接连取得突破的最新一例，正迅速改变该领域，让数学家难以跟上。",
+      "lede": "OpenAI 称已攻克又一个千禧年数学难题，结果尚待验证。",
+      "tags": [
+        "人工智能",
+        "新闻",
+        "OpenAI"
+      ],
+      "analysis": [
+        "OpenAI 宣布已解决一个千禧年数学难题，该问题此前数十年未获突破。",
+        "若结果通过验证，这将是 AI 在数学领域接连取得突破的最新一例。",
+        "目前尚无独立验证信息，实际影响仍待确认。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "OpenAI 称已解决又一个著名千禧年数学难题",
+          "summary": "OpenAI 表示已解决数学界最难的开放问题之一，这一难题困扰顶尖数学家数十年。若获验证，这将是 AI 接连取得突破的最新一例，正迅速改变该领域，让数学家难以跟上。",
+          "lede": "OpenAI 称已攻克又一个千禧年数学难题，结果尚待验证。",
+          "tags": [
+            "人工智能",
+            "新闻",
+            "OpenAI"
+          ],
+          "analysis": [
+            "OpenAI 宣布已解决一个千禧年数学难题，该问题此前数十年未获突破。",
+            "若结果通过验证，这将是 AI 在数学领域接连取得突破的最新一例。",
+            "目前尚无独立验证信息，实际影响仍待确认。"
+          ]
+        },
+        "en": {
+          "title": "OpenAI Claims to Have Solved Another Prestigious Millennium Prize Math Problem",
+          "summary": "OpenAI says it has solved one of mathematics' hardest open problems, a challenge that has eluded top mathematicians for decades. If verified, it would be the latest in a series of AI breakthroughs that are rapidly reshaping the field and leaving mathematicians struggling to keep up.",
+          "lede": "OpenAI claims to have cracked another Millennium Prize math problem, pending verification.",
+          "tags": [
+            "AI",
+            "News",
+            "OpenAI"
+          ],
+          "analysis": [
+            "OpenAI announced it has solved a Millennium Prize math problem that had gone unsolved for decades.",
+            "If verified, it would be the latest in a string of AI breakthroughs in mathematics.",
+            "No independent verification is available yet, so the practical impact remains unconfirmed."
+          ]
+        }
+      },
+      "id": "8eb530568dbecf8eab5cd348",
+      "original_title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+      "original_summary": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a growing series of groundbreaking AI achievements that has rapidly upended the field and left mathematicians struggling to keep up. In a casually […]",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "source": "The Verge AI",
+      "published": "2026-12-20T11:59:15+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "image": {
+        "path": "./data/2026-12-21/news_images/8eb530568dbecf8eab5cd348.webp",
+        "width": 800,
+        "height": 800,
+        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+        "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/09/ROB_H_BLURPLE.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400",
+        "alt": "Robert Hart"
+      }
+    }
+  ]
+}

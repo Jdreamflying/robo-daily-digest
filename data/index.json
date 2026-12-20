@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-21",
+      "papers": {
+        "path": "./data/2026-12-21/papers.json",
+        "count": 8,
+        "total_scanned": 88,
+        "lead": "PEAR-Go：学习高效地使用机器人"
+      },
+      "news": {
+        "path": "./data/2026-12-21/news.json",
+        "count": 2,
+        "total_scanned": 150,
+        "lead": "美国参议院通过新的芯片出口管制法案"
+      },
+      "infographic": "./data/2026-12-21/infographic.png",
+      "infographic_en": "./data/2026-12-21/infographic.en.png"
+    },
+    {
       "date": "2026-12-20",
       "papers": {
         "path": "./data/2026-12-20/papers.json",
