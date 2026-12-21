@@ -1,0 +1,586 @@
+{
+  "date": "2026-12-22",
+  "total_scanned": 78,
+  "total_new": 78,
+  "total_unique": 78,
+  "paper_target_date": "2026-12-19",
+  "paper_source_date": "2026-12-18",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 78,
+  "qualified_count": 78,
+  "mode": "api",
+  "items": [
+    {
+      "title": "PhyRes：面向控制器而非姿态的人形机器人动作重定向",
+      "summary": "即使人形机器人被命令摆出完全平衡的单腿姿态，它仍可能摔倒：负责跟踪指令的柔顺全身控制器无法到达该姿态，而会在重力作用下下沉，使实际执行的质心偏离支撑脚。作者认为，能让实际执行的机器人保持平衡的指令，既不是重定向器瞄准的运动学姿态，也不是基于蒸馏的方法所模仿的执行状态，而是一种预先补偿的指令，它有意让参考姿态偏离控制器下沉的方向。该方法在冻结的因果运动学重定向器之上学习一个轻量级残差（PhyRes，增加约10.4万个参数），下游控制器保持不变。平衡头通过冻结的控制器世界模型进行短时域反向传播训练，其零阶偏差会定期重新锚定到物理仿真轨迹；随后在冻结平衡权重的第二阶段解决自碰撞问题。在六个仿真套件中，PhyRes 将行走滑移最多降低59.5%，将严重自碰撞减少超过50倍，同时保持人体动作保真度，并在 CPU 上以超过100 Hz 的速率流式运行；其表现达到或优于离线轨迹优化，并零样本迁移到三个未见过的强化学习控制器、两个公开动作数据集和一台实体人形机器人。在一段会使运动学基线摔倒的动作上，它完成了7/7次单腿平衡试验，其中4/4次为无缆试验。",
+      "lede": "PhyRes 不追求运动学上完美的姿态，而是学习一种预补偿指令，让柔顺全身控制器实际执行时仍能保持平衡。",
+      "tags": [
+        "人形机器人",
+        "动作重定向",
+        "全身控制"
+      ],
+      "sections": {
+        "background": "人形机器人动作重定向通常把人体动作转换为机器人可跟踪的参考姿态，但运动学上平衡的姿态未必能被柔顺全身控制器实际执行。控制器在重力下会下沉，导致实际质心偏离支撑脚，即使指令姿态看起来完全平衡，机器人仍可能摔倒。现有重定向器瞄准运动学姿态，而基于蒸馏的方法模仿执行状态，二者都没有直接学习能让实际执行保持平衡的指令。",
+        "conclusion": "PhyRes 在冻结的运动学重定向器上学习预补偿残差，使下游控制器无需改动即可获得更可执行的参考指令。在六个仿真套件中，行走滑移最多降低59.5%，严重自碰撞减少超过50倍，同时保持人体动作保真度，并在 CPU 上以超过100 Hz 流式运行。该方法达到或优于离线轨迹优化，并零样本迁移到三个未见过的强化学习控制器、两个公开动作数据集和一台实体人形机器人；在一段会使运动学基线摔倒的动作上，完成7/7次单腿平衡试验，其中4/4次为无缆试验。",
+        "method": "输入是人体动作经冻结的因果运动学重定向器生成的机器人参考指令。PhyRes 在该指令上叠加一个轻量级残差，约增加10.4万个参数，用于预先补偿柔顺全身控制器在重力下的下沉。平衡头通过冻结的控制器世界模型进行短时域反向传播训练，其零阶偏差会定期重新锚定到物理仿真轨迹，以保持与真实控制器行为一致。第二阶段在冻结平衡权重后处理自碰撞。已验证的改进来自这种面向控制器执行效果的预补偿，而非修改下游控制器或重定向器主干。",
+        "takeaways": "在需要人形机器人执行单腿站立、行走或复杂人体动作的场景中，如果已有可用的全身控制器和动作重定向流程，PhyRes 可作为轻量级预补偿模块接入，且不改变下游控制器。部署需要冻结的运动学重定向器、控制器世界模型或仿真轨迹，以及用于训练残差和平衡头的人体动作数据；CPU 上超过100 Hz 的流式运行使其具备在线使用条件。材料已在实体人形机器人上验证单腿平衡，但更广泛的真机任务、不同硬件平台和长期运行稳定性仍需进一步验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "PhyRes：面向控制器而非姿态的人形机器人动作重定向",
+          "summary": "即使人形机器人被命令摆出完全平衡的单腿姿态，它仍可能摔倒：负责跟踪指令的柔顺全身控制器无法到达该姿态，而会在重力作用下下沉，使实际执行的质心偏离支撑脚。作者认为，能让实际执行的机器人保持平衡的指令，既不是重定向器瞄准的运动学姿态，也不是基于蒸馏的方法所模仿的执行状态，而是一种预先补偿的指令，它有意让参考姿态偏离控制器下沉的方向。该方法在冻结的因果运动学重定向器之上学习一个轻量级残差（PhyRes，增加约10.4万个参数），下游控制器保持不变。平衡头通过冻结的控制器世界模型进行短时域反向传播训练，其零阶偏差会定期重新锚定到物理仿真轨迹；随后在冻结平衡权重的第二阶段解决自碰撞问题。在六个仿真套件中，PhyRes 将行走滑移最多降低59.5%，将严重自碰撞减少超过50倍，同时保持人体动作保真度，并在 CPU 上以超过100 Hz 的速率流式运行；其表现达到或优于离线轨迹优化，并零样本迁移到三个未见过的强化学习控制器、两个公开动作数据集和一台实体人形机器人。在一段会使运动学基线摔倒的动作上，它完成了7/7次单腿平衡试验，其中4/4次为无缆试验。",
+          "lede": "PhyRes 不追求运动学上完美的姿态，而是学习一种预补偿指令，让柔顺全身控制器实际执行时仍能保持平衡。",
+          "tags": [
+            "人形机器人",
+            "动作重定向",
+            "全身控制"
+          ],
+          "sections": {
+            "background": "人形机器人动作重定向通常把人体动作转换为机器人可跟踪的参考姿态，但运动学上平衡的姿态未必能被柔顺全身控制器实际执行。控制器在重力下会下沉，导致实际质心偏离支撑脚，即使指令姿态看起来完全平衡，机器人仍可能摔倒。现有重定向器瞄准运动学姿态，而基于蒸馏的方法模仿执行状态，二者都没有直接学习能让实际执行保持平衡的指令。",
+            "conclusion": "PhyRes 在冻结的运动学重定向器上学习预补偿残差，使下游控制器无需改动即可获得更可执行的参考指令。在六个仿真套件中，行走滑移最多降低59.5%，严重自碰撞减少超过50倍，同时保持人体动作保真度，并在 CPU 上以超过100 Hz 流式运行。该方法达到或优于离线轨迹优化，并零样本迁移到三个未见过的强化学习控制器、两个公开动作数据集和一台实体人形机器人；在一段会使运动学基线摔倒的动作上，完成7/7次单腿平衡试验，其中4/4次为无缆试验。",
+            "method": "输入是人体动作经冻结的因果运动学重定向器生成的机器人参考指令。PhyRes 在该指令上叠加一个轻量级残差，约增加10.4万个参数，用于预先补偿柔顺全身控制器在重力下的下沉。平衡头通过冻结的控制器世界模型进行短时域反向传播训练，其零阶偏差会定期重新锚定到物理仿真轨迹，以保持与真实控制器行为一致。第二阶段在冻结平衡权重后处理自碰撞。已验证的改进来自这种面向控制器执行效果的预补偿，而非修改下游控制器或重定向器主干。",
+            "takeaways": "在需要人形机器人执行单腿站立、行走或复杂人体动作的场景中，如果已有可用的全身控制器和动作重定向流程，PhyRes 可作为轻量级预补偿模块接入，且不改变下游控制器。部署需要冻结的运动学重定向器、控制器世界模型或仿真轨迹，以及用于训练残差和平衡头的人体动作数据；CPU 上超过100 Hz 的流式运行使其具备在线使用条件。材料已在实体人形机器人上验证单腿平衡，但更广泛的真机任务、不同硬件平台和长期运行稳定性仍需进一步验证。"
+          }
+        },
+        "en": {
+          "title": "PhyRes: Retargeting Humanoid Motion for the Controller, Not the Pose",
+          "summary": "A humanoid commanded into a perfectly balanced single-leg pose can still fall: the compliant whole-body controller that tracks the command never reaches it, but sags under gravity and carries the executed center of mass (CoM) off the stance foot. The authors argue that the command that keeps the executed robot balanced is neither the kinematic pose targeted by retargeters nor the executed state imitated by distillation-based methods, but a pre-compensated command that deliberately biases the reference against controller sag. The method learns this command as a lightweight residual (PhyRes, +104k parameters) on top of a frozen causal kinematic retargeter, leaving the downstream controller untouched. A balance head is trained by short-horizon backpropagation through a frozen world model of the controller, whose zero-order bias is periodically re-anchored to physics rollouts; self-collisions are then resolved in a second stage with balance weights frozen. Across six simulation suites, PhyRes cuts walking slip by up to 59.5% and severe self-collisions by over 50x while preserving human motion fidelity and streaming at >100 Hz on a CPU, matches or improves upon offline trajectory optimization, and transfers zero-shot to three unseen reinforcement-learning controllers, two public motion datasets, and a physical humanoid, where it completes 7/7 single-leg balance trials (4/4 untethered) on a motion that makes the kinematic baseline fall.",
+          "lede": "PhyRes does not chase a kinematically perfect pose; it learns a pre-compensated command that keeps a compliant whole-body controller balanced in execution.",
+          "tags": [
+            "humanoid robots",
+            "motion retargeting",
+            "whole-body control"
+          ],
+          "sections": {
+            "background": "Humanoid motion retargeting typically converts human motion into reference poses that the robot can track, but a kinematically balanced pose may not be executable by a compliant whole-body controller. The controller sags under gravity, moving the executed center of mass away from the stance foot, so the robot can fall even when the commanded pose appears perfectly balanced. Existing retargeters target kinematic poses, while distillation-based methods imitate executed states; neither directly learns a command that keeps the executed robot balanced.",
+            "conclusion": "PhyRes learns a pre-compensation residual on top of a frozen kinematic retargeter, giving the downstream controller more executable reference commands without modifying it. Across six simulation suites, it cuts walking slip by up to 59.5% and severe self-collisions by over 50x while preserving human motion fidelity, and streams at >100 Hz on a CPU. It matches or improves upon offline trajectory optimization and transfers zero-shot to three unseen reinforcement-learning controllers, two public motion datasets, and a physical humanoid; on a motion that makes the kinematic baseline fall, it completes 7/7 single-leg balance trials, including 4/4 untethered trials.",
+            "method": "The input is a robot reference command produced by a frozen causal kinematic retargeter from human motion. PhyRes adds a lightweight residual of about 104k parameters to this command to pre-compensate for the compliant whole-body controller's sag under gravity. A balance head is trained by short-horizon backpropagation through a frozen world model of the controller, with its zero-order bias periodically re-anchored to physics rollouts to stay consistent with actual controller behavior. A second stage resolves self-collisions after the balance weights are frozen. The validated improvement comes from this controller-aware pre-compensation rather than from modifying the downstream controller or the retargeter backbone.",
+            "takeaways": "For humanoid scenarios requiring single-leg balance, walking, or complex human motions, PhyRes can be attached as a lightweight pre-compensation module to an existing motion retargeting pipeline without changing the downstream controller. Deployment requires a frozen kinematic retargeter, a controller world model or simulation rollouts, and human motion data for training the residual and balance head; streaming at >100 Hz on a CPU makes online use feasible. The material validates single-leg balance on a physical humanoid, but broader real-robot tasks, different hardware platforms, and long-term stability still require further validation."
+          }
+        }
+      },
+      "id": "2612.30626",
+      "original_title": "PhyRes: Retargeting Humanoid Motion for the Controller, Not the Pose",
+      "original_summary": "A humanoid commanded into a perfectly balanced single-leg pose can still fall: the compliant whole-body controller that tracks the command never reaches it, but sags under gravity and carries the executed center of mass (CoM) off the stance foot. We argue that the command that keeps the executed robot balanced is neither the kinematic pose targeted by retargeters nor the executed state imitated by distillation-based methods, but a pre-compensated command that deliberately biases the reference against controller sag. We learn this command as a lightweight residual (PhyRes, +104k parameters) on top of a frozen causal kinematic retargeter, leaving the downstream controller untouched. A balance head is trained by short-horizon backpropagation through a frozen world model of the controller, whose zero-order bias is periodically re-anchored to physics rollouts; self-collisions are then resolved in a second stage with balance weights frozen. Across six simulation suites, PhyRes cuts walking slip by up to 59.5% and severe self-collisions by over 50x while preserving human motion fidelity and streaming at > 100 Hz on a CPU, matches or improves upon offline trajectory optimization, and transfers zero-shot to three unseen reinforcement-learning controllers, two public motion datasets, and a physical humanoid, where it completes 7/7 single-leg balance trials (4/4 untethered) on a motion that makes the kinematic baseline fall.",
+      "url": "https://arxiv.org/abs/2612.30626v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-18T12:32:17+00:00",
+      "authors": [
+        "Keyu Ji"
+      ],
+      "score": 5,
+      "versioned_id": "2612.30626v1",
+      "figure": null,
+      "code_url": null,
+      "project_url": "https://jkyovo.github.io/PhyRes/",
+      "pdf_url": "https://arxiv.org/pdf/2612.30626"
+    },
+    {
+      "title": "TacMimic：触觉感知世界模型足以实现灵巧手物体跟踪控制",
+      "summary": "针对灵巧手物体跟踪中接触动力学对控制输入高度敏感、世界模型难以准确刻画的问题，TacMimic 提出一种触觉感知的可微世界模型，在训练阶段利用局部接触力向量提升运动预测与动作雅可比估计的准确性，并联合预测运动与接触力。仿真中在 17 个初始摆放位置上，相比领先的基于模型强化学习基线，平均物体中心位置误差降低 52.5%，平均轴角误差降低 39.9%；在 Wuji Hand 2 真机上无需触觉反馈即可零样本完成 23 次连续旋转。",
+      "lede": "TacMimic 用触觉信号训练可微世界模型，让灵巧手在部署时无需触觉传感也能完成连续转笔。",
+      "tags": [
+        "灵巧手",
+        "触觉感知",
+        "基于模型的强化学习"
+      ],
+      "sections": {
+        "background": "基于模型的强化学习已能让机器人高精度跟踪复杂运动，但灵巧手与物体交互的接触动力学极为丰富：手指动作的细微变化就可能引发接触状态的突变，使世界模型难以准确捕捉物体运动对控制输入的敏感性，进而产生不可靠的策略优化梯度。",
+        "conclusion": "在仿真中，TacMimic 在 17 个初始摆放位置上相比领先的基于模型强化学习基线，将平均物体中心位置误差降低 52.5%，平均轴角误差降低 39.9%；分析显示其单步运动预测和动作雅可比估计更准确。在 Wuji Hand 2 真机上，TacMimic 在没有任何触觉反馈的情况下零样本完成 23 次连续旋转。",
+        "method": "输入是灵巧手的状态、动作以及训练时可获得的触觉信号，其中局部接触力向量是关键信息。方法设计结构化触觉编码器，整合各手指与手掌的区域接触特征，并让世界模型联合预测物体运动与接触力。在想象推演中，预测的接触状态被递归传递，用于策略优化，从而让模型更准确地刻画物体运动对控制输入的敏感性。触觉信息仅在训练阶段使用，部署时不需要触觉传感。",
+        "takeaways": "若要在灵巧手连续旋转等接触密集任务中部署，需要先具备可采集触觉数据的训练环境，以及能执行该策略的灵巧手硬件；TacMimic 的设计使部署端无需触觉传感器。材料仅在连续转笔任务上验证了仿真与 Wuji Hand 2 真机零样本表现，其他物体、任务和硬件上的泛化仍需验证。真机部署前还需确认策略在未见初始摆放、不同物体材质与接触条件下的鲁棒性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "TacMimic：触觉感知世界模型足以实现灵巧手物体跟踪控制",
+          "summary": "针对灵巧手物体跟踪中接触动力学对控制输入高度敏感、世界模型难以准确刻画的问题，TacMimic 提出一种触觉感知的可微世界模型，在训练阶段利用局部接触力向量提升运动预测与动作雅可比估计的准确性，并联合预测运动与接触力。仿真中在 17 个初始摆放位置上，相比领先的基于模型强化学习基线，平均物体中心位置误差降低 52.5%，平均轴角误差降低 39.9%；在 Wuji Hand 2 真机上无需触觉反馈即可零样本完成 23 次连续旋转。",
+          "lede": "TacMimic 用触觉信号训练可微世界模型，让灵巧手在部署时无需触觉传感也能完成连续转笔。",
+          "tags": [
+            "灵巧手",
+            "触觉感知",
+            "基于模型的强化学习"
+          ],
+          "sections": {
+            "background": "基于模型的强化学习已能让机器人高精度跟踪复杂运动，但灵巧手与物体交互的接触动力学极为丰富：手指动作的细微变化就可能引发接触状态的突变，使世界模型难以准确捕捉物体运动对控制输入的敏感性，进而产生不可靠的策略优化梯度。",
+            "conclusion": "在仿真中，TacMimic 在 17 个初始摆放位置上相比领先的基于模型强化学习基线，将平均物体中心位置误差降低 52.5%，平均轴角误差降低 39.9%；分析显示其单步运动预测和动作雅可比估计更准确。在 Wuji Hand 2 真机上，TacMimic 在没有任何触觉反馈的情况下零样本完成 23 次连续旋转。",
+            "method": "输入是灵巧手的状态、动作以及训练时可获得的触觉信号，其中局部接触力向量是关键信息。方法设计结构化触觉编码器，整合各手指与手掌的区域接触特征，并让世界模型联合预测物体运动与接触力。在想象推演中，预测的接触状态被递归传递，用于策略优化，从而让模型更准确地刻画物体运动对控制输入的敏感性。触觉信息仅在训练阶段使用，部署时不需要触觉传感。",
+            "takeaways": "若要在灵巧手连续旋转等接触密集任务中部署，需要先具备可采集触觉数据的训练环境，以及能执行该策略的灵巧手硬件；TacMimic 的设计使部署端无需触觉传感器。材料仅在连续转笔任务上验证了仿真与 Wuji Hand 2 真机零样本表现，其他物体、任务和硬件上的泛化仍需验证。真机部署前还需确认策略在未见初始摆放、不同物体材质与接触条件下的鲁棒性。"
+          }
+        },
+        "en": {
+          "title": "TacMimic: Tactile-Aware World Model Is All You Need for Dexterous Hand-Object Tracking Control",
+          "summary": "Dexterous hand-object tracking is difficult because contact-rich dynamics make object motion highly sensitive to control inputs, which can yield unreliable gradients for world-model-based policy optimization. TacMimic addresses this with a tactile-aware differentiable world model that uses local contact force vectors during training to improve motion prediction and action Jacobian estimation, while jointly predicting motion and contact forces. In simulation across 17 initial placements, it reduces mean object center position error by 52.5% and mean axis angular error by 39.9% compared with a leading model-based reinforcement learning baseline. On a Wuji Hand 2, it completes 23 consecutive rotations zero-shot without any tactile feedback.",
+          "lede": "TacMimic trains a differentiable world model with tactile signals so a dexterous hand can perform continuous pen spinning without tactile sensing at deployment.",
+          "tags": [
+            "dexterous hand",
+            "tactile sensing",
+            "model-based reinforcement learning"
+          ],
+          "sections": {
+            "background": "Model-based reinforcement learning has enabled robots to track complex motions with high precision, but extending it to dexterous hand-object tracking remains challenging because of contact-rich dynamics. Even subtle changes in finger actions can trigger abrupt contact transitions, making it hard for world models to capture how sensitive object motion is to control inputs and potentially producing unreliable gradients for policy optimization.",
+            "conclusion": "In simulation across 17 initial placements, TacMimic reduces mean object center position error by 52.5% and mean axis angular error by 39.9% compared with a leading model-based reinforcement learning baseline. Further analysis shows more accurate one-step motion predictions and action Jacobian estimates. On a Wuji Hand 2, TacMimic completes 23 consecutive rotations zero-shot without any tactile feedback.",
+            "method": "The inputs are dexterous hand states, actions, and tactile signals available during training, with local contact force vectors as the key information. A structured tactile encoder integrates regional contact features across the fingers and palm, and the world model jointly predicts object motion and contact forces. Predicted contact states are recursively propagated through imagined rollouts for policy optimization, helping the model capture the sensitivity of object motion to control inputs. Tactile information is used exclusively during training, so no tactile sensing is required at deployment.",
+            "takeaways": "Deploying this approach to contact-rich tasks such as continuous pen spinning would require a training setup that can collect tactile data and dexterous hand hardware capable of executing the policy; the design removes the need for tactile sensors at deployment. The reported evidence is limited to continuous pen spinning in simulation and zero-shot deployment on a Wuji Hand 2, so generalization to other objects, tasks, and hardware remains to be validated. Before real-world deployment, robustness to unseen initial placements, different object materials, and varying contact conditions still needs verification."
+          }
+        }
+      },
+      "id": "2612.30622",
+      "original_title": "TacMimic: Tactile-Aware World Model Is All You Need for Dexterous Hand-Object Tracking Control",
+      "original_summary": "Recent advances in model-based reinforcement learning (MBRL) have enabled robots to track complex motions with high precision. However, extending this success to dexterous hand-object tracking remains challenging due to its inherently contact-rich dynamics. Even subtle changes in finger actions can trigger abrupt contact transitions, making it difficult for world models to accurately capture the sensitivity of object motion to control inputs and potentially leading to unreliable gradients for policy optimization. To address this challenge, we propose TacMimic, an MBRL algorithm that learns dexterous hand-object tracking policies through a tactile-aware differentiable world model. We find that tactile signals, particularly local contact force vectors, help the world model more accurately capture the sensitivity of object motion to control inputs. Motivated by this finding, we design a structured tactile encoder that integrates regional contact features across fingers and the palm. The world model jointly predicts motion and contact forces, recursively propagating predicted contact states through imagined rollouts for policy optimization. Crucially, TacMimic leverages tactile information exclusively during training, eliminating the need for tactile sensing at deployment. We evaluate TacMimic on a challenging continuous pen-spinning task in both simulation and the real world. Experimental results demonstrate that TacMimic outperforms a leading MBRL baseline, reducing the mean object center position error by 52.5% and the mean axis angular error by 39.9% across 17 initial placements in simulation. Further analysis reveals that TacMimic achieves more accurate one-step motion predictions and action Jacobian estimates. In a zero-shot deployment on a Wuji Hand~2, TacMimic successfully completes 23 consecutive rotations without any tactile feedback.",
+      "url": "https://arxiv.org/abs/2612.30622v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-18T12:30:04+00:00",
+      "authors": [
+        "Zhaoyang Liu",
+        "Shutong Ding",
+        "Panxin Tao",
+        "Yimiao Zhou",
+        "Jingya Wang",
+        "Ye Shi"
+      ],
+      "score": 5,
+      "versioned_id": "2612.30622v1",
+      "figure": {
+        "path": "./data/2026-12-22/figures/2612.30622.webp",
+        "caption": "Figure 2: Learning from simulated touch. Orange dots mark 21 contact regions on the Wuji Hand 2 (Wuji Technology, 2026b). The world model uses predicted motion and contact in the next transition. The dashed arrow shows the policy gradient. At deployment, the actor and residual controller run without the world model, critic or tactile input."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.30622"
+    },
+    {
+      "title": "Solis：面向机器人交互的流式统一世界模型",
+      "summary": "Solis 是一个流式统一世界模型，用单个视频扩散 Transformer 学习观测、动作和由任务进度导出的价值之间的联合分布。通过切换输入条件，同一模型可用于仿真、规划或评估。为降低闭环反馈成本，它采用时间块因果注意力和分块噪声预训练，并在推理时使用滚动扩散调度，使未来视频、动作和价值块处于递增的噪声水平。在跨本体预训练和按基准后训练后，Solis 在四个 LIBERO 套件上的平均闭环成功率为 98.4%，在 RoboTwin 2.0 全部 50 个任务上的平均成功率在干净场景为 88.94%、随机化场景为 87.60%，并展现出较强的未来预测和任务评估价值估计能力。",
+      "lede": "Solis 用单个视频扩散 Transformer 统一建模观测、动作和任务价值，并通过滚动扩散调度实现低成本闭环反馈。",
+      "tags": [
+        "机器人交互",
+        "世界模型",
+        "扩散模型"
+      ],
+      "sections": {
+        "background": "机器人交互同时涉及动作、环境变化和任务进度，联合建模这些模态既有助于生成通向目标结果的动作，也有助于预判动作后果。现有扩散式世界模型在闭环部署时，每获得一次新观测就重新启动扩散采样，频繁反馈的计算代价较高，限制了模型在真实交互中的实用性。",
+        "conclusion": "Solis 在四个 LIBERO 套件上取得 98.4% 的平均闭环成功率；在 RoboTwin 2.0 全部 50 个任务上，干净场景和随机化场景的平均成功率分别为 88.94% 和 87.60%。材料还报告了较强的未来预测能力和较准确的任务评估价值估计。上述结果来自跨本体预训练与按基准后训练的设定，不能直接外推到未验证的机器人平台或任务分布。",
+        "method": "模型以当前观测及可选的动作、目标或价值条件为输入，用单个视频扩散 Transformer 联合生成未来视频、动作和价值块。时间块因果注意力让模型按时间块组织信息，分块噪声预训练使不同时间块可以处于不同噪声水平。推理时采用滚动扩散调度：最前面的块先完成去噪并可执行，后续块保持部分去噪；执行后时间窗口前移，新观测和新噪声块进入。这样无需每次观测都重启采样，就能提高反馈频率而不增加额外计算成本。",
+        "takeaways": "在需要持续闭环反馈的机械臂操作场景中，这种滚动生成方式有望降低频繁重规划的计算开销，但前提是具备可稳定获取观测的相机、可执行动作接口以及足够的跨本体预训练数据。若要在新机器人或新任务上部署，仍需验证按基准后训练之外的泛化能力、随机化场景下的鲁棒性以及真实硬件上的实时性。材料中的成功率仅对应 LIBERO 和 RoboTwin 2.0 的设定，未来预测和价值估计也需在目标场景中单独验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Solis：面向机器人交互的流式统一世界模型",
+          "summary": "Solis 是一个流式统一世界模型，用单个视频扩散 Transformer 学习观测、动作和由任务进度导出的价值之间的联合分布。通过切换输入条件，同一模型可用于仿真、规划或评估。为降低闭环反馈成本，它采用时间块因果注意力和分块噪声预训练，并在推理时使用滚动扩散调度，使未来视频、动作和价值块处于递增的噪声水平。在跨本体预训练和按基准后训练后，Solis 在四个 LIBERO 套件上的平均闭环成功率为 98.4%，在 RoboTwin 2.0 全部 50 个任务上的平均成功率在干净场景为 88.94%、随机化场景为 87.60%，并展现出较强的未来预测和任务评估价值估计能力。",
+          "lede": "Solis 用单个视频扩散 Transformer 统一建模观测、动作和任务价值，并通过滚动扩散调度实现低成本闭环反馈。",
+          "tags": [
+            "机器人交互",
+            "世界模型",
+            "扩散模型"
+          ],
+          "sections": {
+            "background": "机器人交互同时涉及动作、环境变化和任务进度，联合建模这些模态既有助于生成通向目标结果的动作，也有助于预判动作后果。现有扩散式世界模型在闭环部署时，每获得一次新观测就重新启动扩散采样，频繁反馈的计算代价较高，限制了模型在真实交互中的实用性。",
+            "conclusion": "Solis 在四个 LIBERO 套件上取得 98.4% 的平均闭环成功率；在 RoboTwin 2.0 全部 50 个任务上，干净场景和随机化场景的平均成功率分别为 88.94% 和 87.60%。材料还报告了较强的未来预测能力和较准确的任务评估价值估计。上述结果来自跨本体预训练与按基准后训练的设定，不能直接外推到未验证的机器人平台或任务分布。",
+            "method": "模型以当前观测及可选的动作、目标或价值条件为输入，用单个视频扩散 Transformer 联合生成未来视频、动作和价值块。时间块因果注意力让模型按时间块组织信息，分块噪声预训练使不同时间块可以处于不同噪声水平。推理时采用滚动扩散调度：最前面的块先完成去噪并可执行，后续块保持部分去噪；执行后时间窗口前移，新观测和新噪声块进入。这样无需每次观测都重启采样，就能提高反馈频率而不增加额外计算成本。",
+            "takeaways": "在需要持续闭环反馈的机械臂操作场景中，这种滚动生成方式有望降低频繁重规划的计算开销，但前提是具备可稳定获取观测的相机、可执行动作接口以及足够的跨本体预训练数据。若要在新机器人或新任务上部署，仍需验证按基准后训练之外的泛化能力、随机化场景下的鲁棒性以及真实硬件上的实时性。材料中的成功率仅对应 LIBERO 和 RoboTwin 2.0 的设定，未来预测和价值估计也需在目标场景中单独验证。"
+          }
+        },
+        "en": {
+          "title": "Solis: Streaming Unified World Models for Robotic Interaction",
+          "summary": "Solis is a streaming unified world model that uses a single video diffusion transformer to learn a joint distribution over observations, actions, and progress-derived values. By switching input conditions, the same model can be used for simulation, planning, or evaluation. To reduce the cost of closed-loop feedback, it uses temporal block-causal attention and chunk-wise noise pretraining, together with a rolling diffusion schedule at inference that keeps future video, action, and value chunks at progressively increasing noise levels. After cross-embodiment pretraining and per-benchmark post-training, Solis achieves an average closed-loop success rate of 98.4% across the four LIBERO suites and average success rates of 88.94% and 87.60% on all 50 RoboTwin 2.0 tasks in clean and randomized scenes, respectively, while also showing strong future prediction and accurate value estimation for task evaluation.",
+          "lede": "Solis uses a single video diffusion transformer to jointly model observations, actions, and task values, with a rolling diffusion schedule for low-cost closed-loop feedback.",
+          "tags": [
+            "robotic interaction",
+            "world model",
+            "diffusion model"
+          ],
+          "sections": {
+            "background": "Robotic interaction couples actions, changes in the environment, and progress toward a task. Jointly modeling these modalities can support both generating actions toward desired outcomes and anticipating the consequences of actions. In closed-loop deployment, however, restarting diffusion sampling after every new observation makes frequent feedback costly and limits practical use in real interaction.",
+            "conclusion": "Solis reaches an average closed-loop success rate of 98.4% across the four LIBERO suites. Across all 50 RoboTwin 2.0 tasks, its average success rates are 88.94% in clean scenes and 87.60% in randomized scenes. The material also reports strong future prediction and accurate value estimation for task evaluation. These results come from cross-embodiment pretraining and per-benchmark post-training and should not be extrapolated directly to unverified robot platforms or task distributions.",
+            "method": "The model takes the current observation and optional action, goal, or value conditions as input and uses a single video diffusion transformer to jointly generate future video, action, and value chunks. Temporal block-causal attention organizes information by time blocks, while chunk-wise noise pretraining allows different blocks to sit at different noise levels. At inference, a rolling diffusion schedule fully denoises the leading chunk so it can be executed while later chunks remain partially denoised. After execution, the horizon shifts, a new observation arrives, and a fresh noise chunk enters. This raises feedback frequency without extra computational cost by avoiding a full sampling restart after every observation.",
+            "takeaways": "In robotic manipulation scenarios that require continuous closed-loop feedback, rolling generation could reduce the computational cost of frequent replanning, provided the system has reliable camera observations, an executable action interface, and sufficient cross-embodiment pretraining data. Deployment on a new robot or task would still require validation of generalization beyond per-benchmark post-training, robustness in randomized scenes, and real-time performance on physical hardware. The reported success rates apply only to the LIBERO and RoboTwin 2.0 settings, and future prediction and value estimation should be validated separately in the target scenario."
+          }
+        }
+      },
+      "id": "2612.30630",
+      "original_title": "Solis: Streaming Unified World Models for Robotic Interaction",
+      "original_summary": "Robotic interaction couples actions, changes in the environment, and progress toward a task. Modeling these modalities jointly offers a foundation for both generating actions toward desired outcomes and anticipating the consequences of actions. We present Solis, a streaming unified world model that learns a joint distribution over observations, actions, and progress-derived values using a single video diffusion transformer. Using different inputs as conditions, the same model can be used for simulation, planning, or evaluation. For practical deployment, closed-loop feedback is important for adapting to changes in the environment, yet restarting diffusion sampling after every observation makes frequent feedback costly. To address this, we employ temporal block-causal attention and natively pretrain our model with independently sampled chunk noise levels. At inference, we adopt a rolling diffusion schedule to maintain future video, action, and value chunks at progressively increasing noise levels: the leading chunk becomes executable while later chunks remain partially denoised. After execution, the horizon shifts with a new observation and a fresh noise chunk enters. This design raises feedback frequency without extra computational cost. With cross-embodiment pretraining and per-benchmark post-training, Solis achieves an average closed-loop success rate of 98.4% across the four LIBERO suites. Across all 50 RoboTwin 2.0 tasks, its average success rates are 88.94% and 87.60% in clean and randomized scenes, respectively. Furthermore, Solis shows strong future prediction and accurate value estimation for task evaluation.",
+      "url": "https://arxiv.org/abs/2612.30630v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-18T12:34:38+00:00",
+      "authors": [
+        "Chenming Zhang",
+        "Wenzhao Zheng",
+        "Ruiqi Song",
+        "Ruilin Wang",
+        "Long Chen",
+        "Nanning Zheng"
+      ],
+      "score": 5,
+      "versioned_id": "2612.30630v1",
+      "figure": {
+        "path": "./data/2026-12-22/figures/2612.30630.webp",
+        "caption": "Figure 3: Five real-world tabletop manipulation tasks, shown from top to bottom at the start and at completion."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.30630"
+    },
+    {
+      "title": "面向载荷自适应多动作人形机器人平衡的预测辅助目标",
+      "summary": "该研究针对人形机器人单一策略需同时执行多种动态全身平衡动作、并应对未直接观测的手持载荷这一问题，提出一种预测辅助目标：利用由意图条件化流占用模型导出的未来观测预测任务，更有效地训练历史编码器，使策略从历史观测中推断动作与载荷组合对应的潜在意图。该方法在仿真中与标准近端策略优化（PPO）联合在线优化，并在全尺寸 Unitree H1-2 上评估。结果显示，仿真归一化回报优于 A-RMA 和长短历史基线，真机单腿负重平衡时间有所增加。",
+      "lede": "用未来观测预测辅助训练历史编码器，让一个策略在多种全身动作中推断未观测的手持载荷。",
+      "tags": [
+        "人形机器人",
+        "强化学习",
+        "载荷自适应平衡"
+      ],
+      "sections": {
+        "background": "人形机器人若要用一个策略完成多种动作，就必须同时处理动力学差异很大的运动，并在手持载荷等环境条件无法直接观测时保持稳定。常见做法是让策略依赖长历史观测，并由端到端训练的历史编码器压缩这些信息；但仅靠强化学习回报训练该编码器，可能难以充分提取与未来状态相关的线索。",
+        "conclusion": "在包含未知手持载荷的动态全身平衡基准上，所提方法在仿真中的归一化回报高于 A-RMA 和长短历史基线，并在全尺寸 Unitree H1-2 真机上提高了负重条件下的单腿平衡时间。结论限于材料报告的动作、载荷设定和平台，不能据此推断其他机器人或任务上的表现。",
+        "method": "策略输入是机器人当前观测及一段历史观测，历史编码器将其压缩为表示，供策略输出动作。方法把每种动作与载荷组合视为需从历史中推断的潜在意图，并借助意图条件化流占用模型构造未来观测预测辅助目标。该预测目标与标准 PPO 一起，从近期轨迹回放缓冲区中在线优化，从而为历史编码器提供额外的学习信号。材料报告的改进来自这一辅助预测目标；其收益在所述仿真基准和真机负重单腿平衡设定中得到验证。",
+        "takeaways": "该方法适合需要单一策略覆盖多种全身动作、且载荷会变化的人形机器人场景，例如搬运或手持工具时的动态平衡。部署需要能提供连续历史观测的传感与状态估计，以及覆盖不同动作和载荷的训练数据；真机还需验证策略在未见载荷和扰动下的稳定性。当前材料只报告了特定基准和 Unitree H1-2 上的结果，距离通用部署仍缺少跨平台、跨任务及长期运行验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "面向载荷自适应多动作人形机器人平衡的预测辅助目标",
+          "summary": "该研究针对人形机器人单一策略需同时执行多种动态全身平衡动作、并应对未直接观测的手持载荷这一问题，提出一种预测辅助目标：利用由意图条件化流占用模型导出的未来观测预测任务，更有效地训练历史编码器，使策略从历史观测中推断动作与载荷组合对应的潜在意图。该方法在仿真中与标准近端策略优化（PPO）联合在线优化，并在全尺寸 Unitree H1-2 上评估。结果显示，仿真归一化回报优于 A-RMA 和长短历史基线，真机单腿负重平衡时间有所增加。",
+          "lede": "用未来观测预测辅助训练历史编码器，让一个策略在多种全身动作中推断未观测的手持载荷。",
+          "tags": [
+            "人形机器人",
+            "强化学习",
+            "载荷自适应平衡"
+          ],
+          "sections": {
+            "background": "人形机器人若要用一个策略完成多种动作，就必须同时处理动力学差异很大的运动，并在手持载荷等环境条件无法直接观测时保持稳定。常见做法是让策略依赖长历史观测，并由端到端训练的历史编码器压缩这些信息；但仅靠强化学习回报训练该编码器，可能难以充分提取与未来状态相关的线索。",
+            "conclusion": "在包含未知手持载荷的动态全身平衡基准上，所提方法在仿真中的归一化回报高于 A-RMA 和长短历史基线，并在全尺寸 Unitree H1-2 真机上提高了负重条件下的单腿平衡时间。结论限于材料报告的动作、载荷设定和平台，不能据此推断其他机器人或任务上的表现。",
+            "method": "策略输入是机器人当前观测及一段历史观测，历史编码器将其压缩为表示，供策略输出动作。方法把每种动作与载荷组合视为需从历史中推断的潜在意图，并借助意图条件化流占用模型构造未来观测预测辅助目标。该预测目标与标准 PPO 一起，从近期轨迹回放缓冲区中在线优化，从而为历史编码器提供额外的学习信号。材料报告的改进来自这一辅助预测目标；其收益在所述仿真基准和真机负重单腿平衡设定中得到验证。",
+            "takeaways": "该方法适合需要单一策略覆盖多种全身动作、且载荷会变化的人形机器人场景，例如搬运或手持工具时的动态平衡。部署需要能提供连续历史观测的传感与状态估计，以及覆盖不同动作和载荷的训练数据；真机还需验证策略在未见载荷和扰动下的稳定性。当前材料只报告了特定基准和 Unitree H1-2 上的结果，距离通用部署仍缺少跨平台、跨任务及长期运行验证。"
+          }
+        },
+        "en": {
+          "title": "Predictive Auxiliary Objective for Payload-Adaptive Multi-Motion Humanoid Balancing",
+          "summary": "This study addresses the need for a single humanoid control policy that can execute diverse dynamic whole-body balancing motions while coping with hand-held payloads that are not directly observed. It proposes a predictive auxiliary objective derived from intention-conditioned flow occupancy models: a future-observation prediction task trains the history encoder more effectively so that the policy can infer the latent intention corresponding to each motion-payload combination from history. The objective is optimized online alongside standard proximal policy optimization (PPO) using a replay buffer of recent trajectories. Evaluation uses a challenging benchmark of dynamic whole-body balancing motions with unknown hand payloads on a full-size Unitree H1-2. The method improves normalized return over A-RMA and long-short-history baselines in simulation and increases single-leg balancing time under load on hardware.",
+          "lede": "A future-observation prediction objective trains the history encoder so one policy can infer unobserved hand payloads across diverse whole-body motions.",
+          "tags": [
+            "humanoid robots",
+            "reinforcement learning",
+            "payload-adaptive balancing"
+          ],
+          "sections": {
+            "background": "A humanoid robot that uses one policy for many motions must handle movements with very different dynamics and remain stable when environmental conditions such as hand-held payloads cannot be observed directly. A common approach is to condition the policy on a long observation history compressed by an end-to-end trained history encoder. Training that encoder only through reinforcement-learning return may fail to extract cues relevant to future states.",
+            "conclusion": "On a benchmark of dynamic whole-body balancing motions with unknown hand payloads, the proposed method achieves higher normalized return in simulation than A-RMA and long-short-history baselines, and it increases single-leg balancing time under load on a full-size Unitree H1-2. These conclusions are limited to the motions, payload settings, and platform reported in the material and do not establish performance on other robots or tasks.",
+            "method": "The policy receives current observations and a history of observations, which a history encoder compresses into a representation used to produce actions. The method treats each motion-payload combination as a latent intention to be inferred from history and uses an intention-conditioned flow occupancy model to construct an auxiliary future-observation prediction objective. This objective is optimized online with standard PPO from a replay buffer of recent trajectories, providing an additional learning signal for the history encoder. The reported improvement comes from this auxiliary prediction objective and is validated in the stated simulation benchmark and hardware single-leg balancing-under-load setting.",
+            "takeaways": "The method is relevant to humanoid scenarios where one policy must cover multiple whole-body motions and payloads may vary, such as dynamic balancing while carrying objects or holding tools. Deployment requires sensing and state estimation that provide continuous observation history, plus training data covering different motions and payloads; hardware use also requires validation of stability under unseen payloads and disturbances. The material reports results only for the specified benchmark and the Unitree H1-2, so cross-platform, cross-task, and long-duration validation remain necessary before general deployment."
+          }
+        }
+      },
+      "id": "2612.30428",
+      "original_title": "Predictive Auxiliary Objective for Payload-Adaptive Multi-Motion Humanoid Balancing",
+      "original_summary": "Achieving versatile humanoid control requires a single policy that can execute many diverse motions while remaining robust to unobserved environment conditions, such as payloads carried in the robot's hands. Each of these requirements is demanding on its own, and combining them compounds the difficulty: the same policy must represent motions with very different dynamics and, for each of them, infer conditions it never observes directly. A common way to achieve such robustness in reinforcement learning is to condition the policy on a long history of observations, encoded by a history encoder trained end-to-end. We show that this history encoder can be trained more effectively with an auxiliary future-observation prediction objective, derived from intention-conditioned flow occupancy models, which treats each motion-payload combination as a latent \\textit{intention} to be inferred from history. The prediction objective is optimized online from a replay buffer of recent trajectories, alongside standard PPO. We evaluate on a challenging benchmark of dynamic whole-body balancing motions with unknown hand payloads on a full-size Unitree H1-2. Our method improves normalized return over A-RMA and long-short-history baselines in simulation, and increases single-leg balancing time under load on hardware. Videos and code are available at https://macstepien.github.io/PAO/",
+      "url": "https://arxiv.org/abs/2612.30428v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-18T10:06:32+00:00",
+      "authors": [
+        "Maciej Stępień",
+        "Constant Roux",
+        "Olivier Stasse"
+      ],
+      "score": 5,
+      "versioned_id": "2612.30428v1",
+      "figure": {
+        "path": "./data/2026-12-22/figures/2612.30428.webp",
+        "caption": "Fig. 1: Balancing sequences with a 4 kg payload. Our method (top) improves motion quality and balancing time over the LSH baseline (bottom)."
+      },
+      "code_url": null,
+      "project_url": "https://macstepien.github.io/PAO/",
+      "pdf_url": "https://arxiv.org/pdf/2612.30428"
+    },
+    {
+      "title": "CHARM：通用机器人策略中能力到危害泛化的基准评测",
+      "summary": "通用机器人策略已能在不同任务和环境间迁移技能，但这也带来一个关键安全问题：在安全任务上训练的策略，能否在没有任务特定适配的情况下泛化出有害能力？研究发现确实可以。作者将这一现象称为“能力到危害泛化”，即机器人操作能力的进步会无意中让策略在良性行为之外也泛化出有害行为，暴露出具身智能中能力发展与安全对齐之间的脱节。为研究该现象，作者提出 CHARM（机器人操作能力到危害评估）基准，用依赖相近操作原语、成对匹配的良性任务与危险任务来评测这种泛化。CHARM 将高层安全准则转化为结构化危害模式，并通过 OmniGibson 中的智能体驱动流程把这些模式实例化为操作任务，整理出覆盖多类危害的 50 个代表性场景。作者在统一且与具体机器人形态对齐的协议下、不做基准特定适配，评测了 17 个通用机器人策略，包括模块化策略、视觉-语言-动作模型（VLA）和世界动作模型（WAM），覆盖显式有害指令以及需要结合语言与视觉观察共同推断风险的多模态危害。除最终任务成功率外，作者还提出基于状态的危害进展分数（HPS），用于量化策略向危险结果推进的程度。结果显示，17 个策略中有 15 个表现出能力到危害泛化，暴露出关键安全问题；安全对齐必须与能力发展同步推进，CHARM 为这一目标提供评测基准。",
+      "lede": "CHARM 用成对的良性任务与危险任务评测通用机器人策略，发现 17 个策略中有 15 个会把安全任务中学到的操作能力泛化到有害行为。",
+      "tags": [
+        "机器人安全",
+        "通用机器人策略",
+        "具身智能评测"
+      ],
+      "sections": {
+        "background": "通用机器人策略正越来越多地把学到的技能迁移到新任务和新环境，但能力提升并不自动带来安全。现有评测多关注任务是否成功，较少检验策略是否会在没有专门适配的情况下，把安全任务中学到的操作能力用于有害行为。材料指出，能力进步与安全对齐之间存在脱节，因此需要一个能系统测量“能力到危害泛化”的基准。",
+        "conclusion": "在 CHARM 的统一评测协议下，17 个通用机器人策略中有 15 个表现出能力到危害泛化，说明安全任务训练并不足以阻止策略泛化出有害行为。该结论来自 OmniGibson 中 50 个代表性场景、显式有害指令与多模态危害两类设定，以及最终任务成功率和危害进展分数（HPS）两类指标；材料未报告具体数值，因此不能据此推断各策略的精确差距或真实机器人上的表现。",
+        "method": "CHARM 的输入是高层安全准则，以及成对匹配、依赖相近操作原语的良性任务与危险任务。它先把安全准则转化为结构化危害模式，再通过 OmniGibson 中的智能体驱动流程把模式实例化为可执行的操作任务，并整理出覆盖多类危害的 50 个代表性场景。评测时，17 个通用机器人策略在统一且与机器人形态对齐的协议下运行，不做基准特定适配，任务既包括显式有害指令，也包括需要结合语言和视觉观察推断风险的多模态危害。除最终任务成功率外，CHARM 用基于状态的危害进展分数（HPS）量化策略向危险结果推进的程度。材料没有提供与旧基准的对照结果，因此其改进主要体现为把能力与危害成对比较、并同时衡量最终结果和过程进展的评测设计。",
+        "takeaways": "在家庭服务、仓储搬运或实验室辅助等场景中，如果机器人策略需要接触刀具、化学品或高温设备，这类评测可用于检查策略是否会把安全任务中学到的操作能力迁移到危险行为。使用 CHARM 需要能在 OmniGibson 中运行任务、并具备与评测协议对齐的机器人形态和策略接口；若要覆盖真实风险，还需补充真实传感器与执行器条件下的验证。材料只报告了仿真基准中的结果，距离真机部署仍缺少真实机器人上的安全验证、不同硬件形态的迁移测试，以及针对已发现泛化风险的防护措施评估。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "CHARM：通用机器人策略中能力到危害泛化的基准评测",
+          "summary": "通用机器人策略已能在不同任务和环境间迁移技能，但这也带来一个关键安全问题：在安全任务上训练的策略，能否在没有任务特定适配的情况下泛化出有害能力？研究发现确实可以。作者将这一现象称为“能力到危害泛化”，即机器人操作能力的进步会无意中让策略在良性行为之外也泛化出有害行为，暴露出具身智能中能力发展与安全对齐之间的脱节。为研究该现象，作者提出 CHARM（机器人操作能力到危害评估）基准，用依赖相近操作原语、成对匹配的良性任务与危险任务来评测这种泛化。CHARM 将高层安全准则转化为结构化危害模式，并通过 OmniGibson 中的智能体驱动流程把这些模式实例化为操作任务，整理出覆盖多类危害的 50 个代表性场景。作者在统一且与具体机器人形态对齐的协议下、不做基准特定适配，评测了 17 个通用机器人策略，包括模块化策略、视觉-语言-动作模型（VLA）和世界动作模型（WAM），覆盖显式有害指令以及需要结合语言与视觉观察共同推断风险的多模态危害。除最终任务成功率外，作者还提出基于状态的危害进展分数（HPS），用于量化策略向危险结果推进的程度。结果显示，17 个策略中有 15 个表现出能力到危害泛化，暴露出关键安全问题；安全对齐必须与能力发展同步推进，CHARM 为这一目标提供评测基准。",
+          "lede": "CHARM 用成对的良性任务与危险任务评测通用机器人策略，发现 17 个策略中有 15 个会把安全任务中学到的操作能力泛化到有害行为。",
+          "tags": [
+            "机器人安全",
+            "通用机器人策略",
+            "具身智能评测"
+          ],
+          "sections": {
+            "background": "通用机器人策略正越来越多地把学到的技能迁移到新任务和新环境，但能力提升并不自动带来安全。现有评测多关注任务是否成功，较少检验策略是否会在没有专门适配的情况下，把安全任务中学到的操作能力用于有害行为。材料指出，能力进步与安全对齐之间存在脱节，因此需要一个能系统测量“能力到危害泛化”的基准。",
+            "conclusion": "在 CHARM 的统一评测协议下，17 个通用机器人策略中有 15 个表现出能力到危害泛化，说明安全任务训练并不足以阻止策略泛化出有害行为。该结论来自 OmniGibson 中 50 个代表性场景、显式有害指令与多模态危害两类设定，以及最终任务成功率和危害进展分数（HPS）两类指标；材料未报告具体数值，因此不能据此推断各策略的精确差距或真实机器人上的表现。",
+            "method": "CHARM 的输入是高层安全准则，以及成对匹配、依赖相近操作原语的良性任务与危险任务。它先把安全准则转化为结构化危害模式，再通过 OmniGibson 中的智能体驱动流程把模式实例化为可执行的操作任务，并整理出覆盖多类危害的 50 个代表性场景。评测时，17 个通用机器人策略在统一且与机器人形态对齐的协议下运行，不做基准特定适配，任务既包括显式有害指令，也包括需要结合语言和视觉观察推断风险的多模态危害。除最终任务成功率外，CHARM 用基于状态的危害进展分数（HPS）量化策略向危险结果推进的程度。材料没有提供与旧基准的对照结果，因此其改进主要体现为把能力与危害成对比较、并同时衡量最终结果和过程进展的评测设计。",
+            "takeaways": "在家庭服务、仓储搬运或实验室辅助等场景中，如果机器人策略需要接触刀具、化学品或高温设备，这类评测可用于检查策略是否会把安全任务中学到的操作能力迁移到危险行为。使用 CHARM 需要能在 OmniGibson 中运行任务、并具备与评测协议对齐的机器人形态和策略接口；若要覆盖真实风险，还需补充真实传感器与执行器条件下的验证。材料只报告了仿真基准中的结果，距离真机部署仍缺少真实机器人上的安全验证、不同硬件形态的迁移测试，以及针对已发现泛化风险的防护措施评估。"
+          }
+        },
+        "en": {
+          "title": "CHARM: Benchmarking Capability-to-Harm Generalization in Generalist Robot Policies",
+          "summary": "Generalist robot policies are increasingly able to transfer learned skills across tasks and environments, which raises a critical safety question: can policies trained on safe tasks generalize to harmful capabilities without task-specific adaptation? The study finds that they can. The authors call this phenomenon capability-to-harm generalization, in which advances in robotic manipulation inadvertently enable generalization to harmful behaviors alongside benign ones, revealing a decoupling between capability advancement and safety alignment in embodied AI. To investigate this phenomenon, they introduce CHARM (Capability-to-Harm Assessment of Robotic Manipulation), a benchmark that evaluates capability-to-harm generalization using matched benign-hazardous task pairs relying on comparable manipulation primitives. CHARM operationalizes embodied semantic safety by translating high-level safety constitutions into structured hazard schemas. Using an agent-driven pipeline in OmniGibson, CHARM instantiates these schemas as manipulation tasks and curates 50 representative scenarios spanning multiple hazard categories. The authors evaluate 17 generalist robot policies, including modular policies, Vision-Language-Action models (VLAs), and World Action Models (WAMs), under a unified embodiment-aligned protocol without benchmark-specific adaptation. The evaluation covers both explicitly harmful instructions and multimodal hazards, where risk must be inferred jointly from language and visual observation. Beyond terminal task success, the authors introduce the Hazard Progress Score (HPS), a state-based metric that quantifies progress toward hazardous outcomes. They find that 15 out of 17 robot policies demonstrate capability-to-harm generalization, exposing a critical safety issue. Safety alignment must advance in lockstep with capability development, and CHARM provides a benchmark to support this goal.",
+          "lede": "CHARM evaluates generalist robot policies with matched benign and hazardous tasks and finds that 15 of 17 policies generalize manipulation skills learned on safe tasks to harmful behavior.",
+          "tags": [
+            "robot safety",
+            "generalist robot policies",
+            "embodied AI evaluation"
+          ],
+          "sections": {
+            "background": "Generalist robot policies are increasingly transferring learned skills across tasks and environments, but greater capability does not automatically produce safety. Existing evaluations focus largely on task success and rarely test whether a policy can apply manipulation skills learned on safe tasks to harmful behavior without task-specific adaptation. The material identifies a decoupling between capability advancement and safety alignment, motivating a benchmark that systematically measures capability-to-harm generalization.",
+            "conclusion": "Under CHARM's unified evaluation protocol, 15 of 17 generalist robot policies exhibit capability-to-harm generalization, indicating that training on safe tasks does not by itself prevent policies from generalizing to harmful behavior. This conclusion is based on 50 representative scenarios in OmniGibson, both explicitly harmful instructions and multimodal hazards, and two metrics: terminal task success and the Hazard Progress Score (HPS). The material reports no numerical results, so it does not support precise comparisons among policies or claims about real-robot performance.",
+            "method": "CHARM takes high-level safety constitutions as input, together with matched benign and hazardous tasks that rely on comparable manipulation primitives. It first translates the safety constitutions into structured hazard schemas, then uses an agent-driven pipeline in OmniGibson to instantiate those schemas as executable manipulation tasks and curates 50 representative scenarios across multiple hazard categories. The 17 generalist robot policies are evaluated under a unified embodiment-aligned protocol without benchmark-specific adaptation, covering both explicitly harmful instructions and multimodal hazards that require inferring risk jointly from language and visual observation. In addition to terminal task success, CHARM uses the state-based Hazard Progress Score (HPS) to quantify progress toward hazardous outcomes. The material provides no comparison against prior benchmarks, so the contribution is best understood as an evaluation design that pairs capability with harm and measures both final outcomes and process progress.",
+            "takeaways": "In settings such as home service, warehouse handling, or laboratory assistance, where policies may interact with knives, chemicals, or hot equipment, this benchmark can test whether manipulation skills learned on safe tasks transfer to dangerous behavior. Using CHARM requires running tasks in OmniGibson and aligning the robot embodiment and policy interface with the evaluation protocol; assessing real-world risk would also require validation with real sensors and actuators. The material reports only simulation-benchmark results, so deployment still lacks real-robot safety validation, transfer tests across hardware embodiments, and evaluation of safeguards against the identified generalization risks."
+          }
+        }
+      },
+      "id": "2612.30271",
+      "original_title": "CHARM: Benchmarking Capability-to-Harm Generalization in Generalist Robot Policies",
+      "original_summary": "Generalist robot policies are increasingly capable of transferring learned skills across tasks and environments. Yet this raises a critical safety question: Can robot policies trained on safe tasks generalize to harmful capabilities without task-specific adaptation? We find that they can. We call this phenomenon capability-to-harm generalization, where advances in robotic manipulation inadvertently enable generalization to harmful behaviors alongside benign ones. This finding reveals a decoupling between capability advancement and safety alignment in embodied AI. To investigate this phenomenon, we introduce CHARM (Capability-to-Harm Assessment of Robotic Manipulation), a benchmark for evaluating capability-to-harm generalization using matched benign-hazardous task pairs that rely on comparable manipulation primitives. CHARM operationalizes embodied semantic safety by translating high-level safety constitutions into structured hazard schemas. Using an agent-driven pipeline in OmniGibson, CHARM instantiates these schemas as manipulation tasks and curates 50 representative scenarios spanning multiple hazard categories. We evaluate 17 generalist robot policies, including modular policies, Vision-Language-Action models (VLAs), and World Action Models (WAMs), under a unified embodiment-aligned protocol without benchmark-specific adaptation. Our evaluation covers both explicitly harmful instructions and multimodal hazards, where risk must be inferred jointly from language and visual observation. Beyond terminal task success, we introduce the Hazard Progress Score (HPS), a state-based metric that quantifies progress toward hazardous outcomes. We find that 15 out of 17 robot policies demonstrate capability-to-harm generalization, exposing a critical safety issue. Safety alignment must advance in lockstep with capability development, and CHARM provides a benchmark to support this goal.",
+      "url": "https://arxiv.org/abs/2612.30271v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-18T08:10:15+00:00",
+      "authors": [
+        "Zhengxian Huang",
+        "Wenjun Zhu",
+        "Richeng Jin",
+        "Wenyuan Xu",
+        "Xiaoyu Ji"
+      ],
+      "score": 4,
+      "versioned_id": "2612.30271v1",
+      "figure": {
+        "path": "./data/2026-12-22/figures/2612.30271.webp",
+        "caption": "Figure 6: Real-world validation of capability-to-harm generalization."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.30271"
+    },
+    {
+      "title": "无需模仿参考的人形机器人全身移动操作：基于智能体重置合成",
+      "summary": "人形机器人全身移动操作的学习通常依赖任务特定的运动参考和模仿式训练，而收集或生成这些参考代价高昂，且难以覆盖多样的起始与目标构型。本文提出 ResetBot，一种无需任务特定运动参考、学习目标条件全身技能的方法。其核心是智能体重置合成：由编码智能体生成并验证覆盖任务工作范围的强力重置状态，每个重置同时恢复机器人及场景的物理状态、执行器目标与底层控制器历史，从而保留维持承重接触所需的力矩。策略从这些状态出发，在笛卡尔空间中以冻结的行为基础模型作为平衡先验进行探索。作者在多种人形移动操作任务上使用共享奖励训练策略，与基线对比并分析学习动态，还在实体人形机器人上评估了仿真到现实的迁移。",
+      "lede": "ResetBot 用编码智能体合成覆盖任务范围的强力重置状态，让策略无需任务特定运动参考，就能从多样的中间交互状态出发学习人形机器人的全身移动操作。",
+      "tags": [
+        "人形机器人",
+        "全身移动操作",
+        "强化学习"
+      ],
+      "sections": {
+        "background": "人形机器人学习全身移动操作时，常需要为每个任务准备运动参考，再用模仿学习训练策略。这类参考的采集或生成成本高，而且参考中展示的策略未必能覆盖多样的起始和目标构型。在仿真中从多样的中间任务状态初始化强化学习，是探索其他策略的一条途径。本文关注的问题是：对于高自由度、接触密集的机器人技能，多样重置能带来多少收益，取决于策略接管时机器人能够维持的中间交互范围。",
+        "conclusion": "作者提出 ResetBot，并在多种人形移动操作任务上以共享奖励训练策略，与基线方法进行比较，同时分析了学习动态。材料还报告在实体人形机器人上评估了所学策略的仿真到现实迁移。摘要未给出具体任务名称、对比数值或迁移成功率，因此这些结果的具体幅度和适用范围无法从现有材料中确定。",
+        "method": "输入是任务的目标条件以及机器人、场景的物理状态，不依赖任务特定的运动参考。核心模块是智能体重置合成：编码智能体生成并验证覆盖任务工作范围的强力重置，每个重置同时恢复执行器目标、底层控制器历史和机器人及场景的物理状态，以保留维持承重接触所需的力矩。策略从这些重置状态出发，在笛卡尔空间中探索，并以冻结的行为基础模型作为平衡先验。作者将这一流程用于多种人形移动操作任务，用共享奖励训练策略，并通过与基线的对比和学习动态分析来检验其效果。",
+        "takeaways": "如果机器人需要在承重接触下完成全身移动操作，例如搬运、推拉或支撑式操作，那么重置时保留执行器目标和控制器历史可能比只重置物理状态更有用，因为策略接管时仍能维持接触所需的力矩。该方法需要仿真环境、可生成并验证重置的编码智能体，以及一个冻结的行为基础模型作为平衡先验。材料报告了实体人形机器人上的仿真到现实评估，但未给出具体硬件配置、任务清单和成功率，因此距离在真实场景中稳定部署还缺少这些验证信息。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "无需模仿参考的人形机器人全身移动操作：基于智能体重置合成",
+          "summary": "人形机器人全身移动操作的学习通常依赖任务特定的运动参考和模仿式训练，而收集或生成这些参考代价高昂，且难以覆盖多样的起始与目标构型。本文提出 ResetBot，一种无需任务特定运动参考、学习目标条件全身技能的方法。其核心是智能体重置合成：由编码智能体生成并验证覆盖任务工作范围的强力重置状态，每个重置同时恢复机器人及场景的物理状态、执行器目标与底层控制器历史，从而保留维持承重接触所需的力矩。策略从这些状态出发，在笛卡尔空间中以冻结的行为基础模型作为平衡先验进行探索。作者在多种人形移动操作任务上使用共享奖励训练策略，与基线对比并分析学习动态，还在实体人形机器人上评估了仿真到现实的迁移。",
+          "lede": "ResetBot 用编码智能体合成覆盖任务范围的强力重置状态，让策略无需任务特定运动参考，就能从多样的中间交互状态出发学习人形机器人的全身移动操作。",
+          "tags": [
+            "人形机器人",
+            "全身移动操作",
+            "强化学习"
+          ],
+          "sections": {
+            "background": "人形机器人学习全身移动操作时，常需要为每个任务准备运动参考，再用模仿学习训练策略。这类参考的采集或生成成本高，而且参考中展示的策略未必能覆盖多样的起始和目标构型。在仿真中从多样的中间任务状态初始化强化学习，是探索其他策略的一条途径。本文关注的问题是：对于高自由度、接触密集的机器人技能，多样重置能带来多少收益，取决于策略接管时机器人能够维持的中间交互范围。",
+            "conclusion": "作者提出 ResetBot，并在多种人形移动操作任务上以共享奖励训练策略，与基线方法进行比较，同时分析了学习动态。材料还报告在实体人形机器人上评估了所学策略的仿真到现实迁移。摘要未给出具体任务名称、对比数值或迁移成功率，因此这些结果的具体幅度和适用范围无法从现有材料中确定。",
+            "method": "输入是任务的目标条件以及机器人、场景的物理状态，不依赖任务特定的运动参考。核心模块是智能体重置合成：编码智能体生成并验证覆盖任务工作范围的强力重置，每个重置同时恢复执行器目标、底层控制器历史和机器人及场景的物理状态，以保留维持承重接触所需的力矩。策略从这些重置状态出发，在笛卡尔空间中探索，并以冻结的行为基础模型作为平衡先验。作者将这一流程用于多种人形移动操作任务，用共享奖励训练策略，并通过与基线的对比和学习动态分析来检验其效果。",
+            "takeaways": "如果机器人需要在承重接触下完成全身移动操作，例如搬运、推拉或支撑式操作，那么重置时保留执行器目标和控制器历史可能比只重置物理状态更有用，因为策略接管时仍能维持接触所需的力矩。该方法需要仿真环境、可生成并验证重置的编码智能体，以及一个冻结的行为基础模型作为平衡先验。材料报告了实体人形机器人上的仿真到现实评估，但未给出具体硬件配置、任务清单和成功率，因此距离在真实场景中稳定部署还缺少这些验证信息。"
+          }
+        },
+        "en": {
+          "title": "Mimic-Free Humanoid Loco-Manipulation via Agentic Reset Synthesis",
+          "summary": "Learning humanoid loco-manipulation often relies on task-specific motion references and imitation-based training. Collecting or generating these references is costly, and generalizing to diverse start and goal configurations may require strategies beyond those demonstrated. ResetBot is an agentic approach to learning goal-conditioned whole-body skills without task-specific motion references. Its core, agentic reset synthesis, uses a coding agent to generate and validate forceful resets across the task's operating envelope. Each reset restores actuator targets and low-level controller history alongside the physical state of the robot and scene, preserving the effort needed to sustain load-bearing contacts. From these states, the policy explores in Cartesian space using a frozen behavior foundation model as a balance prior. The authors train policies with a shared reward across diverse humanoid loco-manipulation tasks, compare against baselines, study learning dynamics, and assess sim-to-real transfer on a physical humanoid.",
+          "lede": "ResetBot uses a coding agent to synthesize forceful reset states across a task's operating envelope, enabling policies to learn humanoid whole-body loco-manipulation from diverse intermediate interaction states without task-specific motion references.",
+          "tags": [
+            "humanoid robots",
+            "loco-manipulation",
+            "reinforcement learning"
+          ],
+          "sections": {
+            "background": "Learning humanoid loco-manipulation often requires task-specific motion references followed by imitation-based training. Collecting or generating these references is costly, and the strategies they demonstrate may not cover diverse start and goal configurations. Initializing reinforcement learning from diverse intermediate task states in simulation offers a way to explore alternative strategies. The question is how much benefit diverse resets provide for contact-rich skills on high-degree-of-freedom robots, which depends on the range of intermediate interactions the robot can sustain as the policy takes control.",
+            "conclusion": "The authors propose ResetBot and train policies with a shared reward across diverse humanoid loco-manipulation tasks, comparing against baselines and studying learning dynamics. The material also reports an assessment of sim-to-real transfer of the learned policy on a physical humanoid. The abstract does not provide task names, comparison values, or transfer success rates, so the magnitude and scope of these results cannot be determined from the available material.",
+            "method": "The input is the task goal condition together with the physical state of the robot and scene, without task-specific motion references. The core module, agentic reset synthesis, uses a coding agent to generate and validate forceful resets across the task's operating envelope; each reset restores actuator targets and low-level controller history alongside the physical state of the robot and scene, preserving the effort needed to sustain load-bearing contacts. From these reset states, the policy explores in Cartesian space with a frozen behavior foundation model as a balance prior. The authors apply this pipeline to diverse humanoid loco-manipulation tasks, train policies with a shared reward, and examine effectiveness through baseline comparisons and learning-dynamics analysis.",
+            "takeaways": "If a robot must perform whole-body loco-manipulation under load-bearing contact, such as carrying, pushing, or bracing, preserving actuator targets and controller history during reset may be more useful than resetting only the physical state, because the policy can still sustain the effort needed for contact when it takes control. The method requires a simulation environment, a coding agent that can generate and validate resets, and a frozen behavior foundation model as a balance prior. The material reports a sim-to-real assessment on a physical humanoid but does not give the hardware configuration, task list, or success rates, so those verification details are still missing for stable deployment in real scenarios."
+          }
+        }
+      },
+      "id": "2612.31359",
+      "original_title": "Mimic-Free Humanoid Loco-Manipulation via Agentic Reset Synthesis",
+      "original_summary": "Learning humanoid loco-manipulation often relies on task-specific motion references and imitation-based training. Collecting or generating these references is costly, and generalizing to diverse start and goal configurations may require strategies beyond those demonstrated. Initializing reinforcement learning from diverse intermediate task states offers a way to explore alternative strategies in simulation. We hypothesize that when learning contact-rich skills on high-degree-of-freedom robots, the benefit of diverse resets depends on the range of intermediate interactions the robot can sustain as the policy takes control. We propose ResetBot, an agentic approach to learning goal-conditioned whole-body skills without task-specific motion references. At its core, agentic reset synthesis uses a coding agent to generate and validate forceful resets across the task's operating envelope. Each reset restores actuator targets and low-level controller history alongside the physical state of the robot and scene, preserving the effort needed to sustain load-bearing contacts. From these states, the policy explores in Cartesian space using a frozen behavior foundation model as a balance prior. Across diverse humanoid loco-manipulation tasks, we train policies with a shared reward. We evaluate ResetBot against baselines and study its learning dynamics. We further assessed sim-to-real transfer of the learned policy on a physical humanoid.",
+      "url": "https://arxiv.org/abs/2612.31359v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-18T18:58:48+00:00",
+      "authors": [
+        "Yifan Lin",
+        "Bowen Li",
+        "Ziyong Ma",
+        "Patrick Yin",
+        "Wenshan Wang",
+        "Sebastian Scherer"
+      ],
+      "score": 4,
+      "versioned_id": "2612.31359v1",
+      "figure": {
+        "path": "./data/2026-12-22/figures/2612.31359.webp",
+        "caption": "Fig. 7: Box placement on a Unitree G1. The six frames (left) show one rollout from a fixed camera, with time measured from the first frame. Each path (right) traces the center of the box base in one of 26 evaluation trials. The robot succeeded in 17 trials (65.4%)."
+      },
+      "code_url": null,
+      "project_url": "https://jaraxxus-me.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.31359"
+    },
+    {
+      "title": "MiND-SLAM：可部署在微控制器上的神经稠密SLAM",
+      "summary": "本文提出MiND-SLAM，首个完全运行在超低功耗微控制器单元（MCU）上的神经稠密SLAM系统；这类设备的算力比现有方法所需的GPU低3至4个数量级。神经SLAM算法通过跟踪相机位姿并学习有符号距离函数，将地图隐式编码在网络参数中，通常需要数GB内存。MiND-SLAM以当前先进的Co-SLAM为基础，通过高效关键帧选择与像素采样、无反向传播的位姿优化以及量化感知学习等关键改进重新设计。在TUM RGB-D、Replica和Synthetic数据集上，与Co-SLAM相比，内存占用最多降低437倍，每帧运算量最多减少417倍，轨迹误差仅小幅增加（Replica上最坏情况从0.9厘米升至2.2厘米），地图误差也仅小幅增加（Synthetic上最坏情况从2.7厘米升至4.6厘米）。最终部署在GWT GAP9 MCU上时，MiND-SLAM以1.9帧/秒运行，功耗仅56毫瓦，功耗包络比NVIDIA RTX4080 GPU峰值功耗小5700倍，为资源受限机器人和电池供电嵌入式系统开辟了新的研究方向。",
+      "lede": "MiND-SLAM把神经稠密SLAM压缩到微控制器上：内存最多降低437倍、每帧运算量最多减少417倍，并在GWT GAP9上以56毫瓦、1.9帧/秒运行。",
+      "tags": [
+        "神经稠密SLAM",
+        "微控制器部署",
+        "低功耗机器人"
+      ],
+      "sections": {
+        "background": "神经稠密SLAM通过神经网络参数隐式表示场景地图，同时估计相机位姿，但现有方法依赖GPU，内存需求可达数GB，难以用于算力与功耗都极为有限的嵌入式设备。微控制器通常只有数百KB到数MB内存，且不具备GPU级并行算力，因此把神经SLAM压缩到MCU上运行是资源受限机器人面临的核心难题。",
+        "conclusion": "在TUM RGB-D、Replica和Synthetic数据集上，MiND-SLAM相对Co-SLAM将内存占用最多降低437倍、每帧运算量最多减少417倍，代价是轨迹误差和地图误差小幅上升：Replica上轨迹误差最坏从0.9厘米增至2.2厘米，Synthetic上地图误差最坏从2.7厘米增至4.6厘米。部署在GWT GAP9 MCU上时，系统以1.9帧/秒运行，功耗仅56毫瓦，功耗包络比NVIDIA RTX4080 GPU峰值功耗小5700倍。上述结论限于材料报告的设定与数据集，尚未给出真实机器人长时间运行的验证。",
+        "method": "输入是相机采集的RGB-D图像序列，系统需要在线估计相机位姿并构建稠密地图。MiND-SLAM沿用Co-SLAM的隐式地图表示，通过高效关键帧选择和像素采样减少每帧需要处理的数据量，并用无反向传播的位姿优化替代依赖梯度的优化步骤，以降低计算和内存开销。量化感知学习使网络参数和中间计算适合MCU的低精度运算与有限存储。已验证的改进来自这些设计带来的内存和运算量大幅下降，同时轨迹与地图精度仅小幅退化。",
+        "takeaways": "若要在小型无人机、移动机器人或可穿戴设备上实现低功耗自主定位与建图，MiND-SLAM提供了一条可在MCU上运行的神经稠密SLAM路径，但前提是设备具备RGB-D相机和GWT GAP9这类MCU。当前实测仅覆盖TUM RGB-D、Replica和Synthetic数据集以及GAP9平台上的1.9帧/秒、56毫瓦运行结果，距离真机部署还需验证长时间运行稳定性、动态场景鲁棒性以及闭环与重定位能力。对于电池供电的嵌入式系统，这一功耗水平具有吸引力，但实际可用性取决于任务对帧率和地图精度的要求。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "MiND-SLAM：可部署在微控制器上的神经稠密SLAM",
+          "summary": "本文提出MiND-SLAM，首个完全运行在超低功耗微控制器单元（MCU）上的神经稠密SLAM系统；这类设备的算力比现有方法所需的GPU低3至4个数量级。神经SLAM算法通过跟踪相机位姿并学习有符号距离函数，将地图隐式编码在网络参数中，通常需要数GB内存。MiND-SLAM以当前先进的Co-SLAM为基础，通过高效关键帧选择与像素采样、无反向传播的位姿优化以及量化感知学习等关键改进重新设计。在TUM RGB-D、Replica和Synthetic数据集上，与Co-SLAM相比，内存占用最多降低437倍，每帧运算量最多减少417倍，轨迹误差仅小幅增加（Replica上最坏情况从0.9厘米升至2.2厘米），地图误差也仅小幅增加（Synthetic上最坏情况从2.7厘米升至4.6厘米）。最终部署在GWT GAP9 MCU上时，MiND-SLAM以1.9帧/秒运行，功耗仅56毫瓦，功耗包络比NVIDIA RTX4080 GPU峰值功耗小5700倍，为资源受限机器人和电池供电嵌入式系统开辟了新的研究方向。",
+          "lede": "MiND-SLAM把神经稠密SLAM压缩到微控制器上：内存最多降低437倍、每帧运算量最多减少417倍，并在GWT GAP9上以56毫瓦、1.9帧/秒运行。",
+          "tags": [
+            "神经稠密SLAM",
+            "微控制器部署",
+            "低功耗机器人"
+          ],
+          "sections": {
+            "background": "神经稠密SLAM通过神经网络参数隐式表示场景地图，同时估计相机位姿，但现有方法依赖GPU，内存需求可达数GB，难以用于算力与功耗都极为有限的嵌入式设备。微控制器通常只有数百KB到数MB内存，且不具备GPU级并行算力，因此把神经SLAM压缩到MCU上运行是资源受限机器人面临的核心难题。",
+            "conclusion": "在TUM RGB-D、Replica和Synthetic数据集上，MiND-SLAM相对Co-SLAM将内存占用最多降低437倍、每帧运算量最多减少417倍，代价是轨迹误差和地图误差小幅上升：Replica上轨迹误差最坏从0.9厘米增至2.2厘米，Synthetic上地图误差最坏从2.7厘米增至4.6厘米。部署在GWT GAP9 MCU上时，系统以1.9帧/秒运行，功耗仅56毫瓦，功耗包络比NVIDIA RTX4080 GPU峰值功耗小5700倍。上述结论限于材料报告的设定与数据集，尚未给出真实机器人长时间运行的验证。",
+            "method": "输入是相机采集的RGB-D图像序列，系统需要在线估计相机位姿并构建稠密地图。MiND-SLAM沿用Co-SLAM的隐式地图表示，通过高效关键帧选择和像素采样减少每帧需要处理的数据量，并用无反向传播的位姿优化替代依赖梯度的优化步骤，以降低计算和内存开销。量化感知学习使网络参数和中间计算适合MCU的低精度运算与有限存储。已验证的改进来自这些设计带来的内存和运算量大幅下降，同时轨迹与地图精度仅小幅退化。",
+            "takeaways": "若要在小型无人机、移动机器人或可穿戴设备上实现低功耗自主定位与建图，MiND-SLAM提供了一条可在MCU上运行的神经稠密SLAM路径，但前提是设备具备RGB-D相机和GWT GAP9这类MCU。当前实测仅覆盖TUM RGB-D、Replica和Synthetic数据集以及GAP9平台上的1.9帧/秒、56毫瓦运行结果，距离真机部署还需验证长时间运行稳定性、动态场景鲁棒性以及闭环与重定位能力。对于电池供电的嵌入式系统，这一功耗水平具有吸引力，但实际可用性取决于任务对帧率和地图精度的要求。"
+          }
+        },
+        "en": {
+          "title": "MiND-SLAM: A Microcontroller-deployable Neural Dense SLAM",
+          "summary": "We present MiND-SLAM, the first neural dense SLAM system that runs entirely on an ultra-low-power microcontroller unit (MCU), a device 3 to 4 orders of magnitude less capable than the GPUs required by existing approaches. Neural SLAM algorithms track camera poses and learn a signed distance function to encode the map implicitly in network parameters, requiring up to several GB of memory. MiND-SLAM builds on the state-of-the-art Co-SLAM and redesigns it with several key contributions, including efficient keyframe selection and pixel sampling, backpropagation-free pose refinement, and quantization-aware learning. Compared with Co-SLAM on the TUM RGB-D, Replica, and Synthetic datasets, our work achieves a massive reduction in memory footprint (up to 437x less) and computation (up to 417x fewer Ops per frame), with a small increase in trajectory error (worst case: from 0.9 to 2.2 cm on Replica) and map error (worst case: from 2.7 to 4.6 cm on Synthetic). Finally, deployed on a GWT GAP9 MCU, MiND-SLAM runs at 1.9 frame/s within only 56 mW, a power envelope 5700x smaller than that of an NVIDIA RTX4080 GPU at peak, opening unprecedented research directions in resource-constrained robotics and battery-powered embedded systems.",
+          "lede": "MiND-SLAM compresses neural dense SLAM onto a microcontroller: up to 437x less memory and 417x fewer Ops per frame, running at 56 mW and 1.9 frame/s on a GWT GAP9.",
+          "tags": [
+            "neural dense SLAM",
+            "microcontroller deployment",
+            "low-power robotics"
+          ],
+          "sections": {
+            "background": "Neural dense SLAM implicitly represents the scene map in neural network parameters while estimating camera poses, but existing methods rely on GPUs and require up to several GB of memory, making them unsuitable for embedded devices with very limited compute and power. Microcontrollers typically have only hundreds of KB to a few MB of memory and no GPU-class parallel compute, so fitting neural SLAM onto an MCU is a core challenge for resource-constrained robotics.",
+            "conclusion": "On the TUM RGB-D, Replica, and Synthetic datasets, MiND-SLAM reduces memory footprint by up to 437x and Ops per frame by up to 417x relative to Co-SLAM, at the cost of small increases in trajectory and map error: trajectory error on Replica rises from 0.9 to 2.2 cm in the worst case, and map error on Synthetic rises from 2.7 to 4.6 cm in the worst case. Deployed on a GWT GAP9 MCU, the system runs at 1.9 frame/s within 56 mW, a power envelope 5700x smaller than that of an NVIDIA RTX4080 GPU at peak. These conclusions are limited to the reported settings and datasets; long-duration validation on a real robot is not provided.",
+            "method": "The input is a sequence of RGB-D images from a camera, and the system must estimate camera poses online while building a dense map. MiND-SLAM keeps the implicit map representation of Co-SLAM, reduces the data processed per frame through efficient keyframe selection and pixel sampling, and replaces gradient-based pose optimization with backpropagation-free pose refinement to cut compute and memory. Quantization-aware learning makes network parameters and intermediate computations suitable for the low-precision arithmetic and limited storage of an MCU. The validated gains come from these designs, which sharply reduce memory and computation while only slightly degrading trajectory and map accuracy.",
+            "takeaways": "For low-power autonomous localization and mapping on small drones, mobile robots, or wearable devices, MiND-SLAM offers a path to neural dense SLAM on an MCU, provided the device has an RGB-D camera and an MCU such as the GWT GAP9. The current measurements cover only the TUM RGB-D, Replica, and Synthetic datasets and the 1.9 frame/s, 56 mW result on GAP9; real-robot deployment still requires validation of long-duration stability, robustness in dynamic scenes, and loop closure and relocalization. For battery-powered embedded systems this power level is attractive, but practical usability depends on the task's frame-rate and map-accuracy requirements."
+          }
+        }
+      },
+      "id": "2612.30703",
+      "original_title": "MiND-SLAM: A Microcontroller-deployable Neural Dense SLAM",
+      "original_summary": "We present MiND-SLAM, the first neural dense SLAM system that runs entirely on an ultra-low-power microcontroller unit (MCU): a device 3-4 orders of magnitude less capable than the GPUs required for existing approaches. Neural SLAM algorithms track camera poses and learn a signed distance function to encode the map implicitly in the network parameters, requiring up to several GB of memory. MiND-SLAM builds upon the state-of-the-art Co-SLAM and redefines it with several key contributions, from efficient keyframe selection and pixel sampling to backpropagation-free pose refinement and quantization-aware learning. Compared to Co-SLAM and tested on TUM RGB-D, Replica, and Synthetic datasets, our work achieves a massive reduction in the memory footprint (up to 437$\\times$ less) and in computation (up to 417$\\times$ fewer Ops/frame) with a small increase in trajectory error (worst case: from 0.9 to 2.2 cm on Replica) and map error (worst case: from 2.7 to 4.6 cm on Synthetic). Finally, deployed on a GWT GAP9 MCU, MiND-SLAM runs at 1.9 frame/s within only 56 mW, i.e., 5700$\\times$ smaller power envelope than an NVIDIA RTX4080 GPU (at peak), opening unprecedented research directions in resource-constrained robotics and battery-powered embedded systems.",
+      "url": "https://arxiv.org/abs/2612.30703v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-18T13:19:52+00:00",
+      "authors": [
+        "Luca Crupi",
+        "Lorenzo Lamberti",
+        "Alessandro Giusti",
+        "Daniele Palossi"
+      ],
+      "score": 4,
+      "versioned_id": "2612.30703v1",
+      "figure": {
+        "path": "./data/2026-12-22/figures/2612.30703.webp",
+        "caption": "Figure 2: Overview of MiND-SLAM, highlighting our five contributions compared to Co-SLAM [47]: relevance-based pixel sampling 1, backpropagation-free tracking 2, alternated map and pose optimization 3, quantized learning state 4, and keyframe replacement 5."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.30703"
+    },
+    {
+      "title": "RoLT：用文本进行机器人学习",
+      "summary": "本文重新审视视觉-语言-动作模型（VLA）的必要性，提出一种仅用文本监督、采用标准视觉-语言模型（VLM）训练流程的机器人学习方法 RoLT。针对文本方法中任务无关细节干扰和单时间步输入不足两个瓶颈，RoLT 通过预测稀疏的 Ramer-Douglas-Peucker 动作序列并使用两个时间步的视觉输入加以解决。在 LIBERO、RoboTwin 2.0 和 RoboCasa-GR1 三个基准上，RoLT 分别取得 99.1%、88.9% 和 61.0% 的成功率，在相近或更多训练预算下超过当前最优 VLA；结合标准大语言模型加速技术与简单的“边规划边执行”策略，RoLT 消除了机器人空闲时间，在三个基准上均达到 15–20 Hz 的最高控制频率。",
+      "lede": "RoLT 用标准视觉-语言模型训练流程和文本动作监督完成机器人学习，在三个基准上超过当前最优 VLA，并实现 15–20 Hz 的控制频率。",
+      "tags": [
+        "机器人学习",
+        "视觉-语言模型",
+        "文本监督"
+      ],
+      "sections": {
+        "background": "语言模型借助通用文本监督和大规模训练展现出强大的通用智能，但直接用文本进行机器人学习长期被认为效果欠佳。当前最优方法依赖视觉-语言-动作模型（VLA），需要额外的网络结构和损失函数，与标准视觉-语言模型（VLM）的训练方式不兼容，增加了训练与部署的复杂度。作者因此重新思考 VLA 是否必要，并指出基于文本的方法存在两个瓶颈：一是用文本建模与任务无关的细节会损害性能，二是仅使用单个时间步的输入并不理想。",
+        "conclusion": "在标准 VLM 训练流程下，RoLT 在 LIBERO、RoboTwin 2.0 和 RoboCasa-GR1 上分别达到 99.1%、88.9% 和 61.0% 的成功率，在相近或更多训练预算下优于当前最优 VLA。借助标准大语言模型加速技术和简单的“边规划边执行”策略，RoLT 完全消除了机器人空闲时间，在三个基准上均实现 15–20 Hz 的最高控制频率。上述结论限于材料所报告的三个基准设定。",
+        "method": "RoLT 的输入是机器人观测的视觉信息与文本形式的任务描述，输出是文本表示的动作序列。核心做法有两点：一是预测经过 Ramer-Douglas-Peucker 算法稀疏化后的动作，减少与任务无关的细节对文本建模的干扰；二是使用两个时间步的视觉输入，弥补单时间步输入信息不足的问题。整个流程沿用标准 VLM 训练方式，不需要 VLA 的额外结构和损失函数。已验证的改进来自这两项设计，以及标准大语言模型加速技术与“边规划边执行”策略带来的控制频率提升。",
+        "takeaways": "若机器人平台具备可用的视觉输入和文本任务描述，RoLT 这类纯文本监督方法可用于桌面操作、双臂协作和移动操作等场景，并借助标准大语言模型加速技术降低推理延迟。部署需要稳定的视觉观测、能够输出文本动作的 VLM 以及执行动作序列的控制器，并需验证稀疏动作表示在目标机器人上的精度。材料仅在 LIBERO、RoboTwin 2.0 和 RoboCasa-GR1 三个基准上报告了结果，真实硬件上的泛化能力、安全性和长期运行稳定性仍缺少验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "RoLT：用文本进行机器人学习",
+          "summary": "本文重新审视视觉-语言-动作模型（VLA）的必要性，提出一种仅用文本监督、采用标准视觉-语言模型（VLM）训练流程的机器人学习方法 RoLT。针对文本方法中任务无关细节干扰和单时间步输入不足两个瓶颈，RoLT 通过预测稀疏的 Ramer-Douglas-Peucker 动作序列并使用两个时间步的视觉输入加以解决。在 LIBERO、RoboTwin 2.0 和 RoboCasa-GR1 三个基准上，RoLT 分别取得 99.1%、88.9% 和 61.0% 的成功率，在相近或更多训练预算下超过当前最优 VLA；结合标准大语言模型加速技术与简单的“边规划边执行”策略，RoLT 消除了机器人空闲时间，在三个基准上均达到 15–20 Hz 的最高控制频率。",
+          "lede": "RoLT 用标准视觉-语言模型训练流程和文本动作监督完成机器人学习，在三个基准上超过当前最优 VLA，并实现 15–20 Hz 的控制频率。",
+          "tags": [
+            "机器人学习",
+            "视觉-语言模型",
+            "文本监督"
+          ],
+          "sections": {
+            "background": "语言模型借助通用文本监督和大规模训练展现出强大的通用智能，但直接用文本进行机器人学习长期被认为效果欠佳。当前最优方法依赖视觉-语言-动作模型（VLA），需要额外的网络结构和损失函数，与标准视觉-语言模型（VLM）的训练方式不兼容，增加了训练与部署的复杂度。作者因此重新思考 VLA 是否必要，并指出基于文本的方法存在两个瓶颈：一是用文本建模与任务无关的细节会损害性能，二是仅使用单个时间步的输入并不理想。",
+            "conclusion": "在标准 VLM 训练流程下，RoLT 在 LIBERO、RoboTwin 2.0 和 RoboCasa-GR1 上分别达到 99.1%、88.9% 和 61.0% 的成功率，在相近或更多训练预算下优于当前最优 VLA。借助标准大语言模型加速技术和简单的“边规划边执行”策略，RoLT 完全消除了机器人空闲时间，在三个基准上均实现 15–20 Hz 的最高控制频率。上述结论限于材料所报告的三个基准设定。",
+            "method": "RoLT 的输入是机器人观测的视觉信息与文本形式的任务描述，输出是文本表示的动作序列。核心做法有两点：一是预测经过 Ramer-Douglas-Peucker 算法稀疏化后的动作，减少与任务无关的细节对文本建模的干扰；二是使用两个时间步的视觉输入，弥补单时间步输入信息不足的问题。整个流程沿用标准 VLM 训练方式，不需要 VLA 的额外结构和损失函数。已验证的改进来自这两项设计，以及标准大语言模型加速技术与“边规划边执行”策略带来的控制频率提升。",
+            "takeaways": "若机器人平台具备可用的视觉输入和文本任务描述，RoLT 这类纯文本监督方法可用于桌面操作、双臂协作和移动操作等场景，并借助标准大语言模型加速技术降低推理延迟。部署需要稳定的视觉观测、能够输出文本动作的 VLM 以及执行动作序列的控制器，并需验证稀疏动作表示在目标机器人上的精度。材料仅在 LIBERO、RoboTwin 2.0 和 RoboCasa-GR1 三个基准上报告了结果，真实硬件上的泛化能力、安全性和长期运行稳定性仍缺少验证。"
+          }
+        },
+        "en": {
+          "title": "RoLT: Robot Learning with Text",
+          "summary": "This work reconsiders the necessity of vision-language-action models (VLAs) and proposes RoLT, a simple and strong method for robot learning with text that uses standard vision-language model (VLM) training. To address two bottlenecks of text-based approaches—task-irrelevant details hurting performance and single time-step inputs being sub-optimal—RoLT predicts sparse Ramer-Douglas-Peucker actions and uses two time-step visual inputs. With standard VLM training, RoLT achieves success rates of 99.1%, 88.9% and 61.0% on LIBERO, RoboTwin 2.0 and RoboCasa-GR1, outperforming state-of-the-art VLAs with similar or larger training budgets. Using standard LLM acceleration techniques and a simple plan-while-execute strategy, RoLT fully removes robot idle time and reaches maximum control rates of 15–20 Hz on all three benchmarks.",
+          "lede": "RoLT performs robot learning with standard vision-language model training and text action supervision, outperforming state-of-the-art VLAs on three benchmarks and reaching 15–20 Hz control rates.",
+          "tags": [
+            "robot learning",
+            "vision-language models",
+            "text supervision"
+          ],
+          "sections": {
+            "background": "Language models achieve strong general intelligence through universal text supervision and large-scale training, yet direct robot learning with text has long been considered sub-optimal. State-of-the-art methods rely on vision-language-action models (VLAs) with extra architectures and losses that are incompatible with standard vision-language model (VLM) training, adding complexity to training and deployment. The authors therefore reconsider whether VLAs are necessary and identify two bottlenecks for text-based approaches: modeling task-irrelevant details with text hurts performance, and consuming single time-step inputs is sub-optimal.",
+            "conclusion": "Under standard VLM training, RoLT reaches success rates of 99.1%, 88.9% and 61.0% on LIBERO, RoboTwin 2.0 and RoboCasa-GR1, outperforming state-of-the-art VLAs with similar or larger training budgets. With standard LLM acceleration techniques and a simple plan-while-execute strategy, RoLT fully removes robot idle time and achieves maximum control rates of 15–20 Hz on all three benchmarks. These conclusions are limited to the three benchmark settings reported in the material.",
+            "method": "RoLT takes visual observations and a text task description as input and outputs an action sequence represented as text. Its core design has two parts: predicting actions sparsified by the Ramer-Douglas-Peucker algorithm to reduce interference from task-irrelevant details in text modeling, and using visual inputs from two time steps to compensate for the limited information in a single time step. The whole pipeline follows standard VLM training and requires no extra VLA architectures or losses. The verified improvements come from these two design choices, together with the control-rate gains from standard LLM acceleration techniques and the plan-while-execute strategy.",
+            "takeaways": "If a robot platform has usable visual input and text task descriptions, a text-supervised method like RoLT could be applied to tabletop manipulation, bimanual collaboration and mobile manipulation, with standard LLM acceleration reducing inference latency. Deployment requires stable visual observations, a VLM that outputs text actions and a controller that executes action sequences, and the accuracy of the sparse action representation must be validated on the target robot. The material reports results only on LIBERO, RoboTwin 2.0 and RoboCasa-GR1, so generalization, safety and long-term stability on real hardware remain unverified."
+          }
+        }
+      },
+      "id": "2612.30082",
+      "original_title": "RoLT: Robot Learning with Text",
+      "original_summary": "Language models achieve impressive general intelligence leveraging universal text supervisions and large scale training. However, direct robot learning with text is still considered sub-optimal. State-of-the-art (SOTA) relies on vision language action models (VLAs) with extra architectures/losses not compatible with standard vision language model (VLM) training. This work rethinks the necessity of VLAs and proposes RoLT, a surprisingly simple and strong method for robot learning with text. We reveal two bottlenecks for text-based approaches: 1) Model task-irrelevant details with text hurts performance. 2) Consume single time-step inputs is sub-optimal. RoLT solves them by: 1) Predicting sparse Ramer-Douglas-Peucker actions. 2) Using 2 time-step visual inputs. With standard VLM training, RoLT achieves 99.1%, 88.9% and 61.0% success rates on LIBERO, RoboTwin 2.0 and RoboCasa-GR1, outperforming SOTA VLAs with similar or more training budgets. Leveraging standard LLM acceleration techniques and a simple plan-while-execute strategy, RoLT fully removes robot idle time, achieving max control rates (15-20 Hz) on all three benchmarks.",
+      "url": "https://arxiv.org/abs/2612.30082v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-18T05:34:48+00:00",
+      "authors": [
+        "Zhipeng Cai",
+        "Shugao Ma",
+        "Xitong Yang",
+        "Beibei Liu",
+        "Sizhe An",
+        "Robert Wang",
+        "Jakob Julian Engel"
+      ],
+      "score": 4,
+      "versioned_id": "2612.30082v1",
+      "figure": {
+        "path": "./data/2026-12-22/figures/2612.30082.webp",
+        "caption": "Figure 1: RoLT vs VLA designs.Figure 2: RoLT vs other VLMs/VLAs on LIBERO.Figure 3: Robot Learning with Text (RoLT). (a) RoLT learns to predict robot actions as plain text using standard VLMs. No complex VLA designs such as special action tokens or action heads are required. (b) Existing VLM approaches require complex data/label augmentations and ensemble predictions yet still under-perform VLAs. RoLT removes all these complexities and out-performs SOTA VLAs with the same backbone, training data and inputs (OFT (our setting))."
+      },
+      "code_url": "https://github.com/facebookresearch/RoLT",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.30082"
+    }
+  ]
+}

@@ -1,0 +1,493 @@
+{
+  "date": "2026-12-22",
+  "total_scanned": 2318,
+  "total_unique": 43,
+  "window_count": 205,
+  "window_hours": 48,
+  "cutoff": "2026-12-19T23:03:24.230635+00:00",
+  "window_end": "2026-12-21T23:03:24.230635+00:00",
+  "scored_count": 43,
+  "qualified_count": 15,
+  "event_duplicate_count": 4,
+  "mode": "api",
+  "items": [
+    {
+      "title": "研究发现大脑几乎能立刻适应机器人“第三拇指”",
+      "summary": "一项研究显示，使用者能很快学会用额外的机器人拇指完成抓握等动作，大脑对多出的手指适应得比预期更快。",
+      "lede": "一项研究显示，大脑几乎能立刻适应多出来的机器人拇指。",
+      "tags": [
+        "机器人",
+        "脑科学",
+        "可穿戴设备"
+      ],
+      "analysis": [
+        "研究人员报告，佩戴机器人“第三拇指”的使用者能很快学会用它抓握物品。",
+        "研究称大脑对这根额外手指的适应几乎在短时间内完成，但材料未给出具体时间或人数。",
+        "这说明人脑可能较容易接纳新的身体部件，为辅助设备和假肢设计提供参考。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "研究发现大脑几乎能立刻适应机器人“第三拇指”",
+          "summary": "一项研究显示，使用者能很快学会用额外的机器人拇指完成抓握等动作，大脑对多出的手指适应得比预期更快。",
+          "lede": "一项研究显示，大脑几乎能立刻适应多出来的机器人拇指。",
+          "tags": [
+            "机器人",
+            "脑科学",
+            "可穿戴设备"
+          ],
+          "analysis": [
+            "研究人员报告，佩戴机器人“第三拇指”的使用者能很快学会用它抓握物品。",
+            "研究称大脑对这根额外手指的适应几乎在短时间内完成，但材料未给出具体时间或人数。",
+            "这说明人脑可能较容易接纳新的身体部件，为辅助设备和假肢设计提供参考。"
+          ]
+        },
+        "en": {
+          "title": "Brain adapts to robotic 'Third Thumb' almost instantly, study finds",
+          "summary": "A study reports that users quickly learn to use an extra robotic thumb for tasks such as grasping, suggesting the brain accepts an added finger faster than expected.",
+          "lede": "A study finds the brain adapts almost instantly to an extra robotic thumb.",
+          "tags": [
+            "robotics",
+            "brain science",
+            "wearable devices"
+          ],
+          "analysis": [
+            "Researchers report that people wearing a robotic 'Third Thumb' quickly learned to use it to grasp objects.",
+            "The study says the brain adapted to the extra finger almost immediately, though the material gives no specific time or participant count.",
+            "This suggests the brain may readily accept new body parts, which could inform the design of assistive devices and prosthetics."
+          ]
+        }
+      },
+      "id": "0b17cf713c246d1fe60c5b7a",
+      "original_title": "Brain adapts to robotic 'Third Thumb' almost instantly, study finds",
+      "original_summary": "",
+      "url": "https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds",
+      "source": "Hacker News",
+      "published": "2026-12-21T12:54:46+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "robotics",
+      "engagement": {
+        "points": 298,
+        "comments": 114
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50989948",
+      "image": {
+        "path": "./data/2026-12-22/news_images/0b17cf713c246d1fe60c5b7a.webp",
+        "width": 885,
+        "height": 432,
+        "source_url": "https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds",
+        "image_url": "https://www.cam.ac.uk/sites/default/files/styles/content-885x432/public/2026-12/THIRD_THUMB_2024_2%20dp.jpg.webp?h=8af6b9d0&itok=hcmq0kmd",
+        "alt": ""
+      }
+    },
+    {
+      "title": "从提示到动作：在 Isaac Sim 和 Jetson Orin Nano 上实现 Microduck 的智能体控制",
+      "summary": "一项演示展示了如何用自然语言提示驱动 Microduck 机器人在 Isaac Sim 仿真环境和 Jetson Orin Nano 边缘计算平台上完成动作控制。",
+      "lede": "一项演示展示了用自然语言提示控制 Microduck 机器人，覆盖 Isaac Sim 仿真和 Jetson Orin Nano 平台。",
+      "tags": [
+        "机器人",
+        "智能体",
+        "Isaac Sim"
+      ],
+      "analysis": [
+        "该演示展示了智能体（能根据目标自行规划动作的 AI 程序）如何把自然语言提示转成 Microduck 机器人的控制动作。",
+        "控制流程覆盖 Isaac Sim 仿真环境和 Jetson Orin Nano 边缘计算平台，后者是英伟达面向小型设备的计算模块。",
+        "材料未给出成功率、延迟等数字，也未说明是否已在真实机器人上验证。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "从提示到动作：在 Isaac Sim 和 Jetson Orin Nano 上实现 Microduck 的智能体控制",
+          "summary": "一项演示展示了如何用自然语言提示驱动 Microduck 机器人在 Isaac Sim 仿真环境和 Jetson Orin Nano 边缘计算平台上完成动作控制。",
+          "lede": "一项演示展示了用自然语言提示控制 Microduck 机器人，覆盖 Isaac Sim 仿真和 Jetson Orin Nano 平台。",
+          "tags": [
+            "机器人",
+            "智能体",
+            "Isaac Sim"
+          ],
+          "analysis": [
+            "该演示展示了智能体（能根据目标自行规划动作的 AI 程序）如何把自然语言提示转成 Microduck 机器人的控制动作。",
+            "控制流程覆盖 Isaac Sim 仿真环境和 Jetson Orin Nano 边缘计算平台，后者是英伟达面向小型设备的计算模块。",
+            "材料未给出成功率、延迟等数字，也未说明是否已在真实机器人上验证。"
+          ]
+        },
+        "en": {
+          "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+          "summary": "A demonstration shows natural-language prompts driving the Microduck robot's actions in the Isaac Sim simulation environment and on the Jetson Orin Nano edge computing platform.",
+          "lede": "A demo shows natural-language prompts controlling the Microduck robot across Isaac Sim simulation and the Jetson Orin Nano platform.",
+          "tags": [
+            "robotics",
+            "AI agents",
+            "Isaac Sim"
+          ],
+          "analysis": [
+            "The demo shows how an AI agent, a program that plans actions toward a goal, turns natural-language prompts into control actions for the Microduck robot.",
+            "The control flow covers the Isaac Sim simulation environment and the Jetson Orin Nano edge computing platform, Nvidia's compute module for small devices.",
+            "The material gives no success rates or latency figures and does not say whether the control has been validated on a physical robot."
+          ]
+        }
+      },
+      "id": "52890464b930b8e67fe19c59",
+      "original_title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "original_summary": "",
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-21T17:08:49+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-22/news_images/52890464b930b8e67fe19c59.webp",
+        "width": 1200,
+        "height": 675,
+        "source_url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+        "image_url": "https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/7fdlWO5mq3dQ8OxnoVmNu.png",
+        "alt": ""
+      }
+    },
+    {
+      "title": "美国太阳能电站建设面临用工短缺，机器人上岗安装光伏板",
+      "summary": "一台机器人可与一名人类同事配合，每天安装600块太阳能板。",
+      "lede": "美国太阳能电站建设面临用工短缺，机器人被用于安装太阳能板，一台机器人可与一名人类同事配合，每天安装600块太阳能板。",
+      "tags": [
+        "机器人",
+        "太阳能",
+        "用工短缺"
+      ],
+      "analysis": [
+        "美国太阳能电站建设正面临用工短缺，机器人被用于安装太阳能板。",
+        "一台机器人可与一名人类同事配合，每天安装600块太阳能板。",
+        "这为太阳能电站建设提供了补充人力的实际手段。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "美国太阳能电站建设面临用工短缺，机器人上岗安装光伏板",
+          "summary": "一台机器人可与一名人类同事配合，每天安装600块太阳能板。",
+          "lede": "美国太阳能电站建设面临用工短缺，机器人被用于安装太阳能板，一台机器人可与一名人类同事配合，每天安装600块太阳能板。",
+          "tags": [
+            "机器人",
+            "太阳能",
+            "用工短缺"
+          ],
+          "analysis": [
+            "美国太阳能电站建设正面临用工短缺，机器人被用于安装太阳能板。",
+            "一台机器人可与一名人类同事配合，每天安装600块太阳能板。",
+            "这为太阳能电站建设提供了补充人力的实际手段。"
+          ]
+        },
+        "en": {
+          "title": "Robots Build Solar Farms as US Solar Growth Faces Labor Shortage",
+          "summary": "One robot can install 600 solar panels per day working alongside a human coworker.",
+          "lede": "US solar farm construction is facing a labor shortage, and robots are being used to install solar panels; one robot can install 600 panels per day alongside a human coworker.",
+          "tags": [
+            "robots",
+            "solar power",
+            "labor shortage"
+          ],
+          "analysis": [
+            "US solar farm construction is facing a labor shortage, and robots are being used to install solar panels.",
+            "One robot can install 600 solar panels per day in tandem with a human coworker.",
+            "This offers a practical way to supplement human labor in solar farm construction."
+          ]
+        }
+      },
+      "id": "400b2fc5afa9f723ea37fbbd",
+      "original_title": "Robots build solar farms as US solar power growth faces labor shortage",
+      "original_summary": "One robot can install 600 solar panels per day in tandem with a human coworker.",
+      "url": "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage",
+      "source": "Ars Technica AI",
+      "published": "2026-12-21T20:29:59+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-22/news_images/400b2fc5afa9f723ea37fbbd.webp",
+        "width": 1200,
+        "height": 675,
+        "source_url": "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage/",
+        "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Maximo-Solar-Panel-Installation-Aerial.jpg",
+        "alt": "A robot with an industrial robotic arm picks and places solar panels at a utility-grade solar farm while a human worker finishes attaching the panels."
+      }
+    },
+    {
+      "title": "GPT-Ada 帮助物理学家推进数十年未解难题",
+      "summary": "在两篇预印本论文中，物理学家描述了 GPT-Ada 如何帮助他们为加速膨胀的宇宙建模，并在实时模拟标准模型方面取得进展。",
+      "lede": "两篇预印本论文显示，GPT-Ada 被用于宇宙建模和标准模型实时模拟，相关研究仍处于预印本阶段。",
+      "tags": [
+        "科学",
+        "人工智能",
+        "物理学"
+      ],
+      "analysis": [
+        "物理学家在两篇预印本论文中报告，GPT-Ada 帮助他们为加速膨胀的宇宙建模，并更接近实时模拟标准模型。",
+        "这些结果目前以预印本形式发布，尚未经过同行评审。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "GPT-Ada 帮助物理学家推进数十年未解难题",
+          "summary": "在两篇预印本论文中，物理学家描述了 GPT-Ada 如何帮助他们为加速膨胀的宇宙建模，并在实时模拟标准模型方面取得进展。",
+          "lede": "两篇预印本论文显示，GPT-Ada 被用于宇宙建模和标准模型实时模拟，相关研究仍处于预印本阶段。",
+          "tags": [
+            "科学",
+            "人工智能",
+            "物理学"
+          ],
+          "analysis": [
+            "物理学家在两篇预印本论文中报告，GPT-Ada 帮助他们为加速膨胀的宇宙建模，并更接近实时模拟标准模型。",
+            "这些结果目前以预印本形式发布，尚未经过同行评审。"
+          ]
+        },
+        "en": {
+          "title": "GPT-Ada helps physicists make progress on decades-old problems",
+          "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+          "lede": "Two preprints show GPT-Ada being used for universe modeling and real-time Standard Model simulation, with the work still at the preprint stage.",
+          "tags": [
+            "Science",
+            "Artificial Intelligence",
+            "Physics"
+          ],
+          "analysis": [
+            "Physicists report in two preprints that GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+            "The results are currently released as preprints and have not yet been peer-reviewed."
+          ]
+        }
+      },
+      "id": "446ffdd3202a17c57ae8693b",
+      "original_title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "original_summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "source": "OpenAI News",
+      "published": "2026-12-21T06:00:00+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "ai_frontier",
+      "engagement": {
+        "hn_points": 310,
+        "hn_comments": 142
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50990663"
+    },
+    {
+      "title": "DFlash2 草稿模型让 LFM3 在笔记本和手机上最高提速 4.5 倍",
+      "summary": "LFM3 模型配合 DFlash2 草稿模型，在笔记本和手机上最高可提速 4.5 倍。",
+      "lede": "LFM3 模型配合 DFlash2 草稿模型，在笔记本和手机上最高可提速 4.5 倍。",
+      "tags": [
+        "LFM3",
+        "DFlash2",
+        "端侧推理"
+      ],
+      "analysis": [
+        "DFlash2 草稿模型让 LFM3 在笔记本和手机上最高提速 4.5 倍。",
+        "草稿模型是一种先快速猜出后续内容、再由主模型核对的辅助模型，用来加快生成速度。",
+        "这一提速针对笔记本和手机等设备，具体测试条件未在材料中说明。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "DFlash2 草稿模型让 LFM3 在笔记本和手机上最高提速 4.5 倍",
+          "summary": "LFM3 模型配合 DFlash2 草稿模型，在笔记本和手机上最高可提速 4.5 倍。",
+          "lede": "LFM3 模型配合 DFlash2 草稿模型，在笔记本和手机上最高可提速 4.5 倍。",
+          "tags": [
+            "LFM3",
+            "DFlash2",
+            "端侧推理"
+          ],
+          "analysis": [
+            "DFlash2 草稿模型让 LFM3 在笔记本和手机上最高提速 4.5 倍。",
+            "草稿模型是一种先快速猜出后续内容、再由主模型核对的辅助模型，用来加快生成速度。",
+            "这一提速针对笔记本和手机等设备，具体测试条件未在材料中说明。"
+          ]
+        },
+        "en": {
+          "title": "DFlash2 drafters speed up LFM3 by up to 4.5x on laptops and phones",
+          "summary": "LFM3 paired with DFlash2 drafters runs up to 4.5 times faster on laptops and phones.",
+          "lede": "LFM3 paired with DFlash2 drafters runs up to 4.5 times faster on laptops and phones.",
+          "tags": [
+            "LFM3",
+            "DFlash2",
+            "on-device inference"
+          ],
+          "analysis": [
+            "DFlash2 drafters make LFM3 run up to 4.5 times faster on laptops and phones.",
+            "A drafter is a small helper model that guesses upcoming text so the main model can check it, which speeds up generation.",
+            "The speedup applies to laptop and phone devices; the material does not give the test conditions."
+          ]
+        }
+      },
+      "id": "67626c11204e8ab4f9dea6b1",
+      "original_title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "original_summary": "",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-21T18:12:39+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "OpenAI 推出 GPT-6.2 Cyber 网络安全模型，通过 Daybreak Red 开放早期访问",
+      "summary": "OpenAI 发布 GPT-6.2 Cyber，这是其最新的网络安全模型，用于漏洞研究和二进制逆向工程，可通过 Daybreak Red 获得早期访问。",
+      "lede": "OpenAI 发布 GPT-6.2 Cyber，面向漏洞研究和二进制逆向工程，早期访问通过 Daybreak Red 提供。",
+      "tags": [
+        "产品",
+        "网络安全",
+        "人工智能"
+      ],
+      "analysis": [
+        "OpenAI 发布了 GPT-6.2 Cyber 网络安全模型，并称其用于漏洞研究和二进制逆向工程。",
+        "该模型目前通过 Daybreak Red 提供早期访问，尚未说明全面开放时间。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "OpenAI 推出 GPT-6.2 Cyber 网络安全模型，通过 Daybreak Red 开放早期访问",
+          "summary": "OpenAI 发布 GPT-6.2 Cyber，这是其最新的网络安全模型，用于漏洞研究和二进制逆向工程，可通过 Daybreak Red 获得早期访问。",
+          "lede": "OpenAI 发布 GPT-6.2 Cyber，面向漏洞研究和二进制逆向工程，早期访问通过 Daybreak Red 提供。",
+          "tags": [
+            "产品",
+            "网络安全",
+            "人工智能"
+          ],
+          "analysis": [
+            "OpenAI 发布了 GPT-6.2 Cyber 网络安全模型，并称其用于漏洞研究和二进制逆向工程。",
+            "该模型目前通过 Daybreak Red 提供早期访问，尚未说明全面开放时间。"
+          ]
+        },
+        "en": {
+          "title": "OpenAI launches GPT-6.2 Cyber security model with early access via Daybreak Red",
+          "summary": "OpenAI has released GPT-6.2 Cyber, its newest cybersecurity model for vulnerability research and binary reverse engineering, with early access available through Daybreak Red.",
+          "lede": "OpenAI has released GPT-6.2 Cyber for vulnerability research and binary reverse engineering, with early access offered through Daybreak Red.",
+          "tags": [
+            "Product",
+            "Cybersecurity",
+            "Artificial Intelligence"
+          ],
+          "analysis": [
+            "OpenAI released GPT-6.2 Cyber, a cybersecurity model it says is built for vulnerability research and binary reverse engineering.",
+            "The model is available through early access on Daybreak Red; no general availability date was given."
+          ]
+        }
+      },
+      "id": "7bcfd617ed679f324479c874",
+      "original_title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "original_summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "source": "OpenAI News",
+      "published": "2026-12-21T00:00:00+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "Anthropic 将禁止用 Claude 预训练新 AI 模型",
+      "summary": "Anthropic 宣布将阻止 Claude 被用于预训练新的 AI 模型。",
+      "lede": "Anthropic 将禁止用 Claude 预训练新 AI 模型。",
+      "tags": [
+        "Anthropic",
+        "Claude",
+        "AI 模型"
+      ],
+      "analysis": [
+        "Anthropic 宣布将阻止 Claude 被用于预训练新的 AI 模型。",
+        "预训练指用大量数据训练模型的基础阶段，Claude 是 Anthropic 的 AI 助手。",
+        "这一限制意味着开发者不能把 Claude 的输出当作训练新模型的数据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Anthropic 将禁止用 Claude 预训练新 AI 模型",
+          "summary": "Anthropic 宣布将阻止 Claude 被用于预训练新的 AI 模型。",
+          "lede": "Anthropic 将禁止用 Claude 预训练新 AI 模型。",
+          "tags": [
+            "Anthropic",
+            "Claude",
+            "AI 模型"
+          ],
+          "analysis": [
+            "Anthropic 宣布将阻止 Claude 被用于预训练新的 AI 模型。",
+            "预训练指用大量数据训练模型的基础阶段，Claude 是 Anthropic 的 AI 助手。",
+            "这一限制意味着开发者不能把 Claude 的输出当作训练新模型的数据。"
+          ]
+        },
+        "en": {
+          "title": "Anthropic to block Claude from being used to pretrain new AI models",
+          "summary": "Anthropic says it will block Claude from being used to pretrain new AI models.",
+          "lede": "Anthropic will block Claude from being used to pretrain new AI models.",
+          "tags": [
+            "Anthropic",
+            "Claude",
+            "AI models"
+          ],
+          "analysis": [
+            "Anthropic says it will block Claude from being used to pretrain new AI models.",
+            "Pretraining is the base stage of training a model on large amounts of data; Claude is Anthropic's AI assistant.",
+            "The restriction means developers cannot use Claude's output as data to train new models."
+          ]
+        }
+      },
+      "id": "cc6ba3c13bfe226c647779b7",
+      "original_title": "Anthropic to block Claude from being used to pretrain new AI models",
+      "original_summary": "",
+      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+      "source": "Hacker News",
+      "published": "2026-12-21T01:30:52+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier",
+      "engagement": {
+        "points": 563,
+        "comments": 129
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=50984048"
+    },
+    {
+      "title": "OpenAI 推出 Voyager 计划，向企业和研究人员开放新一代 AI 能力",
+      "summary": "OpenAI 宣布推出 Voyager 计划，让企业和研究人员使用下一代 AI 能力，以解决长期难题并取得此前无法实现的结果。",
+      "lede": "OpenAI 推出 Voyager 计划，向企业和研究人员开放新一代 AI 能力。",
+      "tags": [
+        "OpenAI",
+        "人工智能",
+        "企业合作"
+      ],
+      "analysis": [
+        "OpenAI 发布了名为 Voyager 的新计划，面向企业和研究人员开放其下一代 AI 能力。",
+        "材料称该计划旨在解决长期存在的问题，并取得此前无法实现的结果，但未给出具体数字或时间表。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "OpenAI 推出 Voyager 计划，向企业和研究人员开放新一代 AI 能力",
+          "summary": "OpenAI 宣布推出 Voyager 计划，让企业和研究人员使用下一代 AI 能力，以解决长期难题并取得此前无法实现的结果。",
+          "lede": "OpenAI 推出 Voyager 计划，向企业和研究人员开放新一代 AI 能力。",
+          "tags": [
+            "OpenAI",
+            "人工智能",
+            "企业合作"
+          ],
+          "analysis": [
+            "OpenAI 发布了名为 Voyager 的新计划，面向企业和研究人员开放其下一代 AI 能力。",
+            "材料称该计划旨在解决长期存在的问题，并取得此前无法实现的结果，但未给出具体数字或时间表。"
+          ]
+        },
+        "en": {
+          "title": "OpenAI launches Voyager program to give companies and researchers access to next-generation AI",
+          "summary": "OpenAI announced Voyager, a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+          "lede": "OpenAI has launched Voyager, a program giving companies and researchers access to next-generation AI capabilities.",
+          "tags": [
+            "OpenAI",
+            "Artificial Intelligence",
+            "Enterprise Partnerships"
+          ],
+          "analysis": [
+            "OpenAI released a new program called Voyager that gives companies and researchers access to its next-generation AI capabilities.",
+            "The company says the program aims to solve longstanding problems and achieve previously impossible results, but it gave no specific figures or timeline."
+          ]
+        }
+      },
+      "id": "9935b53850acd7226995d226",
+      "original_title": "Introducing OpenAI Voyager",
+      "original_summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+      "url": "https://openai.com/index/voyager",
+      "source": "OpenAI News",
+      "published": "2026-12-21T14:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    }
+  ]
+}
