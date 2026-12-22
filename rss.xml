@@ -6,6 +6,20 @@
     <description>机器人行业资讯与 arXiv 论文精选</description>
     <language>zh-CN</language>
     <item>
+      <title>2026-12-23 机器人资讯 | Uber与文远知行将自动驾驶合作扩展至伦敦</title>
+      <link>https://jdreamflying.github.io/robo-daily-digest/news.html?date=2026-12-23</link>
+      <guid isPermaLink="false">robo-daily-digest:2026-12-23:news</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从 63 条来源中精选 6 条。</description>
+    </item>
+    <item>
+      <title>2026-12-23 机器人论文 | 可教机器人：通过成功感实现触觉过程记忆与结构迁移</title>
+      <link>https://jdreamflying.github.io/robo-daily-digest/index.html?date=2026-12-23</link>
+      <guid isPermaLink="false">robo-daily-digest:2026-12-23:papers</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从 89 条来源中精选 8 条。</description>
+    </item>
+    <item>
       <title>2026-12-22 机器人资讯 | 研究发现大脑几乎能立刻适应机器人“第三拇指”</title>
       <link>https://jdreamflying.github.io/robo-daily-digest/news.html?date=2026-12-22</link>
       <guid isPermaLink="false">robo-daily-digest:2026-12-22:news</guid>
@@ -410,13 +424,6 @@
       <guid isPermaLink="false">robo-daily-digest:2026-11-23:papers</guid>
       <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
       <description>从 74 条来源中精选 8 条。</description>
-    </item>
-    <item>
-      <title>2026-11-22 机器人论文 | Awaken-HI：用全身人类经验扩展人形机器人智能</title>
-      <link>https://jdreamflying.github.io/robo-daily-digest/index.html?date=2026-11-22</link>
-      <guid isPermaLink="false">robo-daily-digest:2026-11-22:papers</guid>
-      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
-      <description>从 76 条来源中精选 8 条。</description>
     </item>
   </channel>
 </rss>

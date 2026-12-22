@@ -1,0 +1,376 @@
+{
+  "date": "2026-12-23",
+  "total_scanned": 2165,
+  "total_unique": 42,
+  "window_count": 63,
+  "window_hours": 48,
+  "cutoff": "2026-12-20T23:02:50.556572+00:00",
+  "window_end": "2026-12-22T23:02:50.556572+00:00",
+  "scored_count": 42,
+  "qualified_count": 20,
+  "event_duplicate_count": 1,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Uber与文远知行将自动驾驶合作扩展至伦敦",
+      "summary": "文远知行预计未来几周把GXR自动驾驶车辆带到伦敦。",
+      "lede": "Uber与文远知行把自动驾驶合作扩展到伦敦，文远知行预计未来几周将GXR自动驾驶车辆带到当地。",
+      "tags": [
+        "交通",
+        "自动驾驶",
+        "无人驾驶出租车"
+      ],
+      "analysis": [
+        "Uber与文远知行宣布将自动驾驶车辆合作扩展到伦敦。",
+        "文远知行预计未来几周把GXR自动驾驶车辆带到伦敦。",
+        "这将是两家公司合作进入的新城市，但材料未说明伦敦的运营规模或时间表。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Uber与文远知行将自动驾驶合作扩展至伦敦",
+          "summary": "文远知行预计未来几周把GXR自动驾驶车辆带到伦敦。",
+          "lede": "Uber与文远知行把自动驾驶合作扩展到伦敦，文远知行预计未来几周将GXR自动驾驶车辆带到当地。",
+          "tags": [
+            "交通",
+            "自动驾驶",
+            "无人驾驶出租车"
+          ],
+          "analysis": [
+            "Uber与文远知行宣布将自动驾驶车辆合作扩展到伦敦。",
+            "文远知行预计未来几周把GXR自动驾驶车辆带到伦敦。",
+            "这将是两家公司合作进入的新城市，但材料未说明伦敦的运营规模或时间表。"
+          ]
+        },
+        "en": {
+          "title": "Uber and WeRide expand self-driving vehicle partnership to London",
+          "summary": "WeRide is expected to bring its GXR autonomous vehicles to London in the coming weeks.",
+          "lede": "Uber and WeRide are expanding their self-driving vehicle partnership to London, with WeRide expected to bring its GXR autonomous vehicles there in the coming weeks.",
+          "tags": [
+            "Transportation",
+            "Autonomous vehicles",
+            "Robotaxis"
+          ],
+          "analysis": [
+            "Uber and WeRide said they are expanding their self-driving vehicle partnership to London.",
+            "WeRide is expected to bring its GXR autonomous vehicles to London in the coming weeks.",
+            "This adds a new city to the companies' partnership, but the material does not give the size or timeline of London operations."
+          ]
+        }
+      },
+      "id": "7bba4c2ac99c554e81f286e9",
+      "original_title": "Uber and WeRide expand self-driving vehicle partnership to London",
+      "original_summary": "WeRide is expected to bring its GXR autonomous vehicles to London in the coming weeks.",
+      "url": "https://techcrunch.com/2026/12/22/uber-and-weride-expand-self-driving-vehicle-partnership-to-london",
+      "source": "TechCrunch Transportation",
+      "published": "2026-12-22T17:21:13+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "robotics",
+      "image": {
+        "path": "./data/2026-12-23/news_images/7bba4c2ac99c554e81f286e9.webp",
+        "width": 1200,
+        "height": 700,
+        "source_url": "https://techcrunch.com/2026/12/22/uber-and-weride-expand-self-driving-vehicle-partnership-to-london/",
+        "image_url": "https://techcrunch.com/wp-content/uploads/2024/12/Image-1.jpg?resize=1200,700",
+        "alt": ""
+      }
+    },
+    {
+      "title": "Nvidia安全丑闻后，美国众议院全票通过三项芯片出口管制法案",
+      "summary": "美国众议院以331比0通过包含AI OVERWATCH Act、MATCH Act等三项芯片出口管制法案的打包法案，并送交总统特朗普签署。",
+      "lede": "美国众议院以331比0通过三项芯片出口管制法案，送交总统特朗普签署。",
+      "tags": [
+        "人工智能",
+        "芯片出口管制",
+        "Nvidia"
+      ],
+      "analysis": [
+        "美国众议院以331比0通过包含AI OVERWATCH Act、MATCH Act等三项芯片出口管制法案的打包法案，并送交总统特朗普签署。",
+        "与此前报道相比，新增进展是众议院已完成表决并将法案送交总统。",
+        "法案在Nvidia大规模安全丑闻后获得两党一致支持，旨在收紧芯片出口管制。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Nvidia安全丑闻后，美国众议院全票通过三项芯片出口管制法案",
+          "summary": "美国众议院以331比0通过包含AI OVERWATCH Act、MATCH Act等三项芯片出口管制法案的打包法案，并送交总统特朗普签署。",
+          "lede": "美国众议院以331比0通过三项芯片出口管制法案，送交总统特朗普签署。",
+          "tags": [
+            "人工智能",
+            "芯片出口管制",
+            "Nvidia"
+          ],
+          "analysis": [
+            "美国众议院以331比0通过包含AI OVERWATCH Act、MATCH Act等三项芯片出口管制法案的打包法案，并送交总统特朗普签署。",
+            "与此前报道相比，新增进展是众议院已完成表决并将法案送交总统。",
+            "法案在Nvidia大规模安全丑闻后获得两党一致支持，旨在收紧芯片出口管制。"
+          ]
+        },
+        "en": {
+          "title": "House unanimously passes three chip export control bills after Nvidia security scandal",
+          "summary": "The U.S. House voted 331-0 to send a package including the AI OVERWATCH Act, the MATCH Act and a third chip export control bill to President Donald Trump for signature.",
+          "lede": "The U.S. House voted 331-0 to pass three chip export control bills and send them to President Trump.",
+          "tags": [
+            "AI",
+            "Chip Export Controls",
+            "Nvidia"
+          ],
+          "analysis": [
+            "The U.S. House voted 331-0 to send a package including the AI OVERWATCH Act, the MATCH Act and a third chip export control bill to President Donald Trump for signature.",
+            "Compared with earlier reports, the new progress is that the House has completed its vote and sent the bills to the president.",
+            "The bills won bipartisan support after a major Nvidia security scandal and aim to tighten chip export controls."
+          ]
+        }
+      },
+      "id": "aa140ca0ac26bc4af93f69b1",
+      "original_title": "Nvidia scandal propels Congress to crack down on chip exports",
+      "original_summary": "Congress has sent three chip export control bills to President Donald Trump's desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of the year. The House voted 331-0 on Monday to send a package that includes the AI OVERWATCH Act, the MATCH Act, and the Chip […]",
+      "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
+      "source": "The Verge AI",
+      "published": "2026-12-21T23:05:26+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "ai_frontier",
+      "new_progress": "众议院以331-0通过包含AI OVERWATCH Act、MATCH Act等三项芯片出口管制法案并送交总统签署。",
+      "image": {
+        "path": "./data/2026-12-23/news_images/aa140ca0ac26bc4af93f69b1.webp",
+        "width": 800,
+        "height": 800,
+        "source_url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
+        "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/01/Lauren_BLURPLE.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400",
+        "alt": "Lauren Feiner"
+      }
+    },
+    {
+      "title": "Earendil 发布开源智能体操作系统 Pi Roam",
+      "summary": "编程工具 Pi 的开发商 Earendil 完成 2500 万美元种子轮融资，并推出开源智能体操作系统 Pi Roam。",
+      "lede": "Earendil 完成 2500 万美元种子轮融资，同时推出开源智能体操作系统 Pi Roam。",
+      "tags": [
+        "人工智能",
+        "开源",
+        "智能体"
+      ],
+      "analysis": [
+        "Earendil 发布了开源智能体操作系统 Pi Roam，并宣布完成 2500 万美元种子轮融资。",
+        "智能体操作系统是让 AI 程序自行规划并执行任务的软件平台。",
+        "该公司此前以编程工具 Pi 为人所知，Pi Roam 是其首个操作系统产品。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Earendil 发布开源智能体操作系统 Pi Roam",
+          "summary": "编程工具 Pi 的开发商 Earendil 完成 2500 万美元种子轮融资，并推出开源智能体操作系统 Pi Roam。",
+          "lede": "Earendil 完成 2500 万美元种子轮融资，同时推出开源智能体操作系统 Pi Roam。",
+          "tags": [
+            "人工智能",
+            "开源",
+            "智能体"
+          ],
+          "analysis": [
+            "Earendil 发布了开源智能体操作系统 Pi Roam，并宣布完成 2500 万美元种子轮融资。",
+            "智能体操作系统是让 AI 程序自行规划并执行任务的软件平台。",
+            "该公司此前以编程工具 Pi 为人所知，Pi Roam 是其首个操作系统产品。"
+          ]
+        },
+        "en": {
+          "title": "Earendil releases Pi Roam, an open source agentic operating system",
+          "summary": "Earendil, the maker of the coding tool Pi, has raised $25 million in seed funding and launched Pi Roam, an open source agentic operating system.",
+          "lede": "Earendil has raised $25 million in seed funding and launched Pi Roam, an open source agentic operating system.",
+          "tags": [
+            "AI",
+            "Open Source",
+            "Agents"
+          ],
+          "analysis": [
+            "Earendil released Pi Roam, an open source agentic operating system, and announced $25 million in seed funding.",
+            "An agentic operating system is a software platform that lets AI programs plan and carry out tasks on their own.",
+            "The company was previously known for its coding tool Pi; Pi Roam is its first operating system product."
+          ]
+        }
+      },
+      "id": "03c0ca85acbc4827aca7e03e",
+      "original_title": "Earendil releases Pi Roam, an open source agentic operating system",
+      "original_summary": "Earendil, the makers of the coding harness Pi, has raised $25 million in seed funding and launched Pi Roam, an open source agentic operating system.",
+      "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system",
+      "source": "TechCrunch AI",
+      "published": "2026-12-21T17:00:00+00:00",
+      "authors": [],
+      "score": 4,
+      "category": "ai_frontier",
+      "image": {
+        "path": "./data/2026-12-23/news_images/03c0ca85acbc4827aca7e03e.webp",
+        "width": 1200,
+        "height": 650,
+        "source_url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+        "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/IMG_3296.jpg?resize=1200,650",
+        "alt": ""
+      }
+    },
+    {
+      "title": "新版金融服务 ChatGPT 搭载 GPT-6.3 Astra，推理与搜索能力升级",
+      "summary": "新版金融服务 ChatGPT 引入 GPT-6.3 Astra，带来更强的金融推理、改进的金融搜索、公司筛选工具和更多金融数据。",
+      "lede": "新版金融服务 ChatGPT 引入 GPT-6.3 Astra，带来更强的金融推理、改进的金融搜索、公司筛选工具和更多金融数据。",
+      "tags": [
+        "产品",
+        "人工智能",
+        "金融服务"
+      ],
+      "analysis": [
+        "OpenAI 发布了搭载 GPT-6.3 Astra 的新版金融服务 ChatGPT。",
+        "新版在金融推理、金融搜索和公司筛选工具上有所增强，并扩充了金融数据范围。",
+        "这些更新面向金融场景，帮助用户更高效地检索和分析公司信息。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "新版金融服务 ChatGPT 搭载 GPT-6.3 Astra，推理与搜索能力升级",
+          "summary": "新版金融服务 ChatGPT 引入 GPT-6.3 Astra，带来更强的金融推理、改进的金融搜索、公司筛选工具和更多金融数据。",
+          "lede": "新版金融服务 ChatGPT 引入 GPT-6.3 Astra，带来更强的金融推理、改进的金融搜索、公司筛选工具和更多金融数据。",
+          "tags": [
+            "产品",
+            "人工智能",
+            "金融服务"
+          ],
+          "analysis": [
+            "OpenAI 发布了搭载 GPT-6.3 Astra 的新版金融服务 ChatGPT。",
+            "新版在金融推理、金融搜索和公司筛选工具上有所增强，并扩充了金融数据范围。",
+            "这些更新面向金融场景，帮助用户更高效地检索和分析公司信息。"
+          ]
+        },
+        "en": {
+          "title": "New ChatGPT for Financial Services Gets Smarter with GPT-6.3 Astra",
+          "summary": "The new ChatGPT for Financial Services with GPT-6.3 Astra offers stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+          "lede": "The new ChatGPT for Financial Services with GPT-6.3 Astra offers stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+          "tags": [
+            "Product",
+            "Artificial Intelligence",
+            "Financial Services"
+          ],
+          "analysis": [
+            "OpenAI released a new version of ChatGPT for Financial Services powered by GPT-6.3 Astra.",
+            "The update strengthens financial reasoning and financial search, adds company screening tools, and expands financial data coverage.",
+            "These changes are aimed at financial use cases, helping users search and analyze company information more efficiently."
+          ]
+        }
+      },
+      "id": "485b3725f878d0a2ea3e616c",
+      "original_title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "original_summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source": "OpenAI News",
+      "published": "2026-12-22T19:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "OpenAI 更新安全论证做法：用安全论证决定训练何时开始或暂停",
+      "summary": "OpenAI 介绍其安全论证（safety cases）做法，说明团队如何评估对齐、隔离和监控，并据此决定何时开始或暂停一次训练。",
+      "lede": "OpenAI 更新了安全论证做法，说明团队如何评估对齐、隔离和监控，并据此决定训练何时开始或暂停。",
+      "tags": [
+        "安全与对齐",
+        "人工智能",
+        "训练安全"
+      ],
+      "analysis": [
+        "OpenAI 发布了关于其安全论证做法的最新说明。",
+        "公司用安全论证来决定何时开始或暂停一次训练，评估内容包括对齐、隔离和监控。",
+        "材料未给出具体数字或实际影响依据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "OpenAI 更新安全论证做法：用安全论证决定训练何时开始或暂停",
+          "summary": "OpenAI 介绍其安全论证（safety cases）做法，说明团队如何评估对齐、隔离和监控，并据此决定何时开始或暂停一次训练。",
+          "lede": "OpenAI 更新了安全论证做法，说明团队如何评估对齐、隔离和监控，并据此决定训练何时开始或暂停。",
+          "tags": [
+            "安全与对齐",
+            "人工智能",
+            "训练安全"
+          ],
+          "analysis": [
+            "OpenAI 发布了关于其安全论证做法的最新说明。",
+            "公司用安全论证来决定何时开始或暂停一次训练，评估内容包括对齐、隔离和监控。",
+            "材料未给出具体数字或实际影响依据。"
+          ]
+        },
+        "en": {
+          "title": "OpenAI updates its safety-case approach for deciding when to start or pause training",
+          "summary": "OpenAI explains how its teams use safety cases to assess alignment, containment, and monitoring, and to decide when to start or pause a training run.",
+          "lede": "OpenAI has updated its safety-case approach, explaining how teams assess alignment, containment, and monitoring to decide when a training run starts or pauses.",
+          "tags": [
+            "Safety and Alignment",
+            "Artificial Intelligence",
+            "Training Safety"
+          ],
+          "analysis": [
+            "OpenAI published an update on its approach to safety cases.",
+            "The company uses safety cases to decide when to start or pause a training run, assessing alignment, containment, and monitoring.",
+            "The material gives no specific numbers or evidence of real-world impact."
+          ]
+        }
+      },
+      "id": "bcb138e2775990be69911346",
+      "original_title": "An update on OpenAI’s approach to safety cases",
+      "original_summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "source": "OpenAI News",
+      "published": "2026-12-22T12:00:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    },
+    {
+      "title": "OpenAI 用 GPT-Ada 两周做出两款游戏",
+      "summary": "OpenAI 使用 GPT-Ada 在两周内开发了两款游戏：与电影制作人合作改编 CRITTERZ，并从零构建 Bite Size Town。",
+      "lede": "OpenAI 称用 GPT-Ada 在两周内做出两款游戏，一款是合作改编，一款从零构建。",
+      "tags": [
+        "游戏开发",
+        "人工智能",
+        "OpenAI"
+      ],
+      "analysis": [
+        "OpenAI 发布消息称，其使用 GPT-Ada 在两周内完成了两款游戏。",
+        "其中 CRITTERZ 是与电影制作人合作改编的，Bite Size Town 则是从零开始构建的。",
+        "材料未给出开发成本或上线时间等进一步数据。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "OpenAI 用 GPT-Ada 两周做出两款游戏",
+          "summary": "OpenAI 使用 GPT-Ada 在两周内开发了两款游戏：与电影制作人合作改编 CRITTERZ，并从零构建 Bite Size Town。",
+          "lede": "OpenAI 称用 GPT-Ada 在两周内做出两款游戏，一款是合作改编，一款从零构建。",
+          "tags": [
+            "游戏开发",
+            "人工智能",
+            "OpenAI"
+          ],
+          "analysis": [
+            "OpenAI 发布消息称，其使用 GPT-Ada 在两周内完成了两款游戏。",
+            "其中 CRITTERZ 是与电影制作人合作改编的，Bite Size Town 则是从零开始构建的。",
+            "材料未给出开发成本或上线时间等进一步数据。"
+          ]
+        },
+        "en": {
+          "title": "OpenAI builds two games in two weeks with GPT-Ada",
+          "summary": "OpenAI used GPT-Ada to build two games in two weeks. It adapted CRITTERZ with filmmakers and built Bite Size Town from scratch.",
+          "lede": "OpenAI says GPT-Ada produced two games in two weeks, one adapted with filmmakers and one built from scratch.",
+          "tags": [
+            "Game Development",
+            "Artificial Intelligence",
+            "OpenAI"
+          ],
+          "analysis": [
+            "OpenAI says it used GPT-Ada to build two games in two weeks.",
+            "CRITTERZ was adapted with filmmakers, while Bite Size Town was built from scratch.",
+            "The material gives no further figures on cost or release timing."
+          ]
+        }
+      },
+      "id": "7686e777aa8296aa1571d7e9",
+      "original_title": "The next generation of game development",
+      "original_summary": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
+      "url": "https://openai.com/index/next-generation-game-development",
+      "source": "OpenAI News",
+      "published": "2026-12-21T05:44:00+00:00",
+      "authors": [],
+      "score": 3,
+      "category": "ai_frontier"
+    }
+  ]
+}

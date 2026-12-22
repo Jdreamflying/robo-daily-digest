@@ -1,0 +1,616 @@
+{
+  "date": "2026-12-23",
+  "total_scanned": 89,
+  "total_new": 89,
+  "total_unique": 81,
+  "paper_target_date": "2026-12-20",
+  "paper_source_date": "2026-12-18",
+  "paper_category": "cs.RO",
+  "previously_published": 8,
+  "scored_count": 81,
+  "qualified_count": 81,
+  "mode": "api",
+  "items": [
+    {
+      "title": "可教机器人：通过成功感实现触觉过程记忆与结构迁移",
+      "summary": "工业社会面临熟练工人退休后物理技艺流失的风险，机器人有望保存这些技艺，但专家如何将物理过程存入机器仍是一个开放问题。现有机器人学习系统大多将接触密集型行为绑定到单一策略或任务实例，新实例需要更多数据或微调，且忽略了专家对接触建立、特征找到或零件就位的“手感”。本文提出，可复用的物理技艺需要显式表示过程：交互状态、状态间转换以及为每次转换计时的触觉历史。可教机器人实现了这一理念：专家在一个教学样本上引导机器人完成过程，每个基本操作仅需少量录制演示，并标记成功的感觉。机器人将这种“成功感”保存为结束每个基本操作的触觉事件。规划器设定过程结构，确定性执行层在触觉过程记忆识别到完成时，从一个基本操作推进到下一个。因此，已知过程的新实例无需重新训练。作者将成功定义为生产中的单元验收：完整过程在容差内完成，由机器人自行结束，无需人工干预、重试或重置。在此定义下，每个过程一个模型在六个接触密集型过程的16个样本、125次试验中成功率为92%。每个基本操作平均需要7.4分钟的机器人录制教学时间。三个微调的前沿视觉-语言-动作模型按同一标准评分，在60次试验中未能插入任何插头。当过程推进由教授得到的物理完成证据控制时，工程化的交互能力可在不同样本间复用。教机器人“成功是什么感觉”闭合了专家与部署机器人之间的环路。",
+      "lede": "专家只需少量演示并标记“成功的感觉”，机器人即可把触觉完成证据作为过程推进依据，在六个接触密集型过程的125次试验中达到92%成功率。",
+      "tags": [
+        "触觉过程记忆",
+        "接触密集型操作",
+        "机器人示教"
+      ],
+      "sections": {
+        "background": "熟练工人的物理技艺随退休而流失，机器人被视为保存这些技艺的载体，但如何把专家的操作过程存入机器仍缺乏明确方法。现有机器人学习系统通常把接触密集型行为绑定到单一策略或任务实例，换一个新样本就需要补充数据或微调；同时，系统没有显式记录专家判断“接触已建立、特征已找到、零件已就位”的手感，导致过程推进依赖人工或固定时序，而非真实的物理完成证据。",
+        "conclusion": "在作者定义的成功标准下——完整过程在容差内完成、由机器人自行结束且无需干预、重试或重置——每个过程一个模型在六个接触密集型过程的16个样本、125次试验中达到92%的成功率。每个基本操作平均只需7.4分钟的机器人录制教学时间。三个微调的前沿视觉-语言-动作模型按同一标准评分，在60次试验中未能插入任何插头。结论表明，当过程推进由教授得到的物理完成证据控制时，工程化的交互能力可在不同样本间复用；该结果限于材料报告的六个过程与16个样本设定。",
+        "method": "输入是专家在一个教学样本上引导机器人完成过程时录制的少量演示，每个基本操作仅需少量录制，并由专家标记“成功的感觉”。机器人把这种成功感保存为结束每个基本操作的触觉事件，形成触觉过程记忆，记录交互状态、状态间转换以及为每次转换计时的触觉历史。规划器设定过程结构，确定性执行层在触觉过程记忆识别到完成时，从一个基本操作推进到下一个。已验证的改进来自用教授得到的物理完成证据控制过程推进，使已知过程的新实例无需重新训练；材料未提供与旧方法的对照实验，因此不宣称优于既有方法。",
+        "takeaways": "在装配、插接等接触密集型工序中，若专家能提供少量引导演示并标记成功手感，这类方法有望让同一过程模型迁移到不同零件样本，减少逐样本重新训练。落地需要机器人具备触觉传感、可记录演示的示教接口，以及能按过程结构调度的执行层。目前验证限于材料报告的六个过程与16个样本，距离真机部署还需在更多零件变体、生产节拍和长期稳定性上验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "可教机器人：通过成功感实现触觉过程记忆与结构迁移",
+          "summary": "工业社会面临熟练工人退休后物理技艺流失的风险，机器人有望保存这些技艺，但专家如何将物理过程存入机器仍是一个开放问题。现有机器人学习系统大多将接触密集型行为绑定到单一策略或任务实例，新实例需要更多数据或微调，且忽略了专家对接触建立、特征找到或零件就位的“手感”。本文提出，可复用的物理技艺需要显式表示过程：交互状态、状态间转换以及为每次转换计时的触觉历史。可教机器人实现了这一理念：专家在一个教学样本上引导机器人完成过程，每个基本操作仅需少量录制演示，并标记成功的感觉。机器人将这种“成功感”保存为结束每个基本操作的触觉事件。规划器设定过程结构，确定性执行层在触觉过程记忆识别到完成时，从一个基本操作推进到下一个。因此，已知过程的新实例无需重新训练。作者将成功定义为生产中的单元验收：完整过程在容差内完成，由机器人自行结束，无需人工干预、重试或重置。在此定义下，每个过程一个模型在六个接触密集型过程的16个样本、125次试验中成功率为92%。每个基本操作平均需要7.4分钟的机器人录制教学时间。三个微调的前沿视觉-语言-动作模型按同一标准评分，在60次试验中未能插入任何插头。当过程推进由教授得到的物理完成证据控制时，工程化的交互能力可在不同样本间复用。教机器人“成功是什么感觉”闭合了专家与部署机器人之间的环路。",
+          "lede": "专家只需少量演示并标记“成功的感觉”，机器人即可把触觉完成证据作为过程推进依据，在六个接触密集型过程的125次试验中达到92%成功率。",
+          "tags": [
+            "触觉过程记忆",
+            "接触密集型操作",
+            "机器人示教"
+          ],
+          "sections": {
+            "background": "熟练工人的物理技艺随退休而流失，机器人被视为保存这些技艺的载体，但如何把专家的操作过程存入机器仍缺乏明确方法。现有机器人学习系统通常把接触密集型行为绑定到单一策略或任务实例，换一个新样本就需要补充数据或微调；同时，系统没有显式记录专家判断“接触已建立、特征已找到、零件已就位”的手感，导致过程推进依赖人工或固定时序，而非真实的物理完成证据。",
+            "conclusion": "在作者定义的成功标准下——完整过程在容差内完成、由机器人自行结束且无需干预、重试或重置——每个过程一个模型在六个接触密集型过程的16个样本、125次试验中达到92%的成功率。每个基本操作平均只需7.4分钟的机器人录制教学时间。三个微调的前沿视觉-语言-动作模型按同一标准评分，在60次试验中未能插入任何插头。结论表明，当过程推进由教授得到的物理完成证据控制时，工程化的交互能力可在不同样本间复用；该结果限于材料报告的六个过程与16个样本设定。",
+            "method": "输入是专家在一个教学样本上引导机器人完成过程时录制的少量演示，每个基本操作仅需少量录制，并由专家标记“成功的感觉”。机器人把这种成功感保存为结束每个基本操作的触觉事件，形成触觉过程记忆，记录交互状态、状态间转换以及为每次转换计时的触觉历史。规划器设定过程结构，确定性执行层在触觉过程记忆识别到完成时，从一个基本操作推进到下一个。已验证的改进来自用教授得到的物理完成证据控制过程推进，使已知过程的新实例无需重新训练；材料未提供与旧方法的对照实验，因此不宣称优于既有方法。",
+            "takeaways": "在装配、插接等接触密集型工序中，若专家能提供少量引导演示并标记成功手感，这类方法有望让同一过程模型迁移到不同零件样本，减少逐样本重新训练。落地需要机器人具备触觉传感、可记录演示的示教接口，以及能按过程结构调度的执行层。目前验证限于材料报告的六个过程与16个样本，距离真机部署还需在更多零件变体、生产节拍和长期稳定性上验证。"
+          }
+        },
+        "en": {
+          "title": "The Teachable Robot: Tactile Process Memory and Structure Transfer Expertise via a Sense of Success",
+          "summary": "Industrial societies risk losing the physical expertise of skilled workers as they retire. Robots could preserve this expertise, but how an expert can store a physical process in a machine remains open. Most robot learning systems tie contact-rich behavior to one policy or task instance, so a new instance calls for more data or fine-tuning. They also omit the expert's craft: the felt sense that contact is made, a feature is found, or a part is seated. We propose that reusable physical expertise needs an explicit representation of the process: its interaction regimes, the transitions between them, and the tactile history that times each transition. The Teachable Robot realizes this idea. The expert guides it through a process on one teaching specimen, with a few recorded demonstrations per basic operation, and marks what success feels like. The robot keeps this felt success as the tactile event that ends each basic operation. A planner sets the process structure, and a deterministic execution layer advances from one basic operation to the next when the tactile process memory recognizes completion. A new instance of a known process therefore needs no retraining. Success is defined as unit acceptance in production: the complete process, within tolerance, ended by the robot itself without intervention, retry, or reset. Under this definition, one model per process succeeded in 92% of 125 trials on 16 specimens of six contact-rich processes. Teaching took 7.4 min of robot recordings per basic operation on average. Three fine-tuned frontier vision-language-action models, scored against the same criterion, seated no plug in 60 trials. Engineered interaction capabilities thus become reusable across specimens when their progression is governed by taught physical completion evidence. Teaching a robot what success feels like closes the loop between the expert and the deployed robot.",
+          "lede": "With a few expert demonstrations and marked moments of felt success, the robot uses tactile completion evidence to advance through a process, reaching a 92% success rate across 125 trials on six contact-rich processes.",
+          "tags": [
+            "tactile process memory",
+            "contact-rich manipulation",
+            "robot teaching"
+          ],
+          "sections": {
+            "background": "The physical expertise of skilled workers is at risk of being lost as they retire, and robots are seen as a way to preserve it, yet how an expert can store a physical process in a machine remains an open problem. Most robot learning systems tie contact-rich behavior to a single policy or task instance, so a new specimen requires more data or fine-tuning. They also do not explicitly record the expert's felt sense that contact is made, a feature is found, or a part is seated, so process progression relies on human intervention or fixed timing rather than physical completion evidence.",
+            "conclusion": "Under the authors' definition of success—the complete process finished within tolerance and ended by the robot itself without intervention, retry, or reset—one model per process achieved a 92% success rate across 125 trials on 16 specimens of six contact-rich processes. Teaching took 7.4 min of robot recordings per basic operation on average. Three fine-tuned frontier vision-language-action models, scored against the same criterion, seated no plug in 60 trials. The results indicate that engineered interaction capabilities become reusable across specimens when progression is governed by taught physical completion evidence; the findings are limited to the six processes and 16 specimens reported in the material.",
+            "method": "The input is a few recorded demonstrations in which an expert guides the robot through a process on one teaching specimen, with the expert marking what success feels like. The robot stores this felt success as the tactile event that ends each basic operation, forming a tactile process memory that captures interaction regimes, the transitions between them, and the tactile history timing each transition. A planner sets the process structure, and a deterministic execution layer advances from one basic operation to the next when the tactile process memory recognizes completion. The validated improvement comes from governing progression with taught physical completion evidence, so a new instance of a known process needs no retraining; the material reports no comparison against prior methods, so superiority over existing approaches is not claimed.",
+            "takeaways": "In contact-rich operations such as assembly and insertion, if an expert can provide a few guided demonstrations and mark the felt sense of success, this approach could let one process model transfer across different part specimens and reduce per-specimen retraining. Deployment would require tactile sensing, a teaching interface that records demonstrations, and an execution layer that schedules operations according to the process structure. Validation is limited to the six processes and 16 specimens reported in the material; real-world deployment still needs verification across more part variants, production cycle times, and long-term stability."
+          }
+        }
+      },
+      "id": "2612.30564",
+      "original_title": "The Teachable Robot: Tactile process memory and structure transfer expertise via a sense of success",
+      "original_summary": "Industrial societies risk losing the physical expertise of their skilled workers as they retire. Robots could keep this expertise alive, but how an expert can store a physical process in a machine remains open. Most robot learning systems tie contact-rich behavior to one policy or task instance, so a new instance calls for more data or fine-tuning. They also leave out the expert's craft: the felt sense that contact is made, a feature found, or a part seated. We propose that reusable physical expertise needs an explicit representation of the process: its interaction regimes, the transitions between them, and the tactile history that times each transition. The Teachable Robot realizes this idea. The expert guides it through a process on one teaching specimen, in a few recorded demonstrations per basic operation, and marks what success feels like. The robot keeps this felt success as the tactile event that ends each basic operation. A planner sets the process structure, and a deterministic execution layer passes from one basic operation to the next when the tactile process memory recognizes completion. A new instance of a known process therefore needs no retraining. We define success as unit acceptance in production: the complete process, within tolerance, ended by the robot itself without intervention, retry, or reset. Under this definition, one model per process succeeded in 92% of 125 trials on 16 specimens of six contact-rich processes. Teaching took 7.4 min of robot recordings per basic operation on average. Three fine-tuned frontier vision-language-action models, scored against the same criterion, seated no plug in 60 trials. Engineered interaction capabilities thus become reusable across specimens when their progression is governed by taught physical completion evidence. Teaching a robot what success feels like closes the loop between the expert and the deployed robot.",
+      "url": "https://arxiv.org/abs/2612.30564v2",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-18T11:46:27+00:00",
+      "authors": [
+        "Kübra Karacan",
+        "Lingyun Chen",
+        "Sami Haddadin"
+      ],
+      "score": 5,
+      "versioned_id": "2612.30564v2",
+      "figure": null,
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.30564"
+    },
+    {
+      "title": "ManiCycle：通过权重编辑闭环实现策略自我改进",
+      "summary": "ManiCycle 在完成任务与工作站配置后，自动运行“开发任务与重置程序—采集经核验的示范—训练初始视觉运动策略—依据部署轨迹证据选择定向示范微调或直接权重编辑—闭环评估”的循环。在 17 个 LIBERO 任务的留出起始状态上，初始 ACT（R1）成功率为 64.52%，一次更新（R2）后升至 79.57%，两次更新（R3）后升至 84.68%，而使用随机起始示范训练的 ACT 为 74.19%。在真机上，权重编辑将递杯任务成功率从 15.4% 提升至 76.9%，将放碗任务从 69.2% 提升至 84.6%；投币任务在 20、40、60 条示范下分别从 0% 升至 38.5%、从 53.8% 升至 92.3%、从 92.3% 升至 100%。",
+      "lede": "ManiCycle 让机器人策略在自动采集示范和闭环部署证据的循环中持续改进，并在 LIBERO 与真机操作任务上报告了成功率提升。",
+      "tags": [
+        "机器人操作",
+        "策略自我改进",
+        "权重编辑"
+      ],
+      "sections": {
+        "background": "开发可靠的机器人操作策略通常依赖人工采集示范、重置场景并诊断部署失败，成本高且难以持续迭代。ManiCycle 试图在给定任务和工作站配置后，把这一过程自动化，让策略能够依据真实部署中的失败证据自我改进。",
+        "conclusion": "在 17 个 LIBERO 任务的留出起始状态上，初始 ACT（R1）成功率为 64.52%，一次 ManiCycle 更新（R2）后为 79.57%，两次更新（R3）后为 84.68%，高于使用随机起始示范训练的 ACT 的 74.19%。真机实验中，权重编辑把递杯成功率从 15.4% 提高到 76.9%，把放碗成功率从 69.2% 提高到 84.6%；投币任务在 20、40、60 条示范下分别从 0% 提高到 38.5%、从 53.8% 提高到 92.3%、从 92.3% 提高到 100%。这些结果限于材料报告的任务、起始状态和示范数量设定。",
+        "method": "系统以任务描述和工作站配置为输入，由编码智能体编写任务执行程序与场景重置程序，自动采集经核验的示范并训练初始视觉运动策略。随后，系统在闭环部署中收集轨迹证据，据此判断失败类型，并在“针对失败场景补充定向示范后微调”和“直接编辑策略权重”之间选择更新方式。更新后的策略再次进入闭环试验，形成可重复的自我改进循环。材料显示，这一循环在 LIBERO 留出起始状态和真机任务上带来了成功率提升，其中权重编辑在真机递杯、放碗和投币任务中均报告了改进。",
+        "takeaways": "若机器人工作站具备可自动重置的场景和可核验的示范采集流程，ManiCycle 这类闭环自改进方式可用于减少人工诊断与反复采样的负担，适合递物、放置和精细插入等操作任务。部署前需要稳定的任务程序、重置机制、视觉运动策略训练管线以及能记录失败轨迹的闭环评估环境。当前证据来自特定 LIBERO 任务和真机设定，尚需验证在更复杂场景、不同硬件和长期迭代中的稳定性与安全性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "ManiCycle：通过权重编辑闭环实现策略自我改进",
+          "summary": "ManiCycle 在完成任务与工作站配置后，自动运行“开发任务与重置程序—采集经核验的示范—训练初始视觉运动策略—依据部署轨迹证据选择定向示范微调或直接权重编辑—闭环评估”的循环。在 17 个 LIBERO 任务的留出起始状态上，初始 ACT（R1）成功率为 64.52%，一次更新（R2）后升至 79.57%，两次更新（R3）后升至 84.68%，而使用随机起始示范训练的 ACT 为 74.19%。在真机上，权重编辑将递杯任务成功率从 15.4% 提升至 76.9%，将放碗任务从 69.2% 提升至 84.6%；投币任务在 20、40、60 条示范下分别从 0% 升至 38.5%、从 53.8% 升至 92.3%、从 92.3% 升至 100%。",
+          "lede": "ManiCycle 让机器人策略在自动采集示范和闭环部署证据的循环中持续改进，并在 LIBERO 与真机操作任务上报告了成功率提升。",
+          "tags": [
+            "机器人操作",
+            "策略自我改进",
+            "权重编辑"
+          ],
+          "sections": {
+            "background": "开发可靠的机器人操作策略通常依赖人工采集示范、重置场景并诊断部署失败，成本高且难以持续迭代。ManiCycle 试图在给定任务和工作站配置后，把这一过程自动化，让策略能够依据真实部署中的失败证据自我改进。",
+            "conclusion": "在 17 个 LIBERO 任务的留出起始状态上，初始 ACT（R1）成功率为 64.52%，一次 ManiCycle 更新（R2）后为 79.57%，两次更新（R3）后为 84.68%，高于使用随机起始示范训练的 ACT 的 74.19%。真机实验中，权重编辑把递杯成功率从 15.4% 提高到 76.9%，把放碗成功率从 69.2% 提高到 84.6%；投币任务在 20、40、60 条示范下分别从 0% 提高到 38.5%、从 53.8% 提高到 92.3%、从 92.3% 提高到 100%。这些结果限于材料报告的任务、起始状态和示范数量设定。",
+            "method": "系统以任务描述和工作站配置为输入，由编码智能体编写任务执行程序与场景重置程序，自动采集经核验的示范并训练初始视觉运动策略。随后，系统在闭环部署中收集轨迹证据，据此判断失败类型，并在“针对失败场景补充定向示范后微调”和“直接编辑策略权重”之间选择更新方式。更新后的策略再次进入闭环试验，形成可重复的自我改进循环。材料显示，这一循环在 LIBERO 留出起始状态和真机任务上带来了成功率提升，其中权重编辑在真机递杯、放碗和投币任务中均报告了改进。",
+            "takeaways": "若机器人工作站具备可自动重置的场景和可核验的示范采集流程，ManiCycle 这类闭环自改进方式可用于减少人工诊断与反复采样的负担，适合递物、放置和精细插入等操作任务。部署前需要稳定的任务程序、重置机制、视觉运动策略训练管线以及能记录失败轨迹的闭环评估环境。当前证据来自特定 LIBERO 任务和真机设定，尚需验证在更复杂场景、不同硬件和长期迭代中的稳定性与安全性。"
+          }
+        },
+        "en": {
+          "title": "ManiCycle: Closing the Loop on Policy Self-Improvement with Weight Editing",
+          "summary": "After task and workstation configuration, ManiCycle autonomously runs a cycle that develops task and reset programs, collects verified demonstrations, trains an initial visuomotor policy, uses rollout evidence to choose between targeted demonstration fine-tuning and direct weight editing, and evaluates the resulting policy in closed-loop trials. On held-out starts across 17 LIBERO tasks, success rises from 64.52% for initial ACT (R1) to 79.57% after one ManiCycle update (R2) and 84.68% after two (R3), compared with 74.19% for ACT trained with random-start demonstrations. On hardware, weight editing raises success from 15.4% to 76.9% for cup handover and from 69.2% to 84.6% for bowl placement; for coin insertion, success rises from 0% to 38.5% with 20 demonstrations, from 53.8% to 92.3% with 40, and from 92.3% to 100% with 60.",
+          "lede": "ManiCycle lets a robot policy improve through a loop of automated demonstration collection and closed-loop deployment evidence, reporting higher success rates on LIBERO and hardware manipulation tasks.",
+          "tags": [
+            "robot manipulation",
+            "policy self-improvement",
+            "weight editing"
+          ],
+          "sections": {
+            "background": "Developing reliable manipulation policies typically requires human effort to collect demonstrations, reset scenes, and diagnose deployment failures, making sustained iteration costly. ManiCycle aims to automate this process once a task and workstation configuration are given, allowing a policy to improve from evidence gathered during real deployment.",
+            "conclusion": "On held-out starts across 17 LIBERO tasks, success is 64.52% for initial ACT (R1), 79.57% after one ManiCycle update (R2), and 84.68% after two updates (R3), compared with 74.19% for ACT trained with random-start demonstrations. In hardware experiments, weight editing raises cup handover success from 15.4% to 76.9% and bowl placement success from 69.2% to 84.6%; for coin insertion, success rises from 0% to 38.5% with 20 demonstrations, from 53.8% to 92.3% with 40, and from 92.3% to 100% with 60. These results are limited to the tasks, starting states, and demonstration counts reported in the material.",
+            "method": "The system takes a task description and workstation configuration as input, and a coding agent develops task and reset programs, collects verified demonstrations, and trains an initial visuomotor policy. It then gathers rollout evidence in closed-loop deployment and uses that evidence to choose between fine-tuning on targeted demonstrations for failure cases and directly editing policy weights. The updated policy is evaluated again in closed-loop trials, forming a repeatable self-improvement loop. The material reports success-rate gains from this loop on held-out LIBERO starts and hardware tasks, including improvements from weight editing in cup handover, bowl placement, and coin insertion.",
+            "takeaways": "When a robot workstation supports automatic scene reset and verifiable demonstration collection, a closed-loop self-improvement approach like ManiCycle could reduce manual diagnosis and repeated data collection for tasks such as handing over objects, placement, and precise insertion. Deployment requires reliable task programs, reset mechanisms, a visuomotor policy training pipeline, and closed-loop evaluation that records failure trajectories. The current evidence comes from specific LIBERO tasks and hardware settings, so stability and safety still need validation in more complex scenes, on different hardware, and over long-term iteration."
+          }
+        }
+      },
+      "id": "2612.30834",
+      "original_title": "ManiCycle: Closing the Loop on Policy Self-Improvement with Weight Editing",
+      "original_summary": "Developing reliable manipulation policies requires human effort to collect demonstrations, reset scenes, and diagnose deployment failures. ManiCycle autonomously runs this cycle after task and workstation configuration. A coding agent develops task and reset programs, collects verified demonstrations, and trains an initial visuomotor policy. It uses rollout evidence to choose between fine-tuning on targeted demonstrations and direct weight editing, then evaluates the resulting policy in closed-loop trials. On held-out starts across 17 LIBERO tasks, success rises from 64.52% for initial ACT (R1) to 79.57% after one ManiCycle update (R2) and 84.68% after two (R3), compared with 74.19% for ACT with random-start demonstrations. On hardware, weight editing raises success from 15.4% to 76.9% for cup handover and from 69.2% to 84.6% for bowl placement. For coin insertion, success rises from 0% to 38.5% with 20 demonstrations, from 53.8% to 92.3% with 40, and from 92.3% to 100% with 60. Website is https://manicycle.github.io/.",
+      "url": "https://arxiv.org/abs/2612.30834v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-18T14:16:53+00:00",
+      "authors": [
+        "Guangqi Jiang",
+        "Guanxing Qu",
+        "Ningyue Wang",
+        "Mengyu Chen",
+        "Jia Jia",
+        "Huazhe Xu",
+        "Xueyan Zou"
+      ],
+      "score": 5,
+      "versioned_id": "2612.30834v1",
+      "figure": {
+        "path": "./data/2026-12-23/figures/2612.30834.webp",
+        "caption": "Fig. 1: Weight-space programming on the physical robot. The center panel shows how the agent identifies a failure in the base policy, locates candidate weights, and edits them. (a) During cup handover, the edited policy grasps the handle and opens the giving gripper to complete the transfer. (b) During bowl pick-and-place, the edited policy releases the bowl and aligns it with the target plate."
+      },
+      "attention": {
+        "github_stars": 2,
+        "github_url": "https://github.com/manicycle/manicycle"
+      },
+      "code_url": null,
+      "project_url": "https://manicycle.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.30834"
+    },
+    {
+      "title": "NVIDIA Alpamayo 2 Edge 机器人模型能否取代 Nav2？室内导航视觉-语言-动作模型测试的经验",
+      "summary": "本文在两种足式机器人、两个仿真器、两栋重建建筑、六条路线和五种未建图障碍场景中，对零样本 Alpamayo、加装反应式激光雷达安全护盾的 Alpamayo 以及模块化 ROS 2 Nav2 基线进行了 540 次闭环仿真对比。默认相机和 0.60 米无碰撞判据下，Nav2 成功率为 76.7% 且零跌倒，Alpamayo 为 6.7% 且 70.8% 的运行发生碰撞；加装护盾后成功率降至 4.2%，碰撞和跌倒反而增加。将 G1 相机配置匹配到 Alpamayo 的基准设置后，成功率从 8.3% 升至 43.3%，仍低于 Nav2 的 70.0%；放宽到达半径至 5.0 米后结论不变。结果表明，在所评估的已建图室内路线上，模块化导航更占优势，而总体成功率可能掩盖性能回退、物理碰撞和对部署配置的敏感性。",
+      "lede": "一项 540 次闭环仿真对比显示，在已建图室内路线上，模块化 ROS 2 Nav2 明显优于零样本 Alpamayo；加装激光雷达安全护盾反而使 VLA 表现更差。",
+      "tags": [
+        "视觉-语言-动作模型",
+        "室内导航",
+        "足式机器人"
+      ],
+      "sections": {
+        "background": "视觉-语言-动作（VLA）模型希望机器人仅凭 RGB 图像和自然语言指令导航，无需预先建图。NVIDIA 的 Alpamayo 2 Edge 在室内路线跟随和目标导航基准上报告了较强结果，但独立、闭环、贴近真实机器人配置的对比仍有限，尤其缺少与 ROS 2 Nav2 这类成熟模块化导航栈的直接比较。",
+        "conclusion": "在默认相机和 0.60 米无碰撞判据下，Nav2 在 540 次闭环仿真中的默认相机子集取得 76.7% 成功率且零跌倒，零样本 Alpamayo 仅 6.7%，并在 70.8% 的运行中碰撞。加装 Nav2 的反应式激光雷达护盾后，Alpamayo 成功率降至 4.2%，碰撞和跌倒均增加。把 G1 相机配置匹配到 Alpamayo 基准设置后，成功率由 8.3% 提高到 43.3%，但仍低于 Nav2 的 70.0%；将到达半径放宽到 5.0 米后结论相同。这些结果支持在所测试的已建图室内路线上采用模块化导航，并说明总体成功率会掩盖性能回退、物理碰撞和部署配置敏感性。",
+        "method": "输入是机器人的 RGB 观测和自然语言导航指令，输出是引导机器人行进的导航动作。研究比较三条闭环路线：零样本 Alpamayo 直接根据视觉和语言生成动作；Alpamayo 加装 Nav2 的反应式激光雷达安全护盾，在检测到近距障碍时干预动作；以及模块化 ROS 2 Nav2 基线。实验覆盖 Unitree G1 人形机器人和 Unitree Go2 四足机器人、MuJoCo 与 NVIDIA IsaacSim 两个仿真器、两栋重建建筑、六条路线和五种未建图障碍场景，共 540 次闭环仿真，其中 360 次使用默认相机、180 次使用 G1 相机配置。已验证的改进来自把 G1 相机配置匹配到 Alpamayo 的基准设置，使成功率从 8.3% 升至 43.3%；加装护盾并未带来改善，反而使成功率降至 4.2% 并增加碰撞和跌倒。",
+        "takeaways": "若场景是已建图的室内路线跟随，且机器人具备可靠的定位、地图和激光雷达，模块化 ROS 2 Nav2 是当前更稳妥的选择；若希望用 VLA 减少建图依赖，则必须先验证相机配置与模型训练设置是否匹配。Alpamayo 加装反应式激光雷达护盾在本实验中反而降低成功率并增加碰撞和跌倒，因此不能把“加安全层”视为必然改进，需要单独做闭环验证。上述结论仅适用于所测试的两种足式机器人、两个仿真器、两栋重建建筑、六条路线和五种障碍场景；距离真机部署仍需在真实传感器噪声、动态障碍、光照变化和长期运行条件下验证，并补充真实机器人上的闭环测试。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "NVIDIA Alpamayo 2 Edge 机器人模型能否取代 Nav2？室内导航视觉-语言-动作模型测试的经验",
+          "summary": "本文在两种足式机器人、两个仿真器、两栋重建建筑、六条路线和五种未建图障碍场景中，对零样本 Alpamayo、加装反应式激光雷达安全护盾的 Alpamayo 以及模块化 ROS 2 Nav2 基线进行了 540 次闭环仿真对比。默认相机和 0.60 米无碰撞判据下，Nav2 成功率为 76.7% 且零跌倒，Alpamayo 为 6.7% 且 70.8% 的运行发生碰撞；加装护盾后成功率降至 4.2%，碰撞和跌倒反而增加。将 G1 相机配置匹配到 Alpamayo 的基准设置后，成功率从 8.3% 升至 43.3%，仍低于 Nav2 的 70.0%；放宽到达半径至 5.0 米后结论不变。结果表明，在所评估的已建图室内路线上，模块化导航更占优势，而总体成功率可能掩盖性能回退、物理碰撞和对部署配置的敏感性。",
+          "lede": "一项 540 次闭环仿真对比显示，在已建图室内路线上，模块化 ROS 2 Nav2 明显优于零样本 Alpamayo；加装激光雷达安全护盾反而使 VLA 表现更差。",
+          "tags": [
+            "视觉-语言-动作模型",
+            "室内导航",
+            "足式机器人"
+          ],
+          "sections": {
+            "background": "视觉-语言-动作（VLA）模型希望机器人仅凭 RGB 图像和自然语言指令导航，无需预先建图。NVIDIA 的 Alpamayo 2 Edge 在室内路线跟随和目标导航基准上报告了较强结果，但独立、闭环、贴近真实机器人配置的对比仍有限，尤其缺少与 ROS 2 Nav2 这类成熟模块化导航栈的直接比较。",
+            "conclusion": "在默认相机和 0.60 米无碰撞判据下，Nav2 在 540 次闭环仿真中的默认相机子集取得 76.7% 成功率且零跌倒，零样本 Alpamayo 仅 6.7%，并在 70.8% 的运行中碰撞。加装 Nav2 的反应式激光雷达护盾后，Alpamayo 成功率降至 4.2%，碰撞和跌倒均增加。把 G1 相机配置匹配到 Alpamayo 基准设置后，成功率由 8.3% 提高到 43.3%，但仍低于 Nav2 的 70.0%；将到达半径放宽到 5.0 米后结论相同。这些结果支持在所测试的已建图室内路线上采用模块化导航，并说明总体成功率会掩盖性能回退、物理碰撞和部署配置敏感性。",
+            "method": "输入是机器人的 RGB 观测和自然语言导航指令，输出是引导机器人行进的导航动作。研究比较三条闭环路线：零样本 Alpamayo 直接根据视觉和语言生成动作；Alpamayo 加装 Nav2 的反应式激光雷达安全护盾，在检测到近距障碍时干预动作；以及模块化 ROS 2 Nav2 基线。实验覆盖 Unitree G1 人形机器人和 Unitree Go2 四足机器人、MuJoCo 与 NVIDIA IsaacSim 两个仿真器、两栋重建建筑、六条路线和五种未建图障碍场景，共 540 次闭环仿真，其中 360 次使用默认相机、180 次使用 G1 相机配置。已验证的改进来自把 G1 相机配置匹配到 Alpamayo 的基准设置，使成功率从 8.3% 升至 43.3%；加装护盾并未带来改善，反而使成功率降至 4.2% 并增加碰撞和跌倒。",
+            "takeaways": "若场景是已建图的室内路线跟随，且机器人具备可靠的定位、地图和激光雷达，模块化 ROS 2 Nav2 是当前更稳妥的选择；若希望用 VLA 减少建图依赖，则必须先验证相机配置与模型训练设置是否匹配。Alpamayo 加装反应式激光雷达护盾在本实验中反而降低成功率并增加碰撞和跌倒，因此不能把“加安全层”视为必然改进，需要单独做闭环验证。上述结论仅适用于所测试的两种足式机器人、两个仿真器、两栋重建建筑、六条路线和五种障碍场景；距离真机部署仍需在真实传感器噪声、动态障碍、光照变化和长期运行条件下验证，并补充真实机器人上的闭环测试。"
+          }
+        },
+        "en": {
+          "title": "Can NVIDIA Alpamayo 2 Edge Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation",
+          "summary": "This paper presents 540 closed-loop simulations comparing zero-shot Alpamayo, Alpamayo with a reactive LiDAR safety shield, and a modular ROS 2 Nav2 baseline across two legged robots, two simulators, two reconstructed buildings, six routes, and five unmapped obstacle scenarios. Under default cameras and a 0.60 m collision-free criterion, Nav2 achieved 76.7% success with zero falls, while Alpamayo reached 6.7% and collided in 70.8% of runs. Adding Nav2's reactive LiDAR shield reduced success to 4.2% and increased collisions and falls. Matching the G1 camera to Alpamayo's benchmark setup raised success from 8.3% to 43.3%, still below Nav2's 70.0%; relaxing the arrival radius to 5.0 m did not change the conclusions. The results favor modular navigation on the mapped indoor routes evaluated and show that aggregate success rates can conceal regressions, physical collisions, and sensitivity to deployment configurations.",
+          "lede": "A 540-run closed-loop simulation comparison shows that modular ROS 2 Nav2 clearly outperforms zero-shot Alpamayo on mapped indoor routes, while adding a LiDAR safety shield made the VLA perform worse.",
+          "tags": [
+            "Vision-Language-Action Models",
+            "Indoor Navigation",
+            "Legged Robots"
+          ],
+          "sections": {
+            "background": "Vision-Language-Action (VLA) models aim to guide robots directly from RGB observations and natural-language instructions without requiring prebuilt maps. NVIDIA's Alpamayo 2 Edge reported strong results on indoor route-following and object-goal navigation benchmarks, but independent closed-loop comparisons against mature modular stacks such as ROS 2 Nav2 in realistic robotic setups remain limited.",
+            "conclusion": "Under default cameras and a 0.60 m collision-free criterion, Nav2 achieved 76.7% success with zero falls in the default-camera subset of 540 closed-loop simulations, whereas zero-shot Alpamayo reached 6.7% and collided in 70.8% of runs. Adding Nav2's reactive LiDAR shield reduced Alpamayo's success to 4.2% and increased collisions and falls. Matching the G1 camera to Alpamayo's benchmark setup raised success from 8.3% to 43.3%, still below Nav2's 70.0%; relaxing the arrival radius to 5.0 m yielded the same conclusions. These results favor modular navigation on the mapped indoor routes tested and demonstrate that aggregate success rates can conceal regressions, physical collisions, and sensitivity to deployment configurations.",
+            "method": "The input is the robot's RGB observation and a natural-language navigation instruction, and the output is a navigation action that guides the robot. The study compares three closed-loop pipelines: zero-shot Alpamayo generating actions directly from vision and language; Alpamayo wrapped with Nav2's reactive LiDAR safety shield, which intervenes when nearby obstacles are detected; and a modular ROS 2 Nav2 baseline. Experiments cover the Unitree G1 humanoid and Unitree Go2 quadruped, the MuJoCo and NVIDIA IsaacSim simulators, two reconstructed buildings, six routes, and five unmapped obstacle scenarios, totaling 540 closed-loop simulations, including 360 default-camera runs and 180 G1 camera-configuration runs. The verified improvement came from matching the G1 camera to Alpamayo's benchmark setup, raising success from 8.3% to 43.3%; adding the shield did not help and instead reduced success to 4.2% while increasing collisions and falls.",
+            "takeaways": "For mapped indoor route-following with reliable localization, maps, and LiDAR, modular ROS 2 Nav2 is the safer choice in the tested setting; if a VLA is intended to reduce map dependence, camera configuration must first be verified against the model's training setup. Adding a reactive LiDAR shield to Alpamayo reduced success and increased collisions and falls in this experiment, so a safety layer cannot be assumed to improve performance without separate closed-loop validation. These conclusions apply only to the two legged robots, two simulators, two reconstructed buildings, six routes, and five obstacle scenarios tested; real-robot deployment still requires validation under real sensor noise, dynamic obstacles, lighting variation, and long-duration operation, plus closed-loop tests on physical robots."
+          }
+        }
+      },
+      "id": "2612.31680",
+      "original_title": "Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation",
+      "original_summary": "Vision-Language-Action (VLA) models aim to guide autonomous robots directly from RGB observations and natural-language instructions without requiring prebuilt maps. NVIDIA recently introduced Alpamayo 2 Edge for Robotics and reported strong results on indoor route-following and object-goal navigation benchmarks. However, independent closed-loop evaluations comparing foundation VLA navigation against conventional modular stacks in realistic robotic setups remain limited. To this end, this paper presents an empirical comparison of zero-shot Alpamayo, Alpamayo wrapped with a reactive LiDAR safety shield (Alpamayo + shield), and a modular ROS 2 Nav2 baseline across two legged robots (the Unitree G1 humanoid and the Unitree Go2 quadruped), two simulators (MuJoCo and NVIDIA IsaacSim), two reconstructed buildings, six routes, and five unmapped obstacle scenarios across 540 closed-loop simulations, including 360 default-camera runs and 180 G1 camera-configuration runs. Under default cameras and a 0.60m collision-free criterion, Nav2 achieved 76.7% success with zero falls, whereas Alpamayo reached 6.7% and collided in 70.8% of runs. Adding Nav2's reactive LiDAR shield worsened results, dropping success to 4.2% while increasing collisions and falls. Matching the G1 camera to Alpamayo's benchmark setup raised success from 8.3% to 43.3%, still below Nav2 (70.0%), and relaxing the arrival radius up to 5.0m showed the same conclusions. These results favor modular navigation for the mapped indoor routes evaluated and demonstrate how aggregate success rates can conceal regressions, physical collisions, and sensitivity to deployment configurations.",
+      "url": "https://arxiv.org/abs/2612.31680v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-18T21:37:46+00:00",
+      "authors": [
+        "Pablo Valle",
+        "Paola Roggero",
+        "Julio Sebastian Zevallos",
+        "Miren Illarramendi",
+        "Shaukat Ali",
+        "Aitor Arrieta"
+      ],
+      "score": 4,
+      "versioned_id": "2612.31680v1",
+      "figure": {
+        "path": "./data/2026-12-23/figures/2612.31680.webp",
+        "caption": "(a) 3D cutaway overview of “uni_mainfloor”."
+      },
+      "code_url": "https://github.com/pablovalle/nav2-vs-alpamayo",
+      "project_url": "https://pablovalle.github.io/nav2-vs-alpamayo/",
+      "pdf_url": "https://arxiv.org/pdf/2612.31680"
+    },
+    {
+      "title": "面向受限地形自主导航的基于学习的代价函数",
+      "summary": "在狭窄走廊或杂乱环境中导航时，轨迹规划器容易陷入局部极小值，而手工设计地形感知代价函数既脆弱又难以扩展。本文提出一种基于梯度的规划器，通过可微前向动力学模型反向传播来优化足式机器人的有限时域动作序列，并引入迭代剩余次数模型作为辅助目标，提供几何条件化的优化信号。该模型无需人工标注，其标签自动来自规划器的优化轨迹。在仿真和真实世界数据集上，250次迭代预算下，该方法将难以到达目标的开放环成功率较MPPI提升最多54%，较iCEM提升最多26%；在受限场景的闭环仿真中，GradPlanner结合I2G优于MPPI，并在真实机器人上两个示例场景中验证了该行为。",
+      "lede": "本文用可微前向动力学模型和自动学习的迭代剩余次数模型，替代受限地形导航中脆弱的手工代价函数，并在仿真与真实机器人示例中验证了规划效果。",
+      "tags": [
+        "足式机器人导航",
+        "可微规划",
+        "受限地形"
+      ],
+      "sections": {
+        "background": "狭窄走廊和杂乱环境中的自主导航对轨迹规划器构成显著挑战。基于梯度和基于采样的规划器都依赖精心调参的地形感知代价函数来避免局部极小值，但手工设计这类代价项脆弱、依赖具体环境且难以扩展，因此需要一种减少人工代价设计、同时保持优化稳定性的方法。",
+        "conclusion": "在仿真和真实世界数据集上，250次迭代预算下，该方法将难以到达目标的开放环成功率较模型预测路径积分控制（MPPI）提升最多54%，较改进交叉熵方法（iCEM）提升最多26%。在受限场景的闭环仿真部署中，结合I2G的GradPlanner优于MPPI，并在真实机器人上的两个示例场景中验证了该行为。结果表明，由优化器导出的自监督信号可作为受限地形导航中手工代价工程的一种可行替代。",
+        "method": "规划器以初始轨迹、高度扫描和目标为输入，通过可微前向动力学模型（FDM）反向传播，优化足式机器人的有限时域动作序列。为减少对局部极小值的敏感性，方法引入迭代剩余次数（I2G）模型：一个小型神经网络根据初始轨迹、高度扫描和目标，预测求解器成功收敛前还需的迭代次数。I2G作为辅助目标，对动作序列求导，从而提供几何条件化的优化信号。其训练标签无需人工标注，而是自动从规划器的优化轨迹中导出。已验证的改进来自这一辅助目标带来的优化信号，而非手工设计的代价项。",
+        "takeaways": "若机器人需要在狭窄走廊或杂乱环境中规划足式运动，该方法提供了一种减少手工代价调参的路径，但前提是具备可微前向动力学模型和高度扫描等几何感知输入。在250次迭代预算下，开放环成功率提升已在仿真和真实世界数据集上得到报告，闭环仿真与真实机器人上的验证仅覆盖两个示例场景。距离更广泛的真机部署，仍需在更多受限地形、不同机器人平台和更长时域任务中验证成功率、计算开销与安全性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "面向受限地形自主导航的基于学习的代价函数",
+          "summary": "在狭窄走廊或杂乱环境中导航时，轨迹规划器容易陷入局部极小值，而手工设计地形感知代价函数既脆弱又难以扩展。本文提出一种基于梯度的规划器，通过可微前向动力学模型反向传播来优化足式机器人的有限时域动作序列，并引入迭代剩余次数模型作为辅助目标，提供几何条件化的优化信号。该模型无需人工标注，其标签自动来自规划器的优化轨迹。在仿真和真实世界数据集上，250次迭代预算下，该方法将难以到达目标的开放环成功率较MPPI提升最多54%，较iCEM提升最多26%；在受限场景的闭环仿真中，GradPlanner结合I2G优于MPPI，并在真实机器人上两个示例场景中验证了该行为。",
+          "lede": "本文用可微前向动力学模型和自动学习的迭代剩余次数模型，替代受限地形导航中脆弱的手工代价函数，并在仿真与真实机器人示例中验证了规划效果。",
+          "tags": [
+            "足式机器人导航",
+            "可微规划",
+            "受限地形"
+          ],
+          "sections": {
+            "background": "狭窄走廊和杂乱环境中的自主导航对轨迹规划器构成显著挑战。基于梯度和基于采样的规划器都依赖精心调参的地形感知代价函数来避免局部极小值，但手工设计这类代价项脆弱、依赖具体环境且难以扩展，因此需要一种减少人工代价设计、同时保持优化稳定性的方法。",
+            "conclusion": "在仿真和真实世界数据集上，250次迭代预算下，该方法将难以到达目标的开放环成功率较模型预测路径积分控制（MPPI）提升最多54%，较改进交叉熵方法（iCEM）提升最多26%。在受限场景的闭环仿真部署中，结合I2G的GradPlanner优于MPPI，并在真实机器人上的两个示例场景中验证了该行为。结果表明，由优化器导出的自监督信号可作为受限地形导航中手工代价工程的一种可行替代。",
+            "method": "规划器以初始轨迹、高度扫描和目标为输入，通过可微前向动力学模型（FDM）反向传播，优化足式机器人的有限时域动作序列。为减少对局部极小值的敏感性，方法引入迭代剩余次数（I2G）模型：一个小型神经网络根据初始轨迹、高度扫描和目标，预测求解器成功收敛前还需的迭代次数。I2G作为辅助目标，对动作序列求导，从而提供几何条件化的优化信号。其训练标签无需人工标注，而是自动从规划器的优化轨迹中导出。已验证的改进来自这一辅助目标带来的优化信号，而非手工设计的代价项。",
+            "takeaways": "若机器人需要在狭窄走廊或杂乱环境中规划足式运动，该方法提供了一种减少手工代价调参的路径，但前提是具备可微前向动力学模型和高度扫描等几何感知输入。在250次迭代预算下，开放环成功率提升已在仿真和真实世界数据集上得到报告，闭环仿真与真实机器人上的验证仅覆盖两个示例场景。距离更广泛的真机部署，仍需在更多受限地形、不同机器人平台和更长时域任务中验证成功率、计算开销与安全性。"
+          }
+        },
+        "en": {
+          "title": "Learning-Based Cost Functions for Improved Autonomous Navigation in Confined Terrains",
+          "summary": "Navigation through confined terrains such as narrow corridors or cluttered environments is difficult for trajectory planners, which rely on carefully tuned terrain-aware cost functions to avoid local minima. This work presents a gradient-based planner that backpropagates through a learned, differentiable Forward Dynamics Model (FDM) to optimize finite-horizon action sequences for a legged robot. It introduces an Iterations-to-go (I2G) model, a small neural network that predicts the number of solver iterations remaining until successful convergence given the initial trajectory, a height scan, and the goal. I2G serves as an auxiliary objective differentiated with respect to the action sequence, providing a geometry-conditioned optimization signal, and is trained without manual labels by deriving them from the planner's optimization traces. On simulation and real-world datasets at a 250-iteration budget, the method improves open-loop success on hard-to-reach goals by up to 54% over Model Predictive Path Integral Control (MPPI) and up to 26% over the improved Cross Entropy Method (iCEM). In closed-loop simulation deployment in confined scenarios, GradPlanner with I2G outperforms MPPI, and the behavior is additionally verified on a real robot in two example scenarios.",
+          "lede": "This work replaces brittle hand-crafted cost functions in confined terrain navigation with a differentiable forward dynamics model and an automatically learned iterations-to-go model, verified in simulation and on a real robot in example scenarios.",
+          "tags": [
+            "legged robot navigation",
+            "differentiable planning",
+            "confined terrain"
+          ],
+          "sections": {
+            "background": "Autonomous navigation in narrow corridors and cluttered environments poses a significant challenge for trajectory planners. Both gradient-based and sampling-based planners depend on carefully tuned, terrain-aware cost functions to avoid local minima, but manually designing such terms is brittle, environment-specific, and hard to scale. A method is needed that reduces manual cost design while preserving optimization stability.",
+            "conclusion": "On simulation and real-world datasets at a 250-iteration budget, the method improves open-loop success on hard-to-reach goals by up to 54% over Model Predictive Path Integral Control (MPPI) and up to 26% over the improved Cross Entropy Method (iCEM). In closed-loop simulation deployment in confined scenarios, GradPlanner with I2G outperforms MPPI, and the behavior is verified on a real robot in two example scenarios. The results suggest that optimizer-derived self-supervision is a viable alternative to hand-crafted cost engineering for confined terrain navigation.",
+            "method": "The planner takes an initial trajectory, a height scan, and a goal as input and backpropagates through a differentiable Forward Dynamics Model (FDM) to optimize finite-horizon action sequences for a legged robot. To reduce sensitivity to local minima, it introduces an Iterations-to-go (I2G) model, a small neural network that predicts the number of solver iterations remaining until successful convergence from the initial trajectory, height scan, and goal. I2G is used as an auxiliary objective and differentiated with respect to the action sequence, providing a geometry-conditioned optimization signal. Its training labels require no manual annotation and are automatically derived from the planner's optimization traces. The verified improvement comes from this auxiliary optimization signal rather than from hand-designed cost terms.",
+            "takeaways": "If a robot must plan legged motion through narrow corridors or cluttered environments, this method offers a route to reduce manual cost tuning, provided a differentiable forward dynamics model and geometric sensing such as height scans are available. The open-loop success gains at a 250-iteration budget are reported on simulation and real-world datasets, while closed-loop simulation and real-robot verification cover only two example scenarios. Broader real-world deployment still requires validation of success rate, computational cost, and safety across more confined terrains, robot platforms, and longer-horizon tasks."
+          }
+        }
+      },
+      "id": "2612.31010",
+      "original_title": "Learning-Based Cost Functions for Improved Autonomous Navigation in Confined Terrains",
+      "original_summary": "Navigation through confined terrains, such as narrow corridors or cluttered environments, poses a significant challenge for trajectory planners. Both gradient- and sampling-based planners depend on carefully tuned, terrain-aware cost functions to avoid local minima. However, designing such terms manually is brittle, environment-specific, and hard to scale. In this work, we present a gradient-based planner that backpropagates through a learned, differentiable Forward Dynamics Model (FDM) to optimize finite-horizon action sequences for a legged robot. To reduce sensitivity to local minima without manual cost design, we introduce an Iterations-to-go (I2G) model, a small neural network that predicts the number of solver iterations remaining until successful convergence, given the initial trajectory, a height scan, and the goal. We use I2G as an auxiliary objective and differentiate it with respect to the action sequence, providing a geometry-conditioned optimization signal. I2G is trained without manual labels, but rather, they are automatically derived from the planner's optimization traces. On simulation and real-world datasets, our method improves open-loop success on hard-to-reach goals by up to 54% over Model Predictive Path Integral Control (MPPI) and up to 26% over the improved Cross Entropy Method (iCEM) at a 250-iteration budget. In closed-loop simulation deployment in confined scenarios, the GradPlanner with I2G outperforms MPPI. We additionally verify this behavior on a real robot in two example scenarios. Our results suggest that optimizer-derived self-supervision is a viable and principled alternative to hand-crafted cost engineering in confined terrain navigation. Project page: https://acpoll.github.io/research/learning-based-cost-functions/",
+      "url": "https://arxiv.org/abs/2612.31010v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-18T15:49:51+00:00",
+      "authors": [
+        "Anton Pollak",
+        "Fabio Hübel",
+        "Pascal Roth",
+        "Jonas Frey",
+        "Cesar Cadena",
+        "Marco Hutter"
+      ],
+      "score": 4,
+      "versioned_id": "2612.31010v1",
+      "figure": {
+        "path": "./data/2026-12-23/figures/2612.31010.webp",
+        "caption": "Fig. 9: Real-world deployment in the S-shape scenario: Both planners succeed, matching the simulation results."
+      },
+      "attention": {
+        "github_stars": 4467,
+        "github_url": "https://github.com/nerfies/nerfies.github.io"
+      },
+      "code_url": null,
+      "project_url": "https://acpoll.github.io/research/learning-based-cost-functions/",
+      "pdf_url": "https://arxiv.org/pdf/2612.31010"
+    },
+    {
+      "title": "PrefNBV：从视觉语言模型偏好中学习面向机器人抓取的下一个最佳视角策略",
+      "summary": "在杂乱场景中，单次观测常使目标被遮挡，主动视角选择对机器人抓取至关重要。现有下一个最佳视角（NBV）方法依赖手工设计的几何或语义信息增益，或在推理时查询视觉语言模型（VLM），代价是延迟。我们提出 PrefNBV，一种从离线 VLM 对候选视角的偏好中训练的新 NBV 策略，候选视角叠加了预测的抓取位姿。通过让 VLM 对叠加抓取候选的视角打分，获得抓取感知的视角排序，用于训练轻量网络，使其从当前观测单次前向传播预测下一个最佳视角，推理时无需查询 VLM 或渲染候选。仿真中，PrefNBV 取得最高抓取成功率（77.5%，最强基线为 69.5%），并将中止率从 17.8% 降至 5.3%。其打分时间随候选数量增长几乎不变，在相同 CPU 上处理 64 个候选时比基于体素的基线快 2.3 倍。在真机上，PrefNBV 在三个杂乱场景的 15 次试验中成功 14 次，最强基线为 11 次。结果表明，离线 VLM 偏好是抓取感知主动感知的有效监督来源。",
+      "lede": "PrefNBV 用离线视觉语言模型对叠加抓取候选的视角排序作为监督，训练轻量网络单次前向预测下一个最佳视角，在仿真和真机抓取中均优于最强基线。",
+      "tags": [
+        "机器人抓取",
+        "主动感知",
+        "下一个最佳视角"
+      ],
+      "sections": {
+        "background": "杂乱场景中的机器人抓取常因目标被遮挡而失败，单次观测往往不足以确定抓取位姿，因此需要主动选择下一个观测视角。现有下一个最佳视角方法要么依赖手工设计的几何或语义信息增益，要么在推理时调用视觉语言模型，前者难以兼顾抓取任务需求，后者带来明显延迟。",
+        "conclusion": "在仿真中，PrefNBV 的抓取成功率为 77.5%，高于最强基线的 69.5%，中止率从 17.8% 降至 5.3%；在相同 CPU 上处理 64 个候选时，其打分速度比基于体素的基线快 2.3 倍，且打分时间随候选数量增长几乎不变。真机实验中，PrefNBV 在三个杂乱场景的 15 次试验中成功 14 次，最强基线为 11 次。这些结果支持离线 VLM 偏好可作为抓取感知主动感知的有效监督，但结论限于材料报告的仿真与真机设定。",
+        "method": "输入是当前观测以及一组候选视角，每个候选视角上叠加预测的抓取位姿。离线阶段，视觉语言模型对叠加抓取候选的视角进行排序，形成抓取感知的视角偏好数据。随后用这些偏好训练一个轻量网络，使其从当前观测直接预测下一个最佳视角。推理时只需一次前向传播，无需查询视觉语言模型，也无需渲染候选视角。已验证的改进来自抓取感知的视角排序监督，以及推理阶段去掉模型查询和候选渲染所带来的速度优势。",
+        "takeaways": "在桌面杂乱抓取、料箱拣选等场景中，若机器人具备可移动相机或机械臂视角调整能力，并能在离线阶段获得视觉语言模型的视角偏好标注，PrefNBV 有望减少遮挡导致的抓取失败。部署需要当前观测、候选视角生成和抓取位姿预测模块，以及训练好的轻量策略网络。真机结果仅覆盖三个杂乱场景的 15 次试验，距离广泛部署仍需在更多物体、光照、相机配置和抓取硬件条件下验证成功率与中止率。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "PrefNBV：从视觉语言模型偏好中学习面向机器人抓取的下一个最佳视角策略",
+          "summary": "在杂乱场景中，单次观测常使目标被遮挡，主动视角选择对机器人抓取至关重要。现有下一个最佳视角（NBV）方法依赖手工设计的几何或语义信息增益，或在推理时查询视觉语言模型（VLM），代价是延迟。我们提出 PrefNBV，一种从离线 VLM 对候选视角的偏好中训练的新 NBV 策略，候选视角叠加了预测的抓取位姿。通过让 VLM 对叠加抓取候选的视角打分，获得抓取感知的视角排序，用于训练轻量网络，使其从当前观测单次前向传播预测下一个最佳视角，推理时无需查询 VLM 或渲染候选。仿真中，PrefNBV 取得最高抓取成功率（77.5%，最强基线为 69.5%），并将中止率从 17.8% 降至 5.3%。其打分时间随候选数量增长几乎不变，在相同 CPU 上处理 64 个候选时比基于体素的基线快 2.3 倍。在真机上，PrefNBV 在三个杂乱场景的 15 次试验中成功 14 次，最强基线为 11 次。结果表明，离线 VLM 偏好是抓取感知主动感知的有效监督来源。",
+          "lede": "PrefNBV 用离线视觉语言模型对叠加抓取候选的视角排序作为监督，训练轻量网络单次前向预测下一个最佳视角，在仿真和真机抓取中均优于最强基线。",
+          "tags": [
+            "机器人抓取",
+            "主动感知",
+            "下一个最佳视角"
+          ],
+          "sections": {
+            "background": "杂乱场景中的机器人抓取常因目标被遮挡而失败，单次观测往往不足以确定抓取位姿，因此需要主动选择下一个观测视角。现有下一个最佳视角方法要么依赖手工设计的几何或语义信息增益，要么在推理时调用视觉语言模型，前者难以兼顾抓取任务需求，后者带来明显延迟。",
+            "conclusion": "在仿真中，PrefNBV 的抓取成功率为 77.5%，高于最强基线的 69.5%，中止率从 17.8% 降至 5.3%；在相同 CPU 上处理 64 个候选时，其打分速度比基于体素的基线快 2.3 倍，且打分时间随候选数量增长几乎不变。真机实验中，PrefNBV 在三个杂乱场景的 15 次试验中成功 14 次，最强基线为 11 次。这些结果支持离线 VLM 偏好可作为抓取感知主动感知的有效监督，但结论限于材料报告的仿真与真机设定。",
+            "method": "输入是当前观测以及一组候选视角，每个候选视角上叠加预测的抓取位姿。离线阶段，视觉语言模型对叠加抓取候选的视角进行排序，形成抓取感知的视角偏好数据。随后用这些偏好训练一个轻量网络，使其从当前观测直接预测下一个最佳视角。推理时只需一次前向传播，无需查询视觉语言模型，也无需渲染候选视角。已验证的改进来自抓取感知的视角排序监督，以及推理阶段去掉模型查询和候选渲染所带来的速度优势。",
+            "takeaways": "在桌面杂乱抓取、料箱拣选等场景中，若机器人具备可移动相机或机械臂视角调整能力，并能在离线阶段获得视觉语言模型的视角偏好标注，PrefNBV 有望减少遮挡导致的抓取失败。部署需要当前观测、候选视角生成和抓取位姿预测模块，以及训练好的轻量策略网络。真机结果仅覆盖三个杂乱场景的 15 次试验，距离广泛部署仍需在更多物体、光照、相机配置和抓取硬件条件下验证成功率与中止率。"
+          }
+        },
+        "en": {
+          "title": "PrefNBV: Learning Next-Best-View Policy from Vision-Language Model Preferences for Robotic Grasping",
+          "summary": "Active viewpoint selection is critical for robotic grasping in cluttered scenes, where a single observation often leaves the target occluded. Existing next-best-view (NBV) methods rely on hand-crafted geometric or semantic information gain, or query vision-language models (VLMs) at inference time at the expense of latency. We propose PrefNBV, a new NBV policy trained from offline VLM preferences over candidate viewpoints augmented with predicted grasp poses. By scoring views with grasp candidates overlaid, the VLM provides grasp-aware viewpoint rankings that are used to train a lightweight network to predict the next-best view from the current observation in a single forward pass, without VLM queries or candidate rendering at inference. In simulation, PrefNBV achieves the highest grasp success rate (77.5% vs. 69.5% for the strongest baseline) and reduces the abort rate from 17.8% to 5.3%. Its scoring time stays nearly constant as the number of candidates grows, making it 2.3x faster than voxel-based baselines on the same CPU for 64 candidates. On a real robot, PrefNBV succeeds in 14 of 15 trials across three cluttered scenes, compared with 11 of 15 for the strongest baseline. These results show that offline VLM preferences are an effective supervision source for grasp-aware active perception.",
+          "lede": "PrefNBV trains a lightweight network to predict the next-best view in a single forward pass using offline vision-language model rankings of viewpoints with grasp candidates overlaid, outperforming the strongest baseline in simulation and real-robot grasping.",
+          "tags": [
+            "robotic grasping",
+            "active perception",
+            "next-best-view"
+          ],
+          "sections": {
+            "background": "Robotic grasping in cluttered scenes often fails because the target is occluded, and a single observation is frequently insufficient to determine a grasp pose, so the robot must actively choose the next viewpoint. Existing next-best-view methods either rely on hand-crafted geometric or semantic information gain, which struggles to reflect grasp-task needs, or query vision-language models at inference time, which incurs noticeable latency.",
+            "conclusion": "In simulation, PrefNBV reaches a grasp success rate of 77.5%, compared with 69.5% for the strongest baseline, and reduces the abort rate from 17.8% to 5.3%. On the same CPU with 64 candidates, its scoring is 2.3x faster than voxel-based baselines, and scoring time stays nearly constant as the number of candidates grows. On a real robot, PrefNBV succeeds in 14 of 15 trials across three cluttered scenes, compared with 11 of 15 for the strongest baseline. These results support offline VLM preferences as an effective supervision source for grasp-aware active perception, within the simulation and real-robot settings reported in the material.",
+            "method": "The input is the current observation together with a set of candidate viewpoints, each augmented with predicted grasp poses. Offline, a vision-language model ranks viewpoints with grasp candidates overlaid, producing grasp-aware viewpoint preference data. A lightweight network is then trained on these preferences to predict the next-best view directly from the current observation. At inference, only a single forward pass is needed, with no VLM query and no candidate rendering. The validated gains come from grasp-aware viewpoint ranking supervision and from removing model queries and candidate rendering at inference.",
+            "takeaways": "In tabletop clutter grasping or bin picking, PrefNBV could reduce occlusion-related grasp failures if the robot has a movable camera or arm-based viewpoint adjustment and if offline vision-language model viewpoint preferences can be obtained. Deployment requires the current observation, candidate viewpoint generation, a grasp pose predictor, and the trained lightweight policy network. The real-robot results cover only 15 trials across three cluttered scenes, so broader deployment still needs validation of success and abort rates across more objects, lighting conditions, camera configurations, and grasping hardware."
+          }
+        }
+      },
+      "id": "2612.29877",
+      "original_title": "PrefNBV: Learning Next-Best-View Policy from Vision-Language Model Preferences for Robotic Grasping",
+      "original_summary": "Active viewpoint selection is critical for robotic grasping in cluttered scenes, where a single observation often leaves the target occluded. Existing next-best-view (NBV) methods rely on hand-crafted geometric or semantic information gain, or query vision-language models (VLMs) at inference time at the expense of latency. We propose PrefNBV, a new NBV policy trained from offline VLM preferences over candidate viewpoints augmented with predicted grasp poses. By scoring views with grasp candidates overlaid, the VLM provides grasp-aware viewpoint rankings that are used to train a lightweight network to predict the next-best view from the current observation in a single forward pass, without VLM queries or candidate rendering at inference. In simulation, PrefNBV achieves the highest grasp success rate (77.5% vs. 69.5% for the strongest baseline) and reduces the abort rate from 17.8% to 5.3%. Its scoring time stays nearly constant as the number of candidates grows, making it 2.3x faster than voxel-based baselines on the same CPU for 64 candidates. On a real robot, PrefNBV succeeds in 14 of 15 trials across three cluttered scenes, compared with 11 of 15 for the strongest baseline. These results show that offline VLM preferences are an effective supervision source for grasp-aware active perception. Project page: https://prefnbv.github.io",
+      "url": "https://arxiv.org/abs/2612.29877v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-18T01:59:55+00:00",
+      "authors": [
+        "Tae Hyeon Kweon",
+        "Dong Il Park",
+        "Soo Jeon"
+      ],
+      "score": 4,
+      "versioned_id": "2612.29877v1",
+      "figure": {
+        "path": "./data/2026-12-23/figures/2612.29877.webp",
+        "caption": "Fig. 3: Overview of the PrefNBV framework. (a) Offline data collection: current RGB, target ROI and depth, candidate views with grasp overlays, and relative pose offsets. (b) Offline VLM preference learning: a VLM teacher generates preference labels for candidate views and PrefNBV is trained with a listwise objective to predict the VLM-derived preferences. (c) Online deployment: PrefNBV scores candidate viewpoints from the current observation and relative pose information, enabling next-best-view selection without online VLM inference or candidate-view rendering."
+      },
+      "attention": {
+        "github_stars": 5418,
+        "github_url": "https://github.com/eliahuhorwitz/academic-project-page-template"
+      },
+      "code_url": null,
+      "project_url": "https://prefnbv.github.io",
+      "pdf_url": "https://arxiv.org/pdf/2612.29877"
+    },
+    {
+      "title": "DexSkydive：实时计算机使用智能体通过曲线动力学模型操控灵巧手",
+      "summary": "实时计算机使用智能体（如 Skydive）能通过图形界面操作任意软件，但机器人图形界面并非为它们设计，灵巧手尤其如此。灵巧手在界面上表现为一排独立的关节滑块，智能体必须把单个手部姿态拆成多次拖动、多个时间步，而手中的物体一直在运动。DexSkydive 将面向计算机使用智能体的图形界面与一个让复杂操控实时化的模型配对：界面用一条覆盖全部关节的曲线取代滑块，智能体一眼可读、一笔可写；语义曲线动力学模型（CDM）把智能体的每条指令转化为曲线按接触速率演化，并向前滚动数秒，使界面显示手的运动方向，同时由冻结的残差策略补充接触修正。在该界面上，Skydive 在 Allegro Hand 上各用一笔即可形成握拳或胜利手势。在 MuJoCo 中用 Wuji Hand 2 转笔时，DexSkydive 通过 CDM 在全部 20 次试验中完成转笔，在每几秒更换指令的 40 次会话中有 36 次保持住笔，整个闭环以 50 Hz 运行。据我们所知，DexSkydive 是首个用一条覆盖全部关节的曲线控制灵巧手、使计算机使用智能体能够实时操控它的系统。",
+      "lede": "DexSkydive 用一条覆盖全部关节的曲线取代灵巧手界面上的独立滑块，让计算机使用智能体一笔写入指令，并通过曲线动力学模型实时预测手的运动。",
+      "tags": [
+        "灵巧手操控",
+        "计算机使用智能体",
+        "曲线动力学模型"
+      ],
+      "sections": {
+        "background": "计算机使用智能体已能通过图形界面操作通用软件，但机器人界面仍以独立关节滑块为主，灵巧手尤其如此。智能体要把一个手部姿态拆成多次拖动和多个时间步，而手中物体持续运动，导致指令滞后、难以实时闭环。",
+        "conclusion": "在 Allegro Hand 上，Skydive 各用一笔即可形成握拳和胜利手势。在 MuJoCo 中用 Wuji Hand 2 转笔时，DexSkydive 通过 CDM 在全部 20 次试验中完成转笔；在每几秒更换指令的 40 次会话中有 36 次保持住笔，整个闭环以 50 Hz 运行。这些结果限于材料报告的设定。",
+        "method": "输入是智能体在图形界面上对一条覆盖全部关节的曲线所做的单笔写入。语义曲线动力学模型（CDM）把每条指令转化为该曲线按接触速率演化，并向前滚动数秒，使界面显示手的运动方向；冻结的残差策略在此基础上补充接触修正。已验证的改进来自用单条曲线替代独立关节滑块，使智能体一眼读取、一笔写入，并让复杂操控实时运行。",
+        "takeaways": "若要在真机上用计算机使用智能体操控灵巧手，需要一条覆盖全部关节的曲线界面、CDM 以及冻结的残差策略，并具备 50 Hz 的闭环算力。该框架可设想用于需要快速手势切换的灵巧操作场景，但材料中的转笔结果仅在 MuJoCo 的 Wuji Hand 2 设定下报告。距离真机部署还缺少真实硬件上的接触、延迟与鲁棒性验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "DexSkydive：实时计算机使用智能体通过曲线动力学模型操控灵巧手",
+          "summary": "实时计算机使用智能体（如 Skydive）能通过图形界面操作任意软件，但机器人图形界面并非为它们设计，灵巧手尤其如此。灵巧手在界面上表现为一排独立的关节滑块，智能体必须把单个手部姿态拆成多次拖动、多个时间步，而手中的物体一直在运动。DexSkydive 将面向计算机使用智能体的图形界面与一个让复杂操控实时化的模型配对：界面用一条覆盖全部关节的曲线取代滑块，智能体一眼可读、一笔可写；语义曲线动力学模型（CDM）把智能体的每条指令转化为曲线按接触速率演化，并向前滚动数秒，使界面显示手的运动方向，同时由冻结的残差策略补充接触修正。在该界面上，Skydive 在 Allegro Hand 上各用一笔即可形成握拳或胜利手势。在 MuJoCo 中用 Wuji Hand 2 转笔时，DexSkydive 通过 CDM 在全部 20 次试验中完成转笔，在每几秒更换指令的 40 次会话中有 36 次保持住笔，整个闭环以 50 Hz 运行。据我们所知，DexSkydive 是首个用一条覆盖全部关节的曲线控制灵巧手、使计算机使用智能体能够实时操控它的系统。",
+          "lede": "DexSkydive 用一条覆盖全部关节的曲线取代灵巧手界面上的独立滑块，让计算机使用智能体一笔写入指令，并通过曲线动力学模型实时预测手的运动。",
+          "tags": [
+            "灵巧手操控",
+            "计算机使用智能体",
+            "曲线动力学模型"
+          ],
+          "sections": {
+            "background": "计算机使用智能体已能通过图形界面操作通用软件，但机器人界面仍以独立关节滑块为主，灵巧手尤其如此。智能体要把一个手部姿态拆成多次拖动和多个时间步，而手中物体持续运动，导致指令滞后、难以实时闭环。",
+            "conclusion": "在 Allegro Hand 上，Skydive 各用一笔即可形成握拳和胜利手势。在 MuJoCo 中用 Wuji Hand 2 转笔时，DexSkydive 通过 CDM 在全部 20 次试验中完成转笔；在每几秒更换指令的 40 次会话中有 36 次保持住笔，整个闭环以 50 Hz 运行。这些结果限于材料报告的设定。",
+            "method": "输入是智能体在图形界面上对一条覆盖全部关节的曲线所做的单笔写入。语义曲线动力学模型（CDM）把每条指令转化为该曲线按接触速率演化，并向前滚动数秒，使界面显示手的运动方向；冻结的残差策略在此基础上补充接触修正。已验证的改进来自用单条曲线替代独立关节滑块，使智能体一眼读取、一笔写入，并让复杂操控实时运行。",
+            "takeaways": "若要在真机上用计算机使用智能体操控灵巧手，需要一条覆盖全部关节的曲线界面、CDM 以及冻结的残差策略，并具备 50 Hz 的闭环算力。该框架可设想用于需要快速手势切换的灵巧操作场景，但材料中的转笔结果仅在 MuJoCo 的 Wuji Hand 2 设定下报告。距离真机部署还缺少真实硬件上的接触、延迟与鲁棒性验证。"
+          }
+        },
+        "en": {
+          "title": "DexSkydive: Real-Time Computer-Use Agents Steer In-Hand Manipulation through a Curve Dynamics Model",
+          "summary": "Real-time computer-use agents such as Skydive can operate any software through its graphical user interface (GUI), but robot GUIs were not designed for them, least of all for dexterous manipulation. A dexterous hand appears as a list of separate joint sliders, so an agent has to spread a single hand pose over many drags and many time steps while the object in the hand keeps moving. DexSkydive pairs a GUI built for computer-use agents with a model that makes complex manipulation real-time. The GUI replaces the sliders with one curve over all joints, which an agent reads at a glance and writes with a single stroke. Our semantic Curve Dynamics Model (CDM) turns each command of the agent into the evolution of this curve at the rate of contact and rolls it seconds ahead, so that the GUI shows where the hand is heading, while a frozen residual policy adds the contact correction. On this GUI, Skydive forms gestures such as a fist or a victory sign on an Allegro Hand with one stroke each. On pen spinning with the Wuji Hand 2 in MuJoCo, DexSkydive spins the pen through the CDM in all 20 trials, and the hand keeps the pen in 36 of 40 sessions in which the command changes every few seconds, with the whole loop running at 50 Hz. To our knowledge, DexSkydive is the first system to control a dexterous hand through one curve over all joints, which lets computer-use agents steer it in real time.",
+          "lede": "DexSkydive replaces separate sliders on a dexterous-hand interface with one curve over all joints, letting a computer-use agent write commands in a single stroke and predict hand motion in real time through a curve dynamics model.",
+          "tags": [
+            "dexterous manipulation",
+            "computer-use agents",
+            "curve dynamics model"
+          ],
+          "sections": {
+            "background": "Computer-use agents can already operate general software through graphical interfaces, but robot interfaces still rely on separate joint sliders, especially for dexterous hands. An agent must split a single hand pose across many drags and many time steps while the object in the hand keeps moving, causing command lag and making real-time closed-loop control difficult.",
+            "conclusion": "On the Allegro Hand, Skydive forms a fist and a victory sign with one stroke each. On pen spinning with the Wuji Hand 2 in MuJoCo, DexSkydive spins the pen through the CDM in all 20 trials; in 40 sessions where the command changes every few seconds, the hand keeps the pen in 36, with the whole loop running at 50 Hz. These results are limited to the settings reported in the material.",
+            "method": "The input is a single-stroke write by the agent on a graphical interface curve that covers all joints. The semantic Curve Dynamics Model (CDM) turns each command into the evolution of this curve at the rate of contact and rolls it seconds ahead, so the interface shows where the hand is heading; a frozen residual policy adds contact correction on top. The verified improvement comes from replacing separate joint sliders with one curve, letting the agent read at a glance and write in one stroke while making complex manipulation real-time.",
+            "takeaways": "To steer a dexterous hand with a computer-use agent on real hardware, one would need a curve interface over all joints, the CDM, a frozen residual policy, and 50 Hz closed-loop compute. The framework could be considered for dexterous manipulation scenarios that require fast gesture switching, but the pen-spinning results in the material are reported only for the MuJoCo Wuji Hand 2 setting. Real-hardware deployment still lacks validation of contact, latency, and robustness."
+          }
+        }
+      },
+      "id": "2612.30130",
+      "original_title": "DexSkydive: Real-Time Computer-Use Agents Steer In-Hand Manipulation through a Curve Dynamics Model",
+      "original_summary": "Real-time computer-use agents such as Skydive can operate any software through its GUI, but the GUIs of robots were not designed for them, least of all for dexterous manipulation. A dexterous hand appears as a list of separate joint sliders, so an agent has to spread a single hand pose over many drags and many time steps while the object in the hand keeps moving. We present DexSkydive, a framework that pairs a GUI built for computer-use agents with a model that makes complex manipulation real-time. The GUI replaces the sliders with one curve over all joints, which an agent reads at a glance and writes with a single stroke. Our semantic Curve Dynamics Model (CDM) turns each command of the agent into the evolution of this curve at the rate of contact and rolls it seconds ahead, so that the GUI shows where the hand is heading, while a frozen residual policy adds the contact correction. On this GUI, Skydive forms gestures such as a fist or a victory sign on an Allegro Hand with one stroke each. On pen spinning with the Wuji Hand 2 in MuJoCo, DexSkydive spins the pen through the CDM in all 20 trials, and the hand keeps the pen in 36 of 40 sessions in which the command changes every few seconds, with the whole loop running at 50 Hz. To our knowledge, DexSkydive is the first system to control a dexterous hand through one curve over all joints, which lets computer-use agents steer it in real time. Project page: https://gulucaptain.github.io/DexSkydive/.",
+      "url": "https://arxiv.org/abs/2612.30130v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-18T06:23:17+00:00",
+      "authors": [
+        "Haoyu Zhao",
+        "Xudong Wang",
+        "Feibo Duan",
+        "Weiguang Zhao",
+        "Chen Gao",
+        "Jianshu Zhou",
+        "Shuicheng Yan"
+      ],
+      "score": 4,
+      "versioned_id": "2612.30130v1",
+      "figure": {
+        "path": "./data/2026-12-23/figures/2612.30130.webp",
+        "caption": "Figure 2: DexSkydive is trained offline without a computer-use agent and runs as a real-time loop with one. (a) Training stage: each module fits its own data, the CDM motion field Gψ on reference motions (25 clips retargeted from human video), its risk head Pψ on simulated trajectories (500 sessions of random commands in MuJoCo), and the text encoder Eθ on prompts (LLM phrasings of 23 intents). (b) Inference stage: the computer-use agent reads the GUI and types a sentence w, Eθ turns it into parameters 𝐜, and the CDM draws the reference curve 𝐫t every 20 ms. The frozen residual policy πm adds the correction 𝝆t from its observation 𝐨t of the hand and pen state, and the simulator (Sim) returns the rendered hand and measured joint angles 𝐡t to the GUI. The CDM writes its preview 𝐫^t+h and drop risk σ⁡(ℓ^t) to the GUI at 10 Hz. In the GUI, the CDM (dashed) draws the joint-slider curves that move the hand in the pen-spinning task. The curves, current in black and the CDM preview 1 s ahead in blue, come from a real session. Flames mark trained modules."
+      },
+      "attention": {
+        "github_stars": 3,
+        "github_url": "https://github.com/gulucaptain/dexskydive"
+      },
+      "code_url": "https://github.com/wuji-technology/wuji-mjlab",
+      "project_url": "https://gulucaptain.github.io/DexSkydive/",
+      "pdf_url": "https://arxiv.org/pdf/2612.30130"
+    },
+    {
+      "title": "Res-JEPA：用于潜在世界建模的残差预测",
+      "summary": "Res-JEPA 提出一种基于残差潜在动态建模的潜在世界模型：它保留当前潜在表示，并显式预测由动作引起的潜在残差，从而更直接地关注决定任务进展的变化。为增强与动作相关的残差表示学习，方法引入双残差动作锚定和视觉驱动的双层物理锚定。在四个视觉目标条件规划基准上，Res-JEPA 平均成功率达到 92.20%，其中 OGBench-Cube 达到 95.40%，比 Delta-JEPA 高 16.13 个百分点。",
+      "lede": "Res-JEPA 不再直接预测完整未来表示，而是保留当前表示并预测动作引起的潜在残差；在四个视觉目标条件规划基准上，其平均成功率达到 92.20%。",
+      "tags": [
+        "潜在世界模型",
+        "视觉目标条件规划",
+        "机器人操作"
+      ],
+      "sections": {
+        "background": "潜在世界模型通过预测未来潜在表示，支持视觉目标条件规划：给定候选动作序列，模型评估其可能带来的未来状态。现有方法通常预测完整的未来潜在表示，把持续存在的场景内容与动作引起的变化混在一起，使模型较难直接聚焦于决定任务进展的变化。",
+        "conclusion": "在四个视觉目标条件规划基准上，Res-JEPA 的平均成功率为 92.20%，并在三维物体操作任务上表现突出：OGBench-Cube 成功率为 95.40%，比 Delta-JEPA 高 16.13 个百分点。这些结果支持残差潜在动态建模在该组基准设定下更有效地学习动作相关变化，但结论应限定在材料报告的基准与实验设定内。",
+        "method": "模型以当前观测的潜在表示和候选动作序列为输入，保留当前表示，并预测动作条件下的未来潜在残差。双残差动作锚定从观测到的潜在差异和预测的潜在残差两条路径恢复已执行动作，以强化动作与残差之间的对应关系。视觉驱动的双层物理锚定分别用从视觉中导出的物理状态及其变化，监督观测潜在表示和预测残差。材料报告的成功率提升来自这些残差建模与锚定设计，但未提供逐项消融结果，因此不能把增益单独归因于某一模块。",
+        "takeaways": "若机器人系统具备可用的视觉观测、动作序列和潜在表示学习流程，Res-JEPA 的残差预测思路可用于视觉目标条件规划，尤其适合需要关注物体状态变化的操作场景。三维物体操作基准上的结果提示，该思路可能有助于机械臂抓取、移动或摆放物体等任务，但实际部署仍需相应视觉硬件、动作数据以及目标条件规划接口。当前材料只报告了基准成功率，尚未验证真实机器人上的感知噪声、执行误差和安全约束，因此距离真机部署仍需补充真机实验与鲁棒性评估。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Res-JEPA：用于潜在世界建模的残差预测",
+          "summary": "Res-JEPA 提出一种基于残差潜在动态建模的潜在世界模型：它保留当前潜在表示，并显式预测由动作引起的潜在残差，从而更直接地关注决定任务进展的变化。为增强与动作相关的残差表示学习，方法引入双残差动作锚定和视觉驱动的双层物理锚定。在四个视觉目标条件规划基准上，Res-JEPA 平均成功率达到 92.20%，其中 OGBench-Cube 达到 95.40%，比 Delta-JEPA 高 16.13 个百分点。",
+          "lede": "Res-JEPA 不再直接预测完整未来表示，而是保留当前表示并预测动作引起的潜在残差；在四个视觉目标条件规划基准上，其平均成功率达到 92.20%。",
+          "tags": [
+            "潜在世界模型",
+            "视觉目标条件规划",
+            "机器人操作"
+          ],
+          "sections": {
+            "background": "潜在世界模型通过预测未来潜在表示，支持视觉目标条件规划：给定候选动作序列，模型评估其可能带来的未来状态。现有方法通常预测完整的未来潜在表示，把持续存在的场景内容与动作引起的变化混在一起，使模型较难直接聚焦于决定任务进展的变化。",
+            "conclusion": "在四个视觉目标条件规划基准上，Res-JEPA 的平均成功率为 92.20%，并在三维物体操作任务上表现突出：OGBench-Cube 成功率为 95.40%，比 Delta-JEPA 高 16.13 个百分点。这些结果支持残差潜在动态建模在该组基准设定下更有效地学习动作相关变化，但结论应限定在材料报告的基准与实验设定内。",
+            "method": "模型以当前观测的潜在表示和候选动作序列为输入，保留当前表示，并预测动作条件下的未来潜在残差。双残差动作锚定从观测到的潜在差异和预测的潜在残差两条路径恢复已执行动作，以强化动作与残差之间的对应关系。视觉驱动的双层物理锚定分别用从视觉中导出的物理状态及其变化，监督观测潜在表示和预测残差。材料报告的成功率提升来自这些残差建模与锚定设计，但未提供逐项消融结果，因此不能把增益单独归因于某一模块。",
+            "takeaways": "若机器人系统具备可用的视觉观测、动作序列和潜在表示学习流程，Res-JEPA 的残差预测思路可用于视觉目标条件规划，尤其适合需要关注物体状态变化的操作场景。三维物体操作基准上的结果提示，该思路可能有助于机械臂抓取、移动或摆放物体等任务，但实际部署仍需相应视觉硬件、动作数据以及目标条件规划接口。当前材料只报告了基准成功率，尚未验证真实机器人上的感知噪声、执行误差和安全约束，因此距离真机部署仍需补充真机实验与鲁棒性评估。"
+          }
+        },
+        "en": {
+          "title": "Res-JEPA: Residual Prediction for Latent World Modeling",
+          "summary": "Res-JEPA is a latent world model built on residual latent dynamics modeling. It retains the current latent representation and explicitly predicts action-conditioned latent residuals, making it more direct to focus on the changes that determine task progress. To strengthen action-related residual representation learning, the method introduces Dual-Residual Action Grounding and Vision-Driven Dual-Level Physical Grounding. Across four visual goal-conditioned planning benchmarks, Res-JEPA achieves an average success rate of 92.20%, including 95.40% on OGBench-Cube, which is 16.13 percentage points above Delta-JEPA.",
+          "lede": "Res-JEPA retains the current latent representation and predicts action-induced latent residuals instead of predicting the complete future representation; it reaches an average success rate of 92.20% across four visual goal-conditioned planning benchmarks.",
+          "tags": [
+            "latent world models",
+            "visual goal-conditioned planning",
+            "robotic manipulation"
+          ],
+          "sections": {
+            "background": "Latent world models support visual goal-conditioned planning by predicting future latent representations for candidate action sequences. Existing latent world models typically predict complete future latent representations, entangling persistent scene content with action-induced changes and making it less direct to focus on the changes that determine task progress.",
+            "conclusion": "Across four visual goal-conditioned planning benchmarks, Res-JEPA achieves an average success rate of 92.20% and performs particularly strongly in 3D object manipulation, reaching 95.40% success on OGBench-Cube, 16.13 percentage points above Delta-JEPA. These results support the effectiveness of residual latent dynamics modeling under the reported benchmark settings, while the conclusions remain limited to those settings.",
+            "method": "The model takes the current observation's latent representation and a candidate action sequence as input, retains the current representation, and predicts the action-conditioned future latent residual. Dual-Residual Action Grounding recovers executed actions from both observed latent differences and predicted latent residuals, strengthening the correspondence between actions and residuals. Vision-Driven Dual-Level Physical Grounding supervises observed latent representations and predicted residuals with vision-derived physical states and their changes, respectively. The reported success-rate gains come from this residual modeling and grounding design, but the material provides no per-component ablation results, so the gains cannot be attributed to any single module.",
+            "takeaways": "If a robot system has usable visual observations, action sequences, and a latent representation learning pipeline, Res-JEPA's residual prediction approach can be applied to visual goal-conditioned planning, especially in manipulation scenarios where object-state changes matter. Results on 3D object manipulation benchmarks suggest potential value for tasks such as grasping, moving, or placing objects with a robotic arm, but deployment would require suitable vision hardware, action data, and a goal-conditioned planning interface. The material reports only benchmark success rates and has not validated perception noise, execution errors, or safety constraints on real robots, so real-world deployment still requires physical-robot experiments and robustness evaluation."
+          }
+        }
+      },
+      "id": "2612.30832",
+      "original_title": "Res-JEPA: Residual Prediction for Latent World Modeling",
+      "original_summary": "Latent world models enable visual goal-conditioned planning by predicting future latent representations conditioned on candidate action sequences. Existing latent world models typically predict complete future latent representations entangling persistent scene content with action-induced changes and making it less direct to focus on the changes that determine task progress. To address this limitation, we propose Res-JEPA, a latent world model built on residual latent dynamics modeling, which retains the current representation and explicitly predicts action-conditioned latent residuals. To enhance action-related residual representation learning, we introduce Dual-Residual Action Grounding and Vision-Driven Dual-Level Physical Grounding. The former recovers executed actions from both observed latent differences and predicted latent residuals, while the latter jointly supervises observed latent representations and predicted residuals with vision-derived physical states and their changes, respectively. Across four visual goal-conditioned planning benchmarks, Res-JEPA achieves an average success rate of 92.20%, with particularly strong gains in 3D object manipulation: 95.40% success on OGBench-Cube, exceeding Delta-JEPA by 16.13 percentage points.",
+      "url": "https://arxiv.org/abs/2612.30832v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-18T14:16:02+00:00",
+      "authors": [
+        "Dongao Cai",
+        "Bohan Hou",
+        "Jiahua Dong",
+        "Jiuning Gu",
+        "Xianjing Han",
+        "Na Zheng",
+        "Jianfei Yang",
+        "Xuemeng Song"
+      ],
+      "score": 4,
+      "versioned_id": "2612.30832v1",
+      "figure": {
+        "path": "./data/2026-12-23/figures/2612.30832.webp",
+        "caption": "Figure 2: Overview of Res-JEPA. The framework combines explicit residual latent dynamics with complementary action and physical grounding. The figure illustrates a latent transition from ot to ot+T conditioned on T actions. The SIGReg loss is omitted for clarity."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.30832"
+    },
+    {
+      "title": "WorldWalker：将具身导航作为通用智能体的子任务",
+      "summary": "现有视觉语言模型（VLM）虽具备一定导航能力，但专用视觉语言导航（VLN）系统多采用固定的任务交互循环，难以适应复杂长程导航和导航之外的通用任务；即便借助辅助框架，前沿模型仍会在长时探索中迷失方向，或把外观相似的候选误认为目标而过早停止。WorldWalker 通过扩展通用编码智能体构建 WorldWalker-Harness（WWH），使其同时与物理世界和数字世界交互，并在交错图文导航轨迹与通用智能体数据上做监督微调（SFT），再在仿真中进行大规模闭环强化学习（RL）。在四个导航基准上，WorldWalker-122B 平均成功率为 83.4%，高于其基座模型 Qwen3.5-122B-A10B 的 42.7%，并超过 GPT-6 Astra 的 79.2%；更高效的 WorldWalker-35B 经从 WorldWalker-122B 的在线策略蒸馏（OPD）和闭环 RL 后，平均成功率达到 81.7%。",
+      "lede": "WorldWalker 把导航能力嵌入通用智能体：通过扩展编码智能体、监督微调和仿真闭环强化学习，在四个导航基准上把 122B 模型的平均成功率从 42.7% 提升到 83.4%。",
+      "tags": [
+        "具身导航",
+        "视觉语言模型",
+        "通用智能体"
+      ],
+      "sections": {
+        "background": "具身导航是机器人在真实环境中执行任务的基础能力。视觉语言模型已展现出一定导航潜力，但许多专用视觉语言导航系统依赖固定的、面向特定任务的交互循环，难以应对复杂长程导航，也难以迁移到导航之外的通用任务。即使为模型配备辅助框架，前沿模型仍会出现长时探索中丢失方位、把视觉相似的候选误判为目标而过早停止等失败。",
+        "conclusion": "在四个导航基准上，WorldWalker-122B 的平均成功率为 83.4%，相比基座模型 Qwen3.5-122B-A10B 的 42.7% 明显提升，并超过 GPT-6 Astra 的 79.2%。更高效的 WorldWalker-35B 在从 WorldWalker-122B 进行在线策略蒸馏（OPD）后再做闭环强化学习，平均成功率达到 81.7%。这些结果说明，将导航能力嵌入通用智能体框架并结合监督微调与闭环强化学习，能够显著改善导航表现；结论限于材料报告的四个基准设定。",
+        "method": "输入是交错排列的图像与文本导航轨迹，以及通用智能体数据。WorldWalker 先扩展通用编码智能体，构建 WorldWalker-Harness（WWH），使其能够与物理世界和数字世界交互，并把导航作为通用智能体的子任务处理。随后在导航轨迹和通用智能体数据上进行监督微调（SFT），再在仿真环境中进行大规模闭环强化学习（RL）。更小的 WorldWalker-35B 还通过从 WorldWalker-122B 的在线策略蒸馏（OPD）获得能力，并继续做闭环 RL。材料显示，相比基座模型，已验证的改进来自这一整套训练流程；各环节的单独贡献未在材料中给出。",
+        "takeaways": "若机器人需要在室内或园区等场景中完成长程导航，同时还要处理查询、规划等通用任务，这种把导航作为子任务的通用智能体框架具有应用潜力。部署需要具备视觉感知、可执行导航动作的机器人平台，以及能够记录图文轨迹并支持闭环交互的数据与仿真环境。当前结果来自四个导航基准和仿真训练，距离真机部署仍需验证真实传感器噪声、动态障碍、长时运行稳定性以及导航之外的通用任务表现。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "WorldWalker：将具身导航作为通用智能体的子任务",
+          "summary": "现有视觉语言模型（VLM）虽具备一定导航能力，但专用视觉语言导航（VLN）系统多采用固定的任务交互循环，难以适应复杂长程导航和导航之外的通用任务；即便借助辅助框架，前沿模型仍会在长时探索中迷失方向，或把外观相似的候选误认为目标而过早停止。WorldWalker 通过扩展通用编码智能体构建 WorldWalker-Harness（WWH），使其同时与物理世界和数字世界交互，并在交错图文导航轨迹与通用智能体数据上做监督微调（SFT），再在仿真中进行大规模闭环强化学习（RL）。在四个导航基准上，WorldWalker-122B 平均成功率为 83.4%，高于其基座模型 Qwen3.5-122B-A10B 的 42.7%，并超过 GPT-6 Astra 的 79.2%；更高效的 WorldWalker-35B 经从 WorldWalker-122B 的在线策略蒸馏（OPD）和闭环 RL 后，平均成功率达到 81.7%。",
+          "lede": "WorldWalker 把导航能力嵌入通用智能体：通过扩展编码智能体、监督微调和仿真闭环强化学习，在四个导航基准上把 122B 模型的平均成功率从 42.7% 提升到 83.4%。",
+          "tags": [
+            "具身导航",
+            "视觉语言模型",
+            "通用智能体"
+          ],
+          "sections": {
+            "background": "具身导航是机器人在真实环境中执行任务的基础能力。视觉语言模型已展现出一定导航潜力，但许多专用视觉语言导航系统依赖固定的、面向特定任务的交互循环，难以应对复杂长程导航，也难以迁移到导航之外的通用任务。即使为模型配备辅助框架，前沿模型仍会出现长时探索中丢失方位、把视觉相似的候选误判为目标而过早停止等失败。",
+            "conclusion": "在四个导航基准上，WorldWalker-122B 的平均成功率为 83.4%，相比基座模型 Qwen3.5-122B-A10B 的 42.7% 明显提升，并超过 GPT-6 Astra 的 79.2%。更高效的 WorldWalker-35B 在从 WorldWalker-122B 进行在线策略蒸馏（OPD）后再做闭环强化学习，平均成功率达到 81.7%。这些结果说明，将导航能力嵌入通用智能体框架并结合监督微调与闭环强化学习，能够显著改善导航表现；结论限于材料报告的四个基准设定。",
+            "method": "输入是交错排列的图像与文本导航轨迹，以及通用智能体数据。WorldWalker 先扩展通用编码智能体，构建 WorldWalker-Harness（WWH），使其能够与物理世界和数字世界交互，并把导航作为通用智能体的子任务处理。随后在导航轨迹和通用智能体数据上进行监督微调（SFT），再在仿真环境中进行大规模闭环强化学习（RL）。更小的 WorldWalker-35B 还通过从 WorldWalker-122B 的在线策略蒸馏（OPD）获得能力，并继续做闭环 RL。材料显示，相比基座模型，已验证的改进来自这一整套训练流程；各环节的单独贡献未在材料中给出。",
+            "takeaways": "若机器人需要在室内或园区等场景中完成长程导航，同时还要处理查询、规划等通用任务，这种把导航作为子任务的通用智能体框架具有应用潜力。部署需要具备视觉感知、可执行导航动作的机器人平台，以及能够记录图文轨迹并支持闭环交互的数据与仿真环境。当前结果来自四个导航基准和仿真训练，距离真机部署仍需验证真实传感器噪声、动态障碍、长时运行稳定性以及导航之外的通用任务表现。"
+          }
+        },
+        "en": {
+          "title": "WorldWalker: Embodied Navigation as a Subtask for General-Purpose Agents",
+          "summary": "Vision-language models (VLMs) show some navigation ability, but many specialized vision-and-language navigation (VLN) systems rely on fixed, task-specific interaction loops, limiting their ability to handle complex long-horizon navigation and general-purpose tasks beyond navigation. Even with a harness, frontier models still lose their bearings during extended exploration or stop prematurely after mistaking a visually similar candidate for the intended target. WorldWalker extends a general coding agent into WorldWalker-Harness (WWH) so it can interact with both physical and digital worlds, applies supervised fine-tuning (SFT) on interleaved image-text navigation trajectories and general-purpose agent data, and then performs large-scale closed-loop reinforcement learning (RL) in simulation. Across four navigation benchmarks, WorldWalker-122B reaches an average success rate (SR) of 83.4%, up from 42.7% for its Qwen3.5-122B-A10B base model and above GPT-6 Astra at 79.2%. The more efficient WorldWalker-35B reaches 81.7% mean SR after on-policy distillation (OPD) from WorldWalker-122B followed by closed-loop RL.",
+          "lede": "WorldWalker embeds navigation into a general-purpose agent: by extending a coding agent, applying supervised fine-tuning, and running closed-loop RL in simulation, it raises the 122B model's average success rate from 42.7% to 83.4% across four navigation benchmarks.",
+          "tags": [
+            "embodied navigation",
+            "vision-language models",
+            "general-purpose agents"
+          ],
+          "sections": {
+            "background": "Embodied navigation is a foundational capability for robots operating in real environments. Vision-language models have shown some navigation potential, but many specialized vision-and-language navigation systems depend on fixed, task-specific interaction loops, making them poorly suited to complex long-horizon navigation and to general-purpose tasks beyond navigation. Even when equipped with a harness, frontier models still lose their bearings during extended exploration or stop prematurely after mistaking a visually similar candidate for the intended target.",
+            "conclusion": "Across four navigation benchmarks, WorldWalker-122B achieves an average success rate of 83.4%, a substantial improvement over its Qwen3.5-122B-A10B base model at 42.7%, and exceeds GPT-6 Astra at 79.2%. The more efficient WorldWalker-35B reaches 81.7% mean SR after on-policy distillation (OPD) from WorldWalker-122B followed by closed-loop RL. These results indicate that embedding navigation into a general-purpose agent framework and combining supervised fine-tuning with closed-loop RL can markedly improve navigation performance; the conclusions are limited to the four benchmark settings reported in the material.",
+            "method": "The inputs are interleaved image-text navigation trajectories together with general-purpose agent data. WorldWalker first extends a general coding agent into WorldWalker-Harness (WWH), enabling interaction with both physical and digital worlds and treating navigation as a subtask of a general-purpose agent. It then applies supervised fine-tuning (SFT) on navigation trajectories and general-purpose agent data, followed by large-scale closed-loop reinforcement learning (RL) in simulation. The smaller WorldWalker-35B additionally acquires capability through on-policy distillation (OPD) from WorldWalker-122B and then continues with closed-loop RL. The material shows that the verified improvement over the base model comes from this overall training pipeline; the individual contribution of each stage is not reported.",
+            "takeaways": "If a robot must perform long-horizon navigation in settings such as indoor spaces or campuses while also handling general tasks such as querying and planning, this general-purpose agent framework that treats navigation as a subtask has application potential. Deployment requires a robot platform with visual perception and executable navigation actions, plus data and simulation environments that can record image-text trajectories and support closed-loop interaction. The current results come from four navigation benchmarks and simulation-based training; real-robot deployment still requires validation of real sensor noise, dynamic obstacles, long-duration stability, and performance on general tasks beyond navigation."
+          }
+        }
+      },
+      "id": "2612.30215",
+      "original_title": "WorldWalker: Embodied Navigation as a Subtask for General-Purpose Agents",
+      "original_summary": "Recent advances in embodied AI demonstrate the navigation capabilities of vision-language models (VLMs). However, many specialized vision-and-language navigation (VLN) systems use fixed, task-specific interaction loops, limiting their ability to adapt to complex, long-horizon navigation and to general-purpose tasks beyond navigation. Even with a harness designed to help them complete navigation tasks, frontier VLMs still exhibit failures such as losing their bearings during extended exploration or stopping prematurely after mistaking a visually similar candidate for the intended target. We introduce WorldWalker, an approach for equipping general-purpose agents with embodied navigation capabilities. We build WorldWalker-Harness (WWH) by extending a general coding agent with navigation capabilities to support interaction with both the physical and digital worlds. We use supervised fine-tuning (SFT) on interleaved image-text navigation trajectories and general-purpose agent data, then apply large-scale closed-loop reinforcement learning (RL) in simulation. Across four navigation benchmarks, WorldWalker-122B achieves an average success rate (SR) of 83.4%, up from 42.7% for its Qwen3.5-122B-A10B base model and surpassing GPT-6 Astra (79.2%). The more efficient WorldWalker-35B achieves 81.7% mean SR after on-policy distillation (OPD) from WorldWalker-122B followed by closed-loop RL.",
+      "url": "https://arxiv.org/abs/2612.30215v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-18T07:31:42+00:00",
+      "authors": [
+        "Yang Zhou",
+        "Zixuan Huang",
+        "Sunzhu Li",
+        "Guiyong Zheng",
+        "Zhimin Yang",
+        "Zhengyang Cai",
+        "Yongqiang He",
+        "Shunyu Liu",
+        "Peiliang Li",
+        "Kaixuan Wang",
+        "Xiaozhi Chen",
+        "Yuxiang Cai"
+      ],
+      "score": 4,
+      "versioned_id": "2612.30215v1",
+      "figure": {
+        "path": "./data/2026-12-23/figures/2612.30215.webp",
+        "caption": "Figure 4: Overview of WorldWalker. (Left) WWH adds observation and movement tools to a general coding agent, enabling the model to autonomously write and execute code to build auxiliary tools for navigation. (Upper right) We use teacher models to collect interleaved image–text navigation trajectories across diverse scenes, adding them to the existing general-purpose agent training data for SFT on the mixture. (Lower right) The model explores autonomously in parallel simulated environments and updates its policy with GSPO, using terminal navigation success as the sole task reward."
+      },
+      "code_url": "https://github.com/ZYT-AIM/WorldWalker",
+      "project_url": "https://huggingface.co/collections/ZYT-AI/worldwalker",
+      "pdf_url": "https://arxiv.org/pdf/2612.30215"
+    }
+  ]
+}
