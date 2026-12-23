@@ -1,0 +1,646 @@
+{
+  "date": "2026-12-24",
+  "total_scanned": 121,
+  "total_new": 121,
+  "total_unique": 121,
+  "paper_target_date": "2026-12-21",
+  "paper_source_date": "2026-12-21",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 121,
+  "qualified_count": 121,
+  "mode": "api",
+  "items": [
+    {
+      "title": "按 SIMON 的指令行动：面向人形机器人的智能体式自改进运动合成",
+      "summary": "SIMON 让编程智能体直接编写并反复修改人形机器人的全身运动程序，再通过物理执行结果诊断失败、沉淀可复用技能，从而在无需运动先验、行走策略或权重更新的条件下完成运动合成与操作任务。在仿真中，它单次会话解决 1,856 个场景中的 98.4%，八次会话合计达到 100.0%，高于学习行走智能体的 76.5% 和局部跟踪器的 56.6%；迁移后的上下文把首次操作成功率从 34.7% 提升到 77.3%。在公开基准上，它无需演示和权重更新，在 SIMPLE 上以 HERO-S 为底层跟踪器解决 89/90 个布局，在线版本为 90/90，并在 HumanoidDojo 的 40 项任务上达到 48.3%。材料还报告了真机试验、无仿真条件下的测试时 RGB-D 学习以及运动重定向改进，但这些结果均限定在各自披露的设定内。",
+      "lede": "SIMON 把全身运动写成可编辑代码，让编程智能体依据物理执行反馈反复修改，并把验证过的经验沉淀为可迁移技能；材料报告了仿真、公开基准和真机试验结果，但适用范围受其披露条件限制。",
+      "tags": [
+        "人形机器人",
+        "智能体式运动合成",
+        "仿真到真机迁移"
+      ],
+      "sections": {
+        "background": "人形机器人全身运动涉及大量关节，学习式策略通常依赖运动先验、行走策略或大量演示，而运动学参考与真实物理执行之间又常存在偏差。现有方法难以把失败经验稳定地转化为可迁移的技能，导致新场景、新任务和真机部署仍需反复训练或人工调参。SIMON 关注的问题是：能否让具备推理和工具使用能力的编程智能体，通过编写、执行和修改运动代码，形成无需更新模型权重的持续自改进闭环。",
+        "conclusion": "在材料报告的仿真设定中，SIMON 从零开始、仅依据语言规格，在单次会话中解决 1,856 个场景的 98.4%，八次会话合计达到 100.0%，高于学习行走智能体的 76.5% 和局部跟踪器的 56.6%。迁移后的上下文将首次操作成功率从 34.7% 提升到 77.3%，孤立条件下为 20.7%。在公开基准上，SIMON 使用机载视觉、零演示和零权重更新，在 SIMPLE 上以 HERO-S 为底层跟踪器解决 89/90 个布局，在线版本为 90/90，对比 ATLAS 的 87/90 和最佳 100 次演示策略的 84/90；在 HumanoidDojo 的 40 项任务上达到 48.3%，对比最佳 50 次演示策略的 30.8%，默认起点下为 48.8%，对比 GPT-6-Astra 的 4.8%。材料还报告：将技能编译为无智能体生成器可产出约 60 万条回合用于智能体式仿真到真机迁移，真机试验为 53/60；直接在硬件上运行、不经过仿真时，可在六个两阶段任务上进行测试时 RGB-D 学习，每任务 10 次试验达到 60.0%，在五个无任务先验的未见任务上达到 54.0%；回合修订使智能体式运动重定向提升 2.1 至 4.8 个百分点。上述结论限于材料披露的任务、底层控制和试验条件。",
+        "method": "SIMON 的输入是语言任务规格、场景信息和机器人执行反馈，输出是可编辑的 50 Hz 全身运动程序。它让编程智能体编写运动代码，再通过具备里程计感知的全局跟踪器 HERO-S 执行，并比较运动学参考与物理执行结果，以定位运动学与动力学之间的不匹配。智能体根据失败诊断修改程序，并把经过验证的反思、工具和技能沉淀为可迁移上下文，而不是更新模型权重。材料显示，这种闭环在从零开始的仿真任务和跨任务迁移中有效；其改进来自可编辑代码、物理验证和技能沉淀的组合，而非依赖运动先验或行走策略。",
+        "takeaways": "若机器人平台具备可执行的运动接口、可靠的全局跟踪和可回传的执行诊断，SIMON 式闭环可用于新场景的全身运动开发、操作任务迁移和运动重定向修订。材料中的真机结果依赖约 60 万条仿真回合生成的无智能体技能生成器，并在 60 次真机试验中成功 53 次；直接硬件测试时 RGB-D 学习则限定在六个两阶段任务和五个未见任务上。距离更广泛的真机部署，仍需验证不同硬件、传感器噪声、底层控制器和长期运行条件下的稳定性，以及技能沉淀在任务分布变化后的泛化能力。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "按 SIMON 的指令行动：面向人形机器人的智能体式自改进运动合成",
+          "summary": "SIMON 让编程智能体直接编写并反复修改人形机器人的全身运动程序，再通过物理执行结果诊断失败、沉淀可复用技能，从而在无需运动先验、行走策略或权重更新的条件下完成运动合成与操作任务。在仿真中，它单次会话解决 1,856 个场景中的 98.4%，八次会话合计达到 100.0%，高于学习行走智能体的 76.5% 和局部跟踪器的 56.6%；迁移后的上下文把首次操作成功率从 34.7% 提升到 77.3%。在公开基准上，它无需演示和权重更新，在 SIMPLE 上以 HERO-S 为底层跟踪器解决 89/90 个布局，在线版本为 90/90，并在 HumanoidDojo 的 40 项任务上达到 48.3%。材料还报告了真机试验、无仿真条件下的测试时 RGB-D 学习以及运动重定向改进，但这些结果均限定在各自披露的设定内。",
+          "lede": "SIMON 把全身运动写成可编辑代码，让编程智能体依据物理执行反馈反复修改，并把验证过的经验沉淀为可迁移技能；材料报告了仿真、公开基准和真机试验结果，但适用范围受其披露条件限制。",
+          "tags": [
+            "人形机器人",
+            "智能体式运动合成",
+            "仿真到真机迁移"
+          ],
+          "sections": {
+            "background": "人形机器人全身运动涉及大量关节，学习式策略通常依赖运动先验、行走策略或大量演示，而运动学参考与真实物理执行之间又常存在偏差。现有方法难以把失败经验稳定地转化为可迁移的技能，导致新场景、新任务和真机部署仍需反复训练或人工调参。SIMON 关注的问题是：能否让具备推理和工具使用能力的编程智能体，通过编写、执行和修改运动代码，形成无需更新模型权重的持续自改进闭环。",
+            "conclusion": "在材料报告的仿真设定中，SIMON 从零开始、仅依据语言规格，在单次会话中解决 1,856 个场景的 98.4%，八次会话合计达到 100.0%，高于学习行走智能体的 76.5% 和局部跟踪器的 56.6%。迁移后的上下文将首次操作成功率从 34.7% 提升到 77.3%，孤立条件下为 20.7%。在公开基准上，SIMON 使用机载视觉、零演示和零权重更新，在 SIMPLE 上以 HERO-S 为底层跟踪器解决 89/90 个布局，在线版本为 90/90，对比 ATLAS 的 87/90 和最佳 100 次演示策略的 84/90；在 HumanoidDojo 的 40 项任务上达到 48.3%，对比最佳 50 次演示策略的 30.8%，默认起点下为 48.8%，对比 GPT-6-Astra 的 4.8%。材料还报告：将技能编译为无智能体生成器可产出约 60 万条回合用于智能体式仿真到真机迁移，真机试验为 53/60；直接在硬件上运行、不经过仿真时，可在六个两阶段任务上进行测试时 RGB-D 学习，每任务 10 次试验达到 60.0%，在五个无任务先验的未见任务上达到 54.0%；回合修订使智能体式运动重定向提升 2.1 至 4.8 个百分点。上述结论限于材料披露的任务、底层控制和试验条件。",
+            "method": "SIMON 的输入是语言任务规格、场景信息和机器人执行反馈，输出是可编辑的 50 Hz 全身运动程序。它让编程智能体编写运动代码，再通过具备里程计感知的全局跟踪器 HERO-S 执行，并比较运动学参考与物理执行结果，以定位运动学与动力学之间的不匹配。智能体根据失败诊断修改程序，并把经过验证的反思、工具和技能沉淀为可迁移上下文，而不是更新模型权重。材料显示，这种闭环在从零开始的仿真任务和跨任务迁移中有效；其改进来自可编辑代码、物理验证和技能沉淀的组合，而非依赖运动先验或行走策略。",
+            "takeaways": "若机器人平台具备可执行的运动接口、可靠的全局跟踪和可回传的执行诊断，SIMON 式闭环可用于新场景的全身运动开发、操作任务迁移和运动重定向修订。材料中的真机结果依赖约 60 万条仿真回合生成的无智能体技能生成器，并在 60 次真机试验中成功 53 次；直接硬件测试时 RGB-D 学习则限定在六个两阶段任务和五个未见任务上。距离更广泛的真机部署，仍需验证不同硬件、传感器噪声、底层控制器和长期运行条件下的稳定性，以及技能沉淀在任务分布变化后的泛化能力。"
+          }
+        },
+        "en": {
+          "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
+          "summary": "SIMON lets a coding agent write and revise whole-body motion programs for humanoid robots, diagnose failures from physical execution, and distill reusable skills without motion priors, a walking policy, or weight updates. In simulation, it solves 98.4% of 1,856 scenes in one session and 100.0% across eight sessions, compared with 76.5% for a learned-walking agent and 56.6% for a local tracker; transferred context raises first-attempt manipulation success from 34.7% to 77.3%. On public benchmarks with onboard vision, zero demonstrations, and zero weight updates, it solves 89/90 SIMPLE layouts over HERO-S and 90/90 online, and reaches 48.3% on 40 HumanoidDojo tasks. The material also reports real-robot trials, test-time RGB-D learning without simulation, and motion-retargeting improvements, all within their disclosed settings.",
+          "lede": "SIMON turns whole-body motion into editable code, lets a coding agent revise it from physical execution feedback, and distills verified experience into transferable skills; the material reports simulation, public-benchmark, and real-robot results within its disclosed conditions.",
+          "tags": [
+            "humanoid robots",
+            "agentic motion synthesis",
+            "sim-to-real transfer"
+          ],
+          "sections": {
+            "background": "Whole-body humanoid motion involves many joints, and learned policies often depend on motion priors, walking policies, or large demonstration sets, while kinematic references can diverge from physical execution. Existing approaches struggle to turn failures into transferable skills, so new scenes, tasks, and real-robot deployment often require repeated training or manual tuning. SIMON asks whether a coding agent with reasoning and tool-use abilities can form a continual self-improvement loop by writing, executing, and revising motion code without updating model weights.",
+            "conclusion": "In the reported simulation setting, SIMON starts from scratch with language specifications and solves 98.4% of 1,856 scenes in one session and 100.0% across eight sessions, above 76.5% for a learned-walking agent and 56.6% for a local tracker. Transferred context raises first-attempt manipulation success from 34.7% to 77.3%, versus 20.7% in isolation. On public benchmarks with onboard vision, zero demonstrations, and zero weight updates, SIMON solves 89/90 SIMPLE layouts over HERO-S and 90/90 online, compared with 87/90 for ATLAS and 84/90 for the best 100-demo policy; it reaches 48.3% on 40 HumanoidDojo tasks, versus 30.8% for the best 50-demo policy, and 48.8% versus 4.8% for GPT-6-Astra on default starts. The material also reports that compiling skills into an agent-free generator yields about 600K episodes for agentic sim-to-real transfer, with 53/60 real trials; running directly on hardware without simulation enables test-time RGB-D learning across six two-stage tasks at 60.0% over 10 trials per task and 54.0% on five unseen tasks without task priors; and rollout revision improves agentic motion retargeting by 2.1 to 4.8 percentage points. These conclusions are limited to the tasks, low-level control, and trial conditions disclosed in the material.",
+            "method": "SIMON takes language task specifications, scene information, and robot execution feedback as input and outputs editable 50 Hz whole-body motion programs. A coding agent writes the motion code, which is executed through the odometry-aware global tracker HERO-S; comparing kinematic references with physical execution reveals kinematic-dynamic mismatches. The agent diagnoses failures, revises the program, and distills verified reflections, tools, and skills into transferable context rather than updating model weights. The material shows that this loop works for from-scratch simulation tasks and cross-task transfer; the reported gains come from editable code, physical verification, and skill distillation rather than motion priors or a walking policy.",
+            "takeaways": "If a robot platform provides an executable motion interface, reliable global tracking, and execution diagnostics, a SIMON-style loop could support whole-body motion development in new scenes, manipulation-task transfer, and motion-retargeting revision. The reported real-robot results rely on an agent-free skill generator built from about 600K simulation episodes and succeed in 53 of 60 real trials; direct hardware test-time RGB-D learning is limited to six two-stage tasks and five unseen tasks. Broader real-robot deployment still requires validation across different hardware, sensor noise, low-level controllers, and long-running conditions, as well as the generalization of distilled skills when task distributions change."
+          }
+        }
+      },
+      "id": "2612.35514",
+      "original_title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
+      "original_summary": "We study agentic humanoid robot learning through self-improving motion synthesis, leveraging coding agents' reasoning, tool use, and continual learning. Our approach rests on three insights: (1) high-DoF whole-body motion can be produced by editable code, (2) comparing kinematic references with physical execution reveals kinematic-dynamic mismatches, and (3) language-only recursive self-improvement distills verified reflections, tools, and skills into transferable context without weight updates. We present SIMON, built on code as self-improving motion synthesis: it writes 50 Hz whole-body motion programs, executes them via a physical verifier (our odometry-aware global tracker HERO-S), diagnoses failures, and distills skills. From scratch, with language specifications and no motion priors or walking policy, SIMON solves 98.4% of 1,856 simulated scenes in one session/group (100.0% across eight), beating a learned-walking agent (76.5%) and a local tracker (56.6%). Transferred context lifts first-attempt manipulation success from 34.7% to 77.3% (vs. 20.7% isolated). On public benchmarks with onboard vision, zero demos, and zero weight updates, SIMON solves 89/90 SIMPLE layouts agent-free over HERO-S (90/90 online, vs. 87/90 ATLAS, 84/90 best 100-demo policy) and reaches 48.3% on 40-task HumanoidDojo under disclosed low-level control (vs. 30.8% best 50-demo policy; 48.8% vs. 4.8% GPT-6-Astra on default starts). Beyond simulation, SIMON enables three applications: compiling skills into an agent-free generator yields ~600K episodes for agentic sim-to-real (53/60 real trials); running on hardware without simulation enables test-time RGB-D learning across six two-stage tasks (60.0% over 10 trials/task; 54.0% on five unseen tasks without task priors); and rollout revision improves agentic motion retargeting by +2.1% to +4.8%.",
+      "url": "https://arxiv.org/abs/2612.35514v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-21T18:59:02+00:00",
+      "authors": [
+        "Runpei Dong",
+        "Xialin He",
+        "Saurabh Gupta",
+        "C. Karen Liu"
+      ],
+      "score": 5,
+      "versioned_id": "2612.35514v1",
+      "figure": null,
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.35514"
+    },
+    {
+      "title": "DexWLA：面向智能体式灵巧操作的具身基础模型规模化",
+      "summary": "该工作提出一种两级架构：通用视觉语言模型负责语义推理，具身基础模型负责反应式物理控制，并将后者实例化为灵巧世界-语言-动作模型 DexWLA。DexWLA 支持多粒度指令跟随、异构数据整合和跨模态全息世界建模，并通过智能体框架与视觉语言模型连接，实现实时人机交互与闭环恢复。将第一人称视角视频预训练扩展至 3.2 万小时后，DexWLA 在灵巧手任务上表现出比平行夹爪任务更有利的扩展规律，在匹配下游监督下成功率增益为后者的 2.4 倍。仿真中，DexWLA 在 MoMaInf Kitchen10（22 自由度 Sharpa W01 手）、Bench2Dex、DexJoCo 和 RoboCasa-GR1 上取得最先进结果；在真实 Sharpa North 平台上以 25 Hz 运行，10 项多样任务零样本成功率达 65%，微调后在 6 项接触密集任务上比最强基线最高高出 35%。智能体系统平均 146.6 毫秒响应用户打断；在存在外部干扰的拼图游戏中完成 92.1% 的拼图，而“代码即策略”基线仅完成 55.6%。",
+      "lede": "DexWLA 用两级架构把语义推理与反应式物理控制分开，并在 3.2 万小时第一人称视角视频预训练后，在仿真和真实灵巧手平台上报告了扩展规律与操作结果。",
+      "tags": [
+        "灵巧操作",
+        "具身基础模型",
+        "视觉语言动作模型"
+      ],
+      "sections": {
+        "background": "智能体式机器人希望把视觉语言模型从数字世界的能力延伸到物理世界，但直接依赖视觉语言模型执行物理动作往往计算开销高，并且容易形成开环控制，在灵巧操作中尤其成问题。该工作因此主张采用两级架构：由通用视觉语言模型承担语义推理，由具身基础模型承担反应式物理控制，以兼顾高层理解与低层实时执行。",
+        "conclusion": "将第一人称视角视频预训练扩展到 3.2 万小时后，DexWLA 在灵巧手任务上的扩展规律比平行夹爪任务更有利，在匹配下游监督下成功率增益为后者的 2.4 倍。仿真中，DexWLA 在 MoMaInf Kitchen10（22 自由度 Sharpa W01 手）、Bench2Dex、DexJoCo 和 RoboCasa-GR1 上取得最先进结果。在真实 Sharpa North 平台上，DexWLA 以 25 Hz 运行，10 项多样任务零样本成功率为 65%，微调后在 6 项接触密集任务上比最强基线最高高出 35%。智能体系统平均 146.6 毫秒响应用户打断；在存在外部干扰的拼图游戏中完成 92.1% 的拼图，而“代码即策略”基线仅完成 55.6%。",
+        "method": "DexWLA 接收多粒度语言指令与视觉提示作为输入，并整合从第一人称视角视频到遥操作触觉记录等异构数据。其核心设计围绕三项能力展开：多粒度指令跟随、异构数据整合，以及利用跨模态物理动力学特权信息进行全息世界建模。智能体框架通过多模态提示和评判器把 DexWLA 与视觉语言模型连接起来，用于实时人机交互和闭环恢复。已验证的改进主要来自将第一人称视角视频预训练扩展到 3.2 万小时，在匹配下游监督下，灵巧手任务的成功率增益达到平行夹爪任务的 2.4 倍。",
+        "takeaways": "若具备灵巧手硬件、遥操作触觉数据和第一人称视角视频，DexWLA 这类具身基础模型可用于需要接触密集操作的装配、抓取或工具使用场景，并由上层视觉语言模型处理语义规划。材料显示其在 Sharpa North 平台上以 25 Hz 运行，零样本成功率 65%，微调后在 6 项接触密集任务上比最强基线最高高出 35%，但这些结论限于所报告的设定。智能体框架平均 146.6 毫秒响应用户打断，并在受干扰拼图游戏中完成 92.1%，说明闭环恢复和实时交互具有潜力。距离更广泛真机部署仍需验证跨任务泛化、不同灵巧手平台迁移以及长期运行稳定性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "DexWLA：面向智能体式灵巧操作的具身基础模型规模化",
+          "summary": "该工作提出一种两级架构：通用视觉语言模型负责语义推理，具身基础模型负责反应式物理控制，并将后者实例化为灵巧世界-语言-动作模型 DexWLA。DexWLA 支持多粒度指令跟随、异构数据整合和跨模态全息世界建模，并通过智能体框架与视觉语言模型连接，实现实时人机交互与闭环恢复。将第一人称视角视频预训练扩展至 3.2 万小时后，DexWLA 在灵巧手任务上表现出比平行夹爪任务更有利的扩展规律，在匹配下游监督下成功率增益为后者的 2.4 倍。仿真中，DexWLA 在 MoMaInf Kitchen10（22 自由度 Sharpa W01 手）、Bench2Dex、DexJoCo 和 RoboCasa-GR1 上取得最先进结果；在真实 Sharpa North 平台上以 25 Hz 运行，10 项多样任务零样本成功率达 65%，微调后在 6 项接触密集任务上比最强基线最高高出 35%。智能体系统平均 146.6 毫秒响应用户打断；在存在外部干扰的拼图游戏中完成 92.1% 的拼图，而“代码即策略”基线仅完成 55.6%。",
+          "lede": "DexWLA 用两级架构把语义推理与反应式物理控制分开，并在 3.2 万小时第一人称视角视频预训练后，在仿真和真实灵巧手平台上报告了扩展规律与操作结果。",
+          "tags": [
+            "灵巧操作",
+            "具身基础模型",
+            "视觉语言动作模型"
+          ],
+          "sections": {
+            "background": "智能体式机器人希望把视觉语言模型从数字世界的能力延伸到物理世界，但直接依赖视觉语言模型执行物理动作往往计算开销高，并且容易形成开环控制，在灵巧操作中尤其成问题。该工作因此主张采用两级架构：由通用视觉语言模型承担语义推理，由具身基础模型承担反应式物理控制，以兼顾高层理解与低层实时执行。",
+            "conclusion": "将第一人称视角视频预训练扩展到 3.2 万小时后，DexWLA 在灵巧手任务上的扩展规律比平行夹爪任务更有利，在匹配下游监督下成功率增益为后者的 2.4 倍。仿真中，DexWLA 在 MoMaInf Kitchen10（22 自由度 Sharpa W01 手）、Bench2Dex、DexJoCo 和 RoboCasa-GR1 上取得最先进结果。在真实 Sharpa North 平台上，DexWLA 以 25 Hz 运行，10 项多样任务零样本成功率为 65%，微调后在 6 项接触密集任务上比最强基线最高高出 35%。智能体系统平均 146.6 毫秒响应用户打断；在存在外部干扰的拼图游戏中完成 92.1% 的拼图，而“代码即策略”基线仅完成 55.6%。",
+            "method": "DexWLA 接收多粒度语言指令与视觉提示作为输入，并整合从第一人称视角视频到遥操作触觉记录等异构数据。其核心设计围绕三项能力展开：多粒度指令跟随、异构数据整合，以及利用跨模态物理动力学特权信息进行全息世界建模。智能体框架通过多模态提示和评判器把 DexWLA 与视觉语言模型连接起来，用于实时人机交互和闭环恢复。已验证的改进主要来自将第一人称视角视频预训练扩展到 3.2 万小时，在匹配下游监督下，灵巧手任务的成功率增益达到平行夹爪任务的 2.4 倍。",
+            "takeaways": "若具备灵巧手硬件、遥操作触觉数据和第一人称视角视频，DexWLA 这类具身基础模型可用于需要接触密集操作的装配、抓取或工具使用场景，并由上层视觉语言模型处理语义规划。材料显示其在 Sharpa North 平台上以 25 Hz 运行，零样本成功率 65%，微调后在 6 项接触密集任务上比最强基线最高高出 35%，但这些结论限于所报告的设定。智能体框架平均 146.6 毫秒响应用户打断，并在受干扰拼图游戏中完成 92.1%，说明闭环恢复和实时交互具有潜力。距离更广泛真机部署仍需验证跨任务泛化、不同灵巧手平台迁移以及长期运行稳定性。"
+          }
+        },
+        "en": {
+          "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+          "summary": "This work proposes a two-level architecture in which a general-purpose vision-language model handles semantic reasoning and an embodied foundation model handles reactive physical control, instantiated as the Dexterous World-Language-Action (DexWLA) model. DexWLA supports multi-granularity instruction following, heterogeneous data integration, and omni-world modeling across modalities, and connects to the vision-language model through an agentic harness for real-time human-robot interaction and closed-loop recovery. After scaling egocentric video pre-training to 32k hours, DexWLA shows a more favorable scaling law on dexterous hand tasks than on parallel-jaw gripper tasks, with success rate gains 2.4x as large under matched downstream supervision. In simulation, DexWLA achieves state-of-the-art results on MoMaInf Kitchen10 with the 22-DoF Sharpa W01 hand, as well as on Bench2Dex, DexJoCo, and RoboCasa-GR1. On the real-world Sharpa North platform, DexWLA runs at 25 Hz, achieves a 65% zero-shot success rate on 10 diverse tasks, and outperforms the strongest baselines by up to 35% on 6 contact-rich tasks after fine-tuning. The agentic system reacts to user interruptions in 146.6 ms on average and completes 92.1% of puzzles in a puzzle game with external disturbances, whereas a Code as Policy baseline completes only 55.6%.",
+          "lede": "DexWLA separates semantic reasoning from reactive physical control in a two-level architecture and reports scaling behavior and manipulation results in simulation and on a real dexterous hand platform after 32k hours of egocentric video pre-training.",
+          "tags": [
+            "dexterous manipulation",
+            "embodied foundation models",
+            "vision-language-action models"
+          ],
+          "sections": {
+            "background": "Agentic robotics aims to extend the capabilities of vision-language models from the digital realm to the physical world, but directly relying on vision-language models for physical execution often incurs high computational overhead and leads to open-loop control, which is particularly problematic in dexterous manipulation. The work therefore advocates a two-level architecture: a general-purpose vision-language model for semantic reasoning and an embodied foundation model for reactive physical control, combining high-level understanding with low-level real-time execution.",
+            "conclusion": "After scaling egocentric video pre-training to 32k hours, DexWLA shows a more favorable scaling law on dexterous hand tasks than on parallel-jaw gripper tasks, with success rate gains 2.4x as large under matched downstream supervision. In simulation, DexWLA achieves state-of-the-art results on MoMaInf Kitchen10 with the 22-DoF Sharpa W01 hand, as well as on Bench2Dex, DexJoCo, and RoboCasa-GR1. On the real-world Sharpa North platform, DexWLA runs at 25 Hz, achieves a 65% zero-shot success rate on 10 diverse tasks, and outperforms the strongest baselines by up to 35% on 6 contact-rich tasks after fine-tuning. The agentic system reacts to user interruptions in 146.6 ms on average and completes 92.1% of puzzles in a puzzle game with external disturbances, whereas a Code as Policy baseline completes only 55.6%.",
+            "method": "DexWLA takes multi-granularity language instructions and visual prompts as input and integrates heterogeneous data ranging from egocentric videos to teleoperated tactile recordings. Its core design centers on three capabilities: multi-granularity instruction following, heterogeneous data integration, and omni-world modeling with privileged information about physical dynamics across modalities. An agentic harness connects DexWLA with the vision-language model through multimodal prompts and a critic for real-time human-robot interaction and closed-loop recovery. The verified improvement comes mainly from scaling egocentric video pre-training to 32k hours, which yields success rate gains on dexterous hand tasks 2.4x as large as those on parallel-jaw gripper tasks under matched downstream supervision.",
+            "takeaways": "Given dexterous hand hardware, teleoperated tactile data, and egocentric video, an embodied foundation model like DexWLA could be applied to contact-rich assembly, grasping, or tool-use scenarios, with an upper-level vision-language model handling semantic planning. The material reports 25 Hz operation on the Sharpa North platform, a 65% zero-shot success rate, and up to 35% improvement over the strongest baselines on 6 contact-rich tasks after fine-tuning, but these conclusions are limited to the reported settings. The agentic system reacts to user interruptions in 146.6 ms on average and completes 92.1% of puzzles in a disturbed puzzle game, indicating potential for closed-loop recovery and real-time interaction. Broader real-world deployment still requires validation of cross-task generalization, transfer across different dexterous hand platforms, and long-term operational stability."
+          }
+        }
+      },
+      "id": "2612.35449",
+      "original_title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+      "original_summary": "Agentic robotics extends the capabilities of vision-language models (VLMs) from the digital realm to the physical world. However, directly relying on VLMs for physical execution often incurs high computational overhead and leads to open-loop control, which is particularly problematic in dexterous manipulation. We advocate for a two-level architecture for agentic dexterous manipulation, with a general-purpose VLM for semantic reasoning and an embodied foundation model for reactive physical control, and instantiate the latter as a Dexterous World-Language-Action (DexWLA) model. We design DexWLA around three core capabilities: (i) multi-granularity instruction following with diverse linguistic and visual prompts, (ii) heterogeneous data integration, from egocentric videos to teleoperated tactile recordings, and (iii) omni-world modeling with privileged information about physical dynamics across modalities. We also develop an agentic harness to connect DexWLA with the VLM through multimodal prompts and a critic, for real-time human-robot interaction and closed-loop recovery. As we scale egocentric video pre-training to 32k hours, DexWLA shows a more favorable scaling law on dexterous hand tasks than on parallel-jaw gripper tasks, with success rate gains 2.4x as large under matched downstream supervision. In simulation, DexWLA achieves state-of-the-art results on MoMaInf Kitchen10 with the 22-DoF Sharpa W01 hand, as well as Bench2Dex, DexJoCo, and RoboCasa-GR1. On the real-world Sharpa North platform, DexWLA runs at 25 Hz, achieves 65% zero-shot success rate on 10 diverse tasks, and outperforms the strongest baselines by up to 35% on 6 contact-rich tasks after fine-tuning. Our agentic system reacts to user interruptions in 146.6 ms on average. In a puzzle game with external disturbances, it completes 92.1% of puzzles, whereas a Code as Policy baseline completes only 55.6%.",
+      "url": "https://arxiv.org/abs/2612.35449v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-21T18:44:21+00:00",
+      "authors": [
+        "Sharpa",
+        ":",
+        "Shuai Chen",
+        "Yiming Chen",
+        "Yiyang Chen",
+        "Zhongxi Chen",
+        "Zhijie Deng",
+        "Xiaoyang Du",
+        "Haotian He",
+        "Xiao Huang",
+        "Jiachun Jin",
+        "Jiacheng Li",
+        "Yaping Li",
+        "Zhanhui Lin",
+        "Xiangcheng Liu",
+        "Zhihong Liu",
+        "Haonan Wang",
+        "Yiqing Wang",
+        "Xiaoqian Wu",
+        "Ziheng Xi",
+        "Xiao Xia",
+        "Wei Xiao",
+        "Congsheng Xu",
+        "Yi Yang",
+        "Mingzhe Ye",
+        "Wenchao Yue",
+        "Qi Zhang",
+        "Zhisheng Zheng",
+        "Jianbo Zhou",
+        "Zetong Zhou"
+      ],
+      "score": 5,
+      "versioned_id": "2612.35449v1",
+      "figure": {
+        "path": "./data/2026-12-24/figures/2612.35449.webp",
+        "caption": "Figure 1: Overview of DexWLA. Left: Training corpus combining egocentric human videos (∼32,000 h), cross-embodiment robot trajectories (∼2,800 h), and Sharpa visuotactile demonstrations (∼2,400 h). Center: DexWLA pairs a VLM backbone with a flow-matching Action Expert trained under omni-world supervision across language, vision, touch, and 3D geometry. Right: DexWLA achieves state-of-the-art performance across simulation benchmarks and real-world tasks, exhibits strong real-world zero-shot generalization, and pairs with an agentic harness that supports real-time human interaction by steering DexWLA through language and visual prompts."
+      },
+      "code_url": null,
+      "project_url": "https://dexwla.github.io",
+      "pdf_url": "https://arxiv.org/pdf/2612.35449"
+    },
+    {
+      "title": "MirrorMan：从单目视频到实时人形机器人模仿的闭环框架",
+      "summary": "单目视频驱动的人形机器人模仿通常串联人体姿态估计、运动重定向和运动跟踪三个阶段。前两个阶段以各自独立的目标开环优化，只有跟踪器观察机器人执行情况，因此估计与重定向误差沿链路累积，限制了物理稳定性；而基于未来视频的多帧优化还会带来数秒延迟。MirrorMan 是一个端到端框架，在单一系统级目标下闭合整条视频到动作链路的反馈回路，该目标是机器人实际执行动作与真实人体动作之间的一致性，同时把姿态估计和重定向从硬性目标降级为引导先验。具体而言，视频编码器将冻结的视觉运动特征直接映射为紧凑的运动令牌，输入预训练运动控制器，并通过学习得到的可微世界模型接收闭环解析梯度，同时进行运动令牌先验蒸馏。为在不部署触觉传感器的情况下解决单目视频中的足地接触歧义和细微上身动作衰减问题，作者在训练阶段引入非对称压力引导接触优化和细微动作优化，使用同步的足底压力地毯和躯干相对的上肢监督。适配因果流、丢帧、控制延迟以及机载惯性测量单元偏航和根节点反馈后，MirrorMan 相比两阶段级联方案将跌倒次数降低 2.6–14 倍，优于纯先验蒸馏和通用离线级联方案，并以 30 帧/秒的因果方式运行（延迟 0.26 秒），在配备单个 RGB 相机和笔记本电脑 GPU 的 Unitree G1 上实现零样本部署。",
+      "lede": "MirrorMan 把姿态估计、运动重定向和运动跟踪从开环串联改为统一目标下的端到端闭环，在 Unitree G1 上以单目相机和笔记本电脑 GPU 实现实时人形机器人模仿。",
+      "tags": [
+        "人形机器人",
+        "单目视频模仿",
+        "端到端闭环控制"
+      ],
+      "sections": {
+        "background": "单目视频驱动的人形机器人模仿通常依赖姿态估计、运动重定向和运动跟踪的串联流程。前两步各自优化独立目标且处于开环状态，只有跟踪器能看到机器人实际执行结果，导致估计和重定向误差逐级累积，限制机器人动作的物理稳定性；同时，利用未来视频进行多帧优化会引入数秒延迟，难以满足实时控制需求。",
+        "conclusion": "MirrorMan 在统一系统目标下闭合视频到动作的整条链路，将姿态估计和重定向降为引导先验。实验显示，相比两阶段级联方案，其跌倒次数降低 2.6–14 倍，并优于纯先验蒸馏和通用离线级联方案；系统以 30 帧/秒因果运行，延迟 0.26 秒，可在仅配一个 RGB 相机和笔记本电脑 GPU 的 Unitree G1 上零样本部署。上述结论限于材料报告的设定与测试条件。",
+        "method": "输入是单目视频流，视频编码器将冻结的视觉运动特征直接映射为紧凑的运动令牌，送入预训练运动控制器。系统通过学习得到的可微世界模型，把机器人执行结果与真实人体动作之间的一致性作为统一目标，向视频编码器回传闭环解析梯度，并结合运动令牌先验蒸馏进行训练。为缓解单目视频中的足地接触歧义和细微上身动作衰减，训练阶段使用同步足底压力地毯进行非对称压力引导接触优化，并以躯干相对的上肢监督进行细微动作优化。部署时适配因果流、丢帧、控制延迟以及机载惯性测量单元偏航和根节点反馈，使整条链路能够实时闭环运行。",
+        "takeaways": "在具备单目 RGB 相机、机载惯性测量单元和可运行预训练运动控制器的条件下，该框架可用于人形机器人从视频学习动作的实时模仿场景，例如远程示教或动作复现。训练阶段需要同步足底压力地毯和躯干相对的上肢监督数据，以弥补单目视觉对接触和细微动作的观测不足。材料仅在 Unitree G1 上报告了零样本部署结果，距离更广泛的真机部署仍需验证不同机器人平台、相机视角、光照条件和长时间运行的稳定性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "MirrorMan：从单目视频到实时人形机器人模仿的闭环框架",
+          "summary": "单目视频驱动的人形机器人模仿通常串联人体姿态估计、运动重定向和运动跟踪三个阶段。前两个阶段以各自独立的目标开环优化，只有跟踪器观察机器人执行情况，因此估计与重定向误差沿链路累积，限制了物理稳定性；而基于未来视频的多帧优化还会带来数秒延迟。MirrorMan 是一个端到端框架，在单一系统级目标下闭合整条视频到动作链路的反馈回路，该目标是机器人实际执行动作与真实人体动作之间的一致性，同时把姿态估计和重定向从硬性目标降级为引导先验。具体而言，视频编码器将冻结的视觉运动特征直接映射为紧凑的运动令牌，输入预训练运动控制器，并通过学习得到的可微世界模型接收闭环解析梯度，同时进行运动令牌先验蒸馏。为在不部署触觉传感器的情况下解决单目视频中的足地接触歧义和细微上身动作衰减问题，作者在训练阶段引入非对称压力引导接触优化和细微动作优化，使用同步的足底压力地毯和躯干相对的上肢监督。适配因果流、丢帧、控制延迟以及机载惯性测量单元偏航和根节点反馈后，MirrorMan 相比两阶段级联方案将跌倒次数降低 2.6–14 倍，优于纯先验蒸馏和通用离线级联方案，并以 30 帧/秒的因果方式运行（延迟 0.26 秒），在配备单个 RGB 相机和笔记本电脑 GPU 的 Unitree G1 上实现零样本部署。",
+          "lede": "MirrorMan 把姿态估计、运动重定向和运动跟踪从开环串联改为统一目标下的端到端闭环，在 Unitree G1 上以单目相机和笔记本电脑 GPU 实现实时人形机器人模仿。",
+          "tags": [
+            "人形机器人",
+            "单目视频模仿",
+            "端到端闭环控制"
+          ],
+          "sections": {
+            "background": "单目视频驱动的人形机器人模仿通常依赖姿态估计、运动重定向和运动跟踪的串联流程。前两步各自优化独立目标且处于开环状态，只有跟踪器能看到机器人实际执行结果，导致估计和重定向误差逐级累积，限制机器人动作的物理稳定性；同时，利用未来视频进行多帧优化会引入数秒延迟，难以满足实时控制需求。",
+            "conclusion": "MirrorMan 在统一系统目标下闭合视频到动作的整条链路，将姿态估计和重定向降为引导先验。实验显示，相比两阶段级联方案，其跌倒次数降低 2.6–14 倍，并优于纯先验蒸馏和通用离线级联方案；系统以 30 帧/秒因果运行，延迟 0.26 秒，可在仅配一个 RGB 相机和笔记本电脑 GPU 的 Unitree G1 上零样本部署。上述结论限于材料报告的设定与测试条件。",
+            "method": "输入是单目视频流，视频编码器将冻结的视觉运动特征直接映射为紧凑的运动令牌，送入预训练运动控制器。系统通过学习得到的可微世界模型，把机器人执行结果与真实人体动作之间的一致性作为统一目标，向视频编码器回传闭环解析梯度，并结合运动令牌先验蒸馏进行训练。为缓解单目视频中的足地接触歧义和细微上身动作衰减，训练阶段使用同步足底压力地毯进行非对称压力引导接触优化，并以躯干相对的上肢监督进行细微动作优化。部署时适配因果流、丢帧、控制延迟以及机载惯性测量单元偏航和根节点反馈，使整条链路能够实时闭环运行。",
+            "takeaways": "在具备单目 RGB 相机、机载惯性测量单元和可运行预训练运动控制器的条件下，该框架可用于人形机器人从视频学习动作的实时模仿场景，例如远程示教或动作复现。训练阶段需要同步足底压力地毯和躯干相对的上肢监督数据，以弥补单目视觉对接触和细微动作的观测不足。材料仅在 Unitree G1 上报告了零样本部署结果，距离更广泛的真机部署仍需验证不同机器人平台、相机视角、光照条件和长时间运行的稳定性。"
+          }
+        },
+        "en": {
+          "title": "MirrorMan: Closing the Loop from Monocular Video to Real-Time Humanoid Imitation",
+          "summary": "Monocular video-driven humanoid imitation typically chains human pose estimation, motion retargeting, and motion tracking. Because the first two stages optimize separate objectives in an open loop and only the tracker observes robot execution, estimation and retargeting errors compound along the chain and cap physical stability, while multi-frame optimization over future video adds seconds of latency. MirrorMan is an end-to-end framework that closes the loop over the entire video-to-action chain under one system-level objective: consistency between executed robot motion and the true human. It demotes pose estimation and retargeting from hard targets to guiding priors. Specifically, a video encoder maps frozen visual motion features directly into a compact motion token for a pretrained motion controller and receives closed-loop analytic gradients through a learned differentiable world model alongside motion-token prior distillation. To resolve monocular foot-ground ambiguity and subtle upper-body attenuation without deploying tactile sensors, the authors introduce asymmetric pressure-guided contact optimization and fine-motion optimization during training using synchronized plantar pressure carpets and torso-relative upper-limb supervision. Adapted to causal streams, frame drops, control delays, and onboard inertial measurement unit yaw and root feedback, MirrorMan reduces falls by 2.6–14x over two-stage cascades, surpasses pure prior distillation and general-purpose offline cascades, runs causally at 30 frames/s with 0.26 s lag, and deploys zero-shot on a Unitree G1 with one RGB camera and a laptop GPU.",
+          "lede": "MirrorMan turns pose estimation, motion retargeting, and motion tracking from an open-loop cascade into an end-to-end closed loop under a unified objective, enabling real-time humanoid imitation on a Unitree G1 with one camera and a laptop GPU.",
+          "tags": [
+            "humanoid robots",
+            "monocular video imitation",
+            "end-to-end closed-loop control"
+          ],
+          "sections": {
+            "background": "Monocular video-driven humanoid imitation usually relies on a cascade of pose estimation, motion retargeting, and motion tracking. The first two stages optimize separate objectives in an open loop, and only the tracker observes actual robot execution, so estimation and retargeting errors compound along the chain and limit physical stability. Multi-frame optimization over future video also introduces seconds of latency, making real-time control difficult.",
+            "conclusion": "MirrorMan closes the entire video-to-action chain under a unified system objective and demotes pose estimation and retargeting to guiding priors. Experiments show a 2.6–14x reduction in falls compared with two-stage cascades, outperforming pure prior distillation and general-purpose offline cascades. The system runs causally at 30 frames/s with 0.26 s lag and deploys zero-shot on a Unitree G1 with one RGB camera and a laptop GPU. These conclusions are limited to the settings and test conditions reported in the material.",
+            "method": "The input is a monocular video stream, and a video encoder maps frozen visual motion features directly into a compact motion token for a pretrained motion controller. Through a learned differentiable world model, the system uses consistency between executed robot motion and the true human as a unified objective, sends closed-loop analytic gradients back to the video encoder, and trains with motion-token prior distillation. To address monocular foot-ground ambiguity and subtle upper-body attenuation, training uses synchronized plantar pressure carpets for asymmetric pressure-guided contact optimization and torso-relative upper-limb supervision for fine-motion optimization. At deployment, the pipeline is adapted to causal streams, frame drops, control delays, and onboard inertial measurement unit yaw and root feedback so the full chain can run in a real-time closed loop.",
+            "takeaways": "Given a monocular RGB camera, an onboard inertial measurement unit, and a runnable pretrained motion controller, the framework can support real-time humanoid imitation from video, such as remote demonstration or motion reproduction. Training requires synchronized plantar pressure carpets and torso-relative upper-limb supervision to compensate for the limited monocular observation of contact and fine motion. The material reports zero-shot deployment only on a Unitree G1; broader real-robot deployment still requires validation across robot platforms, camera viewpoints, lighting conditions, and long-duration operation."
+          }
+        }
+      },
+      "id": "2612.34555",
+      "original_title": "MirrorMan: Closing the Loop from Monocular Video to Real-Time Humanoid Imitation",
+      "original_summary": "Monocular video-driven humanoid imitation typically chains human pose estimation, motion retargeting, and motion tracking. Because the first two stages optimize separate objectives open-loop and only the tracker observes robot execution, estimation and retargeting errors compound along the chain and cap physical stability, while multi-frame optimization over future video adds seconds of latency. We propose MirrorMan, an end-to-end framework that closes the loop over the entire video-to-action chain under one system-level objective -- the consistency between executed robot motion and the true human -- while demoting pose estimation and retargeting from hard targets to guiding priors. Specifically, a video encoder maps frozen visual motion features directly into a compact motion token for a pretrained motion controller and receives closed-loop analytic gradients through a learned differentiable world model alongside motion-token prior distillation. To resolve monocular foot-ground ambiguity and subtle upper-body attenuation without deployment tactile sensors, we introduce asymmetric pressure-guided contact and fine-motion optimization during training using synchronized plantar pressure carpets and torso-relative upper-limb supervision. Adapted to causal streams, frame drops, control delays, and onboard IMU yaw and root feedback, MirrorMan reduces falls by 2.6-14x over two-stage cascades, surpasses pure prior distillation and general-purpose offline cascades while running causally at 30 frames/s (0.26 s lag), and deploys zero-shot on a Unitree G1 with one RGB camera and a laptop GPU. Project page: https://yeelou.github.io/MirrorMan-web",
+      "url": "https://arxiv.org/abs/2612.34555v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-21T11:22:34+00:00",
+      "authors": [
+        "Yi Lu",
+        "Tianyu Xiong",
+        "Qiu Shen",
+        "Xun Cao"
+      ],
+      "score": 5,
+      "versioned_id": "2612.34555v1",
+      "figure": {
+        "path": "./data/2026-12-24/figures/2612.34555.webp",
+        "caption": "Fig. 2: System architecture of MirrorMan. Top: (Stage I) A factorized motion controller (Em,Ep,D) and differentiable world model W are pretrained on robot motion data via imagined rollouts. (Stage II) Freezing Ep and D, a trainable video encoder Ev replaces Em to map visual features from a frozen feature extractor into a motion token 𝒛v, optimized end-to-end through D and W via human–robot similarity (ℒHR), critic V, and prior distillation toward 𝒛∗=Em​(𝒈∗). Bottom: (Stage III) Train-only pressure-guided contact, torso-relative fine upper-limb supervision (with D frozen), causal streaming with frame-drop hold and delay randomization, and closed-loop yaw and root errors (𝝍t,Δ​𝒑t) between human camera motion and onboard IMU trajectory estimation fed into Ev. (Stage IV) Zero-shot 30 frames/s RGB-to-50 Hz deployment on a Unitree G1."
+      },
+      "attention": {
+        "github_stars": 11,
+        "github_url": "https://github.com/yeelou/mirrorman"
+      },
+      "code_url": null,
+      "project_url": "https://yeelou.github.io/MirrorMan-web",
+      "pdf_url": "https://arxiv.org/pdf/2612.34555"
+    },
+    {
+      "title": "SafeRobo：用于训练通用机器人安全操作的真实世界数据",
+      "summary": "SafeRobo 是首个面向机器人操作的真实世界安全数据集，包含 500 小时、38,148 条完整轨迹，覆盖四类机器人平台，涉及徒手干扰、手持物体干扰和非目标障碍物避让。研究通过持续预训练与任务后训练，考察具身基础模型如何从安全经验中学习。真机实验显示，模型在安全响应、自主恢复和任务表现上均有提升，并能将安全经验泛化到未见干扰、下游任务和不同机器人形态；在有限下游安全数据下，持续预训练也支持安全适配。",
+      "lede": "SafeRobo 用 500 小时真实操作数据，把避让、停止和恢复任务连成完整轨迹，为通用机器人学习安全操作提供数据基础。",
+      "tags": [
+        "机器人操作",
+        "安全数据",
+        "具身基础模型"
+      ],
+      "sections": {
+        "background": "具身基础模型发展迅速，但学习安全的物理行为仍受限于大规模真实世界机器人数据的稀缺，尤其是能够把风险处理与任务执行连接起来的数据。现有数据往往只覆盖正常操作，难以让模型在遇到干扰时学会调整动作、停止并在障碍清除后恢复任务。",
+        "conclusion": "在材料报告的真机实验中，SafeRobo 持续预训练结合任务后训练提升了安全响应、自主恢复和任务表现。安全经验还能泛化到不熟悉的干扰、下游任务和不同机器人形态；增加训练规模可提高安全约束下的成功率和泛化能力，数据多样性则进一步改善场景泛化与跨机器人迁移。持续预训练还支持在有限下游安全数据下进行安全适配。",
+        "method": "SafeRobo 以真实机器人操作轨迹为输入，先建立操作安全框架，明确需要处理的物理风险及机器人应作出的响应。数据覆盖徒手干扰、手持物体干扰和非目标障碍物避让，并把动作调整、停止以及障碍清除后的任务恢复保留在完整操作轨迹中。训练时先对具身基础模型进行持续预训练，再用任务特定数据进行后训练。已验证的改进来自将安全响应嵌入完整操作过程，而非只学习孤立的避障动作。",
+        "takeaways": "若要在仓储搬运、装配或人机共处场景部署，机器人需要具备可记录完整操作与干扰过程的传感和控制系统，并积累覆盖多种干扰类型的真实轨迹。SafeRobo 表明，这类数据可用于训练兼具安全响应和任务恢复能力的模型，但材料中的结论限于其报告的四类平台和实验设定。距离广泛真机部署，仍需验证更多机器人形态、更复杂干扰和长期运行中的安全表现。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "SafeRobo：用于训练通用机器人安全操作的真实世界数据",
+          "summary": "SafeRobo 是首个面向机器人操作的真实世界安全数据集，包含 500 小时、38,148 条完整轨迹，覆盖四类机器人平台，涉及徒手干扰、手持物体干扰和非目标障碍物避让。研究通过持续预训练与任务后训练，考察具身基础模型如何从安全经验中学习。真机实验显示，模型在安全响应、自主恢复和任务表现上均有提升，并能将安全经验泛化到未见干扰、下游任务和不同机器人形态；在有限下游安全数据下，持续预训练也支持安全适配。",
+          "lede": "SafeRobo 用 500 小时真实操作数据，把避让、停止和恢复任务连成完整轨迹，为通用机器人学习安全操作提供数据基础。",
+          "tags": [
+            "机器人操作",
+            "安全数据",
+            "具身基础模型"
+          ],
+          "sections": {
+            "background": "具身基础模型发展迅速，但学习安全的物理行为仍受限于大规模真实世界机器人数据的稀缺，尤其是能够把风险处理与任务执行连接起来的数据。现有数据往往只覆盖正常操作，难以让模型在遇到干扰时学会调整动作、停止并在障碍清除后恢复任务。",
+            "conclusion": "在材料报告的真机实验中，SafeRobo 持续预训练结合任务后训练提升了安全响应、自主恢复和任务表现。安全经验还能泛化到不熟悉的干扰、下游任务和不同机器人形态；增加训练规模可提高安全约束下的成功率和泛化能力，数据多样性则进一步改善场景泛化与跨机器人迁移。持续预训练还支持在有限下游安全数据下进行安全适配。",
+            "method": "SafeRobo 以真实机器人操作轨迹为输入，先建立操作安全框架，明确需要处理的物理风险及机器人应作出的响应。数据覆盖徒手干扰、手持物体干扰和非目标障碍物避让，并把动作调整、停止以及障碍清除后的任务恢复保留在完整操作轨迹中。训练时先对具身基础模型进行持续预训练，再用任务特定数据进行后训练。已验证的改进来自将安全响应嵌入完整操作过程，而非只学习孤立的避障动作。",
+            "takeaways": "若要在仓储搬运、装配或人机共处场景部署，机器人需要具备可记录完整操作与干扰过程的传感和控制系统，并积累覆盖多种干扰类型的真实轨迹。SafeRobo 表明，这类数据可用于训练兼具安全响应和任务恢复能力的模型，但材料中的结论限于其报告的四类平台和实验设定。距离广泛真机部署，仍需验证更多机器人形态、更复杂干扰和长期运行中的安全表现。"
+          }
+        },
+        "en": {
+          "title": "SafeRobo: Real-World Data for Training Generalist Robots in Safe Manipulation",
+          "summary": "SafeRobo is the first real-world safety dataset for robot manipulation, comprising 500 hours and 38,148 complete trajectories across four robot platforms, covering bare-hand interference, hand-held-object interference, and non-target obstacle avoidance. The study examines how embodied foundation models learn from safety experience through continued pretraining followed by task-specific post-training. Real-robot experiments show improvements in safety responses, autonomous recovery, and task performance, with generalization to unfamiliar interference, downstream tasks, and different robot embodiments; continued pretraining also supports safety adaptation with limited downstream safety data.",
+          "lede": "SafeRobo uses 500 hours of real-world manipulation data to connect avoidance, stopping, and task resumption in complete trajectories, providing a data foundation for generalist robots to learn safe manipulation.",
+          "tags": [
+            "robot manipulation",
+            "safety data",
+            "embodied foundation models"
+          ],
+          "sections": {
+            "background": "Embodied foundation models are advancing rapidly, but learning safe physical behavior remains constrained by the scarcity of large-scale real-world robot data that connect risk handling with task execution. Existing data often covers only normal operation, making it difficult for models to learn to adjust motion, stop, and resume tasks after an obstacle clears.",
+            "conclusion": "In the real-robot experiments reported in the material, SafeRobo continued pretraining followed by task-specific post-training improved safety responses, autonomous recovery, and task performance. Safety experience generalized to unfamiliar interference, downstream tasks, and different robot embodiments; increasing training scale improved safety-constrained success and generalization, while data diversity further improved scene generalization and cross-robot transfer. Continued pretraining also supported safety adaptation with limited downstream safety data.",
+            "method": "SafeRobo takes real robot manipulation trajectories as input and first establishes a manipulation safety framework that specifies the physical risks to address and the expected robot responses. The data covers bare-hand interference, hand-held-object interference, and non-target obstacle avoidance, preserving motion adjustment, stopping, and task resumption after clearance within complete manipulation trajectories. Training first applies continued pretraining to an embodied foundation model, followed by task-specific post-training. The verified improvements come from embedding safety responses within complete manipulation rather than learning isolated avoidance actions.",
+            "takeaways": "For deployment in warehouse handling, assembly, or human-robot shared spaces, robots would need sensing and control systems that record complete manipulation and interference processes, along with real trajectories covering multiple interference types. SafeRobo shows that such data can train models with both safety responses and task recovery, but the conclusions in the material are limited to the four reported platforms and experimental settings. Broad real-world deployment still requires validation of additional robot embodiments, more complex interference, and long-term safety performance."
+          }
+        }
+      },
+      "id": "2612.35137",
+      "original_title": "SafeRobo: Real-World Data for Training Generalist Robots in Safe Manipulation",
+      "original_summary": "Embodied foundation models are advancing rapidly, yet learning safe physical behavior remains constrained by the scarcity of large-scale real-world robot data that connect risk handling with task execution. We introduce SafeRobo, the first real-world safety dataset for robot manipulation. To establish a consistent basis for SafeRobo, we develop a manipulation safety framework that specifies the physical risks to address and the expected robot responses. SafeRobo comprises 500 hours of real-world manipulation data, organized into 38,148 complete trajectories across four robot platforms, covering bare-hand interference, hand-held-object interference, and non-target obstacle avoidance. These trajectories connect motion adjustment, stopping, and task resumption after clearance, preserving safety responses within complete, general manipulation. We then study how embodied foundation models learn from this safety experience through continued pretraining (CPT) followed by task-specific post-training. Real-robot experiments show improvements in safety responses and autonomous recovery alongside broad gains in task performance. We further examine how this safety experience generalizes to unfamiliar interference, downstream tasks, and different robot embodiments. SafeRobo CPT also supports safety adaptation with limited downstream safety data. Increasing training scale improves safety-constrained success and generalization, while studies of data diversity show further gains in scene generalization and cross-robot transfer. These findings guide the use and expansion of real-world safety data, providing a data foundation for training general-purpose robots that combine safe behavior with broad manipulation competence.",
+      "url": "https://arxiv.org/abs/2612.35137v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-21T16:27:51+00:00",
+      "authors": [
+        "Pengteng Li",
+        "Ruxue Wen",
+        "Xijie Wang",
+        "Xiqin Zhou",
+        "Dong Fan",
+        "Bowen Sun",
+        "Mingyang Yang",
+        "Hui Xiong"
+      ],
+      "score": 5,
+      "versioned_id": "2612.35137v1",
+      "figure": {
+        "path": "./data/2026-12-24/figures/2612.35137.webp",
+        "caption": "Figure 1: Introducing SafeRobo. SafeRobo is the first real-world safety dataset for robot manipulation. It comprises 500 hours of demonstrations spanning 14,924 unique instructions and 38,148 trajectories across four robot platforms—AGIBOT G1, AgileX Cobot Magic, Galaxea R1 Lite, and Galaxea R1 Pro—and three safety scenarios: bare-hand interference, hand-held-object interference, and non-target obstacle avoidance."
+      },
+      "code_url": "https://github.com/inclusionAI/qsafe",
+      "project_url": "https://huggingface.co/datasets/inclusionAI/SafeRobo",
+      "pdf_url": "https://arxiv.org/pdf/2612.35137"
+    },
+    {
+      "title": "保持运动，机器人",
+      "summary": "视觉语言模型（VLM）已成为原生机器人使用智能体（RUA）：给定相机画面、机器人状态和语言指令，它每次推理直接输出一个末端执行器（EEF）指令。在典型的同步循环中，机器人要观察每次运动的后果并等待 VLM 解码下一条指令，这打断了运动连续性；即使 VLM 即时响应，传统控制器也可能要求机器人在中间目标处停下，损害运动平滑性。为让机器人持续运动，我们提出 AsyncRUA，一个面向原生 RUA 的异步框架，同时改善运动连续性与平滑性。借助推测式预测，VLM 在机器人执行当前指令时预先起草下一条指令，机器人可在 VLM 处理新观测的同时开始执行预测指令，从而减少甚至消除动作之间的等待。由于预测可能与所需指令不一致，指令校正利用新观测按需修正预测，并把预测复用为推测解码的草稿以加速校正。此外，运动混合利用同一预测提前切换目标，使近乎对齐的运动之间过渡更平滑。这三个组件共同把原生 RUA 的同步循环变为异步循环。在 LIBERO、LIBERO-Plus 和 LIBERO-PRO 上的实验表明，AsyncRUA 在保持相当成功率的同时，使机器人执行更快、更平滑。",
+      "lede": "AsyncRUA 让视觉语言模型驱动的机器人不再每步都停下等待，而是边执行边预测下一条指令，在保持成功率的同时让运动更快、更平滑。",
+      "tags": [
+        "机器人操作",
+        "视觉语言模型",
+        "异步控制"
+      ],
+      "sections": {
+        "background": "视觉语言模型正被用作原生机器人使用智能体：输入相机画面、机器人状态和语言指令，模型每次推理直接给出一个末端执行器指令。问题在于，典型同步循环要求机器人先观察上一步运动的效果，再等待模型解码下一条指令，动作之间因此出现停顿；即便模型响应很快，传统控制器也可能要求机器人在中间目标处停下，导致运动不连续、不平滑。",
+        "conclusion": "在 LIBERO、LIBERO-Plus 和 LIBERO-PRO 三个基准上，AsyncRUA 让机器人执行更快、更平滑，同时保持与同步方案相当的成功率。材料未给出具体加速倍数或成功率数值，因此这些结论应限定在所述基准设定内。",
+        "method": "输入是相机画面、机器人状态和语言指令，原生 RUA 每次推理输出一个末端执行器指令。推测式预测让 VLM 在机器人执行当前指令时预先起草下一条指令，机器人可在 VLM 处理新观测的同时开始执行预测指令，从而减少动作间的等待。指令校正用新观测按需修正预测，并把预测复用为推测解码的草稿以加速校正。运动混合利用同一预测提前切换目标，使近乎对齐的运动之间过渡更平滑。三者共同把同步循环改为异步循环；材料未提供各组件单独的消融对照，因此改进来源的归因应视为设计动机而非已证实的逐项贡献。",
+        "takeaways": "若机器人使用视觉语言模型作为原生控制智能体，AsyncRUA 的异步思路可用于需要连续运动的操作场景，例如桌面抓取与放置、多步装配等，前提是具备相机观测、机器人状态和可执行末端执行器指令的控制器。部署需要能运行 VLM 推理的算力，以及支持提前切换目标、平滑过渡的底层运动控制。材料仅在 LIBERO、LIBERO-Plus 和 LIBERO-PRO 上验证，尚未报告真机平台结果；真机部署前还需验证真实相机噪声、推理延迟波动和预测误差下的成功率与安全性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "保持运动，机器人",
+          "summary": "视觉语言模型（VLM）已成为原生机器人使用智能体（RUA）：给定相机画面、机器人状态和语言指令，它每次推理直接输出一个末端执行器（EEF）指令。在典型的同步循环中，机器人要观察每次运动的后果并等待 VLM 解码下一条指令，这打断了运动连续性；即使 VLM 即时响应，传统控制器也可能要求机器人在中间目标处停下，损害运动平滑性。为让机器人持续运动，我们提出 AsyncRUA，一个面向原生 RUA 的异步框架，同时改善运动连续性与平滑性。借助推测式预测，VLM 在机器人执行当前指令时预先起草下一条指令，机器人可在 VLM 处理新观测的同时开始执行预测指令，从而减少甚至消除动作之间的等待。由于预测可能与所需指令不一致，指令校正利用新观测按需修正预测，并把预测复用为推测解码的草稿以加速校正。此外，运动混合利用同一预测提前切换目标，使近乎对齐的运动之间过渡更平滑。这三个组件共同把原生 RUA 的同步循环变为异步循环。在 LIBERO、LIBERO-Plus 和 LIBERO-PRO 上的实验表明，AsyncRUA 在保持相当成功率的同时，使机器人执行更快、更平滑。",
+          "lede": "AsyncRUA 让视觉语言模型驱动的机器人不再每步都停下等待，而是边执行边预测下一条指令，在保持成功率的同时让运动更快、更平滑。",
+          "tags": [
+            "机器人操作",
+            "视觉语言模型",
+            "异步控制"
+          ],
+          "sections": {
+            "background": "视觉语言模型正被用作原生机器人使用智能体：输入相机画面、机器人状态和语言指令，模型每次推理直接给出一个末端执行器指令。问题在于，典型同步循环要求机器人先观察上一步运动的效果，再等待模型解码下一条指令，动作之间因此出现停顿；即便模型响应很快，传统控制器也可能要求机器人在中间目标处停下，导致运动不连续、不平滑。",
+            "conclusion": "在 LIBERO、LIBERO-Plus 和 LIBERO-PRO 三个基准上，AsyncRUA 让机器人执行更快、更平滑，同时保持与同步方案相当的成功率。材料未给出具体加速倍数或成功率数值，因此这些结论应限定在所述基准设定内。",
+            "method": "输入是相机画面、机器人状态和语言指令，原生 RUA 每次推理输出一个末端执行器指令。推测式预测让 VLM 在机器人执行当前指令时预先起草下一条指令，机器人可在 VLM 处理新观测的同时开始执行预测指令，从而减少动作间的等待。指令校正用新观测按需修正预测，并把预测复用为推测解码的草稿以加速校正。运动混合利用同一预测提前切换目标，使近乎对齐的运动之间过渡更平滑。三者共同把同步循环改为异步循环；材料未提供各组件单独的消融对照，因此改进来源的归因应视为设计动机而非已证实的逐项贡献。",
+            "takeaways": "若机器人使用视觉语言模型作为原生控制智能体，AsyncRUA 的异步思路可用于需要连续运动的操作场景，例如桌面抓取与放置、多步装配等，前提是具备相机观测、机器人状态和可执行末端执行器指令的控制器。部署需要能运行 VLM 推理的算力，以及支持提前切换目标、平滑过渡的底层运动控制。材料仅在 LIBERO、LIBERO-Plus 和 LIBERO-PRO 上验证，尚未报告真机平台结果；真机部署前还需验证真实相机噪声、推理延迟波动和预测误差下的成功率与安全性。"
+          }
+        },
+        "en": {
+          "title": "Keep Moving, Robot",
+          "summary": "Vision-language models (VLMs) have emerged as native robot-use agents (RUAs): given camera views, robot states, and a language instruction, an RUA directly generates one end-effector (EEF) command per inference. In a typical synchronous loop, the robot observes the effect of each motion and waits for the VLM to decode the next command, disrupting motion continuity. Even if the VLM responds instantly, conventional controllers may still require the robot to stop at intermediate targets, compromising motion smoothness. To keep the robot moving, we propose AsyncRUA, an asynchronous framework for native RUAs that improves both motion continuity and smoothness. With Speculative Forecasting, the VLM drafts the next command while the robot executes the current one. The robot can thus start executing the forecast command while the VLM processes the new observation, reducing or even eliminating the wait between motions. Since the forecast may be misaligned with the required command, Command Correction uses the new observation to revise the forecast as needed. Reusing the forecast as a draft for speculative decoding accelerates this correction. Furthermore, Motion Blending uses the same forecast to switch targets early, enabling smoother transitions between nearly aligned motions. Together, these three components of AsyncRUA turn a native RUA's synchronous loop into an asynchronous one. Experiments on LIBERO, LIBERO-Plus, and LIBERO-PRO show that AsyncRUA enables faster and smoother robot execution while maintaining comparable success rates.",
+          "lede": "AsyncRUA lets vision-language-model-driven robots keep moving instead of stopping to wait at every step, predicting the next command while executing the current one and achieving faster, smoother motion with comparable success rates.",
+          "tags": [
+            "robot manipulation",
+            "vision-language models",
+            "asynchronous control"
+          ],
+          "sections": {
+            "background": "Vision-language models are being used as native robot-use agents: given camera views, robot states, and a language instruction, the model outputs one end-effector command per inference. The problem is that a typical synchronous loop requires the robot to observe the effect of the previous motion and then wait for the model to decode the next command, creating pauses between actions. Even with fast model responses, conventional controllers may still require the robot to stop at intermediate targets, making motion discontinuous and less smooth.",
+            "conclusion": "On the LIBERO, LIBERO-Plus, and LIBERO-PRO benchmarks, AsyncRUA makes robot execution faster and smoother while maintaining success rates comparable to the synchronous approach. The material reports no specific speedup factor or success-rate numbers, so these conclusions should be limited to the stated benchmark settings.",
+            "method": "The input is camera views, robot states, and a language instruction, and the native RUA outputs one end-effector command per inference. Speculative Forecasting has the VLM draft the next command while the robot executes the current one, so the robot can start executing the forecast command while the VLM processes the new observation, reducing the wait between motions. Command Correction uses the new observation to revise the forecast as needed and reuses the forecast as a draft for speculative decoding to accelerate the correction. Motion Blending uses the same forecast to switch targets early, enabling smoother transitions between nearly aligned motions. Together, the three components turn the synchronous loop into an asynchronous one; the material provides no per-component ablation, so attributing the improvements to individual components should be treated as design motivation rather than proven contribution.",
+            "takeaways": "If a robot uses a vision-language model as a native control agent, the asynchronous idea of AsyncRUA could apply to manipulation tasks that require continuous motion, such as tabletop pick-and-place or multi-step assembly, provided camera observations, robot states, and a controller that executes end-effector commands are available. Deployment requires compute capable of running VLM inference and low-level motion control that supports early target switching and smooth transitions. The material validates only on LIBERO, LIBERO-Plus, and LIBERO-PRO and reports no real-robot platform results; before real-robot deployment, success rate and safety still need to be verified under real camera noise, fluctuating inference latency, and forecast errors."
+          }
+        }
+      },
+      "id": "2612.35234",
+      "original_title": "Keep Moving, Robot",
+      "original_summary": "Vision-language models (VLMs) have emerged as native robot-use agents (RUAs). Given camera views, robot states, and a language instruction, an RUA can directly generate one end-effector (EEF) command per inference. In a typical synchronous loop, the robot observes the effect of each motion and waits for the VLM to decode the next command, disrupting motion continuity. Even if the VLM responds instantly, conventional controllers may still require the robot to stop at intermediate targets, compromising motion smoothness. To keep the robot moving, we propose AsyncRUA, an asynchronous framework for native RUAs that improves both motion continuity and smoothness. With Speculative Forecasting, the VLM drafts the next command while the robot executes the current one. The robot can thus start executing the forecast command while the VLM processes the new observation, reducing or even eliminating the wait between motions. Since the forecast may be misaligned with the required command, Command Correction uses the new observation to revise the forecast as needed. Reusing the forecast as a draft for speculative decoding accelerates this correction. Furthermore, Motion Blending uses the same forecast to switch targets early, enabling smoother transitions between nearly aligned motions. Together, these three components of AsyncRUA turn a native RUA's synchronous loop into an asynchronous one. Experiments on LIBERO, LIBERO-Plus, and LIBERO-PRO show that AsyncRUA enables faster and smoother robot execution while maintaining comparable success rates. The project page is available at https://suhzhang.github.io/AsyncRUA/.",
+      "url": "https://arxiv.org/abs/2612.35234v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-21T17:07:21+00:00",
+      "authors": [
+        "Shihua Zhang",
+        "Zhenxiong Tan",
+        "Shizun Wang",
+        "Qiuhong Shen",
+        "Xinchao Wang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.35234v1",
+      "figure": null,
+      "attention": {
+        "hf_upvotes": 43,
+        "hf_comments": 2,
+        "github_stars": 42,
+        "github_url": "https://github.com/suhzhang/asyncrua"
+      },
+      "code_url": null,
+      "project_url": "https://suhzhang.github.io/AsyncRUA/",
+      "pdf_url": "https://arxiv.org/pdf/2612.35234"
+    },
+    {
+      "title": "CoSiT：面向真实到仿真再到真实机器人操作的构建、仿真与迁移",
+      "summary": "真实世界中的试错成本高昂，限制了机器人获取经验的机会。我们提出 CoSiT，一个真实到仿真再到真实的框架：智能体策略在多样的仿真试验中演化，并利用由此产生的试验记录在真实机器人上执行动作。CoSiT 的核心是一个兼具物理保真度与照片级真实感渲染的仿真系统。视觉语言智能体通过编写代码，从真实世界的视觉观测构建三维场景。物理引擎模拟机器人与物体的交互，我们使用简化的几何与材质将其渲染为物理代理视频。为使这些代理视频达到照片级真实感，我们整理了 3,944 对真实与仿真片段，用于训练和评估一个自回归视频扩散渲染器。在包含 191 个片段的测试集上，CoSiT 在自回归推演的六项指标上均优于全部四个基线。在消融实验中，将机器人与物体的交互纳入物理代理可提升视频预测保真度，相比仅展示机器人运动的代理，LPIPS 降低 10.4%。为检验在 CoSiT 中获得的经验能否改善真实机器人执行，我们在四个任务上分别在有、无仿真试验记录的情况下部署同一个固定策略。使用该记录使动作片段总数减少 62.0%，总有效执行时间减少 39.7%。",
+      "lede": "CoSiT 用视觉语言智能体从真实观测构建三维仿真场景，以物理引擎模拟交互并借助视频扩散渲染器生成照片级真实感视频，让机器人先在仿真中积累经验，再迁移到真实机器人执行。",
+      "tags": [
+        "机器人操作",
+        "真实到仿真再到真实",
+        "视频扩散渲染"
+      ],
+      "sections": {
+        "background": "机器人学习通常依赖真实世界中的反复试错，但每次尝试都消耗时间、硬件磨损和人工监督，导致可获得的经验十分有限。仿真可以低成本地提供大量试验，然而仿真场景的构建、物理交互的保真度以及渲染的真实感往往难以兼顾，使仿真经验难以可靠地迁移到真实机器人。",
+        "conclusion": "在 191 个片段的测试集上，CoSiT 在自回归推演的六项指标上均优于四个基线。消融实验表明，在物理代理中包含机器人与物体的交互可将 LPIPS 相对仅展示机器人运动的代理降低 10.4%。在四个真实机器人任务上，使用仿真试验记录使动作片段总数减少 62.0%，总有效执行时间减少 39.7%。这些结果限于材料所报告的任务与设定。",
+        "method": "输入是真实世界的视觉观测，视觉语言智能体据此编写代码构建三维场景。物理引擎在该场景中模拟机器人与物体的交互，并以简化几何和材质渲染为物理代理视频。随后，一个自回归视频扩散渲染器将代理视频转换为照片级真实感视频，该渲染器使用 3,944 对真实与仿真片段训练和评估。已验证的改进来自在物理代理中保留机器人与物体的交互，而非仅呈现机器人运动。",
+        "takeaways": "在需要大量试错的任务中，例如抓取、放置或装配，若能用视觉观测快速构建仿真场景并生成可信的交互视频，机器人便可在真机执行前积累经验。该方法需要真实与仿真配对数据来训练渲染器，并需要物理引擎与三维场景构建能力作为支撑。材料仅在四个任务上验证了固定策略使用试验记录后的改进，距离更广泛的真机部署仍需在更多任务、物体和场景中检验迁移效果与安全性。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "CoSiT：面向真实到仿真再到真实机器人操作的构建、仿真与迁移",
+          "summary": "真实世界中的试错成本高昂，限制了机器人获取经验的机会。我们提出 CoSiT，一个真实到仿真再到真实的框架：智能体策略在多样的仿真试验中演化，并利用由此产生的试验记录在真实机器人上执行动作。CoSiT 的核心是一个兼具物理保真度与照片级真实感渲染的仿真系统。视觉语言智能体通过编写代码，从真实世界的视觉观测构建三维场景。物理引擎模拟机器人与物体的交互，我们使用简化的几何与材质将其渲染为物理代理视频。为使这些代理视频达到照片级真实感，我们整理了 3,944 对真实与仿真片段，用于训练和评估一个自回归视频扩散渲染器。在包含 191 个片段的测试集上，CoSiT 在自回归推演的六项指标上均优于全部四个基线。在消融实验中，将机器人与物体的交互纳入物理代理可提升视频预测保真度，相比仅展示机器人运动的代理，LPIPS 降低 10.4%。为检验在 CoSiT 中获得的经验能否改善真实机器人执行，我们在四个任务上分别在有、无仿真试验记录的情况下部署同一个固定策略。使用该记录使动作片段总数减少 62.0%，总有效执行时间减少 39.7%。",
+          "lede": "CoSiT 用视觉语言智能体从真实观测构建三维仿真场景，以物理引擎模拟交互并借助视频扩散渲染器生成照片级真实感视频，让机器人先在仿真中积累经验，再迁移到真实机器人执行。",
+          "tags": [
+            "机器人操作",
+            "真实到仿真再到真实",
+            "视频扩散渲染"
+          ],
+          "sections": {
+            "background": "机器人学习通常依赖真实世界中的反复试错，但每次尝试都消耗时间、硬件磨损和人工监督，导致可获得的经验十分有限。仿真可以低成本地提供大量试验，然而仿真场景的构建、物理交互的保真度以及渲染的真实感往往难以兼顾，使仿真经验难以可靠地迁移到真实机器人。",
+            "conclusion": "在 191 个片段的测试集上，CoSiT 在自回归推演的六项指标上均优于四个基线。消融实验表明，在物理代理中包含机器人与物体的交互可将 LPIPS 相对仅展示机器人运动的代理降低 10.4%。在四个真实机器人任务上，使用仿真试验记录使动作片段总数减少 62.0%，总有效执行时间减少 39.7%。这些结果限于材料所报告的任务与设定。",
+            "method": "输入是真实世界的视觉观测，视觉语言智能体据此编写代码构建三维场景。物理引擎在该场景中模拟机器人与物体的交互，并以简化几何和材质渲染为物理代理视频。随后，一个自回归视频扩散渲染器将代理视频转换为照片级真实感视频，该渲染器使用 3,944 对真实与仿真片段训练和评估。已验证的改进来自在物理代理中保留机器人与物体的交互，而非仅呈现机器人运动。",
+            "takeaways": "在需要大量试错的任务中，例如抓取、放置或装配，若能用视觉观测快速构建仿真场景并生成可信的交互视频，机器人便可在真机执行前积累经验。该方法需要真实与仿真配对数据来训练渲染器，并需要物理引擎与三维场景构建能力作为支撑。材料仅在四个任务上验证了固定策略使用试验记录后的改进，距离更广泛的真机部署仍需在更多任务、物体和场景中检验迁移效果与安全性。"
+          }
+        },
+        "en": {
+          "title": "CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation",
+          "summary": "Real-world trial and error is costly, limiting opportunities for robots to acquire experience. We present CoSiT, a real-to-sim-to-real framework in which an agent policy evolves through varied simulated trials and uses the resulting trial record to act on the real robot. At the core of CoSiT is a simulation system that combines physical fidelity with photorealistic rendering. A vision-language agent writes code to construct a 3D scene from a visual observation of the real world. A physics engine simulates robot-object interactions, which we render as physical proxy videos using simplified geometry and materials. To make these proxy videos photorealistic, we curate 3,944 paired real and simulated episodes to train and evaluate an autoregressive video diffusion renderer. On the test set of 191 episodes, CoSiT outperforms all four baselines on all six metrics for autoregressive rollouts. In our ablation, including robot-object interactions in the physical proxy improves video prediction fidelity, reducing LPIPS by 10.4% relative to a proxy that shows only robot motion. To test whether experience gained in CoSiT improves real-robot execution, we deploy the same fixed policy on four tasks with and without its simulation trial record. Using the record reduced the total number of action segments by 62.0% and total active execution time by 39.7%.",
+          "lede": "CoSiT uses a vision-language agent to build a 3D simulated scene from real observations, simulates interactions with a physics engine, and generates photorealistic videos with a video diffusion renderer, allowing a robot to accumulate experience in simulation before transferring it to real execution.",
+          "tags": [
+            "robot manipulation",
+            "real-to-sim-to-real",
+            "video diffusion rendering"
+          ],
+          "sections": {
+            "background": "Robot learning typically relies on repeated real-world trial and error, but each attempt consumes time, hardware wear, and human supervision, leaving robots with limited experience. Simulation can provide large numbers of low-cost trials, yet building simulated scenes, preserving physical fidelity of interactions, and rendering realistic observations are hard to achieve together, which makes simulated experience difficult to transfer reliably to real robots.",
+            "conclusion": "On the test set of 191 episodes, CoSiT outperforms all four baselines on all six metrics for autoregressive rollouts. The ablation shows that including robot-object interactions in the physical proxy reduces LPIPS by 10.4% relative to a proxy that shows only robot motion. On four real-robot tasks, using the simulation trial record reduced the total number of action segments by 62.0% and total active execution time by 39.7%. These results are limited to the tasks and settings reported in the material.",
+            "method": "The input is a visual observation of the real world, from which a vision-language agent writes code to construct a 3D scene. A physics engine simulates robot-object interactions in that scene and renders them as physical proxy videos using simplified geometry and materials. An autoregressive video diffusion renderer then converts the proxy videos into photorealistic videos; it is trained and evaluated on 3,944 paired real and simulated episodes. The validated improvement comes from retaining robot-object interactions in the physical proxy rather than showing only robot motion.",
+            "takeaways": "For tasks that require extensive trial and error, such as grasping, placing, or assembly, a robot could accumulate experience before real execution if a simulation scene can be built quickly from visual observations and credible interaction videos can be generated. The method requires paired real and simulated data to train the renderer, along with a physics engine and 3D scene construction capability. The material validates improvement from using the trial record with a fixed policy on four tasks; broader real-robot deployment still requires testing transfer performance and safety across more tasks, objects, and scenes."
+          }
+        }
+      },
+      "id": "2612.34071",
+      "original_title": "CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation",
+      "original_summary": "Real-world trial and error is costly, limiting opportunities for robots to acquire experience. We present CoSiT, a real-to-sim-to-real framework in which an agent policy evolves through varied simulated trials and uses the resulting trial record to act on the real robot. At the core of CoSiT is a simulation system that combines physical fidelity with photorealistic rendering. A vision-language agent writes code to construct a 3D scene from a visual observation of the real world. A physics engine simulates robot-object interactions, which we render as physical proxy videos using simplified geometry and materials. To make these proxy videos photorealistic, we curate 3,944 paired real and simulated episodes to train and evaluate an autoregressive video diffusion renderer. On the test set of 191 episodes, CoSiT outperforms all four baselines on all six metrics for autoregressive rollouts. In our ablation, including robot-object interactions in the physical proxy improves video prediction fidelity, reducing LPIPS by 10.4% relative to a proxy that shows only robot motion. To test whether experience gained in CoSiT improves real-robot execution, we deploy the same fixed policy on four tasks with and without its simulation trial record. Using the record reduced the total number of action segments by 62.0% and total active execution time by 39.7%.",
+      "url": "https://arxiv.org/abs/2612.34071v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-21T05:38:17+00:00",
+      "authors": [
+        "Yongwei Chen",
+        "Zexin He",
+        "Zhi Hou",
+        "Xingang Pan"
+      ],
+      "score": 4,
+      "versioned_id": "2612.34071v1",
+      "figure": {
+        "path": "./data/2026-12-24/figures/2612.34071.webp",
+        "caption": "Figure 1: Overview of CoSiT (Construct, Simulate, and Transfer). A VLM constructs a physical scene from a real image or video. In our simulation environment, which combines physical fidelity with photorealistic rendering, the initial agent evolves by building a record of what works and what fails over multiple trials. After the simulated trials, we deploy the evolved agent on the real robot, where it generates each action from live observations and its trial record. Across the four tasks, runs with the record (dark bars) used 62.0% fewer action segments and 39.7% less active execution time in total than runs without it (light bars), as also reported in Table 2."
+      },
+      "attention": {
+        "hf_upvotes": 40,
+        "hf_comments": 2,
+        "github_stars": 12,
+        "github_url": "https://github.com/cyw-3d/cosit"
+      },
+      "code_url": null,
+      "project_url": "https://cyw-3d.github.io/projects/CoSiT/",
+      "pdf_url": "https://arxiv.org/pdf/2612.34071"
+    },
+    {
+      "title": "衡量具身智能在自主科学实验中的进展",
+      "summary": "人工智能推动科学发现存在两条彼此割裂的路线：一条是围绕文献与代码进行推理的计算型 AI 科学家，另一条是依赖定制自动化的自动驾驶实验室。具身智能体能否执行指定实验，并产出回答其科学问题所需的证据？本文提出 LabAtlas，一个基于物理规律的可复现模拟实验基准，涵盖八个学科的 45 个实验，将功能性仪器、物理化学过程模型与多样化机器人配对，并提供独立验证。对八个前沿编程智能体的评估揭示出明显的“执行—证据”差距：表现最好的系统完成 57.8% 的实验流程（45 个中的 26 个）。在需要观测的实验流程中，29.6% 的试验虽满足全部物体操作与仪器控制标准，却缺少至少一项必需观测；在同时满足所有适用样品处理标准的试验中，这一差距仍存在于 20.0% 的试验里。即使部分得分完全相同的试验，在能否产出回答科学问题所需的测量结果上也可能不同。将八个智能体的成功案例合并后，覆盖范围从 26 个实验流程提升到 29 个。因此，评估自主实验需要同时追踪智能体完成的步骤及其行动所产生的证据。",
+      "lede": "LabAtlas 用 45 个可复现模拟实验检验具身智能体能否既完成实验步骤，又产出回答科学问题所需的观测证据。",
+      "tags": [
+        "具身智能",
+        "自主科学实验",
+        "机器人基准"
+      ],
+      "sections": {
+        "background": "计算型 AI 科学家擅长处理文献和代码，自动驾驶实验室则依赖为特定任务定制的自动化装置，两者之间缺少连接。关键问题是：具身智能体能否按给定流程操作真实或模拟的实验装置，并产出足以回答科学问题的观测证据。现有评估往往只看任务步骤是否完成，难以判断这些步骤是否真正产生了科学上可用的测量结果。",
+        "conclusion": "在 LabAtlas 的 45 个可复现模拟实验中，表现最好的编程智能体完成了 57.8% 的实验流程，即 26 个。需要观测的流程里，29.6% 的试验虽然满足全部物体操作和仪器控制标准，却缺少至少一项必需观测；在同时满足所有适用样品处理标准的试验中，仍有 20.0% 存在这一缺口。部分得分相同的试验也可能在是否产出关键测量上不同。合并八个智能体的成功案例后，覆盖范围从 26 个流程增加到 29 个。",
+        "method": "LabAtlas 以 45 个可复现的模拟实验为输入场景，覆盖八个学科，并为每个实验配置功能性仪器、物理化学过程模型和多样化机器人。智能体需要按给定实验流程操作物体、控制仪器并完成样品处理，系统随后独立验证其执行步骤和产出的观测证据。评估同时记录智能体完成了哪些步骤，以及这些行动是否产生了回答科学问题所需的测量结果。已验证的改进来自将“步骤完成”和“证据产出”分开衡量：这使部分得分相同但科学可用性不同的试验得以区分，也暴露出仅看流程完成率会掩盖的观测缺口。",
+        "takeaways": "在需要机器人操作仪器、处理样品并记录观测的实验室场景中，这类基准可用于检验智能体是否真正产出可回答科学问题的证据，而不仅是完成动作序列。应用前提是具备可复现的实验流程、功能性仪器接口、物理化学过程模型以及能够执行操作的机器人平台。当前结果限于模拟实验设定；距离真实实验室部署，还需要验证真实仪器误差、样品状态变化、安全约束和跨实验室复现性。合并多个智能体的成功案例能提高流程覆盖，但如何可靠地组合不同智能体的能力仍需进一步验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "衡量具身智能在自主科学实验中的进展",
+          "summary": "人工智能推动科学发现存在两条彼此割裂的路线：一条是围绕文献与代码进行推理的计算型 AI 科学家，另一条是依赖定制自动化的自动驾驶实验室。具身智能体能否执行指定实验，并产出回答其科学问题所需的证据？本文提出 LabAtlas，一个基于物理规律的可复现模拟实验基准，涵盖八个学科的 45 个实验，将功能性仪器、物理化学过程模型与多样化机器人配对，并提供独立验证。对八个前沿编程智能体的评估揭示出明显的“执行—证据”差距：表现最好的系统完成 57.8% 的实验流程（45 个中的 26 个）。在需要观测的实验流程中，29.6% 的试验虽满足全部物体操作与仪器控制标准，却缺少至少一项必需观测；在同时满足所有适用样品处理标准的试验中，这一差距仍存在于 20.0% 的试验里。即使部分得分完全相同的试验，在能否产出回答科学问题所需的测量结果上也可能不同。将八个智能体的成功案例合并后，覆盖范围从 26 个实验流程提升到 29 个。因此，评估自主实验需要同时追踪智能体完成的步骤及其行动所产生的证据。",
+          "lede": "LabAtlas 用 45 个可复现模拟实验检验具身智能体能否既完成实验步骤，又产出回答科学问题所需的观测证据。",
+          "tags": [
+            "具身智能",
+            "自主科学实验",
+            "机器人基准"
+          ],
+          "sections": {
+            "background": "计算型 AI 科学家擅长处理文献和代码，自动驾驶实验室则依赖为特定任务定制的自动化装置，两者之间缺少连接。关键问题是：具身智能体能否按给定流程操作真实或模拟的实验装置，并产出足以回答科学问题的观测证据。现有评估往往只看任务步骤是否完成，难以判断这些步骤是否真正产生了科学上可用的测量结果。",
+            "conclusion": "在 LabAtlas 的 45 个可复现模拟实验中，表现最好的编程智能体完成了 57.8% 的实验流程，即 26 个。需要观测的流程里，29.6% 的试验虽然满足全部物体操作和仪器控制标准，却缺少至少一项必需观测；在同时满足所有适用样品处理标准的试验中，仍有 20.0% 存在这一缺口。部分得分相同的试验也可能在是否产出关键测量上不同。合并八个智能体的成功案例后，覆盖范围从 26 个流程增加到 29 个。",
+            "method": "LabAtlas 以 45 个可复现的模拟实验为输入场景，覆盖八个学科，并为每个实验配置功能性仪器、物理化学过程模型和多样化机器人。智能体需要按给定实验流程操作物体、控制仪器并完成样品处理，系统随后独立验证其执行步骤和产出的观测证据。评估同时记录智能体完成了哪些步骤，以及这些行动是否产生了回答科学问题所需的测量结果。已验证的改进来自将“步骤完成”和“证据产出”分开衡量：这使部分得分相同但科学可用性不同的试验得以区分，也暴露出仅看流程完成率会掩盖的观测缺口。",
+            "takeaways": "在需要机器人操作仪器、处理样品并记录观测的实验室场景中，这类基准可用于检验智能体是否真正产出可回答科学问题的证据，而不仅是完成动作序列。应用前提是具备可复现的实验流程、功能性仪器接口、物理化学过程模型以及能够执行操作的机器人平台。当前结果限于模拟实验设定；距离真实实验室部署，还需要验证真实仪器误差、样品状态变化、安全约束和跨实验室复现性。合并多个智能体的成功案例能提高流程覆盖，但如何可靠地组合不同智能体的能力仍需进一步验证。"
+          }
+        },
+        "en": {
+          "title": "Measuring progress in embodied AI for autonomous scientific experimentation",
+          "summary": "Artificial intelligence advances scientific discovery along two disconnected tracks: computational AI scientists reasoning over literature and code, and self-driving laboratories built on bespoke automation. Can embodied agents execute a prescribed experiment and produce the evidence needed to answer its scientific question? Here we introduce LabAtlas, a physics-grounded benchmark of 45 reproducible simulated experiments across eight disciplines, pairing functional instruments, physical-chemical process models and diverse robots with independent verification. Evaluating eight frontier coding agents reveals a clear execution-evidence gap. The leading system completes 57.8% of protocols (26 of 45). On protocols requiring observations, 29.6% of trials meeting all object-handling and apparatus-control criteria lack at least one required observation. The gap persists in 20.0% of trials that also meet all applicable sample-processing criteria. Even trials with identical partial scores can differ in whether they yield the measurements needed to answer the scientific question. Pooling successes across all eight agents increases coverage from 26 to 29 protocols. Evaluating autonomous experimentation therefore requires tracking both the steps agents complete and the evidence their actions produce.",
+          "lede": "LabAtlas tests whether embodied agents can both complete experimental steps and produce the observational evidence needed to answer scientific questions across 45 reproducible simulated experiments.",
+          "tags": [
+            "embodied AI",
+            "autonomous scientific experimentation",
+            "robotics benchmark"
+          ],
+          "sections": {
+            "background": "Computational AI scientists are strong at reasoning over literature and code, while self-driving laboratories rely on automation tailored to specific tasks, leaving a gap between the two. The key question is whether embodied agents can follow a prescribed protocol, operate experimental apparatus, and produce observational evidence sufficient to answer a scientific question. Existing evaluations often check only whether task steps are completed, making it difficult to determine whether those steps actually yield scientifically usable measurements.",
+            "conclusion": "Across the 45 reproducible simulated experiments in LabAtlas, the leading coding agent completes 57.8% of protocols, or 26 of 45. On protocols requiring observations, 29.6% of trials that meet all object-handling and apparatus-control criteria lack at least one required observation; among trials that also meet all applicable sample-processing criteria, the gap remains in 20.0% of trials. Trials with identical partial scores can still differ in whether they produce the measurements needed to answer the scientific question. Pooling successes across all eight agents increases coverage from 26 to 29 protocols.",
+            "method": "LabAtlas takes 45 reproducible simulated experiments across eight disciplines as input scenarios, equipping each with functional instruments, physical-chemical process models, and diverse robots. Agents must follow a prescribed protocol to manipulate objects, control instruments, and process samples, after which the system independently verifies both the completed steps and the observational evidence produced. Evaluation records which steps agents complete and whether those actions yield the measurements needed to answer the scientific question. The validated improvement comes from separating step completion from evidence production: this distinguishes trials with identical partial scores but different scientific usability and exposes observation gaps that protocol completion rates alone would hide.",
+            "takeaways": "In laboratory settings where robots must operate instruments, process samples, and record observations, this benchmark can test whether agents produce evidence that answers scientific questions rather than merely completing action sequences. Application requires reproducible protocols, functional instrument interfaces, physical-chemical process models, and robot platforms capable of manipulation. The current results are limited to simulated experiments; deployment in real laboratories still requires validation of instrument error, sample-state changes, safety constraints, and cross-laboratory reproducibility. Pooling successful cases across agents increases protocol coverage, but reliably combining capabilities from different agents remains to be validated."
+          }
+        }
+      },
+      "id": "2612.35038",
+      "original_title": "Measuring progress in embodied AI for autonomous scientific experimentation",
+      "original_summary": "Artificial intelligence advances scientific discovery along two disconnected tracks: computational AI scientists reasoning over literature and code, and self-driving laboratories built on bespoke automation. Can embodied agents execute a prescribed experiment and produce the evidence needed to answer its scientific question? Here we introduce LabAtlas, a physics-grounded benchmark of 45 reproducible simulated experiments across eight disciplines, pairing functional instruments, physical-chemical process models and diverse robots with independent verification. Evaluating eight frontier coding agents reveals a clear execution-evidence gap. The leading system completes 57.8% of protocols (26 of 45). On protocols requiring observations, 29.6% of trials meeting all object-handling and apparatus-control criteria lack at least one required observation. The gap persists in 20.0% of trials that also meet all applicable sample-processing criteria. Even trials with identical partial scores can differ in whether they yield the measurements needed to answer the scientific question. Pooling successes across all eight agents increases coverage from 26 to 29 protocols. Evaluating autonomous experimentation therefore requires tracking both the steps agents complete and the evidence their actions produce.",
+      "url": "https://arxiv.org/abs/2612.35038v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-21T15:36:22+00:00",
+      "authors": [
+        "Yuming Fu",
+        "Yiming Luo",
+        "Lirong Zeng",
+        "Feifei Chen",
+        "Jiahao Tang",
+        "Yixuan Ye",
+        "Linjie Li",
+        "Yang Bai",
+        "Haochen Han",
+        "Wenci Xin",
+        "Xuehao Tian",
+        "Weijia Wu",
+        "Alex Jinpeng Wang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.35038v1",
+      "figure": null,
+      "attention": {
+        "hf_upvotes": 9,
+        "hf_comments": 1,
+        "github_stars": 47,
+        "github_url": "https://github.com/csu-jpg/labatlas"
+      },
+      "code_url": "https://github.com/CSU-JPG/LabAtlas.git",
+      "project_url": "https://csu-jpg.github.io/LabAtlas.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.35038"
+    },
+    {
+      "title": "Datum：一个简单却出人意料强大的原生机器人使用智能体基线",
+      "summary": "研究如何将开放权重的视觉语言模型后训练为原生机器人使用智能体（RUA），使其直接从图像、机器人状态和指令生成文本命令。PEAR 曾用在线强化学习（RL）在仿真中训练 27B 视觉语言模型，并展示了到真机的零样本迁移；但把同样方法用于 Qwen3.5-4B 和 LIBERO 时，模型在 1,952 次尝试中仅成功 4 次，少到无法完成一次策略更新。为缓解这一冷启动问题，作者提出 Datum：一种无需人类演示、也无需更强教师模型的监督微调（SFT）方法。Datum 利用仿真器状态生成脚本化演示，为推理和动作同时提供监督，并通过数据增强帮助智能体泛化到不同动作表示、从执行错误中恢复。仅靠 SFT，Datum-4B 就在 LIBERO 上追平 PEAR-27B（74.3% 对 74.4% 成功率），在该基准上的估计训练算力约为 PEAR 的 1/880。Datum-4B 还零样本迁移到真机，并基本保留通用能力。进一步在线 RL 将 LIBERO 成功率提升到 80.6%，增益最大的是组合熟悉技能的多阶段任务。结果表明，在线 RL 能提高从演示中学到的技能的可靠性，但仅靠任务奖励获取新技能仍然困难。",
+      "lede": "无需人类演示或更强教师模型，仅靠仿真器生成的脚本化演示做监督微调，4B 模型就在 LIBERO 上追平 27B 的 PEAR，算力约为其 1/880。",
+      "tags": [
+        "机器人操作",
+        "视觉语言模型",
+        "监督微调"
+      ],
+      "sections": {
+        "background": "原生机器人使用智能体希望视觉语言模型直接看图、读机器人状态、按指令输出文本命令，从而省去专门的动作头或复杂接口。在线强化学习是训练这类智能体的自然选择，但小模型在任务初期几乎无法成功，拿不到有效奖励信号，策略更新无从谈起。PEAR 在 27B 模型上可行，换成 Qwen3.5-4B 后在 LIBERO 上 1,952 次尝试只成功 4 次，暴露出明显的冷启动难题。",
+        "conclusion": "Datum-4B 仅用监督微调就在 LIBERO 上达到 74.3% 成功率，与 PEAR-27B 的 74.4% 基本持平，而估计训练算力约为后者的 1/880。它还能零样本迁移到真机，并大体保留原有通用能力。在此基础上继续在线 RL，LIBERO 成功率升至 80.6%，提升主要来自把已熟悉技能组合起来的多阶段任务。作者据此指出，在线 RL 擅长提升已有技能的可靠性，但仅凭任务奖励学会全新技能仍很困难。",
+        "method": "输入是仿真器中的图像、机器人状态和任务指令，输出是文本形式的动作命令。Datum 不依赖人类演示或更强教师模型，而是用仿真器状态生成脚本化演示，为推理过程和动作同时提供监督。随后对这些演示做增强，使智能体适应不同动作表示，并学会从执行错误中恢复。已验证的改进来自这套监督数据：仅 SFT 就让 4B 模型追平 27B 的 PEAR，并支持后续在线 RL 继续提升。",
+        "takeaways": "若要在真实机器人上部署原生机器人使用智能体，Datum 提供了一条低成本路径：只需仿真器能提供状态和脚本化演示，不必先收集人类遥操作数据。它适合先做仿真预训练、再零样本上真机的场景，例如桌面操作或组合已知技能的多阶段任务。但真机验证目前只覆盖零样本迁移，尚缺长期运行、分布外物体和真实执行错误恢复的系统评估。此外，仅靠任务奖励学习全新技能仍未被证明可行，实际部署前需要确认目标技能是否已在演示覆盖范围内。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Datum：一个简单却出人意料强大的原生机器人使用智能体基线",
+          "summary": "研究如何将开放权重的视觉语言模型后训练为原生机器人使用智能体（RUA），使其直接从图像、机器人状态和指令生成文本命令。PEAR 曾用在线强化学习（RL）在仿真中训练 27B 视觉语言模型，并展示了到真机的零样本迁移；但把同样方法用于 Qwen3.5-4B 和 LIBERO 时，模型在 1,952 次尝试中仅成功 4 次，少到无法完成一次策略更新。为缓解这一冷启动问题，作者提出 Datum：一种无需人类演示、也无需更强教师模型的监督微调（SFT）方法。Datum 利用仿真器状态生成脚本化演示，为推理和动作同时提供监督，并通过数据增强帮助智能体泛化到不同动作表示、从执行错误中恢复。仅靠 SFT，Datum-4B 就在 LIBERO 上追平 PEAR-27B（74.3% 对 74.4% 成功率），在该基准上的估计训练算力约为 PEAR 的 1/880。Datum-4B 还零样本迁移到真机，并基本保留通用能力。进一步在线 RL 将 LIBERO 成功率提升到 80.6%，增益最大的是组合熟悉技能的多阶段任务。结果表明，在线 RL 能提高从演示中学到的技能的可靠性，但仅靠任务奖励获取新技能仍然困难。",
+          "lede": "无需人类演示或更强教师模型，仅靠仿真器生成的脚本化演示做监督微调，4B 模型就在 LIBERO 上追平 27B 的 PEAR，算力约为其 1/880。",
+          "tags": [
+            "机器人操作",
+            "视觉语言模型",
+            "监督微调"
+          ],
+          "sections": {
+            "background": "原生机器人使用智能体希望视觉语言模型直接看图、读机器人状态、按指令输出文本命令，从而省去专门的动作头或复杂接口。在线强化学习是训练这类智能体的自然选择，但小模型在任务初期几乎无法成功，拿不到有效奖励信号，策略更新无从谈起。PEAR 在 27B 模型上可行，换成 Qwen3.5-4B 后在 LIBERO 上 1,952 次尝试只成功 4 次，暴露出明显的冷启动难题。",
+            "conclusion": "Datum-4B 仅用监督微调就在 LIBERO 上达到 74.3% 成功率，与 PEAR-27B 的 74.4% 基本持平，而估计训练算力约为后者的 1/880。它还能零样本迁移到真机，并大体保留原有通用能力。在此基础上继续在线 RL，LIBERO 成功率升至 80.6%，提升主要来自把已熟悉技能组合起来的多阶段任务。作者据此指出，在线 RL 擅长提升已有技能的可靠性，但仅凭任务奖励学会全新技能仍很困难。",
+            "method": "输入是仿真器中的图像、机器人状态和任务指令，输出是文本形式的动作命令。Datum 不依赖人类演示或更强教师模型，而是用仿真器状态生成脚本化演示，为推理过程和动作同时提供监督。随后对这些演示做增强，使智能体适应不同动作表示，并学会从执行错误中恢复。已验证的改进来自这套监督数据：仅 SFT 就让 4B 模型追平 27B 的 PEAR，并支持后续在线 RL 继续提升。",
+            "takeaways": "若要在真实机器人上部署原生机器人使用智能体，Datum 提供了一条低成本路径：只需仿真器能提供状态和脚本化演示，不必先收集人类遥操作数据。它适合先做仿真预训练、再零样本上真机的场景，例如桌面操作或组合已知技能的多阶段任务。但真机验证目前只覆盖零样本迁移，尚缺长期运行、分布外物体和真实执行错误恢复的系统评估。此外，仅靠任务奖励学习全新技能仍未被证明可行，实际部署前需要确认目标技能是否已在演示覆盖范围内。"
+          }
+        },
+        "en": {
+          "title": "Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents",
+          "summary": "This work studies how to post-train open-weight vision-language models as native robot-use agents (RUAs) that generate text commands directly from images, robot state, and instructions. PEAR trained a 27B vision-language model with online reinforcement learning (RL) in simulation and demonstrated zero-shot transfer to real robots. However, applying the same approach to Qwen3.5-4B on LIBERO yielded only 4 successes in 1,952 attempts, too few for a single policy update. To address this cold-start problem, the authors introduce Datum, a simple supervised fine-tuning (SFT) approach that requires neither human demonstrations nor a stronger teacher model. Datum uses simulator state to generate scripted demonstrations that supervise both reasoning and actions, and augments them so the agent generalizes across action representations and recovers from execution errors. Surprisingly, SFT alone enabled Datum-4B to match PEAR-27B on LIBERO (74.3% vs. 74.4% success) using about 1/880 of PEAR's estimated training compute on this benchmark. Datum-4B also transferred zero-shot to a real robot while largely retaining its general capabilities. Further online RL raised LIBERO success to 80.6%, with the largest gains on multi-stage tasks that combined familiar skills. The findings suggest that online RL can improve the reliability of skills learned from demonstrations, while acquiring new skills from task rewards alone remains challenging.",
+          "lede": "With no human demonstrations or stronger teacher model, supervised fine-tuning on simulator-generated scripted demonstrations lets a 4B model match the 27B PEAR on LIBERO at roughly 1/880 of its compute.",
+          "tags": [
+            "robot manipulation",
+            "vision-language models",
+            "supervised fine-tuning"
+          ],
+          "sections": {
+            "background": "Native robot-use agents aim to have vision-language models read images and robot state and emit text commands directly from instructions, avoiding dedicated action heads or complex interfaces. Online reinforcement learning is a natural way to train such agents, but small models rarely succeed early in training, so they receive little useful reward signal and no policy update can proceed. PEAR worked for a 27B model, yet Qwen3.5-4B succeeded only 4 times in 1,952 attempts on LIBERO, exposing a clear cold-start problem.",
+            "conclusion": "With supervised fine-tuning alone, Datum-4B reaches 74.3% success on LIBERO, essentially matching PEAR-27B's 74.4%, at roughly 1/880 of PEAR's estimated training compute. It also transfers zero-shot to a real robot while largely preserving general capabilities. Adding online RL raises LIBERO success to 80.6%, with the largest gains on multi-stage tasks that combine familiar skills. The authors conclude that online RL improves the reliability of demonstrated skills, whereas learning entirely new skills from task rewards alone remains difficult.",
+            "method": "The input is images, robot state, and task instructions from the simulator, and the output is a text action command. Datum needs neither human demonstrations nor a stronger teacher model; instead it uses simulator state to generate scripted demonstrations that supervise both reasoning and actions. These demonstrations are then augmented so the agent generalizes across action representations and learns to recover from execution errors. The verified gains come from this supervision data: SFT alone lets the 4B model match the 27B PEAR and supports further improvement with online RL.",
+            "takeaways": "For deploying native robot-use agents on real hardware, Datum offers a low-cost path: it only requires a simulator that can provide state and scripted demonstrations, not prior human teleoperation data. It suits simulation pretraining followed by zero-shot real-robot deployment, for example tabletop manipulation or multi-stage tasks that combine known skills. However, real-robot validation currently covers only zero-shot transfer, and systematic evaluation of long-horizon operation, out-of-distribution objects, and recovery from real execution errors is still missing. Moreover, learning entirely new skills from task rewards alone has not been shown feasible, so deployment requires confirming that target skills fall within the demonstrated coverage."
+          }
+        }
+      },
+      "id": "2612.35146",
+      "original_title": "Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents",
+      "original_summary": "We study how to post-train open-weight vision-language models as native robot-use agents (RUAs) that generate text commands directly from images, robot state, and instructions. PEAR trained a 27B vision-language model using online reinforcement learning (RL) in simulation and demonstrated zero-shot transfer to real robots. However, when we applied the same approach to Qwen3.5-4B on LIBERO, the model succeeded in only 4 of 1,952 attempts, too few for a single policy update. To address this cold-start problem, we introduce Datum, a simple approach to supervised fine-tuning (SFT) that requires neither human demonstrations nor a stronger teacher model. Datum uses simulator state to generate scripted demonstrations that provide supervision for both reasoning and actions. We augment these demonstrations to help the agent generalize across action representations and recover from execution errors. Surprisingly, SFT alone enabled Datum-4B to match PEAR-27B on LIBERO (74.3% vs. 74.4% success) using about 1/880 of PEAR's estimated training compute on this benchmark. Datum-4B also transferred zero-shot to a real robot while largely retaining its general capabilities. Further online RL raised LIBERO success to 80.6%, with the largest gains on multi-stage tasks that combined familiar skills. Our findings suggest that online RL can improve the reliability of skills learned from demonstrations, while acquiring new skills from task rewards alone remains challenging.",
+      "url": "https://arxiv.org/abs/2612.35146v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-21T16:30:59+00:00",
+      "authors": [
+        "Chubin Zhang",
+        "Zhibin Wang",
+        "He Zhu",
+        "Xingrui Yu",
+        "Yikai Zhao",
+        "Yuhan Chen",
+        "Bo An",
+        "Lingkai Kong"
+      ],
+      "score": 4,
+      "versioned_id": "2612.35146v1",
+      "figure": {
+        "path": "./data/2026-12-24/figures/2612.35146.webp",
+        "caption": "Figure 3: Augmenting scripted demonstrations. (a) A script uses simulator measurements to fill a reasoning template and generate a command. (b) We vary the action representation to show how different commands can express the same physical movement. (c) We perturb scripted actions to show how to recognize and correct errors such as a missed grasp. Appendix B.4 gives the templates and full commands. Offsets are in cm. For width, +1 opens the gripper and 0 means no change."
+      },
+      "attention": {
+        "hf_upvotes": 15,
+        "hf_comments": 1,
+        "github_stars": 27,
+        "github_url": "https://github.com/bennidict23/datum-4b"
+      },
+      "code_url": "https://github.com/bennidict23/Datum-4B",
+      "project_url": "https://bennidict23.github.io/Datum-4B/",
+      "pdf_url": "https://arxiv.org/pdf/2612.35146"
+    }
+  ]
+}

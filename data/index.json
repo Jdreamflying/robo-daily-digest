@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-24",
+      "papers": {
+        "path": "./data/2026-12-24/papers.json",
+        "count": 8,
+        "total_scanned": 121,
+        "lead": "按 SIMON 的指令行动：面向人形机器人的智能体式自改进运动合成"
+      },
+      "news": {
+        "path": "./data/2026-12-24/news.json",
+        "count": 8,
+        "total_scanned": 332,
+        "lead": "Lucid 工厂同时生产豪华电动车和无人出租车，首批商用无人出租车已发往加州"
+      },
+      "infographic": "./data/2026-12-24/infographic.png",
+      "infographic_en": "./data/2026-12-24/infographic.en.png"
+    },
+    {
       "date": "2026-12-23",
       "papers": {
         "path": "./data/2026-12-23/papers.json",
