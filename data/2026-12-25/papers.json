@@ -1,0 +1,630 @@
+{
+  "date": "2026-12-25",
+  "total_scanned": 100,
+  "total_new": 100,
+  "total_unique": 100,
+  "paper_target_date": "2026-12-22",
+  "paper_source_date": "2026-12-22",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "scored_count": 100,
+  "qualified_count": 100,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Roll-JEPA：压缩世界而不丢失控制",
+      "summary": "Roll-JEPA 是一种用于机器人操作的联合嵌入预测架构，通过未来预测与动作监督两个互补目标，在端到端训练中压缩表征、抑制任务无关变化，同时保留控制所需信息。在五个仿真基准和两个真实任务上，20M 参数的推理模型在 LIBERO 的 40 个任务上达到 96.7% 成功率，在 DexJoCo 上达到 64.3%，在 RoboTwin 2.0 上达到 86.3%/83.7%；未来预测使特征协方差的有效秩降低 79%，成功率提升 4.17 个百分点。",
+      "lede": "Roll-JEPA 用未来预测压缩世界表征，用动作监督守住控制信息，在 LIBERO 等基准上以 20M 参数模型取得 96.7% 成功率。",
+      "tags": [
+        "机器人操作",
+        "表征学习",
+        "联合嵌入预测架构"
+      ],
+      "sections": {
+        "background": "机器人操作策略需要从高维观测中提取紧凑表征：既要抑制与任务无关的外观变化，又要保留对控制至关重要的信息。现有联合嵌入预测方法通常依赖独立目标网络或显式防坍缩正则，训练流程较复杂，且难以保证压缩后的表征仍适合控制。",
+        "conclusion": "在五个仿真基准和两个真实任务上，Roll-JEPA 以 20M 参数的推理模型取得有竞争力的结果：在单张 RTX 5090 上训练两小时后，LIBERO 的 40 个任务成功率为 96.7%；DexJoCo 为 64.3%，RoboTwin 2.0 为 86.3%/83.7%。在 LIBERO 上，未来预测将特征协方差的有效秩降低 79%，同时使成功率提升 4.17 个百分点；仅使用 384 个主成分中的前 32 个，策略在 120 次试验中成功 113 次。这些结果支持小规模机器人策略可以借助紧凑的世界表征取得有竞争力的性能，但结论限于材料报告的设定。",
+        "method": "输入是机器人观测与短段专家动作。Roll-JEPA 将未来潜变量的预测分解为若干连续更新，每一步都以一小段专家动作作为条件，从而逐步推进对未来的预测。训练同时优化两个互补目标：未来预测通过抑制不可预测的变化来促进表征紧凑，动作监督则保留控制相关信息并抵消表征坍缩，因此无需独立目标网络或显式防坍缩正则即可端到端训练。作者还给出了常数编码器次优的条件，并对由外观变化引起的特征方差比例给出界。已验证的改进来自未来预测：在 LIBERO 上它降低了特征协方差的有效秩并提升了成功率。",
+        "takeaways": "若要在机械臂抓取、装配或双臂操作等场景部署，需要具备可采集专家动作示范的数据条件，以及能运行 20M 参数策略的推理硬件；材料中的仿真结果提示这种紧凑表征可能降低策略规模。真实任务结果仅覆盖两个任务，距离通用真机部署仍需在更多物体、光照与传感器条件下验证鲁棒性。仅保留前 32 个主成分仍能成功 113/120 次，说明表征压缩有潜力降低计算与存储开销，但该结论来自 LIBERO 设定，迁移到其他平台前需重新验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Roll-JEPA：压缩世界而不丢失控制",
+          "summary": "Roll-JEPA 是一种用于机器人操作的联合嵌入预测架构，通过未来预测与动作监督两个互补目标，在端到端训练中压缩表征、抑制任务无关变化，同时保留控制所需信息。在五个仿真基准和两个真实任务上，20M 参数的推理模型在 LIBERO 的 40 个任务上达到 96.7% 成功率，在 DexJoCo 上达到 64.3%，在 RoboTwin 2.0 上达到 86.3%/83.7%；未来预测使特征协方差的有效秩降低 79%，成功率提升 4.17 个百分点。",
+          "lede": "Roll-JEPA 用未来预测压缩世界表征，用动作监督守住控制信息，在 LIBERO 等基准上以 20M 参数模型取得 96.7% 成功率。",
+          "tags": [
+            "机器人操作",
+            "表征学习",
+            "联合嵌入预测架构"
+          ],
+          "sections": {
+            "background": "机器人操作策略需要从高维观测中提取紧凑表征：既要抑制与任务无关的外观变化，又要保留对控制至关重要的信息。现有联合嵌入预测方法通常依赖独立目标网络或显式防坍缩正则，训练流程较复杂，且难以保证压缩后的表征仍适合控制。",
+            "conclusion": "在五个仿真基准和两个真实任务上，Roll-JEPA 以 20M 参数的推理模型取得有竞争力的结果：在单张 RTX 5090 上训练两小时后，LIBERO 的 40 个任务成功率为 96.7%；DexJoCo 为 64.3%，RoboTwin 2.0 为 86.3%/83.7%。在 LIBERO 上，未来预测将特征协方差的有效秩降低 79%，同时使成功率提升 4.17 个百分点；仅使用 384 个主成分中的前 32 个，策略在 120 次试验中成功 113 次。这些结果支持小规模机器人策略可以借助紧凑的世界表征取得有竞争力的性能，但结论限于材料报告的设定。",
+            "method": "输入是机器人观测与短段专家动作。Roll-JEPA 将未来潜变量的预测分解为若干连续更新，每一步都以一小段专家动作作为条件，从而逐步推进对未来的预测。训练同时优化两个互补目标：未来预测通过抑制不可预测的变化来促进表征紧凑，动作监督则保留控制相关信息并抵消表征坍缩，因此无需独立目标网络或显式防坍缩正则即可端到端训练。作者还给出了常数编码器次优的条件，并对由外观变化引起的特征方差比例给出界。已验证的改进来自未来预测：在 LIBERO 上它降低了特征协方差的有效秩并提升了成功率。",
+            "takeaways": "若要在机械臂抓取、装配或双臂操作等场景部署，需要具备可采集专家动作示范的数据条件，以及能运行 20M 参数策略的推理硬件；材料中的仿真结果提示这种紧凑表征可能降低策略规模。真实任务结果仅覆盖两个任务，距离通用真机部署仍需在更多物体、光照与传感器条件下验证鲁棒性。仅保留前 32 个主成分仍能成功 113/120 次，说明表征压缩有潜力降低计算与存储开销，但该结论来自 LIBERO 设定，迁移到其他平台前需重新验证。"
+          }
+        },
+        "en": {
+          "title": "Roll-JEPA: Compressing the World Without Losing Control",
+          "summary": "Roll-JEPA is a joint-embedding predictive architecture for robot manipulation that compresses representations through two complementary objectives: future prediction suppresses task-irrelevant variation, while action supervision preserves control-relevant information. Trained end-to-end without separate target networks or explicit anti-collapse regularization, a 20M-parameter inference model reaches 96.7% success across 40 LIBERO tasks, 64.3% on DexJoCo, and 86.3%/83.7% on RoboTwin 2.0; future prediction reduces the effective rank of the feature covariance by 79% while improving success by 4.17 percentage points.",
+          "lede": "Roll-JEPA compresses world representations through future prediction while action supervision preserves control information, reaching 96.7% success on LIBERO with a 20M-parameter model.",
+          "tags": [
+            "robot manipulation",
+            "representation learning",
+            "joint-embedding predictive architecture"
+          ],
+          "sections": {
+            "background": "Robot manipulation policies must extract compact representations from high-dimensional observations, suppressing task-irrelevant appearance variation while preserving information essential for control. Existing joint-embedding predictive methods typically rely on separate target networks or explicit anti-collapse regularization, complicating training and offering limited assurance that compressed representations remain suitable for control.",
+            "conclusion": "Across five simulation benchmarks and two real-world tasks, Roll-JEPA achieves competitive results with a 20M-parameter inference model: after two hours of training on one RTX 5090, it reaches 96.7% success across 40 LIBERO tasks, 64.3% on DexJoCo, and 86.3%/83.7% on RoboTwin 2.0. On LIBERO, future prediction reduces the effective rank of the feature covariance by 79% while improving success by 4.17 percentage points; using only the top 32 of 384 principal components, the policy succeeds in 113 of 120 trials. These findings suggest that small robot policies can achieve competitive performance with compact world representations, though the conclusions are limited to the reported settings.",
+            "method": "The input consists of robot observations and short blocks of expert actions. Roll-JEPA factorizes future latent prediction into successive updates, each conditioned on a short block of expert actions, so the prediction advances step by step. Training jointly optimizes two complementary objectives: future prediction promotes compactness by suppressing unpredictable variation, while action supervision preserves control-relevant information and counteracts representation collapse, enabling end-to-end training without separate target networks or explicit anti-collapse regularization. The authors establish conditions under which a constant encoder is suboptimal and bound the fraction of feature variance attributable to appearance changes. The validated improvement comes from future prediction, which lowers the effective rank of the feature covariance and raises success on LIBERO.",
+            "takeaways": "Deployment in scenarios such as robotic grasping, assembly, or bimanual manipulation would require expert action demonstrations and inference hardware capable of running a 20M-parameter policy; the simulation results suggest that compact representations may reduce policy size. Real-world results cover only two tasks, so general deployment still requires validation of robustness across more objects, lighting conditions, and sensors. Retaining only the top 32 principal components still yields 113/120 successes, indicating potential compute and storage savings, but this result comes from the LIBERO setting and must be re-verified before transfer to other platforms."
+          }
+        }
+      },
+      "id": "2612.37438",
+      "original_title": "Roll-JEPA: Compressing the World Without Losing Control",
+      "original_summary": "Learning compact representations for robot manipulation requires suppressing task-irrelevant variation while preserving information essential for control. We introduce Roll-JEPA, a simple and efficient Joint-Embedding Predictive Architecture for implicit representation compression. Roll-JEPA jointly optimizes two complementary objectives. Future prediction encourages compactness by suppressing unpredictable variations, while action supervision preserves control-relevant information and counteracts representation collapse. This design enables end-to-end training without separate target networks or explicit anti-collapse regularization. Roll-JEPA factorizes future latent prediction into successive updates conditioned on short blocks of expert actions. We establish conditions under which a constant encoder is suboptimal and bound the fraction of feature variance attributable to appearance changes. We evaluate Roll-JEPA on five simulation benchmarks and two real-world tasks. With 20M parameters at inference, Roll-JEPA achieves 96.7\\% success across 40 LIBERO tasks after two hours of training on one RTX~5090. It also achieves 64.3\\% on DexJoCo and 86.3\\%/83.7\\% on RoboTwin~2.0. On LIBERO, future prediction reduces the effective rank of the feature covariance by 79\\% while improving success by 4.17 percentage points. Using only the top 32 of 384 principal components, the policy succeeds in 113 of 120 trials. These findings suggest that small robot policies can achieve competitive performance with compact representations of the world. Homepage: \\href{https://teee000.github.io/Roll-JEPA/}{https://teee000.github.io/Roll-JEPA/} \\quad Code: \\href{https://github.com/teee000/Roll-JEPA/}{https://github.com/teee000/Roll-JEPA}",
+      "url": "https://arxiv.org/abs/2612.37438v2",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-22T16:38:50+00:00",
+      "authors": [
+        "Fan Yang",
+        "Yuting Su",
+        "Yuncheng You",
+        "Zesen Gan",
+        "Fugui Fan",
+        "Ningyuan Zhao",
+        "Xiaobo Wang",
+        "Peiguang Jing"
+      ],
+      "score": 5,
+      "versioned_id": "2612.37438v2",
+      "figure": {
+        "path": "./data/2026-12-25/figures/2612.37438.webp",
+        "caption": "Figure 3: Real-world precision manipulation with Roll-JEPA. (a) The robot grasps a Lightning plug, aligns it with the port, and inserts it. (b) The robot picks up a 9 mm wooden cube and stacks it on a second cube. Each sequence proceeds from left to right."
+      },
+      "attention": {
+        "github_stars": 628,
+        "github_url": "https://github.com/teee000/roll-jepa"
+      },
+      "code_url": "https://github.com/teee000/Roll-JEPA/",
+      "project_url": "https://teee000.github.io/Roll-JEPA/",
+      "pdf_url": "https://arxiv.org/pdf/2612.37438"
+    },
+    {
+      "title": "面向耦合运动与水流扰动的水下机器人水动力感知仿真到现实直接推进器控制",
+      "summary": "直接推进器策略将反馈直接映射为执行器指令，因此在物理部署时对水动力失配、执行器动力学和部分可观测的水流扰动十分敏感。本文提出一种用于六自由度水下轨迹跟踪的仿真到现实直接推进器策略。该策略以近期状态—动作历史为条件，并采用基于计算流体力学的相对流模型、实测执行器动力学、渐进式动力学随机化和时间指令正则化进行训练。我们在配备八个推进器的实体水下机器人上，于八种留出条件（两种轨迹、两种参考速度和两种水流设置）下评估该策略。在这些条件下，该策略相对于调参后的固定增益比例—积分—微分（PID）基线，将位置均方根误差降低了24.1%至57.4%。每一组轨迹—水流组合在0.25 m/s下的绝对误差降幅都大于0.10 m/s。在记录的物理消融实验中，移除时间历史或动力学随机化会降低高需求条件下的完成率，而移除指令正则化会增加时间指令变化。这些结果表明，单一学习策略能够在耦合运动与空间非均匀水流下实现直接推进器的仿真到现实跟踪。",
+      "lede": "一项面向六自由度水下轨迹跟踪的研究，用单一学习策略直接输出推进器指令，并在八推进器实体平台上验证了其在耦合运动与空间非均匀水流下的跟踪表现。",
+      "tags": [
+        "水下机器人",
+        "仿真到现实",
+        "直接推进器控制"
+      ],
+      "sections": {
+        "background": "水下机器人直接由推进器指令控制时，策略需要把传感器反馈直接转换为各推进器的推力命令。这类方法部署到真实平台时，容易受到水动力模型误差、推进器响应延迟以及难以完整观测的水流扰动影响，导致跟踪性能下降。现有固定增益控制器虽然易于调参，但在运动与水流耦合、空间非均匀流场中往往难以兼顾不同速度和轨迹条件。",
+        "conclusion": "在八种留出测试条件下，所提出的单一学习策略相对于调参后的固定增益PID基线，将位置均方根误差降低了24.1%至57.4%。所有轨迹—水流组合在0.25 m/s参考速度下的绝对误差降幅均大于0.10 m/s。物理消融显示，移除时间历史或动力学随机化会降低高需求条件下的任务完成率，移除指令正则化则会增大时间指令变化。上述结论限于材料报告的八推进器实体平台、两种轨迹、两种参考速度和两种水流设置。",
+        "method": "策略的输入是近期状态与动作历史，输出是直接发送给推进器的指令。训练中使用基于计算流体力学的相对流模型来描述机器人运动与水流之间的耦合，并引入实测执行器动力学、渐进式动力学随机化和时间指令正则化。相对流模型与执行器动力学用于缩小仿真和真实平台之间的差异，渐进式随机化逐步扩大训练中的动力学变化范围，时间指令正则化则抑制指令在时间上的剧烈波动。消融结果表明，时间历史和动力学随机化对高需求条件下的完成率有贡献，而指令正则化主要降低时间指令变化；这些改进来自训练设计，并非与旧方法的直接对照结论。",
+        "takeaways": "该策略可设想用于需要六自由度轨迹跟踪的水下巡检、采样或作业机器人，尤其是运动与水流耦合明显、流场空间不均匀的场景。部署需要具备八个推进器的实体平台、可记录状态与动作历史的传感与控制系统，以及能够反映执行器响应和水流条件的训练数据或模型。当前结果已在八种留出条件下与调参后的PID基线比较，但距离更广泛的真机部署仍需验证不同机器人构型、未知流场、传感器噪声和长期运行条件下的泛化能力。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "面向耦合运动与水流扰动的水下机器人水动力感知仿真到现实直接推进器控制",
+          "summary": "直接推进器策略将反馈直接映射为执行器指令，因此在物理部署时对水动力失配、执行器动力学和部分可观测的水流扰动十分敏感。本文提出一种用于六自由度水下轨迹跟踪的仿真到现实直接推进器策略。该策略以近期状态—动作历史为条件，并采用基于计算流体力学的相对流模型、实测执行器动力学、渐进式动力学随机化和时间指令正则化进行训练。我们在配备八个推进器的实体水下机器人上，于八种留出条件（两种轨迹、两种参考速度和两种水流设置）下评估该策略。在这些条件下，该策略相对于调参后的固定增益比例—积分—微分（PID）基线，将位置均方根误差降低了24.1%至57.4%。每一组轨迹—水流组合在0.25 m/s下的绝对误差降幅都大于0.10 m/s。在记录的物理消融实验中，移除时间历史或动力学随机化会降低高需求条件下的完成率，而移除指令正则化会增加时间指令变化。这些结果表明，单一学习策略能够在耦合运动与空间非均匀水流下实现直接推进器的仿真到现实跟踪。",
+          "lede": "一项面向六自由度水下轨迹跟踪的研究，用单一学习策略直接输出推进器指令，并在八推进器实体平台上验证了其在耦合运动与空间非均匀水流下的跟踪表现。",
+          "tags": [
+            "水下机器人",
+            "仿真到现实",
+            "直接推进器控制"
+          ],
+          "sections": {
+            "background": "水下机器人直接由推进器指令控制时，策略需要把传感器反馈直接转换为各推进器的推力命令。这类方法部署到真实平台时，容易受到水动力模型误差、推进器响应延迟以及难以完整观测的水流扰动影响，导致跟踪性能下降。现有固定增益控制器虽然易于调参，但在运动与水流耦合、空间非均匀流场中往往难以兼顾不同速度和轨迹条件。",
+            "conclusion": "在八种留出测试条件下，所提出的单一学习策略相对于调参后的固定增益PID基线，将位置均方根误差降低了24.1%至57.4%。所有轨迹—水流组合在0.25 m/s参考速度下的绝对误差降幅均大于0.10 m/s。物理消融显示，移除时间历史或动力学随机化会降低高需求条件下的任务完成率，移除指令正则化则会增大时间指令变化。上述结论限于材料报告的八推进器实体平台、两种轨迹、两种参考速度和两种水流设置。",
+            "method": "策略的输入是近期状态与动作历史，输出是直接发送给推进器的指令。训练中使用基于计算流体力学的相对流模型来描述机器人运动与水流之间的耦合，并引入实测执行器动力学、渐进式动力学随机化和时间指令正则化。相对流模型与执行器动力学用于缩小仿真和真实平台之间的差异，渐进式随机化逐步扩大训练中的动力学变化范围，时间指令正则化则抑制指令在时间上的剧烈波动。消融结果表明，时间历史和动力学随机化对高需求条件下的完成率有贡献，而指令正则化主要降低时间指令变化；这些改进来自训练设计，并非与旧方法的直接对照结论。",
+            "takeaways": "该策略可设想用于需要六自由度轨迹跟踪的水下巡检、采样或作业机器人，尤其是运动与水流耦合明显、流场空间不均匀的场景。部署需要具备八个推进器的实体平台、可记录状态与动作历史的传感与控制系统，以及能够反映执行器响应和水流条件的训练数据或模型。当前结果已在八种留出条件下与调参后的PID基线比较，但距离更广泛的真机部署仍需验证不同机器人构型、未知流场、传感器噪声和长期运行条件下的泛化能力。"
+          }
+        },
+        "en": {
+          "title": "Hydrodynamics-Aware Sim-to-Real Direct-Thruster Control for Underwater Robots under Coupled Motion and Flow Disturbances",
+          "summary": "Direct-thruster policies map feedback directly to actuator commands, making physical deployment sensitive to hydrodynamic mismatch, actuator dynamics, and partially observed flow disturbances. We present a sim-to-real direct-thruster policy for six-degree-of-freedom (6-DoF) underwater trajectory tracking. The policy conditions on recent state-action history and is trained with a computational-fluid-dynamics-informed relative-flow model, measured actuator dynamics, progressive dynamics randomization, and temporal command regularization. We evaluate the policy on a physical eight-thruster vehicle in eight held-out conditions comprising two trajectories, two reference speeds, and two flow settings. Across these conditions, the policy reduced position root-mean-square error by 24.1-57.4% relative to a tuned fixed-gain proportional-integral-derivative (PID) baseline. Every trajectory-flow pair showed a larger absolute reduction at 0.25 m/s than at 0.10 m/s. In the recorded physical ablations, removing temporal history or dynamics randomization reduced completion in high-demand conditions, whereas removing command regularization increased temporal command variation. These results demonstrate direct-thruster sim-to-real tracking across coupled motion and spatially nonuniform flow using a single learned policy.",
+          "lede": "A study on 6-DoF underwater trajectory tracking uses a single learned policy to output thruster commands directly and validates it on an eight-thruster physical platform under coupled motion and spatially nonuniform flow.",
+          "tags": [
+            "Underwater Robotics",
+            "Sim-to-Real",
+            "Direct-Thruster Control"
+          ],
+          "sections": {
+            "background": "When underwater robots are controlled directly through thruster commands, a policy must convert sensor feedback into thrust commands for each thruster. Deploying such policies on physical platforms is sensitive to hydrodynamic model error, actuator response delay, and flow disturbances that cannot be fully observed. Fixed-gain controllers are easy to tune, but they often struggle to handle coupled motion and spatially nonuniform flow across different speeds and trajectories.",
+            "conclusion": "Across eight held-out conditions, the single learned policy reduced position root-mean-square error by 24.1-57.4% relative to a tuned fixed-gain PID baseline. Every trajectory-flow pair showed a larger absolute error reduction at 0.25 m/s than at 0.10 m/s. Physical ablations showed that removing temporal history or dynamics randomization reduced task completion in high-demand conditions, while removing command regularization increased temporal command variation. These conclusions are limited to the reported eight-thruster physical platform, two trajectories, two reference speeds, and two flow settings.",
+            "method": "The policy takes recent state-action history as input and outputs commands sent directly to the thrusters. Training uses a computational-fluid-dynamics-informed relative-flow model to represent coupling between robot motion and flow, together with measured actuator dynamics, progressive dynamics randomization, and temporal command regularization. The relative-flow model and actuator dynamics reduce the gap between simulation and the physical platform, progressive randomization gradually broadens the range of dynamics seen during training, and temporal command regularization suppresses rapid command fluctuations. Ablations indicate that temporal history and dynamics randomization contribute to completion in high-demand conditions, while command regularization mainly reduces temporal command variation; these improvements come from the training design rather than a direct comparison with an older method.",
+            "takeaways": "The policy is a candidate for underwater inspection, sampling, or manipulation robots that require 6-DoF trajectory tracking, especially where motion-flow coupling and spatially nonuniform flow are significant. Deployment requires an eight-thruster physical platform, sensing and control systems that record state-action history, and training data or models that capture actuator response and flow conditions. The reported results compare the policy with a tuned PID baseline across eight held-out conditions, but broader physical deployment still requires validation of generalization across robot configurations, unknown flow fields, sensor noise, and long-term operation."
+          }
+        }
+      },
+      "id": "2612.36147",
+      "original_title": "Hydrodynamics-Aware Sim-to-Real Direct-Thruster Control for Underwater Robots under Coupled Motion and Flow Disturbances",
+      "original_summary": "Direct-thruster policies map feedback directly to actuator commands, making physical deployment sensitive to hydrodynamic mismatch, actuator dynamics, and partially observed flow disturbances. We present a sim-to-real direct-thruster policy for six-degree-of-freedom (6-DoF) underwater trajectory tracking. The policy conditions on recent state--action history and is trained with a computational-fluid-dynamics-informed relative-flow model, measured actuator dynamics, progressive dynamics randomization, and temporal command regularization. We evaluate the policy on a physical eight-thruster vehicle in eight held-out conditions comprising two trajectories, two reference speeds, and two flow settings. Across these conditions, the policy reduced position root-mean-square error by 24.1--57.4\\% relative to a tuned fixed-gain proportional--integral--derivative (PID) baseline. Every trajectory--flow pair showed a larger absolute reduction at 0.25m/s than at 0.10m/s. In the recorded physical ablations, removing temporal history or dynamics randomization reduced completion in high-demand conditions, whereas removing command regularization increased temporal command variation. These results demonstrate direct-thruster sim-to-real tracking across coupled motion and spatially nonuniform flow using a single learned policy.",
+      "url": "https://arxiv.org/abs/2612.36147v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-22T02:33:32+00:00",
+      "authors": [
+        "Jining Yang",
+        "Likang Song",
+        "Haodong Lu",
+        "Hang Xu",
+        "Yanhe Tang",
+        "Dixia Fan"
+      ],
+      "score": 5,
+      "versioned_id": "2612.36147v1",
+      "figure": {
+        "path": "./data/2026-12-25/figures/2612.36147.webp",
+        "caption": "Fig. 5: Tracking RMSE and completion for PID, Full Policy, and the five learned ablations in the available physical trials. Each controller–condition cell contains one deployment. Failed trials are marked and excluded from completed-trial RMSE comparisons."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.36147"
+    },
+    {
+      "title": "为 TinyDog 打造的 BARK：用于运动与恢复的运动学本能",
+      "summary": "本文提出 BARK（用于关节运动学的 Barlow 对齐与秩正则化），一种面向 TinyDog 的循环运动策略。TinyDog 是一台 12 自由度四足机器人，仅使用编码器提供的关节位置反馈作为实测机器人状态。该方法旨在学习“运动学本能”：在没有惯性、力或外部感知的情况下，从关节运动历史推断足端接触、机身姿态和地面高度。训练时，两个特权教师将运动学本能蒸馏到交互历史和局部地形的表示中。门控恢复残差（GRR）增强冻结的 BARK 策略，提供学习得到的起身恢复能力。作者将 BARK+GRR 部署到 TinyDog 的 Raspberry Pi Zero 2 W 上，未进行硬件微调。在五种起始姿态下，BARK 单独在 25 次硬件试验中成功恢复并继续运动 6 次，而 BARK+GRR 成功恢复 20 次。硬件上的速度跟踪均方根误差为前进 0.113 m/s、横向 0.079 m/s、偏航 0.461 rad/s。此外，策略特征实验显示，所学表示在足端接触分类上达到 91.4% 的平衡准确率，投影重力平均角度误差为 3.9 度，机身下方地面高度平均绝对误差为 3.6 mm。这些结果表明，运动学本能可以从关节位置历史的紧凑表示中学习得到，从而支持运动与恢复。",
+      "lede": "仅凭关节编码器反馈，TinyDog 通过 BARK 学习“运动学本能”，并用门控恢复残差将硬件恢复成功率从 6/25 提升到 20/25。",
+      "tags": [
+        "四足机器人",
+        "运动控制",
+        "本体感知"
+      ],
+      "sections": {
+        "background": "四足机器人通常依赖惯性测量单元、力传感器或外部感知来估计接触、姿态和地形，但这些传感器会增加成本、重量和计算负担。TinyDog 只有 12 个自由度，且仅能获得编码器关节位置反馈，因此需要一种仅凭关节运动历史推断机器人状态与地形信息的方法，以支持运动控制和跌倒恢复。",
+        "conclusion": "在五种起始姿态的硬件试验中，BARK 单独成功恢复并继续运动 6/25 次，BARK+GRR 达到 20/25 次。硬件速度跟踪均方根误差为前进 0.113 m/s、横向 0.079 m/s、偏航 0.461 rad/s。策略特征实验显示，足端接触平衡准确率为 91.4%，投影重力平均角度误差为 3.9 度，机身下方地面高度平均绝对误差为 3.6 mm。上述结果限于材料报告的 TinyDog 硬件设定和试验条件。",
+        "method": "输入是编码器提供的关节位置历史，不包含惯性、力或外部感知测量。训练阶段使用两个特权教师，将足端接触、机身姿态和地面高度等运动学本能蒸馏到交互历史与局部地形的表示中；BARK 作为循环策略，从这些表示生成运动控制。门控恢复残差（GRR）在冻结的 BARK 策略之上增加一个学习得到的恢复模块，用于从跌倒姿态起身。已验证的改进来自 GRR：在相同硬件试验中，恢复成功率由 BARK 单独的 6/25 提升到 BARK+GRR 的 20/25。",
+        "takeaways": "对于只有关节编码器、缺少惯性测量单元和力传感器的低成本四足机器人，BARK 展示了从关节位置历史推断接触、姿态和地面高度的可行性。若要在类似 TinyDog 的平台上部署，需要具备编码器关节位置反馈、可运行策略的嵌入式计算平台，以及覆盖目标起始姿态的恢复训练数据。当前结果来自 TinyDog 的特定硬件试验，距离更广泛的真机部署仍需验证不同地形、负载、磨损和长期运行条件下的稳定性与恢复能力。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "为 TinyDog 打造的 BARK：用于运动与恢复的运动学本能",
+          "summary": "本文提出 BARK（用于关节运动学的 Barlow 对齐与秩正则化），一种面向 TinyDog 的循环运动策略。TinyDog 是一台 12 自由度四足机器人，仅使用编码器提供的关节位置反馈作为实测机器人状态。该方法旨在学习“运动学本能”：在没有惯性、力或外部感知的情况下，从关节运动历史推断足端接触、机身姿态和地面高度。训练时，两个特权教师将运动学本能蒸馏到交互历史和局部地形的表示中。门控恢复残差（GRR）增强冻结的 BARK 策略，提供学习得到的起身恢复能力。作者将 BARK+GRR 部署到 TinyDog 的 Raspberry Pi Zero 2 W 上，未进行硬件微调。在五种起始姿态下，BARK 单独在 25 次硬件试验中成功恢复并继续运动 6 次，而 BARK+GRR 成功恢复 20 次。硬件上的速度跟踪均方根误差为前进 0.113 m/s、横向 0.079 m/s、偏航 0.461 rad/s。此外，策略特征实验显示，所学表示在足端接触分类上达到 91.4% 的平衡准确率，投影重力平均角度误差为 3.9 度，机身下方地面高度平均绝对误差为 3.6 mm。这些结果表明，运动学本能可以从关节位置历史的紧凑表示中学习得到，从而支持运动与恢复。",
+          "lede": "仅凭关节编码器反馈，TinyDog 通过 BARK 学习“运动学本能”，并用门控恢复残差将硬件恢复成功率从 6/25 提升到 20/25。",
+          "tags": [
+            "四足机器人",
+            "运动控制",
+            "本体感知"
+          ],
+          "sections": {
+            "background": "四足机器人通常依赖惯性测量单元、力传感器或外部感知来估计接触、姿态和地形，但这些传感器会增加成本、重量和计算负担。TinyDog 只有 12 个自由度，且仅能获得编码器关节位置反馈，因此需要一种仅凭关节运动历史推断机器人状态与地形信息的方法，以支持运动控制和跌倒恢复。",
+            "conclusion": "在五种起始姿态的硬件试验中，BARK 单独成功恢复并继续运动 6/25 次，BARK+GRR 达到 20/25 次。硬件速度跟踪均方根误差为前进 0.113 m/s、横向 0.079 m/s、偏航 0.461 rad/s。策略特征实验显示，足端接触平衡准确率为 91.4%，投影重力平均角度误差为 3.9 度，机身下方地面高度平均绝对误差为 3.6 mm。上述结果限于材料报告的 TinyDog 硬件设定和试验条件。",
+            "method": "输入是编码器提供的关节位置历史，不包含惯性、力或外部感知测量。训练阶段使用两个特权教师，将足端接触、机身姿态和地面高度等运动学本能蒸馏到交互历史与局部地形的表示中；BARK 作为循环策略，从这些表示生成运动控制。门控恢复残差（GRR）在冻结的 BARK 策略之上增加一个学习得到的恢复模块，用于从跌倒姿态起身。已验证的改进来自 GRR：在相同硬件试验中，恢复成功率由 BARK 单独的 6/25 提升到 BARK+GRR 的 20/25。",
+            "takeaways": "对于只有关节编码器、缺少惯性测量单元和力传感器的低成本四足机器人，BARK 展示了从关节位置历史推断接触、姿态和地面高度的可行性。若要在类似 TinyDog 的平台上部署，需要具备编码器关节位置反馈、可运行策略的嵌入式计算平台，以及覆盖目标起始姿态的恢复训练数据。当前结果来自 TinyDog 的特定硬件试验，距离更广泛的真机部署仍需验证不同地形、负载、磨损和长期运行条件下的稳定性与恢复能力。"
+          }
+        },
+        "en": {
+          "title": "A Big BARK for a TinyDog: Kinematic Instinct for Locomotion and Recovery",
+          "summary": "We present BARK (Barlow Alignment and Rank Regularization for Joint Kinematics), a recurrent locomotion policy for TinyDog, a 12-degree-of-freedom quadruped that uses joint position feedback from encoders as its only source of measured robot state. We call the capability it targets kinematic instinct: inferring foot contact, body attitude, and ground height from joint-motion history without inertial, force, or exteroceptive sensing. During training, two privileged teachers distill kinematic instinct into representations of interaction history and local terrain. A Gated Recovery Residual (GRR) augments the frozen BARK policy, providing a learned recovery to stand back up. We deployed BARK+GRR on TinyDog's Raspberry Pi Zero 2 W without hardware fine-tuning. Across five starting postures, BARK alone recovered and resumed locomotion in 6 of 25 hardware trials, compared with 20 of 25 successful recovery trials for BARK+GRR. On hardware, root-mean-square velocity tracking errors were 0.113 m/s forward, 0.079 m/s laterally, and 0.461 rad/s in yaw. Additionally, experimentation on the policy features showed a learned representation that achieved 91.4% balanced accuracy on foot contact, projected gravity with a mean angular error of 3.9 degrees, and ground height beneath the body with a 3.6 mm mean absolute error. These results suggest that kinematic instinct is learned from a compact representation of joint-position history, enabling locomotion and recovery.",
+          "lede": "Using only joint-encoder feedback, TinyDog learns kinematic instinct through BARK, and a gated recovery residual raises hardware recovery success from 6 of 25 to 20 of 25.",
+          "tags": [
+            "quadruped robots",
+            "locomotion control",
+            "proprioception"
+          ],
+          "sections": {
+            "background": "Quadruped robots typically rely on inertial measurement units, force sensors, or exteroceptive sensing to estimate contact, body attitude, and terrain, which adds cost, weight, and computational burden. TinyDog has only 12 degrees of freedom and provides only encoder joint-position feedback, so a method is needed to infer robot state and terrain information from joint-motion history to support locomotion control and fall recovery.",
+            "conclusion": "Across five starting postures in hardware trials, BARK alone recovered and resumed locomotion in 6 of 25 trials, while BARK+GRR succeeded in 20 of 25. Hardware root-mean-square velocity tracking errors were 0.113 m/s forward, 0.079 m/s laterally, and 0.461 rad/s in yaw. Policy-feature experiments showed 91.4% balanced accuracy for foot contact, a mean angular error of 3.9 degrees for projected gravity, and a 3.6 mm mean absolute error for ground height beneath the body. These results are limited to the TinyDog hardware setting and trial conditions reported in the material.",
+            "method": "The input is joint-position history from encoders, with no inertial, force, or exteroceptive measurements. During training, two privileged teachers distill kinematic instinct, including foot contact, body attitude, and ground height, into representations of interaction history and local terrain; BARK is a recurrent policy that generates locomotion control from these representations. A Gated Recovery Residual (GRR) adds a learned recovery module on top of the frozen BARK policy to stand up from fallen postures. The verified improvement comes from GRR: in the same hardware trials, recovery success increased from 6 of 25 with BARK alone to 20 of 25 with BARK+GRR.",
+            "takeaways": "For low-cost quadrupeds that have only joint encoders and lack inertial measurement units and force sensors, BARK demonstrates the feasibility of inferring contact, attitude, and ground height from joint-position history. Deployment on a platform like TinyDog would require encoder joint-position feedback, an embedded computing platform capable of running the policy, and recovery training data covering the target starting postures. The current results come from specific TinyDog hardware trials; broader real-robot deployment still requires validation of stability and recovery under different terrains, payloads, wear, and long-term operation."
+          }
+        }
+      },
+      "id": "2612.37229",
+      "original_title": "A Big BARK for a TinyDog: Kinematic Instinct for Locomotion and Recovery",
+      "original_summary": "We present BARK (Barlow Alignment and Rank Regularization for Joint Kinematics), a recurrent locomotion policy for TinyDog, a 12-degree-of-freedom quadruped that uses joint position feedback from encoders as its only source of measured robot state. We call the capability it targets kinematic instinct: inferring foot contact, body attitude, and ground height from joint-motion history without inertial, force, or exteroceptive sensing. During training, two privileged teachers distill kinematic instinct into representations of interaction history and local terrain. A Gated Recovery Residual (GRR) augments the frozen BARK policy, providing a learned recovery to stand back up. We deployed BARK+GRR on TinyDog's Raspberry Pi Zero 2 W without hardware fine-tuning. Across five starting postures, BARK alone recovered and resumed locomotion in 6 of 25 hardware trials, compared with 20 of 25 successful recovery trials for BARK+GRR. On hardware, root-mean-square velocity tracking errors were 0.113 m/s forward, 0.079 m/s laterally, and 0.461 rad/s in yaw. Additionally, experimentation on the policy features showed a learned representation that achieved 91.4% balanced accuracy on foot contact, projected gravity with a mean angular error of 3.9 degrees, and ground height beneath the body with a 3.6 mm mean absolute error. These results suggest that kinematic instinct is learned from a compact representation of joint-position history, enabling locomotion and recovery.",
+      "url": "https://arxiv.org/abs/2612.37229v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-22T14:59:40+00:00",
+      "authors": [
+        "Jordan Dowdy",
+        "Nicolas Kosanovic",
+        "Jean Chagas Vaz"
+      ],
+      "score": 5,
+      "versioned_id": "2612.37229v1",
+      "figure": {
+        "path": "./data/2026-12-25/figures/2612.37229.webp",
+        "caption": "Figure 1: TinyDog recovering from a fall with BARK+GRR without an IMU. All frames come from one continuous hardware trial filmed with a fixed camera. The diagrams show the privileged inputs used for distillation (blue), our gated recovery residual to help with recovery (purple), and the deployed policy running on hardware (green)."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.37229"
+    },
+    {
+      "title": "通过交互与统一信念推理实现物理智能",
+      "summary": "机器人面对未知物体和材料时，往往缺少其物理属性信息，而物理规律又可能隐藏、变化且因系统而异。本文提出一个统一的信念推理框架，利用动作产生的可观测后果来修正对物理状态的信念，并据此指导后续决策。在具有超过100千万亿种装载配置的可重构物体上，该框架在机器人推动任务中取得97.1%的成功率，而单独测试的几何启发式方法为50.0%；当质量分布和表面摩擦在操作中变化时，机器人通过交互适应，在负载重新分布后将最大运动预测误差的中位数从15.5毫米降至3.1毫米，并继续朝目标推进。该框架还使机器人仅用三次甩动就展开毛巾，并在面对陌生液体时调整擦拭策略，经过五次物理擦拭后将检测到的残留面积减少99.68%。",
+      "lede": "机器人能否在不完全了解物体物理属性的情况下，通过交互修正判断并完成操作？本文给出一个统一信念推理框架，并在推动、毛巾展开和擦拭任务中报告了结果。",
+      "tags": [
+        "机器人操作",
+        "物理推理",
+        "交互学习"
+      ],
+      "sections": {
+        "background": "人类即使不了解物体的完整物理属性，也能操作陌生物体和材料；对人工智能体而言，这种灵活性仍然困难，因为支配其行为的物理规律常常不可见、会变化，并且在不同系统之间并不相同。现有方法若依赖针对特定配置的训练，面对组合空间极大的可重构物体时难以覆盖。核心痛点是如何让智能体在熟悉条件之外，通过交互获得足够的物理世界知识并有效行动。",
+        "conclusion": "在机器人推动任务中，该框架成功率为97.1%，单独测试的几何启发式方法为50.0%。当质量分布和表面摩擦在操作过程中改变时，机器人通过交互进行适应，在负载重新分布后将最大运动预测误差的中位数从15.5毫米降至3.1毫米，同时继续朝目标推进。该框架还让机器人仅用三次甩动展开毛巾，并在面对陌生液体时调整擦拭策略，经过五次物理擦拭后将检测到的残留面积减少99.68%。这些结果支持一种路径：智能体无需完整掌握世界，就能通过交互持续修正理解，并以共享推理机制将不断演化的知识应用于不同物理系统。",
+        "method": "框架以动作产生的可观测后果作为输入，用这些结果更新对物体物理状态的信念，并据此选择后续动作。其核心是一个统一的信念推理机制：智能体根据交互反馈修正对质量分布、表面摩擦等隐藏属性的判断，再把更新后的信念用于运动预测和决策。在推动任务中，框架面对具有超过100千万亿种装载配置的可重构物体，避免了针对每种配置单独训练。已验证的改进来自交互后的信念修正：负载重新分布后，最大运动预测误差的中位数从15.5毫米降至3.1毫米，机器人仍能继续朝目标推进；在毛巾展开和陌生液体擦拭中，同一机制也支持策略随物理反馈调整。",
+        "takeaways": "在仓储分拣、可重构货物搬运或未知容器推动等场景中，如果机器人能观测动作后果并在线修正物理信念，就可能减少对逐配置建模的依赖。部署这类能力需要可重复的交互反馈、对运动结果的测量手段，以及能够根据信念更新调整动作的控制接口。材料中的推动、毛巾展开和擦拭结果均限于所报告的设定；要走向真机部署，仍需验证在噪声、延迟、接触不确定性和更复杂物体上的表现，并确认信念修正能否在长期运行中保持稳定。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "通过交互与统一信念推理实现物理智能",
+          "summary": "机器人面对未知物体和材料时，往往缺少其物理属性信息，而物理规律又可能隐藏、变化且因系统而异。本文提出一个统一的信念推理框架，利用动作产生的可观测后果来修正对物理状态的信念，并据此指导后续决策。在具有超过100千万亿种装载配置的可重构物体上，该框架在机器人推动任务中取得97.1%的成功率，而单独测试的几何启发式方法为50.0%；当质量分布和表面摩擦在操作中变化时，机器人通过交互适应，在负载重新分布后将最大运动预测误差的中位数从15.5毫米降至3.1毫米，并继续朝目标推进。该框架还使机器人仅用三次甩动就展开毛巾，并在面对陌生液体时调整擦拭策略，经过五次物理擦拭后将检测到的残留面积减少99.68%。",
+          "lede": "机器人能否在不完全了解物体物理属性的情况下，通过交互修正判断并完成操作？本文给出一个统一信念推理框架，并在推动、毛巾展开和擦拭任务中报告了结果。",
+          "tags": [
+            "机器人操作",
+            "物理推理",
+            "交互学习"
+          ],
+          "sections": {
+            "background": "人类即使不了解物体的完整物理属性，也能操作陌生物体和材料；对人工智能体而言，这种灵活性仍然困难，因为支配其行为的物理规律常常不可见、会变化，并且在不同系统之间并不相同。现有方法若依赖针对特定配置的训练，面对组合空间极大的可重构物体时难以覆盖。核心痛点是如何让智能体在熟悉条件之外，通过交互获得足够的物理世界知识并有效行动。",
+            "conclusion": "在机器人推动任务中，该框架成功率为97.1%，单独测试的几何启发式方法为50.0%。当质量分布和表面摩擦在操作过程中改变时，机器人通过交互进行适应，在负载重新分布后将最大运动预测误差的中位数从15.5毫米降至3.1毫米，同时继续朝目标推进。该框架还让机器人仅用三次甩动展开毛巾，并在面对陌生液体时调整擦拭策略，经过五次物理擦拭后将检测到的残留面积减少99.68%。这些结果支持一种路径：智能体无需完整掌握世界，就能通过交互持续修正理解，并以共享推理机制将不断演化的知识应用于不同物理系统。",
+            "method": "框架以动作产生的可观测后果作为输入，用这些结果更新对物体物理状态的信念，并据此选择后续动作。其核心是一个统一的信念推理机制：智能体根据交互反馈修正对质量分布、表面摩擦等隐藏属性的判断，再把更新后的信念用于运动预测和决策。在推动任务中，框架面对具有超过100千万亿种装载配置的可重构物体，避免了针对每种配置单独训练。已验证的改进来自交互后的信念修正：负载重新分布后，最大运动预测误差的中位数从15.5毫米降至3.1毫米，机器人仍能继续朝目标推进；在毛巾展开和陌生液体擦拭中，同一机制也支持策略随物理反馈调整。",
+            "takeaways": "在仓储分拣、可重构货物搬运或未知容器推动等场景中，如果机器人能观测动作后果并在线修正物理信念，就可能减少对逐配置建模的依赖。部署这类能力需要可重复的交互反馈、对运动结果的测量手段，以及能够根据信念更新调整动作的控制接口。材料中的推动、毛巾展开和擦拭结果均限于所报告的设定；要走向真机部署，仍需验证在噪声、延迟、接触不确定性和更复杂物体上的表现，并确认信念修正能否在长期运行中保持稳定。"
+          }
+        },
+        "en": {
+          "title": "Physical Intelligence Through Interaction and Unified Belief-Grounded Reasoning",
+          "summary": "Robots manipulating unfamiliar objects and materials often lack information about their physical properties, while the governing physics may be hidden, changing, and different across systems. This paper introduces a unified belief-grounded reasoning framework that uses the observed consequences of actions to refine beliefs about physical states and guide subsequent decisions. On reconfigurable objects with more than 100 quadrillion possible loading arrangements, the framework achieved 97.1% success in robotic pushing, compared with 50.0% for a separately tested geometric heuristic. When mass distribution and surface friction changed during manipulation, the robot adapted through interaction, reducing its median maximum motion-prediction error from 15.5 to 3.1 mm after load relocation while continuing toward its goal. The framework also enabled a robot to unfold a towel in just three flings and to adapt its wiping strategy to an unfamiliar liquid, reducing the detected residue area by 99.68% after five physical passes.",
+          "lede": "Can a robot act without fully knowing an object's physical properties by revising its judgments through interaction? This paper presents a unified belief-grounded reasoning framework and reports results in pushing, towel unfolding, and wiping tasks.",
+          "tags": [
+            "Robotic Manipulation",
+            "Physical Reasoning",
+            "Interactive Learning"
+          ],
+          "sections": {
+            "background": "Humans can manipulate unfamiliar objects and materials despite incomplete knowledge of their physical properties. For artificial agents, this flexibility remains difficult because the physics governing behavior is often hidden, changing, and different across systems. Methods that rely on training for specific configurations struggle to cover reconfigurable objects with enormous combinatorial spaces. The central challenge is enabling an agent to acquire enough knowledge of the physical world through interaction to act effectively beyond familiar conditions.",
+            "conclusion": "In robotic pushing, the framework achieved 97.1% success, compared with 50.0% for a separately tested geometric heuristic. When mass distribution and surface friction changed during manipulation, the robot adapted through interaction, reducing its median maximum motion-prediction error from 15.5 to 3.1 mm after load relocation while continuing toward its goal. The framework also enabled a robot to unfold a towel in just three flings and to adapt its wiping strategy to an unfamiliar liquid, reducing the detected residue area by 99.68% after five physical passes. These findings support a route in which agents act without complete knowledge of the world, continually refine their understanding through interaction, and apply evolving knowledge across diverse physical systems through a shared reasoning mechanism.",
+            "method": "The framework takes the observed consequences of actions as input, uses them to update beliefs about the physical state of objects, and selects subsequent actions accordingly. Its core is a unified belief-grounded reasoning mechanism: the agent revises judgments about hidden properties such as mass distribution and surface friction from interaction feedback, then uses the updated beliefs for motion prediction and decision-making. In pushing, the framework handles reconfigurable objects with more than 100 quadrillion possible loading arrangements without training separately for each configuration. The verified improvement comes from belief revision after interaction: after load relocation, the median maximum motion-prediction error fell from 15.5 to 3.1 mm while the robot continued toward its goal; the same mechanism also supported strategy adjustment in towel unfolding and wiping an unfamiliar liquid.",
+            "takeaways": "In scenarios such as warehouse sorting, handling reconfigurable cargo, or pushing unknown containers, a robot that observes action consequences and corrects its physical beliefs online could reduce reliance on configuration-specific modeling. Deploying this capability requires repeatable interaction feedback, measurements of motion outcomes, and a control interface that can adjust actions as beliefs update. The reported pushing, towel-unfolding, and wiping results are limited to the settings described in the material; moving toward real-world deployment still requires validation under noise, latency, contact uncertainty, and more complex objects, as well as confirmation that belief revision remains stable over long runs."
+          }
+        }
+      },
+      "id": "2612.37187",
+      "original_title": "Physical intelligence through interaction and unified belief-grounded reasoning",
+      "original_summary": "Humans can manipulate unfamiliar objects and materials despite incomplete knowledge of their physical properties. For artificial agents, achieving such flexibility remains challenging because the physics governing their behavior is often hidden, changing and different across systems. How can an agent learn enough about the physical world to act effectively beyond familiar conditions? Here we introduce a unified belief-grounded reasoning framework that uses the observed consequences of actions to refine physical beliefs and guide subsequent decisions across different physical systems. We demonstrate this capability using reconfigurable objects with more than 100 quadrillion possible loading arrangements in total, making configuration-specific training impractical. In robotic pushing, the framework achieved 97.1% success, compared with 50.0% for a separately tested geometric heuristic. When mass distribution and surface friction changed during manipulation, the robot adapted through interaction, reducing its median maximum motion-prediction error from 15.5 to 3.1 mm after load relocation while continuing towards its goal. The framework further enabled a robot to unfold a towel in just three flings by refining its physical belief, and to adapt its wiping strategy to an unfamiliar liquid, reducing the detected residue area by 99.68% after five physical passes. These findings suggest a route towards physical intelligence in which agents can act without complete knowledge of the world, continually refine their understanding through interaction, and apply that evolving knowledge across diverse physical systems through a shared reasoning mechanism.",
+      "url": "https://arxiv.org/abs/2612.37187v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-22T14:38:53+00:00",
+      "authors": [
+        "Zhengrong Ling",
+        "Jinzhao Yang",
+        "Tsz Ki Gao",
+        "Tianci Yin",
+        "Zhenghao Huang",
+        "Jingwen Liao",
+        "Yanjing Xiao",
+        "Yifeng Tang",
+        "Hao Ren",
+        "Ruijia Zhang",
+        "Baihui You",
+        "Yajing Shen"
+      ],
+      "score": 5,
+      "versioned_id": "2612.37187v1",
+      "figure": null,
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.37187"
+    },
+    {
+      "title": "RUA-Arena：面向机器人使用智能体的递归自我改进基准测试",
+      "summary": "机器人使用智能体（RUA）将基础模型与由代码、技能和记忆组成的软件框架配对，通过物理试错实现迭代式自我改进。现有机器人基准测试主要在单一固定框架下比较模型，或在单个系统内考察自我改进，因此尚不清楚相互竞争的框架能否迁移到其练习环境之外。我们提出 RUA-Arena，这是一个以框架为中心的具身递归自我改进基准，在四台机器人、八个室内场景中，对三个基础模型上的七种框架进行比较，共包含来自 539 个已验证实例的 4,410 个评估回合。在“练习→冻结→迁移”协议下，六种自适应框架和一个零样本基线在场景、物体、任务规则、指令和具身形态五类定向变化以及一个组合划分上进行评估，观测仅使用 RGB 图像，并采用隔离验证。评估表明，在能力较强的基础模型上，自我改进能够强烈迁移，最佳自适应框架在留出集上达到 68.9% 的成功率，但在较弱模型上则停滞。领先框架也会随基础模型和实际耗时约束而变化。",
+      "lede": "RUA-Arena 以软件框架为中心，检验机器人使用智能体能否把练习中获得的自我改进迁移到新场景、新物体、新规则、新指令和新机器人形态。",
+      "tags": [
+        "机器人使用智能体",
+        "具身智能",
+        "基准测试"
+      ],
+      "sections": {
+        "background": "机器人使用智能体把基础模型与代码、技能和记忆等软件框架结合，使其能够在真实环境中反复试错并逐步改进。然而，现有机器人基准测试通常只在固定框架下比较模型，或只考察单一系统内部的自我改进，难以回答不同框架在离开练习环境后能否继续有效迁移。",
+        "conclusion": "在“练习→冻结→迁移”协议下，六种自适应框架与一个零样本基线在场景、物体、任务规则、指令和具身形态五类变化及一个组合划分上接受评估。结果显示，自我改进在能力较强的基础模型上迁移效果明显，最佳自适应框架在留出集上达到 68.9% 的成功率；但在较弱模型上，改进会停滞。领先框架还会随基础模型和实际耗时约束而改变。",
+        "method": "输入是仅使用 RGB 图像的机器人观测、任务指令以及由代码、技能和记忆组成的软件框架。系统先在练习环境中通过物理试错迭代更新框架，随后冻结框架，再迁移到场景、物体、任务规则、指令或具身形态发生变化的新环境，并以隔离验证衡量留出集表现。基准在四台机器人、八个室内场景和三个基础模型上比较七种框架，共运行 4,410 个评估回合，覆盖 539 个已验证实例。已验证的改进来自自适应框架在能力较强基础模型上的迁移表现；材料未提供与旧方法的直接对照，因此不据此宣称优于既有方法。",
+        "takeaways": "若机器人团队拥有能力较强的基础模型、可重复的练习环境和隔离验证流程，这类框架有望用于室内服务、仓储操作等需要跨场景适应新物体和新指令的任务。部署前需要具备仅靠 RGB 观测完成任务的感知条件，以及能记录代码、技能和记忆更新过程的软件框架。当前结果仅覆盖材料报告的四台机器人、八个室内场景和三个基础模型；距离真机部署仍需验证在真实噪声、安全约束和实际耗时限制下的稳定性，以及较弱基础模型上的改进停滞问题。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "RUA-Arena：面向机器人使用智能体的递归自我改进基准测试",
+          "summary": "机器人使用智能体（RUA）将基础模型与由代码、技能和记忆组成的软件框架配对，通过物理试错实现迭代式自我改进。现有机器人基准测试主要在单一固定框架下比较模型，或在单个系统内考察自我改进，因此尚不清楚相互竞争的框架能否迁移到其练习环境之外。我们提出 RUA-Arena，这是一个以框架为中心的具身递归自我改进基准，在四台机器人、八个室内场景中，对三个基础模型上的七种框架进行比较，共包含来自 539 个已验证实例的 4,410 个评估回合。在“练习→冻结→迁移”协议下，六种自适应框架和一个零样本基线在场景、物体、任务规则、指令和具身形态五类定向变化以及一个组合划分上进行评估，观测仅使用 RGB 图像，并采用隔离验证。评估表明，在能力较强的基础模型上，自我改进能够强烈迁移，最佳自适应框架在留出集上达到 68.9% 的成功率，但在较弱模型上则停滞。领先框架也会随基础模型和实际耗时约束而变化。",
+          "lede": "RUA-Arena 以软件框架为中心，检验机器人使用智能体能否把练习中获得的自我改进迁移到新场景、新物体、新规则、新指令和新机器人形态。",
+          "tags": [
+            "机器人使用智能体",
+            "具身智能",
+            "基准测试"
+          ],
+          "sections": {
+            "background": "机器人使用智能体把基础模型与代码、技能和记忆等软件框架结合，使其能够在真实环境中反复试错并逐步改进。然而，现有机器人基准测试通常只在固定框架下比较模型，或只考察单一系统内部的自我改进，难以回答不同框架在离开练习环境后能否继续有效迁移。",
+            "conclusion": "在“练习→冻结→迁移”协议下，六种自适应框架与一个零样本基线在场景、物体、任务规则、指令和具身形态五类变化及一个组合划分上接受评估。结果显示，自我改进在能力较强的基础模型上迁移效果明显，最佳自适应框架在留出集上达到 68.9% 的成功率；但在较弱模型上，改进会停滞。领先框架还会随基础模型和实际耗时约束而改变。",
+            "method": "输入是仅使用 RGB 图像的机器人观测、任务指令以及由代码、技能和记忆组成的软件框架。系统先在练习环境中通过物理试错迭代更新框架，随后冻结框架，再迁移到场景、物体、任务规则、指令或具身形态发生变化的新环境，并以隔离验证衡量留出集表现。基准在四台机器人、八个室内场景和三个基础模型上比较七种框架，共运行 4,410 个评估回合，覆盖 539 个已验证实例。已验证的改进来自自适应框架在能力较强基础模型上的迁移表现；材料未提供与旧方法的直接对照，因此不据此宣称优于既有方法。",
+            "takeaways": "若机器人团队拥有能力较强的基础模型、可重复的练习环境和隔离验证流程，这类框架有望用于室内服务、仓储操作等需要跨场景适应新物体和新指令的任务。部署前需要具备仅靠 RGB 观测完成任务的感知条件，以及能记录代码、技能和记忆更新过程的软件框架。当前结果仅覆盖材料报告的四台机器人、八个室内场景和三个基础模型；距离真机部署仍需验证在真实噪声、安全约束和实际耗时限制下的稳定性，以及较弱基础模型上的改进停滞问题。"
+          }
+        },
+        "en": {
+          "title": "RUA-Arena: Benchmarking Recursive Self-Improvement for Robot-Use Agents",
+          "summary": "Robot-Use Agents (RUAs) pair a foundation model with a software harness of code, skills, and memory, enabling iterative self-improvement through physical trial and error. Existing robotics benchmarks mainly compare models under one fixed harness or examine self-improvement within a single system, leaving open how competing harnesses transfer beyond their practice environments. We introduce RUA-Arena, a harness-centric benchmark for embodied recursive self-improvement that compares seven harnesses on three base models across four robots and eight indoor scenes, totaling 4,410 evaluation episodes drawn from 539 verified instances. Under a Practice → Freeze → Transfer protocol, six adaptive harnesses and a zero-shot baseline are evaluated across five targeted shifts in scene, object, task rule, instruction, and embodiment, plus a compositional split, under RGB-only observation and isolated verification. Our evaluations show that self-improvement transfers strongly on capable base models, where the best adaptive harness reaches 68.9% held-out success, but stalls on weaker ones. The leading harness also shifts across base models and under wall-clock time constraints.",
+          "lede": "RUA-Arena is a harness-centric benchmark that tests whether robot-use agents can transfer self-improvement gained in practice to new scenes, objects, rules, instructions, and robot embodiments.",
+          "tags": [
+            "robot-use agents",
+            "embodied intelligence",
+            "benchmarking"
+          ],
+          "sections": {
+            "background": "Robot-Use Agents combine a foundation model with a software harness of code, skills, and memory so that they can improve iteratively through physical trial and error. Existing robotics benchmarks mainly compare models under one fixed harness or examine self-improvement within a single system, leaving unclear whether competing harnesses can transfer beyond their practice environments.",
+            "conclusion": "Under the Practice → Freeze → Transfer protocol, six adaptive harnesses and a zero-shot baseline are evaluated across five targeted shifts in scene, object, task rule, instruction, and embodiment, plus a compositional split. Self-improvement transfers strongly on capable base models, where the best adaptive harness reaches 68.9% held-out success, but stalls on weaker ones. The leading harness also changes across base models and under wall-clock time constraints.",
+            "method": "The input consists of RGB-only robot observations, task instructions, and a software harness of code, skills, and memory. The system first iteratively updates the harness through physical trial and error in a practice environment, then freezes it and transfers it to new environments with changes in scene, object, task rule, instruction, or embodiment, measuring held-out performance through isolated verification. The benchmark compares seven harnesses on three base models across four robots and eight indoor scenes, totaling 4,410 evaluation episodes drawn from 539 verified instances. The verified improvement comes from adaptive harnesses transferring on capable base models; the material provides no direct comparison with prior methods, so no claim of superiority over existing methods is made.",
+            "takeaways": "If a robotics team has a capable base model, a repeatable practice environment, and an isolated verification process, such harnesses could be useful for indoor service, warehouse manipulation, and other tasks that require adapting to new scenes, objects, and instructions. Deployment would require RGB-only perception sufficient for the task and a software harness that records updates to code, skills, and memory. The reported results cover only four robots, eight indoor scenes, and three base models; real-world deployment still requires validation under real noise, safety constraints, and wall-clock limits, as well as addressing stalled improvement on weaker base models."
+          }
+        }
+      },
+      "id": "2612.37516",
+      "original_title": "RUA-Arena: Benchmarking Recursive Self-Improvement for Robot-Use Agents",
+      "original_summary": "Robot-Use Agents (RUAs) pair a foundation model with a software harness of code, skills, and memory, enabling iterative self-improvement through physical trial and error. Existing robotics benchmarks mainly compare models under one fixed harness or examine self-improvement within a single system, leaving open how competing harnesses transfer beyond their practice environments. We introduce RUA-Arena, a harness-centric benchmark for embodied recursive self-improvement that compares seven harnesses on three base models across four robots and eight indoor scenes, totaling 4,410 evaluation episodes drawn from 539 verified instances. Under a Practice $\\rightarrow$ Freeze $\\rightarrow$ Transfer protocol, six adaptive harnesses and a zero-shot baseline are evaluated across five targeted shifts in scene, object, task rule, instruction, and embodiment, plus a compositional split, under RGB-only observation and isolated verification. Our evaluations show that self-improvement transfers strongly on capable base models, where the best adaptive harness reaches 68.9% held-out success, but stalls on weaker ones. The leading harness also shifts across base models and under wall-clock time constraints. The project page and leaderboard are available at https://xwzhang221.github.io/RUA-Arena/.",
+      "url": "https://arxiv.org/abs/2612.37516v2",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-22T17:18:34+00:00",
+      "authors": [
+        "Xingwu Zhang",
+        "Jingyi Zhang",
+        "Yuxi Wei",
+        "Fan Feng",
+        "Duanyang Du",
+        "Changxu Wei",
+        "Zhiyu Zheng",
+        "Dongzhou Cheng",
+        "Xiaojuan Qi",
+        "Jiangning Zhang",
+        "Jiaxing Huang"
+      ],
+      "score": 4,
+      "versioned_id": "2612.37516v2",
+      "figure": {
+        "path": "./data/2026-12-25/figures/2612.37516.webp",
+        "caption": "Figure 2: Evaluation protocol of RUA-Arena. Harnesses practice on development tasks, after which their artifacts are frozen and evaluated zero-shot on held-out splits through a shared RGB-only interface."
+      },
+      "attention": {
+        "hf_upvotes": 4,
+        "hf_comments": 2,
+        "github_stars": 23,
+        "github_url": "https://github.com/xwzhang221/rua-arena"
+      },
+      "code_url": null,
+      "project_url": "https://xwzhang221.github.io/RUA-Arena/",
+      "pdf_url": "https://arxiv.org/pdf/2612.37516"
+    },
+    {
+      "title": "Mira-Action：面向机器人世界模型的规范视觉动作图",
+      "summary": "预训练视频扩散模型蕴含丰富的运动与交互先验，但低维、与具体机器人形态绑定的机器人指令难以与其视觉表示直接对齐。我们提出 Mira-Action，一种将机器人运动表示为像素对齐的规范坐标图（CCM）序列的视觉动作表示。每个有效机器人像素存储其对应表面点在固定参考姿态下的归一化坐标，从而在时间与视角变化下提供不受纹理和光照影响的统一表面编码。Mira-Action 既可作为动作条件世界建模的条件信号，也可作为机器人动作预测的目标。该表示支持从 RGB 视频中恢复动作，以及联合预测未来视频与视觉动作图。预测得到的图可通过学习式神经解码器或基于优化的求解器转换为可执行动作，后者利用规范表面对应关系而无需额外训练。Mira-Action 还为跨形态训练提供统一的视觉格式，并配合机器人专属的动作解码。在 RoboTwin2.0 上的实验表明，视频预测、动作恢复与策略性能均有所提升。真实世界操作实验显示其对视觉干扰物和物体位置变化具有鲁棒性。额外的 RGB-CCM 预训练实验进一步表明 Mira-Action 具备可扩展性。",
+      "lede": "Mira-Action 用像素对齐的规范坐标图表达机器人运动，把低维机器人指令与视频扩散模型的视觉先验对齐，并支持从 RGB 视频恢复动作与联合预测未来视频。",
+      "tags": [
+        "机器人世界模型",
+        "视觉动作表示",
+        "跨形态学习"
+      ],
+      "sections": {
+        "background": "预训练视频扩散模型已经学到丰富的运动与交互先验，但机器人控制通常使用低维、与具体机器人形态绑定的指令，这类指令与视频模型的视觉表示之间缺乏直接对应关系，导致难以把视觉先验有效用于动作生成与预测。同时，不同机器人形态的动作空间差异较大，也阻碍了跨形态的联合训练。",
+        "conclusion": "在 RoboTwin2.0 上，Mira-Action 在视频预测、动作恢复和策略性能三方面均取得提升；真实世界操作实验表明该方法对视觉干扰物和物体位置变化具有鲁棒性；额外的 RGB-CCM 预训练实验提示该表示具备可扩展性。上述结论限于材料所报告的仿真与真机设定，未给出具体数值。",
+        "method": "输入是 RGB 视频或机器人观测，输出是像素对齐的规范坐标图序列，其中每个有效机器人像素记录其表面点在固定参考姿态下的归一化坐标。该表示在时间与视角变化下保持一致，且不受纹理和光照影响，因此可作为动作条件世界模型的条件信号，也可作为动作预测的目标。预测出的坐标图通过两种方式转为可执行动作：学习式神经解码器，或利用规范表面对应关系、无需额外训练的优化求解器。跨形态训练时，各机器人共享同一视觉格式，再配合机器人专属的动作解码。",
+        "takeaways": "若要在真实操作场景中应用，需要具备可获取机器人像素级表面坐标的视觉输入，以及能输出规范坐标图的视频或动作模型。该方法适合需要跨形态共享视觉先验、并希望从 RGB 视频中恢复动作的机器人学习任务，例如多机器人平台的数据复用。距离真机部署仍需验证：在遮挡、快速运动或标定误差下坐标图的质量，以及优化求解器与神经解码器在真实硬件上的实时性与成功率。材料未报告具体数值，实际收益需在目标平台上重新评估。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Mira-Action：面向机器人世界模型的规范视觉动作图",
+          "summary": "预训练视频扩散模型蕴含丰富的运动与交互先验，但低维、与具体机器人形态绑定的机器人指令难以与其视觉表示直接对齐。我们提出 Mira-Action，一种将机器人运动表示为像素对齐的规范坐标图（CCM）序列的视觉动作表示。每个有效机器人像素存储其对应表面点在固定参考姿态下的归一化坐标，从而在时间与视角变化下提供不受纹理和光照影响的统一表面编码。Mira-Action 既可作为动作条件世界建模的条件信号，也可作为机器人动作预测的目标。该表示支持从 RGB 视频中恢复动作，以及联合预测未来视频与视觉动作图。预测得到的图可通过学习式神经解码器或基于优化的求解器转换为可执行动作，后者利用规范表面对应关系而无需额外训练。Mira-Action 还为跨形态训练提供统一的视觉格式，并配合机器人专属的动作解码。在 RoboTwin2.0 上的实验表明，视频预测、动作恢复与策略性能均有所提升。真实世界操作实验显示其对视觉干扰物和物体位置变化具有鲁棒性。额外的 RGB-CCM 预训练实验进一步表明 Mira-Action 具备可扩展性。",
+          "lede": "Mira-Action 用像素对齐的规范坐标图表达机器人运动，把低维机器人指令与视频扩散模型的视觉先验对齐，并支持从 RGB 视频恢复动作与联合预测未来视频。",
+          "tags": [
+            "机器人世界模型",
+            "视觉动作表示",
+            "跨形态学习"
+          ],
+          "sections": {
+            "background": "预训练视频扩散模型已经学到丰富的运动与交互先验，但机器人控制通常使用低维、与具体机器人形态绑定的指令，这类指令与视频模型的视觉表示之间缺乏直接对应关系，导致难以把视觉先验有效用于动作生成与预测。同时，不同机器人形态的动作空间差异较大，也阻碍了跨形态的联合训练。",
+            "conclusion": "在 RoboTwin2.0 上，Mira-Action 在视频预测、动作恢复和策略性能三方面均取得提升；真实世界操作实验表明该方法对视觉干扰物和物体位置变化具有鲁棒性；额外的 RGB-CCM 预训练实验提示该表示具备可扩展性。上述结论限于材料所报告的仿真与真机设定，未给出具体数值。",
+            "method": "输入是 RGB 视频或机器人观测，输出是像素对齐的规范坐标图序列，其中每个有效机器人像素记录其表面点在固定参考姿态下的归一化坐标。该表示在时间与视角变化下保持一致，且不受纹理和光照影响，因此可作为动作条件世界模型的条件信号，也可作为动作预测的目标。预测出的坐标图通过两种方式转为可执行动作：学习式神经解码器，或利用规范表面对应关系、无需额外训练的优化求解器。跨形态训练时，各机器人共享同一视觉格式，再配合机器人专属的动作解码。",
+            "takeaways": "若要在真实操作场景中应用，需要具备可获取机器人像素级表面坐标的视觉输入，以及能输出规范坐标图的视频或动作模型。该方法适合需要跨形态共享视觉先验、并希望从 RGB 视频中恢复动作的机器人学习任务，例如多机器人平台的数据复用。距离真机部署仍需验证：在遮挡、快速运动或标定误差下坐标图的质量，以及优化求解器与神经解码器在真实硬件上的实时性与成功率。材料未报告具体数值，实际收益需在目标平台上重新评估。"
+          }
+        },
+        "en": {
+          "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
+          "summary": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations. We introduce Mira-Action, a visual action representation that expresses robot motion as sequences of pixel-aligned canonical coordinate maps (CCMs). Each valid robot pixel stores the normalized coordinates of its corresponding surface point in a fixed reference pose, providing consistent surface encoding across time and views independently of texture and illumination. Mira-Action serves as both a conditioning signal for action-conditioned world modeling and a prediction target for robot action prediction. This formulation supports action recovery from RGB videos and joint prediction of future videos and visual action maps. Predicted maps are converted into executable actions through either a learned neural decoder or an optimization-based solver, with the latter exploiting canonical surface correspondences without additional training. Mira-Action also provides a common visual format for cross-embodiment training, with robot-specific action decoding. Experiments on RoboTwin2.0 demonstrate improved video prediction, action recovery, and policy performance. Real-world manipulation experiments demonstrate robustness to visual distractors and changes in object position. Additional RGB-CCM pretraining experiments further suggest that Mira-Action is scalable.",
+          "lede": "Mira-Action expresses robot motion as pixel-aligned canonical coordinate maps, aligning low-dimensional robot commands with the visual priors of video diffusion models and enabling action recovery from RGB video and joint prediction of future video.",
+          "tags": [
+            "robotic world models",
+            "visual action representation",
+            "cross-embodiment learning"
+          ],
+          "sections": {
+            "background": "Pretrained video diffusion models have learned rich priors over motion and interaction, but robot control typically uses low-dimensional, embodiment-specific commands that lack direct correspondence with the visual representations of video models, making it hard to transfer visual priors into action generation and prediction. Large differences in action spaces across robot embodiments also hinder joint cross-embodiment training.",
+            "conclusion": "On RoboTwin2.0, Mira-Action improves video prediction, action recovery, and policy performance. Real-world manipulation experiments show robustness to visual distractors and changes in object position, and additional RGB-CCM pretraining experiments suggest that the representation is scalable. These conclusions are limited to the simulation and real-robot settings reported in the material, which does not provide specific numerical values.",
+            "method": "The input is an RGB video or robot observation, and the output is a sequence of pixel-aligned canonical coordinate maps in which each valid robot pixel records the normalized coordinates of its surface point in a fixed reference pose. This representation stays consistent across time and viewpoints and is independent of texture and illumination, so it can serve both as a conditioning signal for action-conditioned world models and as a prediction target for action prediction. Predicted maps are converted into executable actions either by a learned neural decoder or by an optimization-based solver that exploits canonical surface correspondences without additional training. For cross-embodiment training, robots share the same visual format and use robot-specific action decoding.",
+            "takeaways": "Applying this in real manipulation scenarios requires visual inputs from which pixel-level robot surface coordinates can be obtained, plus a video or action model that can output canonical coordinate maps. The approach suits robot learning tasks that need to share visual priors across embodiments and recover actions from RGB video, such as reusing data across multiple robot platforms. Before real-robot deployment, it remains to be validated how map quality holds under occlusion, fast motion, or calibration error, and how real-time and successful the optimization solver and neural decoder are on actual hardware. The material reports no specific numerical values, so actual gains must be re-evaluated on the target platform."
+          }
+        }
+      },
+      "id": "2612.36781",
+      "original_title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
+      "original_summary": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations. We introduce Mira-Action, a visual action representation that expresses robot motion as sequences of pixel-aligned canonical coordinate maps (CCMs). Each valid robot pixel stores the normalized coordinates of its corresponding surface point in a fixed reference pose, providing consistent surface encoding across time and views independently of texture and illumination. Mira-Action serves as both a conditioning signal for action-conditioned world modeling and a prediction target for robot action prediction. This formulation supports action recovery from RGB videos and joint prediction of future videos and visual action maps. Predicted maps are converted into executable actions through either a learned neural decoder or an optimization-based solver, with the latter exploiting canonical surface correspondences without additional training. Mira-Action also provides a common visual format for cross-embodiment training, with robot-specific action decoding. Experiments on RoboTwin2.0 demonstrate improved video prediction, action recovery, and policy performance. Real-world manipulation experiments demonstrate robustness to visual distractors and changes in object position. Additional RGB-CCM pretraining experiments further suggest that Mira-Action is scalable. Project Page: https://vast-eden.ai/?p=mira-action",
+      "url": "https://arxiv.org/abs/2612.36781v2",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-22T11:01:46+00:00",
+      "authors": [
+        "Zeyuan He",
+        "Tianjia Liu",
+        "Yang-Tian Sun",
+        "Zehuan Huang",
+        "Rui Wang",
+        "Yan-Pei Cao",
+        "Li Jiang",
+        "Xiaojuan Qi"
+      ],
+      "score": 4,
+      "versioned_id": "2612.36781v2",
+      "figure": {
+        "path": "./data/2026-12-25/figures/2612.36781.webp",
+        "caption": "Figure 5: Real-world evaluation on Unitree G1-D. Left: Two real-world task settings testing visual robustness and spatial generalization. Right: success rates over 10 trials per method and setting. Mira-Action outperforms Fast-WAM in both settings."
+      },
+      "attention": {
+        "hf_upvotes": 9,
+        "hf_comments": 2
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.36781"
+    },
+    {
+      "title": "MemSeek：面向人形机器人视觉-语言-动作策略的全身搜索与空间记忆召回学习",
+      "summary": "日常任务往往只能部分观测，人通常通过主动感知寻找未观测到的物体，并借助空间记忆返回已观测位置。现有机器人策略往往只侧重其中一种能力。MemSeek 将视觉搜索与记忆引导返回统一到一个全身视觉-语言-动作（VLA）策略中，从锚定在地图上的物体记忆中选择当前目标。研究采集了 60 小时遥操作演示，包含全身、灵巧手和颈部动作，并在真实 Unitree G1 上完成搬煎锅、推洗衣篮和踢球等任务。初步试验中，学习到的搜索比脚本扫描找到未观测物体的时间少 39.8%，记忆路径找到隐藏目标的时间比 π0.5 少 64.2%。",
+      "lede": "MemSeek 让同一套人形机器人策略既能主动寻找视野外物体，也能凭空间记忆返回目标，并在真实 Unitree G1 上完成多项全身操作任务。",
+      "tags": [
+        "人形机器人",
+        "视觉-语言-动作策略",
+        "空间记忆与主动搜索"
+      ],
+      "sections": {
+        "background": "日常操作任务通常只能看到部分场景，机器人需要主动转头或移动身体寻找视野外的物体，并在找到后依靠空间记忆返回此前观察过的位置。已有机器人策略往往只训练搜索或只训练记忆返回，难以在同一套全身动作中协调两种能力；难点在于搜索依赖当前图像，而返回依赖对视野外目标的记忆。",
+        "conclusion": "MemSeek 将视觉搜索和记忆引导返回整合进同一个全身 VLA 策略，并在真实 Unitree G1 上验证了搬煎锅、推洗衣篮和踢球等需要寻找视野外物体的任务。初步试验显示，学习到的搜索比脚本扫描找到未观测物体的时间少 39.8%，记忆路径找到隐藏目标的时间比 π0.5 少 64.2%。这些结果来自材料报告的设定和初步试验，尚不能外推到所有场景。",
+        "method": "输入包括语言指令、当前图像以及锚定在地图上的物体记忆，策略据此选择当前要前往或操作的目标。视觉路径从当前图像学习搜索，训练数据来自带头部跟随颈部相机的遥操作演示；门控记忆路径则在目标不在视野内时，依据记忆引导身体返回该目标。两条路径共享全身、灵巧手和颈部动作输出，训练使用 60 小时遥操作演示。已验证的改进来自搜索路径相对脚本扫描、记忆路径相对 π0.5 的初步时间对比，材料未提供更广泛的消融对照。",
+        "takeaways": "在家庭或仓储场景中，如果机器人需要先寻找视野外物品再返回操作，MemSeek 这类统一搜索与记忆的策略具有应用潜力。部署需要全身人形平台、可跟随头部的颈部相机、灵巧手以及带语言指令的遥操作演示数据。距离稳定真机部署仍需验证更多物体与场景下的成功率、长期记忆可靠性以及安全恢复能力；当前结论仅限材料报告的任务和初步试验。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "MemSeek：面向人形机器人视觉-语言-动作策略的全身搜索与空间记忆召回学习",
+          "summary": "日常任务往往只能部分观测，人通常通过主动感知寻找未观测到的物体，并借助空间记忆返回已观测位置。现有机器人策略往往只侧重其中一种能力。MemSeek 将视觉搜索与记忆引导返回统一到一个全身视觉-语言-动作（VLA）策略中，从锚定在地图上的物体记忆中选择当前目标。研究采集了 60 小时遥操作演示，包含全身、灵巧手和颈部动作，并在真实 Unitree G1 上完成搬煎锅、推洗衣篮和踢球等任务。初步试验中，学习到的搜索比脚本扫描找到未观测物体的时间少 39.8%，记忆路径找到隐藏目标的时间比 π0.5 少 64.2%。",
+          "lede": "MemSeek 让同一套人形机器人策略既能主动寻找视野外物体，也能凭空间记忆返回目标，并在真实 Unitree G1 上完成多项全身操作任务。",
+          "tags": [
+            "人形机器人",
+            "视觉-语言-动作策略",
+            "空间记忆与主动搜索"
+          ],
+          "sections": {
+            "background": "日常操作任务通常只能看到部分场景，机器人需要主动转头或移动身体寻找视野外的物体，并在找到后依靠空间记忆返回此前观察过的位置。已有机器人策略往往只训练搜索或只训练记忆返回，难以在同一套全身动作中协调两种能力；难点在于搜索依赖当前图像，而返回依赖对视野外目标的记忆。",
+            "conclusion": "MemSeek 将视觉搜索和记忆引导返回整合进同一个全身 VLA 策略，并在真实 Unitree G1 上验证了搬煎锅、推洗衣篮和踢球等需要寻找视野外物体的任务。初步试验显示，学习到的搜索比脚本扫描找到未观测物体的时间少 39.8%，记忆路径找到隐藏目标的时间比 π0.5 少 64.2%。这些结果来自材料报告的设定和初步试验，尚不能外推到所有场景。",
+            "method": "输入包括语言指令、当前图像以及锚定在地图上的物体记忆，策略据此选择当前要前往或操作的目标。视觉路径从当前图像学习搜索，训练数据来自带头部跟随颈部相机的遥操作演示；门控记忆路径则在目标不在视野内时，依据记忆引导身体返回该目标。两条路径共享全身、灵巧手和颈部动作输出，训练使用 60 小时遥操作演示。已验证的改进来自搜索路径相对脚本扫描、记忆路径相对 π0.5 的初步时间对比，材料未提供更广泛的消融对照。",
+            "takeaways": "在家庭或仓储场景中，如果机器人需要先寻找视野外物品再返回操作，MemSeek 这类统一搜索与记忆的策略具有应用潜力。部署需要全身人形平台、可跟随头部的颈部相机、灵巧手以及带语言指令的遥操作演示数据。距离稳定真机部署仍需验证更多物体与场景下的成功率、长期记忆可靠性以及安全恢复能力；当前结论仅限材料报告的任务和初步试验。"
+          }
+        },
+        "en": {
+          "title": "MemSeek: Learning Whole-Body Search and Spatial-Memory Recall for Humanoid VLAs",
+          "summary": "Everyday tasks are often only partially observable. People find unseen objects through active perception and return to observed ones using spatial memory, but prior robot policies typically address only one of these abilities. MemSeek unifies visual search and memory-guided return in a single whole-body vision-language-action (VLA) policy that selects its current target from a map-anchored object memory. The work collected 60 hours of teleoperated demonstrations with whole-body, dexterous-hand, and neck actions, and enabled a real Unitree G1 to carry a frying pan, push a laundry basket, and kick a ball when required objects were not all in view. In preliminary trials, learned search reached an unobserved object in 39.8% less time than a scripted scan, and the memory path found a hidden target in 64.2% less time than π0.5.",
+          "lede": "MemSeek enables one humanoid robot policy to actively search for out-of-view objects and return to targets using spatial memory, with whole-body manipulation tasks demonstrated on a real Unitree G1.",
+          "tags": [
+            "Humanoid robots",
+            "Vision-language-action policies",
+            "Spatial memory and active search"
+          ],
+          "sections": {
+            "background": "Everyday manipulation tasks are often only partially observable, so a robot must actively turn its head or move its body to find objects outside its view and later use spatial memory to return to previously observed locations. Existing robot policies tend to train either search or memory-guided return, making it difficult to coordinate both within the same whole-body motion. The challenge is that search relies on the current image, whereas return relies on memory of a target outside the image.",
+            "conclusion": "MemSeek integrates visual search and memory-guided return into one whole-body VLA policy and was validated on a real Unitree G1 for tasks including carrying a frying pan, pushing a laundry basket, and kicking a ball when required objects were not all in view. In preliminary trials, learned search reached an unobserved object in 39.8% less time than a scripted scan, and the memory path found a hidden target in 64.2% less time than π0.5. These results are limited to the reported setting and preliminary trials and do not establish generalization to all scenes.",
+            "method": "The input consists of a language instruction, the current image, and a map-anchored object memory, from which the policy selects the current target to approach or manipulate. A vision path learns to search from the current image using demonstrations recorded with a head-following neck camera, while a gated memory path uses memory to guide the body back to a selected target outside the view. Both paths share whole-body, dexterous-hand, and neck action outputs and are trained on 60 hours of teleoperated demonstrations. The reported improvements come from preliminary time comparisons of the search path against a scripted scan and the memory path against π0.5; the material provides no broader ablation comparison.",
+            "takeaways": "In home or warehouse settings, a policy that unifies search and memory could be useful when a robot must first find an out-of-view object and then return to manipulate it. Deployment requires a whole-body humanoid platform, a neck camera that follows the head, dexterous hands, and teleoperated demonstration data with language instructions. Stable real-world deployment still requires validation of success rates across more objects and scenes, long-term memory reliability, and safe recovery; the current conclusions are limited to the tasks and preliminary trials reported in the material."
+          }
+        }
+      },
+      "id": "2612.36166",
+      "original_title": "MemSeek: Learning Whole-Body Search and Spatial-Memory Recall for Humanoid VLAs",
+      "original_summary": "Everyday tasks are often partially observable, and people handle them by finding unobserved objects through active perception and returning to observed ones through spatial memory. However, prior robot policies focus on only one of the two. We hypothesize that coordinating visual search and memory-guided return within one vision-language-action (VLA) policy improves task performance over either ability alone. Coordinating the two is challenging because the same body and gaze motions draw on different information: the current image during search and the memory of an object outside the image during return. We present MemSeek, a whole-body VLA that selects its current target from a map-anchored object memory. A vision path learns to search from the current image through demonstrations with a head-following neck camera, and a gated memory path learns to return to the selected out-of-view target from the memory. To train both paths, we collected 60 hours of teleoperated demonstrations with whole-body, dexterous-hand and neck actions. Given language instructions, MemSeek enables a real Unitree G1 to carry a frying pan, push a laundry basket and kick a ball in scenes where the required objects are not all in view. In preliminary trials, its learned search reached an unobserved object in 39.8% less time than a scripted scan, and its memory found a hidden target in 64.2% less time than $π_{0.5}$. Project page: https://dscho1234.github.io/MemSeek/",
+      "url": "https://arxiv.org/abs/2612.36166v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-22T02:57:51+00:00",
+      "authors": [
+        "Daesol Cho",
+        "Wontaek Kim",
+        "Donghoon Baek",
+        "Jeongeun Park",
+        "Jinwoong Park",
+        "Akash Iyer",
+        "Joobee Park",
+        "Andrew Lieu",
+        "Jeonghwan Kim",
+        "Vineet Kulkarni",
+        "Jude Rifai",
+        "MinKi Kim",
+        "JinSeong Park",
+        "Seong-yeol Yoo",
+        "Jeyoun Dong",
+        "Joonho Lee",
+        "Sehoon Ha"
+      ],
+      "score": 4,
+      "versioned_id": "2612.36166v1",
+      "figure": {
+        "path": "./data/2026-12-25/figures/2612.36166.webp",
+        "caption": "Fig. 2: Overview. (1) The vision path generates every joint and predicts the target distribution αt. (2) With the vision path frozen, the memory path reads the five objects of highest αt and the body state, but not the image or the instruction. It generates a plan Pt and reads it back to generate body and gaze. Losses are shown in red. Right: at test time, the gate assigns body and gaze to the memory path while the selected target is remembered but out of view."
+      },
+      "code_url": null,
+      "project_url": "https://dscho1234.github.io/MemSeek/",
+      "pdf_url": "https://arxiv.org/pdf/2612.36166"
+    },
+    {
+      "title": "解耦以规划，重耦合以控制：利用世界模型实现长时程目标到达",
+      "summary": "世界模型能够规划几步之遥的目标，但面对远距离目标时，既需要知道整段路程该往哪里走，也需要知道沿途如何行动。现有方法通过训练额外模型来同时回答这两个问题。本文表明，两个组件就足够了：一个仅在观测数据上训练、不使用动作的扩散规划器提出若干条通往目标的路径，一个冻结的世界模型通过标准模型预测控制将这些路径转化为动作。将两者结合并非易事：规划器不了解动力学，而动作一次只能把学习到的状态推向少数几个方向。作者用行动过程中计算出的两个信号解决这一问题：规划器各条路径之间的分歧程度告诉控制器应紧密跟随路径的哪些部分；世界模型则指出在动作限制范围内能够弥合路径差距的哪一部分，从而决定向前瞄准多远以及系统当前处于哪条路径上。在四个目标距离相当于完整演示长度的仿真任务，以及 Isaac Lab 中的 DROID 三维机器人操作基准上，该方法取得了最高的平均成功率，能够从回合中段的扰动中恢复，并随世界模型变好而进一步提升，同时运行速度快于在动作空间上搜索。",
+      "lede": "仅用扩散规划器与冻结世界模型两个组件，通过行动中计算的两个信号实现规划与控制的耦合，在长时程目标到达任务上取得最高平均成功率。",
+      "tags": [
+        "机器人学",
+        "世界模型",
+        "长时程规划"
+      ],
+      "sections": {
+        "background": "长时程目标到达要求智能体既能在整段距离上判断方向，又能在每一步决定具体动作。世界模型擅长短时程规划，但目标较远时，现有方法通常需要额外训练模型来分别承担路径规划和动作生成，增加了训练成本与系统复杂度。",
+        "conclusion": "在四个目标距离相当于完整演示长度的仿真任务以及 Isaac Lab 的 DROID 三维机器人操作基准上，该方法取得了最高的平均成功率，能够从回合中段的扰动中恢复，并在使用更好的世界模型时获得进一步提升，且运行速度快于在动作空间上搜索。这些结论限于材料报告的仿真设定。",
+        "method": "输入是当前观测以及一个远距离目标，扩散规划器仅基于观测数据（不使用动作）提出多条通往目标的候选路径，冻结的世界模型则通过标准模型预测控制把这些路径转化为动作。由于规划器不了解动力学，且动作一次只能把学习到的状态推向少数几个方向，系统在行动过程中计算两个信号：规划器各条路径的分歧程度用于决定控制器应紧密跟随路径的哪些部分；世界模型用于判断在动作限制范围内能够弥合路径差距的哪一部分，从而设定向前瞄准的距离并确定系统当前跟随哪条路径。已验证的改进来自这两个信号对规划与控制的重耦合，而非额外训练模型。",
+        "takeaways": "该方法适用于需要跨越较长距离完成目标的机器人场景，例如在仿真中执行多步操作或导航任务，前提是已有可用的世界模型和仅基于观测训练的扩散规划器。若要部署到真机，需要具备与仿真一致的观测与动作接口，并验证世界模型在真实动力学下的预测精度。目前材料仅在仿真任务和 Isaac Lab 基准上报告结果，真机部署前还需补充真实环境中的扰动恢复与成功率验证。"
+      },
+      "i18n": {
+        "zh": {
+          "title": "解耦以规划，重耦合以控制：利用世界模型实现长时程目标到达",
+          "summary": "世界模型能够规划几步之遥的目标，但面对远距离目标时，既需要知道整段路程该往哪里走，也需要知道沿途如何行动。现有方法通过训练额外模型来同时回答这两个问题。本文表明，两个组件就足够了：一个仅在观测数据上训练、不使用动作的扩散规划器提出若干条通往目标的路径，一个冻结的世界模型通过标准模型预测控制将这些路径转化为动作。将两者结合并非易事：规划器不了解动力学，而动作一次只能把学习到的状态推向少数几个方向。作者用行动过程中计算出的两个信号解决这一问题：规划器各条路径之间的分歧程度告诉控制器应紧密跟随路径的哪些部分；世界模型则指出在动作限制范围内能够弥合路径差距的哪一部分，从而决定向前瞄准多远以及系统当前处于哪条路径上。在四个目标距离相当于完整演示长度的仿真任务，以及 Isaac Lab 中的 DROID 三维机器人操作基准上，该方法取得了最高的平均成功率，能够从回合中段的扰动中恢复，并随世界模型变好而进一步提升，同时运行速度快于在动作空间上搜索。",
+          "lede": "仅用扩散规划器与冻结世界模型两个组件，通过行动中计算的两个信号实现规划与控制的耦合，在长时程目标到达任务上取得最高平均成功率。",
+          "tags": [
+            "机器人学",
+            "世界模型",
+            "长时程规划"
+          ],
+          "sections": {
+            "background": "长时程目标到达要求智能体既能在整段距离上判断方向，又能在每一步决定具体动作。世界模型擅长短时程规划，但目标较远时，现有方法通常需要额外训练模型来分别承担路径规划和动作生成，增加了训练成本与系统复杂度。",
+            "conclusion": "在四个目标距离相当于完整演示长度的仿真任务以及 Isaac Lab 的 DROID 三维机器人操作基准上，该方法取得了最高的平均成功率，能够从回合中段的扰动中恢复，并在使用更好的世界模型时获得进一步提升，且运行速度快于在动作空间上搜索。这些结论限于材料报告的仿真设定。",
+            "method": "输入是当前观测以及一个远距离目标，扩散规划器仅基于观测数据（不使用动作）提出多条通往目标的候选路径，冻结的世界模型则通过标准模型预测控制把这些路径转化为动作。由于规划器不了解动力学，且动作一次只能把学习到的状态推向少数几个方向，系统在行动过程中计算两个信号：规划器各条路径的分歧程度用于决定控制器应紧密跟随路径的哪些部分；世界模型用于判断在动作限制范围内能够弥合路径差距的哪一部分，从而设定向前瞄准的距离并确定系统当前跟随哪条路径。已验证的改进来自这两个信号对规划与控制的重耦合，而非额外训练模型。",
+            "takeaways": "该方法适用于需要跨越较长距离完成目标的机器人场景，例如在仿真中执行多步操作或导航任务，前提是已有可用的世界模型和仅基于观测训练的扩散规划器。若要部署到真机，需要具备与仿真一致的观测与动作接口，并验证世界模型在真实动力学下的预测精度。目前材料仅在仿真任务和 Isaac Lab 基准上报告结果，真机部署前还需补充真实环境中的扰动恢复与成功率验证。"
+          }
+        },
+        "en": {
+          "title": "Decouple to Plan, Recouple to Control: Long Horizon Goal Reaching using a World Model",
+          "summary": "World models can plan toward goals a few steps away, but a distant goal requires knowing where to go over the whole distance and how to act along the way. Existing methods answer both questions by training additional models. This work shows that two components suffice: a diffusion planner trained on observations without actions proposes several paths to the goal, and a frozen world model turns them into actions through standard model predictive control. Combining the two is not trivial: the planner does not know the dynamics, and actions can move the learned state in only a few directions at a time. The authors address this with two signals computed while acting. How much the planner's paths disagree tells the controller which parts of a path to follow closely. The world model indicates which part of the gap to the path the actions can close within their limits, which sets how far ahead to aim and which path the system is on. On four simulated tasks with goals a full demonstration away and the DROID 3D robotic manipulation benchmark in Isaac Lab, the method reaches the highest average success, recovers from mid-episode perturbations, gains further from a better world model, and runs faster than searching over actions.",
+          "lede": "Using only a diffusion planner and a frozen world model, the method couples planning and control through two signals computed while acting, achieving the highest average success on long-horizon goal reaching.",
+          "tags": [
+            "Robotics",
+            "World Models",
+            "Long-Horizon Planning"
+          ],
+          "sections": {
+            "background": "Long-horizon goal reaching requires an agent to decide where to go over the whole distance and how to act at each step. World models are good at short-horizon planning, but when goals are far away, existing methods typically train additional models to handle path planning and action generation separately, increasing training cost and system complexity.",
+            "conclusion": "On four simulated tasks with goals a full demonstration away and the DROID 3D robotic manipulation benchmark in Isaac Lab, the method achieves the highest average success, recovers from mid-episode perturbations, improves further with a better world model, and runs faster than searching over actions. These conclusions are limited to the simulated settings reported in the material.",
+            "method": "The input is the current observation and a distant goal. A diffusion planner trained only on observations without actions proposes several candidate paths to the goal, and a frozen world model converts them into actions through standard model predictive control. Because the planner does not know the dynamics and actions can move the learned state in only a few directions at a time, the system computes two signals while acting: the disagreement among the planner's paths determines which parts of a path the controller should follow closely, and the world model indicates which part of the gap to the path the actions can close within their limits, setting how far ahead to aim and which path the system is on. The verified improvement comes from recoupling planning and control through these two signals rather than from training additional models.",
+            "takeaways": "The method suits robotic scenarios that require reaching goals across long distances, such as multi-step manipulation or navigation in simulation, provided a usable world model and a diffusion planner trained only on observations are available. Deployment on real hardware would require observation and action interfaces consistent with the simulation and validation of the world model's prediction accuracy under real dynamics. The material reports results only on simulated tasks and the Isaac Lab benchmark, so perturbation recovery and success rates in real environments still need to be verified before real-robot deployment."
+          }
+        }
+      },
+      "id": "2612.37544",
+      "original_title": "Decouple to Plan, Recouple to Control: Long Horizon Goal Reaching using a World Model",
+      "original_summary": "World models can plan towards goals a few steps away, but a goal far away requires knowing where to go over the whole distance and how to act along the way. Existing methods answer both by training additional models. We show that two components suffice. A diffusion planner, trained on observations without actions, proposes several paths to the goal, and a frozen world model turns them into actions through standard model predictive control. Combining the two is not trivial: the planner does not know the dynamics, and the actions can move the learned state in only a few directions at a time. We address this with two signals computed while acting. How much the planner's paths disagree tells the controller which parts of a path to follow closely. The world model tells which part of the gap to the path the actions can close within their limits, which sets how far ahead to aim and which path the system is on. On four simulated tasks with goals a full demonstration away and a DROID 3D robotic manipulation benchmark in Isaac Lab, the method reaches the highest average success, recovers from mid-episode perturbations, gains further from a better world model, and runs faster than searching over actions.",
+      "url": "https://arxiv.org/abs/2612.37544v2",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-22T17:32:13+00:00",
+      "authors": [
+        "Ciem Cornelissen",
+        "David Vander Mijnsbrugge",
+        "Pieter Simoens"
+      ],
+      "score": 4,
+      "versioned_id": "2612.37544v2",
+      "figure": {
+        "path": "./data/2026-12-25/figures/2612.37544.webp",
+        "caption": "Figure 15: Visual overview of the evaluated environments (start and goal observations). (a) Standard four-environment suite: TwoRoom, Reacher, PushT, and Cube. (b) DROID 3D tabletop manipulation suite in Isaac Lab across three scenes, including distractor scenes and the two-stage sequence task (Cube then banana)."
+      },
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.37544"
+    }
+  ]
+}

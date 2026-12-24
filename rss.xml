@@ -6,6 +6,20 @@
     <description>机器人行业资讯与 arXiv 论文精选</description>
     <language>zh-CN</language>
     <item>
+      <title>2026-12-25 机器人资讯 | 人形机器人暂时放下双腿，转向轮式底座</title>
+      <link>https://jdreamflying.github.io/robo-daily-digest/news.html?date=2026-12-25</link>
+      <guid isPermaLink="false">robo-daily-digest:2026-12-25:news</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从 276 条来源中精选 6 条。</description>
+    </item>
+    <item>
+      <title>2026-12-25 机器人论文 | Roll-JEPA：压缩世界而不丢失控制</title>
+      <link>https://jdreamflying.github.io/robo-daily-digest/index.html?date=2026-12-25</link>
+      <guid isPermaLink="false">robo-daily-digest:2026-12-25:papers</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从 100 条来源中精选 8 条。</description>
+    </item>
+    <item>
       <title>2026-12-24 机器人资讯 | Lucid 工厂同时生产豪华电动车和无人出租车，首批商用无人出租车已发往加州</title>
       <link>https://jdreamflying.github.io/robo-daily-digest/news.html?date=2026-12-24</link>
       <guid isPermaLink="false">robo-daily-digest:2026-12-24:news</guid>
@@ -409,20 +423,6 @@
       <link>https://jdreamflying.github.io/robo-daily-digest/index.html?date=2026-11-25</link>
       <guid isPermaLink="false">robo-daily-digest:2026-11-25:papers</guid>
       <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>从 87 条来源中精选 8 条。</description>
-    </item>
-    <item>
-      <title>2026-11-24 机器人资讯 | Uber、Nuro 与 Lucid 在旧金山湾区启动完全无人驾驶出租车测试</title>
-      <link>https://jdreamflying.github.io/robo-daily-digest/news.html?date=2026-11-24</link>
-      <guid isPermaLink="false">robo-daily-digest:2026-11-24:news</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-      <description>从 231 条来源中精选 8 条。</description>
-    </item>
-    <item>
-      <title>2026-11-24 机器人论文 | 潜在雅可比引导：从预训练人形控制器中激发富接触的分布外行为</title>
-      <link>https://jdreamflying.github.io/robo-daily-digest/index.html?date=2026-11-24</link>
-      <guid isPermaLink="false">robo-daily-digest:2026-11-24:papers</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
       <description>从 87 条来源中精选 8 条。</description>
     </item>
   </channel>
