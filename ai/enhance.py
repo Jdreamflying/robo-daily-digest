@@ -4,13 +4,18 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from itertools import islice
 from math import log1p
+from urllib.parse import urlsplit
 
 import requests
 
+from ai.checks import problems
+from ai.materials import abstract_only, combine, gather_all, writable
 from digest_common import DATA, RAW, ROOT, config, date_parser, load_env, read_json, read_jsonl, recent_items, write_json
 from daily_arxiv.fetch_arxiv import published_ids, unversioned
 from feed_utils import matches_keyword, normalized_words
@@ -118,6 +123,11 @@ INDUSTRY_DEVELOPMENT = re.compile(
 )
 
 
+PROMOTION = re.compile(
+    r"\b(?:press release|sponsored|advertorial|job openings?|hiring|WLED|LED strips?)\b|软文|招聘", re.I,
+)
+
+
 def weak_news(row):
     return bool(
         NEWS_SOFT_TITLE.search(row["title"])
@@ -159,13 +169,14 @@ def news_rule_score(row, keywords, source_type):
 
 
 def rule_score(row, kind, keywords, source_type=""):
+    """Offline stand-in for the model filter, on the same 1-10 scale."""
     if kind == "news":
-        return news_rule_score(row, keywords, source_type)
+        return 2 * news_rule_score(row, keywords, source_type)
     generic = {"机器人", "机器人研究"}
     title_hits = set(entry_topics(row, keywords, title_only=True)) - generic
     all_hits = set(entry_topics(row, keywords)) - generic
     weight = len(all_hits) + len(title_hits)
-    return min(5, 2 + (weight + 1) // 2)
+    return 2 * min(5, 2 + (weight + 1) // 2)
 
 
 LATEX_WRAPPER = re.compile(r"\\(?:text|textnormal|textbf|textit|mathrm|mathbf|mathit|mathcal|emph|operatorname)\s*\{([^{}]*)\}")
@@ -290,11 +301,19 @@ def rule_editor(row, kind, keywords):
 
 
 def valid_score(value):
-    return type(value) is int and 1 <= value <= 5
+    return type(value) is int and 1 <= value <= 10
+
+
+def paper_assessment(value):
+    if not isinstance(value, dict) or not valid_score(value.get("score")):
+        return None
+    hook = value.get("hook")
+    return {"score": value["score"], "hook": hook.strip()[:120] if isinstance(hook, str) else ""}
 
 
 def news_assessment(value):
-    if not isinstance(value, dict) or not valid_score(value.get("score")):
+    assessment = paper_assessment(value)
+    if assessment is None:
         return None
     status = value.get("history_status")
     if status not in ("new", "duplicate", "update"):
@@ -306,16 +325,19 @@ def news_assessment(value):
     if status == "update" and (not isinstance(progress, str) or not progress.strip()):
         return None
     return {
-        "score": value["score"], "history_status": status, "category": category,
+        **assessment, "history_status": status, "category": category,
         "new_progress": progress.strip()[:350] if status == "update" else "",
     }
+
+
+ASSESS = {"news": news_assessment, "papers": paper_assessment}
 
 
 def filter_result(result, ids, kind="papers"):
     scores = {}
     for item in result.get("scores", []):
-        if isinstance(item, dict) and isinstance(item.get("id"), str) and item["id"] in ids and valid_score(item.get("score")):
-            assessment = news_assessment(item) if kind == "news" else item["score"]
+        if isinstance(item, dict) and isinstance(item.get("id"), str) and item["id"] in ids:
+            assessment = ASSESS[kind](item)
             if assessment is not None:
                 scores[item["id"]] = assessment
     if not scores:
@@ -323,8 +345,42 @@ def filter_result(result, ids, kind="papers"):
     return scores
 
 
+def ranking_result(result, ids):
+    """Read the ranking top down; every story ends up in exactly one place."""
+    listed = {}
+    for item in result.get("ranking", []) if isinstance(result, dict) else []:
+        if isinstance(item, dict) and item.get("id") in ids and item["id"] not in listed:
+            why, merge = item.get("why"), item.get("merge")
+            listed[item["id"]] = (
+                why.strip()[:120] if isinstance(why, str) else "",
+                [other for other in merge if other in ids and other != item["id"]] if isinstance(merge, list) else [],
+            )
+    ranking, home = {}, {}
+    for identifier, (why, merge) in listed.items():
+        # Already folded into a higher story, or says it repeats one: its reports go there.
+        host = home.get(identifier) or next((home[other] for other in merge if other in home), None)
+        if not host:
+            host = identifier
+            ranking[host] = {"why": why, "merge": []}
+        for other in (identifier, *merge):
+            if other not in home:
+                home[other] = host
+                if other != host:
+                    ranking[host]["merge"].append(other)
+    if not ranking:
+        raise ValueError("no valid ranking")
+    return ranking
+
+
 HAN = re.compile(r"[\u3400-\u9fff\uf900-\ufaff\U00020000-\U000323af]")
 TECH_TAG = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,29}(?: [A-Za-z0-9][A-Za-z0-9._+-]{0,29})?")
+NOTE_LABEL = re.compile(r"^(?:要打的折扣|折扣|争论|讨论|caveat|debate|discussion)\s*[：:]\s*", re.I)
+
+
+def space_mixed(text):
+    """Put a thin gap between Chinese and Latin words or figures, consistently."""
+    text = re.sub(r"(?<=[\u4e00-\u9fff])(?=[A-Za-z0-9])|(?<=[A-Za-z0-9%])(?=[\u4e00-\u9fff])", " ", text)
+    return text
 
 
 def check_language(text, lang, field):
@@ -362,8 +418,8 @@ def valid_locale(value, kind, lang):
     clean = {key: value[key].strip() for key in required}
     clean["tags"] = tags
     language_fields = [(key, clean[key]) for key in required] + [("tags", tag) for tag in tags]
-    if kind == "papers":
-        sections = value.get("sections")
+    if kind == "papers" and "sections" in value:
+        sections = value["sections"]
         keys = ("background", "conclusion", "method", "takeaways")
         if not isinstance(sections, dict) or any(not isinstance(sections.get(key), str) or not sections[key].strip()
                                                    for key in keys):
@@ -372,14 +428,31 @@ def valid_locale(value, kind, lang):
         language_fields.extend(clean["sections"].items())
     else:
         analysis = value.get("analysis")
-        if not isinstance(analysis, list) or not 2 <= len(analysis) <= 3 or any(
+        if not isinstance(analysis, list) or not 1 <= len(analysis) <= 5 or any(
             not isinstance(part, str) or not part.strip() for part in analysis
         ):
-            raise ValueError("invalid news analysis")
+            raise ValueError("invalid analysis")
         clean["analysis"] = [part.strip() for part in analysis]
         language_fields.extend(("analysis", part) for part in clean["analysis"])
+        for key in ("debate", "caveat"):
+            note = value.get(key) or ""
+            if not isinstance(note, str):
+                raise ValueError(f"invalid {key}")
+            if note.strip():
+                clean[key] = note.strip()
+                language_fields.append((key, clean[key]))
     for field, content in language_fields:
         check_language(content, lang, field)
+    for key in ("debate", "caveat"):
+        # The page prints its own heading above these notes.
+        if clean.get(key):
+            clean[key] = NOTE_LABEL.sub("", clean[key])
+    if lang == "zh":
+        for key in ("title", "summary", "lede", "debate", "caveat"):
+            if key in clean:
+                clean[key] = space_mixed(clean[key])
+        if "analysis" in clean:
+            clean["analysis"] = [space_mixed(part) for part in clean["analysis"]]
     return clean
 
 
@@ -394,6 +467,26 @@ def editor_result(result, kind):
     selected = zh.copy()
     selected["i18n"] = {"zh": zh, "en": en}
     return selected
+
+
+def brief_result(result, ids):
+    """Validate one-line items independently so a bad one does not sink the batch."""
+    briefs = {}
+    for item in result.get("items", []) if isinstance(result, dict) else []:
+        if not isinstance(item, dict) or item.get("id") not in ids or item["id"] in briefs:
+            continue
+        locales = {}
+        for lang in ("zh", "en"):
+            locale = item.get(lang)
+            if isinstance(locale, dict) and isinstance(locale.get("summary"), str):
+                locales[lang] = {**locale, "lede": locale["summary"], "analysis": [locale["summary"]]}
+        try:
+            briefs[item["id"]] = editor_result({"i18n": locales}, "news")
+        except ValueError as exc:
+            print(f"Dropped brief {item['id']}: {exc}", file=sys.stderr)
+    if not briefs:
+        raise ValueError("no valid briefs")
+    return briefs
 
 
 THINK_BLOCK = re.compile(r"<think\b[^>]*>.*?</think\s*>", re.I | re.S)
@@ -411,8 +504,13 @@ def extract_json_object(content):
     raise ValueError("no complete JSON object in model reply")
 
 
+class AccountError(RuntimeError):
+    """The key is rejected or the balance is used up; no later call can succeed."""
+
+
 class EditorAPI:
-    def __init__(self):
+    def __init__(self, writing=None):
+        writing = writing or {}
         self.base = (os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
         self.filter_model = os.getenv("FILTER_MODEL") or "gpt-4o-mini"
         self.editor_model = os.getenv("EDITOR_MODEL") or "gpt-4o-mini"
@@ -421,32 +519,75 @@ class EditorAPI:
             raise ValueError("EDITOR_MAX_TOKENS must be positive")
         self.delay = max(0, float(os.getenv("API_DELAY_SECONDS") or "1"))
         self.json_mode = os.getenv("OPENAI_JSON_MODE", "").casefold() in {"1", "true", "yes", "on"}
+        self.deepseek = (urlsplit(self.base).hostname or "").endswith("deepseek.com")
+        self.efforts = {stage: writing.get(f"{stage}_effort") for stage in ("filter", "chief", "editor", "proof", "brief")}
+        self.parallel = max(1, int(writing.get("parallel", 1)))
+        self.usage = Counter()
+        self.stage_output = Counter()
+        self.lock = threading.Lock()
         self.next_call = 0.0
         self.session = requests.Session()
         self.session.headers["Authorization"] = f"Bearer {os.environ['OPENAI_API_KEY'].strip()}"
 
-    def ask(self, model, prompt, payload, validate, label, *, max_tokens=None):
+    def wait_turn(self):
+        """Space request starts by the configured delay, across worker threads."""
+        with self.lock:
+            now = time.monotonic()
+            start = max(now, self.next_call)
+            self.next_call = start + self.delay
+        time.sleep(start - now)
+
+    def request_body(self, model, prompt, payload, max_tokens, effort):
+        request = {"model": model, "temperature": 0.2, "messages": [
+            {"role": "system", "content": prompt},
+            {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
+        ]}
+        if self.json_mode:
+            request["response_format"] = {"type": "json_object"}
+        if self.deepseek:
+            # DeepSeek thinks by default and counts its reasoning against max_tokens.
+            request["thinking"] = {"type": "enabled" if effort else "disabled"}
+            if effort:
+                request["reasoning_effort"] = effort
+                max_tokens = max(max_tokens or 0, 24000)
+        if max_tokens is not None:
+            request["max_tokens"] = max_tokens
+        return request
+
+    def record_usage(self, usage, stage="other"):
+        if not isinstance(usage, dict):
+            return
+        with self.lock:
+            self.usage["calls"] += 1
+            if type(usage.get("completion_tokens")) is int:
+                self.stage_output[stage] += usage["completion_tokens"]
+            for key in ("prompt_tokens", "completion_tokens", "prompt_cache_hit_tokens"):
+                if type(usage.get(key)) is int:
+                    self.usage[key] += usage[key]
+
+    def ask(self, model, prompt, payload, validate, label, *, max_tokens=None, stage=None):
         error = "unknown error"
         attempt = 0
+        effort = self.efforts.get(stage)
         while attempt < 3:
-            time.sleep(max(0, self.next_call - time.monotonic()))
+            self.wait_turn()
             retry_delay = 2 ** attempt
-            request = {"model": model, "temperature": 0.2, "messages": [
-                {"role": "system", "content": prompt},
-                {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
-            ]}
-            if self.json_mode:
-                request["response_format"] = {"type": "json_object"}
-            if max_tokens is not None:
-                request["max_tokens"] = max_tokens
+            request = self.request_body(model, prompt, payload, max_tokens, effort)
             try:
-                response = self.session.post(f"{self.base}/chat/completions", json=request, timeout=(10, 65))
+                response = self.session.post(
+                    f"{self.base}/chat/completions", json=request, timeout=(10, 300 if effort else 90),
+                )
                 response.raise_for_status()
-                content = response.json()["choices"][0]["message"]["content"]
+                reply = response.json()
+                self.record_usage(reply.get("usage"), stage)
+                content = reply["choices"][0]["message"]["content"]
                 return validate(extract_json_object(content))
             except requests.HTTPError as exc:
                 status = exc.response.status_code
                 error = f"HTTP {status}"
+                if status in {401, 402}:
+                    reason = "the API key was rejected" if status == 401 else "the account balance is used up"
+                    raise AccountError(f"Stopped at {label}: {reason} (HTTP {status}). No edition was written.") from exc
                 if status == 400 and "response_format" in request:
                     self.json_mode = False
                     print("Model endpoint returned HTTP 400 with JSON mode; retrying without response_format.", file=sys.stderr)
@@ -460,11 +601,9 @@ class EditorAPI:
                 error = str(exc) or type(exc).__name__
             except (requests.RequestException, KeyError, IndexError, TypeError, AttributeError) as exc:
                 error = type(exc).__name__
-            finally:
-                self.next_call = time.monotonic() + self.delay
             attempt += 1
             if attempt < 3:
-                self.next_call = max(self.next_call, time.monotonic() + retry_delay)
+                time.sleep(retry_delay)
         print(f"Skipped {label}: {error}", file=sys.stderr)
         return None
 
@@ -484,12 +623,25 @@ def article_payload(row):
     return {key: row.get(key, "") for key in ("id", "title", "summary", "tags", "published")}
 
 
+def byline(row):
+    """Who did it: the first and senior authors plus the lab, when known."""
+    authors = row.get("authors") or []
+    shown = authors if len(authors) <= 7 else [*authors[:4], "…", *authors[-2:]]
+    return {key: value for key, value in (("authors", shown), ("org", row.get("org", ""))) if value}
+
+
+def pooled(api, function, values):
+    with ThreadPoolExecutor(max_workers=api.parallel) as pool:
+        return list(pool.map(function, values))
+
+
 def model_scores(api, rows, kind, keywords, batch_size, source_types=None, *, history=()):
     prompt = (PROMPTS / "filter.txt").read_text(encoding="utf-8")
     scores, pending = {}, []
     for row in rows:
-        article = article_payload(row)
+        article = {**article_payload(row), **byline(row)}
         if kind == "news":
+            article["summary"] = shorten(row["summary"], 900)
             article.update(
                 source=row["source"], url=row["url"],
                 source_type=(source_types or {}).get(row["source"], ""),
@@ -502,8 +654,7 @@ def model_scores(api, rows, kind, keywords, batch_size, source_types=None, *, hi
         if kind == "news":
             cache_input.append(history)
         path = api.cache_path("filter", api.filter_model, prompt, cache_input)
-        validate = news_assessment if kind == "news" else lambda value: value if valid_score(value) else None
-        score = safe_cache_read(path, validate) if path.is_file() else None
+        score = safe_cache_read(path, ASSESS[kind]) if path.is_file() else None
         if score is not None:
             scores[row["id"]] = score
         else:
@@ -511,14 +662,20 @@ def model_scores(api, rows, kind, keywords, batch_size, source_types=None, *, hi
 
     def ask_for_scores(articles, label):
         ids = {article["id"] for article in articles}
-        payload = {"kind": kind, "keywords": keywords, "items": articles}
+        # The shared prefix goes first so providers with prompt caching can reuse it.
+        payload = {"kind": kind, "keywords": keywords}
         if kind == "news":
             payload["recent_coverage"] = history
-        return api.ask(api.filter_model, prompt, payload, lambda result: filter_result(result, ids, kind), label) or {}
+        payload["items"] = articles
+        return api.ask(
+            api.filter_model, prompt, payload, lambda result: filter_result(result, ids, kind), label,
+            stage="filter",
+        ) or {}
 
-    for start in range(0, len(pending), batch_size):
+    def score_batch(start):
         batch = pending[start:start + batch_size]
         result = ask_for_scores([article for article, _ in batch], f"{kind} batch {start // batch_size + 1}")
+        found = {}
         for article, path in batch:
             identifier = article["id"]
             score = result.get(identifier)
@@ -526,25 +683,131 @@ def model_scores(api, rows, kind, keywords, batch_size, source_types=None, *, hi
                 score = ask_for_scores([article], f"{kind} filter {identifier}").get(identifier)
             if score is not None:
                 write_json(path, score)
-                scores[identifier] = score
+                found[identifier] = score
+        return found
+
+    for found in pooled(api, score_batch, range(0, len(pending), batch_size)):
+        scores.update(found)
     return scores
 
 
-def model_article(api, prompt, row, kind):
-    payload = article_payload(row)
-    if kind == "news" and row.get("new_progress"):
-        payload["new_progress"] = row["new_progress"]
-    path = api.cache_path("editor", api.editor_model, prompt, [kind, payload])
+def chief_ranking(api, rows, kind, limit, materials):
+    """Compare the shortlist side by side; batch scores alone are not comparable across batches."""
+    prompt = (PROMPTS / "chief.txt").read_text(encoding="utf-8")
+    items = []
+    for row in rows:
+        material = materials.get(row["id"], {})
+        item = {
+            "id": row["id"], "title": row["title"], **byline(row), "published": row.get("published", ""),
+            "score": row["score"], "hook": row.get("hook", ""),
+            "excerpt": shorten(material.get("text") or row["summary"], 1100),
+        }
+        if kind == "news":
+            item.update(source=origin(row), category=row.get("category", "robotics"))
+        for field in ("attention", "engagement"):
+            if row.get(field):
+                item[field] = row[field]
+        if material.get("discussion"):
+            item["discussion"] = shorten(material["discussion"]["text"], 700)
+        items.append(item)
+    ids = {row["id"] for row in rows}
+    return api.ask(
+        api.editor_model, prompt, {"kind": kind, "limit": limit, "items": items},
+        lambda result: ranking_result(result, ids), f"{kind} ranking",
+        max_tokens=api.editor_max_tokens, stage="chief",
+    )
+
+
+def origin(row):
+    """Name the publisher of a link, not the aggregator that surfaced it."""
+    host = (urlsplit(row["url"]).hostname or "").removeprefix("www.")
+    if row.get("source") == "Hacker News" and host and host != "news.ycombinator.com":
+        return host
+    return row["source"]
+
+
+def writing_payload(row, kind, material):
+    payload = {
+        "id": row["id"], "title": row["title"], **byline(row), "published": row.get("published", ""),
+        "tags": row.get("tags", []), "hook": row.get("hook", ""),
+    }
+    if kind == "news":
+        payload["source"] = origin(row)
+        if row.get("new_progress"):
+            payload["new_progress"] = row["new_progress"]
+    if material["basis"] == "full_text" and row.get("summary"):
+        payload["summary"] = shorten(row["summary"], 1800)
+    payload["text"] = material["text"]
+    if material["discussion"]:
+        payload["discussion"] = {key: material["discussion"][key] for key in ("site", "points", "comments", "text")}
+    return payload
+
+
+def body_length(article):
+    return sum(map(len, article["i18n"]["zh"].get("analysis", [])))
+
+
+def model_article(api, prompt, row, kind, material):
+    """Draft from the full material, then proofread the draft against that same material."""
+    payload = writing_payload(row, kind, material)
+    proof = (PROMPTS / "proof.txt").read_text(encoding="utf-8")
+    path = api.cache_path("editor", api.editor_model, prompt + proof, [kind, api.efforts["editor"], api.efforts["proof"], payload])
     cached = safe_cache_read(path, lambda value: editor_result(value, kind)) if path.is_file() else None
     if cached:
         return cached
-    result = api.ask(
-        api.editor_model, prompt, payload, lambda value: editor_result(value, kind), f"editor {row['id']}",
-        max_tokens=api.editor_max_tokens,
-    )
+    source = json.dumps(payload, ensure_ascii=False)
+
+    def write(instructions, request, stage):
+        return api.ask(
+            api.editor_model, instructions, request, lambda value: editor_result(value, kind), f"{stage} {row['id']}",
+            max_tokens=api.editor_max_tokens, stage=stage,
+        )
+
+    result = write(prompt, payload, "editor")
+    notes = problems(result, source) if result else []
+    if result:
+        revised = write(proof, {**payload, "draft": result["i18n"], "revise": notes}, "proof")
+        left = problems(revised, source) if revised else notes
+        # Proofreading may tighten a piece, not gut it.
+        if revised and len(left) <= len(notes) and body_length(revised) >= 0.65 * body_length(result):
+            result, notes = revised, left
+    if notes:
+        print(f"Check by hand {row['id']}: {'；'.join(notes)}", file=sys.stderr)
     if result:
         write_json(path, result)
     return result
+
+
+def model_briefs(api, rows, kind, materials):
+    if not rows:
+        return {}
+    prompt = (PROMPTS / "brief_editor.txt").read_text(encoding="utf-8")
+    items = []
+    for row in rows:
+        payload = writing_payload(row, kind, materials[row["id"]])
+        payload["text"] = shorten(payload["text"], 2600)
+        payload.pop("summary", None)
+        if "discussion" in payload:
+            payload["discussion"]["text"] = shorten(payload["discussion"]["text"], 900)
+        items.append(payload)
+    ids = {row["id"] for row in rows}
+    path = api.cache_path("editor", api.editor_model, prompt, [kind, items])
+    cached = safe_cache_read(path, lambda value: value if set(value) <= ids else None) if path.is_file() else None
+    if cached:
+        return cached
+    briefs = api.ask(
+        api.editor_model, prompt, {"kind": kind, "items": items}, lambda result: brief_result(result, ids),
+        f"{kind} briefs", max_tokens=max(api.editor_max_tokens, 6000), stage="brief",
+    ) or {}
+    sources = {item["id"]: json.dumps(item, ensure_ascii=False) for item in items}
+    for identifier in list(briefs):
+        # A one-line item has no room for a doubtful figure.
+        if notes := [note for note in problems(briefs[identifier], sources[identifier]) if "找不到" in note]:
+            print(f"Dropped brief {identifier}: {notes[0]}", file=sys.stderr)
+            del briefs[identifier]
+    if briefs:
+        write_json(path, briefs)
+    return briefs
 
 
 def engagement_weight(metrics):
@@ -567,8 +830,8 @@ def diversity_rank(rows, scores, keywords):
     remaining = list(rows)
     while remaining:
         index = max(range(len(remaining)), key=lambda i: (
-            scores[remaining[i]["id"]] + attention[remaining[i]["id"]]
-            + min(3, len(topics[remaining[i]["id"]] - seen)) * 0.08,
+            scores[remaining[i]["id"]] + 3 * attention[remaining[i]["id"]]
+            + min(3, len(topics[remaining[i]["id"]] - seen)) * 0.16,
             remaining[i].get("published", ""),
         ))
         row = remaining.pop(index)
@@ -590,9 +853,7 @@ def rank_rows(rows, scores, kind, keywords, source_types):
     if kind == "papers":
         return diversity_rank(rows, scores, keywords)
     return sorted(rows, key=lambda row: (
-        scores[row["id"]],
-        0.4 * (source_types.get(row["source"]) in FIRST_HAND_SOURCES)
-        + engagement_weight(row.get("engagement", {})),
+        scores[row["id"]] + 2 * engagement_weight(row.get("engagement", {})),
         source_types.get(row["source"]) in FIRST_HAND_SOURCES,
         row["published"],
     ), reverse=True)
@@ -607,61 +868,38 @@ def within_source_quota(rows, quotas, default):
             yield row
 
 
-def select_articles(ranked, kind, limit, max_ai, quotas, default_quota, edit):
+def lay_out(ranked, kind, limit, deep, quotas=None, default_quota=3, target_ai=4, max_ai=6):
+    """Choose rows in ranked order within source and topic limits, best stories first."""
     if kind == "papers":
-        return list(islice((article for row in ranked if (article := edit(row))), limit))
-
-    selected = []
-    source_counts = Counter()
-
-    def choose(row):
-        if source_counts[row["source"]] >= quotas.get(row["source"], default_quota):
-            return
-        if article := edit(row):
-            selected.append(article)
-            source_counts[row["source"]] += 1
-
+        return list(ranked)[:limit]
+    ranked = list(within_source_quota(ranked, quotas or {}, default_quota))
+    robots = sum(row.get("category") != "ai_frontier" for row in ranked)
+    ai_cap = min(max_ai, max(min(target_ai, limit), limit - robots))
+    robot_cap = limit - min(ai_cap, len(ranked) - robots)
+    chosen, counts = [], Counter()
     for row in ranked:
-        if len(selected) == limit:
-            return selected
-        if row.get("category") != "ai_frontier":
-            choose(row)
-    robotics_count = len(selected)
-    ai_limit = min(max_ai, 4) if robotics_count >= 6 else max_ai
-    fill_to = min(limit, robotics_count + ai_limit)
-    for row in ranked:
-        if len(selected) >= fill_to:
-            break
-        if row.get("category") == "ai_frontier":
-            choose(row)
-    return selected
+        ai = row.get("category") == "ai_frontier"
+        if len(chosen) < limit and counts[ai] < (ai_cap if ai else robot_cap):
+            counts[ai] += 1
+            chosen.append(row)
+    leads = chosen[:deep]
+    if leads and all(row.get("category") == "ai_frontier" for row in leads):
+        # This is a robotics digest, so one long read is always about robots when there is a candidate.
+        robot = next((row for row in chosen[deep:] if row.get("category") != "ai_frontier"), None)
+        if robot:
+            chosen.remove(robot)
+            chosen.insert(deep - 1, robot)
+    return chosen
 
 
-def publish_issue(day, kind, source, settings, api, limit=None, candidate_limit=None):
-    raw = RAW / f"{day}_{source}.jsonl"
-    rows, meta = read_jsonl(raw), read_json(raw.with_suffix(".meta.json"))
-    if kind == "papers":
-        already_published = published_ids(day)
-        rows = [row for row in rows if unversioned(row["id"]) not in already_published]
-    keywords = settings["keywords"]
-    sample = limit is not None
-    selection = settings["selection"]
-    limit = selection[kind] if limit is None else limit
-    if kind == "news":
-        limit = min(limit, 10)
-    news = settings["news"]
-    default_quota = news.get("default_max_per_source", 3)
-    news_sources = [*news["rss"]]
-    if news.get("hacker_news"):
-        news_sources.append(news["hacker_news"])
-    quotas = {feed["name"]: feed["max_items"] for feed in news_sources if "max_items" in feed}
-    source_types = {feed["name"]: feed.get("source_type", "") for feed in news_sources}
-    max_ai = min(5, max(0, selection.get("max_ai_news", 5)))
-    minimum = selection.get("min_news_score", 3) if kind == "news" else 1
+def shortlist(day, kind, rows, settings, api, limit, candidate_limit, sample, source_types, quotas):
+    """Score every candidate and return the ones worth comparing, best first."""
+    keywords, selection = settings["keywords"], settings["selection"]
+    default_quota = settings["news"].get("default_max_per_source", 3)
+    max_ai = selection.get("max_ai_news", 6)
+    minimum = selection.get("min_news_score" if kind == "news" else "min_paper_score", 6 if kind == "news" else 5)
     if not valid_score(minimum):
-        raise ValueError("selection.min_news_score must be an integer between 1 and 5")
-    filename = "paper_editor.txt" if kind == "papers" else "news_editor.txt"
-    prompt = (PROMPTS / filename).read_text(encoding="utf-8")
+        raise ValueError(f"selection.min_{kind}_score must be an integer between 1 and 10")
 
     def score_by_rules(row):
         return rule_score(row, kind, keywords, source_types.get(row["source"], ""))
@@ -680,93 +918,185 @@ def publish_issue(day, kind, source, settings, api, limit=None, candidate_limit=
             candidates = robotics + list(islice((row for row in ranked if row["id"] not in reserved), cap - len(robotics)))
         else:
             candidates = list(islice(ranked, cap))
-    history = [
-        {
-            "date": day_published,
-            "title": item.get("original_title") or item["title"],
-            "summary": (item.get("summary") or item.get("original_summary") or "")[:240],
-        }
-        for day_published, item in recent_items(day, "news.json")
-    ] if api and kind == "news" else []
+    duplicates = 0
     if api:
-        scores = model_scores(
+        history = [
+            {
+                "date": day_published,
+                "title": item.get("original_title") or item["title"],
+                "summary": (item.get("summary") or item.get("original_summary") or "")[:240],
+            }
+            for day_published, item in recent_items(day, "news.json")
+        ] if kind == "news" else []
+        assessments = model_scores(
             api, candidates, kind, keywords, max(1, selection["filter_batch_size"]), source_types, history=history,
         )
-    else:
-        scores = {row["id"]: score_by_rules(row) for row in candidates}
-    duplicate_count = 0
-    if api and kind == "news":
+        scores = {}
         for row in candidates:
-            identifier = row["id"]
-            assessment = scores.get(identifier)
+            assessment = assessments.get(row["id"])
             if assessment is None:
                 continue
-            if assessment["history_status"] == "duplicate":
-                duplicate_count += 1
-                scores[identifier] = 0
-            else:
-                scores[identifier] = min(2, assessment["score"]) if weak_news(row) else assessment["score"]
-                row["category"] = assessment["category"]
-                if assessment["new_progress"]:
-                    row["new_progress"] = assessment["new_progress"]
-    qualified = [row for row in candidates if row["id"] in scores and scores[row["id"]] >= minimum]
-    ranked = rank_rows(qualified, scores, kind, keywords, source_types)
-
-    def edit(row):
-        edited = model_article(api, prompt, row, kind) if api else rule_editor(row, kind, keywords)
-        if edited:
-            item = {
-                **edited, "id": row["id"], "original_title": row["title"], "original_summary": row["summary"],
-                "url": row["url"], "source": row["source"], "published": row["published"],
-                "authors": row.get("authors", []), "score": scores[row["id"]],
-            }
+            scores[row["id"]] = assessment["score"]
+            row["hook"] = assessment["hook"]
             if kind == "papers":
-                item.update(versioned_id=row.get("versioned_id", row["id"]), figure=None)
-            else:
-                item["category"] = row.get("category", "robotics")
-            for field in ("attention", "engagement", "discussion_url", "new_progress"):
-                if row.get(field):
-                    item[field] = row[field]
-            return item
-        return None
+                continue
+            row["category"] = assessment["category"]
+            if assessment["history_status"] == "duplicate":
+                duplicates += 1
+                scores[row["id"]] = 0
+            elif PROMOTION.search(row["title"]):
+                scores[row["id"]] = min(3, assessment["score"])
+            if assessment["new_progress"]:
+                row["new_progress"] = assessment["new_progress"]
+    else:
+        scores = {row["id"]: score_by_rules(row) for row in candidates}
+    qualified = [row for row in candidates if scores.get(row["id"], 0) >= minimum]
+    for row in qualified:
+        row["score"] = scores[row["id"]]
+    ranked = list(rank_rows(qualified, scores, kind, keywords, source_types))
+    return ranked, {"candidates": candidates, "scored_count": len(scores), "event_duplicate_count": duplicates}
 
-    selected = select_articles(ranked, kind, limit, max_ai, quotas, default_quota, edit)
+
+def compose(api, kind, chosen, spare, deep, materials):
+    """Write the long reads and one-liners. A failed long read falls back to a one-liner."""
+    prompt = (PROMPTS / ("paper_editor.txt" if kind == "papers" else "news_editor.txt")).read_text(encoding="utf-8")
+    long_rows = chosen[:deep]
+    materials.update(gather_all([row for row in long_rows if row["id"] not in materials], kind))
+    # One-liners on papers need only the abstract; news rows were read before ranking.
+    for row in [*chosen[deep:], *spare]:
+        materials.setdefault(row["id"], abstract_only(row))
+    drafts = pooled(api, lambda row: model_article(api, prompt, row, kind, materials[row["id"]]), long_rows)
+    written = [(row, draft, "deep") for row, draft in zip(long_rows, drafts) if draft]
+    short_rows = [row for row, draft in zip(long_rows, drafts) if not draft] + chosen[deep:]
+    briefs = model_briefs(api, short_rows, kind, materials)
+    if len(briefs) < len(short_rows) and spare:
+        extra = [row for row in spare if writable(materials[row["id"]])][:len(short_rows) - len(briefs)]
+        briefs = {**briefs, **model_briefs(api, extra, kind, materials)}
+        short_rows = short_rows + extra
+    return written + [(row, briefs[row["id"]], "brief") for row in short_rows if row["id"] in briefs]
+
+
+def issue_item(row, draft, depth, kind, material):
+    item = {
+        **draft, "id": row["id"], "original_title": row["title"], "original_summary": row["summary"],
+        "url": row["url"], "source": row["source"], "published": row["published"],
+        "authors": row.get("authors", []), "score": row["score"], "depth": depth,
+    }
+    if kind == "papers":
+        item.update(versioned_id=row.get("versioned_id", row["id"]), figure=None)
+    else:
+        item["category"] = row.get("category", "robotics")
+    talk = (material or {}).get("discussion")
+    if talk:
+        item["discussion"] = {key: talk[key] for key in ("site", "url", "points", "comments")}
+    if material:
+        item["basis"] = material["basis"]
+    for field in ("attention", "engagement", "discussion_url", "new_progress", "hook", "org", "also"):
+        if row.get(field):
+            item[field] = row[field]
+    return item
+
+
+def previous_edition(output, meta, kind, limit):
+    """An edition already on disk beats an empty one when every model call failed."""
+    saved = safe_cache_read(output, lambda value: value if isinstance(value, dict) else None)
+    items = (saved or {}).get("items") or []
+    try:
+        for item in items:
+            editor_result(item, kind)
+    except (ValueError, TypeError, AttributeError):
+        return False
+    same_source = kind == "news" or saved.get("paper_source_date") == meta.get("paper_source_date")
+    return bool(items) and len(items) <= limit and same_source
+
+
+def publish_issue(day, kind, source, settings, api, limit=None, candidate_limit=None):
+    raw = RAW / f"{day}_{source}.jsonl"
+    rows, meta = read_jsonl(raw), read_json(raw.with_suffix(".meta.json"))
+    if kind == "papers":
+        already_published = published_ids(day)
+        rows = [row for row in rows if unversioned(row["id"]) not in already_published]
+    keywords, selection, news = settings["keywords"], settings["selection"], settings["news"]
+    sample = limit is not None
+    limit = selection[kind] if limit is None else limit
+    if kind == "news":
+        limit = min(limit, 10)
+    deep = min(limit, selection.get(f"deep_{kind}", 3))
+    news_sources = [*news["rss"], *filter(None, [news.get("hacker_news")])]
+    quotas = {feed["name"]: feed["max_items"] for feed in news_sources if "max_items" in feed}
+    source_types = {feed["name"]: feed.get("source_type", "") for feed in news_sources}
+    ranked, stats = shortlist(day, kind, rows, settings, api, limit, candidate_limit, sample, source_types, quotas)
+    materials = {}
+    qualified = len(ranked)
+    if api and ranked:
+        pool = ranked[:max(limit, selection.get("shortlist", 18))]
+        if kind == "news":
+            materials = gather_all(pool, kind)
+            pool = [row for row in pool if writable(materials[row["id"]])]
+        order = chief_ranking(api, pool, kind, min(len(pool), limit + 4), materials) if pool else None
+        if order:
+            by_id = {row["id"]: row for row in pool}
+            for identifier, choice in order.items():
+                row = by_id[identifier]
+                row["hook"] = choice["why"] or row.get("hook", "")
+                others = [(by_id[other]["title"], materials[other]) for other in choice["merge"] if other in materials]
+                if others:
+                    row["also"] = [by_id[other]["url"] for other in choice["merge"] if other in materials]
+                    materials[identifier] = combine(materials[identifier], others)
+            ranked = [by_id[identifier] for identifier in order]
+        else:
+            ranked = pool
+    layout = {
+        "quotas": quotas, "default_quota": news.get("default_max_per_source", 3),
+        "target_ai": max(0, selection.get("target_ai_news", 4)), "max_ai": min(10, max(0, selection.get("max_ai_news", 6))),
+    }
+    chosen = lay_out(ranked, kind, limit, deep, **layout)
+    picked = {row["id"] for row in chosen}
+    spare = [row for row in ranked if row["id"] not in picked]
+    if api:
+        written = compose(api, kind, chosen, spare, deep, materials)
+    else:
+        written = [(row, rule_editor(row, kind, keywords), "deep" if index < deep else "brief")
+                   for index, row in enumerate(chosen)]
+    items = [issue_item(row, draft, depth, kind, materials.get(row["id"])) for row, draft, depth in written]
     output = DATA / day / f"{kind}.json"
-    if api and candidates and not selected and (qualified or not scores) and output.is_file():
-        saved = safe_cache_read(output, lambda value: value if isinstance(value, dict) else {}) or {}
-        previous = saved.get("items") or []
-        eligible = {row["id"] for row in qualified} if scores else {
-            row["id"] for row in candidates if score_by_rules(row) >= minimum
-        }
-        try:
-            for item in previous:
-                editor_result(item, kind)
-            previous_counts = Counter(item.get("source") for item in previous)
-            previous_ai = sum(item.get("category") == "ai_frontier" for item in previous)
-            previous_robots = len(previous) - previous_ai
-            mix_valid = previous_ai <= (min(max_ai, 4) if previous_robots >= 6 else max_ai) and all(
-                item.get("category") == ("robotics" if i < previous_robots else "ai_frontier")
-                for i, item in enumerate(previous)
-            )
-            if previous and len(previous) <= limit and all(
-                item.get("id") in eligible and item.get("score", 0) >= minimum for item in previous
-            ) and (
-                saved.get("paper_source_date") == meta.get("paper_source_date") if kind == "papers"
-                else mix_valid
-                and all(count <= quotas.get(name, default_quota) for name, count in previous_counts.items())
-            ):
-                print(f"{kind}: keeping previously validated items; all requested edits failed", file=sys.stderr)
-                return
-        except (ValueError, TypeError):
-            pass
+    if api and stats["candidates"] and not items and (qualified or not stats["scored_count"]) and output.is_file():
+        if previous_edition(output, meta, kind, limit):
+            print(f"{kind}: keeping previously validated items; all requested edits failed", file=sys.stderr)
+            return
+    if api and stats["candidates"] and not items and (qualified or not stats["scored_count"]):
+        # An empty page would replace yesterday's edition; failing keeps it online.
+        raise RuntimeError(f"{kind}: every model call failed, so no edition was written")
     issue_meta = {key: meta[key] for key in (
         "total_scanned", "total_new", "total_unique", "window_count", "window_hours", "cutoff", "window_end",
-        "paper_target_date", "paper_source_date", "paper_category", "previously_published",
+        "paper_target_date", "paper_source_date", "paper_category", "previously_published", "trending_count",
     ) if key in meta}
-    write_json(output, {"date": day, **issue_meta, "scored_count": len(scores), "qualified_count": len(qualified),
-                        **({"event_duplicate_count": duplicate_count} if kind == "news" else {}),
-                        "mode": "api" if api else "rules", "items": selected})
-    print(f"{kind}: {len(scores)}/{len(candidates)} candidates scored, {len(qualified)} met the cutoff, {len(selected)} picked -> {output.name}")
+    write_json(output, {
+        "date": day, **issue_meta, "scored_count": stats["scored_count"], "qualified_count": qualified,
+        **({"event_duplicate_count": stats["event_duplicate_count"]} if kind == "news" else {}),
+        "mode": "api" if api else "rules", "items": items,
+    })
+    long_reads = sum(item["depth"] == "deep" for item in items)
+    print(f"{kind}: {stats['scored_count']}/{len(stats['candidates'])} candidates scored, {qualified} met the cutoff, "
+          f"{long_reads} long reads + {len(items) - long_reads} briefs -> {output.name}")
+
+
+def report_usage(api, budget):
+    """Print what the run cost against the monthly budget in config.yaml."""
+    usage = api.usage
+    cached = usage["prompt_cache_hit_tokens"]
+    print(f"Model usage: {usage['calls']} calls, {usage['prompt_tokens']:,} input ({cached:,} cached), "
+          f"{usage['completion_tokens']:,} output tokens")
+    print("Output tokens by step: " + ", ".join(f"{stage} {count:,}" for stage, count in api.stage_output.most_common()))
+    if not budget:
+        return
+    cost = ((usage["prompt_tokens"] - cached) * budget["input_per_million"]
+            + cached * budget.get("cached_input_per_million", 0)
+            + usage["completion_tokens"] * budget["output_per_million"]) / 1_000_000
+    month = cost * 30
+    print(f"Estimated cost: ${cost:.3f} today, about ${month:.2f} a month (budget ${budget['monthly_usd']:.2f})")
+    if month > budget["monthly_usd"]:
+        print("Warning: this pace would exceed the monthly model budget.", file=sys.stderr)
 
 
 def nonnegative(value):
@@ -784,17 +1114,20 @@ def main():
     parser.add_argument("--max-filter-candidates", type=nonnegative, help="override the candidate cap per content type")
     args = parser.parse_args()
     load_env()
-    api = EditorAPI() if os.getenv("OPENAI_API_KEY", "").strip() and not args.dry_run else None
-    print(f"Enhancement mode: {'API' if api else 'rules (no API calls)'}")
     settings = config()
+    use_api = os.getenv("OPENAI_API_KEY", "").strip() and not args.dry_run
+    api = EditorAPI(settings.get("writing")) if use_api else None
+    print(f"Enhancement mode: {'API' if api else 'rules (no API calls)'}")
     try:
         publish_issue(args.date, "papers", "arxiv", settings, api, args.limit_papers, args.max_filter_candidates)
         publish_issue(args.date, "news", "news", settings, api, args.limit_news, args.max_filter_candidates)
+    except AccountError as exc:
+        sys.exit(str(exc))
     finally:
         if api:
             api.session.close()
+            report_usage(api, settings.get("budget"))
         cleanup_cache()
-
 
 
 if __name__ == "__main__":

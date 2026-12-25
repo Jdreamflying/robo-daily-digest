@@ -23,6 +23,7 @@ const labels = {
     copied: "已复制", copyFailed: "复制失败", original: "原文",
     featured: "今日资讯精选", selectedNewsWindow: "从近 {hours} 小时内的 {n} 条资讯中筛选",
     paperSourceDate: "精选自 {date} arXiv {category}", imageCredit: "图片来源",
+    debate: "大家在吵什么", caveat: "要打的折扣", discussionLink: "{site} · {n} 条评论 ↗", via: "{origin}（经 {source}）",
   },
   en: {
     navNews: "News", navPapers: "Papers", navArchive: "Archive", navSearch: "Search", brand: "Robo Daily Digest",
@@ -43,6 +44,7 @@ const labels = {
     copy: "Copy Markdown", copied: "Copied", copyFailed: "Could not copy", original: "Source",
     featured: "Featured Robotics Stories", selectedNewsWindow: "Selected from {n} stories in the past {hours} hours",
     paperSourceDate: "From arXiv {category} submissions on {date} (UTC)", imageCredit: "Image source",
+    debate: "What people are arguing about", caveat: "Read this with care", discussionLink: "{site} · {n} comments ↗", via: "{origin} (via {source})",
   },
 };
 const languageKey = "robo-digest-lang";
@@ -113,6 +115,20 @@ function sourceName(item) {
   return currentLang === "en" && Object.hasOwn(englishSources, item.source) ? englishSources[item.source] : item.source;
 }
 
+// Hacker News only surfaces links, so name the site that published the story.
+function publisher(item) {
+  if (item.source !== "Hacker News") return "";
+  try {
+    const host = new URL(item.url).hostname.replace(/^www\./, "");
+    return host === "news.ycombinator.com" ? "" : host;
+  } catch { return ""; }
+}
+
+function creditName(item) {
+  const origin = publisher(item);
+  return origin ? t("via", { origin, source: sourceName(item) }) : sourceName(item);
+}
+
 function itemKey(kind, item) { return `${kind}/${item.id}`; }
 function isFavorite(key) { return Boolean(readingState.get(key) & 1); }
 function isRead(key) { return Boolean(readingState.get(key) & 2); }
@@ -174,8 +190,9 @@ function itemMarkdown(item, kind) {
     });
   } else {
     parts.push(...(item.analysis || []).filter(line => line !== item.summary));
+    for (const key of ["debate", "caveat"]) if (item[key]) parts.push(`**${t(key)}** ${item[key]}`);
   }
-  const links = [[item.url, t("original")]];
+  const links = [[item.url, t("original")], [item.discussion?.url, item.discussion?.site]];
   if (kind === "papers") links.push([item.code_url, "GitHub"], [item.project_url, "Project"]);
   for (const [url, label] of links) {
     if (url && /^https?:\/\//i.test(url)) parts.push(`- [${label}](<${url.replaceAll(">", "%3E")}>)`);
@@ -259,14 +276,28 @@ function tagList(item) {
 
 function sourceBox(item) {
   const date = item.published ? item.published.slice(0, 10) : "";
-  return el("p", { class: "source" }, sourceLink(item, `${sourceName(item)} · ${t("readOriginal")}`, itemKey("news", item)),
+  return el("p", { class: "source" }, sourceLink(item, `${creditName(item)} · ${t("readOriginal")}`, itemKey("news", item)),
     date ? el("time", { datetime: item.published }, date) : null);
+}
+
+function discussionLink(item) {
+  if (!item.discussion?.url) return null;
+  return sourceLink({ url: item.discussion.url }, t("discussionLink", { site: item.discussion.site, n: item.discussion.comments }));
+}
+
+// Two asides under a long read: what people disagree about, and what to discount.
+function sideNotes(item) {
+  const notes = [];
+  if (item.debate) notes.push(el("section", { class: "side-note" }, el("h3", {}, t("debate")), el("p", {}, item.debate), discussionLink(item)));
+  if (item.caveat) notes.push(el("section", { class: "side-note caveat" }, el("h3", {}, t("caveat")), el("p", {}, item.caveat)));
+  return notes;
 }
 
 function paperActions(item) {
   const actions = [
     [item.url, t("arxivLink")], [item.pdf_url || `https://arxiv.org/pdf/${item.id}`, t("pdfLink")],
     [item.code_url, t("githubLink")], [item.project_url, t("projectLink")],
+    [item.discussion?.url, item.discussion && t("discussionLink", { site: item.discussion.site, n: item.discussion.comments })],
   ].filter(([url]) => url);
   return el("div", { class: "paper-actions" }, ...actions.map(([url, label]) =>
     sourceLink({ url }, label, itemKey("papers", item))));
@@ -295,6 +326,7 @@ function paperSections(item) {
 function paperAttention(item) {
   const metrics = item.attention || {};
   const tags = [];
+  if (item.org) tags.push(item.org);
   if (metrics.hf_upvotes > 0) tags.push(`HF ↑${metrics.hf_upvotes}`);
   if (metrics.hf_comments > 0) tags.push(`HF ◇ ${metrics.hf_comments}`);
   if (metrics.github_stars > 0) tags.push(`★ ${metrics.github_stars.toLocaleString()}`);
@@ -304,16 +336,26 @@ function paperAttention(item) {
 function paperRow(rawItem, index, standalone, day) {
   const item = localized(rawItem);
   const key = itemKey("papers", item);
-  const body = el("div", { class: "paper-body" }, paperSections(item), paperFigure(item), tagList(item), paperActions(item), readingActions(item, "papers"));
+  if (item.depth === "brief") return paperBrief(item, rawItem, index, standalone, key);
+  const body = el("div", { class: "paper-body" }, paperSections(item), ...sideNotes(item), paperFigure(item), tagList(item), paperActions(item), readingActions(item, "papers"));
+  const teaser = item.depth && item.lede ? el("span", { class: "paper-lede" }, item.lede) : null;
   const summary = el("summary", {}, ordinal(index), el("span", {},
-    el("span", { class: "paper-title" }, item.title), paperAttention(item)),
+    el("span", { class: "paper-title" }, item.title), teaser, paperAttention(item)),
     el("span", { class: "row-toggle", "aria-hidden": "true" }));
   const row = el("details", { class: `paper-row${index === 0 ? " headline" : ""}`,
     "data-paper": `${day}/${itemId(rawItem)}`, "data-reading-item": key,
     "data-extra-paper": !standalone && index >= 3 ? "" : null }, summary, body);
   summary.addEventListener("click", () => { if (!row.open) setReading(key, isFavorite(key), true); });
   if (standalone) row.id = itemId(rawItem);
+  if (standalone && index === 0 && item.depth) row.open = true;
   return row;
+}
+
+function paperBrief(item, rawItem, index, standalone, key) {
+  return el("article", { class: "paper-row paper-brief", id: standalone ? itemId(rawItem) : null, "data-reading-item": key,
+    "data-extra-paper": !standalone && index >= 3 ? "" : null }, ordinal(index), el("div", {},
+    el("h3", { class: "paper-title" }, sourceLink(item, item.title, key)), el("p", {}, item.summary), paperAttention(item),
+    paperActions(item), readingActions(item, "papers")));
 }
 
 function paperCard(issue, standalone) {
@@ -380,7 +422,7 @@ function newsFigure(item) {
     alt: item.image.alt || item.title,
   });
   const figure = el("figure", { class: "paper-figure news-figure" }, image,
-    el("figcaption", {}, sourceLink({ url: item.image.source_url }, `${t("imageCredit")} · ${sourceName(item)}`)));
+    el("figcaption", {}, sourceLink({ url: item.image.source_url }, `${t("imageCredit")} · ${publisher(item) || sourceName(item)}`)));
   image.addEventListener("error", () => { figure.hidden = true; });
   return figure;
 }
@@ -390,7 +432,7 @@ function newsCard(rawItem, index) {
   return el("article", { id: itemId(rawItem), class: "lead-card", "data-reading-item": itemKey("news", item) },
     el("header", { class: "lead-heading" }, ordinal(index), el("h2", {}, item.title)),
     el("div", { class: "lead-content" }, newsFigure(item), ...(item.analysis || [item.summary]).map(line => el("p", {}, line)),
-      tagList(item), sourceBox(item), readingActions(item, "news")));
+      ...sideNotes(item), tagList(item), sourceBox(item), readingActions(item, "news")));
 }
 
 function quickNews(rawItems) {
@@ -400,7 +442,8 @@ function quickNews(rawItems) {
     return reveal(el("li", { id: itemId(rawItem), class: "quick-item", "data-reading-item": key }, ordinal(index + 3), el("div", {},
       el("h3", {}, sourceLink(rawItem, item.title, key)), el("p", {}, item.summary),
       el("p", { class: "quick-meta" }, rawItem.published ?
-        t("sourceDate", { source: sourceName(rawItem), date: rawItem.published.slice(0, 10) }) : sourceName(rawItem)),
+        t("sourceDate", { source: creditName(rawItem), date: rawItem.published.slice(0, 10) }) : creditName(rawItem),
+        ...(rawItem.discussion ? [" · ", discussionLink(rawItem)] : [])),
       readingActions(item, "news"))));
   });
   return el("section", { class: "quick-news", "aria-labelledby": "quick-heading", "data-favorites-group": "" },
@@ -456,9 +499,9 @@ async function searchEditions(query, note, results, version) {
         const item = localized(raw);
         const fields = [raw, ...Object.values(raw.i18n || {})].flatMap(locale => [
           locale.title, locale.summary, locale.lede, ...(locale.tags || []),
-          ...(locale.analysis || []), ...Object.values(locale.sections || {}),
+          locale.debate, locale.caveat, ...(locale.analysis || []), ...Object.values(locale.sections || {}),
         ]);
-        const text = normalized([raw.original_title, raw.original_summary, raw.source, ...(raw.authors || []), ...fields].filter(Boolean).join(" "));
+        const text = normalized([raw.original_title, raw.original_summary, raw.source, raw.org, ...(raw.authors || []), ...fields].filter(Boolean).join(" "));
         if (!query.every(word => text.includes(word))) continue;
         count++; results.append(el("article", { class: "search-result", "data-reading-item": itemKey(kind, raw) },
           el("p", { class: "meta" }, `${date} · ${kind === "news" ? labels[currentLang].navNews : labels[currentLang].navPapers} · ${sourceName(raw)}`),

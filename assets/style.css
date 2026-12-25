@@ -94,6 +94,17 @@ details[open] .row-toggle::before { content: "−"; }
 .paper-body p + p { margin-top: 6px; }
 .paper-sections { display: grid; gap: 12px; }
 .paper-sections h3 { font-size: 14px; margin-bottom: 3px; }
+.paper-lede { display: block; margin-top: 4px; font-size: 14px; line-height: 1.6; }
+.paper-brief { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; align-items: baseline; padding-block: 13px; }
+.paper-brief .paper-title { font-size: 17px; }
+.paper-brief .paper-title a { text-decoration: none; }
+.paper-brief .paper-title a:hover { text-decoration: underline; }
+.paper-brief p { margin-block: 4px; font-size: 14px; }
+.side-note { margin-top: 14px; padding: 10px 14px 11px; border-left: 3px solid var(--line); background: var(--source); }
+.side-note.caveat { border-left-color: var(--accent); }
+.side-note h3 { margin-bottom: 3px; font-size: 13px; color: var(--accent-dark); }
+.side-note p { font-size: 14px; }
+.side-note a { display: inline-block; margin-top: 5px; font-size: 12px; color: var(--muted); }
 .paper-figure { margin-block: 14px 12px; }
 .paper-figure a { display: block; }
 .paper-figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
@@ -144,7 +155,7 @@ details[open] .row-toggle::before { content: "−"; }
 .reading-actions .favorite-button { font-size: 19px; line-height: 1; min-width: 32px; }
 .reading-actions .favorite-button[aria-pressed="true"], .favorites-filter[aria-pressed="true"] { color: var(--accent-dark); }
 .favorites-filter[aria-pressed="true"] { border-color: var(--line); background: var(--card); }
-.is-read .paper-title, .is-read .lead-heading h2, .is-read.quick-item h3, .is-read.search-result h2 { color: var(--muted); }
+.is-read .paper-title, .is-read.paper-brief .paper-title, .is-read .lead-heading h2, .is-read.quick-item h3, .is-read.search-result h2 { color: var(--muted); }
 .clipboard-field { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; }
 .pager { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); margin-top: 26px; padding-top: 16px; }
 .archive-row, .search-result { border-bottom: 1px solid var(--line); padding: 12px 0; }
@@ -183,6 +194,7 @@ details[open] .row-toggle::before { content: "−"; }
   .lead-heading h2 { font-size: 24px; }
   .lead-content, .paper-body, .paper-more { margin-left: 0; }
   .paper-row summary { grid-template-columns: 29px minmax(0, 1fr) 12px; gap: 8px; }
+  .paper-brief { grid-template-columns: 29px minmax(0, 1fr); gap: 8px; }
   .paper-row.headline .paper-title { font-size: 22px; }
   .lede { gap: 2px 8px; }
   .lede li { gap: 8px; }

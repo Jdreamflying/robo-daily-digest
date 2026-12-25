@@ -60,8 +60,21 @@ def hugging_face_attention(day):
         linked_repo = entry.get("githubRepo") or paper.get("githubRepo")
         if not isinstance(linked_repo, str):
             linked_repo = None
-        found[re.sub(r"v\d+$", "", identifier)] = (metrics, linked_repo)
+        lab = entry.get("organization") or paper.get("organization")
+        lab = lab.get("fullname") if isinstance(lab, dict) else None
+        found[re.sub(r"v\d+$", "", identifier)] = (metrics, linked_repo, lab if isinstance(lab, str) else "")
     return found
+
+
+def trending_ids(day, days, minimum):
+    """arXiv ids that Hugging Face readers upvoted over the last few days, most popular first."""
+    votes = {}
+    dates = [day - timedelta(days=offset) for offset in range(days)]
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for result in pool.map(hugging_face_attention, dates):
+            for identifier, (metrics, _, _) in result.items():
+                votes[identifier] = max(votes.get(identifier, 0), metrics.get("hf_upvotes", 0))
+    return [identifier for identifier in sorted(votes, key=votes.get, reverse=True) if votes[identifier] >= minimum]
 
 
 def paper_repo(row, linked_repo):
@@ -81,14 +94,16 @@ def paper_repo(row, linked_repo):
     return None
 
 
-def paper_attention(papers, day):
+def paper_attention(papers, day, dates=None):
     with ThreadPoolExecutor(max_workers=5) as pool:
         linked = {}
-        dates = [day + timedelta(days=offset) for offset in (-1, 0, 1)]
+        dates = dates or [day + timedelta(days=offset) for offset in (-1, 0, 1)]
         for result in pool.map(hugging_face_attention, dates):
-            for identifier, (metrics, url) in result.items():
+            for identifier, (metrics, url, lab) in result.items():
                 if identifier not in papers:
                     continue
+                if lab:
+                    papers[identifier]["org"] = lab
                 attention = papers[identifier].setdefault("attention", {})
                 for key, value in metrics.items():
                     attention[key] = max(attention.get(key, 0), value)

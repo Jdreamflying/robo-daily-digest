@@ -10,7 +10,7 @@ import requests
 
 from digest_common import RAW, config, date_parser, recent_items, write_json, write_jsonl
 from feed_utils import feed_date, feed_tags, plain_text, safe_link
-from community_signals import paper_attention
+from community_signals import paper_attention, trending_ids
 
 ARXIV_ID = re.compile(r"(?:/abs/|oai:arXiv\.org:)([\w./-]+)", re.IGNORECASE)
 USER_AGENT = "robo-daily-digest/1.0 (+https://github.com/Jdreamflying/robo-daily-digest)"
@@ -24,7 +24,8 @@ def unversioned(identifier):
 
 
 def published_ids(day):
-    return {unversioned(item["id"]) for _, item in recent_items(day, "papers.json") if item.get("id")}
+    # Trending papers can resurface days after submission, so look back further than one week.
+    return {unversioned(item["id"]) for _, item in recent_items(day, "papers.json", days=14) if item.get("id")}
 
 
 def normalize(entry, source):
@@ -141,6 +142,26 @@ def find_source_day(feed, target, session, *, already_published=()):
     return None, [], 0
 
 
+def trending_rows(feed, issue, session, known):
+    """Papers that got popular after their submission day was already covered."""
+    days = feed.get("trending_days", 0)
+    if not days:
+        return []
+    wanted = [identifier for identifier in trending_ids(issue, days, feed.get("trending_min_upvotes", 15))
+              if identifier not in known][:60]
+    if not wanted:
+        return []
+    try:
+        time.sleep(3)
+        response = session.get(feed["url"], params={"id_list": ",".join(wanted), "max_results": len(wanted)}, timeout=(8, 40))
+        response.raise_for_status()
+    except requests.RequestException as exc:
+        print(f"Warning: trending papers unavailable: {exc}", file=sys.stderr)
+        return []
+    rows = [normalize(entry, feed["category"]) for entry in feedparser.parse(response.content).entries]
+    return [row for row in rows if row and feed["category"] in row["tags"]]
+
+
 def main():
     args = date_parser("Query the arXiv submission day and collect public paper metrics.").parse_args()
     feed = config()["arxiv"]
@@ -149,25 +170,32 @@ def main():
     with requests.Session() as session:
         session.headers["User-Agent"] = USER_AGENT
         day, rows, scanned = find_source_day(feed, target, session, already_published=published)
+        fresh = {row["id"] for row in rows}
+        issue = min(date.fromisoformat(args.date), datetime.now(timezone.utc).date())
+        trending = trending_rows(feed, issue, session, published | fresh)
     papers = {}
     for row in rows:
         if row["id"] not in published:
             papers.setdefault(row["id"], row)
+    for row in trending:
+        papers.setdefault(row["id"], row)
     if papers:
-        paper_attention(papers, day)
+        span = max(feed.get("trending_days", 0), 1)
+        paper_attention(papers, issue, dates=[issue - timedelta(days=offset) for offset in range(span)])
     output = RAW / f"{args.date}_arxiv.jsonl"
     write_jsonl(output, papers.values())
     write_json(output.with_suffix(".meta.json"), {
         "total_scanned": scanned,
         "total_new": len(rows),
         "total_unique": len(papers),
+        "trending_count": len(trending),
         "previously_published": len({row["id"] for row in rows} & published),
         "paper_target_date": target.isoformat(),
         "paper_source_date": day.isoformat() if day else None,
         "paper_category": feed["category"],
         "feed": feed["url"],
     })
-    print(f"arXiv: target {target}, source {day}, {scanned} scanned, {len(papers)} unique -> {output.name}")
+    print(f"arXiv: target {target}, source {day}, {scanned} scanned, {len(trending)} trending, {len(papers)} unique -> {output.name}")
 
 
 if __name__ == "__main__":

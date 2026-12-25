@@ -5,6 +5,9 @@ arxiv:
   url: https://export.arxiv.org/api/query
   lag_days: 3
   fallback_days: 3
+  # 从 Hugging Face 每日论文榜补捞近几天热起来、之前漏掉的 cs.RO 论文
+  trending_days: 6
+  trending_min_upvotes: 15
 
 news:
   rss:
@@ -23,6 +26,44 @@ news:
       url: https://deepmind.google/blog/rss.xml
       source_type: official
       ai_vertical: true
+    - name: OpenAI Engineering
+      url: https://openai.com/news/engineering/rss.xml
+      source_type: official
+      ai_vertical: true
+    - name: OpenAI Developers
+      url: https://developers.openai.com/blog
+      source_type: official
+      ai_vertical: true
+      format: dated_cards
+    - name: Google DeepMind on Google Blog
+      url: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/rss/
+      source_type: official
+      ai_vertical: true
+    - name: Anthropic News
+      url: https://www.anthropic.com/news
+      source_type: official
+      ai_vertical: true
+      format: dated_cards
+    - name: Anthropic Engineering
+      url: https://www.anthropic.com/engineering
+      source_type: official
+      ai_vertical: true
+      format: dated_cards
+    - name: Anthropic Research
+      url: https://www.anthropic.com/research
+      source_type: official
+      ai_vertical: true
+      format: dated_cards
+    - name: Meta AI
+      url: https://ai.meta.com/blog/
+      source_type: official
+      ai_vertical: true
+      format: dated_cards
+    - name: xAI / SpaceXSI
+      url: https://spacexsi.com/news
+      source_type: official
+      ai_vertical: true
+      format: dated_cards
     - name: NVIDIA Technical Blog
       url: https://developer.nvidia.com/blog/feed/
       source_type: official
@@ -211,8 +252,31 @@ keywords:
   - World Model
 
 selection:
-  papers: 8
-  news: 10
-  max_ai_news: 5
-  min_news_score: 3
+  # 重点稿读全文写长文，其余只写一两句。宁缺毋滥，达不到分数线就少登。
+  papers: 6
+  deep_papers: 3
+  min_paper_score: 5
+  news: 8
+  deep_news: 3
+  min_news_score: 6
+  target_ai_news: 4
+  max_ai_news: 6
+  # 初筛后进入主编横向比稿的条数
+  shortlist: 18
   filter_batch_size: 12
+
+writing:
+  # DeepSeek 的思考强度：low、high、max，留空则关闭思考。其他服务商忽略此项。
+  filter_effort:
+  chief_effort: high
+  editor_effort: high
+  proof_effort: low
+  brief_effort: low
+  parallel: 6
+
+budget:
+  # deepseek-flash 低谷价，美元/百万 token。工作日 UTC 01:00-04:00、06:00-10:00 为高峰，价格翻倍。
+  input_per_million: 0.15
+  cached_input_per_million: 0.003
+  output_per_million: 0.6
+  monthly_usd: 3

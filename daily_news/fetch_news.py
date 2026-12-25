@@ -106,6 +106,9 @@ def normalize(entry, source, source_config=None):
 
 def fetch_source(source):
     try:
+        if source.get("format") == "dated_cards":
+            from daily_news.vendor_pages import fetch_cards
+            return fetch_cards(source["url"])
         return fetch_feed(source["url"])
     except (requests.RequestException, ValueError) as exc:
         print(f"Warning: RSS failed ({source['name']}): {exc}", file=sys.stderr)

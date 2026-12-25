@@ -15,6 +15,7 @@ IMAGE_MARKERS = re.compile(
     r"(?:[/_.\s-]|$)", re.I,
 )
 MEDIA_HOSTS_TO_SKIP = {"opengraph.githubassets.com", "github.githubassets.com", "avatars.githubusercontent.com"}
+PERSON_NAME = re.compile(r"[A-Z][\w'’.-]*(?: (?:[a-z]{1,3} )?[A-Z][\w'’.-]*){1,3}")
 GEMINI_WORDMARK = re.compile(r"/gemini-[^/]+__blog-header(?:__|[.])", re.I)
 
 
@@ -54,6 +55,11 @@ def suitable_url(url, alt="", css_class=""):
         and not IMAGE_MARKERS.search(f"{parts.path} {alt} {css_class}")
         and not (parts.hostname == "storage.googleapis.com" and GEMINI_WORDMARK.search(parts.path))
     )
+
+
+def headshot(alt, width, height):
+    """A squarish picture captioned with only a name is usually the reporter's portrait."""
+    return bool(PERSON_NAME.fullmatch(alt.strip())) and 0.75 <= width / height <= 1.3
 
 
 def webp(payload):
@@ -96,6 +102,8 @@ def news_image(item, day):
             if not (encoded := webp(image[1])):
                 continue
             payload, width, height = encoded
+            if headshot(alt, width, height):
+                continue
             filename = f"{item['id']}.webp"
             write_bytes(DATA / day / "news_images" / filename, payload)
             return {
