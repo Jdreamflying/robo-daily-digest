@@ -1,0 +1,469 @@
+{
+  "date": "2026-12-26",
+  "total_scanned": 97,
+  "total_new": 97,
+  "total_unique": 105,
+  "paper_target_date": "2026-12-23",
+  "paper_source_date": "2026-12-23",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "trending_count": 8,
+  "scored_count": 105,
+  "qualified_count": 69,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Meta 用一套共享场景记忆，把导航、跟踪和三维重建装进同一个模型",
+      "summary": "他们只靠相机姿态和几何结构预训练一份共享记忆，冻结后让不同任务各自读取。三维重建、动态点跟踪、语言定位、导航和新视角合成都能读它，而且预训练看的画面越多，这几个下游任务越好。",
+      "lede": "机器人通常为导航、重建和跟踪各背一套模型；这篇想让它们读同一份场景记忆。",
+      "tags": [
+        "空间智能",
+        "机器人导航",
+        "三维重建"
+      ],
+      "analysis": [
+        "Meta 和卡内基梅隆大学的研究者想让机器人在室内外找路时，不必为导航、定位和重建各背一套模型。机器人看一小段相机画面，模型把整个场景压成一份“记忆”，再读出通向目标的未来路点，交给底层跟踪器执行。",
+        "他们先只监督相机怎么动、场景的几何结构怎么摆，用多视角图像训练出这份空间记忆。下游任务冻结它，只训练一个很小的读取层。离线时记忆能回头双向整理，在线时只能边看边更新；他们让同一个读取层交替读这两种记忆，把表示对齐，避免在线时另起一套模型、精度还掉队。",
+        "在 PointBench 的数百段室内外闭环导航测试里（机器人边走边按新画面改路线），同一个检查点和跟踪器，把可用画面从 8 张加到 16 张，室内成功率提高 2.9 个百分点，室外提高 1.3 个百分点。它没做强化学习，就超过所有非强化学习策略，强化学习策略里只有 ABot-N1 更好。",
+        "对做机器人的人来说，这份记忆可以先建好再复用；换任务时只需训练一个便宜的读取层，不必重训整个几何主干。"
+      ],
+      "caveat": "共享的是冻结后的几何记忆，不代表每个任务都能零样本上手：跟踪、语言定位、导航仍要各自训练读取层，最多花掉预训练算力的 5%。",
+      "i18n": {
+        "zh": {
+          "title": "Meta 用一套共享场景记忆，把导航、跟踪和三维重建装进同一个模型",
+          "summary": "他们只靠相机姿态和几何结构预训练一份共享记忆，冻结后让不同任务各自读取。三维重建、动态点跟踪、语言定位、导航和新视角合成都能读它，而且预训练看的画面越多，这几个下游任务越好。",
+          "lede": "机器人通常为导航、重建和跟踪各背一套模型；这篇想让它们读同一份场景记忆。",
+          "tags": [
+            "空间智能",
+            "机器人导航",
+            "三维重建"
+          ],
+          "analysis": [
+            "Meta 和卡内基梅隆大学的研究者想让机器人在室内外找路时，不必为导航、定位和重建各背一套模型。机器人看一小段相机画面，模型把整个场景压成一份“记忆”，再读出通向目标的未来路点，交给底层跟踪器执行。",
+            "他们先只监督相机怎么动、场景的几何结构怎么摆，用多视角图像训练出这份空间记忆。下游任务冻结它，只训练一个很小的读取层。离线时记忆能回头双向整理，在线时只能边看边更新；他们让同一个读取层交替读这两种记忆，把表示对齐，避免在线时另起一套模型、精度还掉队。",
+            "在 PointBench 的数百段室内外闭环导航测试里（机器人边走边按新画面改路线），同一个检查点和跟踪器，把可用画面从 8 张加到 16 张，室内成功率提高 2.9 个百分点，室外提高 1.3 个百分点。它没做强化学习，就超过所有非强化学习策略，强化学习策略里只有 ABot-N1 更好。",
+            "对做机器人的人来说，这份记忆可以先建好再复用；换任务时只需训练一个便宜的读取层，不必重训整个几何主干。"
+          ],
+          "caveat": "共享的是冻结后的几何记忆，不代表每个任务都能零样本上手：跟踪、语言定位、导航仍要各自训练读取层，最多花掉预训练算力的 5%。"
+        },
+        "en": {
+          "title": "Meta builds one shared scene memory for navigation, tracking, and 3D reconstruction",
+          "summary": "They pretrain a shared memory using only camera pose and geometry, then freeze it and let each task read it out. Reconstruction, dynamic point tracking, language grounding, navigation, and view synthesis can all read it, and these downstream tasks improve as pretraining sees more images.",
+          "lede": "Robots usually carry separate models for navigation, reconstruction, and tracking. This work asks whether they can all read the same scene memory.",
+          "tags": [
+            "spatial intelligence",
+            "robot navigation",
+            "3D reconstruction"
+          ],
+          "analysis": [
+            "Researchers at Meta and Carnegie Mellon University want a robot navigating indoors and outdoors to avoid carrying separate models for navigation, localization, and reconstruction. The robot looks at a short camera sequence, the model compresses the scene into a “memory,” reads future waypoints toward a goal from it, and hands them to a low-level tracker to execute.",
+            "They first supervise only camera motion and metric scene geometry, training this spatial memory on multi-view images. Downstream tasks freeze it and train only a small readout layer. Offline, the memory can be organized bidirectionally over all views; online, it must update as views arrive. The same readout layer is trained on both kinds of memory so their representations align, avoiding a separate streaming model whose accuracy falls behind.",
+            "On PointBench’s several hundred indoor and outdoor closed-loop navigation episodes, where the robot keeps moving and updates its route from new images, the same checkpoint and tracker raises indoor success by 2.9 percentage points and outdoor success by 1.3 points when the available views increase from 8 to 16. Without reinforcement learning, it beats every policy trained without RL; among RL-trained policies, only ABot-N1 does better.",
+            "For robotics practitioners, the memory can be built once and reused; switching tasks only requires training a cheap readout layer, without retraining the entire geometry backbone."
+          ],
+          "caveat": "What is shared is the frozen geometric memory, not zero-shot readiness for every task: tracking, language grounding, and navigation still train their own readout layers, each using at most about 5% of the pretraining compute."
+        }
+      },
+      "id": "2612.38632",
+      "original_title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
+      "original_summary": "Models for spatial intelligence are largely built per task, yet they share one computation: they encode images into a latent scene memory and read it out. Since many of these tasks depend on camera motion and metric 3D structure, we ask: can pose and geometry pretraining alone produce one memory that serves them all? We answer with Memor, in which any task can read the same memory with its own queries, ranging from 3D points and camera rays to language and noisy tokens for generation. The same weights build the memory offline over all views or online as views arrive. Memor keeps improving with model and data scale: at 6B parameters it is the most accurate feed-forward reconstruction model offline and online and, without bundle adjustment, matches or outperforms SfM on up to 2,048 views. We freeze the backbone and train only the task decoders, using a small fraction of the pretraining GPU-hours. They rival or outperform specialized methods in 4D tracking, 3D language grounding, robot navigation, and static plus dynamic novel view synthesis. All four tasks improve as the backbone sees more images during pretraining. We will release the model, benchmarks, and training recipe.",
+      "url": "https://arxiv.org/abs/2612.38632v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-23T09:01:44+00:00",
+      "authors": [
+        "Nikhil Keetha",
+        "Yuchen Zhang",
+        "Johannes Schönberger",
+        "Duncan Zauss",
+        "Manuel Lopez-Antequera",
+        "Mehar Khurana",
+        "Darshil Jariwala",
+        "Minsik Jeon",
+        "Saksham Sharma",
+        "Jay Karhade",
+        "Omar Alama",
+        "Lorenzo Bertoni",
+        "Linfei Pan",
+        "Kevin Sheridan",
+        "Khiem Vuong",
+        "Jensen Zhou",
+        "Christian Richardt",
+        "Peter Hedman",
+        "Samuel Rota Bulò",
+        "Shubham Tulsiani",
+        "Sebastian Scherer",
+        "Wenshan Wang",
+        "Deva Ramanan",
+        "Peter Kontschieder"
+      ],
+      "score": 8,
+      "depth": "deep",
+      "versioned_id": "2612.38632v1",
+      "figure": {
+        "path": "./data/2026-12-26/figures/2612.38632.webp",
+        "caption": "Figure 4: Memor decodes metric pose and geometry with three query types matched to their structure. All decoders cross-attend to the memory tokens through one shared key-value projection. Queries from sampled patches decode up-to-scale local pointmaps (a linear head during pretraining, a DPT head afterwards); queries on a 4× subsampled grid are decoded as a set and pooled into each view’s pose in the memory’s latent frame; and one learnable query decodes the metric scale. Right: poses and scale compose the pointmaps into a metric reconstruction."
+      },
+      "basis": "full_text",
+      "attention": {
+        "hf_upvotes": 10,
+        "hf_comments": 2,
+        "github_stars": 102,
+        "github_url": "https://github.com/facebookresearch/memor"
+      },
+      "hook": "Meta 6B统一空间记忆，无BA匹敌SfM并四任务SOTA，材料最厚",
+      "org": "Meta",
+      "code_url": null,
+      "project_url": "https://nik-v9.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.38632"
+    },
+    {
+      "title": "真机抓偏也能插进去：用仿真画面重画手臂，不重训动作模型",
+      "summary": "作者用按真实姿态重画的仿真画面（数字孪生）替代相机画面，并在真机上转手腕补偿抓偏。孪生画面把手臂保持在训练时的标准抓法，模型动作再映射回真实手臂，所以不用重训，真机夹爪拧歪也能插。",
+      "lede": "仿真里练成的动作模型一上真机，相机画面和零件在手里的偏差会同时坏事，长零件尤其容易插不进。",
+      "tags": [
+        "精密装配",
+        "仿真到真机",
+        "数字孪生"
+      ],
+      "analysis": [
+        "西交利物浦大学和新南威尔士大学的研究者，用一台 Franka 机械臂做插针和插六角轴。机械臂先从座上抓起长针，再对准另一个座上的孔。针和孔的间隙只有 2.5 毫米，手一抓偏，针尖就会偏出孔口。",
+        "办法是在测试时动手脚：相机先估计零件在夹爪里的姿态和插座位置，再把真实手腕转过同样的偏差。与此同时，数字孪生把机械臂重画成训练时的标准抓法，只保留零件实际位置，不照实画歪掉的手腕。模型据此给出的动作，再按原偏差转回真实手臂。直接转手腕会失败，因为模型见到没学过的歪夹爪，会把它拧回去。只映射动作、不重画手臂，仿真里也全部失败。",
+        "真机上合计 120 次尝试（含人为拧歪夹爪）成功 90.8%。抓取没有额外扰动时，成功率从直接用相机画面的 17.5% 提高到 95%。仿真里把倾斜拉到超过真机测试范围，它仍几乎次次成功，而重新用随机抓取训练的动作模型一出训练范围就明显掉队。"
+      ],
+      "caveat": "和重新随机抓取训练的对比只做在仿真里。真机上的抓取和插座位姿靠估计，论文只报了渲染图上的估计误差，接触中滑了也不会重估。",
+      "i18n": {
+        "zh": {
+          "title": "真机抓偏也能插进去：用仿真画面重画手臂，不重训动作模型",
+          "summary": "作者用按真实姿态重画的仿真画面（数字孪生）替代相机画面，并在真机上转手腕补偿抓偏。孪生画面把手臂保持在训练时的标准抓法，模型动作再映射回真实手臂，所以不用重训，真机夹爪拧歪也能插。",
+          "lede": "仿真里练成的动作模型一上真机，相机画面和零件在手里的偏差会同时坏事，长零件尤其容易插不进。",
+          "tags": [
+            "精密装配",
+            "仿真到真机",
+            "数字孪生"
+          ],
+          "analysis": [
+            "西交利物浦大学和新南威尔士大学的研究者，用一台 Franka 机械臂做插针和插六角轴。机械臂先从座上抓起长针，再对准另一个座上的孔。针和孔的间隙只有 2.5 毫米，手一抓偏，针尖就会偏出孔口。",
+            "办法是在测试时动手脚：相机先估计零件在夹爪里的姿态和插座位置，再把真实手腕转过同样的偏差。与此同时，数字孪生把机械臂重画成训练时的标准抓法，只保留零件实际位置，不照实画歪掉的手腕。模型据此给出的动作，再按原偏差转回真实手臂。直接转手腕会失败，因为模型见到没学过的歪夹爪，会把它拧回去。只映射动作、不重画手臂，仿真里也全部失败。",
+            "真机上合计 120 次尝试（含人为拧歪夹爪）成功 90.8%。抓取没有额外扰动时，成功率从直接用相机画面的 17.5% 提高到 95%。仿真里把倾斜拉到超过真机测试范围，它仍几乎次次成功，而重新用随机抓取训练的动作模型一出训练范围就明显掉队。"
+          ],
+          "caveat": "和重新随机抓取训练的对比只做在仿真里。真机上的抓取和插座位姿靠估计，论文只报了渲染图上的估计误差，接触中滑了也不会重估。"
+        },
+        "en": {
+          "title": "A crooked grasp can still insert: redrawing the arm in a rendered twin avoids retraining the control model",
+          "summary": "The authors replace camera images with renders from a digital twin—a simulation view driven by the real robot’s joints and estimated part pose—and turn the real wrist to cancel the estimated grasp error. The twin redraws the arm as if the part were held the training way and maps the model’s actions back to the real arm, so no retraining is needed, and deliberately crooked grasps still insert into a tight socket.",
+          "lede": "A control model trained only in simulation meets two gaps on a real arm: camera images look different, and the part ends up slightly crooked in the gripper. Long parts amplify that crookedness at the tip until the insertion misses the hole.",
+          "tags": [
+            "precision assembly",
+            "sim-to-real",
+            "digital twin"
+          ],
+          "analysis": [
+            "Researchers from Xi’an Jiaotong-Liverpool University and the University of New South Wales use a Franka arm to insert a pin and a hex shaft. The robot first lifts the part out of a holder and then lines it up with a hole in another block. The clearance around the pin is only 2.5 millimetres, so a slight crookedness in the gripper moves the tip well off the hole.",
+            "At test time, cameras first estimate the part’s pose in the gripper and the socket’s position, and the real wrist is turned to cancel that estimated offset. The digital twin then redraws the arm as if it held the part the training way, while keeping the part at its real pose, so the model sees a familiar picture. The model’s commanded motions are rotated back by the same offset for the real arm. Simply turning the wrist fails, because the model sees a tilted gripper it never learned and steers it back. Sending the rotated commands without redrawing the arm also fails every simulated episode.",
+            "On the real robot, across 120 trials that included deliberately twisted grasps, the method succeeded 90.8% of the time. With no extra grasp perturbation, it raised success from 17.5% with camera images to 95%. In simulation, it stayed near-perfect even at tilts beyond the real test range, while a model retrained on randomized grasps dropped off once it left its training range."
+          ],
+          "caveat": "The comparison with retraining on randomized grasps is simulation-only. On the real robot, the method relies on estimated part and socket poses; the paper reports estimator error only on rendered images, and the grasp is fixed once before the episode, so contact slip is never corrected."
+        }
+      },
+      "id": "2612.40013",
+      "original_title": "Virtual Hand: Test-Time Grasp Canonicalization for Sim-Trained VLAs in Precision Insertion",
+      "original_summary": "Simulation offers scalable demonstrations for precision insertion, but vision-language-action (VLA) policies fine-tuned on them face two sim-to-real gaps, namely an appearance gap and an in-hand offset that long parts amplify until insertion fails. An intuitive fix rotates the gripper to align the part with the socket. However, it fails even in simulation, since the rotated gripper is out-of-distribution. Grasp randomization requires new training data and retraining, and in simulation its success drops to 34% at a $45^\\circ$ in-hand tilt, beyond the randomized range. We propose Virtual Hand, which requires neither. As in twin-mediated observation, a digital twin reconstructed from estimated poses replaces camera images, bypassing the appearance gap. The real gripper is rotated to align the part, while the twin re-renders the arm in the nominal grasp of the demonstrations and maps its actions back to the real arm, so that any grasp appears in-distribution to the policy. In simulation, it succeeds in 99% of episodes at $45^\\circ$. On two real tasks with 2.5 mm radial clearance, it succeeds in 90.8% of 120 episodes, and with unperturbed grasps it raises $π_{0.5}$ from 17.5% with camera images to 95%.",
+      "url": "https://arxiv.org/abs/2612.40013v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-23T21:39:52+00:00",
+      "authors": [
+        "Kai Pei",
+        "Jiaqi Shan",
+        "Boyu Yang",
+        "Chencheng Wu",
+        "Siqi Zhang",
+        "Jiakang Wang",
+        "Qiufeng Wang",
+        "Yaran Chen"
+      ],
+      "score": 8,
+      "depth": "deep",
+      "versioned_id": "2612.40013v1",
+      "figure": {
+        "path": "./data/2026-12-26/figures/2612.40013.webp",
+        "caption": "Fig. 2: Method overview. The policy sees only renders of a twin driven by the measured joints and the estimated grasp and socket. Blue: the two additions of the virtual hand."
+      },
+      "basis": "full_text",
+      "hook": "数字孪生重渲染解决抓偏，2.5mm间隙真机90.8%，细节扎实",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.40013"
+    },
+    {
+      "title": "人形机器人微调后会忘记被拉，给模型多一路力输入就能保住感知",
+      "summary": "他们发现，用没记录外力的日志微调世界模型，会让模型把被拉的动作当成自己的动作。预测误差反而更好，却对拉力失去反应。把原模型对力的估计作为额外输入参与微调、部署时置零，模型既能预测又能感知外力，不用加力传感器。",
+      "lede": "训练机器人预测下一状态时，如果日志没记外力，微调会把被拉的动作学成自身动作。预测误差反而下降，所以这种失灵很难被发现。",
+      "tags": [
+        "世界模型",
+        "人形机器人",
+        "外力感知"
+      ],
+      "analysis": [
+        "Niraj Pudasaini 和 Nikolaus Correll 来自圣母大学。他们研究一个仿真场景：人牵着 Unitree G1 人形机器人的手走。机器人要能感到拉力，否则会一直顶着人走。他们用的世界模型是一个神经网络，根据当前状态和动作预测下一状态，并希望从预测误差里读出外力。但微调用的走路日志若没记录拉力，模型会把被拉的动作当成自己走出来的。",
+        "他们先在带手拉、但日志不记拉力的走路数据上微调。为了量出模型吸走了多少外力，他们在仿真里把每一步复制一份，去掉力后重走这一步。这样能看出模型仍预测出多少被删掉的外力效果。模型果然把大部分拉力学成了自己的动作。补救是微调时多给模型一个单独的外力输入。他们用原模型自己的力估计来填这个输入，部署时再把它置零。这样模型就把被拉的动作归因于外力，不再算成自己的动作。",
+        "在 4096 个仿真测试回合里，模型要判断手部是否受到 20 牛拉力。隐藏外力的微调模型只检出 2%，用无扰动走路数据微调的对照模型检出 98%。隐藏外力模型的预测误差反而更低。把力作为额外输入参与微调后，检出率达到 100%。在模拟关节磨损、必须微调的 G1 上，隐藏外力只剩 14% 的检出率。加力输入后又能全部检出。人牵着走时所需拉力也明显变小。"
+      ],
+      "caveat": "所有拉力都在仿真里施加，真机还没验证。补救还要求原模型本来就能在受力部位感知力，人形机器人的躯干就不行。它也不能代替安全认证的力传感器。",
+      "i18n": {
+        "zh": {
+          "title": "人形机器人微调后会忘记被拉，给模型多一路力输入就能保住感知",
+          "summary": "他们发现，用没记录外力的日志微调世界模型，会让模型把被拉的动作当成自己的动作。预测误差反而更好，却对拉力失去反应。把原模型对力的估计作为额外输入参与微调、部署时置零，模型既能预测又能感知外力，不用加力传感器。",
+          "lede": "训练机器人预测下一状态时，如果日志没记外力，微调会把被拉的动作学成自身动作。预测误差反而下降，所以这种失灵很难被发现。",
+          "tags": [
+            "世界模型",
+            "人形机器人",
+            "外力感知"
+          ],
+          "analysis": [
+            "Niraj Pudasaini 和 Nikolaus Correll 来自圣母大学。他们研究一个仿真场景：人牵着 Unitree G1 人形机器人的手走。机器人要能感到拉力，否则会一直顶着人走。他们用的世界模型是一个神经网络，根据当前状态和动作预测下一状态，并希望从预测误差里读出外力。但微调用的走路日志若没记录拉力，模型会把被拉的动作当成自己走出来的。",
+            "他们先在带手拉、但日志不记拉力的走路数据上微调。为了量出模型吸走了多少外力，他们在仿真里把每一步复制一份，去掉力后重走这一步。这样能看出模型仍预测出多少被删掉的外力效果。模型果然把大部分拉力学成了自己的动作。补救是微调时多给模型一个单独的外力输入。他们用原模型自己的力估计来填这个输入，部署时再把它置零。这样模型就把被拉的动作归因于外力，不再算成自己的动作。",
+            "在 4096 个仿真测试回合里，模型要判断手部是否受到 20 牛拉力。隐藏外力的微调模型只检出 2%，用无扰动走路数据微调的对照模型检出 98%。隐藏外力模型的预测误差反而更低。把力作为额外输入参与微调后，检出率达到 100%。在模拟关节磨损、必须微调的 G1 上，隐藏外力只剩 14% 的检出率。加力输入后又能全部检出。人牵着走时所需拉力也明显变小。"
+          ],
+          "caveat": "所有拉力都在仿真里施加，真机还没验证。补救还要求原模型本来就能在受力部位感知力，人形机器人的躯干就不行。它也不能代替安全认证的力传感器。"
+        },
+        "en": {
+          "title": "Fine-tuning a humanoid’s world model on unlogged pulls makes it forget them; a separate force input preserves the sense",
+          "summary": "Fine-tuning a world model on logs with unrecorded external forces lets it absorb those forces into the robot’s own dynamics: prediction error improves while the model stops reacting to pulls. Feeding the original model’s own force estimate as an extra fine-tuning input, then setting that input to zero at deployment, keeps both prediction and force sensing without a force sensor.",
+          "lede": "When a robot is led by the hand, its world model can learn the pull as part of its own motion if the logs never recorded the force. Validation error goes down, so the failure is easy to miss.",
+          "tags": [
+            "world models",
+            "humanoid robots",
+            "force sensing"
+          ],
+          "analysis": [
+            "Niraj Pudasaini and Nikolaus Correll, at the University of Notre Dame, study a simulated scenario: a person leads a Unitree G1 humanoid by the hand. The robot needs to feel that pull or it keeps walking against the person. They use a world model—a neural network that predicts the next state from the current state and action—and want to read external force from its prediction error. The trouble is that if the walking logs used for fine-tuning do not record the pull, the model learns the pulled motion as the robot’s own.",
+            "They first fine-tune on walking data with hand pulls whose forces are not logged. To measure how much force the model has absorbed, they copy every simulated step, remove the force, and step the copy again. This shows how much of the removed force’s effect the model still predicts. The model does absorb most of the pull as its own motion. The fix gives the model a separate force input during fine-tuning. They fill it with the original model’s own force estimate and set it to zero at deployment. The model then attributes the pulled motion to an external force and no longer counts it as the robot’s own dynamics.",
+            "In 4,096 simulated test episodes, the model has to judge whether a 20 N pull acts on the hand. The model fine-tuned with the force hidden detects it in 2% of cases, while the control model fine-tuned on undisturbed walking detects 98%. The hidden-force model’s prediction error is lower. Adding the force input during fine-tuning raised detection to 100%. On a G1 with simulated joint wear, where fine-tuning is necessary, hiding the force left 14% detection. With the force input it detected all pulls again. A simulated person also needed less pull to guide it."
+          ],
+          "caveat": "All pulls are applied in simulation; real hardware has not been tested. The remedy also requires the original model to sense force at the body where it acts, which fails at the humanoid’s torso. It cannot replace a safety-rated force sensor."
+        }
+      },
+      "id": "2612.38820",
+      "original_title": "Fine-Tuning World Models Without Losing Their Sense of External Forces",
+      "original_summary": "World models give gradients for training controllers and learn from a robot's logs what is hard to model by hand, such as wear. Unlike the equations of an analytical model, a world model has no input for an outside force, yet a robot that is led by the hand or carries a load must sense such forces. When such forces act but are not recorded, fine-tuning teaches the model that the pulled motion is the robot's own, a bias that system identification avoids by measuring the force. We measure what this costs a world model by replaying each simulated step without the force. After fine-tuning on walks during which the hand was tugged and the tugs were not recorded, the model of a simulated Unitree G1 humanoid detects 2% of 20 N tugs. Fine-tuned on walks without tugs, it detects 98%. Its prediction error improves in both cases, so the usual check does not show the loss. Tugs in only 2% of the walks do nearly the same, and a wheeled quadruped's model responds half as strongly. The loss matches what the robot's state and recorded motor commands reveal about the force. To keep the sensing without a force sensor, we give the original model's own force estimate to fine-tuning as an extra input that is set to zero in use. The model then detects 100% of the tugs, also on a G1 with simulated joint wear, where hiding the force leaves 14%, and a person who leads it by the hand needs less pull than with a classical momentum observer. Carrying and pushing remain to be tested.",
+      "url": "https://arxiv.org/abs/2612.38820v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-23T10:51:59+00:00",
+      "authors": [
+        "Niraj Pudasaini",
+        "Nikolaus Correll"
+      ],
+      "score": 8,
+      "depth": "deep",
+      "versioned_id": "2612.38820v1",
+      "figure": {
+        "path": "./data/2026-12-26/figures/2612.38820.webp",
+        "caption": "Figure 1: Fine-tuning with the force hidden improves the prediction but loses the tug; with the force as an input it keeps both. (a) One-step prediction error of a simulated Unitree G1, walking undisturbed. (b) Solid: the robot 0.64 s into a 20 N tug at the hand. Color: each model’s prediction from the start of the tug for the same motor commands. After fine-tuning with the tug hidden, the prediction includes the tug’s effect. Our model receives the tug, estimated by the original model, as an input in fine-tuning. Numbers: Table 1."
+      },
+      "basis": "full_text",
+      "hook": "微调后20N拉力检出98%→2%，预测误差却变好，反直觉重要",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.38820"
+    },
+    {
+      "title": "机器人不设任务清单，靠全景图和地图完成 5.27 公里实地导航",
+      "summary": "16 次实地测试累计 5.27 公里，夜里拿白天照片认路，自己读站内地图找楼、上下扶梯，还上了公交车并完成 1.723 公里送餐。",
+      "lede": "16 次实地测试累计 5.27 公里，夜里拿白天照片认路，自己读站内地图找楼、上下扶梯，还上了公交车并完成 1.723 公里送餐。",
+      "tags": [
+        "开放世界导航",
+        "基础模型",
+        "实地测试"
+      ],
+      "analysis": [
+        "16 次实地测试累计 5.27 公里，夜里拿白天照片认路，自己读站内地图找楼、上下扶梯，还上了公交车并完成 1.723 公里送餐。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "机器人不设任务清单，靠全景图和地图完成 5.27 公里实地导航",
+          "summary": "16 次实地测试累计 5.27 公里，夜里拿白天照片认路，自己读站内地图找楼、上下扶梯，还上了公交车并完成 1.723 公里送餐。",
+          "lede": "16 次实地测试累计 5.27 公里，夜里拿白天照片认路，自己读站内地图找楼、上下扶梯，还上了公交车并完成 1.723 公里送餐。",
+          "tags": [
+            "开放世界导航",
+            "基础模型",
+            "实地测试"
+          ],
+          "analysis": [
+            "16 次实地测试累计 5.27 公里，夜里拿白天照片认路，自己读站内地图找楼、上下扶梯，还上了公交车并完成 1.723 公里送餐。"
+          ]
+        },
+        "en": {
+          "title": "Robot navigates 5.27 km without a preset task list, using panoramic views and maps",
+          "summary": "In 16 field trials totaling 5.27 km, it used daytime photos at night, read a site map to find buildings, rode an escalator and a bus, and completed a 1.723 km meal delivery.",
+          "lede": "In 16 field trials totaling 5.27 km, it used daytime photos at night, read a site map to find buildings, rode an escalator and a bus, and completed a 1.723 km meal delivery.",
+          "tags": [
+            "open-world navigation",
+            "foundation models",
+            "field trials"
+          ],
+          "analysis": [
+            "In 16 field trials totaling 5.27 km, it used daytime photos at night, read a site map to find buildings, rode an escalator and a bus, and completed a 1.723 km meal delivery."
+          ]
+        }
+      },
+      "id": "2612.39195",
+      "original_title": "OpenXNav: A Generalist Physical Agent for Any Open-World Navigation",
+      "original_summary": "How much navigational intelligence must we build into a robot, and how much do foundation models already possess? We introduce OpenXNav, a generalist physical agent for open-world navigation across any environments and any tasks. Without predefined task categories or explicit subtask decomposition, the model decides what information to seek and where to move. It uses a history of panoramic views and robot poses as context, queries digital maps and guides motion through pixel goals. Across 16 field trials totalling 5.270 km, the robot navigated at night using daytime photographs, independently found and read a site map to locate multiple buildings, negotiated stairs, escalators, lifts and footbridges, navigated metro stations, boarded a bus and completed a 1.723-km indoor-outdoor meal delivery. Foundation models already exhibit strong semantic generalization. Overengineering agent harnesses or skills constrains the model's inherent intelligence. Appropriate context, digital tools and physical interfaces unlock this intelligence for various open-world navigation.",
+      "url": "https://arxiv.org/abs/2612.39195v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-23T14:26:03+00:00",
+      "authors": [
+        "Han Zheng",
+        "Zhe Chen",
+        "Yijian Li",
+        "Guli Zhang",
+        "Kaixuan Wang",
+        "Xiaozhi Chen",
+        "Shaojie Shen",
+        "Ming Yang",
+        "Tong Qin"
+      ],
+      "score": 8,
+      "depth": "brief",
+      "versioned_id": "2612.39195v1",
+      "figure": null,
+      "basis": "summary",
+      "hook": "5.27公里真机开放导航，夜行、地铁、公交、送餐，场面罕见",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.39195"
+    },
+    {
+      "title": "人形机器人 15 分钟练完 12.9 万个动作，仿真零失败",
+      "summary": "同一套世界模型既用来快速筛动作，也在快碰到自己时拦住错误更新；训练完直接搬到实体机器人上。",
+      "lede": "同一套世界模型既用来快速筛动作，也在快碰到自己时拦住错误更新；训练完直接搬到实体机器人上。",
+      "tags": [
+        "人形机器人",
+        "动作跟踪",
+        "世界模型"
+      ],
+      "analysis": [
+        "同一套世界模型既用来快速筛动作，也在快碰到自己时拦住错误更新；训练完直接搬到实体机器人上。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "人形机器人 15 分钟练完 12.9 万个动作，仿真零失败",
+          "summary": "同一套世界模型既用来快速筛动作，也在快碰到自己时拦住错误更新；训练完直接搬到实体机器人上。",
+          "lede": "同一套世界模型既用来快速筛动作，也在快碰到自己时拦住错误更新；训练完直接搬到实体机器人上。",
+          "tags": [
+            "人形机器人",
+            "动作跟踪",
+            "世界模型"
+          ],
+          "analysis": [
+            "同一套世界模型既用来快速筛动作，也在快碰到自己时拦住错误更新；训练完直接搬到实体机器人上。"
+          ]
+        },
+        "en": {
+          "title": "Humanoid tracks 129,514 motions with zero failures after 15-minute training",
+          "summary": "The same world model screens clips quickly and blocks bad updates near self-contact; the trained policy transfers directly to a physical robot.",
+          "lede": "The same world model screens clips quickly and blocks bad updates near self-contact; the trained policy transfers directly to a physical robot.",
+          "tags": [
+            "humanoid robot",
+            "motion tracking",
+            "world model"
+          ],
+          "analysis": [
+            "The same world model screens clips quickly and blocks bad updates near self-contact; the trained policy transfers directly to a physical robot."
+          ]
+        }
+      },
+      "id": "2612.39768",
+      "original_title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
+      "original_summary": "We present MimicNow, a humanoid motion-tracking framework that trains in 15 minutes on one consumer GPU and tracks all 129,514 BONES-SEED clips in simulation with zero failures. While recent trackers cover most motions, full coverage remains costly: SuperMimic requires 19.6 GPU-hours for zero failures, whereas existing methods trained for 15 minutes still fail on 18 to 496 clips on average. Closing these remaining failures within minutes is difficult because failed clips vary across random seeds, making repeated full-library physics evaluation too slow, and because learned world models degrade near self-contact, compromising gradient-based policy updates. MimicNow addresses both bottlenecks with the same world model. A world-model-guided curriculum screens the full library more than 10x faster than physics simulation and pairs Thompson sampling with carried-state resets and exact reflection equivariance to target recurring failures. A reliable-region barrier built from robot collision geometry penalizes close approaches before contact, keeping imagined updates where the model is accurate. Across ten 15-minute runs on one RTX 5090, MimicNow achieves 0/129,514 simulated failures (78.4x fewer GPU-hours than SuperMimic) and transfers zero-shot to a physical Unitree G1 across several motions.",
+      "url": "https://arxiv.org/abs/2612.39768v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-23T18:59:52+00:00",
+      "authors": [
+        "Yen-Jen Wang",
+        "Shuying Deng",
+        "Haozhe Jiang",
+        "S. Shankar Sastry",
+        "Haozhi Qi",
+        "Pieter Abbeel"
+      ],
+      "score": 8,
+      "depth": "brief",
+      "versioned_id": "2612.39768v1",
+      "figure": {
+        "path": "./data/2026-12-26/figures/2612.39768.webp",
+        "caption": "Fig. 8: Zero-shot deployment of one 15-minute MimicNow policy on a physical Unitree G1 across dynamic and recovery motions. Frames run left to right from continuous executions: Stand Up, Backward Duck Walk, Flip 360 Hero Landing, Dance, Criss-Cross Step, and Tennis Swing; an additional outdoor running flip is shown in Fig. ."
+      },
+      "basis": "summary",
+      "hook": "单张5090十五分钟零失败跟踪12.9万动作，省78倍算力",
+      "code_url": null,
+      "project_url": "https://mimicnow.github.io",
+      "pdf_url": "https://arxiv.org/pdf/2612.39768"
+    },
+    {
+      "title": "不靠视觉、不知初始姿态，机械手纯触觉把物体转到目标姿态",
+      "summary": "它得先靠摸判断物体初始姿态，再边转边修正；仿真成功率 92%，零样本搬到实体机械手后最高 95%。",
+      "lede": "它得先靠摸判断物体初始姿态，再边转边修正；仿真成功率 92%，零样本搬到实体机械手后最高 95%。",
+      "tags": [
+        "触觉操作",
+        "机械手",
+        "零样本迁移"
+      ],
+      "analysis": [
+        "它得先靠摸判断物体初始姿态，再边转边修正；仿真成功率 92%，零样本搬到实体机械手后最高 95%。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "不靠视觉、不知初始姿态，机械手纯触觉把物体转到目标姿态",
+          "summary": "它得先靠摸判断物体初始姿态，再边转边修正；仿真成功率 92%，零样本搬到实体机械手后最高 95%。",
+          "lede": "它得先靠摸判断物体初始姿态，再边转边修正；仿真成功率 92%，零样本搬到实体机械手后最高 95%。",
+          "tags": [
+            "触觉操作",
+            "机械手",
+            "零样本迁移"
+          ],
+          "analysis": [
+            "它得先靠摸判断物体初始姿态，再边转边修正；仿真成功率 92%，零样本搬到实体机械手后最高 95%。"
+          ]
+        },
+        "en": {
+          "title": "Robot hand reorients objects by touch alone without knowing the starting pose",
+          "summary": "It first feels out the object's initial pose, then adjusts while turning; success is 92% in simulation and up to 95% zero-shot on a physical hand.",
+          "lede": "It first feels out the object's initial pose, then adjusts while turning; success is 92% in simulation and up to 95% zero-shot on a physical hand.",
+          "tags": [
+            "tactile manipulation",
+            "robot hand",
+            "zero-shot transfer"
+          ],
+          "analysis": [
+            "It first feels out the object's initial pose, then adjusts while turning; success is 92% in simulation and up to 95% zero-shot on a physical hand."
+          ]
+        }
+      },
+      "id": "2612.39744",
+      "original_title": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
+      "original_summary": "We study purely tactile, goal-conditioned in-hand reorientation: a multi-fingered robotic hand manipulates an object to a desired goal pose using only joint position and torque measurements, without vision. Unlike prior work, we give the agent no information about the initial object pose, so it must identify the pose through manipulation before it can reorient the object, all without dropping it. Our agent combines a learned particle-filter state estimator with a reinforcement learning policy conditioned on the full particle belief, both trained jointly from shared experience in simulation. Training is made efficient by a scalable off-policy actor-critic variant that exploits privileged information without imitation, and by a flow-matching particle filter trained from single-step objectives. Information-seeking behaviour emerges from the task reward alone, where the policy seeks disambiguating contacts while the belief is uncertain. The agent reaches a success rate of 92% in simulation and transfers zero-shot to a torque-controlled humanoid hand, reorienting challenging objects with success rates of 76% to 95%.",
+      "url": "https://arxiv.org/abs/2612.39744v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-23T18:53:43+00:00",
+      "authors": [
+        "Lennart Röstel",
+        "Johannes Pitz",
+        "Leon Sievers",
+        "Berthold Bäuml"
+      ],
+      "score": 8,
+      "depth": "brief",
+      "versioned_id": "2612.39744v1",
+      "figure": {
+        "path": "./data/2026-12-26/figures/2612.39744.webp",
+        "caption": "Fig. 12: Real-world rollouts and estimated particle distributions for four different objects. From top to bottom: R-shape, squirrel, travel adapter, so101-part [73]. Starting from an initially unknown object pose, particles (blue) collapse towards the true pose within the first seconds of manipulation. After 5 s of manipulation, the goal orientation (visualized on the right) is reached successfully."
+      },
+      "basis": "summary",
+      "hook": "无视觉未知初姿纯触觉重定向，真机76-95%，零样本迁移",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.39744"
+    }
+  ]
+}

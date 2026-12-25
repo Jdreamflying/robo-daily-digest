@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-26",
+      "papers": {
+        "path": "./data/2026-12-26/papers.json",
+        "count": 6,
+        "total_scanned": 97,
+        "lead": "Meta 用一套共享场景记忆，把导航、跟踪和三维重建装进同一个模型"
+      },
+      "news": {
+        "path": "./data/2026-12-26/news.json",
+        "count": 4,
+        "total_scanned": 197,
+        "lead": "黄仁勋：英伟达要做前沿模型公司，语言模型只求贴近前沿"
+      },
+      "infographic": "./data/2026-12-26/infographic.png",
+      "infographic_en": "./data/2026-12-26/infographic.en.png"
+    },
+    {
       "date": "2026-12-25",
       "papers": {
         "path": "./data/2026-12-25/papers.json",

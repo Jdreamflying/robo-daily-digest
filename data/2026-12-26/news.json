@@ -1,0 +1,316 @@
+{
+  "date": "2026-12-26",
+  "total_scanned": 2561,
+  "total_unique": 16,
+  "window_count": 197,
+  "window_hours": 48,
+  "cutoff": "2026-12-23T23:02:52.931325+00:00",
+  "window_end": "2026-12-25T23:02:52.931325+00:00",
+  "scored_count": 16,
+  "qualified_count": 4,
+  "event_duplicate_count": 2,
+  "mode": "api",
+  "items": [
+    {
+      "title": "黄仁勋：英伟达要做前沿模型公司，语言模型只求贴近前沿",
+      "summary": "黄仁勋复职后首次受访，称英伟达要在物理 AI、人形机器人、驾驶和生物上定义前沿。语言模型 Nemotron 只求贴近前沿，由 Mistral 等伙伴做后训练。对有出口疑问的芯片，他提出保留所有权、改为出租；首席合规官将直接向董事会汇报。",
+      "lede": "黄仁勋复职后首次受访，说英伟达要做前沿 AI 模型公司，押注五条开放模型线。语言模型 Nemotron 只求贴近前沿，由伙伴做后训练。",
+      "tags": [
+        "英伟达",
+        "开放模型",
+        "芯片管制"
+      ],
+      "analysis": [
+        "黄仁勋在 No Priors 播客里说，英伟达要做前沿 AI 模型公司。但他自己划了边界：Nemotron 在语言上只需贴近前沿，他预计 OpenAI、Anthropic、Gemini 和 Grok 会继续领先。物理 AI、人形机器人、驾驶、生物四条线，他声称英伟达已经站在前沿。",
+        "证据是 Mistral 5 的 Nano 和 Flash 开放权重预览版 12 月 17 日上线，由 Mistral 和 Nemotron 团队联合预训练。422B 参数的 Flash 对标最新 DeepSeek、GLM、Qwen。黄仁勋点名 Perplexity、Mistral、Cognition：英伟达给基础模型，客户做完后训练，专用系统就能和通用模型竞争。",
+        "芯片端更直接。对有出口疑问的芯片，他提出把所有权留在英伟达手里，从卖硬件改成出租，并监控整个使用周期。他还提出设一位直接向董事会汇报的首席合规官。英伟达也首次雇用情报界老兵，与美国政府分享终端用途信息。",
+        "采访以丑闻开场。他承认对妻子不忠，说个人错误没能留在个人层面，并称自己已“100% 回来”。"
+      ],
+      "debate": "最热的两层吵的是英伟达该不该碰模型。rawsyn 一方面乐见 OpenAI、Anthropic 多一个对手，另一方面担心英伟达跟大客户竞争，重演 3dfx 被英伟达低价买走。cherryteastain 则说，IBM 当年把操作系统和处理器留给微软、英特尔，最后自己被踢出局；英伟达若让出全栈，也可能重蹈覆辙。xivzgrev 觉得芯片更狠：黄仁勋借追踪芯片的监管需求，把卖硬件改成订阅式出租。",
+      "caveat": "“前沿”和“贴近”都是黄仁勋在播客里的自评，他对四条线所称的“前沿”没有公开基准可对照。Mistral 5 仍是预览版，芯片出租也只是他提出的方向，尚无合同细节。",
+      "i18n": {
+        "zh": {
+          "title": "黄仁勋：英伟达要做前沿模型公司，语言模型只求贴近前沿",
+          "summary": "黄仁勋复职后首次受访，称英伟达要在物理 AI、人形机器人、驾驶和生物上定义前沿。语言模型 Nemotron 只求贴近前沿，由 Mistral 等伙伴做后训练。对有出口疑问的芯片，他提出保留所有权、改为出租；首席合规官将直接向董事会汇报。",
+          "lede": "黄仁勋复职后首次受访，说英伟达要做前沿 AI 模型公司，押注五条开放模型线。语言模型 Nemotron 只求贴近前沿，由伙伴做后训练。",
+          "tags": [
+            "英伟达",
+            "开放模型",
+            "芯片管制"
+          ],
+          "analysis": [
+            "黄仁勋在 No Priors 播客里说，英伟达要做前沿 AI 模型公司。但他自己划了边界：Nemotron 在语言上只需贴近前沿，他预计 OpenAI、Anthropic、Gemini 和 Grok 会继续领先。物理 AI、人形机器人、驾驶、生物四条线，他声称英伟达已经站在前沿。",
+            "证据是 Mistral 5 的 Nano 和 Flash 开放权重预览版 12 月 17 日上线，由 Mistral 和 Nemotron 团队联合预训练。422B 参数的 Flash 对标最新 DeepSeek、GLM、Qwen。黄仁勋点名 Perplexity、Mistral、Cognition：英伟达给基础模型，客户做完后训练，专用系统就能和通用模型竞争。",
+            "芯片端更直接。对有出口疑问的芯片，他提出把所有权留在英伟达手里，从卖硬件改成出租，并监控整个使用周期。他还提出设一位直接向董事会汇报的首席合规官。英伟达也首次雇用情报界老兵，与美国政府分享终端用途信息。",
+            "采访以丑闻开场。他承认对妻子不忠，说个人错误没能留在个人层面，并称自己已“100% 回来”。"
+          ],
+          "debate": "最热的两层吵的是英伟达该不该碰模型。rawsyn 一方面乐见 OpenAI、Anthropic 多一个对手，另一方面担心英伟达跟大客户竞争，重演 3dfx 被英伟达低价买走。cherryteastain 则说，IBM 当年把操作系统和处理器留给微软、英特尔，最后自己被踢出局；英伟达若让出全栈，也可能重蹈覆辙。xivzgrev 觉得芯片更狠：黄仁勋借追踪芯片的监管需求，把卖硬件改成订阅式出租。",
+          "caveat": "“前沿”和“贴近”都是黄仁勋在播客里的自评，他对四条线所称的“前沿”没有公开基准可对照。Mistral 5 仍是预览版，芯片出租也只是他提出的方向，尚无合同细节。"
+        },
+        "en": {
+          "title": "Jensen Huang says Nvidia will be a frontier model company, with language only close",
+          "summary": "In his first interview since reinstatement, Jensen Huang said Nvidia aims to define the frontier in physical AI, humanoid robotics, driving and biology. Its Nemotron language model only needs to stay close to the frontier, with partners such as Mistral handling post-training. For chips with end-use questions, he proposed keeping ownership and renting them out; a chief compliance officer would report directly to the board.",
+          "lede": "In his first interview since reinstatement, Jensen Huang said Nvidia will be a frontier AI model company and is betting its next act on five open-model lines. Its Nemotron language model only needs to stay close to the frontier and let partners post-train it.",
+          "tags": [
+            "Nvidia",
+            "open models",
+            "chip controls"
+          ],
+          "analysis": [
+            "In the No Priors interview, Huang said Nvidia is becoming a frontier AI model company—but he drew the boundary himself. Nemotron only needs to stay close in language, where he expects OpenAI, Anthropic, Gemini and Grok to lead. In physical AI, humanoid robotics, driving and biology, he claimed Nvidia already defines the frontier.",
+            "The public receipt is Mistral 5’s Nano and Flash open-weight previews, shipped Dec. 17 and jointly pre-trained by Mistral and Nemotron teams. The 422B-parameter Flash is positioned against the latest DeepSeek, GLM and Qwen models. Huang named Perplexity, Mistral and Cognition: Nvidia supplies the base model, customers post-train it, and the specialized systems can compete with general-purpose rivals.",
+            "On chips, he went further. Where end-use questions exist, he proposed keeping ownership in Nvidia’s hands, switching from selling hardware to renting it, and monitoring it through its life. He also proposed a chief compliance officer who would report directly to the board. Nvidia has hired intelligence-community veterans for the first time to share end-use information with the US government.",
+            "The interview opened with the scandal. Huang admitted being unfaithful to his wife, said his personal mistakes did not stay personal because of who Nvidia is, and later declared himself “100% back.”"
+          ],
+          "debate": "The hottest threads fought over whether Nvidia should touch models at all. rawsyn said he was glad OpenAI and Anthropic would face more competition but worried Nvidia would compete with its big customers and repeat 3dfx’s fate—being bought cheap by Nvidia. cherryteastain said IBM was eventually cut out after letting Microsoft and Intel keep the PC’s operating system and processor, and warned Nvidia could face the same prospect if it ceded the full stack. xivzgrev focused on the chip twist: Huang is using demand for chip tracking to justify subscription-style hardware rentals.",
+          "caveat": "“Frontier” and “close” are Huang’s own labels from a podcast, and his claim of frontier status in four lines has no public benchmarks to check against. Mistral 5 is still a preview, and chip renting is a stated direction without signed contract terms."
+        }
+      },
+      "id": "fd9eeb21f7a3e12f1fad1555",
+      "original_title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "original_summary": "",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "source": "Hacker News",
+      "published": "2026-12-24T11:33:09+00:00",
+      "authors": [],
+      "score": 8,
+      "depth": "deep",
+      "category": "ai_frontier",
+      "discussion": {
+        "site": "Hacker News",
+        "url": "https://news.ycombinator.com/item?id=51036170",
+        "points": 1269,
+        "comments": 748
+      },
+      "basis": "full_text",
+      "engagement": {
+        "points": 1269,
+        "comments": 748
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=51036170",
+      "hook": "黄仁勋亲口转向前沿模型，五条模型线点名，748条讨论炸锅",
+      "image": {
+        "path": "./data/2026-12-26/news_images/fd9eeb21f7a3e12f1fad1555.webp",
+        "width": 1200,
+        "height": 675,
+        "source_url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+        "image_url": "https://vectorwire.ai/_next/image?url=%2Fimg%2Ffd117b04-6259-4928-9f8f-e3f51a21510e&w=3840&q=75",
+        "alt": "Illustration: Jensen Huang says Nvidia will now be a frontier AI model company"
+      }
+    },
+    {
+      "title": "Meta 员工内部承认：靠出版商内容获利，还引走流量",
+      "summary": "创业杂志 Entrepreneur 诉 Meta 的版权案里，一份未涂黑的文件直接引用 Meta 员工的话：公司从出版商内容获利却没分享收益，还在把网站去中介化。杂志称 Meta 用其网站 71.5 万页内容及已出版书籍训练 Llama 4，并拿出内部测试和书销量数据佐证。",
+      "lede": "一份未涂黑的法庭文件显示，Meta 员工在内部讨论中承认，公司的 AI 回答可能把读者从出版商网站引走。",
+      "tags": [
+        "Meta",
+        "版权诉讼",
+        "AI 摘要"
+      ],
+      "analysis": [
+        "一份未涂黑的法庭文件直接引用了 Meta 员工的内部讨论。有人写「我们在用他们的内容获利，却没分享收益」，有人写「我们在把网站去中介化」，还有人直说「对用户的价值与对出版商的价值是对立的」。",
+        "起诉的 Entrepreneur 杂志称，Meta 用其网站 71.5 万页内容训练了 Llama 4，另外还用了它出版的书。文件提到一次内部测试，Meta AI 的回答里只有 0.24% 附有任何外部引用链接。",
+        "杂志还算了一笔账：Llama 3 在 2024 年发布后，和 Llama 回答内容最接近的那些书，销量相对相似度低的书少了 60%。同一份文件说，Meta 通过 BT 下载 236TB 盗版书库时没关上传，反过来给别的用户传了 83TB。",
+        "这些引文和数字都出自原告提交的文件；Jason Kint 分析了这批未涂黑的段落。"
+      ],
+      "caveat": "引文和销量数字均出自 Entrepreneur 提交的法庭文件，属于原告一方的说法。60% 的书销量差距是原告基于两组书与 Llama 回答的相似度作出的对比。",
+      "i18n": {
+        "zh": {
+          "title": "Meta 员工内部承认：靠出版商内容获利，还引走流量",
+          "summary": "创业杂志 Entrepreneur 诉 Meta 的版权案里，一份未涂黑的文件直接引用 Meta 员工的话：公司从出版商内容获利却没分享收益，还在把网站去中介化。杂志称 Meta 用其网站 71.5 万页内容及已出版书籍训练 Llama 4，并拿出内部测试和书销量数据佐证。",
+          "lede": "一份未涂黑的法庭文件显示，Meta 员工在内部讨论中承认，公司的 AI 回答可能把读者从出版商网站引走。",
+          "tags": [
+            "Meta",
+            "版权诉讼",
+            "AI 摘要"
+          ],
+          "analysis": [
+            "一份未涂黑的法庭文件直接引用了 Meta 员工的内部讨论。有人写「我们在用他们的内容获利，却没分享收益」，有人写「我们在把网站去中介化」，还有人直说「对用户的价值与对出版商的价值是对立的」。",
+            "起诉的 Entrepreneur 杂志称，Meta 用其网站 71.5 万页内容训练了 Llama 4，另外还用了它出版的书。文件提到一次内部测试，Meta AI 的回答里只有 0.24% 附有任何外部引用链接。",
+            "杂志还算了一笔账：Llama 3 在 2024 年发布后，和 Llama 回答内容最接近的那些书，销量相对相似度低的书少了 60%。同一份文件说，Meta 通过 BT 下载 236TB 盗版书库时没关上传，反过来给别的用户传了 83TB。",
+            "这些引文和数字都出自原告提交的文件；Jason Kint 分析了这批未涂黑的段落。"
+          ],
+          "caveat": "引文和销量数字均出自 Entrepreneur 提交的法庭文件，属于原告一方的说法。60% 的书销量差距是原告基于两组书与 Llama 回答的相似度作出的对比。"
+        },
+        "en": {
+          "title": "Meta Employees Admitted Their AI Could Pull Traffic From Publishers",
+          "summary": "In Entrepreneur magazine's copyright suit against Meta, an unredacted filing quotes Meta employees saying the company benefits from publishers' content without sharing the gains and is disintermediating websites. The magazine says Meta trained Llama 4 on 715,000 pages from its sites plus content from its books, and cites an internal test and book-sales data.",
+          "lede": "An unredacted court filing shows Meta employees acknowledging in internal discussions that the company's AI answers could steer readers away from publishers' websites.",
+          "tags": [
+            "Meta",
+            "copyright lawsuit",
+            "AI summaries"
+          ],
+          "analysis": [
+            "An unredacted court filing directly quotes Meta employees' internal discussions. One wrote that “we're benefitting from their content without sharing the benefits,” another said “we are disintermediating websites,” and a third put it plainly: “Value to users is in opposition to value to publishers.”",
+            "Entrepreneur magazine, which brought the suit, says Meta trained Llama 4 on 715,000 pages from its websites, plus content from its published books. The filing cites an internal test in which only 0.24% of Meta AI's responses included any external citation.",
+            "The magazine also points to book sales: after Meta released Llama 3 in 2024, sales of books whose content most closely matched Llama's answers were 60% lower than sales of books less similar to Llama's answer content. The same filing says that while Meta torrented 236TB of pirated book libraries, it left uploading enabled and uploaded nearly 83TB back out to other users.",
+            "These quotes and figures come from the plaintiff's filing; Jason Kint analyzed the unredacted passages."
+          ],
+          "caveat": "The quotes and sales figures come from the court filing submitted by Entrepreneur and are the plaintiff's own claims. The 60% book-sales gap is the plaintiff's comparison based on how closely the books matched Llama's answers."
+        }
+      },
+      "id": "82d3a79dd2bc06d71683d872",
+      "original_title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+      "original_summary": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that \"we're benefitting from their content without sharing the benefits($$).\" A variety of Meta employees are quoted across the filing, which was […]",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+      "source": "The Verge AI",
+      "published": "2026-12-24T13:08:03+00:00",
+      "authors": [],
+      "score": 6,
+      "depth": "deep",
+      "category": "ai_frontier",
+      "basis": "full_text",
+      "hook": "未涂黑法庭文件直引员工原话，715万页、0.24%引用率硬细节",
+      "image": {
+        "path": "./data/2026-12-26/news_images/82d3a79dd2bc06d71683d872.webp",
+        "width": 1200,
+        "height": 800,
+        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+        "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/10/STK043_VRG_Illo_N_Barclay_4_Meta.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400",
+        "alt": "STK043_VRG_Illo_N_Barclay_4_Meta"
+      }
+    },
+    {
+      "title": "Anthropic 用户追问：退出训练后数据会进 RL 环境吗",
+      "summary": "Anthropic 的隐私政策说，退出后输入输出不用于训练模型，但可用于改进服务和开展研究。发帖人据此追问，这些记录会不会被改写成相近任务的强化学习环境；评论区则质疑订阅补贴论，并翻出安全审查例外。",
+      "lede": "Hacker News 上有人把 Anthropic 隐私政策的两段并排读，追问账户里关掉模型训练后，输入输出是否仍会用于搭建强化学习环境。",
+      "tags": [
+        "Anthropic",
+        "隐私政策",
+        "强化学习"
+      ],
+      "analysis": [
+        "Hacker News 用户 dmitriisn 对照 Anthropic 隐私政策第 2 节和第 10 节：前者说输入输出用于训练模型，除非用户退出；后者说用于改进服务和做研究，括注不含模型训练。他追问，退出后这些记录是否还能做成强化学习环境，也就是让模型在受控任务里试错拿奖励的训练素材。",
+        "他的猜法是，这些记录能被改写成与原问题“相近”的题目，再拿去训练模型，并把它和 20 和 200 美元两档订阅价联系起来，认为订阅可能靠这个补贴。价格差只是动机，帖子没有 Anthropic 这样做的证据。最热的 k0dyn 也先要证据，redox99 说跑满限额的少数用户会亏，多数人用不满，平均能打平。",
+        "讨论里还翻出条款例外：即使退出，对话若被标记安全审查或用户主动上报，仍可能用于改进模型和安全研究。idiliv 提到退出数据保留 30 天，担心内部智能体集群会碰；2c2c2c 说 Anthropic 雇外包审计 Claude Code 输出，训练用途只是猜测。changoplatanero 则说退出后不该这样用，原始输入即使获准训练也要先改写脱敏。"
+      ],
+      "debate": "最热的 k0dyn 在问：除了订阅价比 API 便宜，还有什么证据说它在亏本？redox99 认为多数用户用不满限额，平均能打平。另一派担心条款留后门，idiliv 抓住 30 天保留和内部智能体集群，也有人引安全审查例外。分歧在于政策字面授权和实际执行，帖子没有给出直接证据。",
+      "caveat": "发帖人的判断只是对隐私条款的解读，没出示 Anthropic 用退出数据搭环境的证据；评论里“外包审计数据用于训练”也是猜测。安全审查例外有条款原文支撑，但触发范围未核实。",
+      "i18n": {
+        "zh": {
+          "title": "Anthropic 用户追问：退出训练后数据会进 RL 环境吗",
+          "summary": "Anthropic 的隐私政策说，退出后输入输出不用于训练模型，但可用于改进服务和开展研究。发帖人据此追问，这些记录会不会被改写成相近任务的强化学习环境；评论区则质疑订阅补贴论，并翻出安全审查例外。",
+          "lede": "Hacker News 上有人把 Anthropic 隐私政策的两段并排读，追问账户里关掉模型训练后，输入输出是否仍会用于搭建强化学习环境。",
+          "tags": [
+            "Anthropic",
+            "隐私政策",
+            "强化学习"
+          ],
+          "analysis": [
+            "Hacker News 用户 dmitriisn 对照 Anthropic 隐私政策第 2 节和第 10 节：前者说输入输出用于训练模型，除非用户退出；后者说用于改进服务和做研究，括注不含模型训练。他追问，退出后这些记录是否还能做成强化学习环境，也就是让模型在受控任务里试错拿奖励的训练素材。",
+            "他的猜法是，这些记录能被改写成与原问题“相近”的题目，再拿去训练模型，并把它和 20 和 200 美元两档订阅价联系起来，认为订阅可能靠这个补贴。价格差只是动机，帖子没有 Anthropic 这样做的证据。最热的 k0dyn 也先要证据，redox99 说跑满限额的少数用户会亏，多数人用不满，平均能打平。",
+            "讨论里还翻出条款例外：即使退出，对话若被标记安全审查或用户主动上报，仍可能用于改进模型和安全研究。idiliv 提到退出数据保留 30 天，担心内部智能体集群会碰；2c2c2c 说 Anthropic 雇外包审计 Claude Code 输出，训练用途只是猜测。changoplatanero 则说退出后不该这样用，原始输入即使获准训练也要先改写脱敏。"
+          ],
+          "debate": "最热的 k0dyn 在问：除了订阅价比 API 便宜，还有什么证据说它在亏本？redox99 认为多数用户用不满限额，平均能打平。另一派担心条款留后门，idiliv 抓住 30 天保留和内部智能体集群，也有人引安全审查例外。分歧在于政策字面授权和实际执行，帖子没有给出直接证据。",
+          "caveat": "发帖人的判断只是对隐私条款的解读，没出示 Anthropic 用退出数据搭环境的证据；评论里“外包审计数据用于训练”也是猜测。安全审查例外有条款原文支撑，但触发范围未核实。"
+        },
+        "en": {
+          "title": "An Anthropic user asks whether opted-out Claude traces still feed RL environments",
+          "summary": "Anthropic's privacy policy says opted-out inputs and outputs are excluded from model training but may be used to improve services and conduct research. The poster asks whether those traces could be rewritten into RL tasks resembling his problems; commenters challenge the subsidy claim and point to a safety-review exception.",
+          "lede": "A Hacker News user read two sections of Anthropic's privacy policy side by side and asks whether opting out of model training still lets the company turn inputs and outputs into RL environments.",
+          "tags": [
+            "Anthropic",
+            "privacy policy",
+            "reinforcement learning"
+          ],
+          "analysis": [
+            "A Hacker News user, dmitriisn, put two sections of Anthropic's privacy policy side by side: Section 2 says inputs and outputs are used to train and improve models unless the user opts out; Section 10 says they may be used to improve the services and conduct research, with \"excluding model training\" in parentheses. He asks whether opted-out traces could still be turned into reinforcement learning environments—controlled tasks where a model tries, gets rewards, and improves.",
+            "His theory is that those traces could be rewritten into problems \"alike\" to the user's original one and used for training, and he ties that to the $20 and $200 subscription tiers, suggesting the subscriptions may be subsidized. The price gap is a motive, not evidence that Anthropic does this. The top reply, from k0dyn, also asks for evidence; redox99 says the few users who hit limits cost money, while most use less, so the average can break even.",
+            "The thread also surfaces an exception: even after opting out, conversations flagged for safety review or explicitly reported by the user may still be used to improve models and advance safety research. idiliv notes opted-out data is retained for 30 days and worries about an internal agent swarm; 2c2c2c says Anthropic hires contractors to audit Claude Code outputs but only guesses they are used for training. changoplatanero says opted-out data should not be used that way and adds that even permitted raw inputs are rewritten and redacted."
+          ],
+          "debate": "The hottest reply, from k0dyn, asks what evidence there is besides subscription pricing versus API rates that the plans are loss-making; redox99 argues most users do not max out limits, so the average breaks even. Others worry the terms leave a back door: idiliv points to 30-day retention and an internal agent swarm, while commenters quote the safety-review exception. The split is between what the policy literally permits and what Anthropic actually does; the post offers no direct evidence.",
+          "caveat": "The poster's claim is an interpretation of the privacy policy and offers no evidence that Anthropic builds RL environments from opted-out traces. The contractor-audit claim is also speculative; the safety-review exception is quoted from the policy, but how often it is triggered is unverified."
+        }
+      },
+      "id": "977dd5f6b313084e674081b2",
+      "original_title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+      "original_summary": "Just read through Anthropic’s privacy policy https://www.anthropic.com/legal/privacy Section 10 says about my inputs and outputs: To improve the Services and conduct research (excluding model training) Section 2 says: ...to train and improve Anthropic AI models, unless you opt out through your account settings. Q: If I opt out, can they still use my traces to build RL environments to solve problems that are \"alike\" to mine? That would explain these subsidized $20/$200 subscriptions.",
+      "url": "https://news.ycombinator.com/item?id=51050528",
+      "source": "Hacker News",
+      "published": "2026-12-25T15:34:21+00:00",
+      "authors": [],
+      "score": 7,
+      "depth": "deep",
+      "category": "ai_frontier",
+      "discussion": {
+        "site": "Hacker News",
+        "url": "https://news.ycombinator.com/item?id=51050528",
+        "points": 228,
+        "comments": 159
+      },
+      "basis": "full_text",
+      "engagement": {
+        "points": 228,
+        "comments": 159
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=51050528",
+      "hook": "隐私条款逐条对质，圈内159条争论，真假待证但值得追"
+    },
+    {
+      "title": "Anthropic 已为 Claude 的 8 条生物猜想申请专利",
+      "summary": "它拿出 1 亿美元请科学家验证 Claude 的 270 条猜想，申请资助的人还得同意它可能自己推进同样的研究。",
+      "lede": "它拿出 1 亿美元请科学家验证 Claude 的 270 条猜想，申请资助的人还得同意它可能自己推进同样的研究。",
+      "tags": [
+        "AI 专利",
+        "生物猜想",
+        "科研资助"
+      ],
+      "analysis": [
+        "它拿出 1 亿美元请科学家验证 Claude 的 270 条猜想，申请资助的人还得同意它可能自己推进同样的研究。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Anthropic 已为 Claude 的 8 条生物猜想申请专利",
+          "summary": "它拿出 1 亿美元请科学家验证 Claude 的 270 条猜想，申请资助的人还得同意它可能自己推进同样的研究。",
+          "lede": "它拿出 1 亿美元请科学家验证 Claude 的 270 条猜想，申请资助的人还得同意它可能自己推进同样的研究。",
+          "tags": [
+            "AI 专利",
+            "生物猜想",
+            "科研资助"
+          ],
+          "analysis": [
+            "它拿出 1 亿美元请科学家验证 Claude 的 270 条猜想，申请资助的人还得同意它可能自己推进同样的研究。"
+          ]
+        },
+        "en": {
+          "title": "Anthropic filed patent applications for 8 of Claude's 270 biological conjectures",
+          "summary": "It offered $100 million in grants for scientists to test the conjectures, but applicants must accept that Anthropic may independently pursue the same research.",
+          "lede": "It offered $100 million in grants for scientists to test the conjectures, but applicants must accept that Anthropic may independently pursue the same research.",
+          "tags": [
+            "AI patents",
+            "biological conjectures",
+            "research grants"
+          ],
+          "analysis": [
+            "It offered $100 million in grants for scientists to test the conjectures, but applicants must accept that Anthropic may independently pursue the same research."
+          ]
+        }
+      },
+      "id": "54a4dabd827364368708a6b1",
+      "original_title": "Anthropic filed patent applications for 8 of Claude's 270 biological conjectures",
+      "original_summary": "",
+      "url": "https://twitter.com/choblin29/status/2135375741286338975",
+      "source": "Hacker News",
+      "published": "2026-12-24T07:32:26+00:00",
+      "authors": [],
+      "score": 7,
+      "depth": "brief",
+      "category": "ai_frontier",
+      "discussion": {
+        "site": "Hacker News",
+        "url": "https://news.ycombinator.com/item?id=51034514",
+        "points": 40,
+        "comments": 10
+      },
+      "basis": "full_text",
+      "engagement": {
+        "points": 40,
+        "comments": 10
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=51034514",
+      "new_progress": "从向科学家提供1亿美元研究Claude猜想，到已为其中8条申请专利。",
+      "hook": "AI发现归谁的新争议，单条推文材料薄，放末位一句带过"
+    }
+  ]
+}
