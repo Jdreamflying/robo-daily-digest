@@ -1,0 +1,502 @@
+{
+  "date": "2026-12-27",
+  "total_scanned": 70,
+  "total_new": 70,
+  "total_unique": 79,
+  "paper_target_date": "2026-12-24",
+  "paper_source_date": "2026-12-24",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "trending_count": 9,
+  "scored_count": 79,
+  "qualified_count": 57,
+  "mode": "api",
+  "items": [
+    {
+      "title": "只用仿真轨迹微调，模型遇到任务变更仍能重新规划，真机也能找回被挪走的积木",
+      "summary": "他们让模型先通过共享命令接口在仿真里学完整操作，再面对新厨房和真机上的突变。只用仿真轨迹微调，模型在任务被改写时还能重新规划；对比的视觉-语言-动作模型在任务变更时几乎不成功。",
+      "lede": "机器人换个厨房或任务一变就常卡住，因为很多模型只学会了照着演示过的动作走。",
+      "tags": [
+        "机器人智能体",
+        "LIBERO-Pro",
+        "仿真到真机"
+      ],
+      "analysis": [
+        "机械臂正朝积木下降，实验者暂停它并把积木挪到旁边；它得重新看，再换位置抓。论文第一作者 Yifei Zhang 等人做了一个模型，让它自己决定看哪里、怎么动、何时改计划。测试包括仿真厨房、真机 Franka 单臂和训练里没见过的双臂 Piper。他们想解决的是：离开演示过的任务后，还能不能把机器人用起来。",
+        "他们先让一个会调用工具的示范模型在仿真里反复操作，只留下成功回合，连抓空后重试也保留。待训练的模型离线学这些记录，不靠自己先在环境里试成功。执行时，它每轮先选一个像素或区域，测该处离相机多远，再发移动命令；看到新画面后再定下一步。真机上积木被挪走时，在有的试次里它先在原处抓空，随后抬高夹爪、重新找到积木，再放进托盘。",
+        "在专门改任务和场景的 LIBERO-Pro 仿真测试里，任务变更这一类跑了 200 次，它成功 81.0%。论文对比的三个视觉-语言-动作（VLA）模型，在这类任务变更上的公开成绩只有 0.0–0.8%。真机上，实验者在夹爪下落时把积木挪走；完整模型和只用仿真数据的变体各跑五次，都放进了托盘。",
+        "对做机器人的人，价值在把“看结果、改动作”练成模型能力，不只是背住固定动作；换到新厨房或任务变了，这种循环还能接着试。不过真机证据仍窄，不能当成通用能力。"
+      ],
+      "caveat": "别把“真机也成立”读成普遍真机能力：位移测试只在一款 Franka 臂、同一桌面上做，每个模型只跑了五次；29/30 的真机成绩来自用真机和仿真数据训练的完整系统，纯仿真版只在被挪积木测试里五试全过。",
+      "i18n": {
+        "zh": {
+          "title": "只用仿真轨迹微调，模型遇到任务变更仍能重新规划，真机也能找回被挪走的积木",
+          "summary": "他们让模型先通过共享命令接口在仿真里学完整操作，再面对新厨房和真机上的突变。只用仿真轨迹微调，模型在任务被改写时还能重新规划；对比的视觉-语言-动作模型在任务变更时几乎不成功。",
+          "lede": "机器人换个厨房或任务一变就常卡住，因为很多模型只学会了照着演示过的动作走。",
+          "tags": [
+            "机器人智能体",
+            "LIBERO-Pro",
+            "仿真到真机"
+          ],
+          "analysis": [
+            "机械臂正朝积木下降，实验者暂停它并把积木挪到旁边；它得重新看，再换位置抓。论文第一作者 Yifei Zhang 等人做了一个模型，让它自己决定看哪里、怎么动、何时改计划。测试包括仿真厨房、真机 Franka 单臂和训练里没见过的双臂 Piper。他们想解决的是：离开演示过的任务后，还能不能把机器人用起来。",
+            "他们先让一个会调用工具的示范模型在仿真里反复操作，只留下成功回合，连抓空后重试也保留。待训练的模型离线学这些记录，不靠自己先在环境里试成功。执行时，它每轮先选一个像素或区域，测该处离相机多远，再发移动命令；看到新画面后再定下一步。真机上积木被挪走时，在有的试次里它先在原处抓空，随后抬高夹爪、重新找到积木，再放进托盘。",
+            "在专门改任务和场景的 LIBERO-Pro 仿真测试里，任务变更这一类跑了 200 次，它成功 81.0%。论文对比的三个视觉-语言-动作（VLA）模型，在这类任务变更上的公开成绩只有 0.0–0.8%。真机上，实验者在夹爪下落时把积木挪走；完整模型和只用仿真数据的变体各跑五次，都放进了托盘。",
+            "对做机器人的人，价值在把“看结果、改动作”练成模型能力，不只是背住固定动作；换到新厨房或任务变了，这种循环还能接着试。不过真机证据仍窄，不能当成通用能力。"
+          ],
+          "caveat": "别把“真机也成立”读成普遍真机能力：位移测试只在一款 Franka 臂、同一桌面上做，每个模型只跑了五次；29/30 的真机成绩来自用真机和仿真数据训练的完整系统，纯仿真版只在被挪积木测试里五试全过。"
+        },
+        "en": {
+          "title": "Fine-tuned only on simulated trajectories, the model still replans when a task changes and recovers a displaced block on a real arm",
+          "summary": "The model first learns complete interactions through a shared command interface in simulation, then faces changed kitchens and surprises on a real arm. Fine-tuned only on simulated trajectories, it replans when the task is rewritten, whereas the vision-language-action models compared in the paper rarely succeed when the task changes.",
+          "lede": "Robots often stall in a new kitchen or after a task changes, because many models have learned to follow demonstrated motions and little else.",
+          "tags": [
+            "robot agent",
+            "LIBERO-Pro",
+            "sim-to-real"
+          ],
+          "analysis": [
+            "An arm is lowering toward a block when the experimenter pauses it and slides the block aside; it then has to look again and reach somewhere else. Yifei Zhang and colleagues built a model that decides what to inspect, how to move the arm, and when to revise the plan. They test it in simulated kitchens, on a Franka arm, and on a dual-arm Piper platform unseen in training. The question is whether a model can keep using a robot after the demonstrated task changes.",
+            "They first collect successful interactions from a tool-using demonstrator in simulation, including retries after a missed grasp. The model being trained learns from those records offline, without having to discover successful trajectories through its own rollouts. At run time it picks a pixel or region to measure depth, issues a motion, then looks at the new frame before choosing the next step. In some trials, when the block is moved on the physical arm, it first closes the gripper on empty space, then lifts higher, finds the block again and places it in the tray.",
+            "On LIBERO-Pro, a simulation suite that changes tasks and scenes, it solves 81.0% of the 200 task-change trials. The three vision-language-action models compared in the paper have published rates of 0.0–0.8% on task-change trials. On the physical arm, when the experimenter moves the block as the gripper descends, both the full model and the simulation-only variant place it in the tray in five trials each.",
+            "For robot builders, the useful part is not a fixed motion but a loop that reads the result and changes the next action; that loop can keep going when a kitchen or task changes. The real-arm evidence is still narrow, though, and does not establish general hardware competence."
+          ],
+          "caveat": "Don’t read “it works on a real robot too” as broad hardware competence: the displacement test used a Franka arm on a fixed tabletop, with only five trials per model. The 29/30 real-arm result comes from the full system trained on real and simulated data, while the simulation-only variant only went 5/5 on the displaced-block test."
+        }
+      },
+      "id": "2612.40976",
+      "original_title": "$η_0$: On the Emergence of Robot Use Capabilities in Agentic Models",
+      "original_summary": "We introduce $η_0$ (ETA0), a 27B agentic model for robot use. In the ETA System, $η_0$ controls simulated and physical robots through a shared interface called OpenETA. Given a goal, the model decides what to measure and how to move the robot, then uses the result of each motion to revise its plan. To study which capabilities emerge from simulated experience alone, we fine-tune the base model directly on 2,083 successful trajectories from 38 LIBERO tasks. This raises success on 24 RoboCasa kitchen tasks from 25.0% to 50.4%. On a physical Franka arm, the simulation-only variant finds a block moved mid-reach and places it in the tray in all five trials. After two passes over the recorded trajectories, this variant reaches 85.5% on LIBERO, close to the full model's 88.5%. Trained on both real and simulated data, $η_0$ completes 29 of 30 Franka trials and coordinates two arms on a Piper platform unseen during training. On LIBERO-Pro, $η_0$ succeeds in 81.0% of trials where the task changes, compared with published rates of 0.0-0.8% for three vision-language-action (VLA) models. We also observe one-shot skill transfer. After seeing the arm write the digit 2 once, $η_0$ writes ETA on a whiteboard without further training.",
+      "url": "https://arxiv.org/abs/2612.40976v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-24T13:37:56+00:00",
+      "authors": [
+        "Yifei Zhang",
+        "Zezheng Huai",
+        "Jinhao Wu",
+        "Yitong Chen",
+        "Yubang Wang",
+        "Yang Wang",
+        "Changyi Li",
+        "Yuhao Xu",
+        "Haocheng Xu",
+        "Jiahao Lu",
+        "Shicheng Fang",
+        "Sixian Li",
+        "Haozhe Zhang",
+        "Xuyang Ge",
+        "Lei Xiao",
+        "Pengfang Qian",
+        "Qiming Fan",
+        "Yikang Zhou",
+        "Jingjing Gong",
+        "Yang Gao",
+        "Jing Huo",
+        "Jie Tang",
+        "Hechang Chen",
+        "Yuxin Wang",
+        "Kai Lv",
+        "Xipeng Qiu"
+      ],
+      "score": 9,
+      "depth": "deep",
+      "versioned_id": "2612.40976v1",
+      "figure": {
+        "path": "./data/2026-12-27/figures/2612.40976.webp",
+        "caption": "Figure 1: η0 and Kimi K3.1 Pro each ran 1,000 trials with different time and action limits (table 3). The π0.5 score comes from the official LIBERO-Pro leaderboard [1]."
+      },
+      "basis": "full_text",
+      "hook": "27B纯仿真训练，任务变更81%对VLA的0.8%，真机也成立",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.40976"
+    },
+    {
+      "title": "真实机器人用两只五指手完成任务，最强模型十次全成仅 5 项任务",
+      "summary": "他们让多家前沿模型共用一个看图、定位和动手的接口，直接操控一台双臂五指手机器人，并由人按步骤给每次真机试验打分。结果表明，偶尔做成不难，稳定重复很难；失败大多卡在第一次抓取，以及把手中物体对准另一个物体的时候。",
+      "lede": "它想弄清一件很实际的事：只会看图、调用工具的通用大模型，能不能在真机上用两只五指手完成开锁、夹面包这类活。",
+      "tags": [
+        "双臂机器人",
+        "灵巧手",
+        "大模型控制"
+      ],
+      "analysis": [
+        "WorldEngineAI 的 Boqian Li 等人让一台双臂五指手机器人做开锁、夹面包、剪纸这类活。模型没有在机器人上训练过，每次只能看头部和手腕相机的图像，再读一段文字状态，决定下一步去哪、手指怎么合。",
+        "每做一个决定，模型先用工具在图上点目标、移动手臂或改变手型；接口先检查动作是否可达，再执行并把新的图像和测量结果送回。模型也能从错误里回来：塔倒了会重新捡起积木，数字打错会删掉重打；但开锁时，钥匙拿出来了，却常卡在对准锁孔推进去。",
+        "他们在真机上做了几千次试验，由人按任务步骤评分。最强模型成功率 45.2%，最弱 4.8%；同一模型常常只是偶尔做成一次，能重复到每次都成的任务很少。失败多发生在第一次抓取，或拿起一件东西后要把它对准、压入另一件东西时。这说明评测必须把模型、工具接口和标定放一起看，单看一次演示容易高估可用性。"
+      ],
+      "caveat": "别把“删掉深度感知不掉点”读成深度没用：只删深度时模型在同样时间里做了更多决策，再同时去掉相机标定，成功率就掉 10.8 个百分点。",
+      "i18n": {
+        "zh": {
+          "title": "真实机器人用两只五指手完成任务，最强模型十次全成仅 5 项任务",
+          "summary": "他们让多家前沿模型共用一个看图、定位和动手的接口，直接操控一台双臂五指手机器人，并由人按步骤给每次真机试验打分。结果表明，偶尔做成不难，稳定重复很难；失败大多卡在第一次抓取，以及把手中物体对准另一个物体的时候。",
+          "lede": "它想弄清一件很实际的事：只会看图、调用工具的通用大模型，能不能在真机上用两只五指手完成开锁、夹面包这类活。",
+          "tags": [
+            "双臂机器人",
+            "灵巧手",
+            "大模型控制"
+          ],
+          "analysis": [
+            "WorldEngineAI 的 Boqian Li 等人让一台双臂五指手机器人做开锁、夹面包、剪纸这类活。模型没有在机器人上训练过，每次只能看头部和手腕相机的图像，再读一段文字状态，决定下一步去哪、手指怎么合。",
+            "每做一个决定，模型先用工具在图上点目标、移动手臂或改变手型；接口先检查动作是否可达，再执行并把新的图像和测量结果送回。模型也能从错误里回来：塔倒了会重新捡起积木，数字打错会删掉重打；但开锁时，钥匙拿出来了，却常卡在对准锁孔推进去。",
+            "他们在真机上做了几千次试验，由人按任务步骤评分。最强模型成功率 45.2%，最弱 4.8%；同一模型常常只是偶尔做成一次，能重复到每次都成的任务很少。失败多发生在第一次抓取，或拿起一件东西后要把它对准、压入另一件东西时。这说明评测必须把模型、工具接口和标定放一起看，单看一次演示容易高估可用性。"
+          ],
+          "caveat": "别把“删掉深度感知不掉点”读成深度没用：只删深度时模型在同样时间里做了更多决策，再同时去掉相机标定，成功率就掉 10.8 个百分点。"
+        },
+        "en": {
+          "title": "On a real two-handed robot, the best model fully solves only 5 tasks in all ten trials",
+          "summary": "The authors put several frontier models behind one shared interface for seeing, locating points, and moving, and let them control a real bimanual robot; a human scores each trial step by step. Occasional success is common, but reliable repetition is rare, with failures clustering at the first grasp and at using a held object on another object.",
+          "lede": "It asks a practical question: can a general-purpose model that only sees images and calls tools use two five-fingered hands to unlock a padlock or serve bread on a real robot?",
+          "tags": [
+            "bimanual robot",
+            "dexterous hands",
+            "model evaluation"
+          ],
+          "analysis": [
+            "Boqian Li and colleagues at WorldEngineAI had a two-arm, five-fingered robot do tasks such as unlocking a padlock, serving bread with tongs, and cutting paper. The model was never trained on the robot; at each step it saw camera images from the head and wrists and a text state report, then chose where to move and how to close the fingers.",
+            "At each decision, the model used tools to mark a target in the image, move an arm, or change a hand pose. The interface checked whether the motion was reachable, executed it, and returned fresh images and measurements. Models could recover from mistakes: when a block tower fell, one picked the blocks up again; when a typed number was wrong, one deleted it and retyped. But in the padlock task, the key often left its box and then stalled at aligning with the keyhole.",
+            "On the real robot, a human judged thousands of trials against task steps. The best model succeeded in 45.2% of its trials, the weakest in 4.8%; even the best usually solved a task only occasionally and succeeded in every trial for few tasks. Failures mostly happened at the first grasp, or when a held object had to be aligned with and pressed into another. The evaluation therefore has to treat the model, tool interface, and calibration together; a single demo can overstate usable reliability."
+          ],
+          "caveat": "Do not read “removing depth perception does not hurt” as depth being useless. Without depth the model made more decisions in the same time; when camera calibration was removed as well, success fell by 10.8 percentage points."
+        }
+      },
+      "id": "2612.40532",
+      "original_title": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+      "original_summary": "We present WEDex, a real-world benchmark in which frontier models control a bimanual robot with two five-fingered hands. Every model uses the same harness: at each decision it sees three camera images and a text state report and answers with tool calls that locate points, move the arms and shape the hands. We evaluate seven models, each at its provider's high reasoning setting, on 33 tasks in 4,305 trials, and a human judge scores every trial against a rubric of steps. With the full harness the best model, GPT-6.3 Astra, succeeds in 45.2% of its trials and the weakest in 4.8%. Success does not hold up across repeated trials: the best model solves 22 tasks at least once but only 5 in all ten. Over 40% of full-harness trials complete no rubric step, and those that get further most often stall where a held object has to act on another, such as a key entering a lock. When models declare a task done, Claude Opus 5.5 is wrong in 14 of 33 cases, Gemini 4 Neon and GPT-6.3 Astra in only 3% and 5%. On 19 core tasks, removing depth perception does not lower success; removing calibration as well lowers it by 10.8 percentage points, and removing the library of hand postures lowers it by 6.8 points on average, though not for the best model. Three of the models also ran at lower and higher reasoning settings, in 1,045 more trials: at their highest settings two of them spend most of their trial time waiting for replies and succeed less often. Task cards, trial videos and the data behind each chart are on the project blog (https://worldengine.ai/wedex/), and the harness code is available at https://github.com/worldEngineDev/WEDex-Harness.",
+      "url": "https://arxiv.org/abs/2612.40532v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-24T07:56:50+00:00",
+      "authors": [
+        "WorldEngine AI Inc.",
+        ":",
+        "Boqian Li",
+        "Changhao Song",
+        "Jieyu Zhao",
+        "Haonan Chang",
+        "Jiawei Yang",
+        "Di Huang",
+        "Yue Wang"
+      ],
+      "score": 8,
+      "depth": "deep",
+      "versioned_id": "2612.40532v1",
+      "figure": {
+        "path": "./data/2026-12-27/figures/2612.40532.webp",
+        "caption": "Figure 1: WEDex. (a) At each decision the model receives three camera images and a text state report and replies with tool calls; the harness checks each motion against the robot’s model and limits, carries it out and reports what was measured. The images, reply and report are from decision 59 of the only successful trial of serving bread with tongs, as the right hand lowers the bread toward the plate. (b) Success rate per model over 33 tasks with 10 trials each, and the number of tasks solved at least once and in all ten."
+      },
+      "basis": "full_text",
+      "attention": {
+        "hf_upvotes": 4,
+        "hf_comments": 2,
+        "github_stars": 12,
+        "github_url": "https://github.com/worldenginedev/wedex-harness"
+      },
+      "hook": "4305次真机试验，最强仅45%，十次全成仅5个，失败模式具体",
+      "org": "WorldEngineAI",
+      "code_url": "https://github.com/worldEngineDev/WEDex-Harness",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.40532"
+    },
+    {
+      "title": "同样数据和动作模块，训练时预测未来画面的模型在多数机器人任务上更稳",
+      "summary": "作者把同一套演示和同设计的动作模块，分别接到语言视觉模型和视频模型上。视频模型在多数仿真任务和真机干扰场景里更稳，但换背景时会明显落后，补上多样演示才反超。",
+      "lede": "以前比较两类机器人模型时，常把预训练底座、动作模块和数据量一起换掉，分不清赢家到底靠什么。",
+      "tags": [
+        "机器人操作",
+        "世界模型",
+        "VLA"
+      ],
+      "analysis": [
+        "论文第一作者 Ying Wu 与同事用一台 Franka 机械臂在真机上翻立架、把农产品放进篮子、叠积木、插圆柱，也在多个仿真基准里做同类操作。他们想弄清一个具体问题：把动作模块和数据量配平后，靠语言视觉理解出动作的模型，和以视频预测为训练目标的模型，谁更少失手。",
+        "两条路线共用同一套演示和同设计的动作模块；这个模块把当前画面、指令和机械臂状态变成接下来一串动作。视频那一路只在训练时多学“下一步画面会怎样”，真跑时仍从当前画面直接出动作。去掉这项视频监督，它在所有设置里都输给语言视觉那一路；把监督加回来，它就全部反超。",
+        "仿真里，它在 114 项任务中赢下 62 项，另有 20 项平局；对手是底座规模可比、动作模块相同的语言视觉模型。真机上每边跑 120 次，加入干扰物后，它的任务完成率是 40%，对照只有 26.7%。"
+      ],
+      "caveat": "这优势主要来自训练时预测未来画面的监督：拿掉它，视频模型在所有设置里都输给对照，单靠视频预训练底座不够。它一遇到仿真背景变化还会明显落后，补上背景多样的演示才追回来；别把结论当成随处都赢。",
+      "i18n": {
+        "zh": {
+          "title": "同样数据和动作模块，训练时预测未来画面的模型在多数机器人任务上更稳",
+          "summary": "作者把同一套演示和同设计的动作模块，分别接到语言视觉模型和视频模型上。视频模型在多数仿真任务和真机干扰场景里更稳，但换背景时会明显落后，补上多样演示才反超。",
+          "lede": "以前比较两类机器人模型时，常把预训练底座、动作模块和数据量一起换掉，分不清赢家到底靠什么。",
+          "tags": [
+            "机器人操作",
+            "世界模型",
+            "VLA"
+          ],
+          "analysis": [
+            "论文第一作者 Ying Wu 与同事用一台 Franka 机械臂在真机上翻立架、把农产品放进篮子、叠积木、插圆柱，也在多个仿真基准里做同类操作。他们想弄清一个具体问题：把动作模块和数据量配平后，靠语言视觉理解出动作的模型，和以视频预测为训练目标的模型，谁更少失手。",
+            "两条路线共用同一套演示和同设计的动作模块；这个模块把当前画面、指令和机械臂状态变成接下来一串动作。视频那一路只在训练时多学“下一步画面会怎样”，真跑时仍从当前画面直接出动作。去掉这项视频监督，它在所有设置里都输给语言视觉那一路；把监督加回来，它就全部反超。",
+            "仿真里，它在 114 项任务中赢下 62 项，另有 20 项平局；对手是底座规模可比、动作模块相同的语言视觉模型。真机上每边跑 120 次，加入干扰物后，它的任务完成率是 40%，对照只有 26.7%。"
+          ],
+          "caveat": "这优势主要来自训练时预测未来画面的监督：拿掉它，视频模型在所有设置里都输给对照，单靠视频预训练底座不够。它一遇到仿真背景变化还会明显落后，补上背景多样的演示才追回来；别把结论当成随处都赢。"
+        },
+        "en": {
+          "title": "With the same data and action module, a model trained to predict future frames wins on most robot tasks",
+          "summary": "The authors attach the same demonstrations and identically designed action modules to a vision-language model and a video model. The video model is more reliable on most simulated tasks and under real-world distractors, but it falls behind when backgrounds change and only recovers after adding diverse demonstrations.",
+          "lede": "Past comparisons of the two robot-model families often changed the pretrained backbone, action module, and amount of data together, so it was unclear what earned the win.",
+          "tags": [
+            "robot manipulation",
+            "world models",
+            "VLA"
+          ],
+          "analysis": [
+            "First author Ying Wu and colleagues use a Franka arm to flip stands, place produce into a basket, stack blocks, and insert a cylinder; they also run related manipulation in several simulation benchmarks. They want to settle a concrete question: after matching the action module and data, does a model that turns vision-language understanding into actions fail less often than one trained with video prediction?",
+            "Both lines share the same demonstrations and the same action-module design; that module turns the current view, instruction, and robot state into a short sequence of actions. The video-pretrained model only learns to predict the next frames during training and still outputs actions directly from the current view at test time. Remove this video supervision and it loses to the vision-language line in every setting; add it back and it overtakes it everywhere.",
+            "In simulation it wins 62 of 114 tasks against the vision-language model with a comparable backbone and the same action module, with 20 ties. On the real robot, across 120 trials with distractors per policy, it completes 40% of tasks versus 26.7% for the comparison."
+          ],
+          "caveat": "The edge comes mainly from training-time future-frame supervision: without it, the video model loses to the comparison in every setting, so the video-pretrained backbone alone is not enough. It also lags badly when simulated backgrounds change and only catches up after diverse backgrounds are added to the demonstrations; do not read the result as a win everywhere."
+        }
+      },
+      "id": "2612.41454",
+      "original_title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+      "original_summary": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder. We pair each backbone with an independently trained 638M-parameter flow-matching action expert of identical design, and train the resulting policies, Q-VLA and W-WAM, on the same robot demonstrations and training schedules. Following Fast-WAM, W-WAM predicts future frames only during training, so both policies generate actions directly from the current observation at inference. W-WAM beats Q-VLA on most tasks: it wins 62 of 114 tasks across LIBERO, RoboTwin, and RoboCasa, with 20 ties, and achieves higher overall success on all three benchmarks. Under perturbations, it wins 29 of 40 tasks on LIBERO-Plus and 32 of 40 on LIBERO-Pro, and its lead in overall success grows from 1.05 percentage points on LIBERO to 6.43 and 9.08, respectively. Across four real-world tasks, W-WAM completes 78% of standard trials versus 72% for Q-VLA, and 40% versus 26.67% with distractors. The gap also widens with more data: on RoboCasa, doubling the demonstrations while halving the epochs raises W-WAM success from 60.25% to 64.92%, while Q-VLA declines from 57.25% to 51.50%. The advantage comes from video supervision: it raises success by 10.65-16.00 points across six benchmark and data-scale settings, and without it W-WAM trails Q-VLA in all six. Letting W-WAM's action expert also attend to future video tokens during both training and inference adds a further 0.50-4.67 points over standard W-WAM. Code repository: https://github.com/iPPLab/WAM-vs-VLA",
+      "url": "https://arxiv.org/abs/2612.41454v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-24T18:59:52+00:00",
+      "authors": [
+        "Ying Wu",
+        "Boxuan Dong",
+        "Heshuai Li",
+        "Xuanchen Liu",
+        "Yuanhao Guo",
+        "Junyi Hu",
+        "Weijia Wu",
+        "Zhenxiong Tan",
+        "Weihao Yu"
+      ],
+      "score": 8,
+      "depth": "deep",
+      "versioned_id": "2612.41454v1",
+      "figure": {
+        "path": "./data/2026-12-27/figures/2612.41454.webp",
+        "caption": "Figure 4: Initial scenes for the four Franka tasks. The top row shows the standard setup. The remaining rows show challenging layouts from unsuccessful Q-VLA and W-WAM trials. In the third row, two red packages and a tomato share the target block’s color. Figure S3 shows the outcome of this stacking trial."
+      },
+      "basis": "full_text",
+      "attention": {
+        "hf_upvotes": 14,
+        "hf_comments": 4,
+        "github_stars": 20,
+        "github_url": "https://github.com/ipplab/wam-vs-vla"
+      },
+      "hook": "同骨干同数据控制变量，WAM赢62/114，直接挑战VLA路线",
+      "org": "intelligence++",
+      "code_url": "https://github.com/iPPLab/WAM-vs-VLA",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.41454"
+    },
+    {
+      "title": "双臂灵巧机器人自己写代码，真机零样本成功 12/15",
+      "summary": "它先一次性给自己写好并测试感知、规划和抓取代码，之后按画面每秒规划全部关节。仿真里 120 个任务做成 110 个，胜过平行夹爪单臂方案的 89.2%。",
+      "lede": "它先一次性给自己写好并测试感知、规划和抓取代码，之后按画面每秒规划全部关节。仿真里 120 个任务做成 110 个，胜过平行夹爪单臂方案的 89.2%。",
+      "tags": [
+        "机器人",
+        "灵巧手",
+        "智能体策略"
+      ],
+      "analysis": [
+        "它先一次性给自己写好并测试感知、规划和抓取代码，之后按画面每秒规划全部关节。仿真里 120 个任务做成 110 个，胜过平行夹爪单臂方案的 89.2%。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "双臂灵巧机器人自己写代码，真机零样本成功 12/15",
+          "summary": "它先一次性给自己写好并测试感知、规划和抓取代码，之后按画面每秒规划全部关节。仿真里 120 个任务做成 110 个，胜过平行夹爪单臂方案的 89.2%。",
+          "lede": "它先一次性给自己写好并测试感知、规划和抓取代码，之后按画面每秒规划全部关节。仿真里 120 个任务做成 110 个，胜过平行夹爪单臂方案的 89.2%。",
+          "tags": [
+            "机器人",
+            "灵巧手",
+            "智能体策略"
+          ],
+          "analysis": [
+            "它先一次性给自己写好并测试感知、规划和抓取代码，之后按画面每秒规划全部关节。仿真里 120 个任务做成 110 个，胜过平行夹爪单臂方案的 89.2%。"
+          ]
+        },
+        "en": {
+          "title": "Bimanual dexterous robot writes its own code, succeeds zero-shot in 12 of 15 real trials",
+          "summary": "Before any task it writes and tests its own perception, planning and grasp code, then plans all 57 joints every second from camera images. In simulation it solves 110 of 120 tasks, beating 89.2% for the best parallel-jaw single-arm result.",
+          "lede": "Before any task it writes and tests its own perception, planning and grasp code, then plans all 57 joints every second from camera images. In simulation it solves 110 of 120 tasks, beating 89.2% for the best parallel-jaw single-arm result.",
+          "tags": [
+            "robotics",
+            "dexterous hands",
+            "agentic policy"
+          ],
+          "analysis": [
+            "Before any task it writes and tests its own perception, planning and grasp code, then plans all 57 joints every second from camera images. In simulation it solves 110 of 120 tasks, beating 89.2% for the best parallel-jaw single-arm result."
+          ]
+        }
+      },
+      "id": "2612.41434",
+      "original_title": "ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies",
+      "original_summary": "Recent work shows that agents based on large language models can act as robot policies that plan movements and adapt them through visual feedback. These results use robots with parallel grippers, and it remains unclear whether the approach extends to dexterous manipulation, where an agent must coordinate multiple joints across the arms, hands and torso. We present ProDigi, an agentic policy for bimanual dexterous manipulation. In a one-time preparation phase, before it sees any task, ProDigi uses a robot model, camera calibration and basic motion-checking tools to write and test its own code for perception, motion planning and grasping. During a task, it plans each second of motion for all 57 joints of the Proception 1 robot from camera images and joint measurements, and then observes the result. To study such agents under controlled conditions, we introduce RoboLab-Dex, which places a simulated Proception 1 in the 120 tasks of the RoboLab-120 benchmark. ProDigi solves 110 of these tasks (91.7%), and 113 (94.2%) with scoring corrections, compared with 89.2% for the best published result on RoboLab-120, which uses the original single-arm robot with a parallel-jaw gripper. Ablation studies show that preparation and a movable waist contribute most to this result, and that a newer model helps more than additional reasoning. On the physical robot, ProDigi succeeds zero-shot in 12 of 15 trials across five tasks, including sorting waste and stacking bowls.",
+      "url": "https://arxiv.org/abs/2612.41434v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-24T18:57:01+00:00",
+      "authors": [
+        "Sooyoung Kim",
+        "Nicolas Dickenmann",
+        "Sai Haneesh Allu",
+        "Daniel Wu",
+        "Jack Xu",
+        "Ankit Goyal"
+      ],
+      "score": 7,
+      "depth": "brief",
+      "versioned_id": "2612.41434v1",
+      "figure": null,
+      "basis": "summary",
+      "hook": "57关节双臂灵巧，真机零样本12/15，仿真91.7%，细节足",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.41434"
+    },
+    {
+      "title": "从零训练的 0.85B 小模型，动作预测追平 12.4B 大模型",
+      "summary": "它不靠十亿级视频预训练骨干，用压缩视觉特征自己训练，每次只把近期计划交给动作模块。同系列 0.63B 版本在单张 4090 上以 15 到 30 赫兹闭环跑长任务。",
+      "lede": "它不靠十亿级视频预训练骨干，用压缩视觉特征自己训练，每次只把近期计划交给动作模块。同系列 0.63B 版本在单张 4090 上以 15 到 30 赫兹闭环跑长任务。",
+      "tags": [
+        "世界模型",
+        "实时控制",
+        "小模型"
+      ],
+      "analysis": [
+        "它不靠十亿级视频预训练骨干，用压缩视觉特征自己训练，每次只把近期计划交给动作模块。同系列 0.63B 版本在单张 4090 上以 15 到 30 赫兹闭环跑长任务。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "从零训练的 0.85B 小模型，动作预测追平 12.4B 大模型",
+          "summary": "它不靠十亿级视频预训练骨干，用压缩视觉特征自己训练，每次只把近期计划交给动作模块。同系列 0.63B 版本在单张 4090 上以 15 到 30 赫兹闭环跑长任务。",
+          "lede": "它不靠十亿级视频预训练骨干，用压缩视觉特征自己训练，每次只把近期计划交给动作模块。同系列 0.63B 版本在单张 4090 上以 15 到 30 赫兹闭环跑长任务。",
+          "tags": [
+            "世界模型",
+            "实时控制",
+            "小模型"
+          ],
+          "analysis": [
+            "它不靠十亿级视频预训练骨干，用压缩视觉特征自己训练，每次只把近期计划交给动作模块。同系列 0.63B 版本在单张 4090 上以 15 到 30 赫兹闭环跑长任务。"
+          ]
+        },
+        "en": {
+          "title": "A 0.85B world-action model trained from scratch matches a 12.4B one",
+          "summary": "It skips billion-parameter video backbones and trains from scratch on compact visual features, handing only the near-term plan to the action module. A 0.63B sibling closes the loop at 15 to 30 Hz on a single RTX 4090.",
+          "lede": "It skips billion-parameter video backbones and trains from scratch on compact visual features, handing only the near-term plan to the action module. A 0.63B sibling closes the loop at 15 to 30 Hz on a single RTX 4090.",
+          "tags": [
+            "world models",
+            "real-time control",
+            "small models"
+          ],
+          "analysis": [
+            "It skips billion-parameter video backbones and trains from scratch on compact visual features, handing only the near-term plan to the action module. A 0.63B sibling closes the loop at 15 to 30 Hz on a single RTX 4090."
+          ]
+        }
+      },
+      "id": "2612.29342",
+      "original_title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
+      "original_summary": "While robot-use agents (RUAs) generalize broadly across tasks but run slowly, world-action models (WAMs) are better suited for fast, domain-specific execution. Yet recent WAMs rely on multi-billion-parameter pretrained video or vision-language backbones, incurring heavy inference latency that hinders high-frequency closed-loop control on consumer GPUs. To find the most efficient form of a WAM, we present SwiftWAM (and its low-latency asynchronous variant SwiftWAM-Async), a minimal latent flow-matching WAM trained from scratch on frozen compact visual features. At each step, SwiftWAM advances dense near-term and sparse far-horizon slots with a single rolling denoising step and passes only the near-term plan to a language-blind inverse dynamics model (IDM), while natively supporting feature canonicalization and full-episode memory. On RoboTwin 2.0 C2R, SwiftWAM outperforms matched from-scratch baselines across clean, 2D-augmented, and same-trajectory 3D re-rendered protocols, reaching 78.7% average and surpassing several multi-billion pretrained models (including $π_{0.5}$ fine-tuned on the same 3D re-rendered data). Across the LIBERO family, a 0.85B SwiftWAM outperforms all standard-trained pretrained models on natural-language paraphrasing without paraphrase augmentation (80.7%), matches or surpasses the 12.4B Fast-WAM across visual perturbation, relayout, and paraphrase suites, and reaches 97.1% on LIBERO-Para with SwiftWAM-Async. With full-episode history, a 55M-WM SwiftWAM reaches 66.4% on MIKASA-Robo-VLA hidden-cue tasks, outperforming the memory-augmented MME-VLA baseline (21.0%). Deployed on a single RTX 4090, a 0.63B SwiftWAM-Async runs closed-loop at 15-30 Hz, smoothly completing long-horizon manipulation tasks.",
+      "url": "https://arxiv.org/abs/2612.29342v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-17T18:34:37+00:00",
+      "authors": [
+        "Hao Chen",
+        "Guodong Lv",
+        "Kewei Zhang",
+        "Wenbo Huang",
+        "Yintianrun Zhang",
+        "Daquan Zhou"
+      ],
+      "score": 8,
+      "depth": "brief",
+      "versioned_id": "2612.29342v1",
+      "figure": {
+        "path": "./data/2026-12-27/figures/2612.29342.webp",
+        "caption": "Figure 4: Real-robot deployment on COBOT MAGIC with a single RTX 4090. (a–c) Tightly cropped rollouts across three multi-stage tasks with relative timestamps from motion onset. (d) Controlled real-robot success rates (evaluated over 7–32 trials per setting; 69 total), including dynamic hand-shift tracking. (e) Single RTX 4090 latency from uncompiled 7.5 Hz to TensorRT FP8 30 Hz."
+      },
+      "basis": "summary",
+      "attention": {
+        "hf_upvotes": 35,
+        "hf_comments": 2,
+        "github_stars": 8,
+        "github_url": "https://github.com/dagroup-pku/swiftwam"
+      },
+      "hook": "0.85B从零训练，80.7%超12.4B，4090实时，效率故事完整",
+      "org": "DAGroup-PKU",
+      "code_url": "https://github.com/DAGroup-PKU/SwiftWAM",
+      "project_url": "https://dagroup-pku.github.io/SwiftWAM/",
+      "pdf_url": "https://arxiv.org/pdf/2612.29342"
+    },
+    {
+      "title": "机器人动作生成从反复去噪改成一次前向，快了 30 倍",
+      "summary": "它把连续去噪摊到多次重规划上，一次前向并行推进几个噪声程度不同的动作块。GR00T N1.7 的延迟降到 9.77 毫秒，任务表现不掉。",
+      "lede": "它把连续去噪摊到多次重规划上，一次前向并行推进几个噪声程度不同的动作块。GR00T N1.7 的延迟降到 9.77 毫秒，任务表现不掉。",
+      "tags": [
+        "动作生成",
+        "推理加速",
+        "流模型"
+      ],
+      "analysis": [
+        "它把连续去噪摊到多次重规划上，一次前向并行推进几个噪声程度不同的动作块。GR00T N1.7 的延迟降到 9.77 毫秒，任务表现不掉。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "机器人动作生成从反复去噪改成一次前向，快了 30 倍",
+          "summary": "它把连续去噪摊到多次重规划上，一次前向并行推进几个噪声程度不同的动作块。GR00T N1.7 的延迟降到 9.77 毫秒，任务表现不掉。",
+          "lede": "它把连续去噪摊到多次重规划上，一次前向并行推进几个噪声程度不同的动作块。GR00T N1.7 的延迟降到 9.77 毫秒，任务表现不掉。",
+          "tags": [
+            "动作生成",
+            "推理加速",
+            "流模型"
+          ],
+          "analysis": [
+            "它把连续去噪摊到多次重规划上，一次前向并行推进几个噪声程度不同的动作块。GR00T N1.7 的延迟降到 9.77 毫秒，任务表现不掉。"
+          ]
+        },
+        "en": {
+          "title": "One forward pass replaces repeated denoising, speeding robot action generation up to 30x",
+          "summary": "It spreads sequential denoising across replanning steps, advancing several action chunks at staggered noise levels in parallel. Latency drops to 9.77 ms for GR00T N1.7 without losing task performance.",
+          "lede": "It spreads sequential denoising across replanning steps, advancing several action chunks at staggered noise levels in parallel. Latency drops to 9.77 ms for GR00T N1.7 without losing task performance.",
+          "tags": [
+            "action generation",
+            "inference speedup",
+            "flow models"
+          ],
+          "analysis": [
+            "It spreads sequential denoising across replanning steps, advancing several action chunks at staggered noise levels in parallel. Latency drops to 9.77 ms for GR00T N1.7 without losing task performance."
+          ]
+        }
+      },
+      "id": "2612.37079",
+      "original_title": "Parallelizing Flows for One-Pass Action Generation",
+      "original_summary": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel. Such parallelism, however, conflicts with the sequential nature of denoising. Our key insight is to amortize the sequential denoising process across replanning steps, enabling the parallel computation of successive action chunks within each forward pass. In this paper, we present OneFlow, a universal framework for one-pass action generation of any pretrained flow-based robot policy. Specifically, OneFlow maintains a rolling pipeline of action chunks at staggered noise levels. At each replanning step, it advances the chunks in parallel with a single forward pass, fully denoising the final chunk for execution. As execution progresses, OneFlow introduces streaming alignment to slide the chunks along the advancing action horizon and parallel reconstruction to update them with the latest observation. To further accelerate inference, we introduce a system-level execution engine optimized for our parallel denoising pipeline. Experiments on RoboTwin, SimplerEnv, and RoboMimic demonstrate that OneFlow matches or exceeds multi-step task performance with a single forward pass across flow-matching policies, vision--language--action models, and world action models. With the execution engine, OneFlow+ delivers up to 30$\\times$ end-to-end action-generation speedups relative to native implementations, reducing latency to 9.77 ms for GR00T N1.7 and 16.62 ms for Fast-WAM.",
+      "url": "https://arxiv.org/abs/2612.37079v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-22T13:51:49+00:00",
+      "authors": [
+        "Kangye Ji",
+        "Yanze Zou",
+        "Hanyun Cui",
+        "Zhijian Fang",
+        "Yuzhi Huang",
+        "Jingyan Jiang",
+        "Chenglei Wu",
+        "Yuan Meng",
+        "Zhi Wang"
+      ],
+      "score": 7,
+      "depth": "brief",
+      "versioned_id": "2612.37079v1",
+      "figure": {
+        "path": "./data/2026-12-27/figures/2612.37079.webp",
+        "caption": "Figure 5: Dynamic real-world manipulation tasks. The robot (a) intercepts and returns incoming pucks, (b) grasps a rolling bottle, (c) collects and stacks six bowls from a moving conveyor, and (d) follows a moving car to keep it visible in the wrist camera. These tasks require timely responses to object motion. Frames are shown in chronological order from left to right. Each method is evaluated for 50 episodes per task."
+      },
+      "basis": "summary",
+      "attention": {
+        "hf_upvotes": 91,
+        "hf_comments": 2,
+        "github_stars": 95,
+        "github_url": "https://github.com/ky-ji/oneflow"
+      },
+      "hook": "单次前向并行去噪，延迟9.77ms、加速30倍，社区关注最高",
+      "org": "Tsinghua University",
+      "code_url": null,
+      "project_url": "https://ky-ji.github.io/oneflow/",
+      "pdf_url": "https://arxiv.org/pdf/2612.37079"
+    }
+  ]
+}

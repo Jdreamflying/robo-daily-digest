@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-27",
+      "papers": {
+        "path": "./data/2026-12-27/papers.json",
+        "count": 6,
+        "total_scanned": 70,
+        "lead": "只用仿真轨迹微调，模型遇到任务变更仍能重新规划，真机也能找回被挪走的积木"
+      },
+      "news": {
+        "path": "./data/2026-12-27/news.json",
+        "count": 3,
+        "total_scanned": 190,
+        "lead": "13 个大模型被患者顶几句就改口，急诊场景全线失守"
+      },
+      "infographic": "./data/2026-12-27/infographic.png",
+      "infographic_en": "./data/2026-12-27/infographic.en.png"
+    },
+    {
       "date": "2026-12-26",
       "papers": {
         "path": "./data/2026-12-26/papers.json",
