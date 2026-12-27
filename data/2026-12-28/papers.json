@@ -1,0 +1,491 @@
+{
+  "date": "2026-12-28",
+  "total_scanned": 70,
+  "total_new": 70,
+  "total_unique": 74,
+  "paper_target_date": "2026-12-25",
+  "paper_source_date": "2026-12-24",
+  "paper_category": "cs.RO",
+  "previously_published": 4,
+  "trending_count": 8,
+  "scored_count": 74,
+  "qualified_count": 52,
+  "mode": "api",
+  "items": [
+    {
+      "title": "机械臂抓起桌腿插进孔再拧紧，七次改动作后跑完整段装配",
+      "summary": "这是一项用机械臂和多指灵巧手完成的真机桌腿装配。操作员每次只给一两句口语反馈，会看图写代码的语言模型定位原因并改动作；七次编辑后，机器人完成抓取、插入、松手换位和拧紧，仿真里学到的策略没有重训。",
+      "lede": "仿真里练好的灵巧动作一上真机就偏几毫米；这里让人说句哪里不对，模型看完录像直接改关节轨迹，不重训策略。",
+      "tags": [
+        "灵巧手装配",
+        "仿真到真机",
+        "大模型改轨迹"
+      ],
+      "analysis": [
+        "华中科技大学 Xing Liu 等作者与 Principia AI 合作，用机械臂加多指灵巧手做桌腿装配。桌腿躺在台面上，机器人要抓起、把螺纹端插进桌面孔、松手换握姿，再拧紧。麻烦在于，仿真里练好的固定动作上了真机，几毫米的偏差就会让后面每一步都失败。",
+        "他们把仿真里练出的关节动作当成可编辑的程序，不重训策略，每轮让机器人原样回放三到五次。操作员每次只给一两句口语反馈，比如“没对准孔”。模型从录像、能测空间位置的点云和关节数据里自己写脚本找原因。它再用偏移、停顿、搬运、松手、旋转等几种操作改轨迹，改完先检查关节范围、速度和间隙。有一次螺纹端落在孔边；模型发现轨迹在手臂还没停稳时就被截断，手指的迟来动作又让桌腿滑动。它于是先锁住手指，再把桌腿送到孔上方直落。",
+        "七次编辑一共在真机上跑了四十次。轨迹从只会抓取搬运，延长到完整的 52 秒装配。插入阶段最初五次都没进孔，两次编辑后三次全部进孔；手也第一次能松开桌腿，只是离开时会蹭到它。第一次完整做完，是在首次试跑后 2 小时 24 分钟。",
+        "对做机器人的人来说，这办法不要求把仿真补到和现实一样，只把真机上看得见的偏差逐段改掉。人负责判断，测量和改动作交给会写代码的模型，原策略始终不重训。"
+      ],
+      "caveat": "别把它读成稳定的成功率。最终整段任务只有一次可分析的成功试跑，另有一次被操作员排除。各版本是顺序比较，每版只跑少数几次，而且只有一名操作员、一次会话。",
+      "i18n": {
+        "zh": {
+          "title": "机械臂抓起桌腿插进孔再拧紧，七次改动作后跑完整段装配",
+          "summary": "这是一项用机械臂和多指灵巧手完成的真机桌腿装配。操作员每次只给一两句口语反馈，会看图写代码的语言模型定位原因并改动作；七次编辑后，机器人完成抓取、插入、松手换位和拧紧，仿真里学到的策略没有重训。",
+          "lede": "仿真里练好的灵巧动作一上真机就偏几毫米；这里让人说句哪里不对，模型看完录像直接改关节轨迹，不重训策略。",
+          "tags": [
+            "灵巧手装配",
+            "仿真到真机",
+            "大模型改轨迹"
+          ],
+          "analysis": [
+            "华中科技大学 Xing Liu 等作者与 Principia AI 合作，用机械臂加多指灵巧手做桌腿装配。桌腿躺在台面上，机器人要抓起、把螺纹端插进桌面孔、松手换握姿，再拧紧。麻烦在于，仿真里练好的固定动作上了真机，几毫米的偏差就会让后面每一步都失败。",
+            "他们把仿真里练出的关节动作当成可编辑的程序，不重训策略，每轮让机器人原样回放三到五次。操作员每次只给一两句口语反馈，比如“没对准孔”。模型从录像、能测空间位置的点云和关节数据里自己写脚本找原因。它再用偏移、停顿、搬运、松手、旋转等几种操作改轨迹，改完先检查关节范围、速度和间隙。有一次螺纹端落在孔边；模型发现轨迹在手臂还没停稳时就被截断，手指的迟来动作又让桌腿滑动。它于是先锁住手指，再把桌腿送到孔上方直落。",
+            "七次编辑一共在真机上跑了四十次。轨迹从只会抓取搬运，延长到完整的 52 秒装配。插入阶段最初五次都没进孔，两次编辑后三次全部进孔；手也第一次能松开桌腿，只是离开时会蹭到它。第一次完整做完，是在首次试跑后 2 小时 24 分钟。",
+            "对做机器人的人来说，这办法不要求把仿真补到和现实一样，只把真机上看得见的偏差逐段改掉。人负责判断，测量和改动作交给会写代码的模型，原策略始终不重训。"
+          ],
+          "caveat": "别把它读成稳定的成功率。最终整段任务只有一次可分析的成功试跑，另有一次被操作员排除。各版本是顺序比较，每版只跑少数几次，而且只有一名操作员、一次会话。"
+        },
+        "en": {
+          "title": "A real robot arm grasps, inserts and screws a table leg after seven motion edits",
+          "summary": "This is a real-robot table-leg assembly with a robot arm and a multi-fingered dexterous hand. The operator gives one or two plain-language remarks each round, and a language model that reads images and writes code locates the cause and edits the motion. After seven edits, the arm completes grasping, insertion, release and repositioning, and screwing, without retraining its simulation-learned policy.",
+          "lede": "Dexterous motions learned in simulation can miss by a few millimetres on hardware; here a human says what looked wrong and a model edits the joint trajectory directly, with no policy retraining.",
+          "tags": [
+            "dexterous assembly",
+            "sim-to-real transfer",
+            "LLM trajectory editing"
+          ],
+          "analysis": [
+            "Xing Liu and colleagues at Huazhong University of Science and Technology, with Principia AI, use an arm and a multi-fingered dexterous hand for table-leg assembly. A table leg lies on a surface; the robot must grasp it, insert its threaded end into a hole in the tabletop, release it, change its grip, and screw it in. The trouble is that a few millimetres of error in a fixed simulation-learned motion make every later stage fail on the real robot.",
+            "They treat the joint motions learned in simulation as an editable program, do not retrain the policy, and first replay the same motion three to five times per round. The operator gives one or two spoken remarks, such as “it missed the hole”. The model writes its own analysis scripts over video, a point cloud that gives positions in space, and joint data. It then edits the trajectory with a few operations such as offsetting, pausing, carrying, releasing, or rotating. Before a run, a program checks joint ranges, speeds and clearances. In one case the threaded end came down beside the hole; the model found that the trajectory had been cut off while the arm was still moving and that a late finger motion let the leg slip, so it froze the fingers first and carried the leg above the hole and straight down.",
+            "The seven edits took forty real runs in total. The trajectory grew from grasping and carrying only into the full 52-second assembly. Insertion went from none of five runs to all three runs within two edits; the hand could release the leg for the first time, though it dragged the leg while leaving. The first complete run came 2 h 24 min after the first trial.",
+            "For robot builders, this route does not require making the simulator match reality first; it removes the visible errors on the real robot stage by stage. The human supplies judgment, the model does the measurement and editing, and the original policy is never retrained."
+          ],
+          "caveat": "Do not read this as a stable success rate. The full task has only one analysable successful run, and one more was excluded by the operator. Versions were compared in sequence with only a few runs each, with one operator and one session."
+        }
+      },
+      "id": "2612.41132",
+      "original_title": "COLD: Correcting Open-Loop Dexterous Trajectories from Reinforcement Learning with LLMs and Human Feedback",
+      "original_summary": "Dexterous trajectories learned by reinforcement learning in simulation often fail on the real robot because of small contact and alignment errors. They are easy to see but hard to turn into corrections of a high-dimensional joint trajectory. We present COLD, which corrects such trajectories with a large language model and human feedback, without retraining the policy. In each iteration, the robot replays the current trajectory open loop, and the operator says in one or two sentences what went wrong. The model analyzes the recorded video, point clouds, and joint data, finds the cause, and outputs a checked change of the trajectory. We demonstrate COLD on a long-horizon, contact-rich assembly task with a 7-DoF arm and a 16-DoF hand: the robot grasps a table leg, aligns and inserts it, releases and repositions the hand, and screws the leg in. Success is difficult because a small error in one stage can make all later stages fail. Seven edits, with a total of 40 real runs, extended the trajectory from grasping and carrying to the full 52 s task. Within two of these edits, insertion improved from 0/5 to 3/3 runs. The robot first completed the whole task 2 h 24 min after the first trial, turning the leg by about 460 degrees and leaving it 3.6 degrees from vertical. These results demonstrate the broad potential of large language models for solving the sim-to-real problem of reinforcement learning in long-horizon dexterous manipulation.",
+      "url": "https://arxiv.org/abs/2612.41132v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-24T15:33:52+00:00",
+      "authors": [
+        "Xing Liu",
+        "Jun Wan",
+        "Haochen Liu",
+        "Zhenyu Zou",
+        "Yunlong Dong"
+      ],
+      "score": 8,
+      "depth": "deep",
+      "versioned_id": "2612.41132v1",
+      "figure": {
+        "path": "./data/2026-12-28/figures/2612.41132.webp",
+        "caption": "Fig. 2: Overview of COLD. Left: RL in simulation gives a policy, and one rollout gives the source trajectory τ0. Right: the LLM corrects the trajectory from human comments and real-robot data until the task succeeds. The example is the failed insertion of v2, rendered at measured poses with a shortened comment. The training image is an illustration."
+      },
+      "basis": "full_text",
+      "hook": "7次编辑、40次真机把0/5长程装配做到3/3，失败与代价细节最足",
+      "code_url": null,
+      "project_url": "https://prevalenter.github.io/COLD/",
+      "pdf_url": "https://arxiv.org/pdf/2612.41132"
+    },
+    {
+      "title": "检测到滑落，停住并清空旧对话后，滑落回合成功率从 12.1% 升到 64.3%",
+      "summary": "作者让同一抓稳后的状态分叉成滑落或未滑落、保留或清空对话四种情况。清空对话让滑落后的任务成功率提高 44.3 个百分点，却让抓稳时的任务成功率下降 42.0 个百分点；他们据此设计了一个控制器，在运动中检测滑落、停住动作并清空旧对话。",
+      "lede": "多轮机器人代理靠对话记忆跟踪进度，但东西从夹爪滑走后，旧记录仍说“抓着”，机器人就可能把空夹爪带向目标。",
+      "tags": [
+        "机器人代理",
+        "对话记忆",
+        "抓取滑落"
+      ],
+      "analysis": [
+        "在仿真里，哈尔滨工业大学（深圳）的 Yi Zhang 等人联合中科大，给带夹爪的桌面机械臂接上视觉语言模型代理。相机看桌面，模型把下一步写成代码执行，并把“抓稳了”留在多轮对话里。麻烦出现在搬运途中：盒子从闭合夹爪滑回桌面，旧记录还写着“抓着”，代理就可能把空夹爪送到篮子。",
+        "他们从同一次抓稳后的状态分叉，一边让物体悄悄滑落，一边保持抓住。每种情况再分保留对话和清空对话，相机画面与剩余步数完全相同。清空会让机器人重新看画面，但抓稳时也可能提前松手，把已经拿到的东西放掉。为只在必要时清空，他们用一个判断器读取视觉模型给出的画面特征，模型本身不更新。判断器记下确认抓稳时的画面锚点。搬运中，它比较当前画面特征和锚点。一旦怀疑滑落，就停住动作并清空旧对话。",
+        "仿真中，夹爪搬运物体时，物体按物理模拟滑落。清空对话让滑落后的任务成功率提高 44.3 个百分点，却让抓稳任务下降 42.0 个百分点。两类各占一半时，总体只变化 1.15 个百分点，几乎抵消。加上这个在线控制器后，按计划注入滑落的闭环测试中，成功率从只监控不干预时的 12.1% 升到 64.3%。"
+      ],
+      "caveat": "这些结果都来自仿真。抓稳时清空对话的代价随代理差别很大：Fast-RUA 上损失很大，CaPtain-4B 上却小到统计上分不清是否为零。别把“滑落后该忘”误读成任何阶段都该清空旧对话。",
+      "i18n": {
+        "zh": {
+          "title": "检测到滑落，停住并清空旧对话后，滑落回合成功率从 12.1% 升到 64.3%",
+          "summary": "作者让同一抓稳后的状态分叉成滑落或未滑落、保留或清空对话四种情况。清空对话让滑落后的任务成功率提高 44.3 个百分点，却让抓稳时的任务成功率下降 42.0 个百分点；他们据此设计了一个控制器，在运动中检测滑落、停住动作并清空旧对话。",
+          "lede": "多轮机器人代理靠对话记忆跟踪进度，但东西从夹爪滑走后，旧记录仍说“抓着”，机器人就可能把空夹爪带向目标。",
+          "tags": [
+            "机器人代理",
+            "对话记忆",
+            "抓取滑落"
+          ],
+          "analysis": [
+            "在仿真里，哈尔滨工业大学（深圳）的 Yi Zhang 等人联合中科大，给带夹爪的桌面机械臂接上视觉语言模型代理。相机看桌面，模型把下一步写成代码执行，并把“抓稳了”留在多轮对话里。麻烦出现在搬运途中：盒子从闭合夹爪滑回桌面，旧记录还写着“抓着”，代理就可能把空夹爪送到篮子。",
+            "他们从同一次抓稳后的状态分叉，一边让物体悄悄滑落，一边保持抓住。每种情况再分保留对话和清空对话，相机画面与剩余步数完全相同。清空会让机器人重新看画面，但抓稳时也可能提前松手，把已经拿到的东西放掉。为只在必要时清空，他们用一个判断器读取视觉模型给出的画面特征，模型本身不更新。判断器记下确认抓稳时的画面锚点。搬运中，它比较当前画面特征和锚点。一旦怀疑滑落，就停住动作并清空旧对话。",
+            "仿真中，夹爪搬运物体时，物体按物理模拟滑落。清空对话让滑落后的任务成功率提高 44.3 个百分点，却让抓稳任务下降 42.0 个百分点。两类各占一半时，总体只变化 1.15 个百分点，几乎抵消。加上这个在线控制器后，按计划注入滑落的闭环测试中，成功率从只监控不干预时的 12.1% 升到 64.3%。"
+          ],
+          "caveat": "这些结果都来自仿真。抓稳时清空对话的代价随代理差别很大：Fast-RUA 上损失很大，CaPtain-4B 上却小到统计上分不清是否为零。别把“滑落后该忘”误读成任何阶段都该清空旧对话。"
+        },
+        "en": {
+          "title": "Detecting a slip, halting, and clearing old dialogue raises slip-episode success from 12.1% to 64.3%",
+          "summary": "The authors fork the same post-grasp state into four branches: slipped or intact, and retained or cleared dialogue. Clearing dialogue raises success by 44.3 points after a slip but lowers intact-grasp success by 42.0 points; they then build a controller that detects a likely slip mid-motion, halts the motion, and clears stale dialogue.",
+          "lede": "Multi-turn robot agents use dialogue memory to track progress, but after an object slips from the gripper, the old record still says “holding” and can send an empty gripper toward the goal.",
+          "tags": [
+            "robot agents",
+            "dialogue memory",
+            "grasp slip"
+          ],
+          "analysis": [
+            "In simulation, Yi Zhang and colleagues at Harbin Institute of Technology (Shenzhen) and USTC connect a tabletop arm with a gripper to a vision-language-model agent. The camera looks at the table, the model writes each next action as code, and the conversation keeps records such as “grasp confirmed.” The trouble starts mid-transport: a carton slips from the closed gripper back onto the table, while the old record still says it is held, so the agent may carry an empty gripper to the basket.",
+            "They start from the same post-grasp snapshot and branch: in one copy the object silently slips, in the other it stays held. Each is further split into keeping or clearing prior dialogue, with identical fresh camera views and remaining step budget. Clearing makes the robot look again, but on an intact grasp it can also let go too early and drop something it already has. To clear only when needed, they use a small classifier that reads visual features from a visual model which is not updated. The classifier records a camera anchor from the confirmed grasp. During transport it compares current visual features with the anchor. If a slip looks likely, it halts the motion and clears the old dialogue.",
+            "In simulation, an object slips under physics simulation while the gripper is carrying it. Clearing dialogue raises success by 44.3 percentage points after a slip but lowers intact-grasp success by 42.0 points. When the two states are mixed 50:50, overall success changes by only 1.15 points, almost canceling out. With this online controller, success on scheduled slip episodes in closed-loop simulation rises from 12.1% with monitoring alone to 64.3%."
+          ],
+          "caveat": "All results are from simulation. The cost of clearing on an intact grasp varies widely across agents: the loss is large for Fast-RUA but small and statistically indistinguishable from zero for CaPtain-4B. Don’t read “forget after a slip” as “clear at every stage.”"
+        }
+      },
+      "id": "2612.41181",
+      "original_title": "When Should Robot-Use Agents Forget?",
+      "original_summary": "Robot-use agents rely on dialogue history to track task progress, yet when the physical state changes mid-task, outdated dialogue contradicts reality and can hurt execution. Using grasp validity as a clean testbed to isolate when dialogue helps or hurts, we introduce counterfactual post-grasp branching, comparing retained versus cleared dialogue from identical states and fresh cameras when a grasp holds or slips. On a balanced mix of physics-driven slips and intact holds for our primary robot-use policy, clearing dialogue changes overall success by just 1.15 percentage points, masking a 44.3-point gain after slips and a 42.0-point loss on intact grasps. Across model scales and agent families, clearing stale dialogue improves pooled slip recovery for each evaluated policy, while its cost on intact grasps varies widely. Diagnostics reveal three mechanisms: retained dialogue keeps agents following stale plans instead of restarting from fresh views, biases visual checks toward holding despite informative frozen vision, and drains step budgets when clearing is delayed. Guided by these findings, Anchor Preemption uses frozen vision to halt motion and clear stale dialogue mid-move, raising closed-loop task success on scheduled slip episodes from 12.1% to 64.3%. Its Pure-Visual variant transfers zero-shot across larger model scales and distinct agent families without policy retraining. Auditing toolkit: https://github.com/yikise/RUA-Forget.",
+      "url": "https://arxiv.org/abs/2612.41181v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-24T16:02:48+00:00",
+      "authors": [
+        "Yi Zhang",
+        "Linseng Zhang",
+        "Xiqiao Xiong",
+        "Xiang Fan",
+        "Hongwei Du"
+      ],
+      "score": 7,
+      "depth": "deep",
+      "versioned_id": "2612.41181v1",
+      "figure": {
+        "path": "./data/2026-12-28/figures/2612.41181.webp",
+        "caption": "Figure 7: Qualitative closed-loop rollouts after silent grasp slips (4B-RL). Each pair starts from the same slip cutpoint; s denotes the control step and T the policy turn. In Case 1, monitor-only execution follows stale history, lifts the can only at step 260, and times out at step 280, whereas Anchor Preemption halts at step 100, clears stale dialogue, and completes placement by step 259. In Case 2, monitor-only execution opens an empty gripper over the plate and times out at step 220, whereas Anchor Preemption re-acquires and places the bowl by step 206. Ellipses indicate omitted arguments in the Python excerpts."
+      },
+      "basis": "full_text",
+      "hook": "滑落后清空对话+44.3点、抓稳反降42点，反直觉且有机制分析",
+      "code_url": "https://github.com/yikise/RUA-Forget",
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.41181"
+    },
+    {
+      "title": "给机器人建混合仿真世界，真机任务平均成功率从 18% 升到 66%",
+      "summary": "MoRA-World 用物理仿真给出几何和动作，让视频模型生成头部与腕部同步画面，还能让人戴 VR 头显实时遥控机器人。配套的示教扩增流程把一条真实演示变成多种布局的训练轨迹，再放到真机上测。",
+      "lede": "真机上每换一种摆放就要重布场景、重试，物理仿真又缺少真实外观。他们想让机器人在既像真画面、又受物理约束的环境里练。",
+      "tags": [
+        "机器人仿真",
+        "视频世界模型",
+        "机器人示教"
+      ],
+      "analysis": [
+        "上海墨奇智能科技的 Ye Fang、Shuai Yang 等人做了一套让机器人练手的混合仿真器。桌上水果篮挪几厘米，手爪要绕的路径和腕部相机看到的画面就变了；都在真机上试，得反复复位场景、多备机器人。他们用桌面双臂和带轮双臂机器人验证，把物理仿真里的接触和动作与视频模型生成的外观接起来。",
+        "系统先用大量人类和机器人操作视频预训练，把不同机器人的手爪动作统一到相机坐标。做示教扩增时，一条真实演示先被写代码的智能体转成任务程序，按物体位置规划新路径，在物理仿真里执行，失败就改目标重试；通过的轨迹再交给视频模型渲染成多视角训练画面。关抽屉时，真机失败画面用来估计抽屉位置，程序重规划支撑和推的动作，补成修正示教。",
+        "真机验证覆盖桌面分拣、瓶子摆放、关抽屉和移动任务，平均成功率从 18% 升到 66%。关抽屉共测十次：只用真实示教成功四次，加入失败后重规划的修正示教到八次。",
+        "对做机器人的人，这说明少量真机示教可以用来定任务和校准场景，多布局变化与失败恢复放到仿真里扩出来，视频模型负责补相机视角和外观。场景重建、物理验证和真机校准仍不能省。"
+      ],
+      "caveat": "平均成功率来自物理仿真验证过的轨迹，再由视频模型补画面、策略在真机上测出的混合流程。真正定接触和动作的是物理仿真，视频模型补外观与多视角；把它当成纯视频模型就能直接生成可执行训练数据会高估，闭环评估也依赖同一套标定场景。",
+      "i18n": {
+        "zh": {
+          "title": "给机器人建混合仿真世界，真机任务平均成功率从 18% 升到 66%",
+          "summary": "MoRA-World 用物理仿真给出几何和动作，让视频模型生成头部与腕部同步画面，还能让人戴 VR 头显实时遥控机器人。配套的示教扩增流程把一条真实演示变成多种布局的训练轨迹，再放到真机上测。",
+          "lede": "真机上每换一种摆放就要重布场景、重试，物理仿真又缺少真实外观。他们想让机器人在既像真画面、又受物理约束的环境里练。",
+          "tags": [
+            "机器人仿真",
+            "视频世界模型",
+            "机器人示教"
+          ],
+          "analysis": [
+            "上海墨奇智能科技的 Ye Fang、Shuai Yang 等人做了一套让机器人练手的混合仿真器。桌上水果篮挪几厘米，手爪要绕的路径和腕部相机看到的画面就变了；都在真机上试，得反复复位场景、多备机器人。他们用桌面双臂和带轮双臂机器人验证，把物理仿真里的接触和动作与视频模型生成的外观接起来。",
+            "系统先用大量人类和机器人操作视频预训练，把不同机器人的手爪动作统一到相机坐标。做示教扩增时，一条真实演示先被写代码的智能体转成任务程序，按物体位置规划新路径，在物理仿真里执行，失败就改目标重试；通过的轨迹再交给视频模型渲染成多视角训练画面。关抽屉时，真机失败画面用来估计抽屉位置，程序重规划支撑和推的动作，补成修正示教。",
+            "真机验证覆盖桌面分拣、瓶子摆放、关抽屉和移动任务，平均成功率从 18% 升到 66%。关抽屉共测十次：只用真实示教成功四次，加入失败后重规划的修正示教到八次。",
+            "对做机器人的人，这说明少量真机示教可以用来定任务和校准场景，多布局变化与失败恢复放到仿真里扩出来，视频模型负责补相机视角和外观。场景重建、物理验证和真机校准仍不能省。"
+          ],
+          "caveat": "平均成功率来自物理仿真验证过的轨迹，再由视频模型补画面、策略在真机上测出的混合流程。真正定接触和动作的是物理仿真，视频模型补外观与多视角；把它当成纯视频模型就能直接生成可执行训练数据会高估，闭环评估也依赖同一套标定场景。"
+        },
+        "en": {
+          "title": "A hybrid simulator raises average real-robot task success from 18% to 66%",
+          "summary": "MoRA-World uses physics simulation to supply geometry and motion, while a video model renders synchronized head and wrist views; an operator can also control the robot live through a VR headset. A demonstration-expansion pipeline turns one real demonstration into training trajectories for many layouts, then tests the learned policy on hardware.",
+          "lede": "Every new object layout means resetting the scene and trying again on hardware, while physics simulators look little like the real room. The authors want robots to practice where contact follows physics and the camera view looks real.",
+          "tags": [
+            "robot simulation",
+            "video world model",
+            "robot demonstration"
+          ],
+          "analysis": [
+            "Ye Fang, Shuai Yang and colleagues at Shanghai Moqi Intelligent Technology built a hybrid simulator for robot practice. Move a fruit basket a few centimeters and both the gripper path and what the wrist camera sees change; testing all those cases on hardware means resetting the scene repeatedly and needing more robots. They validate it with tabletop dual-arm and wheeled dual-arm robots, aiming to connect physics simulation's contact and motion with the realistic appearance produced by a video model.",
+            "The system first pretrains on a large collection of human and robot manipulation videos, putting gripper motions from different robots into camera coordinates. For demonstration expansion, a coding agent turns one real demonstration into a task program; the program plans new paths from object positions and runs them in physics simulation, revising targets after failures, and only passing trajectories go to the video model to be rendered into multi-view training images. For drawer closing, real failed attempts are used to estimate where the drawer is, then the program replans the bracing and pushing motions and adds corrective demonstrations.",
+            "On real robots across tabletop sorting, bottle placement, drawer closing, and mobile tasks, mean success rises from 18% to 66%. Drawer closing is tested ten times: real demonstrations alone succeed four times, and adding corrective demonstrations from replanned failures raises that to eight.",
+            "For robotics practitioners, this suggests a small set of real demonstrations can define the task and calibrate the scene, while layout variation and failure recovery are expanded in simulation; the video model fills in camera views and appearance. Scene reconstruction, physics validation, and hardware calibration remain necessary."
+          ],
+          "caveat": "The average success rate comes from a hybrid pipeline: trajectories are verified in physics simulation, the video model renders their appearance, and policies are tested on real robots. Physics simulation determines contact and motion while the video model supplies appearance and extra views; reading this as a pure video model that directly generates executable training data would overstate it. Closed-loop evaluation also depends on the same calibrated scenes."
+        }
+      },
+      "id": "2612.40964",
+      "original_title": "MoRA-World: A World Robots Can Practice In",
+      "original_summary": "Robot learning depends on environments in which to collect data, train policies, and evaluate their performance. On real robots, hardware costs and repeated scene resets make it difficult to run many trials in parallel. We present MoRA-World, a hybrid neural simulator that combines video generation with explicit 3D guidance ranging from projected gripper trajectories to full simulated scenes. Given this guidance and initial images, a video model built on MiniMax H3 predicts how objects in the scene respond to the robot's actions and renders synchronized head and wrist views. A shared action space for cross-embodiment control lets us pretrain MoRA-World on over 5,000 hours of manipulation video spanning seven robot platforms and human hands. A 3D viewpoint memory helps preserve scene details across revisits. We adapt the pretrained model for causal autoregressive generation and distill it to four denoising steps per video chunk, enabling live VR teleoperation at 24 fps. In closed-loop evaluation, a policy acts on the rendered views, and a physics engine updates the scene in response. For policy learning, we introduce One $\\rightarrow$ Many $\\rightarrow$ Photorealistic (OMP). A coding agent translates a single demonstration into a task program that plans motions for new layouts and replans after failures. OMP pairs each trajectory verified in simulation with observations rendered by MoRA-World. Across three tabletop and two mobile tasks, mean real-robot success rose from 18% for the baseline policies to 66% for policies trained or fine-tuned with OMP data. We hope this hybrid approach paves the way for robot learning at scale, turning limited real-world experience into a rich diversity of simulated interactions for policy learning and evaluation.",
+      "url": "https://arxiv.org/abs/2612.40964v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-24T13:25:18+00:00",
+      "authors": [
+        "Ye Fang",
+        "Shuai Yang",
+        "Xin Ma",
+        "Yixuan Li",
+        "Dongzhou Cheng",
+        "Gengxiong Zhuang",
+        "Weizhi Xue",
+        "Taoran Yi",
+        "Owen Cheng",
+        "Xingwu Zhang",
+        "Maoke Yang",
+        "Weizhi Chen",
+        "Yuxi Wei",
+        "Fan Feng",
+        "Xiruo Wang",
+        "Yikai Kang",
+        "Biyin Feng",
+        "Yao Li",
+        "Chufeng Tang",
+        "Jiaxing Huang",
+        "Jie Gui",
+        "Wenyao Jin",
+        "Siyuan Dong",
+        "Tianwei Lin",
+        "Xiaoqing Ye",
+        "Tai Wang",
+        "Qingqiu Huang",
+        "Tong Wu"
+      ],
+      "score": 7,
+      "depth": "deep",
+      "versioned_id": "2612.40964v1",
+      "figure": {
+        "path": "./data/2026-12-28/figures/2612.40964.webp",
+        "caption": "Figure 2: MoRA-World data overview. (a) Pretraining mixture (5,175 h across eight human and robot datasets; 8.1M candidate 73-frame windows) by domain, source, and embodiment mobility. (b) Three specialized supervision corpora for view memory, structural guidance, and failure and exploration (may reuse source clips). (c) Unified 20-D camera-frame bimanual action space shared across robot and human embodiments. (d) Four structural-guidance levels from single-view L1 gripper traces to three-view L2–L4 white-box renders, paired with target RGB."
+      },
+      "basis": "full_text",
+      "attention": {
+        "hf_upvotes": 20,
+        "hf_comments": 2,
+        "github_stars": 23,
+        "github_url": "https://github.com/morphi-ai/mora-world"
+      },
+      "hook": "单示教仿真扩增使真机18%到66%，24fps遥操，数据具体",
+      "org": "ShangHai Moqi Intelligent Technology Co., Ltd.",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.40964"
+    },
+    {
+      "title": "机器人不写文字直接选动作，零真机数据，真机 120 次成 100",
+      "summary": "每轮只回答八个关于机械臂下一关键帧的选择题，单卡一轮 0.331 秒；仿真基准 RLBench-18 成功率 59.1%。",
+      "lede": "每轮只回答八个关于机械臂下一关键帧的选择题，单卡一轮 0.331 秒；仿真基准 RLBench-18 成功率 59.1%。",
+      "tags": [
+        "机器人控制",
+        "强化学习",
+        "实时决策"
+      ],
+      "analysis": [
+        "每轮只回答八个关于机械臂下一关键帧的选择题，单卡一轮 0.331 秒；仿真基准 RLBench-18 成功率 59.1%。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "机器人不写文字直接选动作，零真机数据，真机 120 次成 100",
+          "summary": "每轮只回答八个关于机械臂下一关键帧的选择题，单卡一轮 0.331 秒；仿真基准 RLBench-18 成功率 59.1%。",
+          "lede": "每轮只回答八个关于机械臂下一关键帧的选择题，单卡一轮 0.331 秒；仿真基准 RLBench-18 成功率 59.1%。",
+          "tags": [
+            "机器人控制",
+            "强化学习",
+            "实时决策"
+          ],
+          "analysis": [
+            "每轮只回答八个关于机械臂下一关键帧的选择题，单卡一轮 0.331 秒；仿真基准 RLBench-18 成功率 59.1%。"
+          ]
+        },
+        "en": {
+          "title": "Robot agent picks actions without text and zero real-robot data, succeeds in 100 of 120 real trials",
+          "summary": "Each round it answers eight multiple-choice questions about the next arm keyframe in one pass; on one A800 GPU a round takes 0.331 s, and RLBench-18 success is 59.1%.",
+          "lede": "Each round it answers eight multiple-choice questions about the next arm keyframe in one pass; on one A800 GPU a round takes 0.331 s, and RLBench-18 success is 59.1%.",
+          "tags": [
+            "robot control",
+            "reinforcement learning",
+            "real-time decisions"
+          ],
+          "analysis": [
+            "Each round it answers eight multiple-choice questions about the next arm keyframe in one pass; on one A800 GPU a round takes 0.331 s, and RLBench-18 success is 59.1%."
+          ]
+        }
+      },
+      "id": "2612.38446",
+      "original_title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+      "original_summary": "Robot-use agents (RUAs) operate a robot in the way that computer-use agents operate a computer: a vision-language model observes the camera images and decides the next move. However, recent RUAs reason for thousands of tokens before every move, so a single round takes seconds even on a datacenter GPU. We present JevBot, an RUA built on a decision model that generates no text: in each round, it answers eight choice questions about the next keyframe of the arm in one forward pass, and a motion planner moves the arm there. To train a model that does not reason, we introduce robot-use reinforcement learning (RURL): after supervised training on keyframes from demonstrations, the model learns from its own rollouts in simulation with a binary task reward. On RLBench-18, JevBot reaches 59.1% success at 0.331 s per round on one A800, and on a real robot it succeeds in 100 of 120 trials without any real-robot data.",
+      "url": "https://arxiv.org/abs/2612.38446v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-23T06:59:03+00:00",
+      "authors": [
+        "Tianshan Zhang",
+        "Arsh Chawla",
+        "Akira Zhao",
+        "Yue Yang",
+        "Hao Tang",
+        "Zeyu Zhang"
+      ],
+      "score": 6,
+      "depth": "brief",
+      "versioned_id": "2612.38446v1",
+      "figure": {
+        "path": "./data/2026-12-28/figures/2612.38446.webp",
+        "caption": "Figure 2: One round of robot use. (a) A reasoning RUA (Tang et al., 2026) observes the camera views and the arm’s state ({}), reasons in a chain of thought, and writes the next change of every quantity of the arm, which inverse kinematics and the arm’s controller then execute. Its context holds every earlier round. (b) JevBot observes four camera views (one shown), the measured pose and its last three keyframes, and its decision model answers eight choice questions in one forward pass. Rows are the bins of the next keyframe’s x, y, z, roll (ϕ), pitch (θ) and yaw (ψ), the gripper state (g) and whether the motion may ignore collisions (c); brighter tiles have higher probability (12 of the 200 or 144 bins shown). A motion planner moves the arm to the chosen keyframe."
+      },
+      "basis": "summary",
+      "attention": {
+        "hf_upvotes": 15,
+        "hf_comments": 2,
+        "github_stars": 6,
+        "github_url": "https://github.com/aigeeksgroup/jevbot"
+      },
+      "hook": "不生成文本、每步0.33秒，真机100/120且零真机数据，效率故事强",
+      "org": "Maincode",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.38446"
+    },
+    {
+      "title": "人形机器人全身控制，手腕误差 7 毫米，真机 G1 可重放他体演示",
+      "summary": "在 1383 段未见过的移动操作动作上，手腕误差 7.0–7.2 毫米，比两个基线低近 3 倍和 7 倍；真机 G1 能直接重放其他本体的演示。",
+      "lede": "在 1383 段未见过的移动操作动作上，手腕误差 7.0–7.2 毫米，比两个基线低近 3 倍和 7 倍；真机 G1 能直接重放其他本体的演示。",
+      "tags": [
+        "人形机器人",
+        "全身控制",
+        "动作模仿"
+      ],
+      "analysis": [
+        "在 1383 段未见过的移动操作动作上，手腕误差 7.0–7.2 毫米，比两个基线低近 3 倍和 7 倍；真机 G1 能直接重放其他本体的演示。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "人形机器人全身控制，手腕误差 7 毫米，真机 G1 可重放他体演示",
+          "summary": "在 1383 段未见过的移动操作动作上，手腕误差 7.0–7.2 毫米，比两个基线低近 3 倍和 7 倍；真机 G1 能直接重放其他本体的演示。",
+          "lede": "在 1383 段未见过的移动操作动作上，手腕误差 7.0–7.2 毫米，比两个基线低近 3 倍和 7 倍；真机 G1 能直接重放其他本体的演示。",
+          "tags": [
+            "人形机器人",
+            "全身控制",
+            "动作模仿"
+          ],
+          "analysis": [
+            "在 1383 段未见过的移动操作动作上，手腕误差 7.0–7.2 毫米，比两个基线低近 3 倍和 7 倍；真机 G1 能直接重放其他本体的演示。"
+          ]
+        },
+        "en": {
+          "title": "Humanoid whole-body control cuts wrist error to 7 mm, real G1 replays other bodies' demos",
+          "summary": "On 1,383 unseen loco-manipulation motions, wrist error is 7.0–7.2 mm, nearly 3× lower than Anchor 1 and 7× lower than ScaleBFM; a real Unitree G1 replays other embodiments' demonstrations.",
+          "lede": "On 1,383 unseen loco-manipulation motions, wrist error is 7.0–7.2 mm, nearly 3× lower than Anchor 1 and 7× lower than ScaleBFM; a real Unitree G1 replays other embodiments' demonstrations.",
+          "tags": [
+            "humanoid robot",
+            "whole-body control",
+            "motion imitation"
+          ],
+          "analysis": [
+            "On 1,383 unseen loco-manipulation motions, wrist error is 7.0–7.2 mm, nearly 3× lower than Anchor 1 and 7× lower than ScaleBFM; a real Unitree G1 replays other embodiments' demonstrations."
+          ]
+        }
+      },
+      "id": "2612.40660",
+      "original_title": "SteerWBC: Precise and Steerable Whole-Body Control for Humanoids",
+      "original_summary": "Humanoid manipulation data remains scarce, while demonstrations from human hands, hand-held grippers, and other robots are far more abundant. Reusing these sources for humanoids requires a whole-body controller that executes sparse 6D keypoint trajectories with millimeter-level precision and coordinated body support. Existing imitation-based whole-body trackers, often lacking global position feedback, drift by several centimeters, whereas decoupled controllers recover end-effector precision at the cost of whole-body coordination. We present SteerWBC, a whole-body controller built to execute sparse keypoint trajectories steerably and precisely. We train a single masked Transformer directly with RL on a curated, physics-verified loco-manipulation corpus to track any of eight subsets of six keypoints spanning the pelvis, head, wrists, and ankles. Rather than imitating full-body reference motions, SteerWBC uses command-dependent supervision to focus precision on commanded keypoints while letting the supporting body coordinate and uncommanded arms balance, and feeds explicit heading-frame pose errors to suppress global drift. Across 1,383 unseen loco-manipulation test motions (9.8 h), SteerWBC achieves 7.0-7.2 mm wrist error (nearly $3\\times$ lower than Anchor 1 and $7\\times$ lower than ScaleBFM) and holds millimeter-level error on gripper and humanoid trajectories. Experiments in simulation and on a real Unitree G1 show that SteerWBC can directly replay demonstrations from other embodiments and serve as the execution layer for closed-loop visuomotor policies.",
+      "url": "https://arxiv.org/abs/2612.40660v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-24T09:28:19+00:00",
+      "authors": [
+        "Jingze Zhang",
+        "Ziyu Meng",
+        "Dianyi Yang",
+        "Min Yang",
+        "Haoyu Shao",
+        "Xianhao Wang",
+        "Zimeng Yuan",
+        "Song-Chun Zhu",
+        "Baoxiong Jia",
+        "Siyuan Huang"
+      ],
+      "score": 7,
+      "depth": "brief",
+      "versioned_id": "2612.40660v1",
+      "figure": {
+        "path": "./data/2026-12-28/figures/2612.40660.webp",
+        "caption": "Fig. 7: Real-world evaluation on a Unitree G1. (a)–(c) Closed-loop GR00T N1.7 execution of three tasks learned from hand-held UMI demonstrations (top-right insets). Blue curves show end-effector trajectories (Table VII). (d) The robot follows a 7.7 m figure-eight path back to the blue floor marker. (e)–(h) The same controller traces light patterns while walking, moving both wrists, and squatting."
+      },
+      "basis": "summary",
+      "hook": "G1腕部误差7mm并可重放他体演示，人形控制有硬指标",
+      "code_url": null,
+      "project_url": "https://steerwbc.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.40660"
+    },
+    {
+      "title": "灵巧手重定向简化后成功率 100%，比强化学习基线快 10 倍",
+      "summary": "在 50 段手物交互序列上，不靠复杂课程和接触监督也能全部成功，跟踪精度和动作质量更好；作者质疑现有方法把问题弄复杂了。",
+      "lede": "在 50 段手物交互序列上，不靠复杂课程和接触监督也能全部成功，跟踪精度和动作质量更好；作者质疑现有方法把问题弄复杂了。",
+      "tags": [
+        "灵巧手",
+        "数据生成",
+        "强化学习"
+      ],
+      "analysis": [
+        "在 50 段手物交互序列上，不靠复杂课程和接触监督也能全部成功，跟踪精度和动作质量更好；作者质疑现有方法把问题弄复杂了。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "灵巧手重定向简化后成功率 100%，比强化学习基线快 10 倍",
+          "summary": "在 50 段手物交互序列上，不靠复杂课程和接触监督也能全部成功，跟踪精度和动作质量更好；作者质疑现有方法把问题弄复杂了。",
+          "lede": "在 50 段手物交互序列上，不靠复杂课程和接触监督也能全部成功，跟踪精度和动作质量更好；作者质疑现有方法把问题弄复杂了。",
+          "tags": [
+            "灵巧手",
+            "数据生成",
+            "强化学习"
+          ],
+          "analysis": [
+            "在 50 段手物交互序列上，不靠复杂课程和接触监督也能全部成功，跟踪精度和动作质量更好；作者质疑现有方法把问题弄复杂了。"
+          ]
+        },
+        "en": {
+          "title": "Dexterous-hand retargeting simplifies to 100% success and 10× faster than RL baselines",
+          "summary": "On 50 hand-object interaction sequences, the streamlined framework succeeds every time with better tracking accuracy and action quality, without elaborate curricula or contact supervision; the authors question the added complexity.",
+          "lede": "On 50 hand-object interaction sequences, the streamlined framework succeeds every time with better tracking accuracy and action quality, without elaborate curricula or contact supervision; the authors question the added complexity.",
+          "tags": [
+            "dexterous hands",
+            "data generation",
+            "reinforcement learning"
+          ],
+          "analysis": [
+            "On 50 hand-object interaction sequences, the streamlined framework succeeds every time with better tracking accuracy and action quality, without elaborate curricula or contact supervision; the authors question the added complexity."
+          ]
+        }
+      },
+      "id": "2612.40583",
+      "original_title": "LeanRetarget: Are We Overcomplicating Physics-Based Dexterous Retargeting?",
+      "original_summary": "Physics-based retargeting turns human demonstrations into physically feasible robot interactions, enabling scalable data generation for dexterous manipulation. To address the high-dimensional, nonconvex optimization problem of contact-rich hand-object interactions, existing methods have introduced increasingly complex training mechanisms, such as dynamics curricula and various forms of contact supervision, that reshape or augment the problem. But are these mechanisms truly necessary, or even beneficial? To examine this question, this abstract revisits what makes retargeting difficult to solve. We identify two aspects that can largely be addressed before reinforcement learning (RL): preserving hand-object spatial relationships across embodiments and determining the actions needed to track the resulting motion under robot dynamics. Addressing both provides favorable starting points for RL in state and action spaces, respectively, yet existing methods tend to focus on the former. Guided by this insight, we develop from the ground up a streamlined retargeting framework, LeanRetarget, that builds on well-designed kinematic and actuator-aware action references, leaving RL to focus on contact interactions and feedback corrections without elaborate training mechanisms. We evaluate it on 50 diverse and challenging hand-object interaction sequences from the DexRetargetBench benchmark. Despite its simplicity, LeanRetarget achieves a 100% success rate, substantially outperforms existing methods in tracking accuracy and action quality, and is 10x faster than the RL baselines. Our findings suggest that improving the starting point for learning can make the underlying problem substantially easier to solve, offering a simpler and more effective alternative to adding complexity to the learning process itself.",
+      "url": "https://arxiv.org/abs/2612.40583v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-24T08:39:12+00:00",
+      "authors": [
+        "Mingrui Yu",
+        "Yufei Jia",
+        "Hao-Fang Cheng",
+        "Changhao Wang",
+        "Yongpeng Jiang",
+        "Shuqi Zhao",
+        "Yixiao Wang",
+        "Masayoshi Tomizuka"
+      ],
+      "score": 7,
+      "depth": "brief",
+      "versioned_id": "2612.40583v1",
+      "figure": {
+        "path": "./data/2026-12-28/figures/2612.40583.webp",
+        "caption": "Fig. 2: Overview of LeanRetarget. (a) A retargeting task is specified by DexRetargetBench [27]. (b) LeanRetarget progressively addresses spatial alignment, actuation compensation, and contact refinement through kinematic retargeting, action retargeting, and RL-based interaction retargeting, respectively. Kinematic retargeting constructs a kinematic reference that preserves the hand-object spatial relationships of the demonstration. Action retargeting converts it into an action reference that accounts for the actuator dynamics, so that the resulting robot motion tracks the kinematic reference instead of lagging behind it. Starting from both references, RL is left with the contact forces that move the objects and with feedback corrections. (c) DexRetargetBench evaluates the resulting policy in independent physics rollouts."
+      },
+      "basis": "summary",
+      "hook": "质疑重定向复杂化：简化框架100%成功、快10倍，有反差",
+      "code_url": null,
+      "project_url": "https://lean-retarget.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.40583"
+    }
+  ]
+}

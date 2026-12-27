@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-28",
+  "total_scanned": 2384,
+  "total_unique": 5,
+  "window_count": 10,
+  "window_hours": 48,
+  "cutoff": "2026-12-25T23:03:18.982739+00:00",
+  "window_end": "2026-12-27T23:03:18.982739+00:00",
+  "scored_count": 5,
+  "qualified_count": 1,
+  "event_duplicate_count": 0,
+  "mode": "api",
+  "items": [
+    {
+      "title": "两院全票通过芯片出口管制法案，特朗普警告这会令攻台不可避免",
+      "summary": "据 Axios 报道，代表特朗普发出的信息警告国会共和党人，新的芯片出口管制可能酿成第三次世界大战，并称如今攻台已不可避免。参众两院此前全票通过该法案，特朗普若不在年底前否决就将生效。",
+      "lede": "特朗普周四还说，读完这项芯片出口管制法案就会签；假期里代表他发给国会共和党人的信息却警告，新芯片出口管制可能酿成第三次世界大战。",
+      "tags": [
+        "特朗普",
+        "芯片出口",
+        "台海"
+      ],
+      "analysis": [
+        "据 Axios 报道，假期里一封代表特朗普发给国会共和党人的信息，把新的芯片出口管制说成可能“真的走向第三次世界大战”。信息称，两国在几分钟内就从和平、和谐、友谊和成功，变成了战争气氛。",
+        "更重的一句落在台湾：信息说，只要特朗普还是总统，中国原本绝不会考虑攻台，“现在这场攻击已经不可避免”。特朗普周四则说，他当晚读完就会签署法案；随后中国表示将采取坚决反制措施。这项法案被推到台前，背景是英伟达黄仁勋的争议令中国获取先进 AI 芯片成为焦点。",
+        "法案在参众两院均全票通过；特朗普若不在年底前否决，就会成为法律。换句话说，他正在施压的共和党议员，正是刚刚一致投票支持这项法案的人。他只说读完会签，没说过要否决。"
+      ],
+      "caveat": "这封信息由 Axios 转述，说是代表特朗普发出；他周四则表示读完法案就会签。两种说法调门明显不同，他最终会不会否决仍不确定。",
+      "i18n": {
+        "zh": {
+          "title": "两院全票通过芯片出口管制法案，特朗普警告这会令攻台不可避免",
+          "summary": "据 Axios 报道，代表特朗普发出的信息警告国会共和党人，新的芯片出口管制可能酿成第三次世界大战，并称如今攻台已不可避免。参众两院此前全票通过该法案，特朗普若不在年底前否决就将生效。",
+          "lede": "特朗普周四还说，读完这项芯片出口管制法案就会签；假期里代表他发给国会共和党人的信息却警告，新芯片出口管制可能酿成第三次世界大战。",
+          "tags": [
+            "特朗普",
+            "芯片出口",
+            "台海"
+          ],
+          "analysis": [
+            "据 Axios 报道，假期里一封代表特朗普发给国会共和党人的信息，把新的芯片出口管制说成可能“真的走向第三次世界大战”。信息称，两国在几分钟内就从和平、和谐、友谊和成功，变成了战争气氛。",
+            "更重的一句落在台湾：信息说，只要特朗普还是总统，中国原本绝不会考虑攻台，“现在这场攻击已经不可避免”。特朗普周四则说，他当晚读完就会签署法案；随后中国表示将采取坚决反制措施。这项法案被推到台前，背景是英伟达黄仁勋的争议令中国获取先进 AI 芯片成为焦点。",
+            "法案在参众两院均全票通过；特朗普若不在年底前否决，就会成为法律。换句话说，他正在施压的共和党议员，正是刚刚一致投票支持这项法案的人。他只说读完会签，没说过要否决。"
+          ],
+          "caveat": "这封信息由 Axios 转述，说是代表特朗普发出；他周四则表示读完法案就会签。两种说法调门明显不同，他最终会不会否决仍不确定。"
+        },
+        "en": {
+          "title": "Trump warns Republicans that a unanimously passed chip export bill would make an attack on Taiwan inevitable",
+          "summary": "According to Axios, a message sent on Trump's behalf warns congressional Republicans that new chip export controls could set off World War III and make an attack on Taiwan inevitable. The House and Senate passed the bill unanimously, and it becomes law unless Trump vetoes it before the end of the year.",
+          "lede": "Trump said Thursday he would sign the chip export bill after reading it; over the holidays, a message sent on his behalf told Republican lawmakers the same curbs could bring World War III.",
+          "tags": [
+            "Trump",
+            "chip exports",
+            "Taiwan"
+          ],
+          "analysis": [
+            "According to Axios, a message sent to congressional Republicans over the holidays on Trump's behalf described the new chip export controls as something that could end up \"literally\" in World War III. It said the two countries had gone \"from Peace, Harmony, Friendship, and Success\" to \"a Warlike setting\" within minutes.",
+            "The message also raised the stakes on Taiwan: it said China would never have considered an attack on Taiwan as long as he was president, but “Now that attack is inevitable!” That contrasts with Trump's statement on Thursday that he would sign the bill after reading it that evening. China then said it would respond with \"resolute countermeasures.\" The bill came to the fore as a controversy involving Nvidia's Jensen Huang put China's access to advanced AI chips in the spotlight.",
+            "Both the House and Senate passed the bill unanimously. It will become law unless Trump vetoes it before the end of the year, so the Republicans he is now pressuring are the same lawmakers who just voted for it without dissent. He has said he would sign after reading it, but has not said he will veto."
+          ],
+          "caveat": "The message is reported by Axios and described as sent on Trump's behalf; Trump said Thursday he would sign the bill after reading it. The two messages strike very different tones, and whether he will veto remains unclear."
+        }
+      },
+      "id": "7f526381658765fe30471e9a",
+      "original_title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
+      "original_summary": "A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\"",
+      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable",
+      "source": "TechCrunch AI",
+      "published": "2026-12-27T22:15:00+00:00",
+      "authors": [],
+      "score": 6,
+      "depth": "deep",
+      "category": "ai_frontier",
+      "basis": "full_text",
+      "new_progress": "特朗普本人出面施压共和党议员，称法案可能引发台海冲突。",
+      "hook": "AI芯片出口管制牵动台海，含特朗普原话与两院一致投票细节",
+      "image": {
+        "path": "./data/2026-12-28/news_images/7f526381658765fe30471e9a.webp",
+        "width": 1024,
+        "height": 682,
+        "source_url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+        "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2309447015.jpg?w=1024",
+        "alt": "US President Donald Trump and China's President Xi Jinping (L) ahead of their bilateral dinner of the G20 Leaders' Summit at Trump National Doral resort in Doral, Florida on December 15, 2026."
+      }
+    }
+  ]
+}

@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-28",
+      "papers": {
+        "path": "./data/2026-12-28/papers.json",
+        "count": 6,
+        "total_scanned": 70,
+        "lead": "机械臂抓起桌腿插进孔再拧紧，七次改动作后跑完整段装配"
+      },
+      "news": {
+        "path": "./data/2026-12-28/news.json",
+        "count": 1,
+        "total_scanned": 10,
+        "lead": "两院全票通过芯片出口管制法案，特朗普警告这会令攻台不可避免"
+      },
+      "infographic": "./data/2026-12-28/infographic.png",
+      "infographic_en": "./data/2026-12-28/infographic.en.png"
+    },
+    {
       "date": "2026-12-27",
       "papers": {
         "path": "./data/2026-12-27/papers.json",
