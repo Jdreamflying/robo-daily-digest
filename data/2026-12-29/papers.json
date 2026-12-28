@@ -1,0 +1,488 @@
+{
+  "date": "2026-12-29",
+  "total_scanned": 70,
+  "total_new": 70,
+  "total_unique": 68,
+  "paper_target_date": "2026-12-26",
+  "paper_source_date": "2026-12-24",
+  "paper_category": "cs.RO",
+  "previously_published": 9,
+  "trending_count": 7,
+  "scored_count": 68,
+  "qualified_count": 48,
+  "mode": "api",
+  "items": [
+    {
+      "title": "机器人先在自己搭的内部模拟里预演，再让真机只跑确认安全的步骤",
+      "summary": "研究者让机器人自己写动作程序，先在一套随动作更新的世界模型里预演。这个模型是能预测接触结果的内部模拟；只有确认安全的步骤才交给真机。模型还会记住场景。仿真和真机里，它的成功率都高于不带世界模型的机器人智能体。仿真中每回合用时和机器人动作步数更少，真机上能不用人接手完成多阶段任务。",
+      "lede": "真机上碰倒了没法撤回，每个新任务还几乎从零学，这篇论文想让机器人先在内部模拟里预演。",
+      "tags": [
+        "机器人智能体",
+        "世界模型",
+        "真机操作"
+      ],
+      "analysis": [
+        "想象把移液管插进试管：夹爪可能碰到架子，也可能插不到位，真机上一撞就不能重来。上海交通大学的吴光阳和合作者用双臂 ARX X5，装了头顶相机和手腕相机，想让智能体在下手前先查清这种有风险的接触。",
+        "它先从头顶相机粗粗看一遍场景，写出任务程序，再在这个内部模拟里把程序走一遍。预演时检查机械臂和不打算碰的物体之间的间隙。模型判断不了下一步是否安全时，就点名存疑的物体，移动相机靠近看。只有通过检查的步骤才发给真机。抓空或推进遇阻时，程序停下，模拟记下失败线索，再从真机当前状态接着做。",
+        "在 RoboTwin 2.0 仿真里，两边都用 Opus 5.5 驱动。这套系统平均成功率 90.6%，不带世界模型的最强机器人智能体成功率 85.0%。换到真实双臂机器人，三项多阶段任务各试四次，共十二次。它不用人接手完成八次，最强基线完成五次。",
+        "这里没有换更强的语言模型。在 RoboTwin 上，两边都用 Opus 5.5 时，它的平均成功率比不带世界模型的智能体高 5.6 个百分点。在 LIBERO-PRO 上，换成较弱的 DeepSeek，它每回合的机器人动作步数只比 Opus 5.5 多一成；同样用 DeepSeek，去掉世界模型后步数从 1,061 涨到 2,495。多出来的试错留在模拟里，没花在真机上。"
+      ],
+      "caveat": "别把提升主要归功于让相机主动移动去看。在 LIBERO-PRO 上，去掉主动感知，成功率只小幅下降，从 82.0% 到 80.4%。去掉世界模型，机器人动作步数大幅上升，从 966 涨到 1,692。真正顶事的是那套边干边更新、能预演的场景模型。",
+      "i18n": {
+        "zh": {
+          "title": "机器人先在自己搭的内部模拟里预演，再让真机只跑确认安全的步骤",
+          "summary": "研究者让机器人自己写动作程序，先在一套随动作更新的世界模型里预演。这个模型是能预测接触结果的内部模拟；只有确认安全的步骤才交给真机。模型还会记住场景。仿真和真机里，它的成功率都高于不带世界模型的机器人智能体。仿真中每回合用时和机器人动作步数更少，真机上能不用人接手完成多阶段任务。",
+          "lede": "真机上碰倒了没法撤回，每个新任务还几乎从零学，这篇论文想让机器人先在内部模拟里预演。",
+          "tags": [
+            "机器人智能体",
+            "世界模型",
+            "真机操作"
+          ],
+          "analysis": [
+            "想象把移液管插进试管：夹爪可能碰到架子，也可能插不到位，真机上一撞就不能重来。上海交通大学的吴光阳和合作者用双臂 ARX X5，装了头顶相机和手腕相机，想让智能体在下手前先查清这种有风险的接触。",
+            "它先从头顶相机粗粗看一遍场景，写出任务程序，再在这个内部模拟里把程序走一遍。预演时检查机械臂和不打算碰的物体之间的间隙。模型判断不了下一步是否安全时，就点名存疑的物体，移动相机靠近看。只有通过检查的步骤才发给真机。抓空或推进遇阻时，程序停下，模拟记下失败线索，再从真机当前状态接着做。",
+            "在 RoboTwin 2.0 仿真里，两边都用 Opus 5.5 驱动。这套系统平均成功率 90.6%，不带世界模型的最强机器人智能体成功率 85.0%。换到真实双臂机器人，三项多阶段任务各试四次，共十二次。它不用人接手完成八次，最强基线完成五次。",
+            "这里没有换更强的语言模型。在 RoboTwin 上，两边都用 Opus 5.5 时，它的平均成功率比不带世界模型的智能体高 5.6 个百分点。在 LIBERO-PRO 上，换成较弱的 DeepSeek，它每回合的机器人动作步数只比 Opus 5.5 多一成；同样用 DeepSeek，去掉世界模型后步数从 1,061 涨到 2,495。多出来的试错留在模拟里，没花在真机上。"
+          ],
+          "caveat": "别把提升主要归功于让相机主动移动去看。在 LIBERO-PRO 上，去掉主动感知，成功率只小幅下降，从 82.0% 到 80.4%。去掉世界模型，机器人动作步数大幅上升，从 966 涨到 1,692。真正顶事的是那套边干边更新、能预演的场景模型。"
+        },
+        "en": {
+          "title": "A robot rehearses moves in its own simulation, then runs only steps it has cleared",
+          "summary": "The researchers let the robot write its own motion program and rehearse it in a world model that updates as it works. The model is an internal simulation of how contacts will turn out; only steps cleared by rehearsal reach the real arm. The model also remembers the scene. In simulation and on a physical dual-arm robot, the system succeeds more often than robot-use agents without a world model. In simulation it also takes less time per episode and fewer robot steps, and on the real robot it completes multi-stage tasks without human help.",
+          "lede": "A real arm cannot take back a collision, and each new task mostly starts over, so this paper lets the robot rehearse in an internal simulation first.",
+          "tags": [
+            "robot-use agent",
+            "world model",
+            "real-robot manipulation"
+          ],
+          "analysis": [
+            "Picture sliding a pipette into a test tube: the gripper may clip the rack or stop short, and a real arm cannot take that back. Guangyang Wu and collaborators at Shanghai Jiao Tong University use a dual-arm ARX X5 with an overhead camera and wrist cameras, so the agent can check risky contact before moving.",
+            "It first takes a coarse look from the overhead camera, writes a task program, and walks that program through its internal simulation. During rehearsal it checks the clearance between the arm and objects it does not intend to touch. When the model cannot decide whether the next step is safe, it names the object in doubt and moves a camera closer to look. Only steps that pass the check go to the real robot. If a grasp misses or a guarded move meets resistance, the program stops, the model records what the failure revealed, and work resumes from the robot's actual state.",
+            "On RoboTwin 2.0, both systems are driven by Opus 5.5. The rehearsing system averages 90.6% success; the strongest robot-use agent without a world model reaches 85.0%. On the physical dual-arm robot, three multi-stage tasks are each tried four times, 12 trials in all. The system completes 8 without human help; the best baseline completes 5.",
+            "No stronger language model is used here. On RoboTwin, with Opus 5.5 on both sides, the system's average success is 5.6 percentage points above the agent without a world model. On LIBERO-PRO, with the weaker DeepSeek, it takes only a tenth more robot steps per episode than with Opus 5.5; with DeepSeek and no world model, the count jumps from 1,061 to 2,495. The extra trial and error stays in the simulation rather than on the real arm."
+          ],
+          "caveat": "Don't give active camera looks most of the credit. On LIBERO-PRO, removing active perception lowers success only slightly, from 82.0% to 80.4%. Removing the world model makes the robot take far more steps, from 966 to 1,692. The main contributor is the scene model that is updated and rehearsed."
+        }
+      },
+      "id": "2612.38306",
+      "original_title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+      "original_summary": "Robot-use agents let an off-the-shelf language-model agent operate a robot through software, with no robot data and no training. A coding agent, however, owes much of its competence to its environment: a repository keeps what it has learned, and tests check a change before it ships. A robot's world offers neither and has no undo, so robot-use agents learn by trial and error on the robot and largely relearn in every task. We argue that the agent should grow its own world model while it acts, and present WorldRUA, which rehearses every program in this model and runs on the robot only the steps that the rehearsal certifies as safe. Growing the model raises three questions. How much to model: only enough to decide the next step, a criterion we call plan sufficiency, which yields a foveated model, coarse everywhere and precise where the next contact depends on it. When to look: only when a step cannot be certified; the model then names what is in doubt, and the agent actively moves a camera to find out. What to keep: the model itself, which is persistent and stays with the scene, so later tasks start from what is already known. On RoboTwin 2.0, WorldRUA succeeds in 90.6% of episodes, against 85.0% for the strongest robot-use agent with the same agent model, and takes 37% less time per episode. The gain holds with a weaker open-weights agent model, with which WorldRUA takes 58% fewer environment steps than the same baseline on LIBERO-PRO. Relative to the stronger model, the weaker one doubles the model calls but adds only a tenth more environment steps: its extra trial and error stays in the world model, off the robot. On a real dual-arm robot, the same system completes 8 of 12 trials across three multi-stage tasks without human intervention, against 5 for the best prior robot-use agent, and scene memory makes later tasks in a familiar scene 1.7x faster.",
+      "url": "https://arxiv.org/abs/2612.38306v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-23T04:36:09+00:00",
+      "authors": [
+        "Guangyang Wu",
+        "Zhibin Qin",
+        "Wenting Luan",
+        "Xiufeng Song",
+        "Wenzhen Li",
+        "Xinchao Wang",
+        "Yongbin Zheng",
+        "Xiaohong Liu"
+      ],
+      "score": 7,
+      "depth": "deep",
+      "versioned_id": "2612.38306v1",
+      "figure": {
+        "path": "./data/2026-12-29/figures/2612.38306.webp",
+        "caption": "Figure 2: Comparison with existing pipelines, on placing a book in a rack. (a) A robot-use agent has no model. It acts, observes, and corrects on the robot. (b) Reconstruct-then-plan methods typically scan the scene into a twin once, plan in it, and execute open loop. (c) Ours. The agent writes a program, and WorldRUA rehearses each step in the world model 𝒲, which is precise where a camera has looked closely and coarse elsewhere. A step is feasible if its clearance h exceeds the margin ρ that the uncertainty of 𝒲 requires (Eq. 1), and only feasible steps run on the robot. An undecided step needs a look first, and a report tells the agent which step and why. What the robot sees and touches updates 𝒲, which is kept as scene memory. Blue, in the model. Orange, on the robot. The frames are renders."
+      },
+      "basis": "full_text",
+      "attention": {
+        "hf_upvotes": 31,
+        "hf_comments": 2,
+        "github_stars": 15,
+        "github_url": "https://github.com/wuro-ai/worldrua"
+      },
+      "hook": "真机双臂8/12、场景记忆提速1.7倍，世界模型闭环有硬细节",
+      "org": "Shanghai Jiao Tong University",
+      "code_url": null,
+      "project_url": "https://wuro-ai.github.io/WorldRUA/",
+      "pdf_url": "https://arxiv.org/pdf/2612.38306"
+    },
+    {
+      "title": "给人类视频补上机器人动作标签，真机回放和策略学习都跑通了",
+      "summary": "作者先让只吃机器人数据的模型给人类视频猜动作，再用这些猜出的动作和机器人真动作一起训练新模型。新标签能让双臂机器人重放人类演示，也能用来训练不碰机器人数据的操作策略。",
+      "lede": "人类演示视频很多，却没有机器人能执行的动作标签；直接拿机器人数据训练模型去标，又会被人和机械臂的外观差带偏。",
+      "tags": [
+        "人类视频",
+        "逆动力学模型",
+        "双臂机器人"
+      ],
+      "analysis": [
+        "首尔大学和 KAIST 的研究者把人类演示视频变成机器人能直接执行的动作数据。采集时，人拿着和机器人末端同款的手持夹爪，左右腕各挂相机，桌上再放前置相机；机器人也装同款夹爪。视频只有画面，没有夹爪该走到哪里的动作标签。",
+        "他们先训练只看左右腕相机的模型，输入前后帧，输出夹爪的相对位移和开合状态，训练数据全是机器人动作。腕部画面里人和机器人外观接近，猜出的动作还能用。接着把机器人真动作和这些伪动作混在一起，训练额外看前置相机的新模型。直接给只用机器人数据的模型加前置相机反而最差：它在机器人画面里看到机械臂、在人类画面里看到人。于是教师模型不用前置相机，新模型靠机器人数据学会看人的手臂动作。",
+        "真机回放时，机器人只把起始位置和朝向对齐人类演示，之后把模型预测的动作一路串下去。测试覆盖 3 个任务，每个任务取 5 条人类演示、各重放 3 遍。按完成子目标比例计分的平均进度成功率，从只用机器人数据训练的教师 23% 升到新模型 66%。他们随后用这些标签训练看画面决定动作的策略，平均成绩也接近用机器人演示微调的版本。"
+      ],
+      "caveat": "最该打折的是“人类视频可直接用”：采集时人拿的是和机器人同款夹爪，腕部相机也放在相同位置；换成裸手视频或别的夹爪，作者明确说还没验证。另外，大规模标签由模型生成，不是人工真值。",
+      "i18n": {
+        "zh": {
+          "title": "给人类视频补上机器人动作标签，真机回放和策略学习都跑通了",
+          "summary": "作者先让只吃机器人数据的模型给人类视频猜动作，再用这些猜出的动作和机器人真动作一起训练新模型。新标签能让双臂机器人重放人类演示，也能用来训练不碰机器人数据的操作策略。",
+          "lede": "人类演示视频很多，却没有机器人能执行的动作标签；直接拿机器人数据训练模型去标，又会被人和机械臂的外观差带偏。",
+          "tags": [
+            "人类视频",
+            "逆动力学模型",
+            "双臂机器人"
+          ],
+          "analysis": [
+            "首尔大学和 KAIST 的研究者把人类演示视频变成机器人能直接执行的动作数据。采集时，人拿着和机器人末端同款的手持夹爪，左右腕各挂相机，桌上再放前置相机；机器人也装同款夹爪。视频只有画面，没有夹爪该走到哪里的动作标签。",
+            "他们先训练只看左右腕相机的模型，输入前后帧，输出夹爪的相对位移和开合状态，训练数据全是机器人动作。腕部画面里人和机器人外观接近，猜出的动作还能用。接着把机器人真动作和这些伪动作混在一起，训练额外看前置相机的新模型。直接给只用机器人数据的模型加前置相机反而最差：它在机器人画面里看到机械臂、在人类画面里看到人。于是教师模型不用前置相机，新模型靠机器人数据学会看人的手臂动作。",
+            "真机回放时，机器人只把起始位置和朝向对齐人类演示，之后把模型预测的动作一路串下去。测试覆盖 3 个任务，每个任务取 5 条人类演示、各重放 3 遍。按完成子目标比例计分的平均进度成功率，从只用机器人数据训练的教师 23% 升到新模型 66%。他们随后用这些标签训练看画面决定动作的策略，平均成绩也接近用机器人演示微调的版本。"
+          ],
+          "caveat": "最该打折的是“人类视频可直接用”：采集时人拿的是和机器人同款夹爪，腕部相机也放在相同位置；换成裸手视频或别的夹爪，作者明确说还没验证。另外，大规模标签由模型生成，不是人工真值。"
+        },
+        "en": {
+          "title": "Giving human videos robot action labels lets a bimanual robot replay them and learn policies",
+          "summary": "The authors first let a robot-trained model guess actions for human videos, then train a new model on those guesses together with real robot actions. The resulting labels let a bimanual robot replay human demonstrations and train manipulation policies without any robot data.",
+          "lede": "Human demonstration videos are plentiful but carry no executable robot actions, and a model trained only on robot data is thrown off by the appearance gap between people and robot arms.",
+          "tags": [
+            "human video",
+            "inverse dynamics",
+            "bimanual manipulation"
+          ],
+          "analysis": [
+            "Researchers at Seoul National University and KAIST turn human demonstration videos into robot-executable action data. A person holds a handheld gripper matching the robot’s end effector, with cameras on the left and right wrists and a front camera over the table; the robot uses the same gripper. The videos show what happened but contain no action labels saying where the gripper should move.",
+            "They train a model that sees only the wrist cameras, takes a pair of frames, and predicts the gripper’s relative motion and open–close state, using only robot actions as supervision. Wrist views look similar for people and robots, so its guesses transfer to human videos. They then mix real robot actions with these guessed pseudo-actions to train a new model that also sees the front camera. Simply adding the front camera to a robot-only model is worse on human videos: the front view shows a robot arm in one domain and a person in the other. The teacher therefore leaves out the front view, while the new model learns from robot data how to use the person’s arm motion.",
+            "On the real robot, the arms align only the starting position and orientation, then chain the predicted actions. Across 3 tasks, each using 5 human demonstrations replayed 3 times, the average progress success rate, scored by the fraction of subgoals completed, rises from 23% for the robot-only teacher to 66% for the new model. Using the same labels to train a policy that decides actions from images also approaches the score of a policy fine-tuned on robot demonstrations."
+          ],
+          "caveat": "The main discount: “human videos work directly” relies on people holding a gripper matching the robot’s and placing wrist cameras at the same positions; bare-hand videos or other grippers are left for future work. Also, the large released label set is model-generated, not human ground truth."
+        }
+      },
+      "id": "2612.40520",
+      "original_title": "Semi-Supervised Inverse Dynamics Models: Labeling Human Videos with Robot Actions",
+      "original_summary": "Human videos are a promising source of diverse and scalable data for vision-based robot learning, but they lack the action labels required to train robot policies. An inverse dynamics model (IDM), which infers the action between consecutive observations, can recover these labels. However, IDMs are typically trained on limited robot datasets, and the embodiment gap between humans and robots limits their accuracy on human videos. In this work, we present Semi-Supervised IDM, which leverages unlabeled human videos during IDM training. We first train a teacher IDM only on robot data to generate pseudo-actions for human videos, and then co-train a student IDM on robot actions and these human pseudo-actions. Across human videos from diverse tasks, the resulting IDM predicts actions closer to tracker-measured ground truth than an IDM trained only on robot data, and it also outperforms latent-action and visual SLAM baselines. This improved accuracy translates directly to real-world execution: replaying the predicted actions on a real robot reproduces the demonstrated tasks. Finally, we demonstrate that a flow-based policy trained only on IDM-labeled human videos achieves real-world bimanual manipulation performance approaching that of a policy fine-tuned on robot demonstrations. By recovering metric actions from unlabeled human videos, our method makes human video a more practical, scalable data source for robot learning. We also release 10,000 hours of human demonstrations with action labels generated by our IDM. Videos, code, and the dataset are available on our project page: https://semi-supervised-idm.github.io/",
+      "url": "https://arxiv.org/abs/2612.40520v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-24T07:50:21+00:00",
+      "authors": [
+        "Junsung Park",
+        "Jaehwi Song",
+        "Byeongguk Jeon",
+        "Suchae Jeong",
+        "Sungdong Kim",
+        "Minjoon Seo",
+        "Hyungmok Son",
+        "Kimin Lee"
+      ],
+      "score": 7,
+      "depth": "deep",
+      "versioned_id": "2612.40520v1",
+      "figure": {
+        "path": "./data/2026-12-29/figures/2612.40520.webp",
+        "caption": "Figure 2: Workspace setup. (a) Human setup with handheld grippers and (b) robot setup with Robotiq 2F-85 grippers. Bottom: the left wrist, front, and right wrist views recorded in each setup."
+      },
+      "basis": "full_text",
+      "hook": "放出1万小时数据，真机双臂接近微调，直击人类视频缺动作标签",
+      "code_url": null,
+      "project_url": "https://semi-supervised-idm.github.io/",
+      "pdf_url": "https://arxiv.org/pdf/2612.40520"
+    },
+    {
+      "title": "在七种物理规则各异的模拟器里训练，机器人零样本就能操作四类真机",
+      "summary": "清华大学和 Infinigence-AI 等从 Qwen3.8-27B 起步，在七种模拟器、五种物理引擎和十种机器人形态上，只靠任务成败反复试，不用示教。四个操作基准平均成功率 80.0%，零样本搬到四类真机后，表现与云端 GPT-6 Astra 相当。",
+      "lede": "只在一个模拟器里练，机器人很容易记住相机和桌面的固定位置；换个相机角度、换种夹爪或机器人，动作就失灵。",
+      "tags": [
+        "机器人操作",
+        "零样本迁移",
+        "视觉语言模型"
+      ],
+      "analysis": [
+        "机器人伸手去拿桌上的杯子，镜头稍微一歪，或夹爪换成另一款，记住的像素位置就不管用了。清华大学和 Infinigence-AI 等想让能看图读指令的模型自己操作：先用相机量出物体三维位置，再调用“移到这里”“合上夹爪”等动作工具。训练横跨七种模拟器、十种机器人形态，包括单臂和双臂，没有示教轨迹，只有任务成没成的结果。",
+        "早期模型直接看彩图猜机械臂该伸到哪，常常够不到；加上深度相机后，它可以先量出物体三维坐标再动，冷启动才探索得起来。它还能把“靠近、抓取、抬起”这类连续动作一次打包发出四个，少做几轮推理。不同模拟器跑一局的时间最多差 20 倍，慢的容易被采样环节挤掉；他们给每个模拟器设出题配额，并优先采有时成功、有时失败的尝试，避免同分尝试学不到东西。",
+        "四个操作基准上，平均成功率 80.0%，比同一底座模型高 60.1 个百分点。最能说明动作打包作用的一组对照，是把一次最多四个动作缩回一次一个，LIBERO-PRO 零样本成功率从 88.3% 掉到 78.3%。搬到四类真机后，它零样本成功率与云端 GPT-6 Astra 相当；同一项配对试验中，每个模型三次都全部完成，端到端还更快；两阶段训练共花 11,000 个 H100 GPU 小时。"
+      ],
+      "caveat": "最容易误读的是功劳归属。用同一套三维感知和动作打包，只在一个或两个模拟器里训练，四基准平均只有 67.3% 和 68.6%，比全量训练低 11.4 个百分点以上。可见 80.0% 里很大一部分来自多模拟器多样性，工具只是让冷启动能探索。",
+      "i18n": {
+        "zh": {
+          "title": "在七种物理规则各异的模拟器里训练，机器人零样本就能操作四类真机",
+          "summary": "清华大学和 Infinigence-AI 等从 Qwen3.8-27B 起步，在七种模拟器、五种物理引擎和十种机器人形态上，只靠任务成败反复试，不用示教。四个操作基准平均成功率 80.0%，零样本搬到四类真机后，表现与云端 GPT-6 Astra 相当。",
+          "lede": "只在一个模拟器里练，机器人很容易记住相机和桌面的固定位置；换个相机角度、换种夹爪或机器人，动作就失灵。",
+          "tags": [
+            "机器人操作",
+            "零样本迁移",
+            "视觉语言模型"
+          ],
+          "analysis": [
+            "机器人伸手去拿桌上的杯子，镜头稍微一歪，或夹爪换成另一款，记住的像素位置就不管用了。清华大学和 Infinigence-AI 等想让能看图读指令的模型自己操作：先用相机量出物体三维位置，再调用“移到这里”“合上夹爪”等动作工具。训练横跨七种模拟器、十种机器人形态，包括单臂和双臂，没有示教轨迹，只有任务成没成的结果。",
+            "早期模型直接看彩图猜机械臂该伸到哪，常常够不到；加上深度相机后，它可以先量出物体三维坐标再动，冷启动才探索得起来。它还能把“靠近、抓取、抬起”这类连续动作一次打包发出四个，少做几轮推理。不同模拟器跑一局的时间最多差 20 倍，慢的容易被采样环节挤掉；他们给每个模拟器设出题配额，并优先采有时成功、有时失败的尝试，避免同分尝试学不到东西。",
+            "四个操作基准上，平均成功率 80.0%，比同一底座模型高 60.1 个百分点。最能说明动作打包作用的一组对照，是把一次最多四个动作缩回一次一个，LIBERO-PRO 零样本成功率从 88.3% 掉到 78.3%。搬到四类真机后，它零样本成功率与云端 GPT-6 Astra 相当；同一项配对试验中，每个模型三次都全部完成，端到端还更快；两阶段训练共花 11,000 个 H100 GPU 小时。"
+          ],
+          "caveat": "最容易误读的是功劳归属。用同一套三维感知和动作打包，只在一个或两个模拟器里训练，四基准平均只有 67.3% 和 68.6%，比全量训练低 11.4 个百分点以上。可见 80.0% 里很大一部分来自多模拟器多样性，工具只是让冷启动能探索。"
+        },
+        "en": {
+          "title": "Trained in seven physically different simulators, this robot policy works zero-shot on four real robot setups",
+          "summary": "Starting from Qwen3.8-27B, Tsinghua University, Infinigence-AI, and collaborators trained a robot-use model across seven simulators, five physics engines, and ten robot embodiments, learning only from task success instead of demonstrations. It reaches 80.0% average success on four manipulation benchmarks and transfers zero-shot to four real robot platforms, matching cloud GPT-6 Astra.",
+          "lede": "Train only in one simulator and the robot learns fixed camera-and-table shortcuts; change the camera angle, gripper, or robot and the motion fails.",
+          "tags": [
+            "robot manipulation",
+            "zero-shot transfer",
+            "vision-language model"
+          ],
+          "analysis": [
+            "A robot reaches for a cup on the table. Move the camera a little, or swap in a different gripper, and the pixel-to-location shortcut it learned stops working. Tsinghua University, Infinigence-AI, and collaborators want a vision-language model to handle this kind of manipulation itself: first measure the object's 3D position through a camera, then call motion tools such as “move here” and “close the gripper.” Training spans seven simulators and ten robot embodiments, including single- and dual-arm setups, with no demonstration trajectories, only whether the task succeeded.",
+            "Early on, the model guessed where to move the arm from ordinary RGB images and often could not reach the object; adding a depth camera let it measure 3D coordinates first, which made cold-start exploration possible. It can also pack a sequence such as approach, grasp, and lift into one call of up to four actions, cutting inference turns. Episode durations differ by up to 20× across simulators, so slow simulators easily lose out during sampling; they give each simulator a quota and prioritize attempts that sometimes succeed and sometimes fail, since attempts with identical scores teach the learner little.",
+            "On four manipulation benchmarks, average success reaches 80.0%, 60.1 percentage points above the same base model. The clearest ablation on action packing shortens a call from up to four actions to one action; zero-shot LIBERO-PRO success falls from 88.3% to 78.3%. On four real robot setups, zero-shot success matches cloud GPT-6 Astra; in the same paired task, all three trials per model complete, and end-to-end execution is faster; two-stage training costs 11,000 H100 GPU-hours."
+          ],
+          "caveat": "The most likely misread is where the credit lies. With the same 3D perception and action packing, training on only one or two simulators yields 67.3% and 68.6% average on the four benchmarks, at least 11.4 points below full training. So much of the 80.0% comes from simulator diversity; the tools mainly make cold-start exploration possible."
+        }
+      },
+      "id": "2612.41437",
+      "original_title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+      "original_summary": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Yet scaling tasks within a single simulator still shares one physical model; training across simulators introduces variations in appearance, dynamics, and embodiment that complicate exploration and training, but can improve generalization. We introduce RUA-R1, a generalist RUA trained from Qwen3.8-27B via online RL alone across 13,890 scenarios spanning seven simulators, five physics engines, and ten robot embodiments. To support learning at this scale, RUA-Harness enables cross-embodiment exploration through 3D geometric perception, action chunking, and a shared coordinate frame; RUA-Infra balances asynchronous rollouts despite a 20x episode-duration skew; and DAGPO (Decoupled Asynchronous Group Policy Optimization) pairs asynchronous optimization with a progressive frontier curriculum. Our central finding is that simulator diversity changes how physical generalization scales with experience. At a fixed update budget, training on more simulators improves sample efficiency and transfer. As interaction scales, uniform training in fixed domains plateaus, whereas pairing broader simulator and task coverage with frontier sampling sustains gains across unseen perturbations, simulators, and embodiments. Across LIBERO, LIBERO-PRO, RoboLab-120, and RoboTwin 2.0, RUA-R1 reaches 80.0% average success (+60.1 percentage points over Qwen3.8-27B), achieving 89.0% on LIBERO and 88.3% on zero-shot LIBERO-PRO while preserving general multimodal, math, and coding capabilities. RUA-R1 transfers zero-shot to four single- and dual-arm physical robot platforms, matching GPT-6 Astra in paired trials with up to a 3.1x end-to-end speedup.",
+      "url": "https://arxiv.org/abs/2612.41437v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-24T18:58:11+00:00",
+      "authors": [
+        "Zhexuan Xu",
+        "Yuchen Yan",
+        "Zuojun Li",
+        "Ke Cheng",
+        "Changwei Peng",
+        "Hao Lin",
+        "Chunyang Zhu",
+        "Zhen Guo",
+        "Zhanpeng Huang",
+        "Ranwen Jia",
+        "Caizimu Shen",
+        "Jialin Zhang",
+        "Xu Fu",
+        "Lei Ke",
+        "Zhijun Chen",
+        "Yanghao Li",
+        "Wenhao Tang",
+        "Wenbo Li",
+        "Yinuo Chen",
+        "Qi Yao",
+        "Ke Yang",
+        "Weiyang Wang",
+        "Shengbang Liu",
+        "Yufan Chen",
+        "Haoyang Yu",
+        "Tianlin Li",
+        "Quanlu Zhang",
+        "Boxun Li",
+        "Feng Gao",
+        "Chao Yu",
+        "Yu Wang"
+      ],
+      "score": 7,
+      "depth": "deep",
+      "versioned_id": "2612.41437v1",
+      "figure": null,
+      "basis": "full_text",
+      "hook": "7模拟器5引擎10形态，零样本真机追平GPT-6 Astra，规模少见",
+      "code_url": "https://github.com/RLinf/RLinf/tree/reproduce/rua-r1",
+      "project_url": "https://rua-r1.github.io",
+      "pdf_url": "https://arxiv.org/pdf/2612.41437"
+    },
+    {
+      "title": "给冻结大模型加物理检查，长任务成功率 70.7%",
+      "summary": "在 BEHAVIOR-1K 全部 100 个任务 300 次尝试中，比同类通用机器人代理高 21 个百分点；去掉动作级物理检查，20 任务完成率从 75.0% 跌到 30.0%。",
+      "lede": "在 BEHAVIOR-1K 全部 100 个任务 300 次尝试中，比同类通用机器人代理高 21 个百分点；去掉动作级物理检查，20 任务完成率从 75.0% 跌到 30.0%。",
+      "tags": [
+        "机器人操作",
+        "物理检查",
+        "长任务"
+      ],
+      "analysis": [
+        "在 BEHAVIOR-1K 全部 100 个任务 300 次尝试中，比同类通用机器人代理高 21 个百分点；去掉动作级物理检查，20 任务完成率从 75.0% 跌到 30.0%。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "给冻结大模型加物理检查，长任务成功率 70.7%",
+          "summary": "在 BEHAVIOR-1K 全部 100 个任务 300 次尝试中，比同类通用机器人代理高 21 个百分点；去掉动作级物理检查，20 任务完成率从 75.0% 跌到 30.0%。",
+          "lede": "在 BEHAVIOR-1K 全部 100 个任务 300 次尝试中，比同类通用机器人代理高 21 个百分点；去掉动作级物理检查，20 任务完成率从 75.0% 跌到 30.0%。",
+          "tags": [
+            "机器人操作",
+            "物理检查",
+            "长任务"
+          ],
+          "analysis": [
+            "在 BEHAVIOR-1K 全部 100 个任务 300 次尝试中，比同类通用机器人代理高 21 个百分点；去掉动作级物理检查，20 任务完成率从 75.0% 跌到 30.0%。"
+          ]
+        },
+        "en": {
+          "title": "Frozen GPT-6.2 with physical checks reaches 70.7% on long-horizon tasks",
+          "summary": "Across 300 trials on all 100 BEHAVIOR-1K tasks, it beats similar generalist robot agents by 21 percentage points; removing action-level physical checks drops 20-task completion from 75.0% to 30.0%.",
+          "lede": "Across 300 trials on all 100 BEHAVIOR-1K tasks, it beats similar generalist robot agents by 21 percentage points; removing action-level physical checks drops 20-task completion from 75.0% to 30.0%.",
+          "tags": [
+            "robot manipulation",
+            "physical grounding",
+            "long-horizon"
+          ],
+          "analysis": [
+            "Across 300 trials on all 100 BEHAVIOR-1K tasks, it beats similar generalist robot agents by 21 percentage points; removing action-level physical checks drops 20-task completion from 75.0% to 30.0%."
+          ]
+        }
+      },
+      "id": "2612.41331",
+      "original_title": "GroundedRUA: Local Physical Grounding for Long-Horizon Robot-Use Agents",
+      "original_summary": "Long-horizon mobile manipulation requires sustaining physical progress across coupled actions. Existing robot-use agents close the loop over vision and controller status, but these signals alone fail to expose coupled feasibility, realized physical effects, or how local repairs disturb prior progress. Rather than perfecting every motion, reliable long-horizon robot use requires grounding this closed loop in physical execution so recovery targets the missing physical effect. We introduce GroundedRUA, which equips a frozen foundation model with lightweight, deterministic physical computation derived solely from onboard observations and local robot state, without policy training, privileged state, persistent world modeling, or scripted recovery. It integrates three composable capabilities: feasibility grounding verifies coupled reachability before acting, deviation diagnosis explains stalled motions and flags uncertain grasps after acting, and progress continuity safeguards stability and prior outcomes across steps. Driven by a single frozen GPT-6.2-Sol model across 300 BEHAVIOR-1K episodes spanning all 100 tasks, GroundedRUA achieves a 70.7% success rate and a 0.809 mean progress score, reaching 78.0% Pass@2 and 0.872 mean progress with a second independent rollout, while outperforming prior generalist robot-use agents by 21.0 percentage points at matched reasoning effort. Controlled ablations at matched inference cost show that removing action-level grounding and progress continuity drops 20-task completion from 75.0% to 30.0% while tripling stalled arm motions and triggering sustained navigation stalls, and the same local framework transfers directly to physical wheeled dual-arm robots.",
+      "url": "https://arxiv.org/abs/2612.41331v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-24T17:53:41+00:00",
+      "authors": [
+        "Yuanshuai Li",
+        "Yuping Yan",
+        "Yunqi Zhao",
+        "Jiaqi Cheng",
+        "Bingxun Guo",
+        "Yaochu Jin"
+      ],
+      "score": 6,
+      "depth": "brief",
+      "versioned_id": "2612.41331v1",
+      "figure": {
+        "path": "./data/2026-12-29/figures/2612.41331.webp",
+        "caption": "Figure S2: Execution safeguards and depth-bound filtering on hardware. (a) At the washer door, the arm reaches its target while the controller receipt reports 8.5 mm of base drift; the agent re-queries the door edge from the left wrist and head (cyan: valid depth; red: invalid depth) before revising its approach. (b) In a separate run inside the drum, the controller opens the gripper and skips a requested 108 mm retreat that would lower the hand, allowing the agent to exit via a waypoint. (c) Yellow circles mark sensor-valid depth samples excluded by the model-specified hand-to-object distance bound."
+      },
+      "basis": "summary",
+      "hook": "冻结GPT-6.2加物理校验，BEHAVIOR-1K 70.7%对30%，对比强",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.41331"
+    },
+    {
+      "title": "物理引擎按任务补模型，需新模型任务从 68% 降到 24%",
+      "summary": "团队在 75 个任务上逐步补物理模型，并用六个任务做 120 次真机试验，成功 99 次；每一步都记录，可追溯复现。",
+      "lede": "团队在 75 个任务上逐步补物理模型，并用六个任务做 120 次真机试验，成功 99 次；每一步都记录，可追溯复现。",
+      "tags": [
+        "物理仿真",
+        "真机迁移",
+        "任务模型"
+      ],
+      "analysis": [
+        "团队在 75 个任务上逐步补物理模型，并用六个任务做 120 次真机试验，成功 99 次；每一步都记录，可追溯复现。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "物理引擎按任务补模型，需新模型任务从 68% 降到 24%",
+          "summary": "团队在 75 个任务上逐步补物理模型，并用六个任务做 120 次真机试验，成功 99 次；每一步都记录，可追溯复现。",
+          "lede": "团队在 75 个任务上逐步补物理模型，并用六个任务做 120 次真机试验，成功 99 次；每一步都记录，可追溯复现。",
+          "tags": [
+            "物理仿真",
+            "真机迁移",
+            "任务模型"
+          ],
+          "analysis": [
+            "团队在 75 个任务上逐步补物理模型，并用六个任务做 120 次真机试验，成功 99 次；每一步都记录，可追溯复现。"
+          ]
+        },
+        "en": {
+          "title": "Physics engine adds task models, cutting tasks needing new ones from 68% to 24%",
+          "summary": "The team built task-specific physics models across 75 tasks and ran 120 held-out hardware trials on six tasks, succeeding 99 times; every step is recorded and reproducible.",
+          "lede": "The team built task-specific physics models across 75 tasks and ran 120 held-out hardware trials on six tasks, succeeding 99 times; every step is recorded and reproducible.",
+          "tags": [
+            "physics simulation",
+            "real-to-sim-to-real",
+            "task models"
+          ],
+          "analysis": [
+            "The team built task-specific physics models across 75 tasks and ran 120 held-out hardware trials on six tasks, succeeding 99 times; every step is recorded and reproducible."
+          ]
+        }
+      },
+      "id": "2612.40699",
+      "original_title": "LitchiCore: A Task-Oriented Physics Engine for Real-to-Sim-to-Real Robot Learning",
+      "original_summary": "Simulation is to physical AI what a coding environment is to software agents: the place where ideas are run, tested, and improved. Its value depends on whether what a robot learns in simulation still works on real hardware, and that depends on whether the simulator captures the physics and sensing each task relies on. We present LitchiCore, the engine and development harness behind the Litchi simulators, built on two ideas. First, physics is task-oriented: for each task, we identify the physical mechanisms it requires, reuse the solvers that already model them, and add only what is missing. Second, every model is grounded in a real-to-sim-to-real loop: human demonstrations and sensor recordings calibrate the scene, contact, and sensor models; policies trained in simulation are tested on hardware; and the gaps they expose guide the next round of modeling. LitchiHarness records each step, so every result can be traced and reproduced. As the solver library grew across 75 tasks, the share of tasks that needed a new solver fell from 68% to 24%, and policies trained in LitchiCore succeeded in 99 of 120 held-out hardware trials across six tasks. LitchiCore is an early foundation we are opening to the community, so the physics library can grow with every new task.",
+      "url": "https://arxiv.org/abs/2612.40699v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-24T09:59:30+00:00",
+      "authors": [
+        "Jiankun Zhong",
+        "Kexu Li",
+        "Tianyu Xin",
+        "Wanqi Zhong",
+        "Jiakang Jin",
+        "Fanghao Li",
+        "Chuyang Ye",
+        "Zhuoran Li",
+        "Chenfeng Fu",
+        "Haoxi Ran",
+        "Haozhe Lou",
+        "Jun-Hai Yong",
+        "Bin Wang",
+        "Yiming Li"
+      ],
+      "score": 6,
+      "depth": "brief",
+      "versioned_id": "2612.40699v1",
+      "figure": null,
+      "basis": "summary",
+      "hook": "75任务新求解器需求68%→24%，120次真机成功99，工程细节足",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.40699"
+    },
+    {
+      "title": "人形机器人靠接触学开冰箱取罐，有物体反馈时成功 98%",
+      "summary": "在 204 次成对试验里，踏板垃圾桶偏移 4 厘米，有物体反馈时把桶盖掀过 1 弧度；没反馈时只有 21.6%。在 Unitree G1 上做了开冰箱、取罐和扔纸。",
+      "lede": "在 204 次成对试验里，踏板垃圾桶偏移 4 厘米，有物体反馈时把桶盖掀过 1 弧度；没反馈时只有 21.6%。在 Unitree G1 上做了开冰箱、取罐和扔纸。",
+      "tags": [
+        "人形机器人",
+        "接触学习",
+        "真机演示"
+      ],
+      "analysis": [
+        "在 204 次成对试验里，踏板垃圾桶偏移 4 厘米，有物体反馈时把桶盖掀过 1 弧度；没反馈时只有 21.6%。在 Unitree G1 上做了开冰箱、取罐和扔纸。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "人形机器人靠接触学开冰箱取罐，有物体反馈时成功 98%",
+          "summary": "在 204 次成对试验里，踏板垃圾桶偏移 4 厘米，有物体反馈时把桶盖掀过 1 弧度；没反馈时只有 21.6%。在 Unitree G1 上做了开冰箱、取罐和扔纸。",
+          "lede": "在 204 次成对试验里，踏板垃圾桶偏移 4 厘米，有物体反馈时把桶盖掀过 1 弧度；没反馈时只有 21.6%。在 Unitree G1 上做了开冰箱、取罐和扔纸。",
+          "tags": [
+            "人形机器人",
+            "接触学习",
+            "真机演示"
+          ],
+          "analysis": [
+            "在 204 次成对试验里，踏板垃圾桶偏移 4 厘米，有物体反馈时把桶盖掀过 1 弧度；没反馈时只有 21.6%。在 Unitree G1 上做了开冰箱、取罐和扔纸。"
+          ]
+        },
+        "en": {
+          "title": "Humanoid learns fridge opening and can retrieval via contact, 98% with object feedback",
+          "summary": "In 204 paired trials with a pedal bin shifted 4 cm, object feedback let it lift the lid past one radian while no feedback reached only 21.6%; a Unitree G1 performed fridge opening, can retrieval and paper disposal.",
+          "lede": "In 204 paired trials with a pedal bin shifted 4 cm, object feedback let it lift the lid past one radian while no feedback reached only 21.6%; a Unitree G1 performed fridge opening, can retrieval and paper disposal.",
+          "tags": [
+            "humanoid robot",
+            "contact learning",
+            "real-robot demo"
+          ],
+          "analysis": [
+            "In 204 paired trials with a pedal bin shifted 4 cm, object feedback let it lift the lid past one radian while no feedback reached only 21.6%; a Unitree G1 performed fridge opening, can retrieval and paper disposal."
+          ]
+        }
+      },
+      "id": "2612.41243",
+      "original_title": "YanLing: Contact-Centric Humanoid Skill Learning from Language and Human Demonstrations",
+      "original_summary": "YanLing turns language requests and human demonstrations into whole-body humanoid skills. It represents each interaction through contacts between the robot and moving surfaces. These contacts guide dexterous retargeting, let a single demonstration support multiple approaches and layouts, and provide targets for object-conditioned control. Across 47 object types in GRAB, YanLing completes 84.5% of guided tabletop replays (153 of 181). On 400 layout requests, contact-aware search and trajectory refinement produce 325 motor demonstrations that pass independent free-base replay, 6.5 times the yield of direct command transfer. In 204 paired trials with a pedal bin displaced by 4 cm, the controller opens the lid beyond one radian in 98.0% of trials with object feedback and 21.6% without it. On a physical Unitree G1, we demonstrate coordinated reaching, grasping and stepping in refrigerator opening, can retrieval and paper disposal.",
+      "url": "https://arxiv.org/abs/2612.41243v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-24T16:47:01+00:00",
+      "authors": [
+        "Minghua Liu",
+        "Bingqing Zhao",
+        "Han Yu",
+        "Yuchen Huang",
+        "Yifan Wang",
+        "LingTak Chung",
+        "Jintao Xu",
+        "Xinzhou Wang"
+      ],
+      "score": 6,
+      "depth": "brief",
+      "versioned_id": "2612.41243v1",
+      "figure": {
+        "path": "./data/2026-12-29/figures/2612.41243.webp",
+        "caption": "Figure 1: Whole-body skill transfer in YanLing. Human video, simulation and a mirrored G1 recording show how hand and foot contacts work together in a paper disposal task."
+      },
+      "basis": "summary",
+      "hook": "Unitree G1真机开冰箱取罐，98%对21.6%，人形接触学习具体",
+      "code_url": "https://github.com/ForgeAI-Robotics/YanLing",
+      "project_url": "https://forgeai-robotics.github.io/YanLing/",
+      "pdf_url": "https://arxiv.org/pdf/2612.41243"
+    }
+  ]
+}

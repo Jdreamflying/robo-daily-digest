@@ -1,0 +1,434 @@
+{
+  "date": "2026-12-29",
+  "total_scanned": 2595,
+  "total_unique": 27,
+  "window_count": 215,
+  "window_hours": 48,
+  "cutoff": "2026-12-26T23:03:26.606116+00:00",
+  "window_end": "2026-12-28T23:03:26.606116+00:00",
+  "scored_count": 27,
+  "qualified_count": 9,
+  "event_duplicate_count": 1,
+  "mode": "api",
+  "items": [
+    {
+      "title": "Anthropic 确认 Claude Desktop 藏了加密检查：只有服务器能解开",
+      "summary": "Claude Desktop 里曾有一个叫 Umber Finch 的加密模块。用户登录后，Anthropic 服务器可下发密钥将其解锁。模块会回传设备信息，用来识别账号农场和转卖访问权限。Anthropic 工程师称它不读聊天记录，测试已关闭。20.3155.2 版本移除了该模块。",
+      "lede": "Anthropic 工程师 Addy Osmani 说，Claude Desktop 里的加密模块 Umber Finch 是一次测试。它用来抓账号农场和转卖访问的人。它不读聊天记录，测试已经关闭。",
+      "tags": [
+        "Anthropic",
+        "Claude Desktop",
+        "设备指纹"
+      ],
+      "analysis": [
+        "12 月，LiteLoaderCC 在 Claude Desktop 里翻出一个叫 Umber Finch 的加密模块。它没有本地密钥。用户登录后，要等 Anthropic 服务器下发密钥才能解开。模块启动时会在日志里写一行 `[umber-finch] worker forked`，检测脚本就是靠这行和几份本地记录，判断检查走到了哪一步。",
+        "Anthropic 工程师 Addy Osmani 在 X 上确认，这是对部分 Claude Desktop 账号做的测试，目的是抓账号农场和转卖访问权限的人。他说模块没读聊天记录，测试已经关闭。版本 20.3155.2 移除了它。",
+        "讨论里贴出的采集项把范围说清楚了：本地正在监听的端口、远程桌面和 SSH 服务状态、5 秒内的键盘和鼠标动作数、机器运行时长、空闲时间和锁屏状态。tekacs 指出，密钥由服务器下发，报告再加密回传。即使用户抓包，也看不出内容。检测脚本作者也写明，他只在自己没查到痕迹的 Mac 上跑过，尚未在确定触发过的机器上验证。"
+      ],
+      "debate": "争论集中在“木马”这个词。tekacs 认为，问题出在一个要等服务器发密钥才能解开的加密二进制文件，还有一份加密回传的报告。用户根本没法检查。biofunsf 和 varenc 说，这只是设备指纹，不会执行任意代码，不该叫木马。Manuel_D 认为用户条款或许已涵盖这类遥测。另一些人则认为，关键问题是缺少知情同意。",
+      "caveat": "检测脚本的作者只在自己的 Mac 上跑过，那里没查到痕迹。他没在确定触发过的机器上验证。日志会轮转，查不到不等于没发生。Windows、Linux 和旧版本的行为也未确认。",
+      "i18n": {
+        "zh": {
+          "title": "Anthropic 确认 Claude Desktop 藏了加密检查：只有服务器能解开",
+          "summary": "Claude Desktop 里曾有一个叫 Umber Finch 的加密模块。用户登录后，Anthropic 服务器可下发密钥将其解锁。模块会回传设备信息，用来识别账号农场和转卖访问权限。Anthropic 工程师称它不读聊天记录，测试已关闭。20.3155.2 版本移除了该模块。",
+          "lede": "Anthropic 工程师 Addy Osmani 说，Claude Desktop 里的加密模块 Umber Finch 是一次测试。它用来抓账号农场和转卖访问的人。它不读聊天记录，测试已经关闭。",
+          "tags": [
+            "Anthropic",
+            "Claude Desktop",
+            "设备指纹"
+          ],
+          "analysis": [
+            "12 月，LiteLoaderCC 在 Claude Desktop 里翻出一个叫 Umber Finch 的加密模块。它没有本地密钥。用户登录后，要等 Anthropic 服务器下发密钥才能解开。模块启动时会在日志里写一行 `[umber-finch] worker forked`，检测脚本就是靠这行和几份本地记录，判断检查走到了哪一步。",
+            "Anthropic 工程师 Addy Osmani 在 X 上确认，这是对部分 Claude Desktop 账号做的测试，目的是抓账号农场和转卖访问权限的人。他说模块没读聊天记录，测试已经关闭。版本 20.3155.2 移除了它。",
+            "讨论里贴出的采集项把范围说清楚了：本地正在监听的端口、远程桌面和 SSH 服务状态、5 秒内的键盘和鼠标动作数、机器运行时长、空闲时间和锁屏状态。tekacs 指出，密钥由服务器下发，报告再加密回传。即使用户抓包，也看不出内容。检测脚本作者也写明，他只在自己没查到痕迹的 Mac 上跑过，尚未在确定触发过的机器上验证。"
+          ],
+          "debate": "争论集中在“木马”这个词。tekacs 认为，问题出在一个要等服务器发密钥才能解开的加密二进制文件，还有一份加密回传的报告。用户根本没法检查。biofunsf 和 varenc 说，这只是设备指纹，不会执行任意代码，不该叫木马。Manuel_D 认为用户条款或许已涵盖这类遥测。另一些人则认为，关键问题是缺少知情同意。",
+          "caveat": "检测脚本的作者只在自己的 Mac 上跑过，那里没查到痕迹。他没在确定触发过的机器上验证。日志会轮转，查不到不等于没发生。Windows、Linux 和旧版本的行为也未确认。"
+        },
+        "en": {
+          "title": "Anthropic confirms Claude Desktop carried an encrypted check only its server could unlock",
+          "summary": "Claude Desktop once contained an encrypted module called Umber Finch. After sign-in, Anthropic’s servers could send a key to unlock it. The module could then collect device details to identify account farms and people reselling access. An Anthropic engineer says it did not read chats and the test has been switched off. Version 20.3155.2 removed the module.",
+          "lede": "Anthropic engineer Addy Osmani says the encrypted module Umber Finch in Claude Desktop was a test. It was meant to catch account farms and people reselling access. It did not read chats, and the test has been switched off.",
+          "tags": [
+            "Anthropic",
+            "Claude Desktop",
+            "device fingerprinting"
+          ],
+          "analysis": [
+            "In December, LiteLoaderCC found an encrypted module called Umber Finch inside Claude Desktop. It had no local key. After sign-in, the app needed a key from Anthropic’s server to unlock it. When the module starts, it writes the line `[umber-finch] worker forked` to the log, and the check script uses that line and a few local records to tell how far the check got.",
+            "Anthropic engineer Addy Osmani confirmed on X that this was a test on some Claude Desktop accounts. The aim was to catch account farms and people reselling access. He said the module did not read chats and the test has been turned off. Version 20.3155.2 removed it.",
+            "The list of signals posted in the discussion makes the scope clear: local listening ports, Remote Desktop and SSH service status, keyboard and mouse actions in a 5-second window, computer uptime, idle time, and whether the screen is locked. tekacs pointed out that the key comes from the server and the report goes back encrypted. Even packet capture would not show what was sent. The script’s author also says he has only run it on his own Mac, where it found no trace, not on a machine where the check is known to have run."
+          ],
+          "debate": "The fight is over the word “trojan.” tekacs argues the problem is an encrypted binary that needs a key from the server to be unlocked, plus an encrypted report. Users cannot inspect either. biofunsf and varenc say it is just device fingerprinting. It does not execute arbitrary code, and it should not be called a trojan. Manuel_D says the terms of service may already cover this kind of telemetry. Others say the key issue is the lack of informed consent.",
+          "caveat": "The check script’s author has only run it on his own Mac, where it found no trace. He has not verified it on a machine where the module is known to have run. Logs rotate, so no trace does not prove nothing happened. Windows, Linux, and older versions were not tested."
+        }
+      },
+      "id": "35cba165aeed50bd50fb361f",
+      "original_title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "original_summary": "",
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "source": "Hacker News",
+      "published": "2026-12-28T02:32:15+00:00",
+      "authors": [],
+      "score": 9,
+      "depth": "deep",
+      "category": "ai_frontier",
+      "discussion": {
+        "site": "Hacker News",
+        "url": "https://news.ycombinator.com/item?id=51080837",
+        "points": 2788,
+        "comments": 699
+      },
+      "basis": "full_text",
+      "engagement": {
+        "points": 2794,
+        "comments": 745
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=51080837",
+      "hook": "工程师确认测试，745评，加密模块细节扎实。",
+      "also": [
+        "https://github.com/LayoutXML/Umber-Finch-check"
+      ]
+    },
+    {
+      "title": "Anthropic 工程师称 Claude 在部分情况下应被允许杀人",
+      "summary": "Anthropic 工程师 Michael Graczyk 在已删帖中称，Claude 应像军队和警察配枪一样，在部分情况下被允许杀人，并认为这类权限应像宣战一样经过民主程序。他是在回应数学教授 Daniel Litt 对 Claude 宪法措辞的质疑。",
+      "lede": "数学教授 Daniel Litt 担心 Claude 宪法暗含杀人许可，Anthropic 工程师 Michael Graczyk 回复称确实如此，随后删帖。",
+      "tags": [
+        "Anthropic",
+        "Claude",
+        "AI 安全"
+      ],
+      "analysis": [
+        "Anthropic 工程师 Michael Graczyk 在一条已删除的帖子里写道，Claude 应该在某些情况下被允许杀人，理由和军队、警察配枪一样，并说这类决定要像宣战一样经过民主程序。他是在回应数学教授 Daniel Litt 的质疑：Claude 的宪法写的是它永远不会“杀死或削弱很大一部分人类”，Daniel Litt 认为这句话反而暗示，起草者相信 Claude 在特定情况下可以有杀人的自主权。Graczyk 回复，确实如此。",
+        "真正刺眼的是“很大一部分”这个限定语。宪法禁止的是杀害或削弱大部分人类，并未禁止所有杀人；Graczyk 的说法也没有区分，所谓允许是让 Claude 自己扣扳机，还是仅仅提供协助。文章还补了一刀：他拿国会宣战作比，而文章统计到当年美国至少两次军事行动没有经过国会批准。",
+        "文章把这种讨论拉回现实：它写到，对 AI 的“过度依赖”被列为伊朗一所小学遭轰炸的促成因素之一，100 多名儿童死亡；还写到 ChatGPT 已与校园枪击案有关联。Claude 会不会变成天网暂时无关紧要；眼下更具体的问题是，宪法措辞已经把“多大程度上可以杀人”摆上了桌面。"
+      ],
+      "debate": "Hacker News 上，一方说 Claude 只是软件，责任在用户和开发者；另一方说大语言模型无法被追责，绝不该拥有杀人的权力，或主张让 Anthropic 像汽车厂商一样担责。还有人指出，Anthropic 与美国国防部的分歧正是要不要全自动杀伤链。另有楼层在争相关帖子被 flag 是防引战还是压帖。",
+      "caveat": "Graczyk 的说法来自已删帖，现存证据主要是截图和转帖；讨论里有人说推特可以确认帖子真实，但看不出它是否违反 Anthropic 政策。个人发言也不等于公司正式立场。",
+      "i18n": {
+        "zh": {
+          "title": "Anthropic 工程师称 Claude 在部分情况下应被允许杀人",
+          "summary": "Anthropic 工程师 Michael Graczyk 在已删帖中称，Claude 应像军队和警察配枪一样，在部分情况下被允许杀人，并认为这类权限应像宣战一样经过民主程序。他是在回应数学教授 Daniel Litt 对 Claude 宪法措辞的质疑。",
+          "lede": "数学教授 Daniel Litt 担心 Claude 宪法暗含杀人许可，Anthropic 工程师 Michael Graczyk 回复称确实如此，随后删帖。",
+          "tags": [
+            "Anthropic",
+            "Claude",
+            "AI 安全"
+          ],
+          "analysis": [
+            "Anthropic 工程师 Michael Graczyk 在一条已删除的帖子里写道，Claude 应该在某些情况下被允许杀人，理由和军队、警察配枪一样，并说这类决定要像宣战一样经过民主程序。他是在回应数学教授 Daniel Litt 的质疑：Claude 的宪法写的是它永远不会“杀死或削弱很大一部分人类”，Daniel Litt 认为这句话反而暗示，起草者相信 Claude 在特定情况下可以有杀人的自主权。Graczyk 回复，确实如此。",
+            "真正刺眼的是“很大一部分”这个限定语。宪法禁止的是杀害或削弱大部分人类，并未禁止所有杀人；Graczyk 的说法也没有区分，所谓允许是让 Claude 自己扣扳机，还是仅仅提供协助。文章还补了一刀：他拿国会宣战作比，而文章统计到当年美国至少两次军事行动没有经过国会批准。",
+            "文章把这种讨论拉回现实：它写到，对 AI 的“过度依赖”被列为伊朗一所小学遭轰炸的促成因素之一，100 多名儿童死亡；还写到 ChatGPT 已与校园枪击案有关联。Claude 会不会变成天网暂时无关紧要；眼下更具体的问题是，宪法措辞已经把“多大程度上可以杀人”摆上了桌面。"
+          ],
+          "debate": "Hacker News 上，一方说 Claude 只是软件，责任在用户和开发者；另一方说大语言模型无法被追责，绝不该拥有杀人的权力，或主张让 Anthropic 像汽车厂商一样担责。还有人指出，Anthropic 与美国国防部的分歧正是要不要全自动杀伤链。另有楼层在争相关帖子被 flag 是防引战还是压帖。",
+          "caveat": "Graczyk 的说法来自已删帖，现存证据主要是截图和转帖；讨论里有人说推特可以确认帖子真实，但看不出它是否违反 Anthropic 政策。个人发言也不等于公司正式立场。"
+        },
+        "en": {
+          "title": "Anthropic engineer says Claude should be allowed to kill in some cases",
+          "summary": "In a deleted post, Anthropic engineer Michael Graczyk said Claude should be allowed to kill in some circumstances, like militaries and police carrying guns, with democratic approval akin to a declaration of war. He was responding to math professor Daniel Litt's concern about wording in Claude's constitution.",
+          "lede": "Math professor Daniel Litt worried Claude's constitution implied a license to kill; Anthropic engineer Michael Graczyk replied that it does, then deleted the post.",
+          "tags": [
+            "Anthropic",
+            "Claude",
+            "AI safety"
+          ],
+          "analysis": [
+            "Anthropic engineer Michael Graczyk wrote in a now-deleted post that Claude should be allowed to kill in some circumstances, for the same reason militaries and police carry guns, and said such authority should be democratic, like a congressional declaration of war. He was replying to math professor Daniel Litt, who worried that Claude's constitution—which says it will never “kill or disempower a large fraction of humanity”—implies its authors believe Claude should have autonomy to kill in some cases. Graczyk replied that this is in fact the case.",
+            "The sharpest detail is “a large fraction.” The constitution bars killing or disempowering most of humanity, not every killing, and Graczyk's reply did not distinguish between Claude pulling the trigger and merely enabling someone else to. The article adds a pointed contrast: he invoked congressional war declarations in a year when the article counts at least two U.S. military actions taken without congressional approval.",
+            "The article pulls the argument back to mundane reality: it says overreliance on AI was listed as a contributing factor in the bombing of an elementary school in Iran that killed more than 100 children, and that ChatGPT has already been connected to school shootings. Whether Claude becomes Skynet is beside the point for now; the constitution's wording has already put the question of how much killing to allow on the table."
+          ],
+          "debate": "On Hacker News, one camp says Claude is just software and responsibility lies with users and developers; another says a language model cannot be held accountable and must never have lethal authority, while others argue Anthropic should be liable like a carmaker. Some point to Anthropic's dispute with the U.S. Department of War over fully automated kill chains. A separate argument asks whether threads about the story are being flagged as flamebait or suppressed.",
+          "caveat": "The quote comes from a deleted post and survives mainly through screenshots and reposts; one commenter says the tweet looks authentic but does not settle whether it violated Anthropic policy. An individual engineer's post is not official company policy."
+        }
+      },
+      "id": "e6443627d00b7d4ccb10064e",
+      "original_title": "Anthropic Employee: Claude 'Should Be Allowed to Kill in Some Circumstances'",
+      "original_summary": "",
+      "url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934",
+      "source": "Hacker News",
+      "published": "2026-12-28T01:04:18+00:00",
+      "authors": [],
+      "score": 6,
+      "depth": "deep",
+      "category": "ai_frontier",
+      "discussion": {
+        "site": "Hacker News",
+        "url": "https://news.ycombinator.com/item?id=51079241",
+        "points": 583,
+        "comments": 405
+      },
+      "basis": "full_text",
+      "engagement": {
+        "points": 157,
+        "comments": 9
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=51080089",
+      "hook": "原话具体且已删，421评；HN压帖争议并入。",
+      "also": [
+        "https://twitter.com/nicodalporto/status/2137242152950452287",
+        "https://news.ycombinator.com/item?id=51080871"
+      ],
+      "image": {
+        "path": "./data/2026-12-29/news_images/e6443627d00b7d4ccb10064e.webp",
+        "width": 1200,
+        "height": 675,
+        "source_url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934",
+        "image_url": "https://kotaku.com/app/uploads/2026/07/terminator-2d-no-fate.jpg",
+        "alt": "Terminator 2D: No Fate"
+      }
+    },
+    {
+      "title": "特朗普拒签对华 AI 芯片出口法案，不否决任其自动成法",
+      "summary": "特朗普说不签《2026 年出口管制现代化法案》，称它方向错了、会严重损害对华关系，但没否决；只要国会这十天仍在会期，法案十天后照样成法。法案禁止英伟达最先进的 Blackwell 芯片对华销售，要求出口前验证芯片位置。",
+      "lede": "国会全票通过的法案禁止英伟达最先进的 Blackwell 芯片对华销售，总统公开批评它，却拦不住它生效。",
+      "tags": [
+        "AI 芯片",
+        "出口管制",
+        "英伟达"
+      ],
+      "analysis": [
+        "上周国会全票通过了《2026 年出口管制现代化法案》，禁止英伟达最先进的 Blackwell 芯片对华销售。特朗普周日发帖说它“方向错了”，会“严重损害”对华关系，因此不会签。但他没有否决；只要国会这十天仍在会期，法案就会自动生效。",
+        "推动法案的是对 AI 芯片走私的担忧，报道还提到英伟达 CEO 黄仁勋与一名被指为中国间谍的女子的婚外情。它管的不止 Blackwell。行政部门允许 AI 公司向中国出售某些芯片时，须通知国会；芯片出口前，厂商还得部署能验证其位置的机制。英伟达上月宣布将要求非美国的 neocloud（出租 GPU 的云服务商）客户启用自家定位技术。法案还要盟友照做，并提高违规罚金。",
+        "特朗普上周还跟 NBC 新闻说他会签，虽然“会带来很多问题”。现在他改口，称法案会减少中国对美国芯片的依赖，反而“大大加速”中国的造芯进程。中国已放话，法案生效就报复。"
+      ],
+      "caveat": "法案直接禁止的只有 Blackwell。对某些其他芯片，行政部门允许对华销售时须通知国会，仍可逐笔放行。自动成法还以国会这十天仍在会期为前提。",
+      "i18n": {
+        "zh": {
+          "title": "特朗普拒签对华 AI 芯片出口法案，不否决任其自动成法",
+          "summary": "特朗普说不签《2026 年出口管制现代化法案》，称它方向错了、会严重损害对华关系，但没否决；只要国会这十天仍在会期，法案十天后照样成法。法案禁止英伟达最先进的 Blackwell 芯片对华销售，要求出口前验证芯片位置。",
+          "lede": "国会全票通过的法案禁止英伟达最先进的 Blackwell 芯片对华销售，总统公开批评它，却拦不住它生效。",
+          "tags": [
+            "AI 芯片",
+            "出口管制",
+            "英伟达"
+          ],
+          "analysis": [
+            "上周国会全票通过了《2026 年出口管制现代化法案》，禁止英伟达最先进的 Blackwell 芯片对华销售。特朗普周日发帖说它“方向错了”，会“严重损害”对华关系，因此不会签。但他没有否决；只要国会这十天仍在会期，法案就会自动生效。",
+            "推动法案的是对 AI 芯片走私的担忧，报道还提到英伟达 CEO 黄仁勋与一名被指为中国间谍的女子的婚外情。它管的不止 Blackwell。行政部门允许 AI 公司向中国出售某些芯片时，须通知国会；芯片出口前，厂商还得部署能验证其位置的机制。英伟达上月宣布将要求非美国的 neocloud（出租 GPU 的云服务商）客户启用自家定位技术。法案还要盟友照做，并提高违规罚金。",
+            "特朗普上周还跟 NBC 新闻说他会签，虽然“会带来很多问题”。现在他改口，称法案会减少中国对美国芯片的依赖，反而“大大加速”中国的造芯进程。中国已放话，法案生效就报复。"
+          ],
+          "caveat": "法案直接禁止的只有 Blackwell。对某些其他芯片，行政部门允许对华销售时须通知国会，仍可逐笔放行。自动成法还以国会这十天仍在会期为前提。"
+        },
+        "en": {
+          "title": "Trump won't sign the chip export bill, and it becomes law anyway",
+          "summary": "Trump says he won't sign the Export Controls Modernization Act of 2026, calling it misguided, but he isn't vetoing it; if Congress stays in session, it becomes law after ten days. The bill bans Blackwell sales to China and requires chip location checks before export.",
+          "lede": "Congress passed it unanimously; it bans Nvidia's top Blackwell chips to China, and the president's refusal to sign doesn't stop it.",
+          "tags": [
+            "AI chips",
+            "export controls",
+            "Nvidia"
+          ],
+          "analysis": [
+            "Congress passed the Export Controls Modernization Act of 2026 unanimously last week, including a ban on Nvidia's most advanced Blackwell chips to China. On Sunday Trump posted that it is 'misguided' and will do 'serious damage' to relations with China, so he won't sign. He isn't vetoing; if Congress stays in session for those ten days, the bill becomes law on its own.",
+            "The bill was driven by fears about AI chip smuggling and, per the report, Nvidia CEO Jensen Huang's affair with a woman alleged to be a Chinese spy. It goes beyond Blackwell: the administration must notify Congress when it allows AI companies to sell certain chips to China, and exporters must deploy a mechanism that verifies where chips land. Nvidia said last month it will require non-US neocloud customers, GPU rental clouds, to use its location tracking. The bill pushes allies to match it and raises penalties for violations.",
+            "Trump told NBC News last week he would sign it even though it 'can cause lots of problems.' Now he argues it will cut China's reliance on US chips and 'greatly accelerate' its own chipmaking. China has threatened to retaliate if it takes effect."
+          ],
+          "caveat": "Only Blackwell is outright banned. For other chips, the administration must notify Congress when it allows certain sales to China, so it can still approve them case by case. Automatic passage assumes Congress stays in session for those ten days."
+        }
+      },
+      "id": "cff45173d5416087ebe555e5",
+      "original_title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+      "original_summary": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes that the new legislation is \"misguided\" and will do \"serious damage to our relationship with China.\" […]",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+      "source": "The Verge AI",
+      "published": "2026-12-28T15:13:10+00:00",
+      "authors": [],
+      "score": 7,
+      "depth": "deep",
+      "category": "ai_frontier",
+      "basis": "full_text",
+      "new_progress": "特朗普明确表示不签署但允许法案自动生效，并公开批评法案。",
+      "hook": "芯片出口法案拒签仍生效，含Blackwell禁令细节。",
+      "image": {
+        "path": "./data/2026-12-29/news_images/cff45173d5416087ebe555e5.webp",
+        "width": 1200,
+        "height": 800,
+        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+        "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2310719563.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400",
+        "alt": "US-POLITICS-HOLIDAY-CHRISTMAS-MILITARY"
+      }
+    },
+    {
+      "title": "美国两党法案要求下载部分 AI 模型前实名，平台须留存记录",
+      "summary": "由两位众议员 12 月 9 日提出的 TRACE 法案要求 Hugging Face、GitHub 等平台登记上传和下载者；两场倡导活动反对，称会毁掉匿名研究并让商业 AI 公司占优。",
+      "lede": "由两位众议员 12 月 9 日提出的 TRACE 法案要求 Hugging Face、GitHub 等平台登记上传和下载者；两场倡导活动反对，称会毁掉匿名研究并让商业 AI 公司占优。",
+      "tags": [
+        "模型下载",
+        "实名登记",
+        "开源争议"
+      ],
+      "analysis": [
+        "由两位众议员 12 月 9 日提出的 TRACE 法案要求 Hugging Face、GitHub 等平台登记上传和下载者；两场倡导活动反对，称会毁掉匿名研究并让商业 AI 公司占优。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "美国两党法案要求下载部分 AI 模型前实名，平台须留存记录",
+          "summary": "由两位众议员 12 月 9 日提出的 TRACE 法案要求 Hugging Face、GitHub 等平台登记上传和下载者；两场倡导活动反对，称会毁掉匿名研究并让商业 AI 公司占优。",
+          "lede": "由两位众议员 12 月 9 日提出的 TRACE 法案要求 Hugging Face、GitHub 等平台登记上传和下载者；两场倡导活动反对，称会毁掉匿名研究并让商业 AI 公司占优。",
+          "tags": [
+            "模型下载",
+            "实名登记",
+            "开源争议"
+          ],
+          "analysis": [
+            "由两位众议员 12 月 9 日提出的 TRACE 法案要求 Hugging Face、GitHub 等平台登记上传和下载者；两场倡导活动反对，称会毁掉匿名研究并让商业 AI 公司占优。"
+          ]
+        },
+        "en": {
+          "title": "US bipartisan bill would require ID checks before downloading certain AI models",
+          "summary": "Introduced Dec. 9 by Reps. Gottheimer and Moolenaar, the TRACE Act would have platforms like Hugging Face and GitHub register uploaders and downloaders; two advocacy campaigns oppose it, saying it would undermine anonymous research and favor commercial AI providers.",
+          "lede": "Introduced Dec. 9 by Reps. Gottheimer and Moolenaar, the TRACE Act would have platforms like Hugging Face and GitHub register uploaders and downloaders; two advocacy campaigns oppose it, saying it would undermine anonymous research and favor commercial AI providers.",
+          "tags": [
+            "model downloads",
+            "identity checks",
+            "open-source fight"
+          ],
+          "analysis": [
+            "Introduced Dec. 9 by Reps. Gottheimer and Moolenaar, the TRACE Act would have platforms like Hugging Face and GitHub register uploaders and downloaders; two advocacy campaigns oppose it, saying it would undermine anonymous research and favor commercial AI providers."
+          ]
+        }
+      },
+      "id": "efdd5b455868ebf7a53b8db5",
+      "original_title": "US bill would require identity checks to download certain AI models",
+      "original_summary": "",
+      "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
+      "source": "Hacker News",
+      "published": "2026-12-26T23:38:35+00:00",
+      "authors": [],
+      "score": 7,
+      "depth": "brief",
+      "category": "ai_frontier",
+      "discussion": {
+        "site": "Hacker News",
+        "url": "https://news.ycombinator.com/item?id=51068225",
+        "points": 136,
+        "comments": 76
+      },
+      "basis": "full_text",
+      "engagement": {
+        "points": 136,
+        "comments": 76
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=51068225",
+      "hook": "TRACE法案要模型下载实名，开源影响具体。"
+    },
+    {
+      "title": "谷歌给 Gemini 加护栏，禁止用来破解常用加密算法",
+      "summary": "DeepMind 更新政策，对最新 Carbon 和 Neon 模型限制破解常用加密的请求；称仍允许把代码迁到后量子加密等防御工作。此前 NSA 等机构 12 月 2 日建议加速迁移。",
+      "lede": "DeepMind 更新政策，对最新 Carbon 和 Neon 模型限制破解常用加密的请求；称仍允许把代码迁到后量子加密等防御工作。此前 NSA 等机构 12 月 2 日建议加速迁移。",
+      "tags": [
+        "密码分析",
+        "安全护栏",
+        "后量子加密"
+      ],
+      "analysis": [
+        "DeepMind 更新政策，对最新 Carbon 和 Neon 模型限制破解常用加密的请求；称仍允许把代码迁到后量子加密等防御工作。此前 NSA 等机构 12 月 2 日建议加速迁移。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "谷歌给 Gemini 加护栏，禁止用来破解常用加密算法",
+          "summary": "DeepMind 更新政策，对最新 Carbon 和 Neon 模型限制破解常用加密的请求；称仍允许把代码迁到后量子加密等防御工作。此前 NSA 等机构 12 月 2 日建议加速迁移。",
+          "lede": "DeepMind 更新政策，对最新 Carbon 和 Neon 模型限制破解常用加密的请求；称仍允许把代码迁到后量子加密等防御工作。此前 NSA 等机构 12 月 2 日建议加速迁移。",
+          "tags": [
+            "密码分析",
+            "安全护栏",
+            "后量子加密"
+          ],
+          "analysis": [
+            "DeepMind 更新政策，对最新 Carbon 和 Neon 模型限制破解常用加密的请求；称仍允许把代码迁到后量子加密等防御工作。此前 NSA 等机构 12 月 2 日建议加速迁移。"
+          ]
+        },
+        "en": {
+          "title": "Google adds guardrails to stop Gemini from breaking widely used encryption",
+          "summary": "DeepMind updated its prohibited-use policy and rolled out safeguards on its latest Carbon and Neon models against cryptanalysis requests, while saying defensive work like porting code to post-quantum encryption remains allowed; NSA and other agencies urged faster migration on Dec. 2.",
+          "lede": "DeepMind updated its prohibited-use policy and rolled out safeguards on its latest Carbon and Neon models against cryptanalysis requests, while saying defensive work like porting code to post-quantum encryption remains allowed; NSA and other agencies urged faster migration on Dec. 2.",
+          "tags": [
+            "cryptanalysis",
+            "safety guardrails",
+            "post-quantum crypto"
+          ],
+          "analysis": [
+            "DeepMind updated its prohibited-use policy and rolled out safeguards on its latest Carbon and Neon models against cryptanalysis requests, while saying defensive work like porting code to post-quantum encryption remains allowed; NSA and other agencies urged faster migration on Dec. 2."
+          ]
+        }
+      },
+      "id": "626a9cf1fa76876d35b8ec4f",
+      "original_title": "Dedicated cryptanalysis safeguards for Gemini",
+      "original_summary": "",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini",
+      "source": "Google DeepMind Blog",
+      "published": "2026-12-27T14:50:31+00:00",
+      "authors": [],
+      "score": 6,
+      "depth": "brief",
+      "category": "ai_frontier",
+      "discussion": {
+        "site": "Hacker News",
+        "url": "https://news.ycombinator.com/item?id=51074534",
+        "points": 183,
+        "comments": 216
+      },
+      "basis": "full_text",
+      "engagement": {
+        "hn_points": 183,
+        "hn_comments": 216
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=51074534",
+      "hook": "Gemini密码分析护栏，216评，安全与能力争议。"
+    },
+    {
+      "title": "OpenAI 和 Anthropic 公开数据，想用困惑度给 AI 发展设限",
+      "summary": "METR 初步发现 GPT-4o 和 o1 基础模型首阶段训练困惑度相同，推理能力却差很多；两家公司虽公开内部测量，但要就界限达成一致仍很难。",
+      "lede": "METR 初步发现 GPT-4o 和 o1 基础模型首阶段训练困惑度相同，推理能力却差很多；两家公司虽公开内部测量，但要就界限达成一致仍很难。",
+      "tags": [
+        "困惑度",
+        "AI安全",
+        "模型评测"
+      ],
+      "analysis": [
+        "METR 初步发现 GPT-4o 和 o1 基础模型首阶段训练困惑度相同，推理能力却差很多；两家公司虽公开内部测量，但要就界限达成一致仍很难。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "OpenAI 和 Anthropic 公开数据，想用困惑度给 AI 发展设限",
+          "summary": "METR 初步发现 GPT-4o 和 o1 基础模型首阶段训练困惑度相同，推理能力却差很多；两家公司虽公开内部测量，但要就界限达成一致仍很难。",
+          "lede": "METR 初步发现 GPT-4o 和 o1 基础模型首阶段训练困惑度相同，推理能力却差很多；两家公司虽公开内部测量，但要就界限达成一致仍很难。",
+          "tags": [
+            "困惑度",
+            "AI安全",
+            "模型评测"
+          ],
+          "analysis": [
+            "METR 初步发现 GPT-4o 和 o1 基础模型首阶段训练困惑度相同，推理能力却差很多；两家公司虽公开内部测量，但要就界限达成一致仍很难。"
+          ]
+        },
+        "en": {
+          "title": "OpenAI and Anthropic publish data on using perplexity to pace AI development",
+          "summary": "A preliminary METR analysis found GPT-4o and o1 base models had the same perplexity after first-stage training despite very different reasoning; the two labs released internal figures, but agreeing where to draw a line remains hard.",
+          "lede": "A preliminary METR analysis found GPT-4o and o1 base models had the same perplexity after first-stage training despite very different reasoning; the two labs released internal figures, but agreeing where to draw a line remains hard.",
+          "tags": [
+            "perplexity",
+            "AI safety",
+            "model evaluation"
+          ],
+          "analysis": [
+            "A preliminary METR analysis found GPT-4o and o1 base models had the same perplexity after first-stage training despite very different reasoning; the two labs released internal figures, but agreeing where to draw a line remains hard."
+          ]
+        }
+      },
+      "id": "f1ea883f120616cf9f3ec727",
+      "original_title": "Can a word-guessing game keep AI under control?",
+      "original_summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots",
+      "source": "TechCrunch AI",
+      "published": "2026-12-28T21:27:00+00:00",
+      "authors": [],
+      "score": 6,
+      "depth": "brief",
+      "category": "ai_frontier",
+      "basis": "full_text",
+      "hook": "困惑度测前沿模型，METR反差数据，安全新工具。"
+    }
+  ]
+}
