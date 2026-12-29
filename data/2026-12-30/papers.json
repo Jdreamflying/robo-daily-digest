@@ -1,0 +1,479 @@
+{
+  "date": "2026-12-30",
+  "total_scanned": 40,
+  "total_new": 40,
+  "total_unique": 44,
+  "paper_target_date": "2026-12-27",
+  "paper_source_date": "2026-12-25",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "trending_count": 4,
+  "scored_count": 44,
+  "qualified_count": 25,
+  "mode": "api",
+  "items": [
+    {
+      "title": "不改模型权重，只训练模型与机器人之间的软件层，让灵巧手任务成功率大幅上升",
+      "summary": "作者不改前沿模型权重，只训练模型与机器人之间的软件层：先让它从执行记录里总结通用抓取原则和工具，再为各任务补齐专门技能。固定同一个模型后，灵巧手仿真任务成功率大幅提高，而且能迁移到别的机器人和真机。",
+      "lede": "前沿模型能直接指挥夹爪，却很难协调多根手指。这篇论文追问，问题出在模型本身，还是出在模型和机器人之间的软件层。",
+      "tags": [
+        "灵巧操作",
+        "机器人控制",
+        "前沿模型"
+      ],
+      "analysis": [
+        "机械手把纸箱放进窄货架，放好后手可能没有空间松开并退出。这类任务要协调手腕和每根手指。Dongjae Jeon 是 KRAFTON AI 与延世大学的研究者，合作者来自 KAIST 和 Ludo Robotics。他们用仿真里的双臂机器人做灵巧手操作，追问卡点究竟在模型还是模型与机器人之间的软件层。",
+        "他们不改前沿模型 Astra 的权重，只训练这层软件。编程代理先反复看执行记录，总结跨任务的抓取原则和可复用工具。之后各任务并行长出各自的策略，汇成技能库。推理时，模型决定查哪条。拧冰箱铰链外侧螺栓时，头相机看着像顶住了，其实工具外壳卡在打开的冷冻室门边。后训练学到的技能让它用腕部相机从侧面看间隙：先缩回驱动工具，再把手柄稍微向内挪，工具就能绕过门够到螺栓。",
+        "在灵巧手仿真基准 DexBench 的泛化划分上，他们选了同一批没见过的场景做对照，覆盖 15 个任务、每个任务 20 个场景。同一个模型配最简软件层时平均成功率 44.7%，配上训练好的软件层后升到 76.3%。在 Franka 机械臂配灵巧手的真机上，他们只改与硬件相关的参数，不重新训练，两项任务的平均成功率从 40% 升到 70%。",
+        "对做机器人的人来说，卡点可能不在模型权重，而在模型调用机器人的接口和提示。同一套软件层还能跨机器人形态复用。局限是推理开销和延迟不小。仿真评测时甚至会暂停仿真等模型，离实时控制还有距离。"
+      ],
+      "caveat": "最容易被误读的是“模型变强了”：权重没动，涨分主要归功于软件层里的共享指令、工具和任务技能。另外，和动作模型的对比不在同一评估集：软件层数字只覆盖泛化划分里的一个子集，动作模型数字来自完整划分。",
+      "i18n": {
+        "zh": {
+          "title": "不改模型权重，只训练模型与机器人之间的软件层，让灵巧手任务成功率大幅上升",
+          "summary": "作者不改前沿模型权重，只训练模型与机器人之间的软件层：先让它从执行记录里总结通用抓取原则和工具，再为各任务补齐专门技能。固定同一个模型后，灵巧手仿真任务成功率大幅提高，而且能迁移到别的机器人和真机。",
+          "lede": "前沿模型能直接指挥夹爪，却很难协调多根手指。这篇论文追问，问题出在模型本身，还是出在模型和机器人之间的软件层。",
+          "tags": [
+            "灵巧操作",
+            "机器人控制",
+            "前沿模型"
+          ],
+          "analysis": [
+            "机械手把纸箱放进窄货架，放好后手可能没有空间松开并退出。这类任务要协调手腕和每根手指。Dongjae Jeon 是 KRAFTON AI 与延世大学的研究者，合作者来自 KAIST 和 Ludo Robotics。他们用仿真里的双臂机器人做灵巧手操作，追问卡点究竟在模型还是模型与机器人之间的软件层。",
+            "他们不改前沿模型 Astra 的权重，只训练这层软件。编程代理先反复看执行记录，总结跨任务的抓取原则和可复用工具。之后各任务并行长出各自的策略，汇成技能库。推理时，模型决定查哪条。拧冰箱铰链外侧螺栓时，头相机看着像顶住了，其实工具外壳卡在打开的冷冻室门边。后训练学到的技能让它用腕部相机从侧面看间隙：先缩回驱动工具，再把手柄稍微向内挪，工具就能绕过门够到螺栓。",
+            "在灵巧手仿真基准 DexBench 的泛化划分上，他们选了同一批没见过的场景做对照，覆盖 15 个任务、每个任务 20 个场景。同一个模型配最简软件层时平均成功率 44.7%，配上训练好的软件层后升到 76.3%。在 Franka 机械臂配灵巧手的真机上，他们只改与硬件相关的参数，不重新训练，两项任务的平均成功率从 40% 升到 70%。",
+            "对做机器人的人来说，卡点可能不在模型权重，而在模型调用机器人的接口和提示。同一套软件层还能跨机器人形态复用。局限是推理开销和延迟不小。仿真评测时甚至会暂停仿真等模型，离实时控制还有距离。"
+          ],
+          "caveat": "最容易被误读的是“模型变强了”：权重没动，涨分主要归功于软件层里的共享指令、工具和任务技能。另外，和动作模型的对比不在同一评估集：软件层数字只覆盖泛化划分里的一个子集，动作模型数字来自完整划分。"
+        },
+        "en": {
+          "title": "Training only the software layer between a frontier model and a robot makes dexterous manipulation tasks succeed much more often",
+          "summary": "The authors leave the frontier model frozen and train only the software layer that connects it to the robot. That layer first distills shared grasping principles and reusable tools from execution traces, then adds task-specific skills; with the same model, success on dexterous simulation tasks rises sharply and carries over to other robots and a real robot.",
+          "lede": "Frontier models can tell a parallel-jaw gripper what to do, but struggle when several fingers must coordinate. This paper asks whether the problem is the model or the software layer between model and robot.",
+          "tags": [
+            "dexterous manipulation",
+            "robot control",
+            "frontier models"
+          ],
+          "analysis": [
+            "A robot hand tries to set a carton on a narrow shelf, but once the box is in, the hand may have no room to release it and withdraw. Tasks like this require coordinating the wrist and every finger. Dongjae Jeon is a researcher at KRAFTON AI and Yonsei University, with coauthors at KAIST and Ludo Robotics. They use a simulated dual-arm robot with dexterous hands to ask whether the bottleneck is the frontier model itself or the software layer that connects the model to the robot.",
+            "They keep the frontier model Astra frozen and train only this layer. A coding agent first reviews execution traces across tasks and writes shared grasping rules and reusable tools. Then each task develops its own strategy in parallel, and those strategies are merged into a skill library. At inference, the model chooses which skill to consult. When fastening an outer bolt on a refrigerator hinge, the head camera makes the driver tip look seated, but the housing has caught on the open freezer door. The learned skill tells the model to inspect a side view from the wrist camera: back off, shift the handle inward, and the driver clears the door.",
+            "On the generalization split of the dexterous manipulation benchmark DexBench, they compare the same model with a minimal software layer on the same unseen-scene subset, covering 15 tasks and 20 scenes per task. Mean success rises from 44.7% to 76.3%. On a Franka arm with a dexterous hand, they change only hardware-dependent parameters and do not retrain; mean success across two tasks rises from 40% to 70%.",
+            "For robot builders, the result suggests the bottleneck may sit less in model weights than in the interface and prompts the model uses to command the robot. The same layer also transfers across robot embodiments. The catch is inference cost and latency. During simulation evaluation the simulator was paused while the model reasoned, so real-time control remains open."
+          ],
+          "caveat": "The most likely misreading is that the model itself got better: its weights never changed, and the gains come from shared instructions, tools, and task skills in the software layer. Also, the comparison with action models is not on the same evaluation set: the harness numbers cover a subset of the generalization split, while the published action-model numbers use the full split."
+        }
+      },
+      "id": "2612.42300",
+      "original_title": "DexHarness: Harness Learning for Dexterous Manipulation",
+      "original_summary": "Recent frontier models have demonstrated the ability to control robots directly without a dedicated action model. However, recent studies have reported limited success on dexterous manipulation tasks that require fine coordination of multiple fingers. In this work, we investigate whether harness learning can improve the dexterous manipulation capabilities of frontier models without updating their weights. Inspired by the training paradigm of foundation models, we introduce DexHarness, an agent harness trained in two stages to support a wide range of dexterous manipulation tasks. During pre-training, a coding agent analyzes execution traces across tasks to develop shared manipulation principles and reusable tools. During post-training, the agent independently develops task-specific strategies in parallel, which are then integrated into a shared skill library. Across all 15 DexBench tasks, DexHarness improves the mean success rate of GPT-6.3 Astra from 44.7% to 76.3%, substantially outperforming previously reported robot action models. These gains also carry over to an earlier version of Astra without further harness optimization. Furthermore, DexHarness transfers to different robot embodiments in both simulation and the real world, despite differences in kinematics, camera configurations, and the number of hands. Our results suggest that the two-stage training paradigm of foundation models extends to harness learning. We further show that, with a suitable harness, agentic direct control is effective even on challenging dexterous manipulation tasks. We publicly release our code on the DexHarness project page.",
+      "url": "https://arxiv.org/abs/2612.42300v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-25T17:37:37+00:00",
+      "authors": [
+        "Dongjae Jeon",
+        "Hyunseung Kim",
+        "Kangwook Lee"
+      ],
+      "score": 8,
+      "depth": "deep",
+      "versioned_id": "2612.42300v1",
+      "figure": {
+        "path": "./data/2026-12-30/figures/2612.42300.webp",
+        "caption": "Figure 14: Real-world trials with DexHarness. The robot places a box between two stacks (top) and inserts a star-shaped peg into the matching opening (bottom)."
+      },
+      "basis": "full_text",
+      "hook": "不改权重靠harness把灵巧手成功率44.7%拉到76.3%，数字硬且反直觉。",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.42300"
+    },
+    {
+      "title": "让机器人在仿真里自己写代码、修代码，零示范零云端直接上真机",
+      "summary": "他们让大模型在离线仿真里从零写控制代码，靠并行试验和自己留下的失败轨迹改代码，再把收敛的策略一字不改装到真机上。全程不用人类示范，部署时也不调用云端模型。",
+      "lede": "换任务就要重采数据，大模型挂在控制环里又慢又按次收费；这篇把探索全搬到离线仿真，真机只跑本地代码。",
+      "tags": [
+        "仿真到真机",
+        "机器人操作",
+        "代码策略自进化"
+      ],
+      "analysis": [
+        "Synthoid.ai 团队拿一台七自由度、带 RGB-D 相机的机械臂干活：把鸡蛋放进篮子凹槽、把瓶子摆正。麻烦是两笔账——换任务要重采几千条人类示范，而把大模型留在控制回路里又慢又按次收费。",
+        "解法是把探索搬到离线。先从真实工位拍摄重建出物理对得上的仿真场景，再设一道传感器防火墙：策略在仿真里也只拿到相机和关节读数，物体真值位姿和终止标志全封掉，观测还人为加噪。大模型随后在仿真里写控制代码，并行跑很多分支，失败就按轨迹查出的具体原因改代码，退化的分支剪掉。有条分支为了抓得更稳把落座容差放得过宽，物体在半空就被松手，成功率比上一代低十几个点，被剪了。收敛的代码一字不改搬到真机，机身上只加一层管关节限位和防摔的安全壳。",
+        "机器人操作基准 RoboTwin 2.0 上，它整体成功率 94.8%，官方榜第一，比用两千多条人类示范训出的模型高 3.9 个百分点，而它自己零示范。抓鸡蛋更直白：端到端视觉-动作模型成功率 0，它成功率 73.3%，且零破蛋。真机上目前只验证了能零改动部署。",
+        "对做机器人的人，最该看的可能是账单和消融：离线搜索一次只烧三位数美元的云算力，之后每次部署的云端开销为零；拿掉开放词汇分割模型，成功率立刻掉四十多个百分点，功劳有相当一部分在感知。"
+      ],
+      "caveat": "分数几乎都来自仿真。真机只是一台七自由度工位上的初步部署，没给出成规模的硬件成功率；而且在 RoboLab-120 纯语言任务上，它的成绩还低于调用云端大模型的 agent。",
+      "i18n": {
+        "zh": {
+          "title": "让机器人在仿真里自己写代码、修代码，零示范零云端直接上真机",
+          "summary": "他们让大模型在离线仿真里从零写控制代码，靠并行试验和自己留下的失败轨迹改代码，再把收敛的策略一字不改装到真机上。全程不用人类示范，部署时也不调用云端模型。",
+          "lede": "换任务就要重采数据，大模型挂在控制环里又慢又按次收费；这篇把探索全搬到离线仿真，真机只跑本地代码。",
+          "tags": [
+            "仿真到真机",
+            "机器人操作",
+            "代码策略自进化"
+          ],
+          "analysis": [
+            "Synthoid.ai 团队拿一台七自由度、带 RGB-D 相机的机械臂干活：把鸡蛋放进篮子凹槽、把瓶子摆正。麻烦是两笔账——换任务要重采几千条人类示范，而把大模型留在控制回路里又慢又按次收费。",
+            "解法是把探索搬到离线。先从真实工位拍摄重建出物理对得上的仿真场景，再设一道传感器防火墙：策略在仿真里也只拿到相机和关节读数，物体真值位姿和终止标志全封掉，观测还人为加噪。大模型随后在仿真里写控制代码，并行跑很多分支，失败就按轨迹查出的具体原因改代码，退化的分支剪掉。有条分支为了抓得更稳把落座容差放得过宽，物体在半空就被松手，成功率比上一代低十几个点，被剪了。收敛的代码一字不改搬到真机，机身上只加一层管关节限位和防摔的安全壳。",
+            "机器人操作基准 RoboTwin 2.0 上，它整体成功率 94.8%，官方榜第一，比用两千多条人类示范训出的模型高 3.9 个百分点，而它自己零示范。抓鸡蛋更直白：端到端视觉-动作模型成功率 0，它成功率 73.3%，且零破蛋。真机上目前只验证了能零改动部署。",
+            "对做机器人的人，最该看的可能是账单和消融：离线搜索一次只烧三位数美元的云算力，之后每次部署的云端开销为零；拿掉开放词汇分割模型，成功率立刻掉四十多个百分点，功劳有相当一部分在感知。"
+          ],
+          "caveat": "分数几乎都来自仿真。真机只是一台七自由度工位上的初步部署，没给出成规模的硬件成功率；而且在 RoboLab-120 纯语言任务上，它的成绩还低于调用云端大模型的 agent。"
+        },
+        "en": {
+          "title": "Robots write and debug their own control code in simulation, then run on real hardware with no demos and no cloud",
+          "summary": "A frontier model writes control code from scratch inside offline simulation, rewrites it based on its own failure traces, and the converged policy is copied to the physical arm without edits. No human demonstrations, and no cloud calls at deployment.",
+          "lede": "Changing a task means collecting fresh demonstrations, and keeping a frontier model in the control loop is slow and metered. This work moves all exploration offline into simulation and runs only local code on the robot.",
+          "tags": [
+            "sim-to-real",
+            "robot manipulation",
+            "self-evolving code policies"
+          ],
+          "analysis": [
+            "A team at Synthoid.ai put a seven-degree-of-freedom arm with an RGB-D camera to work on grasping: settling an egg into a basket slot, standing a bottle upright. The obstacle comes down to two bills — every new task wants a few thousand freshly collected human demonstrations, and leaving a frontier model inside the control loop is both slow and charged per call.",
+            "Their answer is to move the exploration offline. First they rebuild a physics-calibrated simulation from captures of the real workcell, then install a sensor firewall: even in simulation the policy only sees camera frames and joint readings, ground-truth object poses and termination flags are sealed off, and observations are deliberately noised. A frontier model then writes control code inside the simulator and fans out many branches; when one fails, its trace is traced to a concrete cause and the code is edited, while regressing branches get pruned. One branch, trying to grasp more firmly, relaxed the seating tolerance too far, so the object was released in mid-air and success fell by a dozen points against its parent — pruned. The converged code goes to the hardware unchanged, with only a thin safety shell on the robot that clamps joints and prevents drops.",
+            "On RoboTwin 2.0, a manipulation benchmark, the evolved policy reaches 94.8% overall, first on the official leaderboard, 3.9 points above a model trained on more than two thousand human demonstrations — with zero demonstrations of its own. The egg task is starker: an end-to-end vision-action model scores 0, while this one breaks no eggs and succeeds 73.3% of the time. On hardware, so far, they only show the policy deploys with zero edits.",
+            "For people building robots, the bill and the ablation may matter more than the score. One offline search run costs three figures of dollars in cloud compute, and deployment then carries no cloud cost at all. Remove the open-vocabulary segmentation model underneath and success drops more than forty points — a good share of the credit sits in perception rather than in the search."
+          ],
+          "caveat": "The scores are almost entirely from simulation. The hardware side is an initial deployment on one 7-DoF workcell with no large-scale success rate reported, and on RoboLab-120 pure-language tasks it still trails agents that call a cloud model."
+        }
+      },
+      "id": "2612.41881",
+      "original_title": "Scaling Physical Intelligence through Verifiable Experience",
+      "original_summary": "Deploying physical intelligence in the real world faces a practical dilemma. End-to-end policies demand massive demonstration data whenever tasks change, whereas running frontier models live in the control loop introduces latency and recurring API bills that are untenable for customers. We address both bottlenecks by front-loading frontier-model exploration into parallel simulation. By scaling verifiable experience offline, our system turns open-ended model reasoning into reliable local policies that run on-device with lightweight perception models, requiring zero cloud inference at deployment. To ensure this simulated experience transfers to the real world, we introduce a closed-loop Recursive Self-Improvement (RSI) pipeline. It first reconstructs physics-calibrated simulation scenes from real captures. Within these scenes, an agent evolves policies using only hardware-available sensors under injected noise, blocking privileged simulator shortcuts. Converged policies then deploy zero-shot onto physical hardware without rewrites. In turn, real-world rollouts form a closed experience loop that enables the agent to continuously self-improve the system. What generalizes in this paradigm is the self-improving loop itself, not a single universal policy: given any verifiable environment, the same RSI engine rapidly discovers high-performing controllers without demonstrations. It reaches 100.0% on LIBERO (87.7% on LIBERO-Plus, 87.6% on LIBERO-PRO 1.0, and 79.3% on Pro 2.0), 80.08% on NVIDIA RoboLab-120, 86.6% on RoboDojo, and 94.80% on RoboTwin 2.0, and extends directly beyond robotics to autonomous driving, scoring 95.84 PDMS on NAVSIM v1 and 56.98 Combined EPDMS on NAVSIM v2. In this report, we detail the complete RSI architecture, verification protocols, and empirical insights behind these evolved policies.",
+      "url": "https://arxiv.org/abs/2612.41881v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-25T07:31:37+00:00",
+      "authors": [
+        "Wei Chen",
+        "Ruihao Xiao",
+        "Rufeng Xiao",
+        "Zihan Yang",
+        "Aoxiang Gong",
+        "Boran Zhang",
+        "Jae Kyu Choi",
+        "Jiayu Wu",
+        "Jieqi Chen",
+        "Xinhai Sun"
+      ],
+      "score": 8,
+      "depth": "deep",
+      "versioned_id": "2612.41881v1",
+      "figure": {
+        "path": "./data/2026-12-30/figures/2612.41881.webp",
+        "caption": "Figure 2: Comparison of physical deployment paradigms. a, Offline preparation versus online runtime across end-to-end learning, direct cloud control, and our RSI pipeline (cloud-free at deployment). b, Deployment cost scaling and runtime operational profile."
+      },
+      "basis": "full_text",
+      "hook": "仿真自进化零样本上真机，LIBERO满分、RoboLab 80%，直击演示与云端成本痛点。",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.41881"
+    },
+    {
+      "title": "人形机器人连续跨杠七次：20 次真机试验全过，抓空都能自己救回",
+      "summary": "作者让带腿人形机器人只学人类跨杠动作里的躯干扭转和摆动节奏，放开手臂做不到的部分，再训练出只靠自身关节和姿态感觉的前进与重新抓杠策略。20 次真机试验都完成了连续七次换杠；抓空后也都能自己检测并重新抓住。",
+      "lede": "人形机器人抓着横杠往前荡，最难的是松手换杠的那一下。一旦没抓住，它能不能自己发现，再荡回去抓住？",
+      "tags": [
+        "人形机器人",
+        "臂行",
+        "抓取恢复"
+      ],
+      "analysis": [
+        "第一作者 Yuebo Tan 和同事让一台带腿的 Unitree G1 挂在一排平行横杠下，连续跨杠。后手松开后，它越过头顶直接抓前一根，不先和另一只手并到同一根。主要麻烦有两个。手臂相对体重太弱，单臂支撑容易撑不住；摆动留给抓杠的窗口又短。抓空后若照原计划松开另一只手，机器人就会掉下去。",
+        "他们先录一段人跨杠动作。逐关节算下来，单臂屈肘拉身体那段需要的力矩是机器人手臂上限的好几倍，照抄做不到。但躯干扭转能让肩膀更靠近下一根；少了它，伸直手也够不到。如果全程紧贴人类动作，手臂段就会和任务奖励冲突，有一组训练种子因此学不成。于是松手前完整跟踪参考动作，松手后大幅放松对胳膊的模仿，只留扭转和摆动节奏，让强化学习自己找直臂摆法。",
+        "训练把每次换杠拆成松手、前伸、抓杠几个阶段，分别给奖励。先教一个能看到杠位置和受力的仿真老师策略，再把它压成只靠关节角度、速度和躯干姿态的学生策略。抓空检测和重抓另行训练，失手时由它们接管。",
+        "真机上，20 次试验全部完成连续七次换杠。140 次换杠里有 129 次首抓成功。剩下 11 次抓空全部被机上检测发现并重新抓上，换杠随后继续。"
+      ],
+      "caveat": "只在一种横杠间距上验证，换杠时机靠预设节拍推进，并不看杠决定。肩膀力矩峰值也已逼近上限，长时间连续荡未必撑得住。",
+      "i18n": {
+        "zh": {
+          "title": "人形机器人连续跨杠七次：20 次真机试验全过，抓空都能自己救回",
+          "summary": "作者让带腿人形机器人只学人类跨杠动作里的躯干扭转和摆动节奏，放开手臂做不到的部分，再训练出只靠自身关节和姿态感觉的前进与重新抓杠策略。20 次真机试验都完成了连续七次换杠；抓空后也都能自己检测并重新抓住。",
+          "lede": "人形机器人抓着横杠往前荡，最难的是松手换杠的那一下。一旦没抓住，它能不能自己发现，再荡回去抓住？",
+          "tags": [
+            "人形机器人",
+            "臂行",
+            "抓取恢复"
+          ],
+          "analysis": [
+            "第一作者 Yuebo Tan 和同事让一台带腿的 Unitree G1 挂在一排平行横杠下，连续跨杠。后手松开后，它越过头顶直接抓前一根，不先和另一只手并到同一根。主要麻烦有两个。手臂相对体重太弱，单臂支撑容易撑不住；摆动留给抓杠的窗口又短。抓空后若照原计划松开另一只手，机器人就会掉下去。",
+            "他们先录一段人跨杠动作。逐关节算下来，单臂屈肘拉身体那段需要的力矩是机器人手臂上限的好几倍，照抄做不到。但躯干扭转能让肩膀更靠近下一根；少了它，伸直手也够不到。如果全程紧贴人类动作，手臂段就会和任务奖励冲突，有一组训练种子因此学不成。于是松手前完整跟踪参考动作，松手后大幅放松对胳膊的模仿，只留扭转和摆动节奏，让强化学习自己找直臂摆法。",
+            "训练把每次换杠拆成松手、前伸、抓杠几个阶段，分别给奖励。先教一个能看到杠位置和受力的仿真老师策略，再把它压成只靠关节角度、速度和躯干姿态的学生策略。抓空检测和重抓另行训练，失手时由它们接管。",
+            "真机上，20 次试验全部完成连续七次换杠。140 次换杠里有 129 次首抓成功。剩下 11 次抓空全部被机上检测发现并重新抓上，换杠随后继续。"
+          ],
+          "caveat": "只在一种横杠间距上验证，换杠时机靠预设节拍推进，并不看杠决定。肩膀力矩峰值也已逼近上限，长时间连续荡未必撑得住。"
+        },
+        "en": {
+          "title": "Humanoid robot does seven consecutive bar skips: all 20 hardware trials finish, and every missed grasp is self-recovered",
+          "summary": "The authors teach a legged humanoid to copy only the torso twist and swing rhythm of a human bar-skipping motion, relax the arm motion the robot cannot perform, and train forward and re-grasp policies that rely on onboard joint and posture sensing alone. All 20 hardware trials completed seven consecutive transfers, and every missed grasp was detected and recovered autonomously.",
+          "lede": "The hard part of bar-to-bar swinging is the moment of letting go; if a grasp misses, can the robot notice and swing back to catch the bar on its own?",
+          "tags": [
+            "humanoid robot",
+            "brachiation",
+            "grasp recovery"
+          ],
+          "analysis": [
+            "First author Yuebo Tan and colleagues hang a legged Unitree G1 under a row of parallel bars and have it skip continuously. The trailing hand releases, passes the leading hand and grabs the next bar directly, without first joining the other hand on its bar. There are two main difficulties. The arms are weak for the body weight, so one-arm support is easy to lose; a fast swing also leaves a short capture window. After a miss, following the original plan and releasing the support hand would drop the robot.",
+            "They start from one human motion-capture clip. Joint-by-joint analysis shows that the single-arm, bent-elbow pull would require several times the robot's arm torque limit, so it cannot be copied. Torso twist, however, brings the shoulder much closer to the next bar; without it, even a straight arm cannot reach. If they track the human motion throughout, the arm phase conflicts with the task reward and one training seed fails to converge. They therefore track the reference fully before release and largely relax arm imitation after release, keeping the twist and swing rhythm and letting reinforcement learning find a straight-arm swing.",
+            "Training divides each transfer into release, reach, and capture phases, each with its own reward. A simulation teacher policy that can see bar positions and contact loads is trained first, then compressed into a student that uses only joint angles, velocities, and torso motion. Grasp-outcome detection and re-grasping are trained separately and take over after a miss.",
+            "On hardware, all 20 trials completed seven consecutive transfers. Of 140 transfers, 129 captured the bar on the first attempt. The remaining 11 misses were all detected onboard and re-grasped, and the transfers then continued."
+          ],
+          "caveat": "The policy was validated at a single bar spacing, and transfer timing is driven by a preset internal clock rather than by looking at the bars. Shoulder torque also peaks close to the limit, so long runs may eventually saturate."
+        }
+      },
+      "id": "2612.41686",
+      "original_title": "Swinging Like Tarzan: Learning Coordinated Continuous Bar-Skipping Brachiation for Humanoids",
+      "original_summary": "Brachiation complements legged locomotion by letting humanoid robots cross obstructed ground using overhead supports. With limited arm strength and short contact-switching windows, however, coordinated long-span continuous brachiation and autonomous recovery from missed grasps remain challenging. We present a learning and control framework that lets a humanoid skip from bar to bar like Tarzan. Guided by dynamic and kinematic analyses of a human demonstration, phase-selective imitation keeps the torso twist and swing rhythm and relaxes the arm motion that exceeds the robot's capability. Phase-wise task rewards for release, reach, and capture train a whole-body residual teacher, which is distilled into a proprioceptive student. A grasp-outcome detector, decoupled from the motion policies, triggers a re-grasp policy after a miss so that the traversal continues. On hardware, all 20 trials completed seven consecutive transfers; 92.1% of 140 transfers captured the bar at the first attempt, all 11 misses were detected and re-grasped, and each reach spanned 0.7 m. To our knowledge, this is the first continuous bar-skipping brachiation with autonomous miss recovery on a humanoid.",
+      "url": "https://arxiv.org/abs/2612.41686v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-25T03:01:21+00:00",
+      "authors": [
+        "Yuebo Tan",
+        "Chuang Cheng",
+        "Yanze Yuan",
+        "Mingjie Sun",
+        "Yunfeng Mao",
+        "Chenghao Shi",
+        "Zhiwen Zeng",
+        "Jianjun Ma",
+        "Huimin Lu"
+      ],
+      "score": 8,
+      "depth": "deep",
+      "versioned_id": "2612.41686v1",
+      "figure": {
+        "path": "./data/2026-12-30/figures/2612.41686.webp",
+        "caption": "Fig. 3: Method overview. (a) Analysis and phase-selective imitation of one human demonstration. (b) Teacher–student learning of the forward policy with phase-wise task rewards. (c) Failure cases, which train the grasp-outcome detector and the re-grasp policy. (d) Deployment: the detector drives a state machine that switches between the two students. Solid arrows: training; dashed arrows: information flow at deployment."
+      },
+      "basis": "full_text",
+      "hook": "人形连续跨杠20次全成、11次失手全自主重抓，有失败恢复和硬数据。",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.41686"
+    },
+    {
+      "title": "大模型写程序当世界模型，数据少两个量级，CPU 就能跑",
+      "summary": "程序靠大模型写代码并自己从错误里改，在 RoboTwin 上只学约 1900 段操作，落点误差就低于用约 27000 段训练的同类模型。",
+      "lede": "程序靠大模型写代码并自己从错误里改，在 RoboTwin 上只学约 1900 段操作，落点误差就低于用约 27000 段训练的同类模型。",
+      "tags": [
+        "世界模型",
+        "机器人操作",
+        "程序生成"
+      ],
+      "analysis": [
+        "程序靠大模型写代码并自己从错误里改，在 RoboTwin 上只学约 1900 段操作，落点误差就低于用约 27000 段训练的同类模型。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "大模型写程序当世界模型，数据少两个量级，CPU 就能跑",
+          "summary": "程序靠大模型写代码并自己从错误里改，在 RoboTwin 上只学约 1900 段操作，落点误差就低于用约 27000 段训练的同类模型。",
+          "lede": "程序靠大模型写代码并自己从错误里改，在 RoboTwin 上只学约 1900 段操作，落点误差就低于用约 27000 段训练的同类模型。",
+          "tags": [
+            "世界模型",
+            "机器人操作",
+            "程序生成"
+          ],
+          "analysis": [
+            "程序靠大模型写代码并自己从错误里改，在 RoboTwin 上只学约 1900 段操作，落点误差就低于用约 27000 段训练的同类模型。"
+          ]
+        },
+        "en": {
+          "title": "An LLM writes a program as a world model, running on CPU with orders of magnitude less data",
+          "summary": "The program is written by an LLM and refined from its own errors; on RoboTwin it learns from about 1,900 episodes and beats a comparable model trained on about 27,000 episodes on moving-point error.",
+          "lede": "The program is written by an LLM and refined from its own errors; on RoboTwin it learns from about 1,900 episodes and beats a comparable model trained on about 27,000 episodes on moving-point error.",
+          "tags": [
+            "World Models",
+            "Robot Manipulation",
+            "Program Synthesis"
+          ],
+          "analysis": [
+            "The program is written by an LLM and refined from its own errors; on RoboTwin it learns from about 1,900 episodes and beats a comparable model trained on about 27,000 episodes on moving-point error."
+          ]
+        }
+      },
+      "id": "2612.41623",
+      "original_title": "3DProgramWorld: Learning Programmatic World Models for Dense 3D Dynamics",
+      "original_summary": "Predicting 3D point motion under robot actions is essential for anticipating and planning physical interactions. Neural world models learn these dynamics implicitly from large-scale interaction data, including physical and geometric relationships that are already known. We instead study programmatic world models: executable programs that map 3D observations and robot actions to future point positions. We propose 3DProgramWorld, to our knowledge, the first such framework for dense, action-conditioned 3D dynamics. A large language model (LLM) leverages its physical knowledge to write the program, including its own learning algorithm, which fits the program to thousands of recorded clips beyond the LLM's context. The program encodes physical and geometric rules and learns from data which objects move and how they move. The LLM refines the program by analyzing its errors and designing targeted physical experiments. On BEHAVIOR-1K, the program achieves a lower mean error than PointWorld, a neural world model trained on approximately two million trajectories, while learning from substantially less data and running on a CPU without an LLM or simulator. On RoboTwin, it achieves a lower moving-point error than UNITAS, a 3D world-action model trained on about 27,000 episodes, while learning from about 1,900 episodes. These results demonstrate that the physical knowledge of LLMs can be leveraged to construct 3D world models with substantially less interaction data.",
+      "url": "https://arxiv.org/abs/2612.41623v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-25T00:52:42+00:00",
+      "authors": [
+        "Ali Bahri",
+        "Hongliang Li",
+        "Mehrdad Noori",
+        "Mahdi Beitollahi",
+        "Sobhan Hemati",
+        "Mehdi Setayesh",
+        "Jie Chuai",
+        "Zhitang Chen"
+      ],
+      "score": 7,
+      "depth": "brief",
+      "versioned_id": "2612.41623v1",
+      "figure": {
+        "path": "./data/2026-12-30/figures/2612.41623.webp",
+        "caption": "Figure 2: 3DProgramWorld in five steps (Sections 3.1, 3.2, 3.3, 3.4 and 3.5). (1) The designer (LLM) generates the world model as an executable program with its own learning algorithm. (2) The lab executes the program in a sandbox, where learn fits it to the available data without exposing them to the designer’s context, and evaluates its performance through 5-fold cross-validation. (3) The designer uses feedback (illustrated by the ground-truth and predicted motion of one of the worst-performing clips), probe outputs, and its notebook to refine the program. (4) When a simulator is available, experiments provide outcomes of previously unrecorded action plans, each predicted by the program before its outcome is revealed. The illustrations show a recorded clip in which the robot lifts a drill (dark: recorded motion; light: final position) and a corresponding experiment in which the gripper opens and the drill falls (green). (5) After the final round, the best-performing program is frozen and evaluated independently on a CPU, without an LLM. The data illustrations show recorded clips, with moving parts highlighted in orange."
+      },
+      "basis": "summary",
+      "hook": "LLM写程序当世界模型，少两个量级数据胜神经模型，CPU可跑，思路新。",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.41623"
+    },
+    {
+      "title": "从第一视角视频联合预测手的触觉和几何，误差降 2 毫米",
+      "summary": "模型从连续第一视角画面预测双手接触和触觉响应，真实戴手套视频上关节误差降 2.0 毫米，编辑后的裸手视频上响应指标升 9.0 个百分点。",
+      "lede": "模型从连续第一视角画面预测双手接触和触觉响应，真实戴手套视频上关节误差降 2.0 毫米，编辑后的裸手视频上响应指标升 9.0 个百分点。",
+      "tags": [
+        "触觉感知",
+        "第一视角",
+        "手部操作"
+      ],
+      "analysis": [
+        "模型从连续第一视角画面预测双手接触和触觉响应，真实戴手套视频上关节误差降 2.0 毫米，编辑后的裸手视频上响应指标升 9.0 个百分点。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "从第一视角视频联合预测手的触觉和几何，误差降 2 毫米",
+          "summary": "模型从连续第一视角画面预测双手接触和触觉响应，真实戴手套视频上关节误差降 2.0 毫米，编辑后的裸手视频上响应指标升 9.0 个百分点。",
+          "lede": "模型从连续第一视角画面预测双手接触和触觉响应，真实戴手套视频上关节误差降 2.0 毫米，编辑后的裸手视频上响应指标升 9.0 个百分点。",
+          "tags": [
+            "触觉感知",
+            "第一视角",
+            "手部操作"
+          ],
+          "analysis": [
+            "模型从连续第一视角画面预测双手接触和触觉响应，真实戴手套视频上关节误差降 2.0 毫米，编辑后的裸手视频上响应指标升 9.0 个百分点。"
+          ]
+        },
+        "en": {
+          "title": "Jointly predicting hand touch and geometry from egocentric video, cutting joint error by 2 mm",
+          "summary": "The model predicts contact and tactile response for both hands from consecutive RGB frames; on real gloved video it reduces aligned joint error by 2.0 mm and raises a response metric by 9.0 percentage points on edited bare-hand video.",
+          "lede": "The model predicts contact and tactile response for both hands from consecutive RGB frames; on real gloved video it reduces aligned joint error by 2.0 mm and raises a response metric by 9.0 percentage points on edited bare-hand video.",
+          "tags": [
+            "Tactile Sensing",
+            "Egocentric Vision",
+            "Hand Manipulation"
+          ],
+          "analysis": [
+            "The model predicts contact and tactile response for both hands from consecutive RGB frames; on real gloved video it reduces aligned joint error by 2.0 mm and raises a response metric by 9.0 percentage points on edited bare-hand video."
+          ]
+        }
+      },
+      "id": "2612.37032",
+      "original_title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
+      "original_summary": "Human egocentric video captures dexterous manipulation at scale. Robots learning from it need supervision for hand-object approach, contact onset, and changes in tactile response during contact. Touch-AoE unifies this supervision using measured geometry and touch. We define the Ego Hand Interface (EHI) to represent hand pose, a surface interaction field (SIF), contact, and relative tactile response on a shared hand mesh. We introduce FeelFormer, a model that jointly predicts these fields for both hands from four consecutive RGB frames and camera intrinsics. We train it using hand poses, object motion capture, and tactile glove measurements synchronized with egocentric video. Our public evaluation spans 14 datasets. Bidirectional appearance pairing and regional contrastive learning reduce aligned joint error by 2.0 mm on real gloved video and raise response cIoU by 9.0 percentage points on edited bare-hand video. FeelFormer improves response vIoU over tactile specialists. Two high-precision systems provide geometry and touch for Touch-AoE GT. Qualitative examples on in-the-wild egocentric video show FeelFormer generalizing to novel objects in unseen scenes. We validate the transferability and scaling effects of FeelFormer Annotations for tactile forecasting on a physical dexterous hand. We publicly release FeelFormer, Touch-AoE GT, and FeelFormer Annotations.",
+      "url": "https://arxiv.org/abs/2612.37032v2",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-22T13:29:08+00:00",
+      "authors": [
+        "Yifan Yang",
+        "Yanlin Jin",
+        "Bowen Yang",
+        "Yunliang Wang",
+        "Zishuo Li",
+        "Zhaowen Zhou",
+        "Changtao Miao",
+        "Zhao Zhang",
+        "Qun Zhang",
+        "Yingtian Xu",
+        "Bo Zhang",
+        "Zhe Li",
+        "Kai Zhu"
+      ],
+      "score": 6,
+      "depth": "brief",
+      "versioned_id": "2612.37032v2",
+      "figure": {
+        "path": "./data/2026-12-30/figures/2612.37032.webp",
+        "caption": "Fig. 1: Overview of Touch-AoE. (A) We define the task of predicting the Ego Hand Interface (EHI). (B) FeelFormer estimates four fields from RGB and camera intrinsics. (C) Public data support training and testing. Two systems collect geometric and tactile ground truth for Touch-AoE GT, our independent evaluation set. (D) Bidirectional pairing shares labels across bare and gloved views. (E) FeelFormer Annotations cover 2,000 hours of egocentric video, approximately 500 hours per source. (F) We test whether these annotations make human video useful for dexterous robot learning. Ego pretraining improves both hand pose and tactile response prediction on a real dexterous hand."
+      },
+      "basis": "summary",
+      "attention": {
+        "hf_upvotes": 34,
+        "hf_comments": 2,
+        "github_stars": 21,
+        "github_url": "https://github.com/ant-research/touch-aoe"
+      },
+      "hook": "触觉+几何第一视角数据，14数据集开源，社区热度高且有量化提升。",
+      "org": "Ant Digital",
+      "code_url": "https://github.com/ant-research/Touch-AoE",
+      "project_url": "https://ant-research.github.io/Touch-AoE/",
+      "pdf_url": "https://arxiv.org/pdf/2612.37032"
+    },
+    {
+      "title": "代码代理先在仿真里试通再执行，真机放罐 30 次成 24 次",
+      "summary": "未见任务上，同一模型用仿真孪生视频平均成功 61.6%，用人类视频为 54.6%；策略不用新的人类视频也能换布局。",
+      "lede": "未见任务上，同一模型用仿真孪生视频平均成功 61.6%，用人类视频为 54.6%；策略不用新的人类视频也能换布局。",
+      "tags": [
+        "机器人操作",
+        "世界模型",
+        "代码代理"
+      ],
+      "analysis": [
+        "未见任务上，同一模型用仿真孪生视频平均成功 61.6%，用人类视频为 54.6%；策略不用新的人类视频也能换布局。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "代码代理先在仿真里试通再执行，真机放罐 30 次成 24 次",
+          "summary": "未见任务上，同一模型用仿真孪生视频平均成功 61.6%，用人类视频为 54.6%；策略不用新的人类视频也能换布局。",
+          "lede": "未见任务上，同一模型用仿真孪生视频平均成功 61.6%，用人类视频为 54.6%；策略不用新的人类视频也能换布局。",
+          "tags": [
+            "机器人操作",
+            "世界模型",
+            "代码代理"
+          ],
+          "analysis": [
+            "未见任务上，同一模型用仿真孪生视频平均成功 61.6%，用人类视频为 54.6%；策略不用新的人类视频也能换布局。"
+          ]
+        },
+        "en": {
+          "title": "A coding agent pre-tests in simulation, then the robot places a can in 24 of 30 real trials",
+          "summary": "On unseen tasks, the same model averages 61.6% success with simulation-twin videos versus 54.6% with human videos; the policy adapts to new layouts without new human videos.",
+          "lede": "On unseen tasks, the same model averages 61.6% success with simulation-twin videos versus 54.6% with human videos; the policy adapts to new layouts without new human videos.",
+          "tags": [
+            "Robot Manipulation",
+            "World Models",
+            "Coding Agents"
+          ],
+          "analysis": [
+            "On unseen tasks, the same model averages 61.6% success with simulation-twin videos versus 54.6% with human videos; the policy adapts to new layouts without new human videos."
+          ]
+        }
+      },
+      "id": "2612.42338",
+      "original_title": "Code2World2Action: Code-Guided World Action Models",
+      "original_summary": "World action models (WAMs) control robots by predicting a video of how a manipulation task will unfold and acting on this prediction. To generate this video, the model must infer a feasible sequence of robot motions from a language instruction. Errors in the predicted motion can then propagate to the robot's actions. Recent methods guide the prediction with a human video of the task, but the WAM must still adapt the shown motion to the robot's embodiment and current scene. We instead follow a Code2World2Action pipeline, in which a coding agent solves the task in code and in a simulated world before the robot acts. This brings test-time reasoning and physics-based verification to the WAM. Our method, Coding-WAM, builds a physics twin of the current scene from a single RGB-D image. The agent translates the instruction into a program and revises it in the twin until the simulated robot completes the task. We render the successful rollout from the robot's viewpoint as a twin video, which the WAM follows in closed loop using live observations. The twin video thus carries a plan tested in code to the WAM's learned control, so the same policy handles unseen tasks and layouts without new human videos. Across seven unseen RoboTwin 2.0 tasks, the same WAM achieves a mean success rate of 61.6% with twin videos and 54.6% with human videos when fine-tuned on the same robot episodes. On a real robot, Coding-WAM places a previously unseen can at the specified target in 24 of 30 trials across novel layouts.",
+      "url": "https://arxiv.org/abs/2612.42338v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-25T18:59:50+00:00",
+      "authors": [
+        "Wenrui Bao",
+        "Xinxin Liu",
+        "Bin Ren",
+        "Yunhao Ge",
+        "Yuzhang Shang"
+      ],
+      "score": 7,
+      "depth": "brief",
+      "versioned_id": "2612.42338v1",
+      "figure": {
+        "path": "./data/2026-12-30/figures/2612.42338.webp",
+        "caption": "Figure 2: Overview of Coding-WAM, shown on one evaluation episode (stacking three blocks). (1) Imagine. From the robot’s own sensor package, perception builds a twin of primitives; a coding agent writes a task program (abridged, gray notes are ours), which is executed in physics and accepted only when its coded checks pass, also under perturbed replays. The accepted rollout is rendered from the pose of the robot’s head camera. (2) Act. The twin video replaces the human demonstration video as the in-context reference of a world action model, which executes the task in closed loop. Training pairs come from replaying demonstrations in their own twins, without an agent. Green frames are twin renders and orange frames are robot camera images."
+      },
+      "basis": "summary",
+      "attention": {
+        "hf_upvotes": 5,
+        "hf_comments": 1,
+        "github_stars": 4,
+        "github_url": "https://github.com/bwr-hhh/coding-wam"
+      },
+      "hook": "代码代理先在物理孪生验证再执行，真机放罐24/30，闭环可复现。",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.42338"
+    }
+  ]
+}

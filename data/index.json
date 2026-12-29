@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-30",
+      "papers": {
+        "path": "./data/2026-12-30/papers.json",
+        "count": 6,
+        "total_scanned": 40,
+        "lead": "不改模型权重，只训练模型与机器人之间的软件层，让灵巧手任务成功率大幅上升"
+      },
+      "news": {
+        "path": "./data/2026-12-30/news.json",
+        "count": 6,
+        "total_scanned": 269,
+        "lead": "DeepSeek 内核工程师：我正训练模型，让自己早点失业"
+      },
+      "infographic": "./data/2026-12-30/infographic.png",
+      "infographic_en": "./data/2026-12-30/infographic.en.png"
+    },
+    {
       "date": "2026-12-29",
       "papers": {
         "path": "./data/2026-12-29/papers.json",

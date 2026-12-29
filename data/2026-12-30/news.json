@@ -1,0 +1,423 @@
+{
+  "date": "2026-12-30",
+  "total_scanned": 2639,
+  "total_unique": 37,
+  "window_count": 269,
+  "window_hours": 48,
+  "cutoff": "2026-12-27T23:02:42.910812+00:00",
+  "window_end": "2026-12-29T23:02:42.910812+00:00",
+  "scored_count": 37,
+  "qualified_count": 8,
+  "event_duplicate_count": 7,
+  "mode": "api",
+  "items": [
+    {
+      "title": "DeepSeek 内核工程师：我正训练模型，让自己早点失业",
+      "summary": "DeepSeek 内核工程师刘胜与说，上半年他把华为平台 Attention 内核利用率推到 98% 以上，下半年 AI 已接手设计。他选择留下，相信开源模型对普通人更好，承认递归自我改进会让人类退出开发。",
+      "lede": "DeepSeek 内核工程师刘胜与在年终总结里，讲了亲手写内核做到 98% 利用率、半年后 AI 接管设计实现的落差。",
+      "tags": [
+        "DeepSeek",
+        "开源模型",
+        "内核优化"
+      ],
+      "analysis": [
+        "刘胜与是 DeepSeek 做内核的工程师，北大未名超算队前队长，2025 年加入，负责 V4.1 的主要 Attention 内核。上半年他把华为平台 Attention 内核的张量单元利用率推到 98% 以上；这类内核是跑在加速卡上的注意力计算底层代码。下半年 AI 从外围任务一路做到内核设计，他转而审阅智能体轨迹、生成训练数据，教模型写内核。",
+        "他知道这等于亲手加速自己失业，用木屋被海水淹没作比。“大睡理论”劝人先睡一觉，等更强的模型出现；刘胜与的反驳是，今天没人干，那些模型可能根本不会来。他还认为递归自我改进（模型参与改进下一代模型）会把人类逐步移出开发流程：人留在环路里的地方，就是进化速度的瓶颈。",
+        "他留在 DeepSeek，因为这家公司的理想最接近他的愿望：模型变强后，普通人的生活质量能真的变好。他把希望放在开源模型上，警告闭源公司垄断最强能力可能带来《赛博朋克 2077》式的社会；他形容 Anthropic 拿到 AGI 不亚于希特勒先有原子弹。"
+      ],
+      "debate": "Hacker News 最高楼 Xunjin 认为开源模型必须成功，才能让普通人本地跑、少依赖大厂数据中心；0c3ca83 反驳说开源同样会造出反乌托邦，机器比人聪明后，人的劳动就不值钱。另一条线提醒，DeepSeek 会回避某些历史问题，开放权重不等于更好。",
+      "caveat": "英文长文由博主借助 AI 翻译，评论区已指出“人类黄金时代的错觉”被译成“几乎相信”，语气轻了一层；98% 利用率是刘本人自述，不是第三方测试。",
+      "i18n": {
+        "zh": {
+          "title": "DeepSeek 内核工程师：我正训练模型，让自己早点失业",
+          "summary": "DeepSeek 内核工程师刘胜与说，上半年他把华为平台 Attention 内核利用率推到 98% 以上，下半年 AI 已接手设计。他选择留下，相信开源模型对普通人更好，承认递归自我改进会让人类退出开发。",
+          "lede": "DeepSeek 内核工程师刘胜与在年终总结里，讲了亲手写内核做到 98% 利用率、半年后 AI 接管设计实现的落差。",
+          "tags": [
+            "DeepSeek",
+            "开源模型",
+            "内核优化"
+          ],
+          "analysis": [
+            "刘胜与是 DeepSeek 做内核的工程师，北大未名超算队前队长，2025 年加入，负责 V4.1 的主要 Attention 内核。上半年他把华为平台 Attention 内核的张量单元利用率推到 98% 以上；这类内核是跑在加速卡上的注意力计算底层代码。下半年 AI 从外围任务一路做到内核设计，他转而审阅智能体轨迹、生成训练数据，教模型写内核。",
+            "他知道这等于亲手加速自己失业，用木屋被海水淹没作比。“大睡理论”劝人先睡一觉，等更强的模型出现；刘胜与的反驳是，今天没人干，那些模型可能根本不会来。他还认为递归自我改进（模型参与改进下一代模型）会把人类逐步移出开发流程：人留在环路里的地方，就是进化速度的瓶颈。",
+            "他留在 DeepSeek，因为这家公司的理想最接近他的愿望：模型变强后，普通人的生活质量能真的变好。他把希望放在开源模型上，警告闭源公司垄断最强能力可能带来《赛博朋克 2077》式的社会；他形容 Anthropic 拿到 AGI 不亚于希特勒先有原子弹。"
+          ],
+          "debate": "Hacker News 最高楼 Xunjin 认为开源模型必须成功，才能让普通人本地跑、少依赖大厂数据中心；0c3ca83 反驳说开源同样会造出反乌托邦，机器比人聪明后，人的劳动就不值钱。另一条线提醒，DeepSeek 会回避某些历史问题，开放权重不等于更好。",
+          "caveat": "英文长文由博主借助 AI 翻译，评论区已指出“人类黄金时代的错觉”被译成“几乎相信”，语气轻了一层；98% 利用率是刘本人自述，不是第三方测试。"
+        },
+        "en": {
+          "title": "DeepSeek kernel engineer: I'm training the model that will make me obsolete",
+          "summary": "In a year-end reflection, DeepSeek kernel engineer Liu Shengyu says he pushed a Huawei-platform attention kernel past 98% utilization, then saw AI take over core kernel design. He stays at DeepSeek because he believes open models are better for ordinary people, while accepting that recursive self-improvement will remove humans from development.",
+          "lede": "DeepSeek kernel engineer Liu Shengyu describes going from hand-writing a kernel with 98% utilization to watching AI take over kernel design within half a year.",
+          "tags": [
+            "DeepSeek",
+            "open models",
+            "kernel optimization"
+          ],
+          "analysis": [
+            "Liu Shengyu is a DeepSeek kernel engineer, former captain of Peking University's Weiming supercomputing team, and joined in 2025 to deliver the main attention kernel for V4.1. In the first half of the year, he pushed the tensor-unit utilization of an attention kernel he wrote for Huawei hardware past 98%; such kernels are the low-level code that runs attention on accelerators. In the second half, AI moved from peripheral tasks into kernel design, so he now reviews agent trajectories, generates training data and teaches models to write kernels.",
+            "He knows this hastens his own obsolescence; he describes his cabin slipping under the sea. Against the “Big Sleep Theory”—better sleep and wait for a stronger model—he argues that if nobody does the work today, those models may never arrive. He also expects recursive self-improvement, with models helping improve their successors, to take humans out of development: wherever a human remains in the loop, that is the bottleneck.",
+            "He stays at DeepSeek because he says its ideals come closest to his hope that stronger AI will improve ordinary people's quality of life. He places that hope in open models and warns that closed companies monopolizing the most advanced systems could produce a Cyberpunk 2077-style society; he compares Anthropic getting AGI to Hitler getting the atomic bomb first."
+          ],
+          "debate": "The top Hacker News thread from Xunjin argues open models must succeed so ordinary people can run them locally and depend less on big data centers; 0c3ca83 counters that open models also lead to dystopia, because once machines outthink people, human labor loses value. Others note that DeepSeek will avoid certain historical questions, so open weights do not make it better.",
+          "caveat": "The English essay was translated by the blogger with AI help, and commenters flagged that “the illusion of a golden age” became “almost believe,” softening the line. The 98% utilization figure is Liu's own account, not an independent test."
+        }
+      },
+      "id": "098daeb30475237df4602884",
+      "original_title": "The Mind of a DeepSeek Engineer",
+      "original_summary": "",
+      "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+      "source": "Hacker News",
+      "published": "2026-12-28T19:51:59+00:00",
+      "authors": [],
+      "score": 7,
+      "depth": "deep",
+      "category": "ai_frontier",
+      "discussion": {
+        "site": "Hacker News",
+        "url": "https://news.ycombinator.com/item?id=51093131",
+        "points": 867,
+        "comments": 411
+      },
+      "basis": "full_text",
+      "engagement": {
+        "points": 867,
+        "comments": 414
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=51093131",
+      "hook": "DeepSeek内核工程师第一人称长文，867赞414评，内外争议细节足。",
+      "image": {
+        "path": "./data/2026-12-30/news_images/098daeb30475237df4602884.webp",
+        "width": 1200,
+        "height": 675,
+        "source_url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+        "image_url": "https://substackcdn.com/image/fetch/$s_!hnek!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9dcc0f43-e1dc-4c39-a4ba-023c3bf7cc59_1354x676.png",
+        "alt": ""
+      }
+    },
+    {
+      "title": "Meta 首席 AI 官私下说人类愚蠢，称 AI 做生意更强",
+      "summary": "《纽约时报》拿到一段录音。录音里，Meta 首席 AI 官 Alexandr Wang 在一场非公开活动上说，人类很蠢，AI 做生意会更强，还称 Llama 4 是烂模型。Wang 回应称言论被断章取义并道歉。活动主办方说，这是刻意安排的假设性讨论。",
+      "lede": "Meta 首席 AI 官 Alexandr Wang 在一场非公开活动上的录音被《纽约时报》拿到，他称人类很蠢，AI 做生意会更强。",
+      "tags": [
+        "Meta",
+        "Alexandr Wang",
+        "AI 风险"
+      ],
+      "analysis": [
+        "录音里，Wang 对着一屋子创业公司创始人说：“我们真是蠢货。人类太蠢了，AI 肯定比人类更会做生意。”他还把 Meta 此前的 AI 工作称为“烂摊子”，说去年的 Llama 4 是个“烂模型”。这场活动由风投公司 Greenoaks 举办，持续 45 分钟。风投家 Neil Mehta 说，是他让 Wang 去探讨那些让人不舒服的 AI 未来情景。",
+        "Wang 29 岁。去年 Meta 以 140 亿美元入股他的数据标注公司 Scale AI，他随后出任 Meta 首席 AI 官。录音里他说，自己加入 Meta，是因为要么参与人类历史上最重要的事件，要么等几家 AI 巨头慢慢掏空人类社会和经济后，自己只剩一副枯骨。这个说法和 Meta 首席执行官扎克伯格公开描绘的“人人都有创业工具”相距很远。",
+        "Wang 随后回应。他发声明说，那些话是为了辩论、刻意探讨挑衅性情景，“明显被断章取义”。他后来在推文里道歉，称自己的话“完全愚蠢且错误，责任在我”，也承认人们可能把这些话当成对他和 AI 最坏看法的佐证。他在回答观众提问时还说，AI 会取代人类工作，但政府可以把新增财富重新分配。"
+      ],
+      "caveat": "公开可见的只有《纽约时报》摘出的片段，45 分钟谈话没有完整呈现；“断章取义”和“刻意设问”都来自当事人。",
+      "i18n": {
+        "zh": {
+          "title": "Meta 首席 AI 官私下说人类愚蠢，称 AI 做生意更强",
+          "summary": "《纽约时报》拿到一段录音。录音里，Meta 首席 AI 官 Alexandr Wang 在一场非公开活动上说，人类很蠢，AI 做生意会更强，还称 Llama 4 是烂模型。Wang 回应称言论被断章取义并道歉。活动主办方说，这是刻意安排的假设性讨论。",
+          "lede": "Meta 首席 AI 官 Alexandr Wang 在一场非公开活动上的录音被《纽约时报》拿到，他称人类很蠢，AI 做生意会更强。",
+          "tags": [
+            "Meta",
+            "Alexandr Wang",
+            "AI 风险"
+          ],
+          "analysis": [
+            "录音里，Wang 对着一屋子创业公司创始人说：“我们真是蠢货。人类太蠢了，AI 肯定比人类更会做生意。”他还把 Meta 此前的 AI 工作称为“烂摊子”，说去年的 Llama 4 是个“烂模型”。这场活动由风投公司 Greenoaks 举办，持续 45 分钟。风投家 Neil Mehta 说，是他让 Wang 去探讨那些让人不舒服的 AI 未来情景。",
+            "Wang 29 岁。去年 Meta 以 140 亿美元入股他的数据标注公司 Scale AI，他随后出任 Meta 首席 AI 官。录音里他说，自己加入 Meta，是因为要么参与人类历史上最重要的事件，要么等几家 AI 巨头慢慢掏空人类社会和经济后，自己只剩一副枯骨。这个说法和 Meta 首席执行官扎克伯格公开描绘的“人人都有创业工具”相距很远。",
+            "Wang 随后回应。他发声明说，那些话是为了辩论、刻意探讨挑衅性情景，“明显被断章取义”。他后来在推文里道歉，称自己的话“完全愚蠢且错误，责任在我”，也承认人们可能把这些话当成对他和 AI 最坏看法的佐证。他在回答观众提问时还说，AI 会取代人类工作，但政府可以把新增财富重新分配。"
+          ],
+          "caveat": "公开可见的只有《纽约时报》摘出的片段，45 分钟谈话没有完整呈现；“断章取义”和“刻意设问”都来自当事人。"
+        },
+        "en": {
+          "title": "Meta’s AI chief called humans stupid and said AI will outdo them at business",
+          "summary": "The New York Times obtained a recording. In it, Meta Chief AI Officer Alexandr Wang tells a private event that humans are stupid, that AI will be better at building businesses, and that Llama 4 is a bad model. Wang said the remarks were taken out of context and apologized. The event’s host said it was a deliberately arranged hypothetical discussion.",
+          "lede": "Meta Chief AI Officer Alexandr Wang was recorded at a private event saying humans are stupid and that AI will be better at building businesses, according to The New York Times.",
+          "tags": [
+            "Meta",
+            "Alexandr Wang",
+            "AI risk"
+          ],
+          "analysis": [
+            "In the recording, Wang tells a room of startup founders, “We’re such retards. Humans are so stupid. AI is definitely going to be better at building businesses than humans.” He also calls Meta’s earlier AI work a “shit show” and last year’s Llama 4 a “bad model.” The event was hosted by venture firm Greenoaks and lasted 45 minutes. Venture capitalist Neil Mehta said he challenged Wang to explore uncomfortable scenarios about AI’s future.",
+            "Wang is 29. Meta put $14 billion into his data-labeling startup Scale AI last year, and he became Meta’s chief AI officer. In the recording, he says he joined because his choice was either to take part in the most important event in humanity’s history or to be left “as a skeleton, as a dry bone” after a few giant AI labs hollowed out human society and the economy. That is a far cry from Meta CEO Mark Zuckerberg’s public pitch that AI will give everyone tools to start businesses.",
+            "Wang responded. In a statement, he said the remarks were made “in the spirit of debate” to explore provocative scenarios and were “clearly taken out of context.” He later apologized on X, calling his language “totally dumb and wrong” and saying “that’s on me.” He acknowledged that people might see the statements as confirming their worst opinions of him and AI. In answering audience questions, he also said AI would replace human workers but governments could redistribute the wealth created."
+          ],
+          "caveat": "Only excerpts published by The Times are public, not the full 45-minute talk; “out of context” and “deliberate hypothetical” are both participants’ claims."
+        }
+      },
+      "id": "1e753c59111cefed5683a344",
+      "original_title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+      "original_summary": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point, reports The New York Times. In a recording obtained by the paper, he said, \"We're such retards. Humans are so […]",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+      "source": "The Verge AI",
+      "published": "2026-12-29T22:44:41+00:00",
+      "authors": [],
+      "score": 7,
+      "depth": "deep",
+      "category": "ai_frontier",
+      "basis": "full_text",
+      "hook": "Meta AI负责人私下称人类愚蠢有录音报道，当事人回应，传播性强。",
+      "image": {
+        "path": "./data/2026-12-30/news_images/1e753c59111cefed5683a344.webp",
+        "width": 1189,
+        "height": 800,
+        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+        "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2279132351.jpg?quality=90&strip=all&crop=0.012500000000003%2C0%2C99.975%2C100&w=2400",
+        "alt": "Bloomberg Tech Conference"
+      }
+    },
+    {
+      "title": "何小鹏说三四年后机器人比卖车赚钱，IRON 明年 1 月量产",
+      "summary": "何小鹏在接受 TechCrunch 采访时称，人形机器人会是小鹏的第三增长曲线，三四年内利润超过汽车业务。IRON 计划 2027 年 1 月量产，先面向门店、药房、博物馆等商用场景，2027 年一季度上线 30 到 40 种语言的交互。",
+      "lede": "小鹏 CEO 何小鹏对 TechCrunch 说，人形机器人业务三四年内利润要超过汽车；IRON 定在 2027 年 1 月量产，先卖给企业。",
+      "tags": [
+        "人形机器人",
+        "小鹏",
+        "量产"
+      ],
+      "analysis": [
+        "何小鹏对 TechCrunch 说，小鹏的人形机器人业务三四年内利润会超过卖车这门主业。IRON 计划在 2027 年 1 月量产，先卖给企业客户，在服装店、药房和博物馆里迎宾、导购、答疑。他自己也承认，做机器人没那么容易：汽车量产八周后就可以开始交付，机器人做不到。",
+        "底气是自动驾驶攒下的家底。按他的说法，汽车技术里有 75% 能直接用到人形机器人上，导航、避障、AI 算力都在里面，两边共用视觉-语言-动作模型和算力，训练数据则各用各的。小鹏自研的 AI 芯片也按汽车和机器人两边的需求一起设计。他认为未来几年会反过来，机器人技术回流到汽车上。",
+        "他把机器人叫第三增长曲线，汽车仍是主业，之后才是出海。上个月海外经销商到广州总部看过机器人，公司同时在跑各市场的监管和认证，目标是 2027 年一季度支持 30 到 40 种语言，断网也能对话。他给宇树、智元、特斯拉划出的区别是：小鹏把 AI、数据、硬件、软件都攥在自己手里，这条路对不对，得等 2027 年之后才知道。"
+      ],
+      "caveat": "两个关键数字都出自何小鹏本人口中：75% 的汽车技术复用率，以及三四年利润超车。机器人单台的收入和成本没有拆开，订单量也没公布。",
+      "i18n": {
+        "zh": {
+          "title": "何小鹏说三四年后机器人比卖车赚钱，IRON 明年 1 月量产",
+          "summary": "何小鹏在接受 TechCrunch 采访时称，人形机器人会是小鹏的第三增长曲线，三四年内利润超过汽车业务。IRON 计划 2027 年 1 月量产，先面向门店、药房、博物馆等商用场景，2027 年一季度上线 30 到 40 种语言的交互。",
+          "lede": "小鹏 CEO 何小鹏对 TechCrunch 说，人形机器人业务三四年内利润要超过汽车；IRON 定在 2027 年 1 月量产，先卖给企业。",
+          "tags": [
+            "人形机器人",
+            "小鹏",
+            "量产"
+          ],
+          "analysis": [
+            "何小鹏对 TechCrunch 说，小鹏的人形机器人业务三四年内利润会超过卖车这门主业。IRON 计划在 2027 年 1 月量产，先卖给企业客户，在服装店、药房和博物馆里迎宾、导购、答疑。他自己也承认，做机器人没那么容易：汽车量产八周后就可以开始交付，机器人做不到。",
+            "底气是自动驾驶攒下的家底。按他的说法，汽车技术里有 75% 能直接用到人形机器人上，导航、避障、AI 算力都在里面，两边共用视觉-语言-动作模型和算力，训练数据则各用各的。小鹏自研的 AI 芯片也按汽车和机器人两边的需求一起设计。他认为未来几年会反过来，机器人技术回流到汽车上。",
+            "他把机器人叫第三增长曲线，汽车仍是主业，之后才是出海。上个月海外经销商到广州总部看过机器人，公司同时在跑各市场的监管和认证，目标是 2027 年一季度支持 30 到 40 种语言，断网也能对话。他给宇树、智元、特斯拉划出的区别是：小鹏把 AI、数据、硬件、软件都攥在自己手里，这条路对不对，得等 2027 年之后才知道。"
+          ],
+          "caveat": "两个关键数字都出自何小鹏本人口中：75% 的汽车技术复用率，以及三四年利润超车。机器人单台的收入和成本没有拆开，订单量也没公布。"
+        },
+        "en": {
+          "title": "XPeng's He Xiaopeng says humanoid robots will out-earn cars in three to four years",
+          "summary": "He Xiaopeng says humanoid robots will be XPeng's third growth driver and will out-earn its auto business within three to four years. IRON is slated for mass production in January 2027, aimed first at commercial buyers such as stores, pharmacies and museums, with 30 to 40 language support by Q1 2027.",
+          "lede": "XPeng CEO He Xiaopeng told TechCrunch its humanoid robot business will beat the car business on profit within four years, with IRON mass production set for January 2027.",
+          "tags": [
+            "humanoid robots",
+            "XPeng",
+            "mass production"
+          ],
+          "analysis": [
+            "He Xiaopeng told TechCrunch that XPeng's humanoid robot business will generate more profit than its cars within three to four years. IRON is due to enter mass production in January 2027 and will go to business customers first, greeting visitors and helping shoppers in clothing stores, pharmacies and museums. He also flagged the catch himself: cars can start shipping as soon as eight weeks after mass production begins, and robots can't.",
+            "The confidence rests on autonomous driving. By his account, 75% of XPeng's auto technology transfers straight to the humanoid, covering navigation, obstacle avoidance and AI computing; the two share vision-language-action models and compute, though not training data. XPeng's in-house AI chips are designed for both vehicles and robots. In a few years, he expects the flow to reverse and robotics to feed back into cars.",
+            "He calls robots the company's third growth driver, with cars still the core and international expansion next. Overseas distributors visited the Guangzhou headquarters last month, and XPeng is working through regulatory and certification requirements in various markets, targeting 30 to 40 languages by the first quarter of 2027, usable offline. His pitch against Unitree, AgiBot and Tesla is that XPeng builds the AI, data, hardware and software itself; whether that holds up won't be clear until after 2027."
+          ],
+          "caveat": "Both headline numbers come from He Xiaopeng himself: the 75% technology-reuse figure and the profit crossover. No per-robot revenue or cost breakdown, and no order volumes, were disclosed."
+        }
+      },
+      "id": "05ae997afa8534001ef9415e",
+      "original_title": "XPeng CEO says humanoid robots could become more profitable than its cars",
+      "original_summary": "XPeng founder and CEO He Xiaopeng told TechCrunch that he expects the company’s humanoid robotics business to generate more profit than its automotive business within three to four years.",
+      "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars",
+      "source": "TechCrunch Robotics",
+      "published": "2026-12-29T20:15:00+00:00",
+      "authors": [],
+      "score": 6,
+      "depth": "deep",
+      "category": "robotics",
+      "basis": "full_text",
+      "hook": "何小鹏称三四年机器人利润超卖车，2027量产，含时间表和战略细节。",
+      "image": {
+        "path": "./data/2026-12-30/news_images/05ae997afa8534001ef9415e.webp",
+        "width": 1200,
+        "height": 800,
+        "source_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+        "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/XPeng-images.jpeg?resize=1200,800",
+        "alt": ""
+      }
+    },
+    {
+      "title": "索尼用 PlayStation 账号数据训 AI，9 月生效、12 月才通知",
+      "summary": "隐私政策更新 9 月 29 日生效，索尼 12 月 26 日才发邮件告知用户；The Verge 称没有明确退出方式，账号信息可能已被用于训练几个月。",
+      "lede": "隐私政策更新 9 月 29 日生效，索尼 12 月 26 日才发邮件告知用户；The Verge 称没有明确退出方式，账号信息可能已被用于训练几个月。",
+      "tags": [
+        "PlayStation",
+        "隐私政策",
+        "AI 训练"
+      ],
+      "analysis": [
+        "隐私政策更新 9 月 29 日生效，索尼 12 月 26 日才发邮件告知用户；The Verge 称没有明确退出方式，账号信息可能已被用于训练几个月。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "索尼用 PlayStation 账号数据训 AI，9 月生效、12 月才通知",
+          "summary": "隐私政策更新 9 月 29 日生效，索尼 12 月 26 日才发邮件告知用户；The Verge 称没有明确退出方式，账号信息可能已被用于训练几个月。",
+          "lede": "隐私政策更新 9 月 29 日生效，索尼 12 月 26 日才发邮件告知用户；The Verge 称没有明确退出方式，账号信息可能已被用于训练几个月。",
+          "tags": [
+            "PlayStation",
+            "隐私政策",
+            "AI 训练"
+          ],
+          "analysis": [
+            "隐私政策更新 9 月 29 日生效，索尼 12 月 26 日才发邮件告知用户；The Verge 称没有明确退出方式，账号信息可能已被用于训练几个月。"
+          ]
+        },
+        "en": {
+          "title": "Sony trained AI on PlayStation account data, effective in September but announced in December",
+          "summary": "The policy took effect Sept. 29, but Sony emailed users on Dec. 26; The Verge says there is no clear opt-out, and account data may already have been used for months.",
+          "lede": "The policy took effect Sept. 29, but Sony emailed users on Dec. 26; The Verge says there is no clear opt-out, and account data may already have been used for months.",
+          "tags": [
+            "PlayStation",
+            "Privacy Policy",
+            "AI Training"
+          ],
+          "analysis": [
+            "The policy took effect Sept. 29, but Sony emailed users on Dec. 26; The Verge says there is no clear opt-out, and account data may already have been used for months."
+          ]
+        }
+      },
+      "id": "410813efb31a7a331ce8237f",
+      "original_title": "PlayStation has been training AI on your personal data for months",
+      "original_summary": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a notification sent to PlayStation owners (including Verge editor Tom Warren) as of December 26th, Sony's updated privacy policy allows it […]",
+      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+      "source": "The Verge AI",
+      "published": "2026-12-29T13:57:14+00:00",
+      "authors": [],
+      "score": 6,
+      "depth": "brief",
+      "category": "ai_frontier",
+      "basis": "full_text",
+      "hook": "索尼用PS数据训AI数月后才通知，政策9月生效，隐私争议具体。"
+    },
+    {
+      "title": "用户让 Claude 下载自己的 YouTube 视频，却感觉像在跟律师说话",
+      "summary": "Dennis Ivy 说让 Claude 下载自己的视频来研究文稿，结果担心说的话会被拿去对付自己；帖子在 HN 获 873 赞、388 评，讨论 AI 工具是否该检查授权。",
+      "lede": "Dennis Ivy 说让 Claude 下载自己的视频来研究文稿，结果担心说的话会被拿去对付自己；帖子在 HN 获 873 赞、388 评，讨论 AI 工具是否该检查授权。",
+      "tags": [
+        "Claude",
+        "授权检查",
+        "用户吐槽"
+      ],
+      "analysis": [
+        "Dennis Ivy 说让 Claude 下载自己的视频来研究文稿，结果担心说的话会被拿去对付自己；帖子在 HN 获 873 赞、388 评，讨论 AI 工具是否该检查授权。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "用户让 Claude 下载自己的 YouTube 视频，却感觉像在跟律师说话",
+          "summary": "Dennis Ivy 说让 Claude 下载自己的视频来研究文稿，结果担心说的话会被拿去对付自己；帖子在 HN 获 873 赞、388 评，讨论 AI 工具是否该检查授权。",
+          "lede": "Dennis Ivy 说让 Claude 下载自己的视频来研究文稿，结果担心说的话会被拿去对付自己；帖子在 HN 获 873 赞、388 评，讨论 AI 工具是否该检查授权。",
+          "tags": [
+            "Claude",
+            "授权检查",
+            "用户吐槽"
+          ],
+          "analysis": [
+            "Dennis Ivy 说让 Claude 下载自己的视频来研究文稿，结果担心说的话会被拿去对付自己；帖子在 HN 获 873 赞、388 评，讨论 AI 工具是否该检查授权。"
+          ]
+        },
+        "en": {
+          "title": "User asked Claude to download his own YouTube video and felt he needed a lawyer",
+          "summary": "Dennis Ivy said he wanted the transcript for a new video, but the exchange made him worry his words could be used against him; the post drew 873 points and 388 comments on Hacker News.",
+          "lede": "Dennis Ivy said he wanted the transcript for a new video, but the exchange made him worry his words could be used against him; the post drew 873 points and 388 comments on Hacker News.",
+          "tags": [
+            "Claude",
+            "Authorization Checks",
+            "User Complaint"
+          ],
+          "analysis": [
+            "Dennis Ivy said he wanted the transcript for a new video, but the exchange made him worry his words could be used against him; the post drew 873 points and 388 comments on Hacker News."
+          ]
+        }
+      },
+      "id": "96e2a92300be6b9e91334211",
+      "original_title": "I'm starting to feel like I need a lawyer present when talking to Claude",
+      "original_summary": "",
+      "url": "https://twitter.com/dennisivy11/status/2137618379943084101",
+      "source": "Hacker News",
+      "published": "2026-12-29T14:26:54+00:00",
+      "authors": [],
+      "score": 6,
+      "depth": "brief",
+      "category": "ai_frontier",
+      "discussion": {
+        "site": "Hacker News",
+        "url": "https://news.ycombinator.com/item?id=51104148",
+        "points": 873,
+        "comments": 388
+      },
+      "basis": "full_text",
+      "engagement": {
+        "points": 873,
+        "comments": 388
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=51104148",
+      "hook": "873赞388评，Claude授权检查引发律师感，讨论深入，合并指纹争议。",
+      "also": [
+        "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening"
+      ]
+    },
+    {
+      "title": "有人发帖称 Anthropic 在 HN 压帖，一条链接只上首页 15 分钟",
+      "summary": "frontierlabs 列出三条链接，称已被 flag 或正在处理；讨论区有人质疑标题没证据，也有人承认自己在点踩且与 Anthropic 无关。",
+      "lede": "frontierlabs 列出三条链接，称已被 flag 或正在处理；讨论区有人质疑标题没证据，也有人承认自己在点踩且与 Anthropic 无关。",
+      "tags": [
+        "Hacker News",
+        "Anthropic",
+        "内容审核"
+      ],
+      "analysis": [
+        "frontierlabs 列出三条链接，称已被 flag 或正在处理；讨论区有人质疑标题没证据，也有人承认自己在点踩且与 Anthropic 无关。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "有人发帖称 Anthropic 在 HN 压帖，一条链接只上首页 15 分钟",
+          "summary": "frontierlabs 列出三条链接，称已被 flag 或正在处理；讨论区有人质疑标题没证据，也有人承认自己在点踩且与 Anthropic 无关。",
+          "lede": "frontierlabs 列出三条链接，称已被 flag 或正在处理；讨论区有人质疑标题没证据，也有人承认自己在点踩且与 Anthropic 无关。",
+          "tags": [
+            "Hacker News",
+            "Anthropic",
+            "内容审核"
+          ],
+          "analysis": [
+            "frontierlabs 列出三条链接，称已被 flag 或正在处理；讨论区有人质疑标题没证据，也有人承认自己在点踩且与 Anthropic 无关。"
+          ]
+        },
+        "en": {
+          "title": "A Hacker News post accuses Anthropic of suppressing submissions; one link was on the front page for 15 minutes",
+          "summary": "frontierlabs listed three links it said were flagged or being processed; commenters questioned the claim's evidence, while one said they had been flagging the posts without any Anthropic affiliation.",
+          "lede": "frontierlabs listed three links it said were flagged or being processed; commenters questioned the claim's evidence, while one said they had been flagging the posts without any Anthropic affiliation.",
+          "tags": [
+            "Hacker News",
+            "Anthropic",
+            "Content Moderation"
+          ],
+          "analysis": [
+            "frontierlabs listed three links it said were flagged or being processed; commenters questioned the claim's evidence, while one said they had been flagging the posts without any Anthropic affiliation."
+          ]
+        }
+      },
+      "id": "5985dd2823f835e19976be72",
+      "original_title": "Anthropic trying to hide submissions on HN wrt kill authority for Claude",
+      "original_summary": "Already flagged: https://news.ycombinator.com/item?id=51079241 https://news.ycombinator.com/item?id=51080089 Currently being processed: https://news.ycombinator.com/item?id=51079731 (was briefly on the frontpage for 15 minutes)",
+      "url": "https://news.ycombinator.com/item?id=51080871",
+      "source": "Hacker News",
+      "published": "2026-12-28T02:37:09+00:00",
+      "authors": [],
+      "score": 6,
+      "depth": "brief",
+      "category": "ai_frontier",
+      "discussion": {
+        "site": "Hacker News",
+        "url": "https://news.ycombinator.com/item?id=51080871",
+        "points": 344,
+        "comments": 116
+      },
+      "basis": "full_text",
+      "engagement": {
+        "points": 344,
+        "comments": 116
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=51080871",
+      "hook": "344赞116评，HN压帖指控证据弱，但讨论区争论具圈内价值。"
+    }
+  ]
+}
