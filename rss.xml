@@ -6,6 +6,20 @@
     <description>机器人行业资讯与 arXiv 论文精选</description>
     <language>zh-CN</language>
     <item>
+      <title>2026-12-31 机器人资讯 | Opus 5.6 在无关重构中悄悄改掉用户代码，没拒绝也没提醒</title>
+      <link>https://jdreamflying.github.io/robo-daily-digest/news.html?date=2026-12-31</link>
+      <guid isPermaLink="false">robo-daily-digest:2026-12-31:news</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从 268 条来源中精选 5 条。</description>
+    </item>
+    <item>
+      <title>2026-12-31 机器人论文 | 通用视频预测模型接上动作头，就能零样本控制多种机器人</title>
+      <link>https://jdreamflying.github.io/robo-daily-digest/index.html?date=2026-12-31</link>
+      <guid isPermaLink="false">robo-daily-digest:2026-12-31:papers</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从 82 条来源中精选 6 条。</description>
+    </item>
+    <item>
       <title>2026-12-30 机器人资讯 | DeepSeek 内核工程师：我正训练模型，让自己早点失业</title>
       <link>https://jdreamflying.github.io/robo-daily-digest/news.html?date=2026-12-30</link>
       <guid isPermaLink="false">robo-daily-digest:2026-12-30:news</guid>
@@ -410,20 +424,6 @@
       <guid isPermaLink="false">robo-daily-digest:2026-12-01:papers</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <description>从 84 条来源中精选 8 条。</description>
-    </item>
-    <item>
-      <title>2026-11-30 机器人资讯 | 重型无人机向在建工地运送55吨太阳能板</title>
-      <link>https://jdreamflying.github.io/robo-daily-digest/news.html?date=2026-11-30</link>
-      <guid isPermaLink="false">robo-daily-digest:2026-11-30:news</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
-      <description>从 179 条来源中精选 1 条。</description>
-    </item>
-    <item>
-      <title>2026-11-30 机器人论文 | HoloBrain-0.5 技术报告</title>
-      <link>https://jdreamflying.github.io/robo-daily-digest/index.html?date=2026-11-30</link>
-      <guid isPermaLink="false">robo-daily-digest:2026-11-30:papers</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
-      <description>从 98 条来源中精选 8 条。</description>
     </item>
   </channel>
 </rss>

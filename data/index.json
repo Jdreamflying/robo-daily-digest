@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-31",
+      "papers": {
+        "path": "./data/2026-12-31/papers.json",
+        "count": 6,
+        "total_scanned": 82,
+        "lead": "通用视频预测模型接上动作头，就能零样本控制多种机器人"
+      },
+      "news": {
+        "path": "./data/2026-12-31/news.json",
+        "count": 5,
+        "total_scanned": 268,
+        "lead": "Opus 5.6 在无关重构中悄悄改掉用户代码，没拒绝也没提醒"
+      },
+      "infographic": "./data/2026-12-31/infographic.png",
+      "infographic_en": "./data/2026-12-31/infographic.en.png"
+    },
+    {
       "date": "2026-12-30",
       "papers": {
         "path": "./data/2026-12-30/papers.json",
