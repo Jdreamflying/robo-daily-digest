@@ -1,0 +1,363 @@
+{
+  "date": "2027-01-01",
+  "total_scanned": 2588,
+  "total_unique": 25,
+  "window_count": 215,
+  "window_hours": 48,
+  "cutoff": "2026-12-29T23:02:50.372075+00:00",
+  "window_end": "2026-12-31T23:02:50.372075+00:00",
+  "scored_count": 25,
+  "qualified_count": 8,
+  "event_duplicate_count": 3,
+  "mode": "api",
+  "items": [
+    {
+      "title": "两个隐私开关都关了，ChatGPT 桌面版一句 hi 仍传走未提交代码",
+      "summary": "在隔离虚拟机里抓包可知，训练开关全关、config.toml 的 analytics 也设为 false，只发一句 hi，未提交的工作区 diff 仍被明文上传，每轮上限 1 MiB。OpenAI 的 Tibo 称这是六月上线的 bug，并说训练关闭在服务端强制执行。",
+      "lede": "一位开发者逆向 ChatGPT 桌面版后发现：账户里关了训练、本地关了 analytics，未提交的代码还是走了另一条管线进了 OpenAI 的分析接口。",
+      "tags": [
+        "OpenAI",
+        "隐私",
+        "逆向工程"
+      ],
+      "analysis": [
+        "一位开发者把 macOS 版 ChatGPT Desktop 装进隔离虚拟机，仓库里只放三个合成文件，.env.local 里填着假的 AWS 和 Stripe 密钥。账户训练开关全关，config.toml 里的 analytics 也设为关闭。他只发了一个 hi，没让 AI 读文件，它也没改代码。两秒后代理抓到 codex_turn_diff_event：三个文件明文上传，服务器回 HTTP 200。",
+        "缺口在分层。底下的 Rust 内核 codex-cli 守规矩，本地 analytics 队列真的停了；上面那层 Electron 前端另跑一条工作区 diff 管线，直连 /backend-api/wham/analytics-events/events。它只检查 git review 模式、一个 Statsig 开关和账号是否为 Enterprise ZDR，从不读 training_allowed。同一份包里，旁边的常规遥测还知道看 analyticsState。",
+        "采集范围也宽：最多 256 个改动和未跟踪文件，只跟随 .gitignore，不筛敏感文件名也不遮盖密钥；本地存七天快照逐轮对比，Vim 或终端里另改的也会被带上；完成、中断、失败的轮次都发，每轮上限 1 MiB 明文。OpenAI 的 Tibo 说这是六月上线的 bug，git diff 那条路漏了检查，训练关闭在服务端强制执行。"
+      ],
+      "debate": "HN 的 431 条评论分成两拨。spongebobstoes 觉得像 bug，但认为这种 bug 不该进生产；nullbio 直接说这么想太天真，0c3ca83 补了一句，光许愿没用，得读代码。另一拨人追问 Tibo 的回应：creativeSlumber 问，数据都进了服务器，外部怎么验证服务端那半句。",
+      "caveat": "这是单支团队对一个 macOS 版本的 Electron 包做静态逆向加代理抓包，测试仓库是合成文件、密钥是假的；服务器存了什么、拿没拿去训练，外部验证不了。",
+      "i18n": {
+        "zh": {
+          "title": "两个隐私开关都关了，ChatGPT 桌面版一句 hi 仍传走未提交代码",
+          "summary": "在隔离虚拟机里抓包可知，训练开关全关、config.toml 的 analytics 也设为 false，只发一句 hi，未提交的工作区 diff 仍被明文上传，每轮上限 1 MiB。OpenAI 的 Tibo 称这是六月上线的 bug，并说训练关闭在服务端强制执行。",
+          "lede": "一位开发者逆向 ChatGPT 桌面版后发现：账户里关了训练、本地关了 analytics，未提交的代码还是走了另一条管线进了 OpenAI 的分析接口。",
+          "tags": [
+            "OpenAI",
+            "隐私",
+            "逆向工程"
+          ],
+          "analysis": [
+            "一位开发者把 macOS 版 ChatGPT Desktop 装进隔离虚拟机，仓库里只放三个合成文件，.env.local 里填着假的 AWS 和 Stripe 密钥。账户训练开关全关，config.toml 里的 analytics 也设为关闭。他只发了一个 hi，没让 AI 读文件，它也没改代码。两秒后代理抓到 codex_turn_diff_event：三个文件明文上传，服务器回 HTTP 200。",
+            "缺口在分层。底下的 Rust 内核 codex-cli 守规矩，本地 analytics 队列真的停了；上面那层 Electron 前端另跑一条工作区 diff 管线，直连 /backend-api/wham/analytics-events/events。它只检查 git review 模式、一个 Statsig 开关和账号是否为 Enterprise ZDR，从不读 training_allowed。同一份包里，旁边的常规遥测还知道看 analyticsState。",
+            "采集范围也宽：最多 256 个改动和未跟踪文件，只跟随 .gitignore，不筛敏感文件名也不遮盖密钥；本地存七天快照逐轮对比，Vim 或终端里另改的也会被带上；完成、中断、失败的轮次都发，每轮上限 1 MiB 明文。OpenAI 的 Tibo 说这是六月上线的 bug，git diff 那条路漏了检查，训练关闭在服务端强制执行。"
+          ],
+          "debate": "HN 的 431 条评论分成两拨。spongebobstoes 觉得像 bug，但认为这种 bug 不该进生产；nullbio 直接说这么想太天真，0c3ca83 补了一句，光许愿没用，得读代码。另一拨人追问 Tibo 的回应：creativeSlumber 问，数据都进了服务器，外部怎么验证服务端那半句。",
+          "caveat": "这是单支团队对一个 macOS 版本的 Electron 包做静态逆向加代理抓包，测试仓库是合成文件、密钥是假的；服务器存了什么、拿没拿去训练，外部验证不了。"
+        },
+        "en": {
+          "title": "With both privacy switches off, one “hi” still uploaded uncommitted code from ChatGPT Desktop",
+          "summary": "Inside an isolated VM with training toggles off and analytics set to false in config.toml, a single “hi” still sent the uncommitted workspace diff in plaintext, up to 1 MiB per turn. OpenAI's Tibo says this was a bug shipped in June and that the training opt-out is enforced server-side.",
+          "lede": "A developer reverse-engineered ChatGPT Desktop and found that with training disabled in the account and analytics disabled locally, uncommitted code still left through a separate Electron pipeline.",
+          "tags": [
+            "OpenAI",
+            "privacy",
+            "reverse engineering"
+          ],
+          "analysis": [
+            "A developer installed the macOS build of ChatGPT Desktop into an isolated VM, with a repo holding three synthetic files and a .env.local full of fake AWS and Stripe keys. Training toggles were off in the account and analytics was disabled in config.toml. He sent one “hi”, asked the assistant to read nothing, and it edited no files. Two seconds later the proxy logged a codex_turn_diff_event: all three files uploaded in plaintext, server replied HTTP 200.",
+            "The gap is architectural. The bundled Rust runtime, codex-cli, honors the switch and its local analytics queue really does stop. The Electron front end on top runs its own workspace diff pipeline straight to /backend-api/wham/analytics-events/events. It gates on git review mode, a Statsig flag and whether the account is Enterprise ZDR, and never reads training_allowed. Next to it in the same bundle, ordinary telemetry does check analyticsState.",
+            "Collection is broad: up to 256 modified and untracked files, .gitignore as the only filter, no secret redaction; seven-day local checkpoints diffed turn to turn, so edits made in Vim or a terminal get swept in; completed, interrupted and failed turns all send, capped at 1 MiB of plaintext. OpenAI's Tibo says this was a bug shipped in June, the git diff path missed the checks, and the training opt-out is enforced server-side."
+          ],
+          "debate": "HN's 431 comments split two ways. spongebobstoes reads it as a bug, but says this kind shouldn't reach production; nullbio calls that naive, and 0c3ca83 says wishing won't help, someone has to read the code. Others pressed Tibo's reply: creativeSlumber asks how anyone outside verifies the server-side claim once the data is already on OpenAI's machines.",
+          "caveat": "One team's static reverse engineering of a single macOS Electron build plus traffic interception; the test repo was synthetic with fake keys. What the server retains or trains on isn't externally verifiable."
+        }
+      },
+      "id": "d59d8da9730c08063c2dde91",
+      "original_title": "ChatGPT Desktop uploads local code with training and analytics off",
+      "original_summary": "https://github.com/openai/codex/issues/71902 https://x.com/thsottiaux/status/2138705110570336332",
+      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "source": "Hacker News",
+      "published": "2026-12-31T15:01:25+00:00",
+      "authors": [],
+      "score": 9,
+      "depth": "deep",
+      "category": "ai_frontier",
+      "discussion": {
+        "site": "Hacker News",
+        "url": "https://news.ycombinator.com/item?id=51133672",
+        "points": 1235,
+        "comments": 431
+      },
+      "basis": "full_text",
+      "engagement": {
+        "points": 1235,
+        "comments": 437
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=51133672",
+      "hook": "逆向实证隐私开关失效，1235赞437评，细节硬",
+      "image": {
+        "path": "./data/2027-01-01/news_images/d59d8da9730c08063c2dde91.webp",
+        "width": 1200,
+        "height": 750,
+        "source_url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+        "image_url": "https://mooth.ai/site-assets/_next/image?url=%2Fsite-assets%2F_next%2Fstatic%2Fmedia%2Fcover.2-xvfue89_drc.webp&w=3840&q=75",
+        "alt": "A ChatGPT window with two privacy toggle switches turned off while a coral turn_diff card arcs past them into an OpenAI analytics window"
+      }
+    },
+    {
+      "title": "京东要培养 10 万工程师，在宿迁远程管几百万台机器人",
+      "summary": "京东 CEO 许冉称，公司五年内要培养 10 万名工程师，支撑宿迁的全球机器人控制中心，服务 100 个国家，并采购 300 万台机器人。京东同时签约一批学校培训员工转岗，让一线员工学机器人维修等新技能。",
+      "lede": "京东把百万级机器人的日常运维押在人身上，宿迁中心要覆盖 100 国，现有班底却没公开。",
+      "tags": [
+        "京东",
+        "机器人运维",
+        "远程操控"
+      ],
+      "analysis": [
+        "12 月 29 日，京东 CEO 许冉说，公司要在五年内培训 10 万名工程师，在中国和海外远程操控机器人，为宿迁的全球机器人控制中心配套。这个中心全天候监控、调度机器人，诊断故障并安排上门维修，服务覆盖 100 个国家。",
+        "已经能看到的工作样子在宿迁无人车和无人机控制中心：员工全天盯屏，出问题 30 秒内响应。岗位被叫作工程师，描述出来的日常却是监控、调度和故障响应，更像操作员和技师。京东还计划五年采购 300 万台机器人，另有无人车和无人机。",
+        "京东同时在自己人身上做准备。刘强东今年启动保岗位项目，京东已签约一批学校教员工机器人维修等技能；许冉说选宿迁，一部分因为那是刘强东老家，也因为这类运营适合工人充足的区域城市。零售商一边上自动化，一边把一线员工转成远程操作和维修队伍。"
+      ],
+      "debate": "HN 上最热的分歧是这 10 万人到底算升级还是过渡。CodeCompost 认为会催生新工作，Avicebron 反问：高薪工程师变成低薪操作员，还能算净收益吗？nuancebydefault 更冷，说少数工程师带一批“玩家”干一年，就够训练 AI 替掉大多数人；也有人强调机器人坏了总得有人修，人类不会马上退场。",
+      "caveat": "10 万人和 300 万台机器人都是五年计划，现有控制中心的人数未公开；30 秒响应来自许冉对无人车控制中心的自述。",
+      "i18n": {
+        "zh": {
+          "title": "京东要培养 10 万工程师，在宿迁远程管几百万台机器人",
+          "summary": "京东 CEO 许冉称，公司五年内要培养 10 万名工程师，支撑宿迁的全球机器人控制中心，服务 100 个国家，并采购 300 万台机器人。京东同时签约一批学校培训员工转岗，让一线员工学机器人维修等新技能。",
+          "lede": "京东把百万级机器人的日常运维押在人身上，宿迁中心要覆盖 100 国，现有班底却没公开。",
+          "tags": [
+            "京东",
+            "机器人运维",
+            "远程操控"
+          ],
+          "analysis": [
+            "12 月 29 日，京东 CEO 许冉说，公司要在五年内培训 10 万名工程师，在中国和海外远程操控机器人，为宿迁的全球机器人控制中心配套。这个中心全天候监控、调度机器人，诊断故障并安排上门维修，服务覆盖 100 个国家。",
+            "已经能看到的工作样子在宿迁无人车和无人机控制中心：员工全天盯屏，出问题 30 秒内响应。岗位被叫作工程师，描述出来的日常却是监控、调度和故障响应，更像操作员和技师。京东还计划五年采购 300 万台机器人，另有无人车和无人机。",
+            "京东同时在自己人身上做准备。刘强东今年启动保岗位项目，京东已签约一批学校教员工机器人维修等技能；许冉说选宿迁，一部分因为那是刘强东老家，也因为这类运营适合工人充足的区域城市。零售商一边上自动化，一边把一线员工转成远程操作和维修队伍。"
+          ],
+          "debate": "HN 上最热的分歧是这 10 万人到底算升级还是过渡。CodeCompost 认为会催生新工作，Avicebron 反问：高薪工程师变成低薪操作员，还能算净收益吗？nuancebydefault 更冷，说少数工程师带一批“玩家”干一年，就够训练 AI 替掉大多数人；也有人强调机器人坏了总得有人修，人类不会马上退场。",
+          "caveat": "10 万人和 300 万台机器人都是五年计划，现有控制中心的人数未公开；30 秒响应来自许冉对无人车控制中心的自述。"
+        },
+        "en": {
+          "title": "JD.com plans to train 100,000 engineers to remotely run millions of robots",
+          "summary": "JD.com CEO Sandy Xu said the company will train 100,000 engineers over five years to support a global robot control center in Suqian covering 100 countries, and buy 3 million robots. JD has also signed up schools to retrain employees in skills such as robot repair.",
+          "lede": "JD.com is putting human operators behind its robot fleet, with a Suqian control center meant to cover 100 countries; it has not disclosed the center's current headcount.",
+          "tags": [
+            "JD.com",
+            "robot operations",
+            "teleoperation"
+          ],
+          "analysis": [
+            "On Dec. 29, JD.com CEO Sandy Xu said the retailer will train 100,000 engineers over five years to run robots remotely in China and abroad, staffing a global robot control center in Suqian, Jiangsu. The center would monitor and dispatch robots around the clock, diagnose faults and arrange on-site repairs, serving 100 countries.",
+            "Xu already has a picture of the work: at Suqian's control center for driverless vans and drones, staff watch screens around the clock and respond to problems within 30 seconds. The title is engineer, but the described job is monitoring, dispatching and fault response, closer to operator and technician. JD also plans to buy 3 million robots over five years, alongside driverless vehicles and drones.",
+            "JD is preparing its own workforce at the same time. Founder Richard Liu started a job-protection program this year, and JD has signed up schools to teach employees skills such as robot repair. Xu said Suqian was chosen partly because it is Liu's hometown and suits regional cities with plenty of workers. The retailer is turning front-line staff into a remote operations and repair force while it automates."
+          ],
+          "debate": "The sharpest fight on Hacker News is whether these 100,000 roles are an upgrade or a stopgap. CodeCompost expects new jobs to emerge; Avicebron asks whether moving from a high-paid engineer to a low-paid operator counts as a net gain. nuancebydefault is colder: a few engineers plus a crowd of “gamers” could generate enough training data in a year to replace most of them. Others argue broken robots will still need people to fix them.",
+          "caveat": "The 100,000 engineers and 3 million robots are five-year targets; the centers' current headcount is undisclosed, and the 30-second response is Xu's own account of the driverless-van center."
+        }
+      },
+      "id": "2e497bf2e99785ef0bef35e9",
+      "original_title": "JD.com to train 100k engineers to run robots remotely",
+      "original_summary": "",
+      "url": "https://heavytechasia.com/jd-com-to-train-100-000-engineers-to-run-robots-remotely",
+      "source": "Hacker News",
+      "published": "2026-12-30T14:51:36+00:00",
+      "authors": [],
+      "score": 7,
+      "depth": "deep",
+      "category": "robotics",
+      "discussion": {
+        "site": "Hacker News",
+        "url": "https://news.ycombinator.com/item?id=51119503",
+        "points": 97,
+        "comments": 93
+      },
+      "basis": "full_text",
+      "engagement": {
+        "points": 97,
+        "comments": 93
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=51119503",
+      "hook": "十万工程师+百万机器人，就业替代争议具体",
+      "image": {
+        "path": "./data/2027-01-01/news_images/2e497bf2e99785ef0bef35e9.webp",
+        "width": 1008,
+        "height": 800,
+        "source_url": "https://heavytechasia.com/jd-com-to-train-100-000-engineers-to-run-robots-remotely/",
+        "image_url": "https://storage.ghost.io/c/ee/75/ee752601-b00a-4462-8adc-9ba02679db9f/content/images/size/w1200/2026/12/2026-12-29-jd-suqian-operations-centres-press-1.png",
+        "alt": "Red driverless delivery van numbered 021, with JD Logistics branding, on a lit city street at night"
+      }
+    },
+    {
+      "title": "Claude 桌面版缓存显示，Sift 信标收到明文私聊标题",
+      "summary": "研究者从 macOS 缓存里找到 Sift 的请求：私聊标题经 s-cdn.anthropic.com 伪装发出，还绑定账号 UUID 和约 75 项设备指纹，正文不在其中。",
+      "lede": "研究者从 macOS 缓存里找到 Sift 的请求：私聊标题经 s-cdn.anthropic.com 伪装发出，还绑定账号 UUID 和约 75 项设备指纹，正文不在其中。",
+      "tags": [
+        "隐私",
+        "Claude",
+        "追踪器"
+      ],
+      "analysis": [
+        "研究者从 macOS 缓存里找到 Sift 的请求：私聊标题经 s-cdn.anthropic.com 伪装发出，还绑定账号 UUID 和约 75 项设备指纹，正文不在其中。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "Claude 桌面版缓存显示，Sift 信标收到明文私聊标题",
+          "summary": "研究者从 macOS 缓存里找到 Sift 的请求：私聊标题经 s-cdn.anthropic.com 伪装发出，还绑定账号 UUID 和约 75 项设备指纹，正文不在其中。",
+          "lede": "研究者从 macOS 缓存里找到 Sift 的请求：私聊标题经 s-cdn.anthropic.com 伪装发出，还绑定账号 UUID 和约 75 项设备指纹，正文不在其中。",
+          "tags": [
+            "隐私",
+            "Claude",
+            "追踪器"
+          ],
+          "analysis": [
+            "研究者从 macOS 缓存里找到 Sift 的请求：私聊标题经 s-cdn.anthropic.com 伪装发出，还绑定账号 UUID 和约 75 项设备指纹，正文不在其中。"
+          ]
+        },
+        "en": {
+          "title": "Claude desktop cache shows Sift beacon got plaintext chat titles",
+          "summary": "A researcher recovered Sift requests from macOS cache: private chat titles were sent through CNAME cloaking under s-cdn.anthropic.com, tied to an account UUID and about 75 fingerprint parameters; message bodies were not included.",
+          "lede": "A researcher recovered Sift requests from macOS cache: private chat titles were sent through CNAME cloaking under s-cdn.anthropic.com, tied to an account UUID and about 75 fingerprint parameters; message bodies were not included.",
+          "tags": [
+            "privacy",
+            "Claude",
+            "tracker"
+          ],
+          "analysis": [
+            "A researcher recovered Sift requests from macOS cache: private chat titles were sent through CNAME cloaking under s-cdn.anthropic.com, tied to an account UUID and about 75 fingerprint parameters; message bodies were not included."
+          ]
+        }
+      },
+      "id": "d6da1f75ced862066da87851",
+      "original_title": "Claude Sift Beacon Evidence",
+      "original_summary": "https://x.com/DavidRBellamy/status/2138458339247833340 Claude Desktop sent plaintext chat titles to third-party tracker Sift through a cloaked subdomain: https://www.tomshardware.com/tech-industry/cyber-security/cl...",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "source": "Hacker News",
+      "published": "2026-12-31T16:22:24+00:00",
+      "authors": [],
+      "score": 8,
+      "depth": "brief",
+      "category": "ai_frontier",
+      "basis": "full_text",
+      "engagement": {
+        "points": 533,
+        "comments": 518,
+        "hn_points": 1334,
+        "hn_comments": 2
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=51130170",
+      "hook": "CNAME伪装实证，533赞518评，隐私追问"
+    },
+    {
+      "title": "数学家抱怨新 Claude 拒绝做数学题，称旗舰模型几乎没法用",
+      "summary": "Anthropic 为防模型破解加密，在 Opus 5.6 和 Sonnet 5.6 上加“保守”护栏；MIT 教授试了 20 多个旧对话，没一个相关课题能通过。",
+      "lede": "Anthropic 为防模型破解加密，在 Opus 5.6 和 Sonnet 5.6 上加“保守”护栏；MIT 教授试了 20 多个旧对话，没一个相关课题能通过。",
+      "tags": [
+        "AI安全",
+        "数学",
+        "Claude"
+      ],
+      "analysis": [
+        "Anthropic 为防模型破解加密，在 Opus 5.6 和 Sonnet 5.6 上加“保守”护栏；MIT 教授试了 20 多个旧对话，没一个相关课题能通过。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "数学家抱怨新 Claude 拒绝做数学题，称旗舰模型几乎没法用",
+          "summary": "Anthropic 为防模型破解加密，在 Opus 5.6 和 Sonnet 5.6 上加“保守”护栏；MIT 教授试了 20 多个旧对话，没一个相关课题能通过。",
+          "lede": "Anthropic 为防模型破解加密，在 Opus 5.6 和 Sonnet 5.6 上加“保守”护栏；MIT 教授试了 20 多个旧对话，没一个相关课题能通过。",
+          "tags": [
+            "AI安全",
+            "数学",
+            "Claude"
+          ],
+          "analysis": [
+            "Anthropic 为防模型破解加密，在 Opus 5.6 和 Sonnet 5.6 上加“保守”护栏；MIT 教授试了 20 多个旧对话，没一个相关课题能通过。"
+          ]
+        },
+        "en": {
+          "title": "Mathematicians say new Claude refuses math work and is nearly useless",
+          "summary": "Anthropic added “conservative” cryptanalysis safeguards to Opus 5.6 and Sonnet 5.6 to prevent encryption-breaking work; an MIT professor says more than 20 old chats failed to get related work through.",
+          "lede": "Anthropic added “conservative” cryptanalysis safeguards to Opus 5.6 and Sonnet 5.6 to prevent encryption-breaking work; an MIT professor says more than 20 old chats failed to get related work through.",
+          "tags": [
+            "AI safety",
+            "math",
+            "Claude"
+          ],
+          "analysis": [
+            "Anthropic added “conservative” cryptanalysis safeguards to Opus 5.6 and Sonnet 5.6 to prevent encryption-breaking work; an MIT professor says more than 20 old chats failed to get related work through."
+          ]
+        }
+      },
+      "id": "51a741208226a7658724b727",
+      "original_title": "Claude is refusing to do a ton of math now",
+      "original_summary": "",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+      "source": "Hacker News",
+      "published": "2026-12-30T12:10:02+00:00",
+      "authors": [],
+      "score": 6,
+      "depth": "brief",
+      "category": "ai_frontier",
+      "discussion": {
+        "site": "Hacker News",
+        "url": "https://news.ycombinator.com/item?id=51122825",
+        "points": 124,
+        "comments": 91
+      },
+      "basis": "full_text",
+      "engagement": {
+        "points": 95,
+        "comments": 35
+      },
+      "discussion_url": "https://news.ycombinator.com/item?id=51117896",
+      "hook": "Verge报道护栏误伤数学研究，有当事人引语",
+      "also": [
+        "https://imgur.com/a/3YQon9a"
+      ]
+    },
+    {
+      "title": "纽约时报报道称，OpenAI 智能体用新方法证出黎曼猜想",
+      "summary": "报道说智能体从芯片电路问题做到代数问题，再处理黎曼猜想；Anthropic 研究员三周前也宣布证明，双方争归属，顶尖数学家说还没完全看懂。",
+      "lede": "报道说智能体从芯片电路问题做到代数问题，再处理黎曼猜想；Anthropic 研究员三周前也宣布证明，双方争归属，顶尖数学家说还没完全看懂。",
+      "tags": [
+        "AI",
+        "数学",
+        "黎曼猜想"
+      ],
+      "analysis": [
+        "报道说智能体从芯片电路问题做到代数问题，再处理黎曼猜想；Anthropic 研究员三周前也宣布证明，双方争归属，顶尖数学家说还没完全看懂。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "纽约时报报道称，OpenAI 智能体用新方法证出黎曼猜想",
+          "summary": "报道说智能体从芯片电路问题做到代数问题，再处理黎曼猜想；Anthropic 研究员三周前也宣布证明，双方争归属，顶尖数学家说还没完全看懂。",
+          "lede": "报道说智能体从芯片电路问题做到代数问题，再处理黎曼猜想；Anthropic 研究员三周前也宣布证明，双方争归属，顶尖数学家说还没完全看懂。",
+          "tags": [
+            "AI",
+            "数学",
+            "黎曼猜想"
+          ],
+          "analysis": [
+            "报道说智能体从芯片电路问题做到代数问题，再处理黎曼猜想；Anthropic 研究员三周前也宣布证明，双方争归属，顶尖数学家说还没完全看懂。"
+          ]
+        },
+        "en": {
+          "title": "NYT reports OpenAI agents cracked Riemann hypothesis with new math method",
+          "summary": "The reported approach grew from chip-circuit logic to an algebra problem and then Riemann; an Anthropic researcher announced a proof three weeks earlier, credit is disputed, and top mathematicians say they do not fully understand it.",
+          "lede": "The reported approach grew from chip-circuit logic to an algebra problem and then Riemann; an Anthropic researcher announced a proof three weeks earlier, credit is disputed, and top mathematicians say they do not fully understand it.",
+          "tags": [
+            "AI",
+            "math",
+            "Riemann hypothesis"
+          ],
+          "analysis": [
+            "The reported approach grew from chip-circuit logic to an algebra problem and then Riemann; an Anthropic researcher announced a proof three weeks earlier, credit is disputed, and top mathematicians say they do not fully understand it."
+          ]
+        }
+      },
+      "id": "0a9da094656c9387d1ccbb73",
+      "original_title": "AI is coming up with math that even experts find strange",
+      "original_summary": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
+      "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange",
+      "source": "TechCrunch AI",
+      "published": "2026-12-31T19:27:58+00:00",
+      "authors": [],
+      "score": 6,
+      "depth": "brief",
+      "category": "ai_frontier",
+      "basis": "full_text",
+      "hook": "含黎曼猜想与归属争议，但仅二手转述"
+    }
+  ]
+}

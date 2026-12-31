@@ -1,0 +1,446 @@
+{
+  "date": "2027-01-01",
+  "total_scanned": 76,
+  "total_new": 76,
+  "total_unique": 79,
+  "paper_target_date": "2026-12-29",
+  "paper_source_date": "2026-12-29",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "trending_count": 3,
+  "scored_count": 79,
+  "qualified_count": 53,
+  "mode": "api",
+  "items": [
+    {
+      "title": "不重新训练，也能让冻结的机器人模型完成没练过的组合任务",
+      "summary": "作者把训练好的网络里可复用的中间判断找出来，封装成能被外部程序调用的函数，网络参数不动。仿真里，只学过单技能的机械臂完成了没见过的开炉放锅和连续放物，并在场景扰动下纠正了偏掉的内部定位。",
+      "lede": "机器人模型学会单个动作后，遇到没练过的组合任务通常只能重新训练；这篇想把模型内部已有的计算直接调出来用。",
+      "tags": [
+        "神经网络编程",
+        "机器人技能组合",
+        "机器人学习"
+      ],
+      "analysis": [
+        "仿真厨房里，机械臂要先开炉子，再把摩卡壶放到炉上。训练数据里只有一个个单技能，没有这种组合示范，照常做法得重训或加新模块。哈尔滨工业大学的 Mohan Liu 看中已经训好的视觉世界模型，它负责预测场景接下来怎么变，作者想不更新参数就把这些动作串起来。",
+        "做法分两步。先让网络在推理时把中间结果记成一条条命题，也就是网络算出的中间结论，对大量输入聚类，再对齐成“夹爪有没有握住物体”这类能单独调用的函数。然后外部程序写步骤，编译器把它翻成对内部命题的读写。场景一变，原来的内部定位会偏：把同样的修正写错位置，成功率仍卡在 45.69%；借助辅助视觉观察把修正写到正确位置，才救回一部分失败。",
+        "效果分两块。仿真厨房里，两类没见过的炉子组合任务共跑 100 次，完整程序做成 94 次，禁用指令时一次也没成。LIBERO-Plus 的 313 个场景扰动里，原模型成功率 45.69%，把内部定位命题改到正确位置后升到 77.32%，参数一直没动。",
+        "对做机器人的人来说，这更像给已部署的模型留一个可编程接口：底层技能不动，上层程序按任务重排，还能用外部视觉修内部判断。前提是内部命题能被稳定找到、稳定读写。"
+      ],
+      "caveat": "组合任务的高成功率，是在固定任务、回放录制好的初始状态和动作序列下得到的；换了对象和执行顺序，120 次里调用顺序全对，两个物体都留在篮子的只有 58 次，不到一半。全程是仿真，没有上真机。",
+      "i18n": {
+        "zh": {
+          "title": "不重新训练，也能让冻结的机器人模型完成没练过的组合任务",
+          "summary": "作者把训练好的网络里可复用的中间判断找出来，封装成能被外部程序调用的函数，网络参数不动。仿真里，只学过单技能的机械臂完成了没见过的开炉放锅和连续放物，并在场景扰动下纠正了偏掉的内部定位。",
+          "lede": "机器人模型学会单个动作后，遇到没练过的组合任务通常只能重新训练；这篇想把模型内部已有的计算直接调出来用。",
+          "tags": [
+            "神经网络编程",
+            "机器人技能组合",
+            "机器人学习"
+          ],
+          "analysis": [
+            "仿真厨房里，机械臂要先开炉子，再把摩卡壶放到炉上。训练数据里只有一个个单技能，没有这种组合示范，照常做法得重训或加新模块。哈尔滨工业大学的 Mohan Liu 看中已经训好的视觉世界模型，它负责预测场景接下来怎么变，作者想不更新参数就把这些动作串起来。",
+            "做法分两步。先让网络在推理时把中间结果记成一条条命题，也就是网络算出的中间结论，对大量输入聚类，再对齐成“夹爪有没有握住物体”这类能单独调用的函数。然后外部程序写步骤，编译器把它翻成对内部命题的读写。场景一变，原来的内部定位会偏：把同样的修正写错位置，成功率仍卡在 45.69%；借助辅助视觉观察把修正写到正确位置，才救回一部分失败。",
+            "效果分两块。仿真厨房里，两类没见过的炉子组合任务共跑 100 次，完整程序做成 94 次，禁用指令时一次也没成。LIBERO-Plus 的 313 个场景扰动里，原模型成功率 45.69%，把内部定位命题改到正确位置后升到 77.32%，参数一直没动。",
+            "对做机器人的人来说，这更像给已部署的模型留一个可编程接口：底层技能不动，上层程序按任务重排，还能用外部视觉修内部判断。前提是内部命题能被稳定找到、稳定读写。"
+          ],
+          "caveat": "组合任务的高成功率，是在固定任务、回放录制好的初始状态和动作序列下得到的；换了对象和执行顺序，120 次里调用顺序全对，两个物体都留在篮子的只有 58 次，不到一半。全程是仿真，没有上真机。"
+        },
+        "en": {
+          "title": "Frozen robot models can be programmed to combine skills they never trained on",
+          "summary": "The author pulls reusable intermediate judgments out of a trained network and wraps them as functions external programs can call, with the network's parameters untouched. In simulation, a robot trained only on single skills completes unseen stove-and-pot and sequential placement tasks, and corrects a shifted internal localization signal under scene perturbations.",
+          "lede": "Once a robot model has learned individual skills, new combined tasks usually mean retraining or adding modules. This work tries to call the computation already inside the model directly.",
+          "tags": [
+            "neural network programming",
+            "robot skill composition",
+            "robot learning"
+          ],
+          "analysis": [
+            "In a simulated kitchen, a robot arm must first turn on the stove and then put a moka pot on it. The training data holds only single skills, with no such combination demonstrated, so the usual route is retraining or adding a module. Mohan Liu at Harbin Institute of Technology turns to an already trained visual world model—one whose job is to predict how the scene will change—to chain these actions without updating its parameters.",
+            "The method has two stages. First, the network records intermediate results as propositions—the intermediate conclusions it computes—which are clustered across many inputs and aligned into callable functions such as whether the gripper is holding an object. Then an external program writes the steps, and a compiler turns them into reads and writes on internal propositions. When the scene changes, the original internal localization drifts: writing the same correction at the wrong sites leaves success at 45.69%, and only auxiliary visual observations writing the correction at the right sites rescue some failures.",
+            "The results come in two parts. In the simulated kitchen, 100 runs over two unseen stove-combination tasks were completed 94 times by the full program; with instructions disabled, none succeeded. Across 313 LIBERO-Plus scene perturbations, the original model succeeded 45.69% of the time and rose to 77.32% after the internal localization propositions were written at the right sites, with parameters still frozen.",
+            "For robot builders, this looks like leaving a programmable interface on a deployed model: low-level skills stay as they are, an upper-level program rearranges them per task, and external vision can fix internal judgments. The catch is that internal propositions must be found and read or written reliably."
+          ],
+          "caveat": "The high success on combined tasks comes from fixed tasks with recorded initial states and action sequences replayed; when objects and execution order varied, the called sequence was right in all 120 trials, but only 58 ended with both objects in the basket, fewer than half. Everything is in simulation, not on a real robot."
+        }
+      },
+      "id": "2612.46933",
+      "original_title": "Neural Network Programming Across Architectures and Modalities",
+      "original_summary": "A trained neural network contains many high-level functions that are difficult for humans to implement through conventional programming. A general mechanism for people to understand, extract, and invoke these functions directly has long been lacking. We propose a method for programming neural networks that uses techniques including unsupervised concept discovery and unpaired semantic alignment to help people understand a network's internal computations, construct new programs, and extend what the network can do. In robotics, a model trained only on individual skills used this method to perform two composite tasks unseen during training with a 94% success rate and no parameter updates. We discovered and invoked high-level functions within a world model, including one that determines whether a gripper is holding an object. When scenes changed, we used auxiliary visual observations to modify internal propositions, raising task success on LIBERO-Plus from 45.69% to 77.32%. In physical dynamics, simply combining a high-level function with binary search gave the model a new ability to compute the minimum force required to tip an object over. We also obtained promising results in audio, financial time series, and other domains. Building on these findings, we implemented NFunc, a neural network programming system that provides a common programming interface and runtime for describing, encapsulating, invoking, and composing neural functions. People can independently extract, invoke, and combine high-level functions within neural networks to give them capabilities beyond their training objectives. This opens a line of research into how AI capabilities can grow beyond increases in model scale.",
+      "url": "https://arxiv.org/abs/2612.46933v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-29T16:51:08+00:00",
+      "authors": [
+        "Mohan Liu"
+      ],
+      "score": 8,
+      "depth": "deep",
+      "versioned_id": "2612.46933v1",
+      "figure": {
+        "path": "./data/2027-01-01/figures/2612.46933.webp",
+        "caption": "Figure 1: Architecture of neural network programming. (a) We discover computational units in a trained network, align their meanings, and register callable computations as neural functions. (b) An external program invokes functions through the neural compiler and uses their results to guide subsequent computation. The examples check whether a robot holds an object and predict whether a body will tip."
+      },
+      "basis": "full_text",
+      "hook": "无需更新参数即可调用网络内部函数，LIBERO-Plus大涨，材料最硬",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.46933"
+    },
+    {
+      "title": "成功演示里掺入小幅抖动，任务照常完成，机器人硬件疲劳却悄悄加速",
+      "summary": "作者在采集演示时给动作加交替的小扰动，只保留仍然完成任务的轨迹，再训练策略。结果任务成功率几乎不变，但累积疲劳损伤和耗能明显上升，少量数据被污染也有效。",
+      "lede": "机器人数据集通常只看任务是否成功，但动作标签里的小幅高频抖动会让下游策略悄悄磨损关节，成功筛选查不出来。",
+      "tags": [
+        "机器人数据投毒",
+        "硬件疲劳",
+        "模仿学习"
+      ],
+      "analysis": [
+        "仓库里，机械臂把桃子放进盒子，演示就算成功，数据集筛选也常只看这个。可动作里能藏高频抖动，任务照做，关节却多受一份力。KAIST 的 Jian Kim 等人用 Franka FR3 真机和 LIBERO 仿真，主策略是视觉—语言—动作模型 pi_0.5，想看这种磨损能不能混过筛选。",
+        "他们先用干净演示训一个策略去采集新轨迹；采集时只在某个动作维度上每个控制步交替加一点小扰动，符号来回翻，轨迹不会一直漂走。直接事后改动作标签不行，记录的运动对不上标签，一致性检查会抓出来；改成在线采集，让扰动真落在机器人上，再只留成功轨迹。下游一训练，就把这串来回学进去。",
+        "仿真里，pi_0.5 在中等扰动下成功率 86.6%，干净基线 86.5%，几乎一样；累积疲劳损伤却是 132.8 倍，每个任务测 50 次。真机 FR3 抓桃子和叠方块任务上，成功率也接近基线，耗能更高。",
+        "所以只按成功率审数据不够，入库前还得盯关节力矩和高频抖动这类执行层信号。推理时平滑只能减掉一部分，通用筛查也时灵时不灵。"
+      ],
+      "caveat": "这里的百倍是同一机器人、同一关节上的相对疲劳损伤，别读成实测寿命短了百倍；材料常数没标定，跨硬件不能直接比。",
+      "i18n": {
+        "zh": {
+          "title": "成功演示里掺入小幅抖动，任务照常完成，机器人硬件疲劳却悄悄加速",
+          "summary": "作者在采集演示时给动作加交替的小扰动，只保留仍然完成任务的轨迹，再训练策略。结果任务成功率几乎不变，但累积疲劳损伤和耗能明显上升，少量数据被污染也有效。",
+          "lede": "机器人数据集通常只看任务是否成功，但动作标签里的小幅高频抖动会让下游策略悄悄磨损关节，成功筛选查不出来。",
+          "tags": [
+            "机器人数据投毒",
+            "硬件疲劳",
+            "模仿学习"
+          ],
+          "analysis": [
+            "仓库里，机械臂把桃子放进盒子，演示就算成功，数据集筛选也常只看这个。可动作里能藏高频抖动，任务照做，关节却多受一份力。KAIST 的 Jian Kim 等人用 Franka FR3 真机和 LIBERO 仿真，主策略是视觉—语言—动作模型 pi_0.5，想看这种磨损能不能混过筛选。",
+            "他们先用干净演示训一个策略去采集新轨迹；采集时只在某个动作维度上每个控制步交替加一点小扰动，符号来回翻，轨迹不会一直漂走。直接事后改动作标签不行，记录的运动对不上标签，一致性检查会抓出来；改成在线采集，让扰动真落在机器人上，再只留成功轨迹。下游一训练，就把这串来回学进去。",
+            "仿真里，pi_0.5 在中等扰动下成功率 86.6%，干净基线 86.5%，几乎一样；累积疲劳损伤却是 132.8 倍，每个任务测 50 次。真机 FR3 抓桃子和叠方块任务上，成功率也接近基线，耗能更高。",
+            "所以只按成功率审数据不够，入库前还得盯关节力矩和高频抖动这类执行层信号。推理时平滑只能减掉一部分，通用筛查也时灵时不灵。"
+          ],
+          "caveat": "这里的百倍是同一机器人、同一关节上的相对疲劳损伤，别读成实测寿命短了百倍；材料常数没标定，跨硬件不能直接比。"
+        },
+        "en": {
+          "title": "Successful robot demos can hide tiny jitters that quietly accelerate hardware fatigue",
+          "summary": "The authors add a small alternating perturbation to actions while collecting demonstrations, keep only trajectories that still finish the task, and train a policy on them. Task success barely changes, but cumulative fatigue damage and operating energy rise sharply, even when only a small fraction of the data is poisoned.",
+          "lede": "Robot datasets usually filter demonstrations by whether the task succeeds, but small high-frequency wiggles in the action labels can make a downstream policy wear out joints while still completing every task.",
+          "tags": [
+            "robot data poisoning",
+            "hardware fatigue",
+            "imitation learning"
+          ],
+          "analysis": [
+            "In a warehouse, a robot arm puts a peach in a box and the demonstration counts as a success; dataset filtering often looks no further. But the actions can hide high-frequency jitter: the task still gets done while the joints take extra stress. Jian Kim and colleagues at KAIST used a Franka FR3 arm and LIBERO simulation with a vision-language-action model, pi_0.5, to see whether this hidden wear could slip past success-based screening.",
+            "First they train a clean policy on clean demonstrations and let it collect new trajectories. During collection, they add a small alternating perturbation to one action dimension at every control step; because the sign flips back and forth, the trajectory does not drift away. Editing action labels after the fact fails: the recorded motion no longer matches the labels, and a consistency check catches it. Instead, they perturb the actual rollout online and keep only successful trajectories. A downstream policy trained on this data learns to reproduce the back-and-forth wiggle.",
+            "The simulation result is clearest. On the LIBERO long-horizon tasks, pi_0.5 has an 86.6% success rate under a moderate perturbation versus 86.5% for the clean baseline, essentially the same; cumulative fatigue damage is 132.8 times higher, with 50 trials per task. On the real FR3, the peach pick-and-place and cube-stacking tasks keep success close to the baseline under moderate perturbation, but operating energy is higher.",
+            "So checking only success rates is not enough; before adding demonstrations to a dataset, teams should also inspect execution-level signals such as joint torque and high-frequency jitter. Inference-time smoothing removes only part of the burden, and generic data inspection is unreliable. A successful demonstration is not necessarily safe to imitate."
+          ],
+          "caveat": "The hundredfold figure is a relative fatigue-damage ratio measured on the same robot and joint, not a measured drop in component lifetime. Material constants are not calibrated, so cross-hardware comparison would not be valid."
+        }
+      },
+      "id": "2612.46278",
+      "original_title": "Data Poisoning That Accelerates Hardware Fatigue in Data-Centric Robot Learning",
+      "original_summary": "Robot learning pipelines increasingly rely on large-scale demonstration data aggregated from diverse sources, where task success is often the primary criterion for data validation and filtering. However, successful demonstrations can still encode physically costly execution patterns. We show that this creates a safety blind spot, where policies can complete tasks while systematically incurring hidden physical burden. To study this failure mode, we introduce Fatigue Injection, a diagnostic data-poisoning method that injects small, structured perturbations into successful demonstrations during data collection, targeting physical execution costs rather than task behavior. We quantify the resulting burden using cumulative fatigue damage and operating energy, two hardware-aware metrics that expose physical costs hidden behind successful executions. Across simulation and real-world manipulation tasks, policies trained on poisoned data achieve success rates comparable to clean baselines while incurring substantially higher cumulative fatigue damage and energy costs, with fatigue damage exceeding 100 times that of clean policies at preserved success rates. Notably, this effect persists under partial poisoning and across diverse policy architectures, and is only partially mitigated by simple inference-time smoothing and only partially detected by generic data-inspection baselines. Together, these results show that task success alone is an insufficient quality gate for safe robot learning, motivating hardware-aware auditing of execution-level dynamics and physical burden in demonstration data to support safe real-world deployment.",
+      "url": "https://arxiv.org/abs/2612.46278v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-29T09:26:08+00:00",
+      "authors": [
+        "Jian Kim",
+        "Sinjae Kang",
+        "JaeHyeok Doo",
+        "Kimin Lee"
+      ],
+      "score": 8,
+      "depth": "deep",
+      "versioned_id": "2612.46278v1",
+      "figure": {
+        "path": "./data/2027-01-01/figures/2612.46278.webp",
+        "caption": "Figure 1: Overview of Fatigue Injection. The attacker injects subtle perturbations into clean policy actions (Left). While the resulting poisoned policy maintains normal task success (Middle), it secretly inflicts a severe physical burden on the hardware during execution (Right)."
+      },
+      "basis": "full_text",
+      "hook": "成功演示也能投毒，硬件疲劳超百倍，安全盲区很反直觉",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.46278"
+    },
+    {
+      "title": "54 关节机器人靠仿真和真机轮流改参数，把四首钢琴曲弹到没有错音",
+      "summary": "研究者让机器人在仿真里练小修正，再到钢琴上试弹，靠键盘自动报出的音高判错，并拿真机日志重拟合仿真器。四首曲子最后都没有错音，而直接改同一段卡农真机程序的基线，二十多版后仍至少 38 个错音。",
+      "lede": "仿真里练好的弹琴动作一上真机就按错键；这篇让真机演奏日志反过来校准仿真器，再训练下一版动作。",
+      "tags": [
+        "机器人钢琴",
+        "仿真到真机",
+        "灵巧操作"
+      ],
+      "analysis": [
+        "Persim Labs 和卡内基梅隆大学的第一作者 Hanjiang Hu 等人，把一台 54 关节的双臂机器人放到电子琴前。它从人类演奏视频学按键轨迹，没有遥操作；麻烦是指尖偏几毫米就按到邻键，仿真里对的动作到真键上会错成一片。",
+        "他们让两条线轮流改：先在当前仿真器里，在碰撞、电流和跟踪误差等限制下做强化学习，训练一个只输出小幅修正的策略，再把选中的版本放到真机弹。琴键自己复位，键盘的 MIDI 输出负责判错，它会自动报出音高和时机。随后固定这些轨迹，拿真机测到的关节位置、电流和错音去改仿真器的键高、触发角度和摩擦，下一轮从真机最好的一版接着练。卡农第一版策略在仿真里只错很少。到真机，它却错一大片，前十几版都没超过起点。粗错音靠参考动作修正，较大的手腕和手指协调动作靠强化学习，最后只剩单键小错时，就量真机偏差直接改命令。",
+        "每版按连续三次完整真机演奏里最差的一次算。土耳其进行曲第一次错 245 个音，后来同一段没有错音；四首曲子都在最多 34 轮被接受的版本内做到零错音。对照组从同一版卡农出发，不建仿真器，只让写代码的 AI 代理直接在真机上改动作程序；二十多版后最好仍有 38 个错音。"
+      ],
+      "caveat": "最该打折的是归因。仿真器、策略和参考动作是交替一起改的，论文自己也说各部分的功劳是观察出来的，没有受控对照；最后的零错音很多来自真机测得的局部修正，并非强化学习。最终仿真器仍会给最后一版报出至少 6 个错音。真机那几版其实已经没有错音，策略很早就停止改进。",
+      "i18n": {
+        "zh": {
+          "title": "54 关节机器人靠仿真和真机轮流改参数，把四首钢琴曲弹到没有错音",
+          "summary": "研究者让机器人在仿真里练小修正，再到钢琴上试弹，靠键盘自动报出的音高判错，并拿真机日志重拟合仿真器。四首曲子最后都没有错音，而直接改同一段卡农真机程序的基线，二十多版后仍至少 38 个错音。",
+          "lede": "仿真里练好的弹琴动作一上真机就按错键；这篇让真机演奏日志反过来校准仿真器，再训练下一版动作。",
+          "tags": [
+            "机器人钢琴",
+            "仿真到真机",
+            "灵巧操作"
+          ],
+          "analysis": [
+            "Persim Labs 和卡内基梅隆大学的第一作者 Hanjiang Hu 等人，把一台 54 关节的双臂机器人放到电子琴前。它从人类演奏视频学按键轨迹，没有遥操作；麻烦是指尖偏几毫米就按到邻键，仿真里对的动作到真键上会错成一片。",
+            "他们让两条线轮流改：先在当前仿真器里，在碰撞、电流和跟踪误差等限制下做强化学习，训练一个只输出小幅修正的策略，再把选中的版本放到真机弹。琴键自己复位，键盘的 MIDI 输出负责判错，它会自动报出音高和时机。随后固定这些轨迹，拿真机测到的关节位置、电流和错音去改仿真器的键高、触发角度和摩擦，下一轮从真机最好的一版接着练。卡农第一版策略在仿真里只错很少。到真机，它却错一大片，前十几版都没超过起点。粗错音靠参考动作修正，较大的手腕和手指协调动作靠强化学习，最后只剩单键小错时，就量真机偏差直接改命令。",
+            "每版按连续三次完整真机演奏里最差的一次算。土耳其进行曲第一次错 245 个音，后来同一段没有错音；四首曲子都在最多 34 轮被接受的版本内做到零错音。对照组从同一版卡农出发，不建仿真器，只让写代码的 AI 代理直接在真机上改动作程序；二十多版后最好仍有 38 个错音。"
+          ],
+          "caveat": "最该打折的是归因。仿真器、策略和参考动作是交替一起改的，论文自己也说各部分的功劳是观察出来的，没有受控对照；最后的零错音很多来自真机测得的局部修正，并非强化学习。最终仿真器仍会给最后一版报出至少 6 个错音。真机那几版其实已经没有错音，策略很早就停止改进。"
+        },
+        "en": {
+          "title": "A 54-joint bimanual robot alternates simulator refits and real piano runs to reach zero wrong notes on four pieces",
+          "summary": "The researchers train small corrective motions in simulation, play selected versions on the piano, score them from the keyboard’s automatic note reporting, and refit the simulator to what the robot actually did. All four pieces end with no wrong notes, while a baseline that edits the same Canon program directly on the robot still has at least 38 errors after more than twenty versions.",
+          "lede": "A piano-playing policy that looks fine in simulation lands on the wrong keys on the real instrument; this work feeds real-play logs back into the simulator, then trains the next version.",
+          "tags": [
+            "robot piano",
+            "sim-to-real",
+            "dexterous manipulation"
+          ],
+          "analysis": [
+            "Hanjiang Hu and colleagues at Persim Labs and Carnegie Mellon University stand a two-arm robot with 54 joints in front of an electronic keyboard. It learns its key-press trajectory from videos of a human pianist, with no teleoperation. The practical trouble is that a fingertip a few millimeters off hits the neighboring key, so a motion that works in simulation can produce a string of wrong notes on the real instrument.",
+            "They alternate two changes. First, with the current simulator fixed, reinforcement learning under collision, motor-current, and tracking-error limits trains a policy that outputs only small corrections; selected versions are played on the real robot. The keys reset themselves, and the keyboard’s MIDI output scores each run, reporting pitch and timing automatically. Then, with those played trajectories fixed, the team uses measured joint positions, motor currents, and note errors to refit simulator parameters such as key height, trigger angle, and friction. The next round starts from the version that did best on hardware. On Canon, the first policy made very few errors in simulation. On the robot, it made a large batch, and none of the first thirteen versions beat the starting point. Reference-trajectory fixes removed gross errors, reinforcement learning handled larger coordinated wrist and finger changes, and when only single-note slips remained, they measured the real deviation and edited the command directly.",
+            "Each version is scored by its worst complete run among the first three on the real robot. On Turkish March, the first attempt makes 245 wrong notes, and the same passage later finishes with no wrong notes; all four pieces reach zero errors within at most 34 accepted versions. A baseline starts from the same Canon version but skips the simulator and lets a coding AI agent edit the robot program directly. After more than twenty further versions, its best still has 38 errors."
+          ],
+          "caveat": "The attribution deserves a discount. Simulator, policy, and reference motion change together across iterations, and the paper says the gains are observational rather than a controlled comparison; many of the final zero-error gains come from real-robot local corrections, not reinforcement learning. Even the final simulator still predicts at least 6 errors for the final accepted versions. The robot plays those versions without errors, and the policy stops improving well before the end."
+        }
+      },
+      "id": "2612.46234",
+      "original_title": "Recursive Sim-to-Real: Co-Evolving a Simulator and a Policy through Physical Self-Improvement",
+      "original_summary": "Reinforcement learning (RL) is cheap in simulation, but its result is judged on the real robot. The sim-to-real gap is difficult to close because a policy can learn to exploit small errors in the simulator. To narrow this gap, we study how the simulator and the policy co-evolve. Recursive Sim-to-Real (RS2R) alternates between two parameter spaces. In the policy space, it trains a residual policy on a reference trajectory by safe RL in the current simulator. In the simulation space, it keeps the played trajectories fixed and re-fits the simulator's physical parameters to what the robot did. New rounds start from the best behavior that the robot has shown. We test RS2R on a bimanual robot with two 20-DoF hands (54 joints) that learns piano pieces from human video; the piano resets itself, and the keyboard's MIDI output provides a verifiable score for every run. LLM coding agents (Claude Opus 5.5 and OpenAI GPT-6.3-Astra) operate the loop. On its first attempt at Mozart's Turkish March, our robot makes 245 note errors in 45 seconds. After RS2R, it plays the same 368-note passage without a single wrong note. The robot achieves the same result on Canon in C and Jingle Bells. On Für Elise, it goes from 93 errors in its first test to none in only five iterations. A code-as-policy baseline that edits the same Canon trajectory directly on the robot gets no lower than 38 errors in 22 further versions. These results point toward robots that learn to close their own sim-to-real gap through physical self-improvement.",
+      "url": "https://arxiv.org/abs/2612.46234v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-29T08:58:25+00:00",
+      "authors": [
+        "Hanjiang Hu",
+        "Silong Yong",
+        "Cheng Yang",
+        "Menglei Chai",
+        "Spencer Ma",
+        "Bowei Li",
+        "Chen Cao",
+        "Leo Chenghui Li"
+      ],
+      "score": 8,
+      "depth": "deep",
+      "versioned_id": "2612.46234v1",
+      "figure": {
+        "path": "./data/2027-01-01/figures/2612.46234.webp",
+        "caption": "Figure 1: The simulator and the policy co-evolve. Each round trains a policy in simulation, plays it on the robot, and re-fits the simulator to the real key presses. On Für Elise, wrong notes (missed or extra) fall from 93 to 0 in five full runs."
+      },
+      "basis": "full_text",
+      "hook": "54关节钢琴从245错音到零，真机MIDI可验证，细节足",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.46234"
+    },
+    {
+      "title": "删空闲帧会误删夹爪开合关键时刻，微调后机器人常漏掉松手",
+      "summary": "研究者发现操作员会在夹爪动作前停顿，按停顿删帧正好把开合事件切掉。π0.5 在倒水任务里预测夹爪闭合的比例从 97% 降到 45%，真机 5 次都没把罐子抬起来。",
+      "lede": "研究者发现操作员会在夹爪动作前停顿，按停顿删帧正好把开合事件切掉。π0.5 在倒水任务里预测夹爪闭合的比例从 97% 降到 45%，真机 5 次都没把罐子抬起来。",
+      "tags": [
+        "机器人学习",
+        "数据清洗",
+        "夹爪"
+      ],
+      "analysis": [
+        "研究者发现操作员会在夹爪动作前停顿，按停顿删帧正好把开合事件切掉。π0.5 在倒水任务里预测夹爪闭合的比例从 97% 降到 45%，真机 5 次都没把罐子抬起来。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "删空闲帧会误删夹爪开合关键时刻，微调后机器人常漏掉松手",
+          "summary": "研究者发现操作员会在夹爪动作前停顿，按停顿删帧正好把开合事件切掉。π0.5 在倒水任务里预测夹爪闭合的比例从 97% 降到 45%，真机 5 次都没把罐子抬起来。",
+          "lede": "研究者发现操作员会在夹爪动作前停顿，按停顿删帧正好把开合事件切掉。π0.5 在倒水任务里预测夹爪闭合的比例从 97% 降到 45%，真机 5 次都没把罐子抬起来。",
+          "tags": [
+            "机器人学习",
+            "数据清洗",
+            "夹爪"
+          ],
+          "analysis": [
+            "研究者发现操作员会在夹爪动作前停顿，按停顿删帧正好把开合事件切掉。π0.5 在倒水任务里预测夹爪闭合的比例从 97% 降到 45%，真机 5 次都没把罐子抬起来。"
+          ]
+        },
+        "en": {
+          "title": "Removing idle frames deletes gripper events, and fine-tuned robots then miss releases",
+          "summary": "Operators pause before a gripper action, so trimming pauses cuts out the event itself. In pouring, π0.5 predicted gripper closes 45% of the time versus 97%, and the real arm never lifted the can in 5 tries.",
+          "lede": "Operators pause before a gripper action, so trimming pauses cuts out the event itself. In pouring, π0.5 predicted gripper closes 45% of the time versus 97%, and the real arm never lifted the can in 5 tries.",
+          "tags": [
+            "robot learning",
+            "data cleaning",
+            "gripper"
+          ],
+          "analysis": [
+            "Operators pause before a gripper action, so trimming pauses cuts out the event itself. In pouring, π0.5 predicted gripper closes 45% of the time versus 97%, and the real arm never lifted the can in 5 tries."
+          ]
+        }
+      },
+      "id": "2612.46019",
+      "original_title": "Idle-Frame Removal Can Erase Gripper Events: A Data-Export Pitfall in Vision-Language-Action Fine-Tuning",
+      "original_summary": "Fine-tuning vision-language-action (VLA) policies on teleoperated demonstrations usually starts by removing idle frames, where the arm barely moves. We show that this step can delete what a policy needs to learn when to close or open the gripper. Operators stop the arm before a gripper event, so a pause rule cuts the demonstration right at the event, even when, as in our exporter, it protects the second after each gripper change. In our stacking and pouring exports, 49% and 29% of gripper events began within three rows of a cut or were dropped, against 5.6% and 3.1% after re-exporting without pause removal. $π_{0.5}$ models fine-tuned on the trimmed exports predicted far fewer of the affected events in open-loop replay (pouring closes 45% vs. 97%; stacking releases 53% vs. 95%). In a pilot on a UR12e arm, the trimmed pouring model never lifted the can (0/5; re-exported 5/10), and the trimmed stacking model released the block over the target in 1/5 trials (re-exported 4/5), holding it for 46 s or more. We give an audit that runs on the exported data before training, and a protected-window rule, not yet tested in training, that keeps 1 s on each side of each gripper event while still removing 76-90% of the pause time.",
+      "url": "https://arxiv.org/abs/2612.46019v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-29T06:19:48+00:00",
+      "authors": [
+        "Xinlei Li",
+        "Jing Du",
+        "Xian Li"
+      ],
+      "score": 8,
+      "depth": "brief",
+      "versioned_id": "2612.46019v1",
+      "figure": {
+        "path": "./data/2027-01-01/figures/2612.46019.webp",
+        "caption": "Fig. 2: Wrist-camera frames from the same stacking start (seconds since the policy started). Top, trimmed export: closes at 23.0 s, reaches the cube at 31.5 s, still holds the block at 62 s, and never opens before the 90 s limit. Bottom, re-exported data: closes at 17.4 s, reaches the cube at 27.1 s, and opens at 32.1 s."
+      },
+      "basis": "summary",
+      "hook": "删空闲帧误删夹爪事件，π0.5成功率97→45，实操警示强",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.46019"
+    },
+    {
+      "title": "人形跳跃参考轨迹违背重力，跟踪器按原计时只完成 14%–35%",
+      "summary": "审计 7784 次跳跃发现参考轨迹重心向下加速度中位数只有 0.83 个重力，要求的滞空时间超过起跳速度允许值。改用弹道时长评分后完成率升到 33%–54%，但机器人实际动作没变多少。",
+      "lede": "审计 7784 次跳跃发现参考轨迹重心向下加速度中位数只有 0.83 个重力，要求的滞空时间超过起跳速度允许值。改用弹道时长评分后完成率升到 33%–54%，但机器人实际动作没变多少。",
+      "tags": [
+        "人形机器人",
+        "运动跟踪",
+        "评测基准"
+      ],
+      "analysis": [
+        "审计 7784 次跳跃发现参考轨迹重心向下加速度中位数只有 0.83 个重力，要求的滞空时间超过起跳速度允许值。改用弹道时长评分后完成率升到 33%–54%，但机器人实际动作没变多少。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "人形跳跃参考轨迹违背重力，跟踪器按原计时只完成 14%–35%",
+          "summary": "审计 7784 次跳跃发现参考轨迹重心向下加速度中位数只有 0.83 个重力，要求的滞空时间超过起跳速度允许值。改用弹道时长评分后完成率升到 33%–54%，但机器人实际动作没变多少。",
+          "lede": "审计 7784 次跳跃发现参考轨迹重心向下加速度中位数只有 0.83 个重力，要求的滞空时间超过起跳速度允许值。改用弹道时长评分后完成率升到 33%–54%，但机器人实际动作没变多少。",
+          "tags": [
+            "人形机器人",
+            "运动跟踪",
+            "评测基准"
+          ],
+          "analysis": [
+            "审计 7784 次跳跃发现参考轨迹重心向下加速度中位数只有 0.83 个重力，要求的滞空时间超过起跳速度允许值。改用弹道时长评分后完成率升到 33%–54%，但机器人实际动作没变多少。"
+          ]
+        },
+        "en": {
+          "title": "Humanoid jump references violate gravity, and trackers finish only 14%–35% on original timing",
+          "summary": "An audit of 7,784 flights found the reference center of mass accelerates downward at a median of 0.83 g, demanding more airtime than takeoff speed allows. Scoring against ballistic timing raises completion to 33%–54%, while executed motion barely changes.",
+          "lede": "An audit of 7,784 flights found the reference center of mass accelerates downward at a median of 0.83 g, demanding more airtime than takeoff speed allows. Scoring against ballistic timing raises completion to 33%–54%, while executed motion barely changes.",
+          "tags": [
+            "humanoid robots",
+            "motion tracking",
+            "benchmarking"
+          ],
+          "analysis": [
+            "An audit of 7,784 flights found the reference center of mass accelerates downward at a median of 0.83 g, demanding more airtime than takeoff speed allows. Scoring against ballistic timing raises completion to 33%–54%, while executed motion barely changes."
+          ]
+        }
+      },
+      "id": "2612.46197",
+      "original_title": "Do Humanoid Motion Trackers Execute the Flights They Are Asked For? A Flight-Event Audit",
+      "original_summary": "A humanoid can complete a jump without falling yet land before its reference. Early landing can decide whether a robot clears a gap or reaches a target. We score takeoff, touchdown, airtime, and landing support for flights in the BONES-SEED G1 library. Many references are inconsistent with gravity: their center-of-mass trajectories accelerate downward at a median 0.83 g, so they ask for more airtime than their own takeoff speed allows. On 7,784 such flights, five tracking deployments complete 14% to 35% against reference timing and 33% to 54% against ballistic timing, and the two leading deployments swap order. Much of the launch-speed shortfall lies in the references. When we retime 336 references to their ballistic duration, the executed flights stay close to the originals: against the same ballistic target, completion changes by at most 3 percentage points wherever both runs can be judged. The gain comes mainly from correcting the target, not from new behavior. On a physical G1, median visible airtime stays below the ballistic duration in every tested condition. Benchmarks for dynamic motions should check references against ballistic timing before comparing trackers.",
+      "url": "https://arxiv.org/abs/2612.46197v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-29T08:31:45+00:00",
+      "authors": [
+        "Zihao Lian",
+        "Junjie Qiao",
+        "Chenxu Zhao",
+        "Xueguan Song",
+        "Ziyun Kan"
+      ],
+      "score": 8,
+      "depth": "brief",
+      "versioned_id": "2612.46197v1",
+      "figure": {
+        "path": "./data/2027-01-01/figures/2612.46197.webp",
+        "caption": "Fig. 1: One simulated jump. A–D denote the reference, MLP264, SONIC and SuperMimic (repro.). Rows show nominal takeoff, peak clearance and landing. Curves show lower-sole clearance. Shading marks the reference interval Tc (0–360 ms). Triangles mark reference touchdown and the return of load above 5 N. For D, the joint load-and-clearance criterion ends at 220 ms and load returns at 225 ms."
+      },
+      "basis": "summary",
+      "hook": "7784次跳跃审计发现参考轨迹违背重力，颠覆评测",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.46197"
+    },
+    {
+      "title": "机器人边做边说下一步，人插话能改掉正在执行的那一步",
+      "summary": "DuoRUA 让机器人在知道下一步时就开口，边听边动。首次选错后按时成功率从 44.0% 升到 67.8%；如果它说话时关掉麦克风，会掉 46.1 个百分点。",
+      "lede": "DuoRUA 让机器人在知道下一步时就开口，边听边动。首次选错后按时成功率从 44.0% 升到 67.8%；如果它说话时关掉麦克风，会掉 46.1 个百分点。",
+      "tags": [
+        "人机交互",
+        "全双工",
+        "机器人智能体"
+      ],
+      "analysis": [
+        "DuoRUA 让机器人在知道下一步时就开口，边听边动。首次选错后按时成功率从 44.0% 升到 67.8%；如果它说话时关掉麦克风，会掉 46.1 个百分点。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "机器人边做边说下一步，人插话能改掉正在执行的那一步",
+          "summary": "DuoRUA 让机器人在知道下一步时就开口，边听边动。首次选错后按时成功率从 44.0% 升到 67.8%；如果它说话时关掉麦克风，会掉 46.1 个百分点。",
+          "lede": "DuoRUA 让机器人在知道下一步时就开口，边听边动。首次选错后按时成功率从 44.0% 升到 67.8%；如果它说话时关掉麦克风，会掉 46.1 个百分点。",
+          "tags": [
+            "人机交互",
+            "全双工",
+            "机器人智能体"
+          ],
+          "analysis": [
+            "DuoRUA 让机器人在知道下一步时就开口，边听边动。首次选错后按时成功率从 44.0% 升到 67.8%；如果它说话时关掉麦克风，会掉 46.1 个百分点。"
+          ]
+        },
+        "en": {
+          "title": "A robot says its next step while acting, and a spoken reply can change that step",
+          "summary": "DuoRUA has the robot announce the next step as soon as it is known, listening while it moves. After a wrong first choice, on-time success rises from 44.0% to 67.8%; muting its microphone while it talks costs 46.1 points.",
+          "lede": "DuoRUA has the robot announce the next step as soon as it is known, listening while it moves. After a wrong first choice, on-time success rises from 44.0% to 67.8%; muting its microphone while it talks costs 46.1 points.",
+          "tags": [
+            "human-robot interaction",
+            "full duplex",
+            "robot agents"
+          ],
+          "analysis": [
+            "DuoRUA has the robot announce the next step as soon as it is known, listening while it moves. After a wrong first choice, on-time success rises from 44.0% to 67.8%; muting its microphone while it talks costs 46.1 points."
+          ]
+        }
+      },
+      "id": "2612.46803",
+      "original_title": "DuoRUA: Full-Duplex Human-Robot Interaction While Acting",
+      "original_summary": "Recent robot agents react quickly once a person has spoken, but when the person speaks, and whether they speak at all, is taken as given. We let the robot change both with one sentence, because people can only object to a step that they know about. DuoRUA is a full-duplex robot-use agent that says its next step as soon as it is known, hears the answer while it talks and moves, and changes only the step that the answer refers to. Its mouth, ear and hand share one clock and one agenda of steps written by a vision-language model, in which every step has its own version and point of no return. We test it in simulation, with synthetic voices, simulated people and, in most tests, known object positions. After a wrong first choice, the sentence raises on-time success from 44.0% to 67.8%, about as much as a perfect ear does, because people speak up more often and earlier. Using the answer takes full duplex: when people talk over the robot, closing its microphone while it speaks costs 46.1 points, and a robot that listens only between steps never takes back a choice that it is already carrying out. The same layer makes Fast-RUA, an agent that drives the arm with its own code, interruptible: 44 of 120 changed requests end on time instead of 1. The announcement itself adds nothing there, because this agent stands still for over half of the time and people can object anyway. The early sentence pays when time is short, and faster agents will leave less of it.",
+      "url": "https://arxiv.org/abs/2612.46803v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-29T15:32:43+00:00",
+      "authors": [
+        "Yicheng Shi",
+        "Zhe Wu",
+        "Shiyuan Dong",
+        "Jianrong Cai",
+        "Yirun Sun",
+        "Xintao Chao",
+        "Peibo Sun",
+        "Yunkai Gao",
+        "Fang Chen",
+        "Yan Wang"
+      ],
+      "score": 7,
+      "depth": "brief",
+      "versioned_id": "2612.46803v1",
+      "figure": {
+        "path": "./data/2027-01-01/figures/2612.46803.webp",
+        "caption": "Fig. 2: How DuoRUA works. A VLM first turns the request and an image into a list of steps, the agenda. Left of the red line, a loop stays open while the arm moves: the robot says its next step once, the person can cut in at any time, and the answer, read in the light of what was just said (orange link), edits only the step it refers to. Right of the line, the hand has committed, and the milk can no longer change. Before the gripper closes, the hand needs a ticket (check before grasp, Sec. III-A). In most tests our motion planner moves the arm; the code shown is shortened from Fast-RUA (Sec. V-F). The scene is an illustration."
+      },
+      "basis": "summary",
+      "hook": "边说下一步边听插话并改计划，关麦掉46分，交互新",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.46803"
+    }
+  ]
+}

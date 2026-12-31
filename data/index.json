@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2027-01-01",
+      "papers": {
+        "path": "./data/2027-01-01/papers.json",
+        "count": 6,
+        "total_scanned": 76,
+        "lead": "不重新训练，也能让冻结的机器人模型完成没练过的组合任务"
+      },
+      "news": {
+        "path": "./data/2027-01-01/news.json",
+        "count": 5,
+        "total_scanned": 215,
+        "lead": "两个隐私开关都关了，ChatGPT 桌面版一句 hi 仍传走未提交代码"
+      },
+      "infographic": "./data/2027-01-01/infographic.png",
+      "infographic_en": "./data/2027-01-01/infographic.en.png"
+    },
+    {
       "date": "2026-12-31",
       "papers": {
         "path": "./data/2026-12-31/papers.json",
