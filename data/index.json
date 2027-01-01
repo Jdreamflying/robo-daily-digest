@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2027-01-02",
+      "papers": {
+        "path": "./data/2027-01-02/papers.json",
+        "count": 6,
+        "total_scanned": 94,
+        "lead": "用了很久的里程计榜单，底层数据偏差比榜首差距还大"
+      },
+      "news": {
+        "path": "./data/2027-01-02/news.json",
+        "count": 5,
+        "total_scanned": 233,
+        "lead": "Hacker News 用户问 Claude 替代品，最高赞回复劝人先别急着换"
+      },
+      "infographic": "./data/2027-01-02/infographic.png",
+      "infographic_en": "./data/2027-01-02/infographic.en.png"
+    },
+    {
       "date": "2027-01-01",
       "papers": {
         "path": "./data/2027-01-01/papers.json",

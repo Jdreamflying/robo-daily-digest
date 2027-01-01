@@ -1,0 +1,479 @@
+{
+  "date": "2027-01-02",
+  "total_scanned": 94,
+  "total_new": 94,
+  "total_unique": 99,
+  "paper_target_date": "2026-12-30",
+  "paper_source_date": "2026-12-30",
+  "paper_category": "cs.RO",
+  "previously_published": 0,
+  "trending_count": 5,
+  "scored_count": 99,
+  "qualified_count": 57,
+  "mode": "api",
+  "items": [
+    {
+      "title": "用了很久的里程计榜单，底层数据偏差比榜首差距还大",
+      "summary": "作者从点云和卫星惯导轨迹里量出几处小偏差，其中激光雷达每转一圈的方位角偏了约 0.035 度。修正后，多套里程计方法的绝对位置误差明显下降；只修这一项，榜单分数反而更差。",
+      "lede": "KITTI 里程计榜单上方法之间只差很小一截，但测试车和激光雷达留下的数据带着更大的系统偏差，排名可能一直在奖励这些偏差。",
+      "tags": [
+        "激光雷达里程计",
+        "KITTI",
+        "传感器标定"
+      ],
+      "analysis": [
+        "一辆测试车顶着多线激光雷达在街上跑，算法靠相邻点云估自己走了多远，KITTI 里程计榜单就这样给方法排名。阿尔梅里亚大学的 José Luis Blanco-Claraco 发现，录像和打分用的参考轨迹藏着比榜首差距还大的系统偏差，排得好可能只是碰巧适应了它们。",
+        "先把已知的激光雷达俯仰偏差修掉，轨迹仍慢慢向右弯。作者在同一条街来回各开一遍，点云自身暴露出一个每转一圈重复的方位角偏差；他又推出一个关系，用点云平均距离把角度偏差换算成航向漂移。接着拿相机运动核对卫星惯导与激光雷达之间约 0.3 度的安装偏航角，拿卫星速度核对参考轨迹按方向拉伸，并查了失去实时差分信号时的轨迹跳变。发布扫描时把车自身运动折回去的步骤按整包卫星惯导采样对齐，也添了噪声。偏差互相遮掩：只修方位角，榜单分数反而变差；方位角、安装角和地图投影一起改，轨迹才明显变好。",
+        "最硬的一组结果在真实记录的 51 次运行上：修正方位角后，多套里程计方法整条轨迹对齐后的位置误差平均降 30%；故意反着修，平均升 60%。把方位角、安装角和地图投影一起改掉后，多套方法的平移误差也一致下降。",
+        "对做机器人的人，榜首以下的名次未必全是算法差异，拿公开榜单调参会把共同的数据偏差学进去；作者已放出修正和工具，成绩可以重算。"
+      ],
+      "caveat": "这里说的降幅是整条轨迹对齐后的绝对位置误差，榜单本身用的是不先对齐轨迹的相对平移误差；论文也发现只修方位角，榜单分数反而会变差。几处错误互相遮掩，不能当成单独一项校准。",
+      "i18n": {
+        "zh": {
+          "title": "用了很久的里程计榜单，底层数据偏差比榜首差距还大",
+          "summary": "作者从点云和卫星惯导轨迹里量出几处小偏差，其中激光雷达每转一圈的方位角偏了约 0.035 度。修正后，多套里程计方法的绝对位置误差明显下降；只修这一项，榜单分数反而更差。",
+          "lede": "KITTI 里程计榜单上方法之间只差很小一截，但测试车和激光雷达留下的数据带着更大的系统偏差，排名可能一直在奖励这些偏差。",
+          "tags": [
+            "激光雷达里程计",
+            "KITTI",
+            "传感器标定"
+          ],
+          "analysis": [
+            "一辆测试车顶着多线激光雷达在街上跑，算法靠相邻点云估自己走了多远，KITTI 里程计榜单就这样给方法排名。阿尔梅里亚大学的 José Luis Blanco-Claraco 发现，录像和打分用的参考轨迹藏着比榜首差距还大的系统偏差，排得好可能只是碰巧适应了它们。",
+            "先把已知的激光雷达俯仰偏差修掉，轨迹仍慢慢向右弯。作者在同一条街来回各开一遍，点云自身暴露出一个每转一圈重复的方位角偏差；他又推出一个关系，用点云平均距离把角度偏差换算成航向漂移。接着拿相机运动核对卫星惯导与激光雷达之间约 0.3 度的安装偏航角，拿卫星速度核对参考轨迹按方向拉伸，并查了失去实时差分信号时的轨迹跳变。发布扫描时把车自身运动折回去的步骤按整包卫星惯导采样对齐，也添了噪声。偏差互相遮掩：只修方位角，榜单分数反而变差；方位角、安装角和地图投影一起改，轨迹才明显变好。",
+            "最硬的一组结果在真实记录的 51 次运行上：修正方位角后，多套里程计方法整条轨迹对齐后的位置误差平均降 30%；故意反着修，平均升 60%。把方位角、安装角和地图投影一起改掉后，多套方法的平移误差也一致下降。",
+            "对做机器人的人，榜首以下的名次未必全是算法差异，拿公开榜单调参会把共同的数据偏差学进去；作者已放出修正和工具，成绩可以重算。"
+          ],
+          "caveat": "这里说的降幅是整条轨迹对齐后的绝对位置误差，榜单本身用的是不先对齐轨迹的相对平移误差；论文也发现只修方位角，榜单分数反而会变差。几处错误互相遮掩，不能当成单独一项校准。"
+        },
+        "en": {
+          "title": "An Old Odometry Benchmark Has Data Errors Bigger Than Its Leaderboard Gaps",
+          "summary": "The author measures several small biases from point clouds and satellite-inertial tracks, including a once-per-turn lidar azimuth error of about 0.035°. After correction, absolute position errors of several odometry methods drop sharply; correcting that azimuth alone instead makes the published benchmark score worse.",
+          "lede": "On the KITTI odometry leaderboard, methods differ by a sliver, but the test-car and lidar recordings carry larger systematic errors; the ranking may partly reward those errors.",
+          "tags": [
+            "LiDAR odometry",
+            "KITTI",
+            "sensor calibration"
+          ],
+          "analysis": [
+            "A test car drives through streets with a multi-beam lidar on its roof. An odometry program estimates how far it has moved by matching consecutive point clouds, and the KITTI odometry leaderboard has ranked such programs this way for years. José Luis Blanco-Claraco, at the University of Almería, found systematic errors in the recordings and in the reference trajectory used for scoring that are larger than the gaps between top methods; a high rank may partly mean fitting those errors.",
+            "After the already-known lidar elevation offset is corrected, trajectories still bend slowly to the right. The author finds the source in a simple setting: driving a street in both directions lets the clouds themselves expose a once-per-turn azimuth bias; he also derives a relation that converts angular error into heading drift through the mean point range. He then uses camera motion to check a roughly 0.3° yaw error in the calibration between the satellite-inertial unit and the lidar, satellite velocity to check directional stretching in the scoring trajectory, and receiver quality to flag jumps where real-time differential corrections drop out. The step that folds out vehicle motion within published scans also rounds to whole satellite-inertial samples, adding noise. The errors partly mask one another: correcting azimuth alone makes the leaderboard score worse, while correcting azimuth, calibration yaw and map projection together makes trajectories clearly better.",
+            "The strongest result comes from 51 real recorded runs: correcting azimuth lowers absolute position error for several odometry systems by 30% on average, while applying the opposite correction raises it by 60%. Correcting azimuth, calibration yaw and map projection together also reduces translation error for several systems.",
+            "For robot builders, ranks below the very top may reflect a shared data bias rather than algorithmic differences; tuning on the public table can absorb that bias. The released corrections and tools let results be recomputed."
+          ],
+          "caveat": "The reported reduction is absolute position error after whole-trajectory alignment; the benchmark itself uses a relative translation score without aligning trajectories. Correcting azimuth alone worsens that score, and the errors mask one another, so they should not be treated as isolated calibration fixes."
+        }
+      },
+      "id": "2612.47511",
+      "original_title": "When Two Wrongs Almost Make a Right: Systematic Errors in the KITTI Odometry Benchmark",
+      "original_summary": "Fifteen years after it was recorded, KITTI still ranks odometry methods, with top ones fighting for hundredths of a percent. This work shows that its data carry small systematic errors that are larger than those differences, and we give a correction for each. (1) The azimuth that its LiDAR reports is off by about 0.035 deg. We read it from the clouds alone, in streets driven in both directions, and find the same value twenty months later in KITTI-360, which was recorded with the same LiDAR. (2) The published rotation between the GPS/INS and the LiDAR is off by about 0.3 deg in yaw. (3) The ground truth projects the coordinates of an ellipsoid as if the Earth were a sphere, so its distances are 0.19% short from east to west and 0.10% long from north to south. (4) Where the receiver lacked RTK corrections, the ground truth jumps. (5) The motion compensation of the published scans takes a whole number of GPS/INS samples, which adds noise. We prove a law for the first: an azimuth error turns the estimate by that error for every mean range of the points traveled, and only its once-per-turn term along the direction of travel does. The law predicts 25 to 30 deg/km per degree from single sweeps; seven odometry methods, with and without an IMU, give 19 to 27. Correcting the azimuth removes 30% of their absolute position error (geometric mean of 51 runs), and the opposite correction increases it by 60%. The errors partly hide each other: with the azimuth alone, the score of the benchmark gets worse. With the first three corrected, the translation error of four methods falls from 0.44-0.57% to 0.34-0.50%, and from 0.32-0.40% to 0.16-0.29% where the receiver estimates less than 10 cm of error. We release the corrections and the tools.",
+      "url": "https://arxiv.org/abs/2612.47511v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-30T00:26:26+00:00",
+      "authors": [
+        "José Luis Blanco-Claraco"
+      ],
+      "score": 8,
+      "depth": "deep",
+      "versioned_id": "2612.47511v1",
+      "figure": {
+        "path": "./data/2027-01-02/figures/2612.47511.webp",
+        "caption": "Figure 7: The ground truth is off where the receiver says so. (a) Share of the windows of 1 s in which the ground truth departs by more than 0.15 m from four odometries, against the 95th percentile of the error that the receiver estimates of itself, for the ten training sequences with raw data. (b) The same share by the estimated error, all but 08."
+      },
+      "basis": "full_text",
+      "hook": "KITTI自身系统误差大于榜首差距，修正后降30%，证据硬、已开源",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.47511"
+    },
+    {
+      "title": "小模型只花 401 个 H200 小时，就把机器人记忆推理成功率做到 93.1%",
+      "summary": "作者在仿真示范里记录专家何时看到线索、记住什么、为什么这样决定，再用这些数据训练一个 9B 视觉语言模型。模型用文字同时写出记忆、推理和动作，并决定何时再看一眼画面，最后在机器人记忆任务上把成功率做到 93.1%。",
+      "lede": "机器人干活时得记住已经看不见的线索，还要从自己动作的结果里推规则；这篇论文让一个小模型同时学会这两件事并动手。",
+      "tags": [
+        "机器人控制",
+        "视觉语言模型",
+        "仿真训练"
+      ],
+      "analysis": [
+        "在 RoboMME 的一个场景里，桌上的方块被盖子挡住，机器人得记住盖子换到了哪，再伸手去抓；抓空后还得发现没夹住，不能继续往上提。这个麻烦由 MAUM.AI、首尔大学、KAIST 和 ETH Zurich 的研究者用仿真机械臂来攻关，他们想验证模型能否把刚才看到的东西带到下一步，而不只靠眼前这一帧。",
+        "做法是先让仿真里的规则专家做示范：每到一个决策点，只把当时已经看到或推断出的信息写进记录，包括记忆、推理和动作。模型先用这些数据学空间与运动，再在三个仿真域联合训练，总训练量是 401 个 H200 GPU 小时。它一次回复里同时写推理和动作；动作是一串带到达时间的夹爪位姿，还规定下一次看画面的期限，于是能先计划抓取和抬起，再在半路停下来确认夹住没有。示范里专家抓空时，腕部画面和手指间距会显示没夹住，它就按当前状态重写计划；模型也学会等夹稳了再继续抬。",
+        "结果在 800 个 RoboMME 仿真测试回合里，训练后的模型成功率 93.1%，同一测试集上没训过的 GPT-6 Astra 零样本是 92.1%。但分开考“推理”和“执行”时还行，合在一起就掉很多；论文把原因归到动作太早或太晚，误差会沿着较长任务累积。"
+      ],
+      "caveat": "最容易被误读的是“追平 GPT-6”：WoRV-0 在 RoboMME 训练数据上练过，GPT-6 Astra 是零样本，而且成绩全来自仿真。论文的算力优势也不是同条件对比，WoRV-0 用监督训练，PEAR 是只在一个基准上做强化学习，加速卡型号也不同。",
+      "i18n": {
+        "zh": {
+          "title": "小模型只花 401 个 H200 小时，就把机器人记忆推理成功率做到 93.1%",
+          "summary": "作者在仿真示范里记录专家何时看到线索、记住什么、为什么这样决定，再用这些数据训练一个 9B 视觉语言模型。模型用文字同时写出记忆、推理和动作，并决定何时再看一眼画面，最后在机器人记忆任务上把成功率做到 93.1%。",
+          "lede": "机器人干活时得记住已经看不见的线索，还要从自己动作的结果里推规则；这篇论文让一个小模型同时学会这两件事并动手。",
+          "tags": [
+            "机器人控制",
+            "视觉语言模型",
+            "仿真训练"
+          ],
+          "analysis": [
+            "在 RoboMME 的一个场景里，桌上的方块被盖子挡住，机器人得记住盖子换到了哪，再伸手去抓；抓空后还得发现没夹住，不能继续往上提。这个麻烦由 MAUM.AI、首尔大学、KAIST 和 ETH Zurich 的研究者用仿真机械臂来攻关，他们想验证模型能否把刚才看到的东西带到下一步，而不只靠眼前这一帧。",
+            "做法是先让仿真里的规则专家做示范：每到一个决策点，只把当时已经看到或推断出的信息写进记录，包括记忆、推理和动作。模型先用这些数据学空间与运动，再在三个仿真域联合训练，总训练量是 401 个 H200 GPU 小时。它一次回复里同时写推理和动作；动作是一串带到达时间的夹爪位姿，还规定下一次看画面的期限，于是能先计划抓取和抬起，再在半路停下来确认夹住没有。示范里专家抓空时，腕部画面和手指间距会显示没夹住，它就按当前状态重写计划；模型也学会等夹稳了再继续抬。",
+            "结果在 800 个 RoboMME 仿真测试回合里，训练后的模型成功率 93.1%，同一测试集上没训过的 GPT-6 Astra 零样本是 92.1%。但分开考“推理”和“执行”时还行，合在一起就掉很多；论文把原因归到动作太早或太晚，误差会沿着较长任务累积。"
+          ],
+          "caveat": "最容易被误读的是“追平 GPT-6”：WoRV-0 在 RoboMME 训练数据上练过，GPT-6 Astra 是零样本，而且成绩全来自仿真。论文的算力优势也不是同条件对比，WoRV-0 用监督训练，PEAR 是只在一个基准上做强化学习，加速卡型号也不同。"
+        },
+        "en": {
+          "title": "A small model trains for 401 H200 hours and hits 93.1% on robot memory and reasoning",
+          "summary": "The authors record when an expert demonstration saw a clue, what it remembered, and why it made each decision, then train a 9B vision-language model on that data. The model writes memory, reasoning, and motion in one text response and decides when to look again, reaching 93.1% success on a robot memory benchmark.",
+          "lede": "Robots have to remember clues that are no longer visible and infer rules from the results of their own actions; this paper teaches a small model to do both and then move.",
+          "tags": [
+            "robot control",
+            "vision-language model",
+            "simulation training"
+          ],
+          "analysis": [
+            "In one RoboMME scene, a block on the table is hidden under a cover. The robot has to remember where the cover was moved and then reach for it; if it misses the grasp, it has to notice and stop lifting. Researchers at MAUM.AI, Seoul National University, KAIST, and ETH Zurich attacked this with simulated robot arms. They wanted to test whether a model can carry what it just saw into its next action instead of relying only on the current frame.",
+            "Their procedure starts with rule-based experts in simulation. At every decision point, the expert writes down only what it has observed or inferred so far: its memory update, reasoning, and action. The model first learns spatial and motion skills from these records, then trains jointly on three simulation domains for 401 H200 GPU-hours. In one response it writes reasoning and action together; the action is a sequence of gripper poses with arrival times and a deadline for the next camera look. That lets it plan a grasp and a lift, then pause mid-motion to check whether the grasp held. When a demonstration expert missed a grasp, wrist images and finger gap showed the miss, so it rewrote the plan from the current state. The model learns from such turns to wait for a solid grasp before continuing.",
+            "On 800 RoboMME simulated test episodes, the trained model succeeds 93.1% of the time, while GPT-6 Astra, which was not trained on RoboMME, gets 92.1% zero-shot on the same test set. But when reasoning and execution are tested together rather than separately, performance drops a lot; the paper attributes this to arriving too early or too late, with errors accumulating over longer tasks."
+          ],
+          "caveat": "The easiest thing to misread is the tie with GPT-6: WoRV-0 was trained on RoboMME data, GPT-6 Astra is zero-shot, and all reported scores are from simulation. The compute advantage is not apples-to-apples either: WoRV-0 is supervised, while PEAR is trained with reinforcement learning on one benchmark, and the accelerator types differ."
+        }
+      },
+      "id": "2612.47164",
+      "original_title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+      "original_summary": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5% for the three open-weight robot control VLMs we evaluate. We introduce WoRV-0, a compact 9B VLM trained in simulation to remember, reason and act. It remembers evidence that is no longer visible, infers rules from the outcomes of its actions and controls the robot through Adaptive Keypose, a text-based action representation that specifies how to move and when to request feedback. Our data engine provides supervision for all three abilities by recording what an expert observes, remembers and decides throughout each demonstration. After just 401 H200 GPU-hours of supervised robot training on 26K simulated demonstrations, a single checkpoint achieves 93.1% success on RoboMME, scores 33.8 on the Mind2Act World Clean validation split and reaches 71.5% success on LIBERO-PRO. WoRV-0 uses about 1/82 of the robot training GPU-hours and 1/84 of the model time per LIBERO-PRO episode reported for PEAR. Our model weights, code, and data are available at https://worv-ai.github.io/worv-0",
+      "url": "https://arxiv.org/abs/2612.47164v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-29T18:51:40+00:00",
+      "authors": [
+        "Suhwan Choi",
+        "Jaeyoon Jung",
+        "Seonghu Jeon",
+        "Woojin Cheong",
+        "MinSeo Kim",
+        "Tongmin Kim",
+        "Jin Hyeon Kim",
+        "Junsu Kim",
+        "Kyochul Jang",
+        "Junhyeok Choi",
+        "Hyunkoo Lee",
+        "Seungryong Kim",
+        "Youngjae Yu",
+        "Sunghwan Hong",
+        "Yunsung Lee"
+      ],
+      "score": 7,
+      "depth": "deep",
+      "versioned_id": "2612.47164v1",
+      "figure": {
+        "path": "./data/2027-01-02/figures/2612.47164.webp",
+        "caption": "Figure 2: WoRV-0 in Mind2Act World. The model recalls symbol values to compute a keypad code (a), learns a control rule by probing buttons (b) and predicts where to place a macaron as the cake rotates (c)."
+      },
+      "basis": "full_text",
+      "attention": {
+        "hf_upvotes": 119,
+        "hf_comments": 3,
+        "github_stars": 11,
+        "github_url": "https://github.com/worv-ai/worv-0"
+      },
+      "hook": "9B模型401 GPU时追平GPT-6，算力仅1/82，数字极硬",
+      "org": "worv-ai",
+      "code_url": null,
+      "project_url": "https://worv-ai.github.io/worv-0",
+      "pdf_url": "https://arxiv.org/pdf/2612.47164"
+    },
+    {
+      "title": "一架不换形态的无人机能飞、能爬沙地和灌木，还能下水划行",
+      "summary": "清华团队做了一架约 300 克的单旋翼无人机，靠打印出来的镂空网同时当飞行舵面、轮子和水鳍。真机上它不换形态就能起飞、滚过沙地灌木，并从水面直接升空。",
+      "lede": "能飞的机器人进不了窄缝，会爬会游的又常要额外腿鳍，飞起来变重、换形态还慢。",
+      "tags": [
+        "多模态机器人",
+        "无人机",
+        "3D打印"
+      ],
+      "analysis": [
+        "桌边，无人机把螺旋桨停掉，靠四个镂空网滚过去，碰一下杯子；再把网抬回飞行角度，直接离地。清华大学 Michael Qian Vergnolle 等人做的是一架约 300 克的单旋翼机，想让同一副身体兼做翅膀、腿和鳍，省掉额外机构和变形时间。",
+        "全机只有五个执行器：中央主旋翼提供升力，这些网装在旋翼下方；偏转时把向下吹的气流掰向一边，控制机身姿态。网连续转起来，落地当轮子，入水当桨。难点是同一块网既要挡气、又要承重、还要划水。直接搜三维形状常会得到相交、断开或打印不了的候选，他们改成逐个节点地长，边接边检查连通、不交叉、可打印，再用仿真反馈来学，最后打印成薄壁壳。",
+        "效果上，学出来的网在同样偏转下比随机网多给约三成控制力，风洞实测与仿真趋势一致。真机上，它关掉旋翼滚过沙地、灌木和冰面，从地面和水面都能直接起飞；地面或水托住重量后，耗电不到飞行时的 5%。",
+        "对做多模态机器人的人来说，可借鉴的是不必给每种介质各配一套腿或鳍：把气动、承载和划水做进同一块几何里，再让舵机只改它的转法。"
+      ],
+      "caveat": "那组控制力提升来自单网仿真和风洞对比，真机部分更多是动作展示；别把单网优势直接当成整机续航或反复试验的成功率。",
+      "i18n": {
+        "zh": {
+          "title": "一架不换形态的无人机能飞、能爬沙地和灌木，还能下水划行",
+          "summary": "清华团队做了一架约 300 克的单旋翼无人机，靠打印出来的镂空网同时当飞行舵面、轮子和水鳍。真机上它不换形态就能起飞、滚过沙地灌木，并从水面直接升空。",
+          "lede": "能飞的机器人进不了窄缝，会爬会游的又常要额外腿鳍，飞起来变重、换形态还慢。",
+          "tags": [
+            "多模态机器人",
+            "无人机",
+            "3D打印"
+          ],
+          "analysis": [
+            "桌边，无人机把螺旋桨停掉，靠四个镂空网滚过去，碰一下杯子；再把网抬回飞行角度，直接离地。清华大学 Michael Qian Vergnolle 等人做的是一架约 300 克的单旋翼机，想让同一副身体兼做翅膀、腿和鳍，省掉额外机构和变形时间。",
+            "全机只有五个执行器：中央主旋翼提供升力，这些网装在旋翼下方；偏转时把向下吹的气流掰向一边，控制机身姿态。网连续转起来，落地当轮子，入水当桨。难点是同一块网既要挡气、又要承重、还要划水。直接搜三维形状常会得到相交、断开或打印不了的候选，他们改成逐个节点地长，边接边检查连通、不交叉、可打印，再用仿真反馈来学，最后打印成薄壁壳。",
+            "效果上，学出来的网在同样偏转下比随机网多给约三成控制力，风洞实测与仿真趋势一致。真机上，它关掉旋翼滚过沙地、灌木和冰面，从地面和水面都能直接起飞；地面或水托住重量后，耗电不到飞行时的 5%。",
+            "对做多模态机器人的人来说，可借鉴的是不必给每种介质各配一套腿或鳍：把气动、承载和划水做进同一块几何里，再让舵机只改它的转法。"
+          ],
+          "caveat": "那组控制力提升来自单网仿真和风洞对比，真机部分更多是动作展示；别把单网优势直接当成整机续航或反复试验的成功率。"
+        },
+        "en": {
+          "title": "A drone that keeps the same shape can fly, crawl through sand and brush, and swim",
+          "summary": "A Tsinghua team built a roughly 300-gram single-rotor drone whose printed hollow lattice nets double as flight-control surfaces, wheels, and fins. In real tests it takes off without changing shape, rolls across sand and brush, and lifts directly off water.",
+          "lede": "Flying robots struggle in tight spots, while robots that crawl or swim usually add legs and fins that make flight heavier and slower.",
+          "tags": [
+            "multimodal robot",
+            "drone",
+            "3D printing"
+          ],
+          "analysis": [
+            "At a tabletop, the drone can switch off its rotor, roll over on four lattice nets, and nudge a cup; then it tilts the nets back to flight angles and lifts off. Michael Qian Vergnolle and colleagues at Tsinghua University built this roughly 300-gram single-rotor drone to combine wings, legs, and fins in one body without extra mechanisms or morphing delays.",
+            "The whole drone has only five actuators: a central rotor supplies lift, and the lattice nets sit in its downward airflow. Small deflections bend that airflow to control the body's attitude; continuous rotation turns the same nets into wheels on the ground and paddles in water. The hard part is that one net must deflect air, carry load, and push water. Freely searching 3D shapes often gives intersecting, disconnected, or unprintable candidates, so the team grew each design node by node, enforcing connectivity, no crossing, and printability while using simulator feedback to learn. The output is a thin-walled shell.",
+            "In tests, the learned nets gave about 30% more control force than randomly generated nets at the same deflection, and wind-tunnel measurements matched simulation trends. On the real drone, it switches off the rotor to roll over sand, brush, and ice, takes off directly from ground and water, and uses less than 5% of its flight power once the ground or water supports its weight.",
+            "For people building multimodal robots, the useful lesson is that each medium does not need its own legs or fins: put aerodynamic, load-bearing, and paddling behavior into the geometry of one part, then let servos change only how that part moves."
+          ],
+          "caveat": "The control-force gain comes from single-net simulation and wind-tunnel comparisons, while the real-robot results are mostly demonstrations; don't read the single-net advantage as whole-drone endurance or a repeated-trial success rate."
+        }
+      },
+      "id": "2612.48680",
+      "original_title": "Bridging Wings, Legs, and Fins: A Transformation-Free Drone for Spatial Intelligence",
+      "original_summary": "Flight opens three-dimensional space to drones, yet the surfaces and media they encounter offer possibilities that flight alone cannot fully exploit. A central challenge in aerial multimodal robotics is to combine the functions of wings, legs, and fins without the added mass of separate locomotion mechanisms or the delays of morphological reconfiguration. In nature, agile flying insects such as fruit flies repurpose the same structures as they transition between flight and walking. Here we extend this principle to build MetaDrone, which can fly, walk, and swim without changing its morphology. We developed a learning-based multiphysics design framework to unify these seemingly disparate functions within the meta-net, an anisotropic three-dimensional lattice. The multifunctional meta-net design enables MetaDrone to to achieve multimodal locomotion with just five actuators driving one rotor and four meta-nets. By redirecting rotor downwash, the meta-nets provide full three-axis attitude control for stable single-rotor flight. When rotated continuously, they enable omnidirectional walking on land and paddling in water. In real-world experiments, MetaDrone demonstrates versatile spatial capabilities by traversing loose sand and low shrubs, taking off directly from both land and water, and interact with objects through either leg pushing or airflow. This work links embodied design to spatial intelligence through a single morphology that changes function without changing form, unlocking seamless transitions between air, land, and water. Project page: https://lnsgroup.cc/research/MetaDrone/.",
+      "url": "https://arxiv.org/abs/2612.48680v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-30T15:41:08+00:00",
+      "authors": [
+        "Michael Qian Vergnolle",
+        "Yunyue Wei",
+        "Jinhao Xu",
+        "Wanying Cao",
+        "Meili Vergnolle",
+        "Yanan Sui"
+      ],
+      "score": 8,
+      "depth": "deep",
+      "versioned_id": "2612.48680v1",
+      "figure": {
+        "path": "./data/2027-01-02/figures/2612.48680.webp",
+        "caption": "Fig. 1: Drosophila-inspired design principle enabling MetaDrone to fly, walk, and swim. (A) Multimodal behaviors of an individual fruit fly. (B) Physical correspondence between Drosophila and Metadrone, allowing flight-essential hardware to double as multimodal locomotion organs without add-on mechanisms. (C) Unified multimodal dynamics in which the same rotor and meta-nets are reweighted to generate aerial lift, ground traction, and aquatic thrust. (D) Compact prototype integrating sensing, propulsion, and four meta-net units in a symmetric X-frame (170​mm×120​mm). (E) Modality effectiveness (locomotion domains per active actuator) versus active actuator count across transformation-free (∘) and transforming (△) multimodal aerial robots."
+      },
+      "basis": "full_text",
+      "hook": "五执行器同形态飞走游，真机进沙地灌木，真新鲜",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.48680"
+    },
+    {
+      "title": "人形机器人看 5 万小时人类视频学会边走动边干活",
+      "summary": "每项任务只用 200 次机器人示范和 1000 次人类示范，在宇树 G1 上平均成功率 82.5%，还能连续做完四项；动作比人遥操作更平滑。",
+      "lede": "每项任务只用 200 次机器人示范和 1000 次人类示范，在宇树 G1 上平均成功率 82.5%，还能连续做完四项；动作比人遥操作更平滑。",
+      "tags": [
+        "人形机器人",
+        "全身操作",
+        "人类视频"
+      ],
+      "analysis": [
+        "每项任务只用 200 次机器人示范和 1000 次人类示范，在宇树 G1 上平均成功率 82.5%，还能连续做完四项；动作比人遥操作更平滑。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "人形机器人看 5 万小时人类视频学会边走动边干活",
+          "summary": "每项任务只用 200 次机器人示范和 1000 次人类示范，在宇树 G1 上平均成功率 82.5%，还能连续做完四项；动作比人遥操作更平滑。",
+          "lede": "每项任务只用 200 次机器人示范和 1000 次人类示范，在宇树 G1 上平均成功率 82.5%，还能连续做完四项；动作比人遥操作更平滑。",
+          "tags": [
+            "人形机器人",
+            "全身操作",
+            "人类视频"
+          ],
+          "analysis": [
+            "每项任务只用 200 次机器人示范和 1000 次人类示范，在宇树 G1 上平均成功率 82.5%，还能连续做完四项；动作比人遥操作更平滑。"
+          ]
+        },
+        "en": {
+          "title": "Humanoid learns to walk and manipulate from 50,000 hours of human video",
+          "summary": "Using 200 robot and 1,000 human demos per task, it reaches 82.5% average success on a Unitree G1, chains all four tasks, and moves more smoothly than teleoperation.",
+          "lede": "Using 200 robot and 1,000 human demos per task, it reaches 82.5% average success on a Unitree G1, chains all four tasks, and moves more smoothly than teleoperation.",
+          "tags": [
+            "humanoid",
+            "loco-manipulation",
+            "human video"
+          ],
+          "analysis": [
+            "Using 200 robot and 1,000 human demos per task, it reaches 82.5% average success on a Unitree G1, chains all four tasks, and moves more smoothly than teleoperation."
+          ]
+        }
+      },
+      "id": "2612.49157",
+      "original_title": "AnthroVLA: Towards Human-Like Whole-Body Intelligence",
+      "original_summary": "Humanoid loco-manipulation systems have steadily improved in task success, yet on real robots their motion often remains jerky, pauses between action chunks, and deviates from the planned trajectory during locomotion. Humans, in contrast, show whole-body intelligence (WBI): spatially, they coordinate the whole body to accomplish a task, and temporally, they move smoothly and continuously. We present AnthroVLA, a humanoid loco-manipulation system aimed at human-like WBI. Since a task constrains the body only through hand-object contact and foot placement, its high-level policy, System 1 (S1), predicts only the poses of the wrists and ankles and is pretrained on about 50,000 hours of egocentric human video. Its whole-body tracker, System 0 (S0), is trained once on over 4,000 hours of human motion and generates human-like motion for the rest of the body. Because a walking robot predicts each action chunk in a body frame that keeps moving while the chunk is executed and continued, anchored real-time chunking (A-RTC) executes each chunk in the frame in which it was predicted and transitions to the next without pausing. We show that this requires localization to be consistent between training and deployment, not accurate, so that leg odometry suffices. On a Unitree G1, AnthroVLA completes four loco-manipulation tasks, learned from 200 robot and 1,000 human demonstrations each, with a mean success rate of 82.5% and chains all four in one episode. Its motion is smoother than human teleoperation of the same robot, and A-RTC transitions between chunks as smoothly as within them, whereas common execution schemes jump about ten times more in simulation.",
+      "url": "https://arxiv.org/abs/2612.49157v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-30T18:59:49+00:00",
+      "authors": [
+        "Xuchuan Chen",
+        "Zekun Qi",
+        "Yintianrun Zhang",
+        "Ruixi Yu",
+        "Dairu Liu",
+        "Luyang Niu",
+        "Yuxuan Wan",
+        "Weiheng Liu",
+        "Zekai Li",
+        "Chenghuai Lin",
+        "Yingsheng Zhang",
+        "Zhuo Cao",
+        "He Wang",
+        "Li Yi"
+      ],
+      "score": 8,
+      "depth": "brief",
+      "versioned_id": "2612.49157v1",
+      "figure": {
+        "path": "./data/2027-01-02/figures/2612.49157.webp",
+        "caption": "Figure 2: Overview of AnthroVLA. S1 predicts a chunk of end-effector targets from the images, the instruction and the state. A-RTC executes each chunk in the body frame in which it was predicted, its anchor, and passes the targets of the wrists and ankles to S0, whose policy moves the whole body while a proportional-integral term corrects each wrist. The leg odometry, which reads only the IMU and the joint encoders, provides the body pose and the state. S1 is pretrained on egocentric human video and fine-tuned on teleoperation and motion capture, whereas S0 is trained once on human motion and then frozen. Dashed lines denote training data."
+      },
+      "basis": "summary",
+      "hook": "5万小时人类视频学全身操作，人形动作比遥操作更平滑",
+      "code_url": null,
+      "project_url": "https://galaxygeneralrobotics.github.io/anthrovla/",
+      "pdf_url": "https://arxiv.org/pdf/2612.49157"
+    },
+    {
+      "title": "机器人边想边停会被扣分，先想后做只保住 39%-64% 成绩",
+      "summary": "新基准把模型思考耗时按 GPU 实际时间计入成绩；一分钟内直接决定更快，先推理再行动在三个开源模型上落后 0.18-0.34。",
+      "lede": "新基准把模型思考耗时按 GPU 实际时间计入成绩；一分钟内直接决定更快，先推理再行动在三个开源模型上落后 0.18-0.34。",
+      "tags": [
+        "实时决策",
+        "机器人基准",
+        "思考耗时"
+      ],
+      "analysis": [
+        "新基准把模型思考耗时按 GPU 实际时间计入成绩；一分钟内直接决定更快，先推理再行动在三个开源模型上落后 0.18-0.34。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "机器人边想边停会被扣分，先想后做只保住 39%-64% 成绩",
+          "summary": "新基准把模型思考耗时按 GPU 实际时间计入成绩；一分钟内直接决定更快，先推理再行动在三个开源模型上落后 0.18-0.34。",
+          "lede": "新基准把模型思考耗时按 GPU 实际时间计入成绩；一分钟内直接决定更快，先推理再行动在三个开源模型上落后 0.18-0.34。",
+          "tags": [
+            "实时决策",
+            "机器人基准",
+            "思考耗时"
+          ],
+          "analysis": [
+            "新基准把模型思考耗时按 GPU 实际时间计入成绩；一分钟内直接决定更快，先推理再行动在三个开源模型上落后 0.18-0.34。"
+          ]
+        },
+        "en": {
+          "title": "Robot benchmark charges thinking time; reasoning first keeps only 39–64% of its score",
+          "summary": "The new benchmark bills each model call by GPU time; within a minute, deciding at once wins, and reasoning before every action trails by 0.18–0.34 on three open models.",
+          "lede": "The new benchmark bills each model call by GPU time; within a minute, deciding at once wins, and reasoning before every action trails by 0.18–0.34 on three open models.",
+          "tags": [
+            "real-time",
+            "robotics benchmark",
+            "thinking time"
+          ],
+          "analysis": [
+            "The new benchmark bills each model call by GPU time; within a minute, deciding at once wins, and reasoning before every action trails by 0.18–0.34 on three open models."
+          ]
+        }
+      },
+      "id": "2612.48092",
+      "original_title": "ThinkTime-Bench: How Fast Must a Robot Think?",
+      "original_summary": "A robot driven by a language model can decide at once, reason before it acts, or do both in parallel, but benchmarks for embodied planning cannot compare these strategies fairly, because they stop the world while the model thinks. We present ThinkTime-Bench, a simulated benchmark for long-horizon manipulation in which the clock keeps running: each model call is charged the time it would take on a given GPU, and scaling that time emulates other hardware. We show that a real-time score factors into decision quality, measured with thinking free, and decision efficiency, the share of that score kept once thinking is charged, and that efficiency is predictable: for an agent that waits while it thinks, charging time delays its steps but barely changes them, so replaying one paused run predicts timed scores with a mean absolute error of 0.005-0.031. The benchmark then tells when each strategy pays. Within a minute on our reference GPU, deciding at once wins: reasoning before every action decides slightly better where objects must be found in the image, but keeps only 39-64% of its score and trails by 0.18-0.34 for three open models, as it does for most closed models at API speed. Reasoning catches up only with compute 1.8-8 times faster, when a thought takes about as long as the action it selects, or with a budget of several minutes. Doing both helps only where the fast decider makes errors that a slow reasoner can fix within seconds: even a perfect, instant one adds little to a strong fast decider. Fast deciders trained offline on the slow agent's decisions keep nine-tenths of its quality at full efficiency.",
+      "url": "https://arxiv.org/abs/2612.48092v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-30T09:34:49+00:00",
+      "authors": [
+        "Junheng Liang",
+        "Yuhang Yao",
+        "Tianyu Shi",
+        "Noah Feng",
+        "Pengbin Feng",
+        "Anna Min",
+        "Yuxuan Li",
+        "Xian Wang",
+        "Yuyi Zhi",
+        "Yujia Zhang",
+        "Zeyu Wang",
+        "Dangen She",
+        "Junfan Zhu",
+        "Xiaotong Zhang"
+      ],
+      "score": 8,
+      "depth": "brief",
+      "versioned_id": "2612.48092v1",
+      "figure": {
+        "path": "./data/2027-01-02/figures/2612.48092.webp",
+        "caption": "Figure 2: Overview. An agent decides at once (fast), thinks first (slow), or combines both; a clock charges each model call simulated time (Eq. 1; bars: Qwen3.8 medians on our GPU); the world keeps running meanwhile; the score within a budget B is the paused score times decision efficiency E (curves: Qwen3.8’s Slow agent, 26 tasks)."
+      },
+      "basis": "summary",
+      "hook": "把思考耗时计入成绩，先想后做仅保39-64%，切中实时性",
+      "code_url": "https://github.com/Vincent-Leon/ThinkTime-Bench",
+      "project_url": "https://vincent-leon.github.io/ThinkTime-Bench/",
+      "pdf_url": "https://arxiv.org/pdf/2612.48092"
+    },
+    {
+      "title": "机器人分不清挪东西和开灯，看动手前后画面后 AUC 升到 0.77",
+      "summary": "大视频模型 V-JEPA 2 把灯光变化看得比挪动物体更意外；用机器人自己动手前后的画面对比，模拟房间判断 AUC 从 0.54 升到 0.77，超过七个基线。",
+      "lede": "大视频模型 V-JEPA 2 把灯光变化看得比挪动物体更意外；用机器人自己动手前后的画面对比，模拟房间判断 AUC 从 0.54 升到 0.77，超过七个基线。",
+      "tags": [
+        "世界模型",
+        "变化检测",
+        "机器人记忆"
+      ],
+      "analysis": [
+        "大视频模型 V-JEPA 2 把灯光变化看得比挪动物体更意外；用机器人自己动手前后的画面对比，模拟房间判断 AUC 从 0.54 升到 0.77，超过七个基线。"
+      ],
+      "i18n": {
+        "zh": {
+          "title": "机器人分不清挪东西和开灯，看动手前后画面后 AUC 升到 0.77",
+          "summary": "大视频模型 V-JEPA 2 把灯光变化看得比挪动物体更意外；用机器人自己动手前后的画面对比，模拟房间判断 AUC 从 0.54 升到 0.77，超过七个基线。",
+          "lede": "大视频模型 V-JEPA 2 把灯光变化看得比挪动物体更意外；用机器人自己动手前后的画面对比，模拟房间判断 AUC 从 0.54 升到 0.77，超过七个基线。",
+          "tags": [
+            "世界模型",
+            "变化检测",
+            "机器人记忆"
+          ],
+          "analysis": [
+            "大视频模型 V-JEPA 2 把灯光变化看得比挪动物体更意外；用机器人自己动手前后的画面对比，模拟房间判断 AUC 从 0.54 升到 0.77，超过七个基线。"
+          ]
+        },
+        "en": {
+          "title": "Robot can't tell a moved object from a light change; before/after views lift AUC to 0.77",
+          "summary": "A large video model finds lighting more surprising than a moved object; paired before/after views from the robot's own actions raise change-detection AUC from 0.54 to 0.77, beating seven baselines.",
+          "lede": "A large video model finds lighting more surprising than a moved object; paired before/after views from the robot's own actions raise change-detection AUC from 0.54 to 0.77, beating seven baselines.",
+          "tags": [
+            "world model",
+            "change detection",
+            "robot memory"
+          ],
+          "analysis": [
+            "A large video model finds lighting more surprising than a moved object; paired before/after views from the robot's own actions raise change-detection AUC from 0.54 to 0.77, beating seven baselines."
+          ]
+        }
+      },
+      "id": "2612.48619",
+      "original_title": "Prediction Error Is Not Change: What Teaches a World Model to Notice That the World Changed",
+      "original_summary": "World models are often read through their surprise: an observation they failed to predict is taken as news about the world. A robot returning to a room needs exactly this news, but a moved object and a change of daylight, dust or exposure surprise a world model alike. Prediction error says that something is different, not that the world changed. We show that, even in a linear-Gaussian model, training to predict cannot guarantee telling the two apart. In our tests, a large video world model (V-JEPA 2) finds a lighting change more surprising than a moved object once the camera has turned. What separates them is paired supervision, and a robot collects it for free. Each time it opens a drawer or moves an object, its own before/after views show what changed and where. Interaction contrast (IC) adds one term to an action-conditioned patch JEPA. It pushes apart the patches the robot changed and pulls together those it did not, without manual annotations. In held-out simulated houses, IC raises the AUC for \"did anything change while I was away?\" from 0.54 to 0.77 and beats all seven world-model baselines. On a balanced test where the new view alone carries no answer, only models that combine these pairs with an action-conditioned world model rise above chance (IC 0.64, a supervised loss on the same pairs 0.64). Choosing where to look again by IC's residual makes a robot's memory more accurate, closing 40% of the gap between random choice and an oracle. The gain carries over to an unseen simulator under darkness and dust (+0.28 AUC over DINOv3), to real kitchen videos (+0.17) and to training on 3,753 real robot episodes (+0.09). A world model's surprise is only as meaningful as the pairs it was trained to separate.",
+      "url": "https://arxiv.org/abs/2612.48619v1",
+      "source": "arXiv cs.RO",
+      "published": "2026-12-30T15:15:32+00:00",
+      "authors": [
+        "Shubh Garg",
+        "Divyansh Pandey",
+        "Kapil Wanaskar",
+        "Aman Chadha",
+        "Vinija Jain",
+        "Gaytri Jena",
+        "Amit Sheth"
+      ],
+      "score": 8,
+      "depth": "brief",
+      "versioned_id": "2612.48619v1",
+      "figure": {
+        "path": "./data/2027-01-02/figures/2612.48619.webp",
+        "caption": "Figure 1: Did the world change, or only the light? Frames from a simulated house; boxes mark patches whose pixels differ. The light changes far more patches than the door does: the size of a difference does not say what caused it."
+      },
+      "basis": "summary",
+      "hook": "V-JEPA 2把灯光当变化，配对监督AUC 0.54→0.77",
+      "code_url": null,
+      "project_url": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.48619"
+    }
+  ]
+}
